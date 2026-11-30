@@ -51,7 +51,7 @@ const GUARD_MESSAGES: readonly (readonly [string, string])[] = [
     ['This role can only read', 'This role can only read. Start it with pnpm db:prod --role operator.'],
     ['Run production scripts through pnpm db:prod', 'Run production scripts through pnpm db:prod.'],
     ['The production connection is incomplete', 'The production connection is incomplete. Use pnpm db:prod.'],
-    ['Scripts only reach a remote database', 'Scripts only reach a remote database through pnpm db:prod. Check PGHOST.'],
+    ['Scripts only reach a remote database', 'A remote database needs pnpm db:prod. Check PGHOST.'],
     ['PGPORT must be a port number', 'PGPORT must be a port number. Check PGPORT.']
 ]
 
