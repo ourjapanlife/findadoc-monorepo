@@ -117,6 +117,25 @@ describe('backfillProfessionalGender', () => {
         }
     })
 
+    it('prints only the code when the CA file cannot be read, never its path', () => {
+        vi.stubEnv('FINDADOC_DB_TARGET', 'production')
+        vi.stubEnv('PGHOST', 'findadoc.example.ap-northeast-1.rds.amazonaws.com')
+        vi.stubEnv('PGHOSTADDR', '127.0.0.1')
+        vi.stubEnv('PGPORT', '15432')
+        vi.stubEnv('PGUSER', 'findadoc_readonly')
+        vi.stubEnv('PGPASSWORD', 'fake-iam-token')
+        vi.stubEnv('PGSSLROOTCERT', 'C:/missing/secret-path/ca.pem')
+
+        let failure: unknown
+        try {
+            scriptKysely()
+        } catch (error) {
+            failure = error
+        }
+        expect(failure).toBeInstanceOf(Error)
+        expect(failureReason(failure)).toBe('error ENOENT')
+    })
+
     it('refuses a production write without --confirm-production', async () => {
         vi.stubEnv('FINDADOC_DB_TARGET', 'production')
         vi.stubEnv('PGHOST', 'findadoc.example.ap-northeast-1.rds.amazonaws.com')

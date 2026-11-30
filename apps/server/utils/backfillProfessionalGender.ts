@@ -51,14 +51,19 @@ export class GenderBackfillError extends Error {
  * or file error can repeat a row value or the list's path, so it prints its code alone.
  */
 /**
- * Runs one of the shared target guards. Their messages say what to do next (run the dry-run first,
- * add --confirm-production, use pnpm db:prod) and hold no row value or path, so they are shown.
+ * Runs one of the shared target guards. Their own messages say what to do next (run the dry-run
+ * first, add --confirm-production, use pnpm db:prod) and hold no row value or path, so they are
+ * shown. A system error inside a guard, such as reading the CA file, carries a code and can name a
+ * path, so it passes through and the CLI prints its code alone.
  */
 function guard<T>(check: () => T): T {
     try {
         return check()
     } catch (error) {
-        throw new GenderBackfillError(error instanceof Error ? error.message : 'The target check failed.')
+        if (error instanceof Error && !('code' in error)) {
+            throw new GenderBackfillError(error.message)
+        }
+        throw error
     }
 }
 
