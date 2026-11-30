@@ -37,36 +37,46 @@ const SAMPLE_SIZE = 5
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const SETTABLE: readonly Gender[] = [Gender.Female, Gender.Male, Gender.Unspecified]
 
-/**
- * Reads the reviewed list. Throws on a bad line, a duplicate id, or UNKNOWN, so a typo stops the
- * run instead of skipping a row. The error names the line number, not its contents.
- */
-/** An error this script raises itself. Its message holds no row value or path. */
+/** An error this script raises itself. Its message holds no row value, host, port, or path. */
 export class GenderBackfillError extends Error {
     override name = 'GenderBackfillError'
 }
 
 /**
- * What the CLI prints when the run fails. Only this script's own messages are printed. A database
- * or file error can repeat a row value or the list's path, so it prints its code alone.
+ * What each shared target guard means, as a fixed message that names no host, port, or path.
+ * A guard's own message can repeat PGHOST or PGPORT, so only these texts are ever shown.
  */
+const GUARD_MESSAGES: readonly (readonly [string, string])[] = [
+    ['This writes to PRODUCTION', 'This writes to PRODUCTION. Run the dry-run first, then add --confirm-production.'],
+    ['This role can only read', 'This role can only read. Start it with pnpm db:prod --role operator.'],
+    ['Run production scripts through pnpm db:prod', 'Run production scripts through pnpm db:prod.'],
+    ['The production connection is incomplete', 'The production connection is incomplete. Use pnpm db:prod.'],
+    ['Scripts only reach a remote database', 'Scripts only reach a remote database through pnpm db:prod. Check PGHOST.'],
+    ['PGPORT must be a port number', 'PGPORT must be a port number. Check PGPORT.']
+]
+
 /**
- * Runs one of the shared target guards. Their own messages say what to do next (run the dry-run
- * first, add --confirm-production, use pnpm db:prod) and hold no row value or path, so they are
- * shown. A system error inside a guard, such as reading the CA file, carries a code and can name a
- * path, so it passes through and the CLI prints its code alone.
+ * Runs one of the shared target guards. A failure it recognises becomes a fixed message that says
+ * what to do next. Anything else, such as an unreadable CA file, passes through, and the CLI prints
+ * only its code.
  */
 function guard<T>(check: () => T): T {
     try {
         return check()
     } catch (error) {
-        if (error instanceof Error && !('code' in error)) {
-            throw new GenderBackfillError(error.message)
+        const message = error instanceof Error ? error.message : ''
+        const known = GUARD_MESSAGES.find(([start]) => message.startsWith(start))
+        if (known !== undefined) {
+            throw new GenderBackfillError(known[1])
         }
         throw error
     }
 }
 
+/**
+ * What the CLI prints when the run fails: this script's own message, or for any other error its
+ * code alone, because a database or file error can repeat a row value or a path.
+ */
 export function failureReason(error: unknown): string {
     if (error instanceof GenderBackfillError) {
         return error.message
@@ -75,6 +85,10 @@ export function failureReason(error: unknown): string {
     return typeof code === 'string' && /^[A-Z0-9_]+$/.test(code) ? `error ${code}` : 'unexpected error'
 }
 
+/**
+ * Reads the reviewed list. Throws on a bad line, a duplicate id, or UNKNOWN, so a typo stops the
+ * run instead of skipping a row. The error names the line number, not its contents.
+ */
 export function parseGenderList(csv: string): GenderAssignment[] {
     const lines = csv.split(/\r?\n/).map(line => line.trim()).filter(line => line !== '')
     const [header, ...rows] = lines

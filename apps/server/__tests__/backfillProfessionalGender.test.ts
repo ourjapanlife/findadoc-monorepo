@@ -20,6 +20,16 @@ const CA_BUNDLE = fileURLToPath(new URL('../certs/rds-ap-northeast-1-bundle.pem'
 const ID_A = '00000000-0000-4000-8000-000000000001'
 const ID_B = '00000000-0000-4000-8000-000000000002'
 
+/** The error a call throws, so a test can check what the CLI would print for it. */
+function caught(run: () => unknown): unknown {
+    try {
+        run()
+    } catch (error) {
+        return error
+    }
+    throw new Error('expected the call to throw')
+}
+
 async function createProfessional(gender?: gqlType.Gender): Promise<string> {
     const created = await request(gqlApiUrl).post('').send({
         query: createHealthcareProfessionalMutation,
@@ -126,14 +136,26 @@ describe('backfillProfessionalGender', () => {
         vi.stubEnv('PGPASSWORD', 'fake-iam-token')
         vi.stubEnv('PGSSLROOTCERT', 'C:/missing/secret-path/ca.pem')
 
-        let failure: unknown
-        try {
-            scriptKysely()
-        } catch (error) {
-            failure = error
-        }
-        expect(failure).toBeInstanceOf(Error)
-        expect(failureReason(failure)).toBe('error ENOENT')
+        expect(failureReason(caught(() => scriptKysely()))).toBe('error ENOENT')
+    })
+
+    it('says to check PGHOST without printing the remote host', () => {
+        vi.stubEnv('FINDADOC_DB_TARGET', '')
+        vi.stubEnv('PGHOST', 'private-db.internal.example')
+
+        const reason = failureReason(caught(() => scriptKysely()))
+        expect(reason).toMatch(/Check PGHOST/)
+        expect(reason).not.toContain('private-db')
+    })
+
+    it('says to check PGPORT without printing its value', () => {
+        vi.stubEnv('FINDADOC_DB_TARGET', '')
+        vi.stubEnv('PGHOST', '127.0.0.1')
+        vi.stubEnv('PGPORT', 'not-a-port-secret')
+
+        const reason = failureReason(caught(() => scriptKysely()))
+        expect(reason).toMatch(/Check PGPORT/)
+        expect(reason).not.toContain('secret')
     })
 
     it('refuses a production write without --confirm-production', async () => {
