@@ -22,6 +22,7 @@ import { createAuditLog } from './auditLogServiceSupabase.js'
 import { submissionAuditValue } from './submissionAudit.js'
 import { submissionFromRow } from './mappersEntityService.js'
 import { submissionRetainUntil } from '../submissions/notesRetention.js'
+import { notifySlackOfSubmission } from '../submissions/slackNotice.js'
 
 /** An expected refusal while approving a correction. The errors go back to the moderator. */
 export class CorrectionApprovalRejected extends Error {
@@ -138,6 +139,8 @@ export async function submitFacilityCorrection(
 
         const submissionId = outcome.submissionId
         logger.info(`DB-CREATE: correction ${submissionId} created`)
+        // Awaited so Lambda does not freeze before the post. It never throws and times out after 3 s.
+        await notifySlackOfSubmission(submissionId, SUBMISSION_KIND.CORRECTION)
         return { data: { isSuccessful: true }, hasErrors: false }
     } catch (error) {
         logger.error('submitFacilityCorrection failed', errorLogFields(error))
