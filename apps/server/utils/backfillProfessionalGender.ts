@@ -8,11 +8,13 @@ import type { Database } from '../src/typeDefs/kyselyTypes.js'
 import { assertScriptWriteAllowed, describeScriptTarget, scriptDatabaseConfig } from './scriptDatabase.js'
 
 /**
- * Set the gender a clinic's own site states for a professional (#224).
+ * Set a professional's gender from a stated source (#224).
  *
- * The list is a local CSV with the header `hps_id,gender`, reviewed by a person: one row per
- * professional whose clinic page says 女性医師, 男性医師, or uses she or he about that doctor. It is
- * never guessed from a name or a photo, and it is not committed, because it is production data.
+ * The list is a local CSV with the header `hps_id,gender`, one row per professional. A row comes
+ * from the MHLW license search (医師等資格確認検索), where the exact name and license type are
+ * registered under one gender only, or from the clinic's own page saying 女性医師 or 男性医師, or
+ * using she or he about that doctor. It is never guessed from a name or a photo, and it is not
+ * committed, because it is production data.
  * Only a row that is still UNKNOWN changes, so a moderator's answer is never overwritten.
  *
  * Dry-run unless `--write` is passed. Reports counts and ids only.

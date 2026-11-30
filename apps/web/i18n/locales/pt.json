@@ -373,7 +373,7 @@
     "selectSpecialties": "Especialidades",
     "selectDegrees": "Títulos",
     "genderLabel": "Gênero",
-    "genderHint": "Preencha só a partir do site da clínica ou de uma ligação. Nunca adivinhe pelo nome ou pela foto.",
+    "genderHint": "Preencha só a partir do site da clínica, de uma ligação ou da busca de licenças do MHLW (医師等資格確認検索). Nunca adivinhe pelo nome ou pela foto.",
     "genderUnknown": "Desconhecido (ainda não verificado)",
     "genderFemale": "Feminino",
     "genderMale": "Masculino",

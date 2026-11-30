@@ -617,7 +617,7 @@
     "placeholderTextHealthcareProfessionalMiddleName": "hal. Bronson",
     "selectDegrees": "Mga digri",
     "genderLabel": "Kasarian",
-    "genderHint": "Itakda lang mula sa site ng klinika o sa isang tawag. Huwag hulaan mula sa pangalan o larawan.",
+    "genderHint": "Itakda lang mula sa site ng klinika, sa isang tawag, o sa paghahanap ng lisensya ng MHLW (医師等資格確認検索). Huwag hulaan mula sa pangalan o larawan.",
     "genderUnknown": "Hindi alam (hindi pa nasusuri)",
     "genderFemale": "Babae",
     "genderMale": "Lalaki",

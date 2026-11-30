@@ -475,7 +475,7 @@
     "selectSpecialties": "Fachgebiete",
     "selectDegrees": "Abschlüsse",
     "genderLabel": "Geschlecht",
-    "genderHint": "Nur nach der Website der Klinik oder einem Anruf setzen. Nie nach Name oder Foto raten.",
+    "genderHint": "Nur nach der Website der Klinik, einem Anruf oder der Approbationssuche des MHLW (医師等資格確認検索) setzen. Nie nach Name oder Foto raten.",
     "genderUnknown": "Unbekannt (noch nicht geprüft)",
     "genderFemale": "Weiblich",
     "genderMale": "Männlich",

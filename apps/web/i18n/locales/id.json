@@ -629,7 +629,7 @@
     "placeholderAdditionalNotesForPatients": "mis. Dokter berbahasa Inggris hanya tersedia pukul 2-4",
     "selectDegrees": "Gelar",
     "genderLabel": "Jenis kelamin",
-    "genderHint": "Isi hanya dari situs klinik atau lewat telepon. Jangan menebak dari nama atau foto.",
+    "genderHint": "Isi hanya dari situs klinik, lewat telepon, atau pencarian lisensi MHLW (医師等資格確認検索). Jangan menebak dari nama atau foto.",
     "genderUnknown": "Tidak diketahui (belum diperiksa)",
     "genderFemale": "Perempuan",
     "genderMale": "Laki-laki",
