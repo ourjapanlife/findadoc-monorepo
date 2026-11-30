@@ -383,7 +383,7 @@
     "genderUnknown": "不明（未確認）",
     "genderFemale": "女性",
     "genderMale": "男性",
-    "genderUnspecified": "非公開",
+    "genderUnspecified": "本人が回答しないことを選択",
     "selectLocales": "対応言語",
     "selectSpecialties": "専門",
     "facilities": "関連する医療機関",
