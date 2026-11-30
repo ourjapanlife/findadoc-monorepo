@@ -50,6 +50,18 @@ export class GenderBackfillError extends Error {
  * What the CLI prints when the run fails. Only this script's own messages are printed. A database
  * or file error can repeat a row value or the list's path, so it prints its code alone.
  */
+/**
+ * Runs one of the shared target guards. Their messages say what to do next (run the dry-run first,
+ * add --confirm-production, use pnpm db:prod) and hold no row value or path, so they are shown.
+ */
+function guard<T>(check: () => T): T {
+    try {
+        return check()
+    } catch (error) {
+        throw new GenderBackfillError(error instanceof Error ? error.message : 'The target check failed.')
+    }
+}
+
 export function failureReason(error: unknown): string {
     if (error instanceof GenderBackfillError) {
         return error.message
@@ -135,7 +147,7 @@ export async function backfillProfessionalGender(
 /** A database for this script: one connection to the target that scriptDatabaseConfig allows. */
 export function scriptKysely(): Kysely<Database> {
     return new Kysely<Database>({
-        dialect: new PostgresDialect({ pool: new pg.Pool({ ...scriptDatabaseConfig(), max: 1 }) })
+        dialect: new PostgresDialect({ pool: new pg.Pool({ ...guard(scriptDatabaseConfig), max: 1 }) })
     })
 }
 
@@ -150,7 +162,7 @@ function listPath(argv: readonly string[]): string {
 
 export async function main(argv: readonly string[] = process.argv): Promise<void> {
     const write = argv.includes('--write')
-    assertScriptWriteAllowed(write, argv)
+    guard(() => assertScriptWriteAllowed(write, argv))
     const assignments = parseGenderList(readFileSync(listPath(argv), 'utf8'))
     // eslint-disable-next-line no-console -- a CLI report of the target, like the other backfills
     console.log(describeScriptTarget(write))

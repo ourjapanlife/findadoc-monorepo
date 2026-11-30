@@ -126,8 +126,10 @@ describe('backfillProfessionalGender', () => {
         vi.stubEnv('PGPASSWORD', 'fake-iam-token')
         vi.stubEnv('PGSSLROOTCERT', CA_BUNDLE)
 
-        await expect(main(['node', 'backfillProfessionalGender.ts', '--write', '--from', 'list.csv']))
-            .rejects.toThrow(/confirm-production/)
+        const run = main(['node', 'backfillProfessionalGender.ts', '--write', '--from', 'list.csv'])
+        await expect(run).rejects.toThrow(/confirm-production/)
+        // The CLI shows the guard's instruction instead of hiding it as an unexpected error.
+        expect(failureReason(await run.catch((error: unknown) => error))).toMatch(/--confirm-production/)
     })
 })
 
