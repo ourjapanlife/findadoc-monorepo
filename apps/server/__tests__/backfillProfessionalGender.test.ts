@@ -1,11 +1,17 @@
 import { fileURLToPath } from 'node:url'
-import pg from 'pg'
 import request from 'supertest'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import * as gqlType from '@findadoc/graphql'
 import type { gqlMutation } from '../utils/gqlTool.js'
-import { backfillProfessionalGender, main, parseGenderList } from '../utils/backfillProfessionalGender.js'
-import { scriptDatabaseConfig } from '../utils/scriptDatabase.js'
+import {
+    backfillProfessionalGender,
+    CHUNK_SIZE,
+    failureReason,
+    GenderBackfillError,
+    main,
+    parseGenderList,
+    scriptKysely
+} from '../utils/backfillProfessionalGender.js'
 import { generateRandomCreateHealthcareProfessionalInput } from '../src/fakeData/fakeHealthcareProfessionals.js'
 import { gqlApiUrl, sharedFacilityIds } from './testSetup.test.js'
 import { createHealthcareProfessionalMutation } from './healthcareProfessional.test.js'
@@ -38,6 +44,17 @@ describe('parseGenderList', () => {
         ])
     })
 
+    it('lowercases ids, so an uppercase id matches the stored row and counts as a duplicate', () => {
+        const upper = 'ABCDEF01-0000-4000-8000-00000000000A'
+        expect(parseGenderList(`hps_id,gender
+${upper},FEMALE`)).toEqual([
+            { id: upper.toLowerCase(), gender: gqlType.Gender.Female }
+        ])
+        expect(() => parseGenderList(`hps_id,gender
+${upper},FEMALE
+${upper.toLowerCase()},MALE`)).toThrow(/Line 3/)
+    })
+
     it('refuses a list without the header', () => {
         expect(() => parseGenderList(`${ID_A},FEMALE`)).toThrow(/header/)
     })
@@ -65,25 +82,38 @@ describe('backfillProfessionalGender', () => {
             { id: missingId, gender: gqlType.Gender.Female }
         ]
 
-        const client = new pg.Client(scriptDatabaseConfig())
-        await client.connect()
+        const db = scriptKysely()
         try {
-            const dryRun = await backfillProfessionalGender(client, list, false)
+            const dryRun = await backfillProfessionalGender(db, list, false)
             expect(dryRun).toMatchObject({ listed: 3, toSet: 1, alreadySet: 1, notFound: 1, updated: 0 })
 
-            const written = await backfillProfessionalGender(client, list, true)
+            const written = await backfillProfessionalGender(db, list, true)
             expect(written.updated).toBe(1)
 
-            const rows = await client.query<{ id: string, gender: string }>(
-                'select id, gender from hps where id = any($1::uuid[])', [[unknownId, setId]]
-            )
-            const byId = new Map(rows.rows.map(row => [row.id, row.gender]))
+            const rows = await db.selectFrom('hps').select(['id', 'gender']).where('id', 'in', [unknownId, setId])
+                .execute()
+            const byId = new Map(rows.map(row => [row.id, row.gender]))
             expect(byId.get(unknownId)).toBe(gqlType.Gender.Female)
             // A moderator's answer is never overwritten.
             expect(byId.get(setId)).toBe(gqlType.Gender.Male)
-            expect((await backfillProfessionalGender(client, list, false)).toSet).toBe(0)
+            expect((await backfillProfessionalGender(db, list, false)).toSet).toBe(0)
         } finally {
-            await client.end()
+            await db.destroy()
+        }
+    })
+
+    it('reads a list longer than one chunk without dropping an assignment', async () => {
+        const id = await createProfessional()
+        const filler = Array.from({ length: CHUNK_SIZE }, (_, index) => ({
+            id: `00000000-0000-4000-9000-${String(index).padStart(12, '0')}`,
+            gender: gqlType.Gender.Female
+        }))
+        const db = scriptKysely()
+        try {
+            const report = await backfillProfessionalGender(db, [...filler, { id, gender: gqlType.Gender.Male }], false)
+            expect(report).toMatchObject({ listed: CHUNK_SIZE + 1, toSet: 1, notFound: CHUNK_SIZE })
+        } finally {
+            await db.destroy()
         }
     })
 
@@ -98,5 +128,18 @@ describe('backfillProfessionalGender', () => {
 
         await expect(main(['node', 'backfillProfessionalGender.ts', '--write', '--from', 'list.csv']))
             .rejects.toThrow(/confirm-production/)
+    })
+})
+
+describe('failureReason', () => {
+    it('prints the message the script raised itself', () => {
+        expect(failureReason(new GenderBackfillError('Pass the reviewed list with --from <file.csv>.')))
+            .toBe('Pass the reviewed list with --from <file.csv>.')
+    })
+
+    it('prints only the code of a file or database error, never its message', () => {
+        const missing = Object.assign(new Error('ENOENT: no such file, open C:/private/list.csv'), { code: 'ENOENT' })
+        expect(failureReason(missing)).toBe('error ENOENT')
+        expect(failureReason(new Error('duplicate key value (id)=(secret)'))).toBe('unexpected error')
     })
 })
