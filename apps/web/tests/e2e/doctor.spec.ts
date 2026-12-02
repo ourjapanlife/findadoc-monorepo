@@ -2,7 +2,8 @@ import { professionalDocumentTitle, professionalPath } from '../../utils/doctorP
 import { professionalSelection } from '../../utils/graphqlSelection'
 import { formatPageTitle } from '../../utils/site'
 import type { HealthcareProfessional } from '@findadoc/graphql'
-import { test, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './fixtures'
 import { jsonLdBlocks } from './jsonLd'
 import { assertLocalApiOk, requireLocalRows, skipIfLocalApiIsDown } from './localApi'
 

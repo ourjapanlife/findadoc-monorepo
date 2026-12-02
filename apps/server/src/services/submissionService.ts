@@ -35,6 +35,8 @@ import { databaseOrderColumn, SUBMISSION_ORDER_COLUMNS } from '../search/orderCo
 import { contactForStorage, facilityPartialForStorage } from './facilityService.js'
 import { approveCorrectionInTransaction, CorrectionApprovalRejected } from './facilityCorrectionService.js'
 import { cityExists } from './cityService.js'
+import { notifySlackOfSubmission } from '../submissions/slackNotice.js'
+
 type SubmissionStatusFlag = keyof Pick<
     gqlTypes.SubmissionSearchFilters,
     'isUnderReview' | 'isApproved' | 'isRejected'
@@ -654,6 +656,8 @@ export const createSubmission = async (
         }
 
         logger.info(`DB-CREATE: submission ${gqlSubmission.id} created`)
+        // Awaited so Lambda does not freeze before the post. It never throws and times out after 3 s.
+        await notifySlackOfSubmission(gqlSubmission.id, SUBMISSION_KIND.LISTING)
         return { data: gqlSubmission, hasErrors: false }
     } catch (error) {
         logger.error('ERROR: Error creating submission', errorLogFields(error))

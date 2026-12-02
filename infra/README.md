@@ -15,7 +15,7 @@ AWS CDK app for the Find a Doc AWS account.
 | `FindadocGithubDeploy` | GitHub OIDC provider and the `findadoc-github-cdk-deploy` role that the Infra workflow assumes. |
 | `FindadocNetwork` | VPC with two private dual-stack subnets (`ap-northeast-1a`, `ap-northeast-1c`). No NAT gateway. IPv6 traffic leaves through an egress-only internet gateway. An S3 gateway endpoint reaches the uploads bucket. |
 | `FindadocDatabase` | RDS PostgreSQL 17 for the API, plus the `DatabaseClients` security group that may connect to it and a monthly AWS Backup plan. |
-| `FindadocAlerts` | SNS topic `findadoc-alarms`, the AWS Chatbot link that posts it to `#alerts` in Slack, and the database alarms. |
+| `FindadocAlerts` | SNS topic `findadoc-alarms`, the AWS Chatbot link that posts it to `#alerts` in Slack, and the database alarms. Also SNS topic `findadoc-submissions`, which Chatbot posts to the moderators' submissions channel. |
 | `FindadocEdgeCertificates` | **us-east-1.** The ACM certificates for `api-staging`/`api.findadoc.jp` and `mcp-staging`/`mcp.findadoc.jp`. CloudFront only accepts certificates from us-east-1. |
 | `FindadocApiSecrets` | The `findadoc/api` secret: `GOOGLE_API_KEY`, `SENTRY_DSN`, and a generated `EDGE_SHARED_SECRET`. |
 | `FindadocEmail` | Verifies `findadoc.jp` in Amazon SES, writes the DKIM and MAIL FROM records, and lets the API Lambda send from `noreply@findadoc.jp`. |
@@ -166,6 +166,11 @@ Once per workspace, before the first deploy of `FindadocAlerts`, a Slack workspa
 1. In the AWS console for account `677501681118`, open **Amazon Q Developer in chat applications**.
 2. Choose **Configure new client**, then **Slack**, and approve the findadoc workspace.
 3. In Slack, invite the app to the channel: `/invite @Amazon Q` in `#alerts`.
+4. Invite it to the submissions channel too (`SLACK_SUBMISSIONS_CHANNEL_ID`, `C068VQ0CA59`). Chatbot cannot post to a channel it is not in.
+
+### New submissions in Slack
+
+The API publishes one message to `findadoc-submissions` for each new directory submission, and Chatbot posts it to the submissions channel (`apps/server/src/submissions/slackNotice.ts`). `FindadocApi` grants the function `sns:Publish` on that topic and sets `SUBMISSIONS_TOPIC_ARN`. The API reaches SNS through its dual-stack endpoint, because the VPC has no IPv4 NAT. That is also why it cannot call a Slack webhook: `hooks.slack.com` has no IPv6 address. The message holds a link to the submission in moderation and nothing the visitor typed. Local runs and CI leave `SUBMISSIONS_TOPIC_ARN` unset and send nothing. A failed publish is logged and does not fail the submission.
 
 | Alarm | Fires when |
 | --- | --- |

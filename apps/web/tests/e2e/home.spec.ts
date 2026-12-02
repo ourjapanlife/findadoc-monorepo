@@ -1,7 +1,8 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
 import koKR from '../../i18n/locales/ko.json' with { type: 'json' }
 import ruRU from '../../i18n/locales/ru.json' with { type: 'json' }
-import { test, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './fixtures'
 
 test.describe('Home page', () => {
     test.describe('Landscape mode', () => {
