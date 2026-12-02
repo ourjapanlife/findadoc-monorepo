@@ -1,4 +1,4 @@
-import { FastifyInstance, FastifyRequest } from 'fastify'
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { GraphQLError, type GraphQLResolveInfo } from 'graphql'
 import fastifyJwt from '@fastify/jwt'
 import buildGetJwks from 'get-jwks'
@@ -360,7 +360,7 @@ export const EMAIL_VERIFIED_CLAIM = 'https://findadoc.jp/email_verified'
 // This function builds the user context from the FastifyRequest object so it can be used in the graphQL resolvers.
 export async function buildUserContext(req: FastifyRequest): Promise<UserContext> {
     const userFromRequest = req?.user as User
-    const tokenRoles = userFromRequest['https://findadoc.jp/roles'] as Role[] || userFromRequest?.roles as Role[] || []
+    const tokenRoles = userFromRequest?.['https://findadoc.jp/roles'] as Role[] || userFromRequest?.roles as Role[] || []
 
     return {
         user: {
@@ -382,6 +382,37 @@ export async function buildUserContext(req: FastifyRequest): Promise<UserContext
 
 // This function intializes the auth server integration. 
 // It sets up the JWT authentication and verifies the token on every request.
+/** Body for a request whose bearer token does not verify, in GraphQL error shape so clients read the code. */
+export const INVALID_TOKEN_RESPONSE = {
+    errors: [{ message: 'Invalid or expired token', extensions: { code: 'UNAUTHENTICATED' } }]
+} as const
+
+/**
+ * Verifies the bearer token on every request. No header means the anonymous user.
+ * A header that does not verify (malformed, expired, wrong issuer) is the client's fault,
+ * so it gets 401 UNAUTHENTICATED instead of reaching the context builder with no user (#123).
+ */
+export async function authenticateRequest(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const authHeader = request.headers.authorization
+    if (authHeader === undefined || authHeader === '') {
+        request.user = {
+            sub: ANONYMOUS_USER_SUB,
+            name: 'Anonymous',
+            email: '',
+            roles: [Role.User],
+            scope: ''
+        } satisfies User
+        return
+    }
+
+    try {
+        await request.jwtVerify()
+    } catch (err) {
+        logger.warn('Rejected an invalid bearer token', errorLogFields(err))
+        await reply.code(401).send(INVALID_TOKEN_RESPONSE)
+    }
+}
+
 export async function initializeAuth(fastify: FastifyInstance) {
     logger.debug('🔓 Initializing Auth system...')
 
@@ -407,36 +438,7 @@ export async function initializeAuth(fastify: FastifyInstance) {
         }
     })
 
-    //We want the user to be authenticated for every request. This hook will verify the JWT token on every request
-    // This also allows us to retrieve the user object from the JWT token
-    fastify.addHook('preHandler', async (request: FastifyRequest) => {
-        // Check if Authorization header exists
-        const authHeader = request.headers.authorization
-        const tokenExists = !!authHeader
-        
-        if (tokenExists) {
-            try {
-                // If token exists, verify it
-                await request.jwtVerify()
-                // Token is valid, request.user is now available
-                    
-                return
-            } catch (err) {
-                // Token is invalid
-                logger.error('Invalid token', errorLogFields(err)) 
-                return
-            }
-        }
-            
-        // If no token, continue without authentication (as anonymous user)
-        request.user = {
-            sub: ANONYMOUS_USER_SUB,
-            name: 'Anonymous',
-            email: '',
-            roles: [Role.User],
-            scope: ''
-        } satisfies User
-    })
+    fastify.addHook('preHandler', authenticateRequest)
 
     logger.debug('🔐 Initialized Auth system.')
 }
