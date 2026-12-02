@@ -242,7 +242,9 @@
     "existingPlaceUse": "Ärztin oder Arzt bei dieser Klinik hinzufügen",
     "previewFacility": "Klinik oder Krankenhaus",
     "facilityLoading": "Kliniken und Krankenhäuser werden geladen…",
-    "googleMapsNotListed": "Nicht dabei? Google-Maps-Link einfügen"
+    "googleMapsNotListed": "Nicht dabei? Google-Maps-Link einfügen",
+    "facilityLoadError": "Kliniken und Krankenhäuser konnten nicht geladen werden. Sie können trotzdem einen Google-Maps-Link einfügen.",
+    "facilityRetry": "Erneut versuchen"
   },
   "searchBar": {
     "allSpecialties": "Alle Fachgebiete",

@@ -353,6 +353,9 @@ export function validateOpenCorrectionCountIds(facilityIds: readonly string[]): 
     return { data: undefined, hasErrors: false, errors: [] }
 }
 
+/** The most facilities one submitted professional may be linked to. */
+const SUBMISSION_FACILITY_IDS_MAX = 100
+
 /**
  * A new doctor submission names its facility with one of ours, a Maps link, or both.
  * The Maps link is optional once a directory facility is picked.
@@ -487,7 +490,15 @@ export function validateUpdateSubmissionInput(
     if (input.healthcareProfessionals && input.healthcareProfessionals.length > 0) {
         input.healthcareProfessionals.forEach((hp, index) => {
             // The first linked facility becomes the facility approval links the professional to.
-            if (hp.facilityIds?.some(id => !UUID_REGEX.test(id)) || (hp.facilityIds?.length ?? 0) > 100) {
+            if ((hp.facilityIds?.length ?? 0) > SUBMISSION_FACILITY_IDS_MAX) {
+                validationResults.hasErrors = true
+                validationResults.errors?.push({
+                    field: `healthcareProfessionals[${index}].facilityIds`,
+                    errorCode: ErrorCode.MAX_LIMIT,
+                    httpStatus: 400
+                })
+            }
+            if (hp.facilityIds?.some(id => !UUID_REGEX.test(id))) {
                 validationResults.hasErrors = true
                 validationResults.errors?.push({
                     field: `healthcareProfessionals[${index}].facilityIds`,

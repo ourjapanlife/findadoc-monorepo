@@ -330,7 +330,9 @@
     "existingPlaceUse": "यो क्लिनिकमा डाक्टर थप्नुहोस्",
     "previewFacility": "क्लिनिक वा अस्पताल",
     "facilityLoading": "क्लिनिक र अस्पतालहरू लोड हुँदैछन्…",
-    "googleMapsNotListed": "सूचीमा छैन? Google Maps लिङ्क टाँस्नुहोस्"
+    "googleMapsNotListed": "सूचीमा छैन? Google Maps लिङ्क टाँस्नुहोस्",
+    "facilityLoadError": "हाम्रा क्लिनिक र अस्पतालहरू लोड गर्न सकिएन। तपाईं अझै Google Maps लिङ्क टाँस्न सक्नुहुन्छ।",
+    "facilityRetry": "फेरि प्रयास गर्नुहोस्"
   },
   "searchBar": {
     "allSpecialties": "सबै विशेषज्ञता",

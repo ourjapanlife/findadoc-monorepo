@@ -330,7 +330,9 @@
     "existingPlaceUse": "Tambahkan dokter di klinik ini",
     "previewFacility": "Klinik atau rumah sakit",
     "facilityLoading": "Memuat klinik dan rumah sakit…",
-    "googleMapsNotListed": "Tidak ada? Tempelkan tautan Google Maps-nya"
+    "googleMapsNotListed": "Tidak ada? Tempelkan tautan Google Maps-nya",
+    "facilityLoadError": "Tidak dapat memuat klinik dan rumah sakit kami. Anda tetap bisa menempelkan tautan Google Maps.",
+    "facilityRetry": "Coba lagi"
   },
   "searchBar": {
     "allSpecialties": "Semua Spesialisasi",

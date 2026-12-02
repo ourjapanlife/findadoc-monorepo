@@ -242,7 +242,9 @@
     "existingPlaceUse": "Idagdag ang doktor sa klinikang ito",
     "previewFacility": "Klinika o ospital",
     "facilityLoading": "Nilo-load ang mga klinika at ospital…",
-    "googleMapsNotListed": "Wala sa listahan? I-paste ang link sa Google Maps"
+    "googleMapsNotListed": "Wala sa listahan? I-paste ang link sa Google Maps",
+    "facilityLoadError": "Hindi ma-load ang aming mga klinika at ospital. Maaari ka pa ring mag-paste ng link ng Google Maps.",
+    "facilityRetry": "Subukang muli"
   },
   "searchBar": {
     "allSpecialties": "Lahat ng Espesyalidad",

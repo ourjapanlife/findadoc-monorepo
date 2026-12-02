@@ -330,7 +330,9 @@
     "existingPlaceUse": "이 의원에 의사 추가",
     "previewFacility": "병원 또는 의원",
     "facilityLoading": "병원과 의원을 불러오는 중…",
-    "googleMapsNotListed": "목록에 없나요? Google 지도 링크 붙여 넣기"
+    "googleMapsNotListed": "목록에 없나요? Google 지도 링크 붙여 넣기",
+    "facilityLoadError": "병원과 의원 목록을 불러오지 못했습니다. Google 지도 링크는 붙여 넣을 수 있습니다.",
+    "facilityRetry": "다시 시도"
   },
   "searchBar": {
     "allSpecialties": "모든 진료 과목",

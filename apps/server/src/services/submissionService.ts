@@ -116,7 +116,7 @@ function resolveSubmissionStatusFilter(
 }
 
 function buildSubmissionUpdatePatch(
-    current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date' | 'kind'>,
+    current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date' | 'kind' | 'hps_id'>,
     fieldsToUpdate: Partial<gqlTypes.UpdateSubmissionInput>
 ): Record<string, unknown> {
     const nextStatus = resolveSubmissionStatusFilter(fieldsToUpdate, () => {
@@ -148,7 +148,10 @@ function buildSubmissionUpdatePatch(
         patch.healthcare_professionals_partial = asJsonb(fieldsToUpdate.healthcareProfessionals ?? [])
         // On an open listing the professional's first linked facility is the one approval uses.
         // The moderator can keep the facility the submitter picked, choose another, or unlink it.
-        if (current.kind === SUBMISSION_KIND.LISTING && current.status !== SUBMISSION_STATUS.APPROVED) {
+        // Once approval created the professional (hps_id), the facility stays: a reopened listing
+        // that changed it would report one facility while the professional is linked to another.
+        if (current.kind === SUBMISSION_KIND.LISTING && current.status !== SUBMISSION_STATUS.APPROVED
+            && current.hps_id === null) {
             patch.facilities_id = fieldsToUpdate.healthcareProfessionals?.[0]?.facilityIds?.[0] ?? null
         }
     }

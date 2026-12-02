@@ -242,7 +242,9 @@
     "existingPlaceUse": "Thêm bác sĩ vào phòng khám này",
     "previewFacility": "Phòng khám hoặc bệnh viện",
     "facilityLoading": "Đang tải phòng khám và bệnh viện…",
-    "googleMapsNotListed": "Không có trong danh sách? Dán liên kết Google Maps"
+    "googleMapsNotListed": "Không có trong danh sách? Dán liên kết Google Maps",
+    "facilityLoadError": "Không thể tải danh sách phòng khám và bệnh viện. Bạn vẫn có thể dán liên kết Google Maps.",
+    "facilityRetry": "Thử lại"
   },
   "searchBar": {
     "allSpecialties": "Tất cả chuyên khoa",

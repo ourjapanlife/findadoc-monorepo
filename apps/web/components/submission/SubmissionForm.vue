@@ -28,6 +28,7 @@
                     <SubmissionFacilityPicker
                         v-model:selected="selectedFacility"
                         :invalid="hasVisibleError('facility')"
+                        error-id="submit-facility-error"
                     />
                     <div v-if="!selectedFacility">
                         <label
@@ -640,6 +641,9 @@ function scheduleMapsPlace(value: string) {
     }
 
     mapsPlace.value = parsed
+    // A new link: the old link's match must not stay selectable while this one is checked.
+    existingFacilityRequest++
+    existingFacility.value = null
     const canLookUp = Boolean(parsed.name || parsed.placeId || validations.isResolvableShortMapsUrl(trimmed))
       && mapsPlaceLookups < PLACE_LOOKUP_LIMIT
     mapsPlaceLoading.value = canLookUp

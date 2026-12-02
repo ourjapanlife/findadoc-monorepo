@@ -9,6 +9,8 @@ import type { SearchDirectory } from '~/utils/searchDirectoryQuery'
 import SubmissionFacilityPicker from '~/components/submission/SubmissionFacilityPicker.vue'
 
 const directoryData = ref<SearchDirectory | undefined>(undefined)
+const directoryError = ref(false)
+const refetch = vi.fn()
 const fetchSpy = vi.fn()
 
 const directoryEnabled = vi.fn<(enabled: boolean) => void>()
@@ -18,7 +20,7 @@ vi.mock('~/composables/useSearchDirectoryQuery', async () => {
     return {
         useSearchDirectoryQuery: (options: { enabled: Ref<boolean> }) => {
             watchEffect(() => directoryEnabled(toValue(options.enabled)))
-            return { data: directoryData, isError: ref(false) }
+            return { data: directoryData, isError: directoryError, refetch }
         }
     }
 })
@@ -50,10 +52,11 @@ const sakuraMatch: ExistingFacilityMatch = {
 }
 
 /** Mounts the picker with its v-model wired back into its props, like a parent would. */
-function mountPicker(selected: ExistingFacilityMatch | null = null) {
+function mountPicker(selected: ExistingFacilityMatch | null = null, extraProps: Record<string, unknown> = {}) {
     const wrapper: VueWrapper = mount(SubmissionFacilityPicker, {
         props: {
             selected,
+            ...extraProps,
             'onUpdate:selected': (value: ExistingFacilityMatch | null) => wrapper.setProps({ selected: value })
         },
         global: { plugins: [i18n] }
@@ -72,6 +75,8 @@ describe('SubmissionFacilityPicker', () => {
         vi.stubGlobal('fetch', fetchSpy)
         fetchSpy.mockReset()
         directoryEnabled.mockReset()
+        refetch.mockReset()
+        directoryError.value = false
         directoryData.value = { facilities: [sakuraClinic], professionals: [] }
     })
 
@@ -125,6 +130,26 @@ describe('SubmissionFacilityPicker', () => {
         await typeSearch(wrapper, 'Sakura')
 
         expect(wrapper.find('[data-testid="submit-facility-loading"]').exists()).toBe(true)
+    })
+
+    it('says the list failed to load, not that the clinic is missing, and retries', async () => {
+        directoryData.value = undefined
+        directoryError.value = true
+        const wrapper = mountPicker()
+
+        await typeSearch(wrapper, 'Sakura')
+
+        expect(wrapper.find('[data-testid="submit-facility-no-match"]').exists()).toBe(false)
+        await wrapper.get('[data-testid="submit-facility-retry"]').trigger('click')
+        expect(refetch).toHaveBeenCalledOnce()
+    })
+
+    it('points the invalid search field at the form error', () => {
+        const input = mountPicker(null, { invalid: true, errorId: 'submit-facility-error' })
+            .get('[data-testid="submit-input-facility"]')
+
+        expect(input.attributes('aria-invalid')).toBe('true')
+        expect(input.attributes('aria-describedby')).toBe('submit-facility-hint submit-facility-error')
     })
 
     it('lets the visitor change a picked facility', async () => {

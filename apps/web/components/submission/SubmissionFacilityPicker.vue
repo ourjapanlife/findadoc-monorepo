@@ -49,7 +49,7 @@
                 autocomplete="off"
                 maxlength="100"
                 :placeholder="t('submitPage.facilityName')"
-                aria-describedby="submit-facility-hint"
+                :aria-describedby="invalid && errorId ? `submit-facility-hint ${errorId}` : 'submit-facility-hint'"
                 :aria-invalid="invalid ? 'true' : undefined"
             >
             <p
@@ -83,6 +83,21 @@
                     </button>
                 </li>
             </ul>
+            <div
+                v-else-if="isSearching && directoryFailed"
+                data-testid="submit-facility-load-error"
+                class="field-hint flex flex-wrap items-center gap-2"
+            >
+                <span>{{ t('submitPage.facilityLoadError') }}</span>
+                <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    data-testid="submit-facility-retry"
+                    @click="retryDirectory"
+                >
+                    {{ t('submitPage.facilityRetry') }}
+                </button>
+            </div>
             <p
                 v-else-if="isSearching && directoryLoading"
                 data-testid="submit-facility-loading"
@@ -123,6 +138,8 @@ import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
  */
 defineProps<{
     invalid?: boolean
+    /** The id of the parent's error message, so the input's description includes it while invalid. */
+    errorId?: string
 }>()
 
 const selected = defineModel<ExistingFacilityMatch | null>('selected', { required: true })
@@ -152,13 +169,20 @@ onUnmounted(() => {
 const isSearching = computed(() =>
     normalizeFacilitySearchText(debouncedText.value).length >= DIRECTORY_FACILITY_SEARCH_MIN_LENGTH)
 const directoryLoading = computed(() => directory.data.value === undefined && !directory.isError.value)
+// Only a directory that never loaded is an error. "Not listed" needs a list to look in.
+const directoryFailed = computed(() => directory.data.value === undefined && directory.isError.value)
 const suggestions = computed(() => matchDirectoryFacilities(directory.data.value?.facilities ?? [], debouncedText.value)
     .map(existingFacilityFromDirectory))
 const suggestionsAnnouncement = computed(() => {
     if (!isSearching.value) return ''
     if (suggestions.value.length) return t('submitPage.facilitySuggestionsCount', { n: suggestions.value.length })
+    if (directoryFailed.value) return t('submitPage.facilityLoadError')
     return directoryLoading.value ? t('submitPage.facilityLoading') : t('submitPage.facilityNoMatch')
 })
+
+function retryDirectory() {
+    void directory.refetch()
+}
 
 function facilityLabel(facility: ExistingFacilityMatch): string {
     const japanese = isJapaneseLocale(locale.value)

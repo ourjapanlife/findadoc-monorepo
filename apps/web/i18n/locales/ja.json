@@ -242,7 +242,9 @@
     "existingPlaceUse": "この医療機関に医師を追加する",
     "previewFacility": "医療機関",
     "facilityLoading": "医療機関を読み込んでいます…",
-    "googleMapsNotListed": "見つからない場合はGoogleマップのリンクを貼り付け"
+    "googleMapsNotListed": "見つからない場合はGoogleマップのリンクを貼り付け",
+    "facilityLoadError": "医療機関の一覧を読み込めませんでした。Googleマップのリンクを貼り付けることもできます。",
+    "facilityRetry": "再試行"
   },
   "searchBar": {
     "allSpecialties": "すべての専門分野",

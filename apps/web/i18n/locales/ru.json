@@ -242,7 +242,9 @@
     "existingPlaceUse": "Добавить врача в эту клинику",
     "previewFacility": "Клиника или больница",
     "facilityLoading": "Загружаем клиники и больницы…",
-    "googleMapsNotListed": "Нет в списке? Вставьте ссылку Google Maps"
+    "googleMapsNotListed": "Нет в списке? Вставьте ссылку Google Maps",
+    "facilityLoadError": "Не удалось загрузить клиники и больницы. Вы всё ещё можете вставить ссылку Google Maps.",
+    "facilityRetry": "Повторить"
   },
   "searchBar": {
     "allSpecialties": "Все специальности",

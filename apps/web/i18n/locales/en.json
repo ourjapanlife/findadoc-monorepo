@@ -330,7 +330,9 @@
     "existingPlaceUse": "Add the doctor at this clinic",
     "previewFacility": "Clinic or hospital",
     "facilityLoading": "Loading clinics and hospitals…",
-    "googleMapsNotListed": "Not listed? Paste its Google Maps link"
+    "googleMapsNotListed": "Not listed? Paste its Google Maps link",
+    "facilityLoadError": "Could not load our clinics and hospitals. You can still paste a Google Maps link.",
+    "facilityRetry": "Try again"
   },
   "searchBar": {
     "allSpecialties": "All Specialties",

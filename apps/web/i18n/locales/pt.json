@@ -242,7 +242,9 @@
     "existingPlaceUse": "Adicionar o médico a esta clínica",
     "previewFacility": "Clínica ou hospital",
     "facilityLoading": "Carregando clínicas e hospitais…",
-    "googleMapsNotListed": "Não encontrou? Cole o link do Google Maps"
+    "googleMapsNotListed": "Não encontrou? Cole o link do Google Maps",
+    "facilityLoadError": "Não foi possível carregar nossas clínicas e hospitais. Você ainda pode colar um link do Google Maps.",
+    "facilityRetry": "Tentar novamente"
   },
   "searchBar": {
     "allSpecialties": "Todas as especialidades",

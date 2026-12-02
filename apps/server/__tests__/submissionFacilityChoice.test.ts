@@ -5,7 +5,7 @@ import type { CreateSubmissionInput, Submission } from '@findadoc/graphql'
 import { ErrorCode, type Error } from '../src/result.js'
 import { generateRandomCreateSubmissionInput } from '../src/fakeData/fakeSubmissions.js'
 import { generateRandomCreateHealthcareProfessionalInput } from '../src/fakeData/fakeHealthcareProfessionals.js'
-import { validateCreateSubmissionInputs } from '../src/validation/validateSubmissions.js'
+import { validateCreateSubmissionInputs, validateUpdateSubmissionInput } from '../src/validation/validateSubmissions.js'
 import { gqlApiUrl, sharedFacilityIds } from './testSetup.test.js'
 
 const createSubmissionMutation = `mutation test_createSubmissionFacility($input: CreateSubmissionInput!) {
@@ -106,6 +106,26 @@ describe('approveSubmission with a directory facility', () => {
         expect(professionalsAfter.length).toBe(professionalsBefore.length + 1)
     })
 
+    test('keeps the facility of a reopened listing whose professional approval already created', async () => {
+        const listed = await request(gqlApiUrl).post('')
+            .send({ query: 'query { facilities(filters: { limit: 2 }) { id } }' })
+        const [firstFacilityId, otherFacilityId] = (listed.body.data.facilities as { id: string }[]).map(row => row.id)
+        const created = await createSubmission(submissionWithoutMapsUrl({ facilityId: firstFacilityId }))
+        const submissionId = (created.body.data.createSubmission as Submission).id
+        const update = (input: Record<string, unknown>) => request(gqlApiUrl).post('')
+            .send({ query: updateSubmissionMutation, variables: { id: submissionId, input } })
+
+        const professional = generateRandomCreateHealthcareProfessionalInput()
+        await update({ healthcareProfessionals: [{ ...professional, facilityIds: [firstFacilityId] }] })
+        expect((await update({ isApproved: true })).body.errors).toBeUndefined()
+        expect((await update({ isUnderReview: true })).body.errors).toBeUndefined()
+
+        const moved = await update({ healthcareProfessionals: [{ ...professional, facilityIds: [otherFacilityId] }] })
+
+        expect(moved.body.errors).toBeUndefined()
+        expect(moved.body.data.updateSubmission.facilityId).toBe(firstFacilityId)
+    })
+
     test('lets a moderator unlink the facility the submitter picked', async () => {
         const created = await createSubmission(submissionWithoutMapsUrl({ facilityId: sharedFacilityIds[0] }))
         const submissionId = (created.body.data.createSubmission as Submission).id
@@ -129,6 +149,20 @@ describe('validateCreateSubmissionInputs facility fields', () => {
             field: 'facilityId',
             errorCode: ErrorCode.INVALID_ID
         }))
+    })
+
+    test('answers MAX_LIMIT, not INVALID_ID, for more than 100 linked facilities', () => {
+        const professional = {
+            ...generateRandomCreateHealthcareProfessionalInput(),
+            facilityIds: Array.from({ length: 101 }, () => faker.string.uuid())
+        }
+        const result = validateUpdateSubmissionInput({ healthcareProfessionals: [professional] })
+
+        expect(result.errors).toContainEqual(expect.objectContaining({
+            field: 'healthcareProfessionals[0].facilityIds',
+            errorCode: ErrorCode.MAX_LIMIT
+        }))
+        expect(result.errors?.some(error => error.errorCode === ErrorCode.INVALID_ID)).toBe(false)
     })
 
     test('accepts a Maps link alone, as before', () => {
