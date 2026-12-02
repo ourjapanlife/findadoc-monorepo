@@ -120,18 +120,20 @@ function blockedRequestLabel(request: Request): string {
     return `${request.method()} ${operation ? `${operation[1]} ${operation[2]}` : new URL(request.url()).pathname}`
 }
 
+// Requests blocked during the current test, from its own context and any it opened.
+let blockedThisTest: string[] = []
+
 /**
- * Aborts every request from this context to the production API and records it. The specs
- * sign in as a real Auth0 moderator, so a server under test that points at production
- * would rename real facilities. Call it on any context a spec opens with `browser.newContext`.
+ * Aborts every request from this context to the production API and records it for the
+ * current test's guard. The specs sign in as a real Auth0 moderator, so a server under test
+ * that points at production would rename real facilities. Call it on any context a spec
+ * opens with `browser.newContext`.
  */
-export async function blockProductionApi(context: BrowserContext): Promise<string[]> {
-    const blocked: string[] = []
+export async function blockProductionApi(context: BrowserContext): Promise<void> {
     await context.route(url => url.hostname === PRODUCTION_API_HOST, async route => {
-        blocked.push(blockedRequestLabel(route.request()))
+        blockedThisTest.push(blockedRequestLabel(route.request()))
         await route.abort('blockedbyclient')
     })
-    return blocked
 }
 
 /**
@@ -142,10 +144,11 @@ export async function blockProductionApi(context: BrowserContext): Promise<strin
  */
 export const test = base.extend<{ productionApiGuard: undefined }>({
     productionApiGuard: [async ({ context }, use) => {
-        const blocked = await blockProductionApi(context)
+        blockedThisTest = []
+        await blockProductionApi(context)
         await use(undefined)
         expect(
-            blocked,
+            blockedThisTest,
             `The page called ${PRODUCTION_API_HOST}. Start the web server with NUXT_USE_LOCAL_API=true.`
         ).toEqual([])
     }, { auto: true }]

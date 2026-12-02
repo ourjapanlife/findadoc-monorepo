@@ -9,6 +9,17 @@ import {
 } from '@/utils/graphqlEndpoint'
 
 describe('graphqlEndpoint', () => {
+    // The Nuxt test environment runs the endpoint plugin. Pin both flags off so a runner with
+    // NUXT_IS_TESTING_MODE or NUXT_USE_LOCAL_API set does not change the defaults below.
+    beforeEach(() => {
+        configureGraphqlEndpoint({ useLocalApi: '', isTestingMode: '' })
+    })
+
+    afterEach(() => {
+        configureGraphqlEndpoint(null)
+        vi.unstubAllEnvs()
+    })
+
     it('uses production when the local-api flag is unset, empty, or a quoted empty string', () => {
         expect(graphqlEndpoint(undefined)).to.equal(PRODUCTION_GRAPHQL_URL)
         expect(graphqlEndpoint(null)).to.equal(PRODUCTION_GRAPHQL_URL)
@@ -27,23 +38,18 @@ describe('graphqlEndpoint', () => {
     })
 
     it('reads NUXT_USE_LOCAL_API from the environment when no runtime config is set, as at generate time', () => {
-        const previous = process.env.NUXT_USE_LOCAL_API
+        // Generate time has no plugin, so clear the runtime config the test environment set.
+        configureGraphqlEndpoint(null)
+        vi.stubEnv('NUXT_USE_LOCAL_API', undefined)
+        vi.stubEnv('NUXT_IS_TESTING_MODE', undefined)
+        expect(graphqlEndpoint()).to.equal(PRODUCTION_GRAPHQL_URL)
 
-        try {
-            // The Nuxt test environment runs the endpoint plugin; generate time has no plugin.
-            configureGraphqlEndpoint(null)
-            delete process.env.NUXT_USE_LOCAL_API
-            expect(graphqlEndpoint()).to.equal(PRODUCTION_GRAPHQL_URL)
+        vi.stubEnv('NUXT_USE_LOCAL_API', 'true')
+        expect(graphqlEndpoint()).to.equal(LOCAL_GRAPHQL_URL)
 
-            process.env.NUXT_USE_LOCAL_API = 'true'
-            expect(graphqlEndpoint()).to.equal(LOCAL_GRAPHQL_URL)
-        } finally {
-            if (previous === undefined) {
-                delete process.env.NUXT_USE_LOCAL_API
-            } else {
-                process.env.NUXT_USE_LOCAL_API = previous
-            }
-        }
+        vi.stubEnv('NUXT_USE_LOCAL_API', undefined)
+        vi.stubEnv('NUXT_IS_TESTING_MODE', 'true')
+        expect(graphqlEndpoint()).to.equal(LOCAL_GRAPHQL_URL)
     })
 })
 
