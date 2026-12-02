@@ -1,6 +1,7 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
 import {
+    clientGraphqlEndpoint,
     graphqlEndpoint,
     LOCAL_GRAPHQL_URL,
     PRODUCTION_GRAPHQL_URL
@@ -40,5 +41,17 @@ describe('graphqlEndpoint', () => {
                 process.env.NUXT_USE_LOCAL_API = previous
             }
         }
+    })
+})
+
+describe('clientGraphqlEndpoint', () => {
+    it('uses the local server in testing mode even when NUXT_USE_LOCAL_API is unset', () => {
+        expect(clientGraphqlEndpoint({ useLocalApi: undefined, isTestingMode: 'true' })).to.equal(LOCAL_GRAPHQL_URL)
+        expect(clientGraphqlEndpoint({ useLocalApi: 'false', isTestingMode: true })).to.equal(LOCAL_GRAPHQL_URL)
+    })
+
+    it('follows NUXT_USE_LOCAL_API outside testing mode', () => {
+        expect(clientGraphqlEndpoint({ useLocalApi: 'true', isTestingMode: undefined })).to.equal(LOCAL_GRAPHQL_URL)
+        expect(clientGraphqlEndpoint({ useLocalApi: undefined, isTestingMode: '' })).to.equal(PRODUCTION_GRAPHQL_URL)
     })
 })

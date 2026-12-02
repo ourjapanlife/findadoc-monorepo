@@ -1,5 +1,6 @@
 /* eslint-disable camelcase -- Google consent mode field names (ad_storage, ad_user_data). */
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './fixtures'
 
 /**
  * No request reaches Google before the visitor accepts, Accept switches the tag

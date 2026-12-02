@@ -24,3 +24,16 @@ export function graphqlEndpoint(
 ): string {
     return flagIsOn(useLocalApi) ? LOCAL_GRAPHQL_URL : PRODUCTION_GRAPHQL_URL
 }
+
+/**
+ * The origin the browser client sends reads and writes to. Testing mode takes the bearer
+ * token from the `auth_token` cookie that Playwright sets for the Auth0 test user, and that
+ * user is a moderator. A testing-mode server without `NUXT_USE_LOCAL_API` sent the moderation
+ * specs' edits to production, so testing mode always uses the local API.
+ */
+export function clientGraphqlEndpoint(options: {
+    useLocalApi: string | boolean | undefined | null
+    isTestingMode: string | boolean | undefined | null
+}): string {
+    return graphqlEndpoint(flagIsOn(options.useLocalApi) || flagIsOn(options.isTestingMode))
+}

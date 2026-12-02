@@ -1,5 +1,6 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
-import { test, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './fixtures'
 
 test.describe('Direct entry to dynamic routes', () => {
     test('loads a profile URL on first request', async ({ page }) => {

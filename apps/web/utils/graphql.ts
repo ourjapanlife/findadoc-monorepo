@@ -3,7 +3,7 @@ import { print, type DocumentNode } from 'graphql'
 import { useRuntimeConfig } from '#imports'
 import { ErrorCode, type ServerError, type ServerResponse } from '~/typedefs/serverResponse'
 import { serverErrorsFromGraphQL } from '~/utils/formErrorMessage'
-import { graphqlEndpoint } from './graphqlEndpoint'
+import { clientGraphqlEndpoint } from './graphqlEndpoint'
 
 // eslint-disable-next-line
 export let gqlClient: GraphQLClient
@@ -11,7 +11,11 @@ export let gqlClient: GraphQLClient
 let gqlClientBaseUrl: string | null = null
 
 export const initializeGqlClient = () => {
-    const apiURL = graphqlEndpoint(useRuntimeConfig().public.NUXT_USE_LOCAL_API as string | undefined)
+    const config = useRuntimeConfig().public
+    const apiURL = clientGraphqlEndpoint({
+        useLocalApi: config.NUXT_USE_LOCAL_API as string | undefined,
+        isTestingMode: config.isTestingMode as string | undefined
+    })
 
     if (gqlClient && gqlClientBaseUrl === apiURL) {
         return

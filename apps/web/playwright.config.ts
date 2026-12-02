@@ -69,7 +69,7 @@ export default defineConfig({
     testDir: './tests/e2e',
     fullyParallel: true,
     webServer: {
-        command: 'yarn dev:e2e',
+        command: 'pnpm dev:e2e',
         url: 'http://localhost:4242',
         reuseExistingServer: true,
         timeout: 120000

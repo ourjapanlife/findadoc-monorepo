@@ -1,5 +1,6 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
-import { test, expect, type Page, type Route } from '@playwright/test'
+import { expect, type Page, type Route } from '@playwright/test'
+import { test } from './fixtures'
 import { SEARCH_DIRECTORY_SNAPSHOT_PATH, SEARCH_DIRECTORY_SNAPSHOT_VERSION } from '../../utils/searchDirectorySnapshot'
 import { graphqlOperation } from './graphqlRequest'
 
@@ -90,7 +91,7 @@ const facilities = [
 ]
 
 function isApiRequest(url: URL): boolean {
-    return (url.hostname === '127.0.0.1' && url.port === '4000') || url.hostname === 'api.findadoc.jp'
+    return (url.hostname === '127.0.0.1' && url.port === '4000')
 }
 
 /**

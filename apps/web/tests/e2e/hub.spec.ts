@@ -1,6 +1,7 @@
 import { cityHubPath, prefectureHubPath } from '../../utils/hubPath'
 import { facilitySelection } from '../../utils/graphqlSelection'
-import { test, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './fixtures'
 import { jsonLdBlocks } from './jsonLd'
 import { assertLocalApiOk, requireLocalRows, skipIfLocalApiIsDown } from './localApi'
 

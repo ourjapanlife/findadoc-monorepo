@@ -1,6 +1,6 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
-import { test, expect, type Page } from '@playwright/test'
-import { moderationSuccessToastPattern } from './fixtures'
+import { expect, type Page } from '@playwright/test'
+import { moderationSuccessToastPattern, test } from './fixtures'
 import { submissionStatusChip } from './moderationFilters'
 
 async function switchModerationFormToEdit(page: Page) {
