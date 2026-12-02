@@ -128,7 +128,9 @@ test.describe('Moderation facility and healthcare professional happy paths', () 
         await page.getByTestId('mod-professional-name-japanese-firstName').locator('input').fill('')
         await page.getByTestId('mod-edit-facility-hp-topbar-update').click()
 
-        await expect(page.getByText(enUS.serverErrorMessages.professionalNamesRequired)).toBeVisible()
+        // The toast's live region repeats the message inside a longer hidden span, so match the exact text.
+        await expect(page.getByText(enUS.serverErrorMessages.professionalNamesRequired, { exact: true }))
+            .toBeVisible()
     })
 
     test('healthcare professional edit: update-and-exit returns to moderation dashboard', async ({ page }) => {
