@@ -392,6 +392,49 @@ export const INVALID_TOKEN_RESPONSE = {
  * A header that does not verify (malformed, expired, wrong issuer) is the client's fault,
  * so it gets 401 UNAUTHENTICATED instead of reaching the context builder with no user (#123).
  */
+/** Body for a request whose token could not be checked because the signing keys could not be loaded. */
+export const KEY_SERVICE_UNAVAILABLE_RESPONSE = {
+    errors: [{ message: 'Sign-in could not be checked. Try again.', extensions: { code: 'SERVICE_UNAVAILABLE' } }]
+} as const
+
+/**
+ * The Auth0 signing keys could not be loaded, so the token was never checked. That is our failure,
+ * not the client's, so it must not answer 401 the way a bad token does (#334 follow-up).
+ */
+export class KeyServiceUnavailableError extends Error {
+    readonly code: string
+
+    constructor(code: string) {
+        super('Signing keys unavailable')
+        this.name = 'KeyServiceUnavailableError'
+        this.code = code
+    }
+}
+
+// get-jwks codes that mean the token itself is wrong: no key with its kid, or a domain we do not trust.
+const TOKEN_KEY_ERROR_CODES: ReadonlySet<string> = new Set(['JWK_NOT_FOUND', 'DOMAIN_NOT_ALLOWED'])
+
+function errorCodeOf(error: unknown): string | undefined {
+    const code = error instanceof Error ? (error as { code?: unknown }).code : undefined
+    return typeof code === 'string' ? code : undefined
+}
+
+/**
+ * Loads the public key for a token. A token whose key is not in the set stays a token error (401).
+ * Any other failure (Auth0 unreachable, a bad response) becomes KeyServiceUnavailableError.
+ */
+export async function loadTokenKey(loadKey: () => Promise<string>): Promise<string> {
+    try {
+        return await loadKey()
+    } catch (error) {
+        const code = errorCodeOf(error)
+        if (code !== undefined && TOKEN_KEY_ERROR_CODES.has(code)) {
+            throw error
+        }
+        throw new KeyServiceUnavailableError(code ?? 'KEY_FETCH_FAILED')
+    }
+}
+
 export async function authenticateRequest(request: FastifyRequest, reply: FastifyReply): Promise<void> {
     const authHeader = request.headers.authorization
     if (authHeader === undefined || authHeader === '') {
@@ -408,6 +451,11 @@ export async function authenticateRequest(request: FastifyRequest, reply: Fastif
     try {
         await request.jwtVerify()
     } catch (err) {
+        if (err instanceof KeyServiceUnavailableError) {
+            logger.error('Could not load the signing keys to check a bearer token', errorLogFields(err))
+            await reply.code(503).send(KEY_SERVICE_UNAVAILABLE_RESPONSE)
+            return
+        }
         logger.warn('Rejected an invalid bearer token', errorLogFields(err))
         await reply.code(401).send(INVALID_TOKEN_RESPONSE)
     }
@@ -428,9 +476,11 @@ export async function initializeAuth(fastify: FastifyInstance) {
         secret: async (request: any, token: any) => {
             const { kid, alg } = token.header
 
-            return getJwks.getPublicKey({kid, 
-                domain: 'https://findadoc.jp.auth0.com', 
-                alg})
+            return loadTokenKey(() => getJwks.getPublicKey({
+                kid,
+                domain: 'https://findadoc.jp.auth0.com',
+                alg
+            }))
         },
         // Correcting the 'algorithm' property
         sign: {
