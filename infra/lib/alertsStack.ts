@@ -15,6 +15,7 @@ import type { Construct } from 'constructs'
 export interface AlertsStackProps extends StackProps {
     slackWorkspaceId: string
     slackChannelId: string
+    slackSubmissionsChannelId: string
     database: IDatabaseInstance
 }
 
@@ -27,6 +28,8 @@ export interface AlertsStackProps extends StackProps {
 export class AlertsStack extends Stack {
     // Later stacks (the API and MCP Lambdas) send their alarms here too.
     readonly topic: Topic
+    // The API publishes one message per new submission. Chatbot posts it to the moderators' channel.
+    readonly submissionsTopic: Topic
 
     constructor(scope: Construct, id: string, props: AlertsStackProps) {
         super(scope, id, props)
@@ -43,6 +46,21 @@ export class AlertsStack extends Stack {
             notificationTopics: [this.topic],
             loggingLevel: LoggingLevel.NONE,
             // Read-only: Slack shows alarm details, but nobody can change AWS from the channel.
+            guardrailPolicies: [ManagedPolicy.fromAwsManagedPolicyName('CloudWatchReadOnlyAccess')],
+        })
+
+        this.submissionsTopic = new Topic(this, 'Submissions', {
+            topicName: 'findadoc-submissions',
+            displayName: 'findadoc new submissions',
+        })
+
+        new SlackChannelConfiguration(this, 'SlackSubmissions', {
+            slackChannelConfigurationName: 'findadoc-submissions',
+            slackWorkspaceId: props.slackWorkspaceId,
+            slackChannelId: props.slackSubmissionsChannelId,
+            notificationTopics: [this.submissionsTopic],
+            loggingLevel: LoggingLevel.NONE,
+            // The channel only reads the notice. Chatbot needs a guardrail, so give it the narrowest one.
             guardrailPolicies: [ManagedPolicy.fromAwsManagedPolicyName('CloudWatchReadOnlyAccess')],
         })
 
@@ -87,6 +105,7 @@ export class AlertsStack extends Stack {
         }))
 
         new CfnOutput(this, 'AlarmTopicArn', { value: this.topic.topicArn })
+        new CfnOutput(this, 'SubmissionsTopicArn', { value: this.submissionsTopic.topicArn })
     }
 
     // Posts to Slack when the alarm fires and again when it recovers.
