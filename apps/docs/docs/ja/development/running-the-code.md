@@ -49,12 +49,11 @@ pnpm dev
 | `pnpm dev` | サイト、ローカルAPI、MCPサーバー |
 | `pnpm dev:web` | サイトとローカルAPI（MCPサーバーなし） |
 | `pnpm dev:seeded` | ローカルデータベースをリセット・シードしてから、サイトとAPI |
-| `pnpm dev:api` | サイトのみ（本番API `https://api.findadoc.jp` に接続） |
 | `pnpm dev:server` | ローカルAPIのみ |
 | `pnpm dev:mcp` | STDIOのMCPサーバー |
 | `pnpm dev:mcp:http` | Streamable HTTPのMCPサーバー |
 
-サイトは `http://localhost:3000`、APIは `http://127.0.0.1:4000` で動きます。
+サイトは `http://localhost:3000`、APIは `http://127.0.0.1:4000` で動きます。ローカルのサイトは常にローカルAPIを使います。本番APIは `localhost` と `127.0.0.1` のオリジンを拒否します（`apps/server/src/apiCors.ts`）。
 
 ## ウェブサイト（`apps/web`）
 

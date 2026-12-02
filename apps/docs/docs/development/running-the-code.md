@@ -49,12 +49,11 @@ This starts the website, the GraphQL API against a local database, and the MCP s
 | `pnpm dev` | Site, local API, and MCP server |
 | `pnpm dev:web` | Site and local API, without the MCP server |
 | `pnpm dev:seeded` | Resets and seeds the local database, then the site and API |
-| `pnpm dev:api` | Site only, against the production API at `https://api.findadoc.jp` |
 | `pnpm dev:server` | Local API only |
 | `pnpm dev:mcp` | MCP server over STDIO |
 | `pnpm dev:mcp:http` | MCP server over Streamable HTTP |
 
-The site runs at `http://localhost:3000`. The API runs at `http://127.0.0.1:4000`.
+The site runs at `http://localhost:3000`. The API runs at `http://127.0.0.1:4000`. A local site always uses the local API: the production API refuses `localhost` and `127.0.0.1` origins (`apps/server/src/apiCors.ts`).
 
 ## Website (`apps/web`)
 

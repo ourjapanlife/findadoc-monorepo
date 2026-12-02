@@ -44,7 +44,6 @@ pnpm dev                 # site, local GraphQL API (local database), and MCP
 pnpm dev:web             # same, without the MCP process
 pnpm dev:server          # local GraphQL API only
 pnpm dev:seeded          # reset and seed the local database, then the site against that API
-pnpm dev:api             # site against https://api.findadoc.jp
 pnpm db:start            # local Postgres in Docker on 127.0.0.1:54322 (db:reset starts it too)
 pnpm db:stop             # stop it; the data volume stays
 pnpm check:db            # confirm the local database answers

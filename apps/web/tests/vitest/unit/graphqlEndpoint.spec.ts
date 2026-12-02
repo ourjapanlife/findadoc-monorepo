@@ -2,6 +2,7 @@
 import { expect } from 'chai'
 import {
     clientGraphqlEndpoint,
+    configureGraphqlEndpoint,
     graphqlEndpoint,
     LOCAL_GRAPHQL_URL,
     PRODUCTION_GRAPHQL_URL
@@ -25,10 +26,12 @@ describe('graphqlEndpoint', () => {
         expect(graphqlEndpoint(true)).to.equal(LOCAL_GRAPHQL_URL)
     })
 
-    it('reads NUXT_USE_LOCAL_API from the environment when no flag is passed', () => {
+    it('reads NUXT_USE_LOCAL_API from the environment when no runtime config is set, as at generate time', () => {
         const previous = process.env.NUXT_USE_LOCAL_API
 
         try {
+            // The Nuxt test environment runs the endpoint plugin; generate time has no plugin.
+            configureGraphqlEndpoint(null)
             delete process.env.NUXT_USE_LOCAL_API
             expect(graphqlEndpoint()).to.equal(PRODUCTION_GRAPHQL_URL)
 
@@ -53,5 +56,26 @@ describe('clientGraphqlEndpoint', () => {
     it('follows NUXT_USE_LOCAL_API outside testing mode', () => {
         expect(clientGraphqlEndpoint({ useLocalApi: 'true', isTestingMode: undefined })).to.equal(LOCAL_GRAPHQL_URL)
         expect(clientGraphqlEndpoint({ useLocalApi: undefined, isTestingMode: '' })).to.equal(PRODUCTION_GRAPHQL_URL)
+    })
+})
+
+describe('graphqlEndpoint with runtime config', () => {
+    afterEach(() => {
+        configureGraphqlEndpoint(null)
+    })
+
+    it('uses the configured flags when no flag is passed, as in the browser', () => {
+        configureGraphqlEndpoint({ useLocalApi: 'true', isTestingMode: undefined })
+        expect(graphqlEndpoint()).to.equal(LOCAL_GRAPHQL_URL)
+    })
+
+    it('uses the local server for a configured testing mode without NUXT_USE_LOCAL_API', () => {
+        configureGraphqlEndpoint({ useLocalApi: undefined, isTestingMode: 'true' })
+        expect(graphqlEndpoint()).to.equal(LOCAL_GRAPHQL_URL)
+    })
+
+    it('uses production when the runtime config turns neither flag on', () => {
+        configureGraphqlEndpoint({ useLocalApi: '', isTestingMode: '' })
+        expect(graphqlEndpoint()).to.equal(PRODUCTION_GRAPHQL_URL)
     })
 })
