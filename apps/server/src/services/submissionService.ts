@@ -712,10 +712,13 @@ export const updateSubmission = async (
 
         const gqlSubmission = await db.transaction().execute(async transaction => {
             // Load the current submission state
+            // FOR UPDATE, like approval: the facility rule reads hps_id, so an approval and reopen
+            // that land between this read and the write below must wait instead of being missed.
             const currentSubmission = await transaction
                 .selectFrom('submissions')
                 .selectAll()
                 .where('id', '=', submissionId)
+                .forUpdate()
                 .executeTakeFirst()
 
             if (!currentSubmission) {

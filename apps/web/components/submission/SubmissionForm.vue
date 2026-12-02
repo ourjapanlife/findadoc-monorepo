@@ -341,7 +341,7 @@
                 data-testid="submit-submitbutton"
                 :aria-busy="isSubmitting"
                 class="btn btn-primary w-full"
-                :disabled="isSubmitting || Boolean(existingFacility)"
+                :disabled="isSubmitting || Boolean(existingFacility) || existingFacilityPending"
                 :aria-describedby="existingFacility ? 'submit-existing-place' : undefined"
             >
                 <ButtonSpinner v-if="isSubmitting" />
@@ -416,6 +416,8 @@ const placeAddress = computed(() => mapsPlace.value?.address ?? null)
 const placeCategory = computed(() => mapsPlace.value?.category ?? null)
 const existingFacility = ref<ExistingFacilityMatch | null>(null)
 let existingFacilityRequest = 0
+/** True while a Maps link waits for its existing-clinic check, so a listed clinic cannot be submitted as new. */
+const existingFacilityPending = ref(false)
 const submittedName = computed(() => [firstName.value, lastName.value].map(part => part.trim()).filter(Boolean).join(' '))
 const submittedLanguageLabels = computed(() =>
     [Locale.JaJp, ...extraLanguages.value].map(code => languageLabel(code)).join(', '))
@@ -498,7 +500,8 @@ const validateFields = () => {
 }
 
 async function submitNewSubmission() {
-    if (isSubmitting.value || (existingFacility.value && !selectedFacility.value)) return
+    if (isSubmitting.value || existingFacilityPending.value
+      || (existingFacility.value && !selectedFacility.value)) return
 
     const isValid = validateFields()
     if (!isValid) {
@@ -604,6 +607,7 @@ async function lookupExistingFacility(url: string | null) {
     const request = ++existingFacilityRequest
     if (!url || !validations.validateGoogleMapsUrlInput(url)) {
         existingFacility.value = null
+        existingFacilityPending.value = false
         return
     }
 
@@ -613,8 +617,11 @@ async function lookupExistingFacility(url: string | null) {
         existingFacility.value = match
     } catch (error) {
         if (request !== existingFacilityRequest) return
+        // A failed check must not block the form for good. The moderator still sees a match.
         console.error('Checking for an existing clinic failed', error)
         existingFacility.value = null
+    } finally {
+        if (request === existingFacilityRequest) existingFacilityPending.value = false
     }
 }
 
@@ -637,6 +644,11 @@ function scheduleMapsPlace(value: string) {
     const lookupKey = placeLookupKey(trimmed)
     if (lookupKey === lastLookupKey && mapsPlace.value) {
         mapsPlaceLoading.value = false
+        // Back to a link already read: a link typed in between cleared its match, so check it again.
+        if (!existingFacility.value) {
+            existingFacilityPending.value = true
+            void lookupExistingFacility(trimmed)
+        }
         return
     }
 
@@ -644,6 +656,7 @@ function scheduleMapsPlace(value: string) {
     // A new link: the old link's match must not stay selectable while this one is checked.
     existingFacilityRequest++
     existingFacility.value = null
+    existingFacilityPending.value = true
     const canLookUp = Boolean(parsed.name || parsed.placeId || validations.isResolvableShortMapsUrl(trimmed))
       && mapsPlaceLookups < PLACE_LOOKUP_LIMIT
     mapsPlaceLoading.value = canLookUp
