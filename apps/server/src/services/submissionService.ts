@@ -604,7 +604,6 @@ export const createSubmission = async (
 
         const mapsUrl = await canonicalMapsFields(submissionInput.googleMapsUrl)
         const facilityId = submissionInput.facilityId ?? null
-        const facilityName = submissionInput.facilityName?.trim() ? submissionInput.facilityName.trim() : null
 
         const gqlSubmission = await db.transaction().execute(async transaction => {
             // A picked facility must still be in the directory. FOR SHARE keeps it from being archived meanwhile.
@@ -625,7 +624,6 @@ export const createSubmission = async (
                     healthcare_professionals_partial: null,
                     hps_id: null,
                     facilities_id: facilityId,
-                    facility_name: facilityName,
                     notes: submissionInput.notes ?? null,
                     created_date: createdDate,
                     updated_date: createdDate,

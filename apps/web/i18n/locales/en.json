@@ -320,15 +320,17 @@
     "optional": "optional",
     "otherNotes": "Other notes",
     "facilityHeading": "Where does this doctor work?",
-    "facilityHint": "Search our clinics and hospitals. If it is not listed, keep the name you typed and add a Google Maps link if you have one.",
+    "facilityHint": "Search our clinics and hospitals. If it is not listed, paste its Google Maps link instead.",
     "facilityName": "Clinic or hospital name",
     "facilityChange": "Change",
     "facilitySuggestions": "Clinics and hospitals in Find a Doc",
     "facilitySuggestionsCount": "{n} matching clinics or hospitals",
-    "facilityNoMatch": "Not in Find a Doc yet. We will use the name you typed.",
-    "facilityValidation": "Choose a clinic or hospital, type its name, or add a Google Maps link",
+    "facilityNoMatch": "Not in Find a Doc yet. Paste its Google Maps link below.",
+    "facilityValidation": "Choose a clinic or hospital, or add its Google Maps link",
     "existingPlaceUse": "Add the doctor at this clinic",
-    "previewFacility": "Clinic or hospital"
+    "previewFacility": "Clinic or hospital",
+    "facilityLoading": "Loading clinics and hospitals…",
+    "googleMapsNotListed": "Not listed? Paste its Google Maps link"
   },
   "searchBar": {
     "allSpecialties": "All Specialties",
@@ -804,8 +806,7 @@
     "successMessageUpdated": "Submission updated successfully",
     "successMessageApproved": "Submission approved successfully",
     "linkedRecordsFailed": "The linked clinic or professional could not be loaded. Approving now would add it as new. Try again.",
-    "retryLinkedRecords": "Try again",
-    "submittedFacilityName": "Facility name from the submitter:"
+    "retryLinkedRecords": "Try again"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Spoken languages",

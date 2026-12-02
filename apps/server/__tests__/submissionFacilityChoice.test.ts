@@ -13,7 +13,6 @@ const createSubmissionMutation = `mutation test_createSubmissionFacility($input:
         id
         googleMapsUrl
         facilityId
-        facilityName
     }
 }`
 
@@ -53,17 +52,7 @@ describe('createSubmission facility choice', () => {
         expect(response.body.errors).toBeUndefined()
         const created = response.body.data.createSubmission as Submission
         expect(created.facilityId).toBe(facilityId)
-        expect(created.facilityName).toBeNull()
         expect(created.googleMapsUrl).toBe('')
-    })
-
-    test('saves a typed facility name without a Maps link', async () => {
-        const response = await createSubmission(submissionWithoutMapsUrl({ facilityName: '  Sakura Clinic  ' }))
-
-        expect(response.body.errors).toBeUndefined()
-        const created = response.body.data.createSubmission as Submission
-        expect(created.facilityName).toBe('Sakura Clinic')
-        expect(created.facilityId).toBeNull()
     })
 
     test('refuses a submission that names no facility', async () => {
@@ -133,15 +122,6 @@ describe('approveSubmission with a directory facility', () => {
 })
 
 describe('validateCreateSubmissionInputs facility fields', () => {
-    test('refuses a facility name over 200 characters', () => {
-        const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ facilityName: 'a'.repeat(201) }))
-
-        expect(result.errors).toContainEqual(expect.objectContaining({
-            field: 'facilityName',
-            errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG
-        }))
-    })
-
     test('refuses a facility id that is not a uuid', () => {
         const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ facilityId: 'not-an-id' }))
 

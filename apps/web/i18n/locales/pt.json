@@ -232,15 +232,17 @@
     "submissionSuccessful": "Obrigado por contribuir! Seu envio sobre o médico foi gravado com sucesso. Estamos gratos por seu apoio!",
     "existingPlacePossible": "Este link pode corresponder a uma clínica que já está na base:",
     "facilityHeading": "Onde este médico trabalha?",
-    "facilityHint": "Pesquise nossas clínicas e hospitais. Se não estiver na lista, mantenha o nome digitado e adicione um link do Google Maps, se tiver.",
+    "facilityHint": "Pesquise nossas clínicas e hospitais. Se não estiver na lista, cole o link do Google Maps.",
     "facilityName": "Nome da clínica ou hospital",
     "facilityChange": "Alterar",
     "facilitySuggestions": "Clínicas e hospitais no Find a Doc",
     "facilitySuggestionsCount": "{n} clínicas ou hospitais correspondentes",
-    "facilityNoMatch": "Ainda não está no Find a Doc. Usaremos o nome digitado.",
-    "facilityValidation": "Escolha uma clínica ou hospital, digite o nome ou adicione um link do Google Maps",
+    "facilityNoMatch": "Ainda não está no Find a Doc. Cole o link do Google Maps abaixo.",
+    "facilityValidation": "Escolha uma clínica ou hospital, ou adicione o link do Google Maps",
     "existingPlaceUse": "Adicionar o médico a esta clínica",
-    "previewFacility": "Clínica ou hospital"
+    "previewFacility": "Clínica ou hospital",
+    "facilityLoading": "Carregando clínicas e hospitais…",
+    "googleMapsNotListed": "Não encontrou? Cole o link do Google Maps"
   },
   "searchBar": {
     "allSpecialties": "Todas as especialidades",
@@ -438,8 +440,7 @@
     "successMessageApproved": "Envio aprovado",
     "useExistingFacility": "Usar esta clínica",
     "linkedRecordsFailed": "Não foi possível carregar a instituição ou o profissional vinculado. Aprovar agora o adicionaria como novo. Tente novamente.",
-    "retryLinkedRecords": "Tentar novamente",
-    "submittedFacilityName": "Nome do estabelecimento informado:"
+    "retryLinkedRecords": "Tentar novamente"
   },
   "login": {
     "checkingauth": "Verificando a autenticação…",

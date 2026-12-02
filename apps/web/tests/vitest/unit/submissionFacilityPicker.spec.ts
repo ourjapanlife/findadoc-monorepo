@@ -1,91 +1,134 @@
-import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
+import { mount, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { ref, type Ref } from 'vue'
 import { createI18n } from 'vue-i18n'
+import type { Facility } from '@findadoc/graphql'
 import enUS from '~/i18n/locales/en.json'
 import type { ExistingFacilityMatch } from '~/utils/existingFacility'
+import type { SearchDirectory } from '~/utils/searchDirectoryQuery'
 import SubmissionFacilityPicker from '~/components/submission/SubmissionFacilityPicker.vue'
 
-const searchDirectoryFacilities = vi.fn<(text: string) => Promise<ExistingFacilityMatch[]>>()
+const directoryData = ref<SearchDirectory | undefined>(undefined)
+const fetchSpy = vi.fn()
 
-vi.mock('~/utils/existingFacility', () => ({
-    searchDirectoryFacilities: (text: string) => searchDirectoryFacilities(text)
-}))
+const directoryEnabled = vi.fn<(enabled: boolean) => void>()
+
+vi.mock('~/composables/useSearchDirectoryQuery', async () => {
+    const { toValue, watchEffect } = await import('vue')
+    return {
+        useSearchDirectoryQuery: (options: { enabled: Ref<boolean> }) => {
+            watchEffect(() => directoryEnabled(toValue(options.enabled)))
+            return { data: directoryData, isError: ref(false) }
+        }
+    }
+})
 
 const i18n = createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': enUS }, missingWarn: false })
 
-const sakuraClinic: ExistingFacilityMatch = {
+const sakuraClinic = {
     id: '00000000-0000-4000-8000-000000000001',
+    nameEn: 'Sakura Clinic',
+    nameJa: 'さくらクリニック',
+    contact: { googleMapsUrl: '', address: { prefectureEn: 'Tokyo', cityEn: 'Minato' } },
+    mapLatitude: 35.66,
+    mapLongitude: 139.73,
+    googlePlaceId: 'ChIJFakeSakura',
+    online: false
+} as unknown as Facility
+
+const sakuraMatch: ExistingFacilityMatch = {
+    id: sakuraClinic.id,
     nameEn: 'Sakura Clinic',
     nameJa: 'さくらクリニック',
     prefectureEn: 'Tokyo',
     cityEn: 'Minato',
     googleMapsUrl: '',
-    mapLatitude: null,
-    mapLongitude: null
+    mapLatitude: 35.66,
+    mapLongitude: 139.73,
+    googlePlaceId: 'ChIJFakeSakura',
+    online: false
 }
 
-/** Mounts the picker with both v-models wired back into its props, like a parent would. */
+/** Mounts the picker with its v-model wired back into its props, like a parent would. */
 function mountPicker(selected: ExistingFacilityMatch | null = null) {
     const wrapper: VueWrapper = mount(SubmissionFacilityPicker, {
         props: {
-            selected: selected,
-            name: '',
-            'onUpdate:selected': (value: ExistingFacilityMatch | null) => wrapper.setProps({ selected: value }),
-            'onUpdate:name': (value: string) => wrapper.setProps({ name: value })
+            selected,
+            'onUpdate:selected': (value: ExistingFacilityMatch | null) => wrapper.setProps({ selected: value })
         },
         global: { plugins: [i18n] }
     })
     return wrapper
 }
 
+async function typeSearch(wrapper: VueWrapper, text: string) {
+    await wrapper.get('[data-testid="submit-input-facility"]').setValue(text)
+    await vi.runAllTimersAsync()
+}
+
 describe('SubmissionFacilityPicker', () => {
     beforeEach(() => {
         vi.useFakeTimers()
-        searchDirectoryFacilities.mockReset()
+        vi.stubGlobal('fetch', fetchSpy)
+        fetchSpy.mockReset()
+        directoryEnabled.mockReset()
+        directoryData.value = { facilities: [sakuraClinic], professionals: [] }
     })
 
     afterEach(() => {
         vi.useRealTimers()
+        vi.unstubAllGlobals()
     })
 
-    it('suggests directory facilities and picks one', async () => {
-        searchDirectoryFacilities.mockResolvedValue([sakuraClinic])
+    it('suggests facilities from the cached directory and picks one', async () => {
         const wrapper = mountPicker()
 
-        await wrapper.get('[data-testid="submit-input-facility"]').setValue('Sakura')
-        await vi.runAllTimersAsync()
-        await flushPromises()
-
-        expect(searchDirectoryFacilities).toHaveBeenCalledWith('Sakura')
+        await typeSearch(wrapper, 'さくら')
         await wrapper.get(`[data-testid="submit-facility-option-${sakuraClinic.id}"]`).trigger('click')
 
-        expect(wrapper.emitted('update:selected')?.[0]).toEqual([sakuraClinic])
+        expect(wrapper.emitted('update:selected')?.[0]).toEqual([sakuraMatch])
     })
 
-    it('keeps the typed name when nothing matches', async () => {
-        searchDirectoryFacilities.mockResolvedValue([])
+    it('sends no request while the visitor types', async () => {
         const wrapper = mountPicker()
 
-        await wrapper.get('[data-testid="submit-input-facility"]').setValue('Hoshi Hospital')
-        await vi.runAllTimersAsync()
-        await flushPromises()
+        for (const text of ['sa', 'sak', 'saku', 'sakur', 'sakura']) {
+            await typeSearch(wrapper, text)
+        }
 
-        expect(wrapper.find('[data-testid="submit-facility-no-match"]').exists()).toBe(true)
-        expect(wrapper.emitted('update:name')?.at(-1)).toEqual(['Hoshi Hospital'])
+        expect(fetchSpy).not.toHaveBeenCalled()
+    })
+
+    it('loads the directory only once the visitor searches', async () => {
+        const wrapper = mountPicker()
+
+        expect(directoryEnabled).toHaveBeenLastCalledWith(false)
+        await typeSearch(wrapper, 'Sa')
+
+        expect(directoryEnabled).toHaveBeenLastCalledWith(true)
+    })
+
+    it('points to the Maps link when nothing matches', async () => {
+        const wrapper = mountPicker()
+
+        await typeSearch(wrapper, 'Hoshi Hospital')
+
+        expect(wrapper.find('[data-testid="submit-facility-no-match"]').text())
+            .toBe('Not in Find a Doc yet. Paste its Google Maps link below.')
         expect(wrapper.emitted('update:selected')).toBeUndefined()
     })
 
-    it('does not search for a single character', async () => {
+    it('says the list is loading before the directory arrives', async () => {
+        directoryData.value = undefined
         const wrapper = mountPicker()
 
-        await wrapper.get('[data-testid="submit-input-facility"]').setValue('S')
-        await vi.runAllTimersAsync()
+        await typeSearch(wrapper, 'Sakura')
 
-        expect(searchDirectoryFacilities).not.toHaveBeenCalled()
+        expect(wrapper.find('[data-testid="submit-facility-loading"]').exists()).toBe(true)
     })
 
     it('lets the visitor change a picked facility', async () => {
-        const wrapper = mountPicker(sakuraClinic)
+        const wrapper = mountPicker(sakuraMatch)
 
         expect(wrapper.get('[data-testid="submit-facility-selected"]').text()).toContain('Sakura Clinic')
         await wrapper.get('[data-testid="submit-facility-clear"]').trigger('click')

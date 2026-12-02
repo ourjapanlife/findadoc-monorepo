@@ -29,14 +29,6 @@
         </div>
         <div class="grid items-start gap-6 landscape:grid-cols-2">
             <section class="mod-sheet">
-                <p
-                    v-if="submittedFacilityName"
-                    class="mb-3 text-sm text-primary-text"
-                    data-testid="mod-submission-facility-name"
-                >
-                    <span class="font-semibold">{{ t('modSubmissionForm.submittedFacilityName') }}</span>
-                    {{ submittedFacilityName }}
-                </p>
                 <div
                     v-if="!currentExistingHealthcareProfessionals.length"
                     class="mod-picker"
@@ -132,7 +124,6 @@ import { useRouter } from 'vue-router'
 import { useAppToast } from '~/composables/useAppToast'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
 import { SubmissionKind } from '@findadoc/graphql'
-import { hasJapaneseCharacters } from '~/utils/stringUtils'
 import type { Submission,
     MutationUpdateSubmissionArgs,
     Facility,
@@ -173,8 +164,6 @@ const { facilitySectionFields } = storeToRefs(facilitiesStore)
 const { healthcareProfessionalSectionFields } = storeToRefs(healthcareProfessionalsStore)
 
 const currentSubmissionNotes = ref('')
-/** The facility name the submitter typed when the facility was not in the directory. */
-const submittedFacilityName = computed(() => moderationSubmissionStore.selectedSubmissionData?.facilityName ?? '')
 const editing = provideModerationFormEditing(false)
 const isEditing = computed(() => editing.value)
 
@@ -416,11 +405,8 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
         = healthcareProfessionalsStore.healthcareProfessionalSectionFields
 
     // Facility fields
-    // A new facility starts from the name the submitter typed, under the script it is written in.
-    const typedFacilityName = submissionData?.facility ? '' : submissionData?.facilityName ?? ''
-    const typedNameIsJapanese = hasJapaneseCharacters(typedFacilityName)
-    facilitySectionFields.nameEn = submissionData?.facility?.nameEn ?? (typedNameIsJapanese ? '' : typedFacilityName)
-    facilitySectionFields.nameJa = submissionData?.facility?.nameJa ?? (typedNameIsJapanese ? typedFacilityName : '')
+    facilitySectionFields.nameEn = submissionData?.facility?.nameEn ?? ''
+    facilitySectionFields.nameJa = submissionData?.facility?.nameJa ?? ''
     facilitySectionFields.phone = submissionData?.facility?.contact?.phone ?? ''
     facilitySectionFields.email = submissionData?.facility?.contact?.email ?? ''
     facilitySectionFields.website = submissionData?.facility?.contact?.website ?? ''

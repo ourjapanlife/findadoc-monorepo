@@ -27,17 +27,14 @@
                 <div class="flex min-w-0 flex-col gap-5">
                     <SubmissionFacilityPicker
                         v-model:selected="selectedFacility"
-                        v-model:name="facilityName"
                         :invalid="hasVisibleError('facility')"
-                        @blur="initialValidationCheck('', 'facility')"
                     />
                     <div v-if="!selectedFacility">
                         <label
                             for="submit-googlemaps"
                             class="field-label"
                         >
-                            {{ t('submitPage.googleMaps') }}
-                            <span class="font-normal text-primary-text-muted">({{ t('submitPage.optional') }})</span>
+                            {{ t('submitPage.googleMapsNotListed') }}
                         </label>
                         <input
                             id="submit-googlemaps"
@@ -378,7 +375,6 @@ const localeStore = useLocaleStore()
 
 const location = ref('')
 const selectedFacility = ref<ExistingFacilityMatch | null>(null)
-const facilityName = ref('')
 const firstName = ref('')
 const lastName = ref('')
 const extraLanguages = ref<Locale[]>([])
@@ -402,7 +398,8 @@ const submittedFacilityLabel = computed(() => {
     if (facility) {
         return (isJapaneseLocale(locale.value) ? facility.nameJa : facility.nameEn) || facility.nameEn || facility.nameJa
     }
-    return facilityName.value.trim()
+    // A Maps link's name shows on the place card from Places. It is not sent or stored (places-storage.md).
+    return ''
 })
 const showPreview = computed(() => mapsLinkIsValid.value || Boolean(submittedFacilityLabel.value))
 const mapsPlace = ref<validations.MapsPlacePreview | null>(null)
@@ -465,15 +462,14 @@ type ValidatedField = keyof typeof isValidInput
 const hasVisibleError = (field: ValidatedField) =>
     validationCheckedPreviously[field].value && !isValidInput[field].value
 
-/** A Maps link is optional now, but one that is typed must be a Maps link. */
+/** Without a directory facility the Maps link is the facility, so a typed link must be a Maps link. */
 const mapsLinkIsAcceptable = () =>
     Boolean(selectedFacility.value) || location.value.trim() === ''
     || validations.validateGoogleMapsUrlInput(location.value)
 
-/** The doctor's facility: one of ours, a typed name, or a Maps link. */
+/** The doctor's facility: one of ours, or a Maps link when it is not listed. */
 const facilityIsNamed = () =>
-    Boolean(selectedFacility.value) || facilityName.value.trim() !== ''
-    || validations.validateGoogleMapsUrlInput(location.value)
+    Boolean(selectedFacility.value) || validations.validateGoogleMapsUrlInput(location.value)
 
 const validateFields = () => {
     validationCheckedPreviously.facility.value = true
@@ -513,12 +509,10 @@ async function submitNewSubmission() {
 
     const facility = selectedFacility.value
     const mapsUrl = facility ? '' : location.value.trim()
-    const typedFacilityName = facility ? '' : facilityName.value.trim()
     const newSubmission: MutationCreateSubmissionArgs
         = { input: {
             ...(mapsUrl ? { googleMapsUrl: mapsUrl } : {}),
             ...(facility ? { facilityId: facility.id } : {}),
-            ...(typedFacilityName ? { facilityName: typedFacilityName } : {}),
             healthcareProfessionalName: `${firstName.value} ${lastName.value}`,
             spokenLanguages: spokenLanguages,
             notes: otherNotes.value
@@ -546,7 +540,6 @@ function resetForm() {
     submissionStore.submissionCompleted = false
     location.value = ''
     selectedFacility.value = null
-    facilityName.value = ''
     firstName.value = ''
     lastName.value = ''
     extraLanguages.value = []
@@ -557,11 +550,6 @@ function resetForm() {
 // nextTick is used to ensure that the model value is updated before doing the validation check
 const initialValidationCheck = async (inputValue: string, field: string) => {
     switch (field) {
-        case 'facility':
-            await nextTick()
-            // Only clear a shown error here; the error first appears on submit, after all three fields had a chance.
-            if (validationCheckedPreviously.facility.value) isValidInput.facility.value = facilityIsNamed()
-            break
         case 'googleMaps':
             validationCheckedPreviously.googleMapsUrl.value = true
             await nextTick()
@@ -591,7 +579,7 @@ watch(() => location.value, newValue => {
     }
     scheduleMapsPlace(newValue)
 })
-watch([selectedFacility, facilityName, location], () => {
+watch([selectedFacility, location], () => {
     if (validationCheckedPreviously.facility.value) {
         isValidInput.facility.value = facilityIsNamed()
     }

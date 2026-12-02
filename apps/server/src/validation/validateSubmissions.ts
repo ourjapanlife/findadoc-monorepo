@@ -353,44 +353,24 @@ export function validateOpenCorrectionCountIds(facilityIds: readonly string[]): 
     return { data: undefined, hasErrors: false, errors: [] }
 }
 
-/** The longest facility name a visitor may type on the public form. The database caps it too. */
-export const SUBMISSION_FACILITY_NAME_MAX_LENGTH = 200
-
 /**
- * A new doctor submission names its facility with a Maps link, a directory facility, a typed
- * facility name, or any mix of them. A Maps link alone was not always enough for moderators.
+ * A new doctor submission names its facility with one of ours, a Maps link, or both.
+ * The Maps link is optional once a directory facility is picked.
  */
 function validateSubmissionFacilityChoice(
     input: gqlTypes.CreateSubmissionInput,
     results: Result<unknown>
 ): void {
-    const refuse = (field: string, errorCode: ErrorCode) => {
-        results.hasErrors = true
-        results.errors?.push({ field, errorCode, httpStatus: 400 })
-    }
     const facilityId = input.facilityId
-    const facilityName = input.facilityName
 
     if (facilityId !== undefined && facilityId !== null && !UUID_REGEX.test(facilityId)) {
-        refuse('facilityId', ErrorCode.INVALID_ID)
+        results.hasErrors = true
+        results.errors?.push({ field: 'facilityId', errorCode: ErrorCode.INVALID_ID, httpStatus: 400 })
     }
 
-    if (facilityName !== undefined && facilityName !== null) {
-        if (facilityName.trim() === '') {
-            refuse('facilityName', ErrorCode.MISSING_INPUT)
-        } else if (facilityName.trim().length > SUBMISSION_FACILITY_NAME_MAX_LENGTH) {
-            refuse('facilityName', ErrorCode.INVALID_LENGTH_TOO_LONG)
-        } else if (hasScriptTags(facilityName)) {
-            refuse('facilityName', ErrorCode.INVALID_INPUT)
-        }
-    }
-
-    const hasMapsUrl = Boolean(input.googleMapsUrl?.trim())
-    const hasFacilityId = Boolean(facilityId)
-    const hasFacilityName = Boolean(facilityName?.trim())
-
-    if (!hasMapsUrl && !hasFacilityId && !hasFacilityName) {
-        refuse('facility', ErrorCode.SUBMISSION_FACILITY_REQUIRED)
+    if (!facilityId && !input.googleMapsUrl?.trim()) {
+        results.hasErrors = true
+        results.errors?.push({ field: 'facility', errorCode: ErrorCode.SUBMISSION_FACILITY_REQUIRED, httpStatus: 400 })
     }
 }
 

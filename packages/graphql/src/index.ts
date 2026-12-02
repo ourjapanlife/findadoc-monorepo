@@ -1067,13 +1067,11 @@ export type CreateReservationInput = {
 
 /** Input for creating a new community submission. */
 export type CreateSubmissionInput = {
-  /** A published facility from the directory where the professional works. */
+  /** A facility from the directory where the professional works. */
   facilityId?: InputMaybe<Scalars['ID']['input']>;
-  /** The facility name, when the facility is not in the directory. At most 200 characters. */
-  facilityName?: InputMaybe<Scalars['String']['input']>;
   /**
-   * Google Maps URL for the facility. A submission names its facility with at least one of
-   * googleMapsUrl, facilityId, or facilityName.
+   * Google Maps URL for the facility. A submission names its facility with googleMapsUrl,
+   * facilityId, or both.
    */
   googleMapsUrl?: InputMaybe<Scalars['String']['input']>;
   /** Name of the healthcare professional being submitted. */
@@ -2900,8 +2898,6 @@ export type Submission = {
    * On a CORRECTION this is the reported facility.
    */
   facilityId?: Maybe<Scalars['ID']['output']>;
-  /** The facility name the submitter typed when the facility is not in the directory. */
-  facilityName?: Maybe<Scalars['String']['output']>;
   /** Google Maps URL for the facility associated with this submission. */
   googleMapsUrl: Scalars['String']['output'];
   /** Name of the healthcare professional being submitted. */
@@ -4344,7 +4340,6 @@ export type SubmissionResolvers<ContextType = any, ParentType extends ResolversP
   createdDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   facility?: Resolver<Maybe<ResolversTypes['FacilitySubmission']>, ParentType, ContextType>;
   facilityId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
-  facilityName?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   googleMapsUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   healthcareProfessionalName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   healthcareProfessionals?: Resolver<Maybe<Array<ResolversTypes['HealthcareProfessionalSubmission']>>, ParentType, ContextType>;

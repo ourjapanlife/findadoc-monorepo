@@ -232,15 +232,17 @@
     "otherNotes": "その他情報",
     "submissionSuccessful": "ご協力ありがとうございます。医師についての投稿を受け付けました。ご支援に感謝します。",
     "facilityHeading": "この医師の勤務先",
-    "facilityHint": "登録済みの医療機関を検索してください。見つからない場合は入力した名前のままで送信できます。Googleマップのリンクがあれば追加してください。",
+    "facilityHint": "登録済みの医療機関を検索してください。見つからない場合は、Googleマップのリンクを貼り付けてください。",
     "facilityName": "医療機関名",
     "facilityChange": "変更",
     "facilitySuggestions": "Find a Docに登録済みの医療機関",
     "facilitySuggestionsCount": "一致する医療機関：{n}件",
-    "facilityNoMatch": "まだFind a Docに登録されていません。入力した名前を使います。",
-    "facilityValidation": "医療機関を選ぶか、名前を入力するか、Googleマップのリンクを追加してください",
+    "facilityNoMatch": "まだFind a Docに登録されていません。下にGoogleマップのリンクを貼り付けてください。",
+    "facilityValidation": "医療機関を選ぶか、Googleマップのリンクを追加してください",
     "existingPlaceUse": "この医療機関に医師を追加する",
-    "previewFacility": "医療機関"
+    "previewFacility": "医療機関",
+    "facilityLoading": "医療機関を読み込んでいます…",
+    "googleMapsNotListed": "見つからない場合はGoogleマップのリンクを貼り付け"
   },
   "searchBar": {
     "allSpecialties": "すべての専門分野",
@@ -445,8 +447,7 @@
     "successMessageUpdated": "投稿を更新しました",
     "successMessageApproved": "投稿を承認しました",
     "linkedRecordsFailed": "紐づいた施設または医療従事者を読み込めませんでした。このまま承認すると新規として追加されます。もう一度お試しください。",
-    "retryLinkedRecords": "もう一度試す",
-    "submittedFacilityName": "投稿者が入力した医療機関名："
+    "retryLinkedRecords": "もう一度試す"
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "医療機関名が不明",

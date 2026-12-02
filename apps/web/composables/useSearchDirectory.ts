@@ -1,11 +1,7 @@
-import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed } from 'vue'
 import { SEARCH_RESULTS_PER_PAGE, useSearchResultsStore } from '~/stores/searchResultsStore'
-import { DIRECTORY_GC_TIME_MS, DIRECTORY_STALE_TIME_MS } from '~/utils/queryClient'
-import { queryKeys } from '~/utils/queryKeys'
 import { filterDirectory, type FacilitySearchResult } from '~/utils/searchDirectory'
-import { fetchSearchDirectory } from '~/utils/searchDirectoryQuery'
-import { seedSearchDirectoryFromSnapshot } from '~/utils/searchDirectorySnapshot'
+import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
 
 /**
  * The /search directory and the results built from it (#242).
@@ -18,20 +14,7 @@ import { seedSearchDirectoryFromSnapshot } from '~/utils/searchDirectorySnapshot
  */
 export function useSearchDirectory() {
     const store = useSearchResultsStore()
-    const queryClient = useQueryClient()
-
-    if (import.meta.client) {
-        void seedSearchDirectoryFromSnapshot(queryClient)
-    }
-
-    const query = useQuery({
-        queryKey: queryKeys.searchDirectory(),
-        queryFn: ({ signal }) => fetchSearchDirectory(signal),
-        staleTime: DIRECTORY_STALE_TIME_MS,
-        gcTime: DIRECTORY_GC_TIME_MS,
-        // Read in the browser only. A prerendered /search ships the skeleton, not a stale directory.
-        enabled: import.meta.client
-    })
+    const query = useSearchDirectoryQuery()
 
     const facilities = computed(() => query.data.value?.facilities ?? [])
     const professionals = computed(() => query.data.value?.professionals ?? [])

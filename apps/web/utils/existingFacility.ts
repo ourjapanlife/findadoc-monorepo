@@ -1,6 +1,7 @@
 import { gql } from 'graphql-request'
 import { gqlClient, graphQLClientRequestWithRetry } from './graphql'
 import { facilitySelection } from './graphqlSelection'
+import type { Facility } from '@findadoc/graphql'
 
 export type ExistingFacilityMatch = {
     id: string
@@ -66,6 +67,22 @@ export async function fetchFacilityMatchingMapsUrl(url: string): Promise<Existin
     return matchFromFacility(response.hasErrors ? null : response.data?.facilityMatchingMapsUrl)
 }
 
+/** The match shape for a facility the browser already holds, such as one from the /search directory. */
+export function existingFacilityFromDirectory(facility: Facility): ExistingFacilityMatch {
+    return {
+        id: facility.id,
+        nameEn: facility.nameEn,
+        nameJa: facility.nameJa,
+        prefectureEn: facility.contact?.address?.prefectureEn ?? '',
+        cityEn: facility.contact?.address?.cityEn ?? '',
+        googleMapsUrl: facility.contact?.googleMapsUrl ?? '',
+        mapLatitude: facility.mapLatitude ?? null,
+        mapLongitude: facility.mapLongitude ?? null,
+        googlePlaceId: facility.googlePlaceId ?? null,
+        online: facility.online === true
+    }
+}
+
 function matchFromFacility(
     facility: FacilityByPlaceIdResponse['facilityByGooglePlaceId'] | null | undefined
 ): ExistingFacilityMatch | null {
@@ -94,37 +111,4 @@ export async function fetchFacilityByGooglePlaceId(placeId: string): Promise<Exi
     )
 
     return matchFromFacility(response.hasErrors ? null : response.data?.facilityByGooglePlaceId)
-}
-
-const directoryFacilitySearchQuery = gql`
-    query DirectoryFacilitySearch($filters: FacilitySearchFilters!) {
-        facilities(filters: $filters) {
-            ${facilitySelection}
-        }
-    }
-`
-
-type DirectoryFacilitySearchResponse = {
-    facilities?: FacilityByPlaceIdResponse['facilityByGooglePlaceId'][]
-}
-
-/** How many directory facilities the public "Add a doctor" form suggests at once. */
-export const DIRECTORY_FACILITY_SUGGESTION_LIMIT = 8
-
-/**
- * Directory facilities whose English or Japanese name matches the text, for the public
- * "Add a doctor" form. Signed out, so only facilities the public search shows come back.
- */
-export async function searchDirectoryFacilities(text: string): Promise<ExistingFacilityMatch[]> {
-    const response = await graphQLClientRequestWithRetry<DirectoryFacilitySearchResponse>(
-        gqlClient.request.bind(gqlClient),
-        directoryFacilitySearchQuery,
-        { filters: { query: text.trim(), offset: 0, limit: DIRECTORY_FACILITY_SUGGESTION_LIMIT } },
-        { skipAuth: true, retryAmount: 1, requestTimeoutInMilliseconds: 6000, abortAfterMs: 10000 }
-    )
-
-    if (response.hasErrors) return []
-    return (response.data?.facilities ?? [])
-        .map(facility => matchFromFacility(facility))
-        .filter((facility): facility is ExistingFacilityMatch => facility !== null)
 }

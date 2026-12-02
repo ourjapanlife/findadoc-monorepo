@@ -37,21 +37,20 @@
 
         <div v-else>
             <label
-                for="submit-facility-name"
+                for="submit-facility-search"
                 class="sr-only"
             >{{ t('submitPage.facilityName') }}</label>
             <input
-                id="submit-facility-name"
-                v-model="name"
+                id="submit-facility-search"
+                v-model="searchText"
                 data-testid="submit-input-facility"
-                type="text"
+                type="search"
                 class="field"
                 autocomplete="off"
-                :maxlength="FACILITY_NAME_MAX_LENGTH"
+                maxlength="100"
                 :placeholder="t('submitPage.facilityName')"
                 aria-describedby="submit-facility-hint"
                 :aria-invalid="invalid ? 'true' : undefined"
-                @blur="emit('blur')"
             >
             <p
                 class="sr-only"
@@ -85,7 +84,14 @@
                 </li>
             </ul>
             <p
-                v-else-if="showNoMatch"
+                v-else-if="isSearching && directoryLoading"
+                data-testid="submit-facility-loading"
+                class="field-hint"
+            >
+                {{ t('submitPage.facilityLoading') }}
+            </p>
+            <p
+                v-else-if="isSearching"
                 data-testid="submit-facility-no-match"
                 class="field-hint"
             >
@@ -99,37 +105,59 @@
 import { computed, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isJapaneseLocale } from '~/utils/activeLocale'
-import { searchDirectoryFacilities, type ExistingFacilityMatch } from '~/utils/existingFacility'
+import { existingFacilityFromDirectory, type ExistingFacilityMatch } from '~/utils/existingFacility'
+import {
+    DIRECTORY_FACILITY_SEARCH_MIN_LENGTH,
+    matchDirectoryFacilities,
+    normalizeFacilitySearchText
+} from '~/utils/directoryFacilityMatch'
+import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
 
 /**
- * Where the submitted doctor works. A visitor picks one of our facilities, or keeps what they
- * typed as the facility's name. A Maps link next to it stays optional.
+ * Where the submitted doctor works: one of our facilities. When it is not listed, the
+ * visitor pastes its Google Maps link in the field below instead.
+ *
+ * The suggestions come from the public directory /search already loads and caches, filtered
+ * in the browser. Typing sends no request, so the field cannot be used to hammer the API, and
+ * it only offers facilities a visitor can already see on /search.
  */
 defineProps<{
     invalid?: boolean
 }>()
-const emit = defineEmits<{ blur: [] }>()
 
 const selected = defineModel<ExistingFacilityMatch | null>('selected', { required: true })
-const name = defineModel<string>('name', { required: true })
 
 const { t, locale } = useI18n()
+// Loaded on the first search, not on every visit to the form.
+const wantsDirectory = ref(false)
+const directory = useSearchDirectoryQuery({ enabled: wantsDirectory })
 
-/** The API refuses a longer typed name. */
-const FACILITY_NAME_MAX_LENGTH = 200
-const SEARCH_MIN_LENGTH = 2
-const SEARCH_DELAY_MS = 300
+const SEARCH_DELAY_MS = 150
 
-const suggestions = ref<ExistingFacilityMatch[]>([])
-const searchedText = ref('')
-let searchRequest = 0
+const searchText = ref('')
+// Matching is local, so the delay only keeps the list from flickering while someone types.
+const debouncedText = ref('')
 let searchTimer: ReturnType<typeof setTimeout> | undefined
+watch(searchText, value => {
+    if (normalizeFacilitySearchText(value).length >= DIRECTORY_FACILITY_SEARCH_MIN_LENGTH) wantsDirectory.value = true
+    if (searchTimer) clearTimeout(searchTimer)
+    searchTimer = setTimeout(() => {
+        debouncedText.value = value
+    }, SEARCH_DELAY_MS)
+})
+onUnmounted(() => {
+    if (searchTimer) clearTimeout(searchTimer)
+})
 
-const showNoMatch = computed(() =>
-    searchedText.value !== '' && searchedText.value === name.value.trim() && suggestions.value.length === 0)
+const isSearching = computed(() =>
+    normalizeFacilitySearchText(debouncedText.value).length >= DIRECTORY_FACILITY_SEARCH_MIN_LENGTH)
+const directoryLoading = computed(() => directory.data.value === undefined && !directory.isError.value)
+const suggestions = computed(() => matchDirectoryFacilities(directory.data.value?.facilities ?? [], debouncedText.value)
+    .map(existingFacilityFromDirectory))
 const suggestionsAnnouncement = computed(() => {
+    if (!isSearching.value) return ''
     if (suggestions.value.length) return t('submitPage.facilitySuggestionsCount', { n: suggestions.value.length })
-    return showNoMatch.value ? t('submitPage.facilityNoMatch') : ''
+    return directoryLoading.value ? t('submitPage.facilityLoading') : t('submitPage.facilityNoMatch')
 })
 
 function facilityLabel(facility: ExistingFacilityMatch): string {
@@ -143,44 +171,10 @@ function facilityPlace(facility: ExistingFacilityMatch): string {
 
 function choose(facility: ExistingFacilityMatch) {
     selected.value = facility
-    suggestions.value = []
-    searchedText.value = ''
+    searchText.value = ''
 }
 
 function clearSelection() {
     selected.value = null
 }
-
-async function search(text: string) {
-    const request = ++searchRequest
-    try {
-        const results = await searchDirectoryFacilities(text)
-        if (request !== searchRequest) return
-        suggestions.value = results
-        searchedText.value = text
-    } catch (error) {
-        if (request !== searchRequest) return
-        console.error('Searching the directory for a facility failed', error)
-        suggestions.value = []
-        searchedText.value = ''
-    }
-}
-
-watch(name, value => {
-    if (searchTimer) clearTimeout(searchTimer)
-    const text = value.trim()
-    if (text.length < SEARCH_MIN_LENGTH) {
-        searchRequest++
-        suggestions.value = []
-        searchedText.value = ''
-        return
-    }
-    searchTimer = setTimeout(() => {
-        void search(text)
-    }, SEARCH_DELAY_MS)
-})
-
-onUnmounted(() => {
-    if (searchTimer) clearTimeout(searchTimer)
-})
 </script>

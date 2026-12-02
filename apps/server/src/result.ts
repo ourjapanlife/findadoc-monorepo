@@ -72,7 +72,7 @@ export enum ErrorCode {
     INVALID_LISTING_URL = 'INVALID_LISTING_URL',
     /** Someone else changed the submission status first. Reload and decide again. */
     SUBMISSION_STATUS_CHANGED = 'SUBMISSION_STATUS_CHANGED',
-    /** A new doctor submission names no facility: no Maps link, directory facility, or facility name. */
+    /** A new doctor submission names no facility: neither a directory facility nor a Maps link. */
     SUBMISSION_FACILITY_REQUIRED = 'SUBMISSION_FACILITY_REQUIRED',
     /** An opening-hours block has a bad time, closes before it opens, or overlaps another (#294). */
     INVALID_OPENING_HOURS = 'INVALID_OPENING_HOURS',

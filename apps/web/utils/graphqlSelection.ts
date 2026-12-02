@@ -179,7 +179,6 @@ export const submissionSelection = selection<Submission>({
     createdDate: true,
     facility: block('facility', facilitySubmissionSelection),
     facilityId: true,
-    facilityName: true,
     googleMapsUrl: true,
     healthcareProfessionalName: true,
     healthcareProfessionals: block('healthcareProfessionals', professionalSubmissionSelection),

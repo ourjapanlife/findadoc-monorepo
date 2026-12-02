@@ -67,19 +67,17 @@ test.describe('Submit page', () => {
             await expect(page.getByTestId('submit-language-ja')).toBeVisible()
         })
 
-        test('asks where the doctor works before submitting', async ({ page }) => {
+        test('asks for one of our clinics or a maps link', async ({ page }) => {
             await page.getByRole('button', { name: enUS.submitPage.submitButton }).click()
             await expect(page.getByTestId('submit-facility-error')).toHaveText(enUS.submitPage.facilityValidation)
-            await page.getByTestId('submit-input-facility').fill('Hoshi Hospital')
+            await page.getByPlaceholder(enUS.submitPage.location).fill('https://www.google.com/maps/place/Hoshi+Hospital')
             await expect(page.getByTestId('submit-facility-error')).toBeHidden()
         })
 
-        test('accepts a facility name without a maps link', async ({ page }) => {
-            await page.getByTestId('submit-input-facility').fill('Hoshi Hospital')
-            await expect(page.getByTestId('submit-preview-facility')).toHaveText('Hoshi Hospital')
-            await page.getByRole('button', { name: enUS.submitPage.submitButton }).click()
-            await expect(page.getByTestId('submit-facility-error')).toBeHidden()
-            await expect(page.getByText(enUS.submitPage.googleMapsValidation)).toBeHidden()
+        test('points to the maps link when the clinic is not listed', async ({ page }) => {
+            await page.getByTestId('submit-input-facility').fill('No such clinic zzqx')
+            await expect(page.getByTestId('submit-facility-no-match')).toHaveText(enUS.submitPage.facilityNoMatch)
+            await expect(page.getByTestId('submit-input-googlemaps')).toBeVisible()
         })
 
         test('suggests a clinic from the directory and adds the doctor there', async ({ page, request }) => {

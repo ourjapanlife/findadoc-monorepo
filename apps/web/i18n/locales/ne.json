@@ -320,15 +320,17 @@
     "optional": "ऐच्छिक",
     "otherNotes": "अन्य टिप्पणी",
     "facilityHeading": "यी डाक्टर कहाँ काम गर्नुहुन्छ?",
-    "facilityHint": "हाम्रा क्लिनिक र अस्पतालहरू खोज्नुहोस्। सूचीमा छैन भने टाइप गरेको नाम राख्नुहोस् र Google Maps लिङ्क भए थप्नुहोस्।",
+    "facilityHint": "हाम्रा क्लिनिक र अस्पतालहरू खोज्नुहोस्। सूचीमा छैन भने यसको Google Maps लिङ्क टाँस्नुहोस्।",
     "facilityName": "क्लिनिक वा अस्पतालको नाम",
     "facilityChange": "परिवर्तन गर्नुहोस्",
     "facilitySuggestions": "Find a Doc मा भएका क्लिनिक र अस्पतालहरू",
     "facilitySuggestionsCount": "मिल्ने {n} क्लिनिक वा अस्पताल",
-    "facilityNoMatch": "अहिलेसम्म Find a Doc मा छैन। हामी तपाईंले टाइप गरेको नाम प्रयोग गर्नेछौं।",
-    "facilityValidation": "क्लिनिक वा अस्पताल छान्नुहोस्, नाम टाइप गर्नुहोस्, वा Google Maps लिङ्क थप्नुहोस्",
+    "facilityNoMatch": "अहिलेसम्म Find a Doc मा छैन। तल यसको Google Maps लिङ्क टाँस्नुहोस्।",
+    "facilityValidation": "क्लिनिक वा अस्पताल छान्नुहोस्, वा यसको Google Maps लिङ्क थप्नुहोस्",
     "existingPlaceUse": "यो क्लिनिकमा डाक्टर थप्नुहोस्",
-    "previewFacility": "क्लिनिक वा अस्पताल"
+    "previewFacility": "क्लिनिक वा अस्पताल",
+    "facilityLoading": "क्लिनिक र अस्पतालहरू लोड हुँदैछन्…",
+    "googleMapsNotListed": "सूचीमा छैन? Google Maps लिङ्क टाँस्नुहोस्"
   },
   "searchBar": {
     "allSpecialties": "सबै विशेषज्ञता",
@@ -804,8 +806,7 @@
     "successMessageApproved": "विवरण सफलतापूर्वक स्वीकृत गरियो",
     "submissionRejected": "आवेदन अस्वीकार गरियो",
     "linkedRecordsFailed": "जोडिएको सुविधा वा स्वास्थ्यकर्मी लोड गर्न सकिएन। अहिले स्वीकृत गर्दा यसलाई नयाँ रूपमा थपिनेछ। फेरि प्रयास गर्नुहोस्।",
-    "retryLinkedRecords": "फेरि प्रयास गर्नुहोस्",
-    "submittedFacilityName": "पेस गर्नेले लेखेको संस्थाको नाम:"
+    "retryLinkedRecords": "फेरि प्रयास गर्नुहोस्"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "बोल्ने भाषाहरू",
