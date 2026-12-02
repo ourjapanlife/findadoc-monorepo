@@ -95,3 +95,36 @@ export async function fetchFacilityByGooglePlaceId(placeId: string): Promise<Exi
 
     return matchFromFacility(response.hasErrors ? null : response.data?.facilityByGooglePlaceId)
 }
+
+const directoryFacilitySearchQuery = gql`
+    query DirectoryFacilitySearch($filters: FacilitySearchFilters!) {
+        facilities(filters: $filters) {
+            ${facilitySelection}
+        }
+    }
+`
+
+type DirectoryFacilitySearchResponse = {
+    facilities?: FacilityByPlaceIdResponse['facilityByGooglePlaceId'][]
+}
+
+/** How many directory facilities the public "Add a doctor" form suggests at once. */
+export const DIRECTORY_FACILITY_SUGGESTION_LIMIT = 8
+
+/**
+ * Directory facilities whose English or Japanese name matches the text, for the public
+ * "Add a doctor" form. Signed out, so only facilities the public search shows come back.
+ */
+export async function searchDirectoryFacilities(text: string): Promise<ExistingFacilityMatch[]> {
+    const response = await graphQLClientRequestWithRetry<DirectoryFacilitySearchResponse>(
+        gqlClient.request.bind(gqlClient),
+        directoryFacilitySearchQuery,
+        { filters: { query: text.trim(), offset: 0, limit: DIRECTORY_FACILITY_SUGGESTION_LIMIT } },
+        { skipAuth: true, retryAmount: 1, requestTimeoutInMilliseconds: 6000, abortAfterMs: 10000 }
+    )
+
+    if (response.hasErrors) return []
+    return (response.data?.facilities ?? [])
+        .map(facility => matchFromFacility(facility))
+        .filter((facility): facility is ExistingFacilityMatch => facility !== null)
+}

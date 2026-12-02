@@ -353,6 +353,47 @@ export function validateOpenCorrectionCountIds(facilityIds: readonly string[]): 
     return { data: undefined, hasErrors: false, errors: [] }
 }
 
+/** The longest facility name a visitor may type on the public form. The database caps it too. */
+export const SUBMISSION_FACILITY_NAME_MAX_LENGTH = 200
+
+/**
+ * A new doctor submission names its facility with a Maps link, a directory facility, a typed
+ * facility name, or any mix of them. A Maps link alone was not always enough for moderators.
+ */
+function validateSubmissionFacilityChoice(
+    input: gqlTypes.CreateSubmissionInput,
+    results: Result<unknown>
+): void {
+    const refuse = (field: string, errorCode: ErrorCode) => {
+        results.hasErrors = true
+        results.errors?.push({ field, errorCode, httpStatus: 400 })
+    }
+    const facilityId = input.facilityId
+    const facilityName = input.facilityName
+
+    if (facilityId !== undefined && facilityId !== null && !UUID_REGEX.test(facilityId)) {
+        refuse('facilityId', ErrorCode.INVALID_ID)
+    }
+
+    if (facilityName !== undefined && facilityName !== null) {
+        if (facilityName.trim() === '') {
+            refuse('facilityName', ErrorCode.MISSING_INPUT)
+        } else if (facilityName.trim().length > SUBMISSION_FACILITY_NAME_MAX_LENGTH) {
+            refuse('facilityName', ErrorCode.INVALID_LENGTH_TOO_LONG)
+        } else if (hasScriptTags(facilityName)) {
+            refuse('facilityName', ErrorCode.INVALID_INPUT)
+        }
+    }
+
+    const hasMapsUrl = Boolean(input.googleMapsUrl?.trim())
+    const hasFacilityId = Boolean(facilityId)
+    const hasFacilityName = Boolean(facilityName?.trim())
+
+    if (!hasMapsUrl && !hasFacilityId && !hasFacilityName) {
+        refuse('facility', ErrorCode.SUBMISSION_FACILITY_REQUIRED)
+    }
+}
+
 export function validateCreateSubmissionInputs(input:gqlTypes.CreateSubmissionInput): Result<unknown> {
     const validateSubmissionInputs: Result<unknown> = {
         data: undefined,
@@ -363,6 +404,7 @@ export function validateCreateSubmissionInputs(input:gqlTypes.CreateSubmissionIn
     validateSubmissionName(input, validateSubmissionInputs)
     validateSubmissionGoogleMapsUrl(input, validateSubmissionInputs)
     validateSubmissionSpokenLanguage(input, validateSubmissionInputs)
+    validateSubmissionFacilityChoice(input, validateSubmissionInputs)
 
     return validateSubmissionInputs
 }
@@ -464,6 +506,16 @@ export function validateUpdateSubmissionInput(
 
     if (input.healthcareProfessionals && input.healthcareProfessionals.length > 0) {
         input.healthcareProfessionals.forEach((hp, index) => {
+            // The first linked facility becomes the facility approval links the professional to.
+            if (hp.facilityIds?.some(id => !UUID_REGEX.test(id)) || (hp.facilityIds?.length ?? 0) > 100) {
+                validationResults.hasErrors = true
+                validationResults.errors?.push({
+                    field: `healthcareProfessionals[${index}].facilityIds`,
+                    errorCode: ErrorCode.INVALID_ID,
+                    httpStatus: 400
+                })
+            }
+
             if (hp.names) {
                 const namesValidation: Result<unknown> = {
                     data: undefined,

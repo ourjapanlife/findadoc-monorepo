@@ -318,7 +318,17 @@
     "submissionSuccessful": "Thank you for contributing! Your submission about the doctor has been successfully recorded. We’re grateful for your support!",
     "submitButton": "Submit",
     "optional": "optional",
-    "otherNotes": "Other notes"
+    "otherNotes": "Other notes",
+    "facilityHeading": "Where does this doctor work?",
+    "facilityHint": "Search our clinics and hospitals. If it is not listed, keep the name you typed and add a Google Maps link if you have one.",
+    "facilityName": "Clinic or hospital name",
+    "facilityChange": "Change",
+    "facilitySuggestions": "Clinics and hospitals in Find a Doc",
+    "facilitySuggestionsCount": "{n} matching clinics or hospitals",
+    "facilityNoMatch": "Not in Find a Doc yet. We will use the name you typed.",
+    "facilityValidation": "Choose a clinic or hospital, type its name, or add a Google Maps link",
+    "existingPlaceUse": "Add the doctor at this clinic",
+    "previewFacility": "Clinic or hospital"
   },
   "searchBar": {
     "allSpecialties": "All Specialties",
@@ -794,7 +804,8 @@
     "successMessageUpdated": "Submission updated successfully",
     "successMessageApproved": "Submission approved successfully",
     "linkedRecordsFailed": "The linked clinic or professional could not be loaded. Approving now would add it as new. Try again.",
-    "retryLinkedRecords": "Try again"
+    "retryLinkedRecords": "Try again",
+    "submittedFacilityName": "Facility name from the submitter:"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Spoken languages",

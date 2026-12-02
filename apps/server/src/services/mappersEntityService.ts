@@ -216,6 +216,8 @@ export function submissionFromRow(row: Selectable<SubmissionsTable>): gqlTypes.S
         createdDate: row.created_date,
         updatedDate: row.updated_date,
         notes: row.notes ?? undefined,
+        facilityId: row.facilities_id,
+        facilityName: row.facility_name ?? null,
         kind: isCorrection ? gqlTypes.SubmissionKind.Correction : gqlTypes.SubmissionKind.Listing,
         // The database requires facilities_id on a correction. The check keeps the type honest.
         correction: isCorrection && row.facilities_id !== null
@@ -240,7 +242,8 @@ export function submissionInsertRow(input: gqlTypes.CreateSubmissionInput): Inse
         facility_partial: null,
         healthcare_professionals_partial: null,
         hps_id: null,
-        facilities_id: null,
+        facilities_id: input.facilityId ?? null,
+        facility_name: input.facilityName?.trim() ? input.facilityName.trim() : null,
         notes: input.notes ?? null,
         created_date: new Date().toISOString(),
         updated_date: new Date().toISOString()

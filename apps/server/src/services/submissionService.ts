@@ -114,7 +114,7 @@ function resolveSubmissionStatusFilter(
 }
 
 function buildSubmissionUpdatePatch(
-    current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date'>,
+    current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date' | 'kind'>,
     fieldsToUpdate: Partial<gqlTypes.UpdateSubmissionInput>
 ): Record<string, unknown> {
     const nextStatus = resolveSubmissionStatusFilter(fieldsToUpdate, () => {
@@ -144,6 +144,11 @@ function buildSubmissionUpdatePatch(
 
     if (fieldsToUpdate.healthcareProfessionals !== undefined) {
         patch.healthcare_professionals_partial = asJsonb(fieldsToUpdate.healthcareProfessionals ?? [])
+        // On an open listing the professional's first linked facility is the one approval uses.
+        // The moderator can keep the facility the submitter picked, choose another, or unlink it.
+        if (current.kind === SUBMISSION_KIND.LISTING && current.status !== SUBMISSION_STATUS.APPROVED) {
+            patch.facilities_id = fieldsToUpdate.healthcareProfessionals?.[0]?.facilityIds?.[0] ?? null
+        }
     }
 
     if (fieldsToUpdate.facility !== undefined) {
@@ -568,6 +573,17 @@ export async function countSubmissions(
     }
 }
 
+/** True when the facility exists and is not archived. Locks the row for the rest of the transaction. */
+async function isActiveFacility(transaction: Transaction<Database>, facilityId: string): Promise<boolean> {
+    const facility = await transaction.selectFrom('facilities')
+        .select(['id', 'archived_at'])
+        .where('id', '=', facilityId)
+        .forShare()
+        .executeTakeFirst()
+
+    return facility !== undefined && facility.archived_at === null
+}
+
 export const createSubmission = async (
     submissionInput: gqlTypes.CreateSubmissionInput,
     updatedBy: string
@@ -587,8 +603,15 @@ export const createSubmission = async (
         }
 
         const mapsUrl = await canonicalMapsFields(submissionInput.googleMapsUrl)
+        const facilityId = submissionInput.facilityId ?? null
+        const facilityName = submissionInput.facilityName?.trim() ? submissionInput.facilityName.trim() : null
 
         const gqlSubmission = await db.transaction().execute(async transaction => {
+            // A picked facility must still be in the directory. FOR SHARE keeps it from being archived meanwhile.
+            if (facilityId !== null && !await isActiveFacility(transaction, facilityId)) {
+                return null
+            }
+
             // Insert submission
             const createdDate = new Date().toISOString()
             const insertedSubmission = await transaction
@@ -601,7 +624,8 @@ export const createSubmission = async (
                     facility_partial: null,
                     healthcare_professionals_partial: null,
                     hps_id: null,
-                    facilities_id: null,
+                    facilities_id: facilityId,
+                    facility_name: facilityName,
                     notes: submissionInput.notes ?? null,
                     created_date: createdDate,
                     updated_date: createdDate,
@@ -622,6 +646,14 @@ export const createSubmission = async (
 
             return plainGqlSubmission
         })
+
+        if (gqlSubmission === null) {
+            return {
+                data: {} as gqlTypes.Submission,
+                hasErrors: true,
+                errors: [{ field: 'facilityId', errorCode: ErrorCode.NOT_FOUND, httpStatus: 404 }]
+            }
+        }
 
         logger.info(`DB-CREATE: submission ${gqlSubmission.id} created`)
         return { data: gqlSubmission, hasErrors: false }
@@ -916,6 +948,15 @@ export const approveSubmission = async (
             }
 
             let finalFacilityId = currentSubmission.facilities_id
+
+            // The directory facility the submitter or moderator picked must still be active.
+            if (finalFacilityId && !await isActiveFacility(transaction, finalFacilityId)) {
+                throw new SubmissionApprovalValidationError([{
+                    field: 'facilityId',
+                    errorCode: ErrorCode.NOT_FOUND,
+                    httpStatus: 404
+                }])
+            }
 
             // Create facility if needed
             if (!finalFacilityId) {

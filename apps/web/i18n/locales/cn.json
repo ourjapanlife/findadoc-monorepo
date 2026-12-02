@@ -230,7 +230,17 @@
     "optional": "可选",
     "otherNotes": "其他建议或注释",
     "submissionSuccessful": "感谢你的贡献。关于这位医生的提交已记录。谢谢你的支持。",
-    "existingPlacePossible": "此链接可能与数据库中已有的医疗机构相符："
+    "existingPlacePossible": "此链接可能与数据库中已有的医疗机构相符：",
+    "facilityHeading": "这位医生在哪里工作？",
+    "facilityHint": "搜索我们收录的诊所和医院。如果没有找到，可以保留您输入的名称，如有 Google 地图链接也请添加。",
+    "facilityName": "诊所或医院名称",
+    "facilityChange": "更改",
+    "facilitySuggestions": "Find a Doc 收录的诊所和医院",
+    "facilitySuggestionsCount": "{n} 家匹配的诊所或医院",
+    "facilityNoMatch": "Find a Doc 尚未收录。我们将使用您输入的名称。",
+    "facilityValidation": "请选择诊所或医院、输入其名称，或添加 Google 地图链接",
+    "existingPlaceUse": "将医生添加到这家诊所",
+    "previewFacility": "诊所或医院"
   },
   "searchBar": {
     "allSpecialties": "所有专科",
@@ -435,7 +445,8 @@
     "successMessageApproved": "提交已批准",
     "useExistingFacility": "使用此医疗机构",
     "linkedRecordsFailed": "无法加载关联的机构或医疗人员。现在批准会将其作为新记录添加。请重试。",
-    "retryLinkedRecords": "重试"
+    "retryLinkedRecords": "重试",
+    "submittedFacilityName": "提交者输入的机构名称："
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "医疗机构名称未知",

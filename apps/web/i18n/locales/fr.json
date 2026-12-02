@@ -230,7 +230,17 @@
     "otherNotes": "Autres remarques",
     "firstNameValidation": "Saisissez un prénom",
     "submissionSuccessful": "Merci pour votre contribution. Votre signalement concernant le médecin a bien été enregistré. Nous vous sommes reconnaissants.",
-    "existingPlacePossible": "Ce lien correspond peut-être déjà à une clinique de la base :"
+    "existingPlacePossible": "Ce lien correspond peut-être déjà à une clinique de la base :",
+    "facilityHeading": "Où travaille ce médecin ?",
+    "facilityHint": "Cherchez parmi nos cliniques et hôpitaux. S'il n'apparaît pas, gardez le nom saisi et ajoutez un lien Google Maps si vous en avez un.",
+    "facilityName": "Nom de la clinique ou de l'hôpital",
+    "facilityChange": "Modifier",
+    "facilitySuggestions": "Cliniques et hôpitaux dans Find a Doc",
+    "facilitySuggestionsCount": "{n} cliniques ou hôpitaux correspondants",
+    "facilityNoMatch": "Pas encore dans Find a Doc. Nous utiliserons le nom saisi.",
+    "facilityValidation": "Choisissez une clinique ou un hôpital, saisissez son nom ou ajoutez un lien Google Maps",
+    "existingPlaceUse": "Ajouter le médecin à cette clinique",
+    "previewFacility": "Clinique ou hôpital"
   },
   "searchBar": {
     "allSpecialties": "Toutes les spécialités",
@@ -381,7 +391,8 @@
     "successMessageApproved": "Soumission approuvée",
     "useExistingFacility": "Utiliser cette clinique",
     "linkedRecordsFailed": "L’établissement ou le professionnel lié n’a pas pu être chargé. L’approuver maintenant le créerait comme nouveau. Réessayez.",
-    "retryLinkedRecords": "Réessayer"
+    "retryLinkedRecords": "Réessayer",
+    "submittedFacilityName": "Nom de l'établissement indiqué par l'auteur :"
   },
   "login": {
     "checkingauth": "Vérification de l’authentification…",

@@ -270,7 +270,17 @@
     "submitButton": "Invia",
     "optional": "Opzionale",
     "otherNotes": "Altre note",
-    "existingPlacePossible": "Questo link potrebbe corrispondere a una clinica già nel database:"
+    "existingPlacePossible": "Questo link potrebbe corrispondere a una clinica già nel database:",
+    "facilityHeading": "Dove lavora questo medico?",
+    "facilityHint": "Cerca tra le nostre cliniche e ospedali. Se non c'è, mantieni il nome digitato e aggiungi un link di Google Maps se lo hai.",
+    "facilityName": "Nome della clinica o dell'ospedale",
+    "facilityChange": "Cambia",
+    "facilitySuggestions": "Cliniche e ospedali su Find a Doc",
+    "facilitySuggestionsCount": "{n} cliniche o ospedali corrispondenti",
+    "facilityNoMatch": "Non ancora su Find a Doc. Useremo il nome digitato.",
+    "facilityValidation": "Scegli una clinica o un ospedale, digita il nome o aggiungi un link di Google Maps",
+    "existingPlaceUse": "Aggiungi il medico a questa clinica",
+    "previewFacility": "Clinica o ospedale"
   },
   "searchBar": {
     "allSpecialties": "Tutte le specialità",
@@ -651,7 +661,8 @@
     "successMessageApproved": "Invio approvato",
     "useExistingFacility": "Usa questa clinica",
     "linkedRecordsFailed": "Impossibile caricare la struttura o il professionista collegato. Approvando ora verrebbe aggiunto come nuovo. Riprova.",
-    "retryLinkedRecords": "Riprova"
+    "retryLinkedRecords": "Riprova",
+    "submittedFacilityName": "Nome della struttura indicato dall'utente:"
   },
   "specialties": {
     "allergyAndImmunology": "Allergologo/Allergologa",

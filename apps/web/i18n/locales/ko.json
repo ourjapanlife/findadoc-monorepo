@@ -318,7 +318,17 @@
     "submitButton": "제출",
     "optional": "선택",
     "otherNotes": "기타 메모",
-    "existingPlacePossible": "이 링크는 데이터베이스에 있는 의료기관과 일치할 수 있습니다:"
+    "existingPlacePossible": "이 링크는 데이터베이스에 있는 의료기관과 일치할 수 있습니다:",
+    "facilityHeading": "이 의사는 어디에서 근무하나요?",
+    "facilityHint": "등록된 병원과 의원을 검색하세요. 없으면 입력한 이름을 그대로 두고, Google 지도 링크가 있으면 추가해 주세요.",
+    "facilityName": "병원 또는 의원 이름",
+    "facilityChange": "변경",
+    "facilitySuggestions": "Find a Doc에 등록된 병원 및 의원",
+    "facilitySuggestionsCount": "일치하는 병원 또는 의원 {n}곳",
+    "facilityNoMatch": "아직 Find a Doc에 없습니다. 입력한 이름을 사용합니다.",
+    "facilityValidation": "병원 또는 의원을 선택하거나, 이름을 입력하거나, Google 지도 링크를 추가하세요",
+    "existingPlaceUse": "이 의원에 의사 추가",
+    "previewFacility": "병원 또는 의원"
   },
   "searchBar": {
     "allSpecialties": "모든 진료 과목",
@@ -794,7 +804,8 @@
     "successMessageApproved": "제보가 승인되었습니다",
     "useExistingFacility": "이 의료기관 사용",
     "linkedRecordsFailed": "연결된 시설 또는 의료인을 불러오지 못했습니다. 지금 승인하면 새 항목으로 추가됩니다. 다시 시도하세요.",
-    "retryLinkedRecords": "다시 시도"
+    "retryLinkedRecords": "다시 시도",
+    "submittedFacilityName": "제출자가 입력한 시설 이름:"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "구사 언어",

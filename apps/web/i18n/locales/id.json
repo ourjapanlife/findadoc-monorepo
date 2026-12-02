@@ -318,7 +318,17 @@
     "submissionSuccessful": "Terima kasih atas kontribusi Anda! Pengajuan Anda tentang dokter tersebut telah berhasil dicatat. Kami sangat menghargai dukungan Anda!",
     "submitButton": "Kirim",
     "optional": "opsional",
-    "otherNotes": "Catatan lain"
+    "otherNotes": "Catatan lain",
+    "facilityHeading": "Di mana dokter ini bekerja?",
+    "facilityHint": "Cari klinik dan rumah sakit kami. Jika tidak ada, gunakan nama yang Anda ketik dan tambahkan tautan Google Maps jika ada.",
+    "facilityName": "Nama klinik atau rumah sakit",
+    "facilityChange": "Ubah",
+    "facilitySuggestions": "Klinik dan rumah sakit di Find a Doc",
+    "facilitySuggestionsCount": "{n} klinik atau rumah sakit yang cocok",
+    "facilityNoMatch": "Belum ada di Find a Doc. Kami akan memakai nama yang Anda ketik.",
+    "facilityValidation": "Pilih klinik atau rumah sakit, ketik namanya, atau tambahkan tautan Google Maps",
+    "existingPlaceUse": "Tambahkan dokter di klinik ini",
+    "previewFacility": "Klinik atau rumah sakit"
   },
   "searchBar": {
     "allSpecialties": "Semua Spesialisasi",
@@ -794,7 +804,8 @@
     "successMessageApproved": "Pengajuan berhasil disetujui",
     "submissionRejected": "Pengajuan ditolak",
     "linkedRecordsFailed": "Fasilitas atau tenaga kesehatan yang tertaut tidak dapat dimuat. Menyetujui sekarang akan menambahkannya sebagai data baru. Coba lagi.",
-    "retryLinkedRecords": "Coba lagi"
+    "retryLinkedRecords": "Coba lagi",
+    "submittedFacilityName": "Nama fasilitas dari pengirim:"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Bahasa yang digunakan",

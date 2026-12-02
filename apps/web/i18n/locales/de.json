@@ -230,7 +230,17 @@
     "optional": "optional",
     "otherNotes": "Andere Anmerkungen",
     "submissionSuccessful": "Danke für Ihren Beitrag. Ihre Angaben zur Ärztin oder zum Arzt wurden gespeichert. Wir danken Ihnen für die Unterstützung.",
-    "existingPlacePossible": "Dieser Link könnte bereits einer Klinik in der Datenbank entsprechen:"
+    "existingPlacePossible": "Dieser Link könnte bereits einer Klinik in der Datenbank entsprechen:",
+    "facilityHeading": "Wo arbeitet diese Ärztin oder dieser Arzt?",
+    "facilityHint": "Suchen Sie in unseren Kliniken und Krankenhäusern. Ist sie nicht dabei, behalten Sie den eingegebenen Namen und fügen Sie einen Google-Maps-Link hinzu, falls vorhanden.",
+    "facilityName": "Name der Klinik oder des Krankenhauses",
+    "facilityChange": "Ändern",
+    "facilitySuggestions": "Kliniken und Krankenhäuser bei Find a Doc",
+    "facilitySuggestionsCount": "{n} passende Kliniken oder Krankenhäuser",
+    "facilityNoMatch": "Noch nicht bei Find a Doc. Wir verwenden den eingegebenen Namen.",
+    "facilityValidation": "Wählen Sie eine Klinik oder ein Krankenhaus, geben Sie den Namen ein oder fügen Sie einen Google-Maps-Link hinzu",
+    "existingPlaceUse": "Ärztin oder Arzt bei dieser Klinik hinzufügen",
+    "previewFacility": "Klinik oder Krankenhaus"
   },
   "searchBar": {
     "allSpecialties": "Alle Fachgebiete",
@@ -530,7 +540,8 @@
     "successMessageApproved": "Einreichung genehmigt",
     "useExistingFacility": "Diese Klinik verwenden",
     "linkedRecordsFailed": "Die verknüpfte Einrichtung oder Fachkraft konnte nicht geladen werden. Eine Freigabe würde sie jetzt neu anlegen. Versuchen Sie es erneut.",
-    "retryLinkedRecords": "Erneut versuchen"
+    "retryLinkedRecords": "Erneut versuchen",
+    "submittedFacilityName": "Einrichtungsname der einreichenden Person:"
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "Name der Einrichtung unbekannt",

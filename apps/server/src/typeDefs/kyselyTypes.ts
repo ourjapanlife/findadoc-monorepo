@@ -170,6 +170,8 @@ export interface SubmissionsTable {
     reporter_relation: ColumnType<gqlTypes.CorrectionReporterRelation | null,
         gqlTypes.CorrectionReporterRelation | null | undefined, gqlTypes.CorrectionReporterRelation | null>
     duplicate_listing_url: ColumnType<string | null, string | null | undefined, string | null>
+    /** The facility name a visitor typed when the facility is not in the directory. Null otherwise. */
+    facility_name: ColumnType<string | null, string | null | undefined, string | null>
 }
 
 /**

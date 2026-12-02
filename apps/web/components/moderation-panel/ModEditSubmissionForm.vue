@@ -29,6 +29,14 @@
         </div>
         <div class="grid items-start gap-6 landscape:grid-cols-2">
             <section class="mod-sheet">
+                <p
+                    v-if="submittedFacilityName"
+                    class="mb-3 text-sm text-primary-text"
+                    data-testid="mod-submission-facility-name"
+                >
+                    <span class="font-semibold">{{ t('modSubmissionForm.submittedFacilityName') }}</span>
+                    {{ submittedFacilityName }}
+                </p>
                 <div
                     v-if="!currentExistingHealthcareProfessionals.length"
                     class="mod-picker"
@@ -123,6 +131,8 @@ import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { useAppToast } from '~/composables/useAppToast'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
+import { SubmissionKind } from '@findadoc/graphql'
+import { hasJapaneseCharacters } from '~/utils/stringUtils'
 import type { Submission,
     MutationUpdateSubmissionArgs,
     Facility,
@@ -163,6 +173,8 @@ const { facilitySectionFields } = storeToRefs(facilitiesStore)
 const { healthcareProfessionalSectionFields } = storeToRefs(healthcareProfessionalsStore)
 
 const currentSubmissionNotes = ref('')
+/** The facility name the submitter typed when the facility was not in the directory. */
+const submittedFacilityName = computed(() => moderationSubmissionStore.selectedSubmissionData?.facilityName ?? '')
 const editing = provideModerationFormEditing(false)
 const isEditing = computed(() => editing.value)
 
@@ -404,8 +416,11 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
         = healthcareProfessionalsStore.healthcareProfessionalSectionFields
 
     // Facility fields
-    facilitySectionFields.nameEn = submissionData?.facility?.nameEn ?? ''
-    facilitySectionFields.nameJa = submissionData?.facility?.nameJa ?? ''
+    // A new facility starts from the name the submitter typed, under the script it is written in.
+    const typedFacilityName = submissionData?.facility ? '' : submissionData?.facilityName ?? ''
+    const typedNameIsJapanese = hasJapaneseCharacters(typedFacilityName)
+    facilitySectionFields.nameEn = submissionData?.facility?.nameEn ?? (typedNameIsJapanese ? '' : typedFacilityName)
+    facilitySectionFields.nameJa = submissionData?.facility?.nameJa ?? (typedNameIsJapanese ? typedFacilityName : '')
     facilitySectionFields.phone = submissionData?.facility?.contact?.phone ?? ''
     facilitySectionFields.email = submissionData?.facility?.contact?.email ?? ''
     facilitySectionFields.website = submissionData?.facility?.contact?.website ?? ''
@@ -457,6 +472,11 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
         = hp?.names ?? namesFromSubmittedName(submittedHealthcareProfessionalName)
 
     healthcareProfessionalSections.facilityIds = [...(hp?.facilityIds ?? [])]
+    // On first load, a listing whose submitter picked one of our facilities starts linked to it.
+    if (!isEditSubmissionFormInitialized.value && !hp && submissionData?.facilityId
+      && submissionData.kind === SubmissionKind.Listing) {
+        healthcareProfessionalSections.facilityIds = [submissionData.facilityId]
+    }
     // A searched clinic may sit outside the preloaded page. Keep the object already picked.
     currentFacilityRelations.value = mapIdsToEntities(
         healthcareProfessionalSections.facilityIds,

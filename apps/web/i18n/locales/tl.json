@@ -230,7 +230,17 @@
     "otherNotes": "Iba pang tala",
     "submissionSuccessful": "Maraming salamat sa iyong kontribusyon! Ang iyong na-isumiteng detalye tungkol sa doktor ay matagumpay na naitala. Kami ay lubos na nagpapasalamat sa iyong suporta!",
     "spokenLanguageValidation": "Pumili ng kahit isang wika bukod sa Japanese",
-    "existingPlacePossible": "Maaaring tumugma na ang link na ito sa isang klinika sa database:"
+    "existingPlacePossible": "Maaaring tumugma na ang link na ito sa isang klinika sa database:",
+    "facilityHeading": "Saan nagtatrabaho ang doktor na ito?",
+    "facilityHint": "Hanapin ang aming mga klinika at ospital. Kung wala sa listahan, panatilihin ang pangalang tinype mo at magdagdag ng link ng Google Maps kung mayroon.",
+    "facilityName": "Pangalan ng klinika o ospital",
+    "facilityChange": "Palitan",
+    "facilitySuggestions": "Mga klinika at ospital sa Find a Doc",
+    "facilitySuggestionsCount": "{n} tugmang klinika o ospital",
+    "facilityNoMatch": "Wala pa sa Find a Doc. Gagamitin namin ang pangalang tinype mo.",
+    "facilityValidation": "Pumili ng klinika o ospital, i-type ang pangalan nito, o magdagdag ng link ng Google Maps",
+    "existingPlaceUse": "Idagdag ang doktor sa klinikang ito",
+    "previewFacility": "Klinika o ospital"
   },
   "searchBar": {
     "allSpecialties": "Lahat ng Espesyalidad",
@@ -564,7 +574,8 @@
     "successMessageApproved": "Naaprubahan ang pagsusumite",
     "useExistingFacility": "Gamitin ang klinikang ito",
     "linkedRecordsFailed": "Hindi ma-load ang naka-link na pasilidad o propesyonal. Kapag inaprubahan ngayon, idaragdag ito bilang bago. Subukang muli.",
-    "retryLinkedRecords": "Subukang muli"
+    "retryLinkedRecords": "Subukang muli",
+    "submittedFacilityName": "Pangalan ng pasilidad mula sa nagsumite:"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Hindi ito natuloy. Pakisubukan muli.",

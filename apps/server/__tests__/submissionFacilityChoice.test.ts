@@ -1,0 +1,159 @@
+import { describe, expect, test } from 'vitest'
+import request from 'supertest'
+import { faker } from '@faker-js/faker'
+import type { CreateSubmissionInput, Submission } from '@findadoc/graphql'
+import { ErrorCode, type Error } from '../src/result.js'
+import { generateRandomCreateSubmissionInput } from '../src/fakeData/fakeSubmissions.js'
+import { generateRandomCreateHealthcareProfessionalInput } from '../src/fakeData/fakeHealthcareProfessionals.js'
+import { validateCreateSubmissionInputs } from '../src/validation/validateSubmissions.js'
+import { gqlApiUrl, sharedFacilityIds } from './testSetup.test.js'
+
+const createSubmissionMutation = `mutation test_createSubmissionFacility($input: CreateSubmissionInput!) {
+    createSubmission(input: $input) {
+        id
+        googleMapsUrl
+        facilityId
+        facilityName
+    }
+}`
+
+const updateSubmissionMutation = `mutation test_updateSubmissionFacility($id: ID!, $input: UpdateSubmissionInput!) {
+    updateSubmission(id: $id, input: $input) {
+        id
+        facilityId
+        isApproved
+    }
+}`
+
+const facilityProfessionalsQuery = `query test_facilityProfessionals($id: ID!) {
+    facility(id: $id) {
+        id
+        healthcareProfessionalIds
+    }
+}`
+
+/** A new doctor submission without a Maps link. */
+function submissionWithoutMapsUrl(fields: Partial<CreateSubmissionInput>): CreateSubmissionInput {
+    return { ...generateRandomCreateSubmissionInput(), googleMapsUrl: undefined, ...fields }
+}
+
+async function createSubmission(input: CreateSubmissionInput) {
+    return request(gqlApiUrl).post('').send({ query: createSubmissionMutation, variables: { input } })
+}
+
+function errorsOf(body: { errors?: { extensions: { errors: Error[] } }[] }): Error[] {
+    return body.errors?.[0]?.extensions.errors ?? []
+}
+
+describe('createSubmission facility choice', () => {
+    test('saves a directory facility without a Maps link', async () => {
+        const facilityId = sharedFacilityIds[0]
+        const response = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
+
+        expect(response.body.errors).toBeUndefined()
+        const created = response.body.data.createSubmission as Submission
+        expect(created.facilityId).toBe(facilityId)
+        expect(created.facilityName).toBeNull()
+        expect(created.googleMapsUrl).toBe('')
+    })
+
+    test('saves a typed facility name without a Maps link', async () => {
+        const response = await createSubmission(submissionWithoutMapsUrl({ facilityName: '  Sakura Clinic  ' }))
+
+        expect(response.body.errors).toBeUndefined()
+        const created = response.body.data.createSubmission as Submission
+        expect(created.facilityName).toBe('Sakura Clinic')
+        expect(created.facilityId).toBeNull()
+    })
+
+    test('refuses a submission that names no facility', async () => {
+        const response = await createSubmission(submissionWithoutMapsUrl({}))
+
+        expect(errorsOf(response.body)).toContainEqual(expect.objectContaining({
+            field: 'facility',
+            errorCode: ErrorCode.SUBMISSION_FACILITY_REQUIRED
+        }))
+    })
+
+    test('refuses a facility that is not in the directory', async () => {
+        const response = await createSubmission(submissionWithoutMapsUrl({ facilityId: faker.string.uuid() }))
+
+        expect(errorsOf(response.body)).toContainEqual(expect.objectContaining({
+            field: 'facilityId',
+            errorCode: ErrorCode.NOT_FOUND
+        }))
+    })
+})
+
+describe('approveSubmission with a directory facility', () => {
+    test('links the new professional to the picked facility instead of creating one', async () => {
+        const facilityId = sharedFacilityIds[0]
+        const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
+        const submissionId = (created.body.data.createSubmission as Submission).id
+
+        const before = await request(gqlApiUrl).post('')
+            .send({ query: facilityProfessionalsQuery, variables: { id: facilityId } })
+        const professionalsBefore = before.body.data.facility.healthcareProfessionalIds as string[]
+
+        const professional = { ...generateRandomCreateHealthcareProfessionalInput(), facilityIds: [facilityId] }
+        const saved = await request(gqlApiUrl).post('').send({
+            query: updateSubmissionMutation,
+            variables: { id: submissionId, input: { healthcareProfessionals: [professional] } }
+        })
+        expect(saved.body.errors).toBeUndefined()
+        expect(saved.body.data.updateSubmission.facilityId).toBe(facilityId)
+
+        const approved = await request(gqlApiUrl).post('').send({
+            query: updateSubmissionMutation,
+            variables: { id: submissionId, input: { isApproved: true } }
+        })
+        expect(approved.body.errors).toBeUndefined()
+        expect(approved.body.data.updateSubmission.isApproved).toBe(true)
+        expect(approved.body.data.updateSubmission.facilityId).toBe(facilityId)
+
+        const after = await request(gqlApiUrl).post('')
+            .send({ query: facilityProfessionalsQuery, variables: { id: facilityId } })
+        const professionalsAfter = after.body.data.facility.healthcareProfessionalIds as string[]
+        expect(professionalsAfter.length).toBe(professionalsBefore.length + 1)
+    })
+
+    test('lets a moderator unlink the facility the submitter picked', async () => {
+        const created = await createSubmission(submissionWithoutMapsUrl({ facilityId: sharedFacilityIds[0] }))
+        const submissionId = (created.body.data.createSubmission as Submission).id
+
+        const professional = { ...generateRandomCreateHealthcareProfessionalInput(), facilityIds: [] }
+        const saved = await request(gqlApiUrl).post('').send({
+            query: updateSubmissionMutation,
+            variables: { id: submissionId, input: { healthcareProfessionals: [professional] } }
+        })
+
+        expect(saved.body.errors).toBeUndefined()
+        expect(saved.body.data.updateSubmission.facilityId).toBeNull()
+    })
+})
+
+describe('validateCreateSubmissionInputs facility fields', () => {
+    test('refuses a facility name over 200 characters', () => {
+        const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ facilityName: 'a'.repeat(201) }))
+
+        expect(result.errors).toContainEqual(expect.objectContaining({
+            field: 'facilityName',
+            errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG
+        }))
+    })
+
+    test('refuses a facility id that is not a uuid', () => {
+        const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ facilityId: 'not-an-id' }))
+
+        expect(result.errors).toContainEqual(expect.objectContaining({
+            field: 'facilityId',
+            errorCode: ErrorCode.INVALID_ID
+        }))
+    })
+
+    test('accepts a Maps link alone, as before', () => {
+        const result = validateCreateSubmissionInputs(generateRandomCreateSubmissionInput())
+
+        expect(result.hasErrors).toBe(false)
+    })
+})

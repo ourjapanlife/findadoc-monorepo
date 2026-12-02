@@ -1,5 +1,6 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
 import { test, expect } from '@playwright/test'
+import { assertLocalApiOk, requireLocalRows, skipIfLocalApiIsDown } from './localApi'
 
 test.describe('Submit page', () => {
     test.describe('Desktop resolution', () => {
@@ -64,6 +65,49 @@ test.describe('Submit page', () => {
             await page.getByTestId('submit-add-language').selectOption('en_US')
             await expect(page.getByText(enUS.submitPage.spokenLanguageValidation)).toBeHidden()
             await expect(page.getByTestId('submit-language-ja')).toBeVisible()
+        })
+
+        test('asks where the doctor works before submitting', async ({ page }) => {
+            await page.getByRole('button', { name: enUS.submitPage.submitButton }).click()
+            await expect(page.getByTestId('submit-facility-error')).toHaveText(enUS.submitPage.facilityValidation)
+            await page.getByTestId('submit-input-facility').fill('Hoshi Hospital')
+            await expect(page.getByTestId('submit-facility-error')).toBeHidden()
+        })
+
+        test('accepts a facility name without a maps link', async ({ page }) => {
+            await page.getByTestId('submit-input-facility').fill('Hoshi Hospital')
+            await expect(page.getByTestId('submit-preview-facility')).toHaveText('Hoshi Hospital')
+            await page.getByRole('button', { name: enUS.submitPage.submitButton }).click()
+            await expect(page.getByTestId('submit-facility-error')).toBeHidden()
+            await expect(page.getByText(enUS.submitPage.googleMapsValidation)).toBeHidden()
+        })
+
+        test('suggests a clinic from the directory and adds the doctor there', async ({ page, request }) => {
+            let facility: { id: string, nameEn: string } | undefined
+            try {
+                const response = await request.post('http://127.0.0.1:4000', {
+                    data: { query: 'query { facilities(filters: { limit: 1 }) { id nameEn } }' }
+                })
+                const json = await response.json() as {
+                    data?: { facilities?: { id: string, nameEn: string }[] }
+                    errors?: unknown[]
+                }
+                assertLocalApiOk(json)
+                facility = requireLocalRows(json.data?.facilities, 'local API returned no facilities')[0]
+            } catch (error) {
+                skipIfLocalApiIsDown(error)
+                return
+            }
+            if (!facility?.nameEn) {
+                return
+            }
+
+            await page.getByTestId('submit-input-facility').fill(facility.nameEn)
+            await page.getByTestId(`submit-facility-option-${facility.id}`).click()
+            await expect(page.getByTestId('submit-facility-selected')).toContainText(facility.nameEn)
+            await expect(page.getByTestId('submit-input-googlemaps')).toBeHidden()
+            await page.getByTestId('submit-facility-clear').click()
+            await expect(page.getByTestId('submit-input-facility')).toBeVisible()
         })
 
         test('shows a summary once the maps link is valid', async ({ page }) => {

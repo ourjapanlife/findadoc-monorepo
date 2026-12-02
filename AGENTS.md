@@ -236,7 +236,7 @@ Clinic and doctor pages are generated for English and Japanese only (`DIRECTORY_
 
 The generate-time directory and city list are bundled modules (`#clinic-directory`, `#doctor-directory`, `#prerender-cities`). Do not put them in `runtimeConfig`: Nitro deep-copies runtime config for every prerendered route. Production fetches the directory once (`prerender:directory`) and prerenders it in shards from that file (`NUXT_PRERENDER_SHARD`, `apps/web/utils/prerenderShard.ts`), all with one `NUXT_BUILD_ID`. Shard 0 alone renders the pages every build has and writes the once-only files.
 
-Moderation forms that already have saved data open in preview. Create forms stay editable. A Maps link that matches a clinic disables Submit on the public form. The same match is a warning in moderation, and update, approve, and create stay available.
+Moderation forms that already have saved data open in preview. Create forms stay editable. Moderation free-text fields grow to show all of their text in preview and in edit (`vAutoGrow`). The public "Add a doctor" form names the doctor's facility with one of ours (`facilityId`), a typed name (`facilityName`), or a Maps link; at least one is required and the Maps link is optional. A Maps link that matches a clinic disables Submit on the public form until the visitor picks that clinic. The same match is a warning in moderation, and update, approve, and create stay available. On a listing, the professional's first linked facility is `submissions.facilities_id`, and approval links the new professional to it instead of creating a facility.
 
 ## Clinic hostnames
 

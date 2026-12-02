@@ -230,7 +230,17 @@
     "firstNameValidation": "Введите имя",
     "spokenLanguageValidation": "Выберите хотя бы один язык кроме японского",
     "submissionSuccessful": "Спасибо за вклад. Сообщение о враче сохранено. Мы благодарны за поддержку.",
-    "existingPlacePossible": "Эта ссылка может совпадать с клиникой, которая уже есть в базе:"
+    "existingPlacePossible": "Эта ссылка может совпадать с клиникой, которая уже есть в базе:",
+    "facilityHeading": "Где работает этот врач?",
+    "facilityHint": "Найдите клинику или больницу в нашем каталоге. Если её нет, оставьте введённое название и добавьте ссылку Google Maps, если она есть.",
+    "facilityName": "Название клиники или больницы",
+    "facilityChange": "Изменить",
+    "facilitySuggestions": "Клиники и больницы в Find a Doc",
+    "facilitySuggestionsCount": "Найдено клиник или больниц: {n}",
+    "facilityNoMatch": "Пока нет в Find a Doc. Мы используем введённое название.",
+    "facilityValidation": "Выберите клинику или больницу, введите её название или добавьте ссылку Google Maps",
+    "existingPlaceUse": "Добавить врача в эту клинику",
+    "previewFacility": "Клиника или больница"
   },
   "searchBar": {
     "allSpecialties": "Все специальности",
@@ -428,7 +438,8 @@
     "successMessageApproved": "Заявка одобрена",
     "useExistingFacility": "Использовать эту клинику",
     "linkedRecordsFailed": "Не удалось загрузить связанное учреждение или специалиста. Одобрение сейчас добавит его как новое. Попробуйте ещё раз.",
-    "retryLinkedRecords": "Повторить"
+    "retryLinkedRecords": "Повторить",
+    "submittedFacilityName": "Название учреждения от отправителя:"
   },
   "login": {
     "checkingauth": "Проверка входа…",
