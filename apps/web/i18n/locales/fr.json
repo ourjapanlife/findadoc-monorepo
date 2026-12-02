@@ -1195,7 +1195,8 @@
       "dateOfBirth": "La clinique l'utilise pour vous identifier et le comparer à votre carte d'assurance.",
       "gender": "Cela peut compter pour vos soins.",
       "consultationLanguage": "Si votre médecin ne parle pas cette langue, la clinique essaiera d'organiser un interprète. Un interprète n'est pas toujours disponible pour chaque langue ou horaire.",
-      "paymentMethod": "Votre réservation n'est pas encore confirmée. Elle le sera dès que la clinique aura reçu le paiement initial. Nous vous enverrons un e-mail avec les instructions de paiement."
+      "paymentMethod": "Votre réservation n'est pas encore confirmée. Elle le sera dès que la clinique aura reçu le paiement initial. Nous vous enverrons un e-mail avec les instructions de paiement.",
+      "paymentMethodNoEmail": "Votre réservation n'est pas encore confirmée. Elle le sera dès que la clinique aura reçu le paiement initial. La clinique vous contactera avec les instructions de paiement."
     },
     "insuranceUpload": {
       "insuranceCard": "Photo de votre carte d'assurance maladie",

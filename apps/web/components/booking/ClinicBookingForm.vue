@@ -39,7 +39,7 @@
                 class="rounded-md border border-warning/40 bg-warning/10 p-3 text-sm text-primary-text"
                 data-testid="clinic-booking-pending-payment"
             >
-                {{ t('bookingPage.hints.paymentMethod') }}
+                {{ t(smsOnly ? PAYMENT_HINT_NO_EMAIL_KEY : PAYMENT_HINT_KEY) }}
             </p>
             <p
                 v-if="submissionId"
@@ -450,6 +450,11 @@ const smsOptIn = ref(false)
 const bySms = computed(() => props.form.offersSms && smsOptIn.value)
 // Set at submit: SMS with no email, so the manage link arrives by SMS only.
 const smsOnly = ref(false)
+// The payment hint promises an email with the payment instructions. A patient who chose SMS and left
+// the email empty gets none, so the hint says the clinic will contact them instead (#206).
+const PAYMENT_HINT_KEY = 'bookingPage.hints.paymentMethod'
+const PAYMENT_HINT_NO_EMAIL_KEY = 'bookingPage.hints.paymentMethodNoEmail'
+const noEmailBySms = computed(() => bySms.value && fieldText(values[EMAIL_FIELD_ID]) === '')
 const clinicKey = computed(() => bookingClinicKey(props.form))
 const stepIndex = ref(0)
 
@@ -712,7 +717,10 @@ function fieldHint(field: BookingFormField): string {
     if (!field.hintKey) {
         return ''
     }
-    return te(field.hintKey) ? t(field.hintKey) : ''
+    const hintKey = field.hintKey === PAYMENT_HINT_KEY && noEmailBySms.value
+        ? PAYMENT_HINT_NO_EMAIL_KEY
+        : field.hintKey
+    return te(hintKey) ? t(hintKey) : ''
 }
 
 function isTextLike(type: BookingFormFieldType): boolean {

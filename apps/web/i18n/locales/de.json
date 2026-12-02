@@ -1195,7 +1195,8 @@
       "dateOfBirth": "Die Klinik nutzt das, um Sie zu identifizieren und mit Ihrer Versicherungskarte abzugleichen.",
       "gender": "Das kann für Ihre Behandlung wichtig sein.",
       "consultationLanguage": "Wenn Ihre Ärztin oder Ihr Arzt diese Sprache nicht spricht, versucht die Klinik, eine Dolmetscherin oder einen Dolmetscher zu organisieren. Das ist nicht für jede Sprache und jede Uhrzeit möglich.",
-      "paymentMethod": "Ihre Reservierung ist noch nicht bestätigt. Sie wird bestätigt, sobald die Klinik die erste Zahlung erhalten hat. Wir senden Ihnen eine E-Mail mit der Zahlungsanleitung."
+      "paymentMethod": "Ihre Reservierung ist noch nicht bestätigt. Sie wird bestätigt, sobald die Klinik die erste Zahlung erhalten hat. Wir senden Ihnen eine E-Mail mit der Zahlungsanleitung.",
+      "paymentMethodNoEmail": "Ihre Reservierung ist noch nicht bestätigt. Sie wird bestätigt, sobald die Klinik die erste Zahlung erhalten hat. Die Klinik meldet sich bei Ihnen mit der Zahlungsanleitung."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto Ihrer Krankenversicherungskarte",

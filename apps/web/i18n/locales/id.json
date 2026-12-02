@@ -1195,7 +1195,8 @@
       "dateOfBirth": "Klinik menggunakan ini untuk memastikan identitas Anda dan mencocokkannya dengan kartu asuransi Anda.",
       "gender": "Ini bisa berkaitan dengan perawatan Anda.",
       "consultationLanguage": "Jika dokter Anda tidak berbicara bahasa ini, klinik akan berusaha menyediakan penerjemah. Penerjemah mungkin tidak tersedia untuk setiap bahasa atau waktu.",
-      "paymentMethod": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Kami akan mengirimkan email berisi petunjuk pembayaran."
+      "paymentMethod": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Kami akan mengirimkan email berisi petunjuk pembayaran.",
+      "paymentMethodNoEmail": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Klinik akan menghubungi Anda dengan petunjuk pembayaran."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto kartu asuransi kesehatan Anda",

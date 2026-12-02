@@ -1195,7 +1195,8 @@
       "dateOfBirth": "La clinica lo usa per identificarti e confrontarlo con la tua tessera assicurativa.",
       "gender": "Può essere importante per le tue cure.",
       "consultationLanguage": "Se il medico non parla questa lingua, la clinica cercherà di organizzare un interprete. Potrebbe non esserci un interprete per ogni lingua o orario.",
-      "paymentMethod": "La tua prenotazione non è ancora confermata. Sarà confermata quando la clinica riceverà il pagamento iniziale. Ti invieremo un'email con le istruzioni per il pagamento."
+      "paymentMethod": "La tua prenotazione non è ancora confermata. Sarà confermata quando la clinica riceverà il pagamento iniziale. Ti invieremo un'email con le istruzioni per il pagamento.",
+      "paymentMethodNoEmail": "La tua prenotazione non è ancora confermata. Sarà confermata quando la clinica riceverà il pagamento iniziale. La clinica ti contatterà con le istruzioni per il pagamento."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto della tessera sanitaria",

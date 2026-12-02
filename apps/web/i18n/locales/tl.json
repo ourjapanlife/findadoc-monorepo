@@ -1195,7 +1195,8 @@
       "dateOfBirth": "Ginagamit ito ng klinika para makilala ka at itugma sa iyong insurance card.",
       "gender": "Maaaring mahalaga ito sa iyong pangangalaga.",
       "consultationLanguage": "Kung hindi nagsasalita ng wikang ito ang iyong doktor, sisikapin ng klinika na magsaayos ng interpreter. Maaaring walang interpreter para sa bawat wika o oras.",
-      "paymentMethod": "Hindi pa kumpirmado ang iyong reserbasyon. Makukumpirma ito kapag natanggap na ng klinika ang unang bayad. Padadalhan ka namin ng email na may mga tagubilin sa pagbabayad."
+      "paymentMethod": "Hindi pa kumpirmado ang iyong reserbasyon. Makukumpirma ito kapag natanggap na ng klinika ang unang bayad. Padadalhan ka namin ng email na may mga tagubilin sa pagbabayad.",
+      "paymentMethodNoEmail": "Hindi pa kumpirmado ang iyong reserbasyon. Makukumpirma ito kapag natanggap na ng klinika ang unang bayad. Kokontakin ka ng klinika para sa mga tagubilin sa pagbabayad."
     },
     "insuranceUpload": {
       "insuranceCard": "Larawan ng iyong health insurance card",

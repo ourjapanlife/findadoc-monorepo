@@ -1195,7 +1195,8 @@
       "dateOfBirth": "Phòng khám dùng thông tin này để xác minh danh tính và đối chiếu với thẻ bảo hiểm của bạn.",
       "gender": "Thông tin này có thể liên quan đến việc khám chữa bệnh.",
       "consultationLanguage": "Nếu bác sĩ không nói được ngôn ngữ này, phòng khám sẽ cố gắng sắp xếp phiên dịch. Có thể không có phiên dịch cho mọi ngôn ngữ hoặc mọi khung giờ.",
-      "paymentMethod": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Chúng tôi sẽ gửi email hướng dẫn thanh toán cho bạn."
+      "paymentMethod": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Chúng tôi sẽ gửi email hướng dẫn thanh toán cho bạn.",
+      "paymentMethodNoEmail": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Phòng khám sẽ liên hệ với bạn để hướng dẫn thanh toán."
     },
     "insuranceUpload": {
       "insuranceCard": "Ảnh thẻ bảo hiểm y tế",

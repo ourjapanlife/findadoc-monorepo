@@ -1195,7 +1195,8 @@
       "dateOfBirth": "A clínica usa isso para identificar você e conferir com seu cartão do seguro.",
       "gender": "Isso pode ser importante para o seu atendimento.",
       "consultationLanguage": "Se o médico não falar esse idioma, a clínica tentará providenciar um intérprete. Pode não haver intérprete para todos os idiomas ou horários.",
-      "paymentMethod": "Sua reserva ainda não está confirmada. Ela será confirmada quando a clínica receber o pagamento inicial. Enviaremos um e-mail com as instruções de pagamento."
+      "paymentMethod": "Sua reserva ainda não está confirmada. Ela será confirmada quando a clínica receber o pagamento inicial. Enviaremos um e-mail com as instruções de pagamento.",
+      "paymentMethodNoEmail": "Sua reserva ainda não está confirmada. Ela será confirmada quando a clínica receber o pagamento inicial. A clínica entrará em contato com as instruções de pagamento."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto do cartão do seguro de saúde",

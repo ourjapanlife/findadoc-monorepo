@@ -83,6 +83,20 @@ const onlineConsultForm = {
     ]
 }
 
+/** A clinic that offers SMS (#206) and asks how the patient pays. */
+const smsPaymentForm = {
+    ...onlineConsultForm,
+    offersSms: true,
+    fields: [
+        formField('email', 'EMAIL'),
+        formField('phone', 'PHONE', { phoneRegion: 'JP', maxLength: 40 }),
+        formField('paymentMethod', 'SELECT', {
+            hintKey: 'bookingPage.hints.paymentMethod',
+            options: selectOptions('paymentMethod', ['creditCard', 'bankTransfer', 'payPay'])
+        })
+    ]
+}
+
 const facility = {
     id: FACILITY_ID,
     nameEn: 'Test Clinic',
@@ -108,7 +122,7 @@ async function mockBookingApi(page: Page, ...answers: Array<boolean | 'error'>):
 
 async function mockBookingApiWithForm(
     page: Page,
-    form: typeof bookingForm | typeof onlineConsultForm,
+    form: typeof bookingForm | typeof onlineConsultForm | typeof smsPaymentForm,
     ...answers: Array<boolean | 'error'>
 ): Promise<void> {
     let availabilityCalls = 0
@@ -256,5 +270,25 @@ test.describe('the online consult form', () => {
             .toHaveText(/Your reservation is not confirmed yet\. It is confirmed once the clinic receives the initial payment\./)
         await expect(page.getByTestId('clinic-booking-field-paymentMethod'))
             .toHaveAttribute('aria-describedby', 'booking-paymentMethod-hint')
+    })
+})
+
+test.describe('the payment notice for a patient who chose SMS', () => {
+    test.beforeEach(async ({ page }) => {
+        await mockBookingApiWithForm(page, smsPaymentForm, true)
+        await page.goto(`/book/${FACILITY_ID}?preview=1&form=showcase-intake-v1`)
+        await expect(page.getByTestId('clinic-booking-form')).toBeVisible()
+    })
+
+    test('does not promise an email when the patient left the email empty', async ({ page }) => {
+        const hint = page.getByTestId('clinic-booking-hint-paymentMethod')
+        await expect(hint).toContainText('We will email you instructions for paying.')
+
+        await page.getByTestId('clinic-booking-sms-opt-in-toggle').check()
+        await expect(hint).toContainText('The clinic will contact you with instructions for paying.')
+        await expect(hint).not.toContainText('email')
+
+        await page.getByTestId('clinic-booking-field-email').fill('patient@example.com')
+        await expect(hint).toContainText('We will email you instructions for paying.')
     })
 })

@@ -1195,7 +1195,8 @@
       "dateOfBirth": "The clinic uses this to identify you and to match your insurance card.",
       "gender": "This can matter for your care.",
       "consultationLanguage": "If your doctor does not speak this language, the clinic will try to arrange an interpreter. An interpreter may not be available for every language or time.",
-      "paymentMethod": "Your reservation is not confirmed yet. It is confirmed once the clinic receives the initial payment. We will email you instructions for paying."
+      "paymentMethod": "Your reservation is not confirmed yet. It is confirmed once the clinic receives the initial payment. We will email you instructions for paying.",
+      "paymentMethodNoEmail": "Your reservation is not confirmed yet. It is confirmed once the clinic receives the initial payment. The clinic will contact you with instructions for paying."
     },
     "insuranceUpload": {
       "insuranceCard": "Photo of your health insurance card",
