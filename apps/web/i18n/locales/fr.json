@@ -714,7 +714,9 @@
     "invalidOpeningHours": "Vérifiez les horaires : chaque plage doit se terminer après son début, et les plages d'un même jour ne peuvent pas se chevaucher.",
     "additionalInfoBothLanguages": "Rédigez la note pour les visiteurs en anglais et en japonais, ou laissez les deux vides.",
     "alreadyArchived": "Cette fiche est déjà archivée. Rechargez la page pour la voir.",
-    "notArchived": "Cette fiche n'est pas archivée. Rechargez la page pour la voir."
+    "notArchived": "Cette fiche n'est pas archivée. Rechargez la page pour la voir.",
+    "submissionFacilityRequired": "Choisissez l'une de nos cliniques ou l'un de nos hôpitaux, ou ajoutez son lien Google Maps.",
+    "submissionFacilityLocked": "Le médecin de cette soumission a déjà été créé dans son établissement : l'établissement ne peut pas être modifié ici. Modifiez plutôt le médecin."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Informations sur le professionnel de santé",

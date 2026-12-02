@@ -142,7 +142,9 @@
     "invalidOpeningHours": "Controlla gli orari: ogni fascia deve chiudere dopo l'apertura e le fasce dello stesso giorno non possono sovrapporsi.",
     "additionalInfoBothLanguages": "Scrivi la nota per i visitatori in inglese e in giapponese, oppure lascia vuoti entrambi i campi.",
     "alreadyArchived": "Questa scheda è già archiviata. Ricarica la pagina per vederla.",
-    "notArchived": "Questa scheda non è archiviata. Ricarica la pagina per vederla."
+    "notArchived": "Questa scheda non è archiviata. Ricarica la pagina per vederla.",
+    "submissionFacilityRequired": "Scegli una delle nostre cliniche o ospedali, oppure aggiungi il suo link di Google Maps.",
+    "submissionFacilityLocked": "Il medico di questa segnalazione è già stato creato nella sua struttura, quindi la struttura non può essere cambiata qui. Modifica invece il medico."
   },
   "footer": {
     "poweredBy": "Offerto da {name}",

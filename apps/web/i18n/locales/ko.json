@@ -184,7 +184,9 @@
     "invalidOpeningHours": "진료 시간을 확인하세요. 각 시간대는 시작 후에 끝나야 하며, 같은 요일의 시간대는 겹칠 수 없습니다.",
     "additionalInfoBothLanguages": "방문자 안내는 영어와 일본어로 모두 작성하거나 둘 다 비워 두세요.",
     "alreadyArchived": "이 기록은 이미 보관되었습니다. 페이지를 새로고침하세요.",
-    "notArchived": "이 기록은 보관되지 않았습니다. 페이지를 새로고침하세요."
+    "notArchived": "이 기록은 보관되지 않았습니다. 페이지를 새로고침하세요.",
+    "submissionFacilityRequired": "등록된 병원 또는 의원을 선택하거나 Google 지도 링크를 추가하세요.",
+    "submissionFacilityLocked": "이 제출의 의사는 이미 해당 시설에 등록되어 있어 여기에서 시설을 변경할 수 없습니다. 의사 편집 화면에서 변경하세요."
   },
   "footer": {
     "poweredBy": "{name} 제공",

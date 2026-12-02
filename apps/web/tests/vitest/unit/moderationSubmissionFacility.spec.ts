@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { SubmissionKind, type Submission } from '@findadoc/graphql'
-import { initialSubmissionFacilityIds, submissionNewFacilityNames } from '~/utils/moderationSubmissionFacility'
+import {
+    hiddenFacilityNamesToKeep,
+    initialSubmissionFacilityIds,
+    submissionNewFacilityNames
+} from '~/utils/moderationSubmissionFacility'
 
 const FACILITY_ID = '00000000-0000-4000-8000-000000000001'
 const OTHER_ID = '00000000-0000-4000-8000-000000000002'
@@ -48,5 +52,21 @@ describe('submissionNewFacilityNames', () => {
 
     it('does not save a hidden new-facility name once a facility is linked', () => {
         expect(submissionNewFacilityNames(typed, true)).toEqual({ nameEn: '', nameJa: '' })
+    })
+})
+
+describe('hiddenFacilityNamesToKeep', () => {
+    const typed = { nameEn: 'Sakura Clinic', nameJa: 'さくらクリニック' }
+
+    it('keeps the typed name through a linked save, so unlinking afterwards still shows it', () => {
+        const sent = submissionNewFacilityNames(typed, true)
+        const kept = hiddenFacilityNamesToKeep(typed, true)
+
+        expect(sent).toEqual({ nameEn: '', nameJa: '' })
+        expect(kept).toEqual(typed)
+    })
+
+    it('lets the refill load the saved name when no facility is linked', () => {
+        expect(hiddenFacilityNamesToKeep(typed, false)).toBeNull()
     })
 })

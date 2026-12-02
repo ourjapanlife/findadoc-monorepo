@@ -761,7 +761,9 @@
     "invalidOpeningHours": "Prüfen Sie die Öffnungszeiten: Jeder Zeitraum muss nach seinem Beginn enden, und Zeiträume an einem Tag dürfen sich nicht überschneiden.",
     "additionalInfoBothLanguages": "Schreiben Sie den Hinweis für Besucher auf Englisch und Japanisch, oder lassen Sie beide Felder leer.",
     "alreadyArchived": "Dieser Eintrag ist bereits archiviert. Lade die Seite neu, um ihn zu sehen.",
-    "notArchived": "Dieser Eintrag ist nicht archiviert. Lade die Seite neu, um ihn zu sehen."
+    "notArchived": "Dieser Eintrag ist nicht archiviert. Lade die Seite neu, um ihn zu sehen.",
+    "submissionFacilityRequired": "Wählen Sie eine unserer Kliniken oder Krankenhäuser oder fügen Sie den Google-Maps-Link hinzu.",
+    "submissionFacilityLocked": "Die Ärztin oder der Arzt dieser Einreichung wurde bereits bei der Einrichtung angelegt, daher kann die Einrichtung hier nicht geändert werden. Bearbeiten Sie stattdessen die Ärztin oder den Arzt."
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Gesprochene Sprachen",

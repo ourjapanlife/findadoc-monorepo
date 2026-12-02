@@ -666,7 +666,9 @@
     "invalidOpeningHours": "请检查营业时间：每个时段的结束时间必须晚于开始时间，同一天的时段不能重叠。",
     "additionalInfoBothLanguages": "请用英语和日语填写访客说明，或两者都留空。",
     "alreadyArchived": "此记录已归档。请重新加载页面查看。",
-    "notArchived": "此记录未归档。请重新加载页面查看。"
+    "notArchived": "此记录未归档。请重新加载页面查看。",
+    "submissionFacilityRequired": "请选择我们收录的诊所或医院，或添加其 Google 地图链接。",
+    "submissionFacilityLocked": "此提交的医生已在其机构中创建，因此无法在此更改机构。请改为编辑该医生。"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "使用语言",

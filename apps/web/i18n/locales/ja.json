@@ -666,7 +666,9 @@
     "invalidOpeningHours": "診療時間を確認してください。終了時刻は開始時刻より後にし、同じ曜日の時間帯は重ならないようにしてください。",
     "additionalInfoBothLanguages": "来院者向けのご案内は英語と日本語の両方で書くか、両方とも空欄にしてください。",
     "alreadyArchived": "この記録はすでにアーカイブされています。ページを再読み込みしてください。",
-    "notArchived": "この記録はアーカイブされていません。ページを再読み込みしてください。"
+    "notArchived": "この記録はアーカイブされていません。ページを再読み込みしてください。",
+    "submissionFacilityRequired": "登録済みの医療機関を選ぶか、Googleマップのリンクを追加してください。",
+    "submissionFacilityLocked": "この投稿の医師はすでに医療機関に登録されているため、ここでは医療機関を変更できません。医師の編集画面で変更してください。"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "対応言語",

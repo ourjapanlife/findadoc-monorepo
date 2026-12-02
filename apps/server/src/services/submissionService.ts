@@ -115,8 +115,30 @@ function resolveSubmissionStatusFilter(
     return resolved
 }
 
+/**
+ * The facility a listing keeps after a professionals save. On an open listing the professional's
+ * first linked facility is the one approval uses: the moderator can keep the submitter's pick,
+ * choose another, or unlink it. Once approval has decided (status APPROVED, or a professional
+ * created as hps_id) the facility is fixed, and a different one is refused instead of being
+ * stored where approval would not apply it to the professional.
+ */
+function listingFacilityAfterUpdate(
+    current: Pick<Selectable<SubmissionsTable>, 'status' | 'hps_id' | 'facilities_id'>,
+    healthcareProfessionals: gqlTypes.CreateHealthcareProfessionalInput[] | null | undefined
+): string | null {
+    const requested = healthcareProfessionals?.[0]?.facilityIds?.[0] ?? null
+    const decided = current.status === SUBMISSION_STATUS.APPROVED || current.hps_id !== null
+    if (!decided) {
+        return requested
+    }
+    if (requested !== current.facilities_id) {
+        refuseUpdate('healthcareProfessionals[0].facilityIds', ErrorCode.SUBMISSION_FACILITY_LOCKED, 409)
+    }
+    return current.facilities_id
+}
+
 function buildSubmissionUpdatePatch(
-    current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date' | 'kind' | 'hps_id'>,
+    current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date' | 'kind' | 'hps_id' | 'facilities_id'>,
     fieldsToUpdate: Partial<gqlTypes.UpdateSubmissionInput>
 ): Record<string, unknown> {
     const nextStatus = resolveSubmissionStatusFilter(fieldsToUpdate, () => {
@@ -146,13 +168,8 @@ function buildSubmissionUpdatePatch(
 
     if (fieldsToUpdate.healthcareProfessionals !== undefined) {
         patch.healthcare_professionals_partial = asJsonb(fieldsToUpdate.healthcareProfessionals ?? [])
-        // On an open listing the professional's first linked facility is the one approval uses.
-        // The moderator can keep the facility the submitter picked, choose another, or unlink it.
-        // Once approval created the professional (hps_id), the facility stays: a reopened listing
-        // that changed it would report one facility while the professional is linked to another.
-        if (current.kind === SUBMISSION_KIND.LISTING && current.status !== SUBMISSION_STATUS.APPROVED
-            && current.hps_id === null) {
-            patch.facilities_id = fieldsToUpdate.healthcareProfessionals?.[0]?.facilityIds?.[0] ?? null
+        if (current.kind === SUBMISSION_KIND.LISTING) {
+            patch.facilities_id = listingFacilityAfterUpdate(current, fieldsToUpdate.healthcareProfessionals)
         }
     }
 
@@ -712,13 +729,10 @@ export const updateSubmission = async (
 
         const gqlSubmission = await db.transaction().execute(async transaction => {
             // Load the current submission state
-            // FOR UPDATE, like approval: the facility rule reads hps_id, so an approval and reopen
-            // that land between this read and the write below must wait instead of being missed.
             const currentSubmission = await transaction
                 .selectFrom('submissions')
                 .selectAll()
                 .where('id', '=', submissionId)
-                .forUpdate()
                 .executeTakeFirst()
 
             if (!currentSubmission) {
@@ -731,12 +745,17 @@ export const updateSubmission = async (
                 ...await correctionUpdatePatch(currentSubmission, fields)
             }
 
-            // Compare-and-set on the status read above, so two moderators cannot both decide.
+            // Compare-and-set on the status and hps_id read above, so two moderators cannot both
+            // decide, and an approve-and-reopen in between (which sets hps_id) refuses a stale save
+            // instead of letting it move the facility away from the professional approval created.
             const updatedSubmission = await transaction
                 .updateTable('submissions')
                 .set(patch)
                 .where('id', '=', submissionId)
                 .where('status', '=', currentSubmission.status)
+                .where(eb => currentSubmission.hps_id === null
+                    ? eb('hps_id', 'is', null)
+                    : eb('hps_id', '=', currentSubmission.hps_id))
                 .returningAll()
                 .executeTakeFirst()
 

@@ -184,7 +184,9 @@
     "invalidOpeningHours": "Check the opening hours: each block needs a closing time after its opening time, and blocks on one day cannot overlap.",
     "additionalInfoBothLanguages": "Write the visitor note in both English and Japanese, or leave both empty.",
     "alreadyArchived": "This record is already archived. Reload the page to see it.",
-    "notArchived": "This record is not archived. Reload the page to see it."
+    "notArchived": "This record is not archived. Reload the page to see it.",
+    "submissionFacilityRequired": "Choose one of our clinics or hospitals, or add its Google Maps link.",
+    "submissionFacilityLocked": "This submission's doctor was already created at its facility, so the facility cannot change here. Edit the doctor instead."
   },
   "footer": {
     "poweredBy": "Powered by {name}",

@@ -666,7 +666,9 @@
     "invalidOpeningHours": "Verifique o horário: cada faixa precisa fechar depois de abrir, e faixas no mesmo dia não podem se sobrepor.",
     "additionalInfoBothLanguages": "Escreva a nota para visitantes em inglês e em japonês, ou deixe as duas em branco.",
     "alreadyArchived": "Este registro já está arquivado. Recarregue a página para vê-lo.",
-    "notArchived": "Este registro não está arquivado. Recarregue a página para vê-lo."
+    "notArchived": "Este registro não está arquivado. Recarregue a página para vê-lo.",
+    "submissionFacilityRequired": "Escolha uma de nossas clínicas ou hospitais, ou adicione o link do Google Maps.",
+    "submissionFacilityLocked": "O médico desta submissão já foi criado no estabelecimento, então o estabelecimento não pode ser alterado aqui. Edite o médico em vez disso."
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Idiomas falados",

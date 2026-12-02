@@ -23,6 +23,18 @@ export function initialSubmissionFacilityIds(submission: Submission | undefined,
  * form says so, so the hidden new-facility name is not saved: approval would never use it.
  * The typed name stays in the form if the moderator unlinks the facility again.
  */
+/**
+ * The new-facility name to put back in the form after a save. With a facility linked, the save
+ * sent no name and the form refills from the saved submission, so the typed name would be lost
+ * if the moderator unlinks the facility afterwards. Null means keep what the refill loaded.
+ */
+export function hiddenFacilityNamesToKeep(
+    typed: { nameEn: string, nameJa: string },
+    hasLinkedFacility: boolean
+): { nameEn: string, nameJa: string } | null {
+    return hasLinkedFacility ? { nameEn: typed.nameEn, nameJa: typed.nameJa } : null
+}
+
 export function submissionNewFacilityNames(
     fields: { nameEn: string, nameJa: string },
     hasLinkedFacility: boolean

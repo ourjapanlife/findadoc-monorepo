@@ -106,7 +106,7 @@ describe('approveSubmission with a directory facility', () => {
         expect(professionalsAfter.length).toBe(professionalsBefore.length + 1)
     })
 
-    test('keeps the facility of a reopened listing whose professional approval already created', async () => {
+    test('refuses to move a reopened listing whose professional approval already created', async () => {
         const listed = await request(gqlApiUrl).post('')
             .send({ query: 'query { facilities(filters: { limit: 2 }) { id } }' })
         const [firstFacilityId, otherFacilityId] = (listed.body.data.facilities as { id: string }[]).map(row => row.id)
@@ -122,8 +122,13 @@ describe('approveSubmission with a directory facility', () => {
 
         const moved = await update({ healthcareProfessionals: [{ ...professional, facilityIds: [otherFacilityId] }] })
 
-        expect(moved.body.errors).toBeUndefined()
-        expect(moved.body.data.updateSubmission.facilityId).toBe(firstFacilityId)
+        expect(errorsOf(moved.body)).toContainEqual(expect.objectContaining({
+            field: 'healthcareProfessionals[0].facilityIds',
+            errorCode: ErrorCode.SUBMISSION_FACILITY_LOCKED
+        }))
+        const kept = await update({ healthcareProfessionals: [{ ...professional, facilityIds: [firstFacilityId] }] })
+        expect(kept.body.errors).toBeUndefined()
+        expect(kept.body.data.updateSubmission.facilityId).toBe(firstFacilityId)
     })
 
     test('lets a moderator unlink the facility the submitter picked', async () => {

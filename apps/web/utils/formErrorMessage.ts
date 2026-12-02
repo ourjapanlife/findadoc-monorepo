@@ -32,6 +32,9 @@ const SENTENCE_BY_CODE: Readonly<Record<string, string>> = {
     CORRECTION_CITY_REQUIRED: 'serverErrorMessages.correctionCityRequired',
     SUBMISSION_KIND_MISMATCH: 'serverErrorMessages.submissionKindMismatch',
     SUBMISSION_STATUS_CHANGED: 'serverErrorMessages.submissionStatusChanged',
+    // A doctor submission names one of our facilities or a Maps link; an approved one keeps its facility.
+    SUBMISSION_FACILITY_REQUIRED: 'serverErrorMessages.submissionFacilityRequired',
+    SUBMISSION_FACILITY_LOCKED: 'serverErrorMessages.submissionFacilityLocked',
     // Moderators archive facilities and professionals instead of deleting them.
     ALREADY_ARCHIVED: 'serverErrorMessages.alreadyArchived',
     NOT_ARCHIVED: 'serverErrorMessages.notArchived',

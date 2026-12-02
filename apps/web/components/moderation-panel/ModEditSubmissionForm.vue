@@ -130,7 +130,11 @@ import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { useAppToast } from '~/composables/useAppToast'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
-import { initialSubmissionFacilityIds, submissionNewFacilityNames } from '~/utils/moderationSubmissionFacility'
+import {
+    hiddenFacilityNamesToKeep,
+    initialSubmissionFacilityIds,
+    submissionNewFacilityNames
+} from '~/utils/moderationSubmissionFacility'
 import type { Submission,
     MutationUpdateSubmissionArgs,
     Facility,
@@ -588,8 +592,13 @@ async function saveSubmissionDraft(
     }
 
     const selectedCityId = facilitiesStore.facilitySectionFields.cityId
+    const keptNames = hiddenFacilityNamesToKeep(facilitiesStore.facilitySectionFields, currentFacilityRelations.value.length > 0)
     initializeSubmissionFormValues(updatedSubmission)
     facilitiesStore.facilitySectionFields.cityId = selectedCityId
+    if (keptNames) {
+        facilitiesStore.facilitySectionFields.nameEn = keptNames.nameEn
+        facilitiesStore.facilitySectionFields.nameJa = keptNames.nameJa
+    }
     makeNonDirty()
 
     if (options.showSuccessToast ?? true) {

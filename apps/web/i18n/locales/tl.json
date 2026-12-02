@@ -619,7 +619,9 @@
     "invalidOpeningHours": "Suriin ang oras ng bukas: dapat magsara ang bawat oras pagkatapos itong magbukas, at hindi puwedeng magpatong ang mga oras sa iisang araw.",
     "additionalInfoBothLanguages": "Isulat ang paalala para sa bisita sa Ingles at Hapon, o iwanang blangko ang dalawa.",
     "alreadyArchived": "Naka-archive na ang record na ito. I-reload ang pahina para makita ito.",
-    "notArchived": "Hindi naka-archive ang record na ito. I-reload ang pahina para makita ito."
+    "notArchived": "Hindi naka-archive ang record na ito. I-reload ang pahina para makita ito.",
+    "submissionFacilityRequired": "Pumili ng isa sa aming mga klinika o ospital, o idagdag ang link nito sa Google Maps.",
+    "submissionFacilityLocked": "Nagawa na ang doktor ng submission na ito sa pasilidad nito, kaya hindi mapapalitan dito ang pasilidad. I-edit na lang ang doktor."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Detalye ng propesyonal sa kalusugan",

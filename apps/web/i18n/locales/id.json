@@ -184,7 +184,9 @@
     "invalidOpeningHours": "Periksa jam buka: setiap rentang harus tutup setelah buka, dan rentang pada hari yang sama tidak boleh tumpang tindih.",
     "additionalInfoBothLanguages": "Tulis catatan untuk pengunjung dalam bahasa Inggris dan Jepang, atau kosongkan keduanya.",
     "alreadyArchived": "Data ini sudah diarsipkan. Muat ulang halaman untuk melihatnya.",
-    "notArchived": "Data ini tidak diarsipkan. Muat ulang halaman untuk melihatnya."
+    "notArchived": "Data ini tidak diarsipkan. Muat ulang halaman untuk melihatnya.",
+    "submissionFacilityRequired": "Pilih salah satu klinik atau rumah sakit kami, atau tambahkan tautan Google Maps-nya.",
+    "submissionFacilityLocked": "Dokter dalam kiriman ini sudah dibuat di fasilitasnya, jadi fasilitas tidak dapat diubah di sini. Ubah data dokternya saja."
   },
   "footer": {
     "poweredBy": "Didukung oleh {name}",
