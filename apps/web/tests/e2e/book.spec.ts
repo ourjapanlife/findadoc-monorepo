@@ -1,4 +1,5 @@
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, type Page, type Route } from '@playwright/test'
+import { test } from './fixtures'
 import { graphqlOperation } from './graphqlRequest'
 
 /**
@@ -13,7 +14,7 @@ import { graphqlOperation } from './graphqlRequest'
 const FACILITY_ID = 'c32c316a-a368-499b-abaf-c5c973cb67e5'
 
 function isApiRequest(url: URL): boolean {
-    return (url.hostname === '127.0.0.1' && url.port === '4000') || url.hostname === 'api.findadoc.jp'
+    return (url.hostname === '127.0.0.1' && url.port === '4000')
 }
 
 const bookingForm = {

@@ -39,11 +39,6 @@
             "cache": false,
             "dependsOn": ["^build"]
         },
-        "dev:api": {
-            "persistent": true,
-            "cache": false,
-            "dependsOn": ["^build"]
-        },
         "check:db": {
             "cache": false
         },

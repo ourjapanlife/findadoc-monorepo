@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './fixtures'
 import { indexableMarketingPaths } from '../../utils/sitemap'
 import { facilityIdFromSlugParam } from '../../utils/clinicPath'
 import { isFacetSecondSegment } from '../../utils/facetPath'

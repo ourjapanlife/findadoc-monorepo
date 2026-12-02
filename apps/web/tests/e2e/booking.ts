@@ -1,6 +1,6 @@
 import { expect, type Browser, type BrowserContext, type Page } from '@playwright/test'
 
-import { consentDeniedCookie } from './fixtures'
+import { blockProductionApi, consentDeniedCookie } from './fixtures'
 
 /**
  * Helpers for the specs that book the seeded showcase clinic against the local API
@@ -47,7 +47,9 @@ export function japanWeekday(n: number): string {
 /** A signed-out visitor with the cookie choice already made, like every other spec. */
 export async function newPatientContext(browser: Browser, baseURL: string | undefined): Promise<BrowserContext> {
     const hostname = new URL(baseURL ?? 'http://localhost:4242').hostname
-    return browser.newContext({ storageState: { cookies: [consentDeniedCookie(hostname)], origins: [] } })
+    const context = await browser.newContext({ storageState: { cookies: [consentDeniedCookie(hostname)], origins: [] } })
+    await blockProductionApi(context)
+    return context
 }
 
 /**

@@ -1,5 +1,6 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
-import { test, expect, type Page, type Route } from '@playwright/test'
+import { expect, type Page, type Route } from '@playwright/test'
+import { test } from './fixtures'
 import { showOnlySubmissionQueue, submissionStatusChip } from './moderationFilters'
 
 async function navigateToFirstSubmissionEditPage(page: Page) {
@@ -80,7 +81,6 @@ function toastWithText(page: Page, text: string) {
 function isApiRequest(url: URL): boolean {
     return (url.hostname === '127.0.0.1' && url.port === '4000')
       || (url.hostname === 'localhost' && url.port === '4000')
-      || url.hostname === 'api.findadoc.jp'
 }
 
 async function failUpdateSubmission(page: Page, kind: 'network' | 'server') {
