@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest'
+import { SubmissionKind, type Submission } from '@findadoc/graphql'
+import { initialSubmissionFacilityIds, submissionNewFacilityNames } from '~/utils/moderationSubmissionFacility'
+
+const FACILITY_ID = '00000000-0000-4000-8000-000000000001'
+const OTHER_ID = '00000000-0000-4000-8000-000000000002'
+
+function listing(fields: Partial<Submission>): Submission {
+    return { kind: SubmissionKind.Listing, facilityId: FACILITY_ID, healthcareProfessionals: [], ...fields } as Submission
+}
+
+describe('initialSubmissionFacilityIds', () => {
+    it('links the submitter-picked facility when there is no professional draft', () => {
+        expect(initialSubmissionFacilityIds(listing({}), true)).toEqual([FACILITY_ID])
+    })
+
+    it('links the facility of a reopened listing whose professional draft lists none', () => {
+        const reopened = listing({
+            healthcareProfessionals: [{ names: [], facilityIds: [] }] as unknown as Submission['healthcareProfessionals']
+        })
+
+        expect(initialSubmissionFacilityIds(reopened, true)).toEqual([FACILITY_ID])
+    })
+
+    it('keeps the facilities the professional draft already lists', () => {
+        const drafted = listing({
+            healthcareProfessionals: [{ names: [], facilityIds: [OTHER_ID] }] as unknown as Submission['healthcareProfessionals']
+        })
+
+        expect(initialSubmissionFacilityIds(drafted, true)).toEqual([OTHER_ID])
+    })
+
+    it('does not bring back an unlinked facility when the form refills itself', () => {
+        expect(initialSubmissionFacilityIds(listing({}), false)).toEqual([])
+    })
+
+    it('never links the reported facility of a correction', () => {
+        expect(initialSubmissionFacilityIds(listing({ kind: SubmissionKind.Correction }), true)).toEqual([])
+    })
+})
+
+describe('submissionNewFacilityNames', () => {
+    const typed = { nameEn: 'Sakura Clinic', nameJa: 'さくらクリニック' }
+
+    it('saves the new-facility name when no facility is linked', () => {
+        expect(submissionNewFacilityNames(typed, false)).toEqual(typed)
+    })
+
+    it('does not save a hidden new-facility name once a facility is linked', () => {
+        expect(submissionNewFacilityNames(typed, true)).toEqual({ nameEn: '', nameJa: '' })
+    })
+})

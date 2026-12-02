@@ -808,7 +808,8 @@
     "successMessageApproved": "제보가 승인되었습니다",
     "useExistingFacility": "이 의료기관 사용",
     "linkedRecordsFailed": "연결된 시설 또는 의료인을 불러오지 못했습니다. 지금 승인하면 새 항목으로 추가됩니다. 다시 시도하세요.",
-    "retryLinkedRecords": "다시 시도"
+    "retryLinkedRecords": "다시 시도",
+    "linkedFacilityReplacesNew": "의사가 이 시설에 추가됩니다. 새 시설은 만들어지지 않으며, 새 시설 정보는 저장되지 않습니다."
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "구사 언어",

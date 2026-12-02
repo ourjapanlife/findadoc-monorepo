@@ -578,7 +578,8 @@
     "successMessageApproved": "Naaprubahan ang pagsusumite",
     "useExistingFacility": "Gamitin ang klinikang ito",
     "linkedRecordsFailed": "Hindi ma-load ang naka-link na pasilidad o propesyonal. Kapag inaprubahan ngayon, idaragdag ito bilang bago. Subukang muli.",
-    "retryLinkedRecords": "Subukang muli"
+    "retryLinkedRecords": "Subukang muli",
+    "linkedFacilityReplacesNew": "Idaragdag ang doktor sa pasilidad na ito. Walang bagong pasilidad na gagawin, at hindi ise-save ang mga detalye ng bagong pasilidad."
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Hindi ito natuloy. Pakisubukan muli.",

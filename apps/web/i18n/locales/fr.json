@@ -395,7 +395,8 @@
     "successMessageApproved": "Soumission approuvée",
     "useExistingFacility": "Utiliser cette clinique",
     "linkedRecordsFailed": "L’établissement ou le professionnel lié n’a pas pu être chargé. L’approuver maintenant le créerait comme nouveau. Réessayez.",
-    "retryLinkedRecords": "Réessayer"
+    "retryLinkedRecords": "Réessayer",
+    "linkedFacilityReplacesNew": "Le médecin sera ajouté à cet établissement. Aucun nouvel établissement n'est créé et les informations du nouvel établissement ne sont pas enregistrées."
   },
   "login": {
     "checkingauth": "Vérification de l’authentification…",

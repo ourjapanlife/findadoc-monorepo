@@ -449,7 +449,8 @@
     "successMessageUpdated": "投稿を更新しました",
     "successMessageApproved": "投稿を承認しました",
     "linkedRecordsFailed": "紐づいた施設または医療従事者を読み込めませんでした。このまま承認すると新規として追加されます。もう一度お試しください。",
-    "retryLinkedRecords": "もう一度試す"
+    "retryLinkedRecords": "もう一度試す",
+    "linkedFacilityReplacesNew": "医師はこの医療機関に追加されます。新しい医療機関は作成されず、新規医療機関の入力内容は保存されません。"
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "医療機関名が不明",

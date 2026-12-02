@@ -442,7 +442,8 @@
     "successMessageApproved": "Envio aprovado",
     "useExistingFacility": "Usar esta clínica",
     "linkedRecordsFailed": "Não foi possível carregar a instituição ou o profissional vinculado. Aprovar agora o adicionaria como novo. Tente novamente.",
-    "retryLinkedRecords": "Tentar novamente"
+    "retryLinkedRecords": "Tentar novamente",
+    "linkedFacilityReplacesNew": "O médico será adicionado a este estabelecimento. Nenhum novo estabelecimento é criado e os dados do novo estabelecimento não são salvos."
   },
   "login": {
     "checkingauth": "Verificando a autenticação…",

@@ -544,7 +544,8 @@
     "successMessageApproved": "Einreichung genehmigt",
     "useExistingFacility": "Diese Klinik verwenden",
     "linkedRecordsFailed": "Die verknüpfte Einrichtung oder Fachkraft konnte nicht geladen werden. Eine Freigabe würde sie jetzt neu anlegen. Versuchen Sie es erneut.",
-    "retryLinkedRecords": "Erneut versuchen"
+    "retryLinkedRecords": "Erneut versuchen",
+    "linkedFacilityReplacesNew": "Die Ärztin oder der Arzt wird dieser Einrichtung hinzugefügt. Es wird keine neue Einrichtung angelegt, und die Angaben zur neuen Einrichtung werden nicht gespeichert."
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "Name der Einrichtung unbekannt",

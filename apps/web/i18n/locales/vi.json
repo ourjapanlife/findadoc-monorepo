@@ -625,7 +625,8 @@
     "successMessageApproved": "Đã duyệt nội dung gửi",
     "useExistingFacility": "Dùng cơ sở này",
     "linkedRecordsFailed": "Không thể tải cơ sở hoặc chuyên gia được liên kết. Nếu duyệt bây giờ, mục này sẽ được thêm như mới. Hãy thử lại.",
-    "retryLinkedRecords": "Thử lại"
+    "retryLinkedRecords": "Thử lại",
+    "linkedFacilityReplacesNew": "Bác sĩ sẽ được thêm vào cơ sở này. Không tạo cơ sở mới và thông tin cơ sở mới sẽ không được lưu."
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Không thể hoàn tất. Vui lòng thử lại.",

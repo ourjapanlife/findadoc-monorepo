@@ -66,6 +66,13 @@
                         @search-input-change="handleFacilitySearchInputChange"
                     />
                     <ModTokenList :labels="linkedFacilityLabels" />
+                    <p
+                        v-if="currentFacilityRelations.length"
+                        class="mt-2 text-sm text-primary-text-muted"
+                        data-testid="mod-submission-linked-facility-note"
+                    >
+                        {{ t('modSubmissionForm.linkedFacilityReplacesNew') }}
+                    </p>
                 </div>
                 <div
                     v-show="!currentFacilityRelations.length"
@@ -123,7 +130,7 @@ import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { useAppToast } from '~/composables/useAppToast'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
-import { SubmissionKind } from '@findadoc/graphql'
+import { initialSubmissionFacilityIds, submissionNewFacilityNames } from '~/utils/moderationSubmissionFacility'
 import type { Submission,
     MutationUpdateSubmissionArgs,
     Facility,
@@ -457,12 +464,8 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
     healthcareProfessionalSections.names
         = hp?.names ?? namesFromSubmittedName(submittedHealthcareProfessionalName)
 
-    healthcareProfessionalSections.facilityIds = [...(hp?.facilityIds ?? [])]
-    // On first load, a listing whose submitter picked one of our facilities starts linked to it.
-    if (!isEditSubmissionFormInitialized.value && !hp && submissionData?.facilityId
-      && submissionData.kind === SubmissionKind.Listing) {
-        healthcareProfessionalSections.facilityIds = [submissionData.facilityId]
-    }
+    healthcareProfessionalSections.facilityIds
+        = initialSubmissionFacilityIds(submissionData, !isEditSubmissionFormInitialized.value)
     // A searched clinic may sit outside the preloaded page. Keep the object already picked.
     currentFacilityRelations.value = mapIdsToEntities(
         healthcareProfessionalSections.facilityIds,
@@ -516,8 +519,7 @@ async function saveSubmissionDraft(
     }
 
     const facilitySubmissionUpdate = {
-        nameEn: facilitiesStore.facilitySectionFields.nameEn,
-        nameJa: facilitiesStore.facilitySectionFields.nameJa,
+        ...submissionNewFacilityNames(facilitiesStore.facilitySectionFields, currentFacilityRelations.value.length > 0),
         contact: {
             email: facilitiesStore.facilitySectionFields.email,
             phone: facilitiesStore.facilitySectionFields.phone,

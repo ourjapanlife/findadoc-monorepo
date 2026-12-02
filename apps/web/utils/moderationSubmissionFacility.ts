@@ -1,0 +1,31 @@
+import { SubmissionKind, type Submission } from '@findadoc/graphql'
+
+/**
+ * The facilities the moderation form starts the submitted professional linked to.
+ *
+ * The professional draft's own list wins. When it lists none, a listing's `facilityId`
+ * is linked: the facility the submitter picked, or the one an earlier approval used before
+ * the listing was reopened. Saving the form then keeps it, so re-approval reuses that
+ * facility instead of creating a second one.
+ *
+ * Only the first load adds `facilityId`. The form refills itself while the moderator searches,
+ * and a facility they unlinked must not come back then.
+ */
+export function initialSubmissionFacilityIds(submission: Submission | undefined, firstLoad: boolean): string[] {
+    const draftIds = submission?.healthcareProfessionals?.[0]?.facilityIds ?? []
+    if (draftIds.length > 0) return [...draftIds]
+    if (firstLoad && submission?.kind === SubmissionKind.Listing && submission.facilityId) return [submission.facilityId]
+    return []
+}
+
+/**
+ * The new-facility name the form saves. A linked facility replaces creating one, and the
+ * form says so, so the hidden new-facility name is not saved: approval would never use it.
+ * The typed name stays in the form if the moderator unlinks the facility again.
+ */
+export function submissionNewFacilityNames(
+    fields: { nameEn: string, nameJa: string },
+    hasLinkedFacility: boolean
+): { nameEn: string, nameJa: string } {
+    return hasLinkedFacility ? { nameEn: '', nameJa: '' } : { nameEn: fields.nameEn, nameJa: fields.nameJa }
+}

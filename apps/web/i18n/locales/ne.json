@@ -808,7 +808,8 @@
     "successMessageApproved": "विवरण सफलतापूर्वक स्वीकृत गरियो",
     "submissionRejected": "आवेदन अस्वीकार गरियो",
     "linkedRecordsFailed": "जोडिएको सुविधा वा स्वास्थ्यकर्मी लोड गर्न सकिएन। अहिले स्वीकृत गर्दा यसलाई नयाँ रूपमा थपिनेछ। फेरि प्रयास गर्नुहोस्।",
-    "retryLinkedRecords": "फेरि प्रयास गर्नुहोस्"
+    "retryLinkedRecords": "फेरि प्रयास गर्नुहोस्",
+    "linkedFacilityReplacesNew": "डाक्टर यस संस्थामा थपिनुहुनेछ। नयाँ संस्था बनाइँदैन, र नयाँ संस्थाको विवरण सुरक्षित गरिँदैन।"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "बोल्ने भाषाहरू",
