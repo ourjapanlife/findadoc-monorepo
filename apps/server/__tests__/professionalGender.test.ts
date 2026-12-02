@@ -2,6 +2,9 @@ import pg from 'pg'
 import { describe, expect, it } from 'vitest'
 import { Gender, type CreateHealthcareProfessionalInput, Degree, Locale, Specialty } from '@findadoc/graphql'
 import { ErrorCode, type Result } from '../src/result.js'
+import { canReadProfessionalGender, Role, type User } from '../src/auth.js'
+import resolvers from '../src/resolvers.js'
+import type { ApiContext } from '../src/loaders.js'
 import {
     isGender,
     validateCreateProfessionalInput,
@@ -134,7 +137,7 @@ async function insertProfessional(gender?: string): Promise<{ gender?: string, c
     }
 }
 
-// The migration's default fills every existing row, so no backfill script was needed (#224).
+// The migration's default fills every existing row with UNKNOWN (#224).
 describe('hps.gender', () => {
     it('is UNKNOWN for a row written without a gender, as every row before the migration was', async () => {
         expect(await insertProfessional()).toEqual({ gender: Gender.Unknown })
@@ -146,5 +149,29 @@ describe('hps.gender', () => {
 
     it('refuses any other value', async () => {
         expect(await insertProfessional('OTHER')).toEqual({ constraint: 'hps_gender_check' })
+    })
+})
+
+describe('HealthcareProfessional.gender visibility', () => {
+    const user = (roles: Role[], scope = ''): User => ({ sub: 'user', name: '', email: '', roles, scope })
+    const readGender = (viewer: User | undefined) => resolvers.HealthcareProfessional.gender(
+        professionalFromRow(row(Gender.Female)),
+        {},
+        { user: viewer } as unknown as ApiContext
+    )
+
+    it('lets moderators and admins read it', () => {
+        expect(canReadProfessionalGender(user([Role.Moderator]))).toBe(true)
+        expect(canReadProfessionalGender(user([Role.Admin]))).toBe(true)
+        expect(readGender(user([Role.Moderator]))).toBe(Gender.Female)
+    })
+
+    it('hides it from the public, signed-in users, and clinic members until doctor pages show it', () => {
+        expect(canReadProfessionalGender(null)).toBe(false)
+        expect(canReadProfessionalGender(user([], 'read:healthcareprofessionals'))).toBe(false)
+        expect(canReadProfessionalGender(user([Role.User]))).toBe(false)
+        expect(canReadProfessionalGender(user([Role.FacilityOwner, Role.FacilityStaff]))).toBe(false)
+        expect(readGender(undefined)).toBeNull()
+        expect(readGender(user([Role.User]))).toBeNull()
     })
 })

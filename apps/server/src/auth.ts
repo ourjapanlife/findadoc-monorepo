@@ -188,6 +188,14 @@ export function canReadArchivedFacilities(user: User | null | undefined): boolea
     return getEffectiveScopes(user).includes(Scope['write:facilities'])
 }
 
+/**
+ * A professional's gender stays internal until doctor pages show it (#224). Only users who can
+ * edit healthcare professionals (moderators and admins) read it; everyone else gets null.
+ */
+export function canReadProfessionalGender(user: User | null | undefined): boolean {
+    return getEffectiveScopes(user).includes(Scope['write:healthcareprofessionals'])
+}
+
 /** Like canReadArchivedFacilities, for users who can edit healthcare professionals. */
 export function canReadArchivedProfessionals(user: User | null | undefined): boolean {
     return getEffectiveScopes(user).includes(Scope['write:healthcareprofessionals'])

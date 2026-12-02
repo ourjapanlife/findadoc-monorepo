@@ -218,7 +218,8 @@ export const useHealthcareProfessionalsStore = defineStore(
             healthcareProfessionalSectionFields.licenseReview = healthcareProfessional.licenseReview ?? null
             healthcareProfessionalSectionFields.nameReview = healthcareProfessional.nameReview ?? null
             healthcareProfessionalSectionFields.facilityIds = healthcareProfessional.facilityIds
-            healthcareProfessionalSectionFields.gender = healthcareProfessional.gender
+            // The API returns null to users who cannot edit professionals (#224).
+            healthcareProfessionalSectionFields.gender = healthcareProfessional.gender ?? Gender.Unknown
             healthcareProfessionalSectionFields.id = healthcareProfessional.id
             healthcareProfessionalSectionFields.names = healthcareProfessional.names
             healthcareProfessionalSectionFields.specialties = healthcareProfessional.specialties

@@ -260,8 +260,11 @@ type HealthcareProfessional {
   licenseRecommendation: String
   """NEEDS_REVIEW means the backfill guessed or could not fill one of the two names (#282)."""
   nameReview: NameReviewStatus
-  """The professional's gender (#224). UNKNOWN until a moderator sets it from a source."""
-  gender: Gender!
+  """
+  The professional's gender (#224). UNKNOWN until a moderator sets it from a source.
+  Internal until doctor pages show it: null unless the user can edit healthcare professionals.
+  """
+  gender: Gender
   """Medical specialties practiced."""
   specialties: [Specialty!]!
   """IDs of facilities where this professional practices."""
