@@ -1,5 +1,6 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
-import { test, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './fixtures'
 import { PAGE_META_TITLE_ROUTES, type PageMetaTitleKey } from '../../utils/pageTitles'
 import { formatPageTitle, SITE_TITLE } from '../../utils/site'
 

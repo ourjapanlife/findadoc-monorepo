@@ -80,3 +80,5 @@ export const API_DATABASE_USER = 'findadoc_api'
 // Alarms post to #alerts in the findadoc Slack workspace through AWS Chatbot.
 export const SLACK_WORKSPACE_ID = 'T0259MW3JAX'
 export const SLACK_ALERTS_CHANNEL_ID = 'C0CC371TLMS'
+// New directory submissions post here, so moderators see them without opening the site.
+export const SLACK_SUBMISSIONS_CHANNEL_ID = 'C068VQ0CA59'

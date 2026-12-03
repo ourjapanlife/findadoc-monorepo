@@ -1,6 +1,12 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
-import { COLOR_SCHEME_BOOTSTRAP, umamiScript } from '@/utils/nuxt/appHead'
+import {
+    COLOR_SCHEME_BOOTSTRAP,
+    isUmamiExcludedPath,
+    UMAMI_BEFORE_SEND,
+    UMAMI_BEFORE_SEND_BOOTSTRAP,
+    umamiScript
+} from '@/utils/nuxt/appHead'
 import { entityDirectoryVitePlugins } from '@/utils/nuxt/entityDirectoryGenerate'
 
 describe('umamiScript', () => {
@@ -41,13 +47,17 @@ describe('umamiScript', () => {
         process.env.NUXT_PUBLIC_UMAMI_URL = 'https://analytics.example/script.js'
         process.env.NUXT_PUBLIC_UMAMI_SITE_ID = 'site-1'
         expect(umamiScript()).to.deep.equal([{
+            innerHTML: UMAMI_BEFORE_SEND_BOOTSTRAP,
+            tagPosition: 'head'
+        }, {
             src: '/stats.js',
             async: true,
             defer: true,
             'data-website-id': 'site-1',
             'data-host-url': '/',
             'data-domains': 'www.findadoc.jp,findadoc.jp',
-            'data-exclude-hash': 'true'
+            'data-exclude-hash': 'true',
+            'data-before-send': UMAMI_BEFORE_SEND
         }])
     })
 
@@ -63,6 +73,51 @@ describe('umamiScript', () => {
         process.env.NUXT_PUBLIC_UMAMI_URL = 'not a url'
         process.env.NUXT_PUBLIC_UMAMI_SITE_ID = 'site-1'
         expect(umamiScript()).to.deep.equal([])
+    })
+})
+
+type BeforeSend = (type: string, payload: { url?: string }) => unknown
+
+function installedBeforeSend(): BeforeSend {
+    new Function(UMAMI_BEFORE_SEND_BOOTSTRAP)()
+    const hook = (window as unknown as Record<string, unknown>)[UMAMI_BEFORE_SEND]
+    if (typeof hook !== 'function') {
+        throw new Error('before-send hook was not installed')
+    }
+    return hook as BeforeSend
+}
+
+describe('isUmamiExcludedPath', () => {
+    it('excludes signed-in pages in every locale', () => {
+        expect(isUmamiExcludedPath('/my-page')).to.equal(true)
+        expect(isUmamiExcludedPath('/my-page/edit-facility/abc?x=1')).to.equal(true)
+        expect(isUmamiExcludedPath('/ja-JP/my-page?view=facilities')).to.equal(true)
+        expect(isUmamiExcludedPath('/clinic-dashboard/abc')).to.equal(true)
+        expect(isUmamiExcludedPath('/vi-VN/dashboard')).to.equal(true)
+    })
+
+    it('keeps public pages', () => {
+        expect(isUmamiExcludedPath('/')).to.equal(false)
+        expect(isUmamiExcludedPath('/search')).to.equal(false)
+        expect(isUmamiExcludedPath('/ja-JP/clinic/tokyo/minato/some-clinic')).to.equal(false)
+        expect(isUmamiExcludedPath('/login')).to.equal(false)
+        expect(isUmamiExcludedPath('/my-pages')).to.equal(false)
+    })
+})
+
+describe('UMAMI_BEFORE_SEND_BOOTSTRAP', () => {
+    it('drops pageviews and events from signed-in pages', () => {
+        const hook = installedBeforeSend()
+        expect(hook('pageview', { url: '/my-page' })).to.equal(false)
+        expect(hook('event', { url: 'https://www.findadoc.jp/ja-JP/clinic-dashboard/abc' })).to.equal(false)
+        expect(hook('pageview', { url: '/ko-KR/dashboard?x=1' })).to.equal(false)
+    })
+
+    it('sends public pages unchanged', () => {
+        const hook = installedBeforeSend()
+        const payload = { url: 'https://www.findadoc.jp/ja-JP/search?lang=en' }
+        expect(hook('pageview', payload)).to.equal(payload)
+        expect(hook('event', { url: '/' })).to.deep.equal({ url: '/' })
     })
 })
 

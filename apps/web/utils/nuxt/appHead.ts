@@ -5,6 +5,44 @@ import {
     umamiDataDomains,
     umamiUpstreams
 } from './umamiProxy'
+import { LOCALE_CODES, unlocalizedPath } from '../localePath'
+
+/**
+ * Pages behind sign-in. Moderators and clinic staff are a handful of people who
+ * open these all day, so their visits would drown out the visitors the dashboard
+ * is for. `/dashboard` is the clinic-host bounce to the clinic dashboard.
+ */
+export const UMAMI_SIGNED_IN_ROOTS = ['my-page', 'clinic-dashboard', 'dashboard'] as const
+
+/** Name of the `window` function the tracker calls through `data-before-send`. */
+export const UMAMI_BEFORE_SEND = 'findadocUmamiBeforeSend'
+
+/** True for a signed-in page, with or without a locale prefix. Query and hash do not count. */
+export function isUmamiExcludedPath(path: string): boolean {
+    const root = unlocalizedPath(path).split('/')[1] ?? ''
+    return (UMAMI_SIGNED_IN_ROOTS as readonly string[]).includes(root)
+}
+
+/**
+ * Defines the `data-before-send` hook before the tracker loads. Umami calls it for
+ * every pageview and event, including the automatic ones on client navigation, and
+ * drops the send when it returns false. The tracker's `url` is a full URL or a path
+ * depending on its version, so both are read against the current origin.
+ * Mirrors `isUmamiExcludedPath`.
+ */
+export const UMAMI_BEFORE_SEND_BOOTSTRAP = `(function () {
+  var roots = ${JSON.stringify([...UMAMI_SIGNED_IN_ROOTS])}
+  var locales = ${JSON.stringify(LOCALE_CODES)}
+  window.${UMAMI_BEFORE_SEND} = function (type, payload) {
+    try {
+      var url = payload && payload.url ? payload.url : location.href
+      var segments = new URL(url, location.origin).pathname.split('/').filter(Boolean)
+      if (segments.length && locales.indexOf(segments[0]) !== -1) segments.shift()
+      if (segments.length && roots.indexOf(segments[0]) !== -1) return false
+    } catch (e) {}
+    return payload
+  }
+})()`
 
 /**
  * The analytics tag, only when it is actually configured.
@@ -30,6 +68,9 @@ export function umamiScript() {
     }
 
     return [{
+        innerHTML: UMAMI_BEFORE_SEND_BOOTSTRAP,
+        tagPosition: 'head' as const
+    }, {
         src: UMAMI_SCRIPT_PATH,
         async: true,
         defer: true,
@@ -37,7 +78,9 @@ export function umamiScript() {
         'data-host-url': UMAMI_DATA_HOST_URL,
         'data-domains': umamiDataDomains(),
         // /book/manage carries the patient's cancel token in the hash.
-        'data-exclude-hash': 'true'
+        'data-exclude-hash': 'true',
+        // Signed-in pages send nothing. See UMAMI_BEFORE_SEND_BOOTSTRAP.
+        'data-before-send': UMAMI_BEFORE_SEND
     }]
 }
 
