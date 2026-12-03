@@ -1433,6 +1433,7 @@
     "tabs": {
       "requests": "요청",
       "calendar": "캘린더",
+      "export": "내보내기",
       "settings": "설정",
       "team": "팀"
     },
@@ -1548,21 +1549,49 @@
     },
     "requestedCount": "대기 중인 예약 요청: {count}",
     "export": {
-      "button": "CSV 다운로드",
-      "working": "파일을 만드는 중…",
+      "heading": "예약 내보내기",
+      "intro": "이 클리닉의 예약 요청을 기록용으로 다운로드합니다. 파일은 다운로드를 누를 때 만들어지며 Find a Doc에는 사본이 남지 않습니다. 업로드된 서류는 포함되지 않습니다.",
+      "format": "파일 형식",
+      "formats": {
+        "csv": "CSV (Excel에서 열림)",
+        "xlsx": "Excel 통합 문서 (.xlsx)"
+      },
+      "period": "예약 날짜",
+      "periods": {
+        "range": "기간 지정",
+        "all": "전체 기간"
+      },
+      "from": "시작일",
+      "to": "종료일",
+      "periodHelp": "날짜는 일본 시간 기준입니다. 기간을 지정하면 그 기간에 예약 시간이 있는 요청만 포함됩니다.",
+      "periodInvalid": "시작일은 종료일과 같거나 그 이전이어야 합니다.",
+      "groups": {
+        "booking": "요청",
+        "answer": "환자 답변",
+        "medical": "의료 관련 답변"
+      },
+      "medicalWarning": "이 답변은 건강 정보입니다. 필요할 때만 포함하고, 파일은 클리닉만 열 수 있는 곳에 보관하세요.",
+      "noColumns": "열을 하나 이상 선택하세요.",
+      "button": "다운로드",
+      "working": "파일을 준비하는 중…",
       "failed": "파일을 만들 수 없습니다. 다시 시도하세요.",
-      "done": "다운로드할 예약이 없습니다. | 예약 1건을 다운로드했습니다. | 예약 {n}건을 다운로드했습니다.",
-      "truncated": "최신 예약 {n}건을 다운로드했습니다. 나머지는 상태를 선택해 다운로드하세요.",
+      "tooLarge": "파일이 너무 커서 한 번에 다운로드할 수 없습니다. 기간을 줄이거나 열 수를 줄이세요.",
+      "done": "해당하는 예약이 없어 제목 행만 있는 파일입니다. | 예약 1건을 다운로드했습니다. | 예약 {n}건을 다운로드했습니다.",
+      "truncated": "최신 예약 {n}건을 다운로드했습니다. 나머지는 기간을 줄여 다운로드하세요.",
       "columns": {
-        "date": "날짜",
-        "time": "시간(일본 시간)",
+        "requestId": "요청 ID",
         "status": "상태",
-        "paymentMethod": "결제 방법",
-        "consultationLanguage": "진료 언어",
-        "name": "성명",
-        "email": "이메일",
-        "phone": "전화번호",
-        "submissionId": "접수 ID"
+        "requestedAt": "요청 일시",
+        "startsAt": "예약 시작",
+        "endsAt": "예약 종료",
+        "durationMinutes": "시간(분)",
+        "doctor": "의사",
+        "languages": "희망 언어",
+        "documentProvided": "서류 제출"
+      },
+      "values": {
+        "yes": "예",
+        "no": "아니요"
       }
     }
   },

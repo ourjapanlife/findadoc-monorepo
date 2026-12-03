@@ -1433,6 +1433,7 @@
     "tabs": {
       "requests": "Requests",
       "calendar": "Calendar",
+      "export": "Export",
       "settings": "Settings",
       "team": "Team"
     },
@@ -1548,21 +1549,49 @@
     },
     "requestedCount": "Requests waiting: {count}",
     "export": {
-      "button": "Download CSV",
+      "heading": "Export bookings",
+      "intro": "Download this clinic's booking requests for your own records. Find a Doc builds the file when you press Download and does not keep a copy. Uploaded documents are never included.",
+      "format": "File type",
+      "formats": {
+        "csv": "CSV (opens in Excel)",
+        "xlsx": "Excel workbook (.xlsx)"
+      },
+      "period": "Appointment dates",
+      "periods": {
+        "range": "Date range",
+        "all": "All time"
+      },
+      "from": "From",
+      "to": "To",
+      "periodHelp": "Dates are in Japan time. A date range includes only requests with an appointment time on those days.",
+      "periodInvalid": "Choose a start date on or before the end date.",
+      "groups": {
+        "booking": "Request",
+        "answer": "Patient answers",
+        "medical": "Medical answers"
+      },
+      "medicalWarning": "These answers are health information. Include them only when you need them, and keep the file where only your clinic can open it.",
+      "noColumns": "Choose at least one column.",
+      "button": "Download",
       "working": "Preparing the file…",
       "failed": "The file could not be created. Try again.",
-      "done": "No bookings to download. | Downloaded 1 booking. | Downloaded {n} bookings.",
-      "truncated": "Downloaded the newest {n} bookings. Choose a status to get the others.",
+      "tooLarge": "The file is too large to download at once. Choose a shorter date range or fewer columns.",
+      "done": "No bookings matched, so the file has headings only. | Downloaded 1 booking. | Downloaded {n} bookings.",
+      "truncated": "Downloaded the newest {n} bookings. Choose a shorter date range to get the others.",
       "columns": {
-        "date": "Date",
-        "time": "Time (Japan)",
+        "requestId": "Request ID",
         "status": "Status",
-        "paymentMethod": "Payment method",
-        "consultationLanguage": "Consultation language",
-        "name": "Name",
-        "email": "Email",
-        "phone": "Phone",
-        "submissionId": "Submission ID"
+        "requestedAt": "Requested at",
+        "startsAt": "Appointment start",
+        "endsAt": "Appointment end",
+        "durationMinutes": "Length (minutes)",
+        "doctor": "Doctor",
+        "languages": "Languages requested",
+        "documentProvided": "Document provided"
+      },
+      "values": {
+        "yes": "Yes",
+        "no": "No"
       }
     }
   },

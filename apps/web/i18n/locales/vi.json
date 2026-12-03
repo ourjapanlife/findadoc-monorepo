@@ -1433,6 +1433,7 @@
     "tabs": {
       "requests": "Yêu cầu",
       "calendar": "Lịch",
+      "export": "Xuất",
       "settings": "Cài đặt",
       "team": "Nhân viên"
     },
@@ -1548,21 +1549,49 @@
     },
     "requestedCount": "Yêu cầu đang chờ: {count}",
     "export": {
-      "button": "Tải xuống CSV",
-      "working": "Đang tạo tệp…",
+      "heading": "Xuất lịch hẹn",
+      "intro": "Tải xuống các yêu cầu đặt lịch của phòng khám này để lưu hồ sơ của bạn. Find a Doc tạo tệp khi bạn nhấn Tải xuống và không giữ bản sao. Tài liệu đã tải lên không bao giờ được đưa vào.",
+      "format": "Loại tệp",
+      "formats": {
+        "csv": "CSV (mở bằng Excel)",
+        "xlsx": "Sổ làm việc Excel (.xlsx)"
+      },
+      "period": "Ngày hẹn",
+      "periods": {
+        "range": "Khoảng ngày",
+        "all": "Toàn bộ thời gian"
+      },
+      "from": "Từ",
+      "to": "Đến",
+      "periodHelp": "Ngày tính theo giờ Nhật Bản. Khoảng ngày chỉ gồm các yêu cầu có giờ hẹn trong những ngày đó.",
+      "periodInvalid": "Hãy chọn ngày bắt đầu không sau ngày kết thúc.",
+      "groups": {
+        "booking": "Yêu cầu",
+        "answer": "Câu trả lời của bệnh nhân",
+        "medical": "Câu trả lời về y tế"
+      },
+      "medicalWarning": "Những câu trả lời này là thông tin sức khỏe. Chỉ đưa vào khi cần, và lưu tệp ở nơi chỉ phòng khám của bạn mở được.",
+      "noColumns": "Hãy chọn ít nhất một cột.",
+      "button": "Tải xuống",
+      "working": "Đang chuẩn bị tệp…",
       "failed": "Không thể tạo tệp. Hãy thử lại.",
-      "done": "Không có lịch hẹn nào để tải xuống. | Đã tải xuống 1 lịch hẹn. | Đã tải xuống {n} lịch hẹn.",
-      "truncated": "Đã tải xuống {n} lịch hẹn mới nhất. Hãy chọn một trạng thái để tải phần còn lại.",
+      "tooLarge": "Tệp quá lớn để tải xuống một lần. Hãy chọn khoảng ngày ngắn hơn hoặc ít cột hơn.",
+      "done": "Không có lịch hẹn phù hợp, tệp chỉ có tiêu đề. | Đã tải xuống 1 lịch hẹn. | Đã tải xuống {n} lịch hẹn.",
+      "truncated": "Đã tải xuống {n} lịch hẹn mới nhất. Hãy chọn khoảng ngày ngắn hơn để lấy phần còn lại.",
       "columns": {
-        "date": "Ngày",
-        "time": "Giờ (Nhật Bản)",
+        "requestId": "Mã yêu cầu",
         "status": "Trạng thái",
-        "paymentMethod": "Phương thức thanh toán",
-        "consultationLanguage": "Ngôn ngữ khám",
-        "name": "Họ và tên",
-        "email": "Địa chỉ email",
-        "phone": "Số điện thoại",
-        "submissionId": "Mã yêu cầu"
+        "requestedAt": "Thời điểm yêu cầu",
+        "startsAt": "Bắt đầu hẹn",
+        "endsAt": "Kết thúc hẹn",
+        "durationMinutes": "Thời lượng (phút)",
+        "doctor": "Bác sĩ",
+        "languages": "Ngôn ngữ yêu cầu",
+        "documentProvided": "Đã nộp tài liệu"
+      },
+      "values": {
+        "yes": "Có",
+        "no": "Không"
       }
     }
   },

@@ -1433,6 +1433,7 @@
     "tabs": {
       "requests": "Permintaan",
       "calendar": "Kalender",
+      "export": "Ekspor",
       "settings": "Pengaturan",
       "team": "Tim"
     },
@@ -1548,21 +1549,49 @@
     },
     "requestedCount": "Permintaan menunggu: {count}",
     "export": {
-      "button": "Unduh CSV",
-      "working": "Menyiapkan file…",
-      "failed": "File tidak dapat dibuat. Coba lagi.",
-      "done": "Tidak ada pemesanan untuk diunduh. | 1 pemesanan telah diunduh. | {n} pemesanan telah diunduh.",
-      "truncated": "{n} pemesanan terbaru telah diunduh. Pilih status untuk mengunduh sisanya.",
+      "heading": "Ekspor pemesanan",
+      "intro": "Unduh permintaan janji temu klinik ini untuk catatan Anda sendiri. Find a Doc membuat berkas saat Anda menekan Unduh dan tidak menyimpan salinannya. Dokumen yang diunggah tidak pernah disertakan.",
+      "format": "Jenis berkas",
+      "formats": {
+        "csv": "CSV (terbuka di Excel)",
+        "xlsx": "Buku kerja Excel (.xlsx)"
+      },
+      "period": "Tanggal janji temu",
+      "periods": {
+        "range": "Rentang tanggal",
+        "all": "Sepanjang waktu"
+      },
+      "from": "Dari",
+      "to": "Sampai",
+      "periodHelp": "Tanggal mengikuti waktu Jepang. Rentang tanggal hanya mencakup permintaan dengan waktu janji temu pada hari-hari tersebut.",
+      "periodInvalid": "Pilih tanggal mulai yang tidak setelah tanggal akhir.",
+      "groups": {
+        "booking": "Permintaan",
+        "answer": "Jawaban pasien",
+        "medical": "Jawaban medis"
+      },
+      "medicalWarning": "Jawaban ini adalah informasi kesehatan. Sertakan hanya jika diperlukan, dan simpan berkas di tempat yang hanya bisa dibuka oleh klinik Anda.",
+      "noColumns": "Pilih setidaknya satu kolom.",
+      "button": "Unduh",
+      "working": "Menyiapkan berkas…",
+      "failed": "Berkas tidak dapat dibuat. Coba lagi.",
+      "tooLarge": "Berkas terlalu besar untuk diunduh sekaligus. Pilih rentang tanggal yang lebih pendek atau lebih sedikit kolom.",
+      "done": "Tidak ada pemesanan yang cocok, jadi berkas hanya berisi judul kolom. | 1 pemesanan diunduh. | {n} pemesanan diunduh.",
+      "truncated": "{n} pemesanan terbaru telah diunduh. Pilih rentang tanggal yang lebih pendek untuk mendapatkan sisanya.",
       "columns": {
-        "date": "Tanggal",
-        "time": "Waktu (Jepang)",
+        "requestId": "ID permintaan",
         "status": "Status pemesanan",
-        "paymentMethod": "Metode pembayaran",
-        "consultationLanguage": "Bahasa konsultasi",
-        "name": "Nama",
-        "email": "Alamat email",
-        "phone": "Telepon",
-        "submissionId": "ID permintaan"
+        "requestedAt": "Diminta pada",
+        "startsAt": "Mulai janji temu",
+        "endsAt": "Selesai janji temu",
+        "durationMinutes": "Durasi (menit)",
+        "doctor": "Dokter",
+        "languages": "Bahasa yang diminta",
+        "documentProvided": "Dokumen diberikan"
+      },
+      "values": {
+        "yes": "Ya",
+        "no": "Tidak"
       }
     }
   },

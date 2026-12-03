@@ -1433,6 +1433,7 @@
     "tabs": {
       "requests": "Anfragen",
       "calendar": "Kalender",
+      "export": "Exportieren",
       "settings": "Einstellungen",
       "team": "Team"
     },
@@ -1548,21 +1549,49 @@
     },
     "requestedCount": "Offene Anfragen: {count}",
     "export": {
-      "button": "CSV herunterladen",
-      "working": "Datei wird erstellt…",
-      "failed": "Die Datei konnte nicht erstellt werden. Bitte erneut versuchen.",
-      "done": "Keine Buchungen zum Herunterladen. | 1 Buchung heruntergeladen. | {n} Buchungen heruntergeladen.",
-      "truncated": "Die neuesten {n} Buchungen wurden heruntergeladen. Wählen Sie einen Status, um die übrigen zu erhalten.",
+      "heading": "Buchungen exportieren",
+      "intro": "Laden Sie die Buchungsanfragen dieser Klinik für Ihre eigenen Unterlagen herunter. Find a Doc erstellt die Datei, wenn Sie auf „Herunterladen“ klicken, und behält keine Kopie. Hochgeladene Dokumente sind nie enthalten.",
+      "format": "Dateityp",
+      "formats": {
+        "csv": "CSV (öffnet in Excel)",
+        "xlsx": "Excel-Arbeitsmappe (.xlsx)"
+      },
+      "period": "Termindaten",
+      "periods": {
+        "range": "Zeitraum",
+        "all": "Gesamter Zeitraum"
+      },
+      "from": "Von",
+      "to": "Bis",
+      "periodHelp": "Die Daten sind in japanischer Zeit. Ein Zeitraum enthält nur Anfragen mit einem Termin an diesen Tagen.",
+      "periodInvalid": "Wählen Sie ein Startdatum, das nicht nach dem Enddatum liegt.",
+      "groups": {
+        "booking": "Anfrage",
+        "answer": "Patientenangaben",
+        "medical": "Medizinische Angaben"
+      },
+      "medicalWarning": "Diese Angaben sind Gesundheitsdaten. Nehmen Sie sie nur auf, wenn Sie sie brauchen, und speichern Sie die Datei dort, wo nur Ihre Klinik sie öffnen kann.",
+      "noColumns": "Wählen Sie mindestens eine Spalte.",
+      "button": "Herunterladen",
+      "working": "Datei wird vorbereitet…",
+      "failed": "Die Datei konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+      "tooLarge": "Die Datei ist zu groß für einen Download. Wählen Sie einen kürzeren Zeitraum oder weniger Spalten.",
+      "done": "Keine passenden Buchungen, die Datei enthält nur die Überschriften. | 1 Buchung heruntergeladen. | {n} Buchungen heruntergeladen.",
+      "truncated": "Die neuesten {n} Buchungen wurden heruntergeladen. Wählen Sie einen kürzeren Zeitraum für die übrigen.",
       "columns": {
-        "date": "Datum",
-        "time": "Uhrzeit (Japan)",
+        "requestId": "Anfrage-ID",
         "status": "Status",
-        "paymentMethod": "Zahlungsart",
-        "consultationLanguage": "Sprache der Sprechstunde",
-        "name": "Name",
-        "email": "E-Mail",
-        "phone": "Telefon",
-        "submissionId": "Anfrage-ID"
+        "requestedAt": "Angefragt am",
+        "startsAt": "Terminbeginn",
+        "endsAt": "Terminende",
+        "durationMinutes": "Dauer (Minuten)",
+        "doctor": "Ärztin oder Arzt",
+        "languages": "Gewünschte Sprachen",
+        "documentProvided": "Dokument eingereicht"
+      },
+      "values": {
+        "yes": "Ja",
+        "no": "Nein"
       }
     }
   },

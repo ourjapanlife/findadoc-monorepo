@@ -14,6 +14,7 @@ import * as appointmentService from '../src/services/appointmentService.js'
 import * as clinicAccessService from '../src/services/clinicAccessService.js'
 import * as interpreterService from '../src/services/interpreterService.js'
 import * as staffBookingService from '../src/services/staffBookingService.js'
+import * as bookingExportService from '../src/services/bookingExportService.js'
 
 // An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking (#192).
 const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
@@ -926,8 +927,7 @@ describe('booking flow', () => {
         expect(await appointmentService.listClinicAppointments(facilityId, iso(-60), iso(180), admin)).toEqual([])
         expect(await availabilityService.listClinicWeeklyHours(facilityId, admin)).toEqual([])
         expect(await interpreterService.listClinicInterpreters(facilityId, admin)).toEqual([])
-        expect((await staffBookingService.exportBookingSubmissions(facilityId, null, admin, 'test|admin')).hasErrors)
-            .toBe(true)
+        expect((await bookingExportService.listBookingExportColumns(facilityId, admin)).hasErrors).toBe(true)
         if (upload !== undefined) {
             const download = await staffBookingService.createStaffBookingDownloadUrl(
                 upload.id,

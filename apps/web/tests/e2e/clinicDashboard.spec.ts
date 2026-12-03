@@ -114,26 +114,39 @@ test('the clinic declines a request with a note, and the time is offered again',
     expect(await startsOfferedToANewPatient(browser, baseURL)).toContain(booking.start)
 })
 
-test('the owner downloads the bookings as a UTF-8 CSV with contact columns only', async ({ page, browser, baseURL }) => {
+test('the Export tab downloads a UTF-8 CSV, with medical answers only when ticked (#207)', async ({
+    page,
+    browser,
+    baseURL
+}) => {
     const patient = newPatient('Export')
     const booking = await bookAsPatient(browser, baseURL, patient)
 
-    await page.goto(`${dashboardPath}?tab=requests`)
-    await page.getByTestId('clinic-booking-filter-all').click()
+    await page.goto(`${dashboardPath}?tab=export`)
+    await expect(page.getByTestId('clinic-export-panel')).toBeVisible()
+    await page.getByTestId('clinic-export-period-all').check()
+    // Medical answers start unchecked.
+    await expect(page.getByTestId('clinic-export-column-answer.reason')).not.toBeChecked()
+
     const [download] = await Promise.all([
         page.waitForEvent('download'),
-        page.getByTestId('clinic-booking-export').click()
+        page.getByTestId('clinic-export-download').click()
     ])
-    expect(download.suggestedFilename()).toMatch(/^bookings-\d{4}-\d{2}-\d{2}\.csv$/)
-    const file = await download.path()
-    const text = readFileSync(file, 'utf8')
+    expect(download.suggestedFilename()).toMatch(/^bookings-all-\d{4}-\d{2}-\d{2}\.csv$/)
+    const text = readFileSync(await download.path(), 'utf8')
     expect(text.charCodeAt(0)).toBe(0xFEFF)
-    expect(text).toContain('"Submission ID"')
+    expect(text).toContain('"Request ID"')
     expect(text).toContain(booking.submissionId)
     expect(text).toContain(patient.email)
-    // The reason is a medical answer and is never exported.
     expect(text).not.toContain('E2E check-up')
-    await expect(page.getByTestId('clinic-booking-export-message')).toBeVisible()
+    await expect(page.getByTestId('clinic-export-message')).toBeVisible()
+
+    await page.getByTestId('clinic-export-column-answer.reason').check()
+    const [withReason] = await Promise.all([
+        page.waitForEvent('download'),
+        page.getByTestId('clinic-export-download').click()
+    ])
+    expect(readFileSync(await withReason.path(), 'utf8')).toContain('E2E check-up')
 })
 
 test('the owner sees the seeded payment settings with the PayPay QR, and an http link is refused', async ({ page }) => {

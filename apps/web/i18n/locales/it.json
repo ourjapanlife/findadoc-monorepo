@@ -1433,6 +1433,7 @@
     "tabs": {
       "requests": "Richieste",
       "calendar": "Calendario",
+      "export": "Esporta",
       "settings": "Impostazioni",
       "team": "Staff"
     },
@@ -1548,21 +1549,49 @@
     },
     "requestedCount": "Richieste in attesa: {count}",
     "export": {
-      "button": "Scarica CSV",
+      "heading": "Esporta prenotazioni",
+      "intro": "Scarica le richieste di prenotazione di questa clinica per il tuo archivio. Find a Doc crea il file quando premi Scarica e non ne conserva una copia. I documenti caricati non sono mai inclusi.",
+      "format": "Tipo di file",
+      "formats": {
+        "csv": "CSV (si apre in Excel)",
+        "xlsx": "Cartella di lavoro Excel (.xlsx)"
+      },
+      "period": "Date degli appuntamenti",
+      "periods": {
+        "range": "Intervallo di date",
+        "all": "Tutto il periodo"
+      },
+      "from": "Dal",
+      "to": "Al",
+      "periodHelp": "Le date sono nell’ora del Giappone. Un intervallo include solo le richieste con un appuntamento in quei giorni.",
+      "periodInvalid": "Scegli una data di inizio non successiva alla data di fine.",
+      "groups": {
+        "booking": "Richiesta",
+        "answer": "Risposte del paziente",
+        "medical": "Risposte mediche"
+      },
+      "medicalWarning": "Queste risposte sono informazioni sanitarie. Includile solo se ti servono e conserva il file dove solo la tua clinica può aprirlo.",
+      "noColumns": "Scegli almeno una colonna.",
+      "button": "Scarica",
       "working": "Preparazione del file…",
       "failed": "Impossibile creare il file. Riprova.",
-      "done": "Nessuna prenotazione da scaricare. | 1 prenotazione scaricata. | {n} prenotazioni scaricate.",
-      "truncated": "Sono state scaricate le {n} prenotazioni più recenti. Scegli uno stato per ottenere le altre.",
+      "tooLarge": "Il file è troppo grande per un solo download. Scegli un intervallo più breve o meno colonne.",
+      "done": "Nessuna prenotazione corrisponde: il file contiene solo le intestazioni. | 1 prenotazione scaricata. | {n} prenotazioni scaricate.",
+      "truncated": "Scaricate le {n} prenotazioni più recenti. Scegli un intervallo più breve per ottenere le altre.",
       "columns": {
-        "date": "Data",
-        "time": "Ora (Giappone)",
+        "requestId": "ID richiesta",
         "status": "Stato",
-        "paymentMethod": "Metodo di pagamento",
-        "consultationLanguage": "Lingua della visita",
-        "name": "Nome",
-        "email": "Indirizzo email",
-        "phone": "Telefono",
-        "submissionId": "ID richiesta"
+        "requestedAt": "Richiesta il",
+        "startsAt": "Inizio appuntamento",
+        "endsAt": "Fine appuntamento",
+        "durationMinutes": "Durata (minuti)",
+        "doctor": "Medico",
+        "languages": "Lingue richieste",
+        "documentProvided": "Documento fornito"
+      },
+      "values": {
+        "yes": "Sì",
+        "no": "No"
       }
     }
   },

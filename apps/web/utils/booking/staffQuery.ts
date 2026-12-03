@@ -4,10 +4,12 @@ import type {
     BookingAppointmentStatus,
     BookingClinic,
     BookingFormType,
+    BookingExportColumn,
+    BookingExportFile,
+    BookingExportInput,
     BookingPractitioner,
     BookingSettings,
     BookingSubmissionDetail,
-    BookingSubmissionExport,
     BookingSubmissionListItem,
     BookingSubmissionSearchFilters,
     BookingUploadDisposition,
@@ -27,6 +29,7 @@ import type {
     SetClinicWeeklyHoursInput,
     UpdateBookingSettingsInput
 } from '@findadoc/graphql'
+import type { ErrorCode } from '~/typedefs/serverResponse'
 import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '~/utils/graphql'
 import { CLINIC_BRANDING_FIELDS } from '~/utils/booking/clinicBranding'
 
@@ -186,22 +189,25 @@ const detailQuery = gql`
   }
 `
 
+const exportColumnsQuery = gql`
+  query BookingExportColumns($facilityId: ID!) {
+    bookingExportColumns(facilityId: $facilityId) {
+      id
+      labelKey
+      group
+      valueLabelKeys
+    }
+  }
+`
+
 const exportQuery = gql`
-  query BookingSubmissionsExport($facilityId: ID!, $appointmentStatus: BookingAppointmentStatus) {
-    bookingSubmissionsExport(facilityId: $facilityId, appointmentStatus: $appointmentStatus) {
+  query BookingSubmissionsExport($input: BookingExportInput!) {
+    bookingSubmissionsExport(input: $input) {
+      fileName
+      contentType
+      contentBase64
+      rowCount
       truncated
-      rows {
-        id
-        startsAt
-        endsAt
-        appointmentStatus
-        paymentMethod
-        consultationLanguage
-        patientName
-        email
-        phone
-        createdDate
-      }
     }
   }
 `
@@ -409,20 +415,32 @@ export async function fetchBookingSubmissions(filters: BookingSubmissionSearchFi
     }
 }
 
-/**
- * Contact and scheduling rows for the owner CSV export (spec §3.2). Owners and admins only.
- * Null when the API refused or failed; the caller shows an error and builds nothing.
- */
-export async function fetchBookingSubmissionsExport(
-    facilityId: string,
-    appointmentStatus: BookingAppointmentStatus | null
-): Promise<BookingSubmissionExport | null> {
-    const data = await request<{ bookingSubmissionsExport: BookingSubmissionExport }>(
-        exportQuery,
-        { facilityId, appointmentStatus },
-        { retryAmount: 0, abortAfterMs: 20000 }
+/** The columns a clinic member may export (#207), or null when the clinic could not be read. */
+export async function fetchBookingExportColumns(facilityId: string): Promise<BookingExportColumn[] | null> {
+    const data = await request<{ bookingExportColumns: BookingExportColumn[] }>(
+        exportColumnsQuery,
+        { facilityId },
+        READ
     )
-    return data?.bookingSubmissionsExport ?? null
+    return data?.bookingExportColumns ?? null
+}
+
+/** One export file built by the API (#207), or the error code it refused with. */
+export async function fetchBookingExportFile(
+    input: BookingExportInput
+): Promise<{ file: BookingExportFile } | { errorCode: ErrorCode | null }> {
+    initializeGqlClient()
+    const response = await graphQLClientRequestWithRetry<{ bookingSubmissionsExport: BookingExportFile }>(
+        gqlClient.request.bind(gqlClient),
+        exportQuery,
+        { input },
+        // Building a year of requests takes a while, and the same file is not worth asking for twice.
+        { retryAmount: 0, abortAfterMs: 30000 }
+    )
+    if (response.hasErrors) {
+        return { errorCode: response.errors?.[0]?.code ?? null }
+    }
+    return { file: response.data.bookingSubmissionsExport }
 }
 
 export async function fetchBookingSubmissionDetail(id: string): Promise<BookingSubmissionDetail | null> {

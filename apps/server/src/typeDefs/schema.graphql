@@ -2035,28 +2035,63 @@ input BookingSubmissionSearchFilters {
   orderBy: [OrderBy!]
 }
 
-"""
-One row of the owner export (spec §3.2). Contact and scheduling fields only: medical answers,
-the address, and files are never exported, so the file holds no health data.
-"""
-type BookingSubmissionExportRow {
-  id: ID!
-  startsAt: String
-  endsAt: String
-  appointmentStatus: BookingAppointmentStatus
-  paymentMethod: BookingPaymentMethod
-  """The consultationLanguage answer, a short language code such as ja or en."""
-  consultationLanguage: String
-  patientName: String
-  email: String
-  phone: String
-  createdDate: String!
+"""Which part of the Export tab offers a column (#207)."""
+enum BookingExportColumnGroup {
+  """About the request: id, status, times, doctor, languages, and whether a document was sent."""
+  BOOKING
+  """A form answer that is not health information, such as the name or email."""
+  ANSWER
+  """A form answer that is health information. The Export tab leaves these unchecked."""
+  MEDICAL
 }
 
-type BookingSubmissionExport {
-  """Newest visits first, at most 1000."""
-  rows: [BookingSubmissionExportRow!]!
-  """True when more rows matched than the export returns."""
+"""One column a clinic member may put in an export (#207)."""
+type BookingExportColumn {
+  """Send this id back in BookingExportInput.columns."""
+  id: ID!
+  """Site i18n key for the column heading."""
+  labelKey: String!
+  group: BookingExportColumnGroup!
+  """Site i18n keys for the values this column can hold. Send their text in BookingExportInput.labels."""
+  valueLabelKeys: [String!]!
+}
+
+enum BookingExportFormat {
+  """UTF-8 with a byte order mark, so Excel in Japan opens it without an import step."""
+  CSV
+  """An Excel workbook with one sheet."""
+  XLSX
+}
+
+"""Text for one site i18n key, in the reader's language. The server has no site translations."""
+input BookingExportLabel {
+  key: String!
+  text: String!
+}
+
+input BookingExportInput {
+  facilityId: ID!
+  format: BookingExportFormat!
+  """First Japan day of appointment start, YYYY-MM-DD. Send both from and to, or neither for all time."""
+  from: String
+  """Last Japan day of appointment start, YYYY-MM-DD, inclusive."""
+  to: String
+  """Column ids from bookingExportColumns, in file order."""
+  columns: [ID!]!
+  """Headings and values for the chosen columns. A missing heading prints the column id, a missing value the stored value."""
+  labels: [BookingExportLabel!]!
+  """en_US or ja_JP: which name a doctor and a language get in the file."""
+  nameLocale: Locale!
+}
+
+"""One export file (#207). The server builds it; nothing is stored."""
+type BookingExportFile {
+  fileName: String!
+  contentType: String!
+  """The file bytes, base64."""
+  contentBase64: String!
+  rowCount: Int!
+  """True when more requests matched than one file holds (1000)."""
   truncated: Boolean!
 }
 
@@ -2415,11 +2450,14 @@ type Query {
   """Staff read-only detail for one booking submission."""
   bookingSubmission(id: ID!): BookingSubmissionDetail
 
+  """Columns a clinic member may export for this clinic (#207)."""
+  bookingExportColumns(facilityId: ID!): [BookingExportColumn!]!
+
   """
-  Contact and scheduling rows for one clinic's bookings, for a CSV the browser builds.
-  The clinic owner only. Each call is access-logged with ids only.
+  One clinic's booking requests as a CSV or Excel file (#207). Owners and staff of that clinic only.
+  Purged answers and uploads are left out, and files are never included. Each call is access-logged.
   """
-  bookingSubmissionsExport(facilityId: ID!, appointmentStatus: BookingAppointmentStatus): BookingSubmissionExport!
+  bookingSubmissionsExport(input: BookingExportInput!): BookingExportFile!
 
   """Staff availability windows for the calendar editor."""
   clinicAvailabilityWindows(clinicSiteId: ID!, from: String!, to: String!): [ClinicAvailabilityWindow!]!

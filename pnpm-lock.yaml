@@ -168,6 +168,9 @@ importers:
       fastify-healthcheck:
         specifier: ^5.1.0
         version: 5.1.0
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
       get-jwks:
         specifier: ^11.0.0
         version: 11.0.3
@@ -7203,6 +7206,9 @@ packages:
 
   fetchdts@0.2.0:
     resolution: {integrity: sha512-PJb4ZTGT2/wK78RmVrxZITStWabhZlKBsL52VOgq+c7clEkdHdEB+0rtzrXCbZJqeYJj+IwNWYqB5/G6vouA6A==}
+
+  fflate@0.8.3:
+    resolution: {integrity: sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA==}
 
   figures@3.2.0:
     resolution: {integrity: sha512-yaduQFRKLXYOGgEn6AZau90j3ggSOyiqXU0F9JZfeXYhNa+Jk4X+s45A2zg5jns87GAFa34BBm2kXw4XpNcbdg==}
@@ -19270,6 +19276,8 @@ snapshots:
       web-streams-polyfill: 3.3.3
 
   fetchdts@0.2.0: {}
+
+  fflate@0.8.3: {}
 
   figures@3.2.0:
     dependencies:

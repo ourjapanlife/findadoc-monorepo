@@ -29,6 +29,7 @@ import * as clinicSiteService from './services/clinicSiteService.js'
 import * as bookingService from './services/bookingService.js'
 import * as availabilityService from './services/availabilityService.js'
 import * as staffBookingService from './services/staffBookingService.js'
+import * as bookingExportService from './services/bookingExportService.js'
 import * as appointmentService from './services/appointmentService.js'
 import * as clinicAccessService from './services/clinicAccessService.js'
 import * as interpreterService from './services/interpreterService.js'
@@ -190,16 +191,27 @@ const resolvers = {
             context: UserContext
         ): Promise<gqlType.BookingSubmissionDetail | null> =>
             staffBookingService.getBookingSubmissionDetail(args.id, await bookingAccessForContext(context))),
-        // The export is an owner action (spec §3.2), so it takes the owner settings scopes, not
-        // the read scopes staff hold. The service also checks isClinicOwner for the clinic.
-        bookingSubmissionsExport: withClinicScope(CLINIC_SETTINGS_SCOPES, async (
+        // Owners and staff export their own clinic, the people who already read its requests (#207).
+        // The service checks the facility through isClinicMember, so an admin who is not a member gets none.
+        bookingExportColumns: withClinicScope(CLINIC_READ_SCOPES, async (
             _parent: unknown,
-            args: { facilityId: string, appointmentStatus?: gqlType.BookingAppointmentStatus | null },
+            args: { facilityId: string },
             context: UserContext
-        ): Promise<gqlType.BookingSubmissionExport> => {
-            const result = await staffBookingService.exportBookingSubmissions(
+        ): Promise<gqlType.BookingExportColumn[]> => {
+            const result = await bookingExportService.listBookingExportColumns(
                 args.facilityId,
-                args.appointmentStatus,
+                await bookingAccessForContext(context)
+            )
+            convertErrorsToGqlErrors(result)
+            return result.data
+        }),
+        bookingSubmissionsExport: withClinicScope(CLINIC_READ_SCOPES, async (
+            _parent: unknown,
+            args: { input: gqlType.BookingExportInput },
+            context: UserContext
+        ): Promise<gqlType.BookingExportFile> => {
+            const result = await bookingExportService.exportBookings(
+                args.input,
                 await bookingAccessForContext(context),
                 context.user?.sub
             )
