@@ -184,7 +184,9 @@
     "invalidOpeningHours": "Periksa jam buka: setiap rentang harus tutup setelah buka, dan rentang pada hari yang sama tidak boleh tumpang tindih.",
     "additionalInfoBothLanguages": "Tulis catatan untuk pengunjung dalam bahasa Inggris dan Jepang, atau kosongkan keduanya.",
     "alreadyArchived": "Data ini sudah diarsipkan. Muat ulang halaman untuk melihatnya.",
-    "notArchived": "Data ini tidak diarsipkan. Muat ulang halaman untuk melihatnya."
+    "notArchived": "Data ini tidak diarsipkan. Muat ulang halaman untuk melihatnya.",
+    "alreadyHidden": "Fasilitas ini sudah disembunyikan. Muat ulang halaman untuk melihatnya.",
+    "notHidden": "Fasilitas ini tidak disembunyikan. Muat ulang halaman untuk melihatnya."
   },
   "footer": {
     "poweredBy": "Didukung oleh {name}",
@@ -524,7 +526,8 @@
     "archiveFilterActive": "Hanya yang aktif",
     "archiveFilterArchived": "Hanya yang diarsipkan",
     "archiveFilterAll": "Aktif dan diarsipkan",
-    "archivedBadge": "Diarsipkan"
+    "archivedBadge": "Diarsipkan",
+    "hiddenBadge": "Disembunyikan"
   },
   "modEditFacilityOrHPTopbar": {
     "update": "Perbarui",
@@ -553,7 +556,20 @@
     "archivedBannerTitle": "Diarsipkan",
     "archivedBannerFacility": "Fasilitas ini disembunyikan dari publik. Datanya tetap disimpan.",
     "archivedBannerHealthcareProfessional": "Tenaga kesehatan ini disembunyikan dari publik. Datanya tetap disimpan.",
-    "archivedReason": "Alasan: {reason}"
+    "archivedReason": "Alasan: {reason}",
+    "hide": "Sembunyikan",
+    "unhide": "Tampilkan lagi",
+    "hideButtonText": "Sembunyikan dari direktori",
+    "hideTitleFacility": "Sembunyikan fasilitas ini?",
+    "hideExplanationFacility": "Fasilitas {facility} (ID: {id}) tidak akan muncul di pencarian, halaman kliniknya, halaman ringkasan, dan halaman dokter. Fasilitas ini tetap menerima pemesanan melalui tautan pemesanan dan situs kliniknya, sehingga klinik dapat menguji pemesanan. Tidak ada yang dihapus, dan Anda dapat menampilkannya lagi nanti.",
+    "hideReasonLabel": "Alasan menyembunyikan (wajib)",
+    "hideReasonPlaceholder": "Contoh: klinik sedang menguji pemesanan",
+    "hideReasonRequired": "Masukkan alasan sebelum menyembunyikan.",
+    "facilityHiddenSuccessfully": "Fasilitas disembunyikan. Fasilitas tidak ada di direktori publik dan tetap menerima pemesanan.",
+    "facilityUnhiddenSuccessfully": "Fasilitas ditampilkan lagi. Fasilitas kembali ada di direktori publik.",
+    "unhideConfirmationFacility": "Tampilkan lagi fasilitas {facility} (ID: {id}) di direktori publik?",
+    "hiddenBannerTitle": "Disembunyikan",
+    "hiddenBannerFacility": "Fasilitas ini tidak ada di direktori publik. Fasilitas ini tetap menerima pemesanan."
   },
   "modCopyId": {
     "facilityId": "ID fasilitas",

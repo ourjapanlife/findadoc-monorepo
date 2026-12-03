@@ -247,6 +247,19 @@ describe('archive scopes', () => {
             .rejects.toMatchObject(unauthorized)
     })
 
+    it.each(['hideFacility', 'unhideFacility'])(
+        '%s lets a moderator through to validation and refuses a signed-in user',
+        async name => {
+            vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+            const args = { id: 'not-a-uuid', reason: 'Testing booking' }
+
+            await expect(Promise.resolve().then(() => mutation(name)({}, args, moderatorContext, info)))
+                .rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+            await expect(Promise.resolve().then(() => mutation(name)({}, args, anonymousContext, info)))
+                .rejects.toMatchObject(unauthorized)
+        }
+    )
+
     it('removes the hard-delete mutations', () => {
         expect(Object.keys(resolvers.Mutation)).not.toContain('deleteFacility')
         expect(Object.keys(resolvers.Mutation)).not.toContain('deleteHealthcareProfessional')

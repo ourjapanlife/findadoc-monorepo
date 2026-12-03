@@ -46,6 +46,30 @@
                     <ButtonSpinner v-if="isPending('updateAndExit')" />
                     {{ t('modEditFacilityOrHPTopbar.updateAndExit') }}
                 </button>
+                <template v-if="moderationScreenStore.editFacilityScreenIsActive()">
+                    <button
+                        v-if="selectedIsHidden"
+                        type="button"
+                        :disabled="pending"
+                        :aria-busy="isPending('unhide')"
+                        :class="[buttonBaseClass, actionButtonClass, buttonOutlineClass, buttonPaddingClass]"
+                        data-testid="mod-edit-facility-topbar-unhide"
+                        @click="openUnhideConfirmation"
+                    >
+                        <ButtonSpinner v-if="isPending('unhide')" />
+                        {{ t('modEditFacilityOrHPTopbar.unhide') }}
+                    </button>
+                    <button
+                        v-else
+                        type="button"
+                        :class="[buttonBaseClass, actionButtonClass, buttonOutlineClass, buttonPaddingClass]"
+                        data-testid="mod-edit-facility-topbar-hide"
+                        :disabled="pending || !selectedId"
+                        @click="hideDialogOpen = true"
+                    >
+                        {{ t('modEditFacilityOrHPTopbar.hide') }}
+                    </button>
+                </template>
                 <button
                     v-if="selectedIsArchived"
                     type="button"
@@ -90,6 +114,39 @@
                 {{ t('modEditFacilityOrHPTopbar.archivedReason', { reason: selectedArchivedReason }) }}
             </p>
         </div>
+        <div
+            v-if="selectedIsHidden"
+            role="status"
+            class="mx-2 mb-2 rounded-md border border-info/40 bg-info/10 p-3 text-sm text-primary-text"
+            data-testid="mod-edit-hidden-banner"
+        >
+            <p class="font-bold">
+                {{ t('modEditFacilityOrHPTopbar.hiddenBannerTitle') }}
+            </p>
+            <p>
+                {{ t('modEditFacilityOrHPTopbar.hiddenBannerFacility') }}
+            </p>
+            <p
+                v-if="selectedHiddenReason"
+                class="mt-1 whitespace-pre-line"
+                data-testid="mod-edit-hidden-reason"
+            >
+                {{ t('modEditFacilityOrHPTopbar.archivedReason', { reason: selectedHiddenReason }) }}
+            </p>
+        </div>
+        <ModArchiveDialog
+            :open="hideDialogOpen"
+            :title="t('modEditFacilityOrHPTopbar.hideTitleFacility')"
+            :message="hideDialogMessage"
+            :pending="isPending('hide')"
+            :reason-label="t('modEditFacilityOrHPTopbar.hideReasonLabel')"
+            :reason-placeholder="t('modEditFacilityOrHPTopbar.hideReasonPlaceholder')"
+            :reason-required="t('modEditFacilityOrHPTopbar.hideReasonRequired')"
+            :confirm-text="t('modEditFacilityOrHPTopbar.hideButtonText')"
+            :danger="false"
+            @cancel="hideDialogOpen = false"
+            @confirm="reason => run('hide', () => hideSelected(reason))"
+        />
         <ModArchiveDialog
             :open="archiveDialogOpen"
             :title="archiveDialogTitle"
@@ -109,7 +166,7 @@ import { usePendingAction } from '~/composables/usePendingAction'
 import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
 import ModCopyId from '~/components/moderation-panel/ModCopyId.vue'
 import ModArchiveDialog from '~/components/moderation-panel/ModArchiveDialog.vue'
-import { isArchived } from '~/utils/archive'
+import { isArchived, isHidden } from '~/utils/archive'
 import { useRouter } from 'vue-router'
 import { useI18n } from '#imports'
 import { useFacilitiesStore, getChangedFacilityFieldsForUpdate } from '~/stores/facilitiesStore'
@@ -478,6 +535,49 @@ const openUnarchiveConfirmation = () => {
                 healthcareProfessional: professionalName.value
             }),
         textConfirm: t('modEditFacilityOrHPTopbar.unarchive'),
+        textCancel: t('common.cancel')
+    })
+}
+
+const hideDialogOpen = ref(false)
+const selectedIsHidden = computed(() => {
+    const facilityScreen = moderationScreenStore.editFacilityScreenIsActive()
+    return facilityScreen && isHidden(facilitiesStore.selectedFacilityData)
+})
+const hideDialogMessage = computed(() => t('modEditFacilityOrHPTopbar.hideExplanationFacility', {
+    id: selectedId.value,
+    facility: facilitiesStore.selectedFacilityData?.nameEn ?? ''
+}))
+const selectedHiddenReason = computed(() => facilitiesStore.selectedFacilityData?.hiddenReason ?? '')
+
+/** Hides the open facility from the public directory. It keeps taking bookings. */
+const hideSelected = async (reason: string) => {
+    const response = await facilitiesStore.setFacilityHidden(selectedId.value, { reason })
+
+    if (handleModerationResponseErrors(response, toast, t, te)) {
+        return response
+    }
+
+    hideDialogOpen.value = false
+    return returnWithSuccessToast(response, toast, t, 'modEditFacilityOrHPTopbar.facilityHiddenSuccessfully')
+}
+
+const openUnhideConfirmation = () => {
+    useNuxtApp().$withConfirmation(async () => {
+        await run('unhide', async () => {
+            const response = await facilitiesStore.setFacilityHidden(selectedId.value, null)
+            if (handleModerationResponseErrors(response, toast, t, te)) {
+                return response
+            }
+            return returnWithSuccessToast(response, toast, t, 'modEditFacilityOrHPTopbar.facilityUnhiddenSuccessfully')
+        })
+    }, {
+        title: t('modEditFacilityOrHPTopbar.unhide'),
+        message: t('modEditFacilityOrHPTopbar.unhideConfirmationFacility', {
+            id: selectedId.value,
+            facility: facilitiesStore.selectedFacilityData?.nameEn ?? ''
+        }),
+        textConfirm: t('modEditFacilityOrHPTopbar.unhide'),
         textCancel: t('common.cancel')
     })
 }

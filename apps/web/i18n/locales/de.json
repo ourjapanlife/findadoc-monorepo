@@ -564,7 +564,8 @@
     "archiveFilterActive": "Nur aktive",
     "archiveFilterArchived": "Nur archivierte",
     "archiveFilterAll": "Aktive und archivierte",
-    "archivedBadge": "Archiviert"
+    "archivedBadge": "Archiviert",
+    "hiddenBadge": "Ausgeblendet"
   },
   "modFacilitySection": {
     "addresses": "Adressen",
@@ -705,7 +706,20 @@
     "archivedBannerTitle": "Archiviert",
     "archivedBannerFacility": "Diese Einrichtung ist öffentlich ausgeblendet. Ihr Eintrag bleibt erhalten.",
     "archivedBannerHealthcareProfessional": "Diese medizinische Fachkraft ist öffentlich ausgeblendet. Ihr Eintrag bleibt erhalten.",
-    "archivedReason": "Grund: {reason}"
+    "archivedReason": "Grund: {reason}",
+    "hide": "Ausblenden",
+    "unhide": "Einblenden",
+    "hideButtonText": "Aus dem Verzeichnis ausblenden",
+    "hideTitleFacility": "Diese Einrichtung ausblenden?",
+    "hideExplanationFacility": "Die Einrichtung {facility} (ID: {id}) erscheint nicht mehr in der Suche, auf ihrer Klinikseite, auf Übersichtsseiten und auf Arztseiten. Über ihren Buchungslink und ihre Klinikwebsite nimmt sie weiterhin Buchungen an, damit die Klinik die Buchung testen kann. Nichts wird gelöscht, und Sie können sie später wieder einblenden.",
+    "hideReasonLabel": "Grund für das Ausblenden (erforderlich)",
+    "hideReasonPlaceholder": "Zum Beispiel: Die Klinik testet die Buchung",
+    "hideReasonRequired": "Geben Sie einen Grund ein, bevor Sie ausblenden.",
+    "facilityHiddenSuccessfully": "Einrichtung ausgeblendet. Sie ist nicht im öffentlichen Verzeichnis und nimmt weiterhin Buchungen an.",
+    "facilityUnhiddenSuccessfully": "Einrichtung eingeblendet. Sie ist wieder im öffentlichen Verzeichnis.",
+    "unhideConfirmationFacility": "Die Einrichtung {facility} (ID: {id}) wieder im öffentlichen Verzeichnis zeigen?",
+    "hiddenBannerTitle": "Ausgeblendet",
+    "hiddenBannerFacility": "Diese Einrichtung ist nicht im öffentlichen Verzeichnis. Sie nimmt weiterhin Buchungen an."
   },
   "modCopyId": {
     "facilityId": "Einrichtungs-ID",
@@ -753,7 +767,9 @@
     "invalidOpeningHours": "Prüfen Sie die Öffnungszeiten: Jeder Zeitraum muss nach seinem Beginn enden, und Zeiträume an einem Tag dürfen sich nicht überschneiden.",
     "additionalInfoBothLanguages": "Schreiben Sie den Hinweis für Besucher auf Englisch und Japanisch, oder lassen Sie beide Felder leer.",
     "alreadyArchived": "Dieser Eintrag ist bereits archiviert. Lade die Seite neu, um ihn zu sehen.",
-    "notArchived": "Dieser Eintrag ist nicht archiviert. Lade die Seite neu, um ihn zu sehen."
+    "notArchived": "Dieser Eintrag ist nicht archiviert. Lade die Seite neu, um ihn zu sehen.",
+    "alreadyHidden": "Diese Einrichtung ist bereits ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
+    "notHidden": "Diese Einrichtung ist nicht ausgeblendet. Laden Sie die Seite neu, um es zu sehen."
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Gesprochene Sprachen",

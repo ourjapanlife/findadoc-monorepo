@@ -277,9 +277,10 @@ export function buildFacilityUpdatePatch(
  */
 export function applyFacilityFilters<O>(
   query: SelectQueryBuilder<Database, 'facilities', O>,
-  filters: gqlTypes.FacilitySearchFilters
+  filters: gqlTypes.FacilitySearchFilters,
+  options: HiddenReadOptions = {}
 ): SelectQueryBuilder<Database, 'facilities', O> {
-    let filtered = applyFacilityArchiveFilter(query, filters.archive)
+    let filtered = applyFacilityHiddenFilter(applyFacilityArchiveFilter(query, filters.archive), options)
 
     // Text filters (case-insensitive contains)
     if (filters.nameEn) {
@@ -343,8 +344,25 @@ export function applyFacilityArchiveFilter<O>(
         : query.where('facilities.archived_at', 'is', null)
 }
 
-/** Whether a read by id or by place may return an archived facility. Only moderators may. */
+/**
+ * Whether a read by id or by place may return an archived or hidden facility. Only moderators may.
+ * A hidden facility follows the same rule as an archived one in these reads.
+ */
 export type ArchivedReadOptions = { includeArchived?: boolean }
+
+/** Whether a list may include hidden facilities. Only moderators' lists do. */
+export type HiddenReadOptions = { includeHidden?: boolean }
+
+/**
+ * Leaves hidden facilities out of a public list. A moderator's list keeps them, so the
+ * moderation table can show them with a Hidden badge.
+ */
+export function applyFacilityHiddenFilter<O>(
+    query: SelectQueryBuilder<Database, 'facilities', O>,
+    options: HiddenReadOptions
+): SelectQueryBuilder<Database, 'facilities', O> {
+    return options.includeHidden === true ? query : query.where('facilities.hidden_at', 'is', null)
+}
 
 /** Specialty search stays on one professional. Language-only search does not. */
 export function matchesThroughProfessional(filters: gqlTypes.FacilitySearchFilters): boolean {
@@ -368,7 +386,9 @@ export async function getFacilityByGooglePlaceId(
             .selectFrom('facilities')
             .select('id')
             .where('google_place_id', '=', placeId)
-            .$if(options.includeArchived !== true, query => query.where('archived_at', 'is', null))
+            .$if(options.includeArchived !== true, query => query
+                .where('archived_at', 'is', null)
+                .where('hidden_at', 'is', null))
             // An active clinic with this id wins over an archived one.
             .orderBy(eb => eb('archived_at', 'is not', null))
             .orderBy('updated_date', 'desc')
@@ -421,8 +441,8 @@ export async function getFacilityMatchingMapsUrl(
             return { data: null, hasErrors: false }
         }
 
-        // Match against archived clinics too, then hide an archived match. Otherwise an archived
-        // clinic's exact place id, or its name in a name-and-pin conflict, falls through to another clinic.
+        // Match against archived and hidden clinics too, then hide that match from the public.
+        // Otherwise its exact place id, or its name in a name-and-pin conflict, falls through to another clinic.
         const hideArchived = options.includeArchived !== true
 
         if (target.placeId) {
@@ -431,14 +451,14 @@ export async function getFacilityMatchingMapsUrl(
                 return byPlace
             }
             if (byPlace.data) {
-                const archived = hideArchived && byPlace.data.archivedAt !== null
-                return { data: archived ? null : byPlace.data, hasErrors: false }
+                const offList = hideArchived && (byPlace.data.archivedAt !== null || byPlace.data.hiddenAt !== null)
+                return { data: offList ? null : byPlace.data, hasErrors: false }
             }
         }
 
         const rows = await db
             .selectFrom('facilities')
-            .select(['id', 'name_en', 'name_ja', 'map_latitude', 'map_longitude', 'archived_at'])
+            .select(['id', 'name_en', 'name_ja', 'map_latitude', 'map_longitude', 'archived_at', 'hidden_at'])
             .execute()
         const matchId = matchingFacilityId(target, rows.map(row => ({
             id: row.id,
@@ -448,7 +468,8 @@ export async function getFacilityMatchingMapsUrl(
             longitude: row.map_longitude
         })))
         const matchedRow = rows.find(row => row.id === matchId)
-        if (matchedRow === undefined || (hideArchived && matchedRow.archived_at !== null)) {
+        if (matchedRow === undefined
+            || (hideArchived && (matchedRow.archived_at !== null || matchedRow.hidden_at !== null))) {
             return { data: null, hasErrors: false }
         }
 
@@ -483,7 +504,7 @@ export async function contactWithCanonicalMapsUrl<T extends { googleMapsUrl?: st
 
 /**
  * Gets the Facility from the database that matches on the id.
- * An archived facility is NOT_FOUND, like a deleted one, unless includeArchived is set for a moderator.
+ * An archived or hidden facility is NOT_FOUND, like a deleted one, unless includeArchived is set for a moderator.
  * @param id The id of the Facility.
  * @param options includeArchived returns an archived facility too.
  * @returns A Facility object, without its professional ids.
@@ -513,7 +534,9 @@ export const getFacilityById = async (
             .selectFrom('facilities')
             .selectAll()
             .where('id', '=', id)
-            .$if(options.includeArchived !== true, query => query.where('archived_at', 'is', null))
+            .$if(options.includeArchived !== true, query => query
+                .where('archived_at', 'is', null)
+                .where('hidden_at', 'is', null))
             .executeTakeFirst()
 
         // A missing facility is the caller's to handle, not a server failure (and not a Sentry event).
@@ -847,7 +870,8 @@ export async function createFacility(
  */
 export async function searchFacilities(
   filters: gqlTypes.FacilitySearchFilters = {},
-  maxLimit = 100
+  maxLimit = 100,
+  options: HiddenReadOptions = {}
 ): Promise<Result<FacilityParent[]>> {
     try {
         const validationResult = validateFacilitiesSearchInput(filters)
@@ -868,7 +892,7 @@ export async function searchFacilities(
         }
 
         // Base query on facilities + scalar filters.
-        let baseQuery = applyFacilityFilters(db.selectFrom('facilities').selectAll('facilities'), filters)
+        let baseQuery = applyFacilityFilters(db.selectFrom('facilities').selectAll('facilities'), filters, options)
 
         // If there is a subset of IDs (from HPs or languages), filter with IN.
         if (facilityIdSubset) {
@@ -918,7 +942,8 @@ export async function searchFacilities(
  * @returns A Promise that resolves to a Result object containing the count (number) or errors.
  */
 export async function countFacilities(
-  filters: gqlTypes.FacilitySearchFilters = {}
+  filters: gqlTypes.FacilitySearchFilters = {},
+  options: HiddenReadOptions = {}
 ): Promise<Result<number>> {
     try {
         const validationResult = validateFacilitiesSearchInput(filters)
@@ -930,7 +955,8 @@ export async function countFacilities(
         // Base query on facilities + scalar filters
         let baseQuery = applyFacilityFilters(
             db.selectFrom('facilities').select(eb => eb.fn.countAll<string>().as('count')),
-            filters
+            filters,
+            options
         )
 
         const facilityIdSubset = await facilityIdSubsetForFilters(filters)
@@ -1409,6 +1435,7 @@ export async function listPublishedCityFacilities(
             .where('city_id', '=', cityResult.data.id)
             .where('verification_status', '<>', gqlTypes.FacilityVerificationStatus.UnverifiedLocation)
             .where('archived_at', 'is', null)
+            .where('hidden_at', 'is', null)
             .execute()
 
         return { data: rows.map(row => facilityFromRow(row)), hasErrors: false }

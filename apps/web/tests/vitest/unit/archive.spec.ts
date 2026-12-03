@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ARCHIVE_REASON_MAX, archiveReasonForSubmit, isArchived } from '~/utils/archive'
+import { ARCHIVE_REASON_MAX, archiveReasonForSubmit, isArchived, isHidden } from '~/utils/archive'
 import { sentenceKeyForServerCode } from '~/utils/formErrorMessage'
 
 describe('archiveReasonForSubmit', () => {
@@ -27,5 +27,21 @@ describe('archive error sentences', () => {
     it('tells the moderator to reload when someone else changed the archive first', () => {
         expect(sentenceKeyForServerCode('ALREADY_ARCHIVED')).toBe('serverErrorMessages.alreadyArchived')
         expect(sentenceKeyForServerCode('NOT_ARCHIVED')).toBe('serverErrorMessages.notArchived')
+    })
+})
+
+describe('isHidden', () => {
+    it('is true only for a facility with a hidden time, whatever its archive state', () => {
+        expect(isHidden({ hiddenAt: '2026-12-03T09:00:00.000+09:00' })).toBe(true)
+        expect(isHidden({ hiddenAt: null })).toBe(false)
+        expect(isHidden({})).toBe(false)
+        expect(isHidden(undefined)).toBe(false)
+    })
+})
+
+describe('hide error sentences', () => {
+    it('tells the moderator to reload when someone else hid or unhid the facility first', () => {
+        expect(sentenceKeyForServerCode('ALREADY_HIDDEN')).toBe('serverErrorMessages.alreadyHidden')
+        expect(sentenceKeyForServerCode('NOT_HIDDEN')).toBe('serverErrorMessages.notHidden')
     })
 })

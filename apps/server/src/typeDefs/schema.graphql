@@ -79,6 +79,13 @@ type Facility {
   archivedAt: String
   """Why a moderator archived this facility. Null when active, and for anyone who cannot edit facilities."""
   archivedReason: String
+  """
+  When a moderator hid this facility. Null while it is listed.
+  A hidden facility is left out of public directory reads but still takes bookings, and only moderators can read it.
+  """
+  hiddenAt: String
+  """Why a moderator hid this facility. Null when listed, and for anyone who cannot edit facilities."""
+  hiddenReason: String
 }
 
 """
@@ -2715,6 +2722,16 @@ type Mutation {
 
   """Bring an archived facility back. Clears the archive reason."""
   unarchiveFacility(id: ID!): Facility!
+
+  """
+  Hide a facility from the public directory: search, its clinic page, hubs, the sitemap, and
+  doctor pages. It still takes bookings, so a clinic can test booking before it is listed.
+  The reason is required, at most 500 characters, and only moderators can read it.
+  """
+  hideFacility(id: ID!, reason: String!): Facility!
+
+  """List a hidden facility again. Clears the hidden reason."""
+  unhideFacility(id: ID!): Facility!
 
   """Create a new community submission for a healthcare professional or facility."""
   createSubmission(input: CreateSubmissionInput!): Submission!

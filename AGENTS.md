@@ -238,6 +238,10 @@ The generate-time directory and city list are bundled modules (`#clinic-director
 
 Moderation forms that already have saved data open in preview. Create forms stay editable. A Maps link that matches a clinic disables Submit on the public form. The same match is a warning in moderation, and update, approve, and create stay available.
 
+## Hidden facilities
+
+A moderator hides a facility that is not ready for the public, such as a clinic testing booking (`hideFacility`, `facilities.hidden_at`). Hidden is not archived. Public directory reads leave a hidden facility out: search, counts, the clinic page, hubs and city lists, the sitemap and prerender, the MCP server, Maps-link matches, corrections, and doctor pages' clinic links. Moderators see it with a Hidden badge. Booking does not read `hidden_at`, so the booking link and clinic site keep working; an archived facility takes no bookings. A new public facility read filters `hidden_at` next to `archived_at`. Later states (temporarily closed and so on) are a separate change.
+
 ## Clinic hostnames
 
 A clinic hostname (`{slug}.findadoc.jp`) is the clinic, not a second copy of Find a Doc. It does not answer on Find a Doc's paths. It serves the clinic's own pages (`/` and `/book`, under a locale prefix), and any other page path goes back to the clinic's `/` (`clinicHostLandingTarget` in `apps/web/utils/clinicLanding.ts`). Links that leave the clinic for Find a Doc (the credit, privacy, Book, the dashboard) are absolute Find a Doc URLs, never a path on the clinic host. If a clinic gets more pages later, they live under that clinic's hostname and its own paths, not ours.

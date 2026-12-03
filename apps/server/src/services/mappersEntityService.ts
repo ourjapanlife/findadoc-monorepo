@@ -93,7 +93,22 @@ export function facilityFromRow(row: Selectable<FacilitiesTable>): FacilityParen
         ...japaneseInsuranceFields(row),
         ...visitorInfoFields(row),
         ...facilityLocationFields(row),
-        ...archiveFields(row)
+        ...archiveFields(row),
+        ...hiddenFields(row)
+    }
+}
+
+/**
+ * When and why a moderator hid the facility. The reason is a moderator note: the hiddenReason
+ * field resolver hides it from anyone who cannot edit facilities.
+ */
+export function hiddenFields(row: {
+    hidden_at?: string | null
+    hidden_reason?: string | null
+}): { hiddenAt: string | null, hiddenReason: string | null } {
+    return {
+        hiddenAt: row.hidden_at ?? null,
+        hiddenReason: row.hidden_at ? row.hidden_reason ?? null : null
     }
 }
 

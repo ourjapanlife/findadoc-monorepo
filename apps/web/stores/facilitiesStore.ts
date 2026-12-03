@@ -783,6 +783,44 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         return serverResponse
     }
 
+    /**
+     * Hides the selected facility from the public directory with the moderator's reason, or lists
+     * it again. A hidden facility still takes bookings. On success the edit screen shows the saved state.
+     */
+    async function setFacilityHidden(
+        facilityId: string,
+        hide: { reason: string } | null
+    ): Promise<ServerResponse<Facility>> {
+        const response = hide === null
+            ? await graphQLClientRequestWithRetry<Mutation>(
+                gqlClient.request.bind(gqlClient),
+                unhideFacilityGqlMutation,
+                { id: facilityId },
+                { abortAfterMs: 15000 }
+            )
+            : await graphQLClientRequestWithRetry<Mutation>(
+                gqlClient.request.bind(gqlClient),
+                hideFacilityGqlMutation,
+                { id: facilityId, reason: hide.reason },
+                { abortAfterMs: 15000 }
+            )
+        const saved = hide === null ? response.data?.unhideFacility : response.data?.hideFacility
+        const serverResponse: ServerResponse<Facility> = {
+            ...response,
+            data: saved as Facility
+        }
+
+        if (!hasServerErrors(response) && saved !== undefined && saved !== null) {
+            if (selectedFacilityId.value === facilityId) {
+                selectedFacilityData.value = saved
+            }
+            facilityData.value = facilityData.value.map(facility => (facility.id === facilityId ? saved : facility))
+            await loadFacilityList()
+        }
+
+        return serverResponse
+    }
+
     function setArchiveFilter(value: ArchiveFilter) {
         archiveFilter.value = value
         currentOffset.value = 0
@@ -827,6 +865,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         unsavedChangesResetTick,
         selectedFacilityId,
         setFacilityArchived,
+        setFacilityHidden,
         archiveFilter,
         setArchiveFilter,
         selectedFacilityData,
@@ -868,6 +907,22 @@ const unarchiveFacilityGqlMutation = gql`
         }
     }
 `
+const hideFacilityGqlMutation = gql`
+    mutation Mutation($id: ID!, $reason: String!) {
+        hideFacility(id: $id, reason: $reason) {
+            ${facilitySelection}
+        }
+    }
+`
+
+const unhideFacilityGqlMutation = gql`
+    mutation Mutation($id: ID!) {
+        unhideFacility(id: $id) {
+            ${facilitySelection}
+        }
+    }
+`
+
 const createFacilityGqlMutation = gql`
     mutation Mutation($input: CreateFacilityInput!) {
         createFacility(input: $input) {
