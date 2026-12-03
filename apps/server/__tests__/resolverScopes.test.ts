@@ -42,6 +42,7 @@ const clinicFields = new Set([
     'bookingSubmissionsTotalCount',
     'bookingSubmission',
     'bookingSubmissionsExport',
+    'bookingExportColumns',
     'clinicAvailabilityWindows',
     'bookingUploadDownloadUrl',
     'createClinicAvailabilityWindow',
@@ -59,6 +60,7 @@ const clinicFields = new Set([
     'updateBookingPaymentSettings',
     'createPaymentQrUploadUrl',
     'setBookingInterpretation',
+    'setBookingSms',
     'saveClinicInterpreter',
     'deleteClinicInterpreter'
 ])
@@ -131,7 +133,8 @@ describe('root resolver scopes', () => {
         'clinicMembers',
         'inviteClinicMember',
         'removeClinicMember',
-        'setBookingInterpretation'
+        'setBookingInterpretation',
+        'setBookingSms'
     ])
     const adminRefusedFields = clinicRootFields.filter(([name]) => !adminSetupFields.has(fieldName(name)))
 
@@ -139,6 +142,7 @@ describe('root resolver scopes', () => {
         const refused = new Set(adminRefusedFields.map(([name]) => fieldName(name)))
         for (const read of [
             'bookingSubmissions', 'bookingSubmissionsTotalCount', 'bookingSubmission', 'bookingSubmissionsExport',
+            'bookingExportColumns',
             'bookingUploadDownloadUrl', 'clinicAppointments', 'bookingPaymentSettings', 'clinicInterpreters',
             'clinicAvailabilityWindows', 'clinicWeeklyHours', 'clinicAvailabilityClosures', 'clinicPractitioners'
         ]) {

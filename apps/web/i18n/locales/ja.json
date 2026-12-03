@@ -930,7 +930,9 @@
     "contributeHeading": "掲載されていないクリニックをご存じですか？",
     "contributeBody": "どなたでもクリニックや医師の情報をお寄せいただけます。公開前にモデレーターがすべて確認します。",
     "contributeCta": "医師情報を追加する",
-    "searchSubspecialtyLabel": "診療科の詳細"
+    "searchSubspecialtyLabel": "診療科の詳細",
+    "popularHeading": "よく使われる検索",
+    "moreOptions": "その他の条件"
   },
   "search": {
     "filters": "絞り込み",
@@ -968,7 +970,35 @@
     "youAreHere": "現在地",
     "payment": "支払い方法",
     "clinicLanguagesCaveat": "クリニックが対応可能としている言語です。すべての医師が話せるとは限らないため、連絡の際にご確認ください。",
-    "onlineNotOnMap": "すべての結果が地図に表示されています | オンライン診療のみの1件は地図に表示されません | オンライン診療のみの{n}件は地図に表示されません"
+    "onlineNotOnMap": "すべての結果が地図に表示されています | オンライン診療のみの1件は地図に表示されません | オンライン診療のみの{n}件は地図に表示されません",
+    "moreFilters": "その他の条件",
+    "showResults": "結果なし | 1件の結果を表示 | {n}件の結果を表示",
+    "moreFiltersDoctor": "医師について",
+    "moreFiltersClinic": "医療機関について",
+    "moreFiltersAny": "指定なし",
+    "typeLabel": "種別",
+    "typeDoctor": "医師",
+    "typeDentist": "歯科医師",
+    "genderLabel": "医師の性別",
+    "genderFemale": "女性",
+    "genderMale": "男性",
+    "genderHint": "性別が登録されている医師だけが該当します。",
+    "insuranceLabel": "日本の健康保険",
+    "insuranceAccepted": "使える",
+    "insuranceSelfPay": "自費のみ",
+    "paymentHint": "どれか一つでも使える医療機関が該当します。",
+    "clinicFiltersHint": "確認済みの医療機関だけが該当します。",
+    "activeFilters": "適用中の条件",
+    "removeFilter": "条件を外す：{label}",
+    "chipDoctors": "医師",
+    "chipDentists": "歯科医師",
+    "chipFemaleDoctors": "女性医師",
+    "chipMaleDoctors": "男性医師",
+    "chipInsuranceAccepted": "日本の健康保険が使える",
+    "chipSelfPay": "自費のみ",
+    "doctorsMatch": "{total}人中{n}人の医師が条件に一致 | {total}人中{n}人の医師が条件に一致",
+    "doctorsMatchShort": "{total}人中{n}人が一致 | {total}人中{n}人が一致",
+    "matchesTag": "一致"
   },
   "clinicPage": {
     "backToSearch": "検索に戻る",
@@ -1086,7 +1116,14 @@
     "relatedLanguagesHeading": "この都道府県の他の言語",
     "nearbySpecialtyHeading": "ほかの都道府県の{specialty}",
     "nearbyLanguageHeading": "ほかの都道府県の{language}対応",
-    "siblingCitiesHeading": "この都道府県の他の市区町村"
+    "siblingCitiesHeading": "この都道府県の他の市区町村",
+    "femaleDoctors": "女性医師",
+    "maleDoctors": "男性医師",
+    "gendersHeading": "性別で探す",
+    "genderHeading": "{prefecture}の{doctors}",
+    "genderMeta": "{prefecture}で{doctors}がいるクリニック。住所、電話番号、スタッフが話す言語。",
+    "relatedGendersHeading": "この都道府県のほかの医師",
+    "nearbyGenderHeading": "ほかの都道府県の{doctors}"
   },
   "breadcrumbs": {
     "navLabel": "パンくず",
@@ -1164,7 +1201,8 @@
       "openRequestLimit": "このメールアドレスには、このクリニックで返答待ちのリクエストがすでにあります。クリニックの返答を待つか、メールのリンクからいずれかをキャンセルしてください。",
       "confirmations": "送信する前に、両方のチェックボックスにチェックを入れてください",
       "regionUnavailable": "予約は現在、日本国内にいる方のみご利用いただけます。",
-      "phoneJapan": "日本の電話番号を入力してください（例：090-1234-5678）"
+      "phoneJapan": "日本の電話番号を入力してください（例：090-1234-5678）",
+      "smsNotOffered": "このクリニックは現在SMSを送信できません。SMSのチェックを外し、メールアドレスを入力してください。"
     },
     "slotLabel": "希望日時",
     "slotLoading": "空き時間を読み込み中…",
@@ -1248,7 +1286,8 @@
       "dateOfBirth": "本人確認と保険証の照合に使います。",
       "gender": "診療に関わることがあります。",
       "consultationLanguage": "医師がこの言語を話せない場合、クリニックが通訳の手配を試みます。言語や時間帯によっては通訳を手配できないことがあります。",
-      "paymentMethod": "ご予約はまだ確定していません。クリニックが初回のお支払いを確認した時点で確定します。お支払い方法をご案内するメールをお送りします。"
+      "paymentMethod": "ご予約はまだ確定していません。クリニックが初回のお支払いを確認した時点で確定します。お支払い方法をご案内するメールをお送りします。",
+      "paymentMethodNoEmail": "ご予約はまだ確定していません。クリニックが初回のお支払いを確認した時点で確定します。お支払い方法はクリニックからご連絡します。"
     },
     "insuranceUpload": {
       "insuranceCard": "健康保険証の写真",
@@ -1286,6 +1325,11 @@
       "email": "メール",
       "website": "ウェブサイト",
       "clinicLink": "{clinic}のページに戻る"
+    },
+    "manageLinkHelpSms": "この専用リンクを保存してください。リクエストの確認とキャンセルができます。同じリンクを確認のSMSでもお送りします。",
+    "smsOptIn": {
+      "label": "SMS（ショートメッセージ）でも受け取る",
+      "help": "この予約リクエストに関するお知らせを電話番号宛てにもお送りします。メールアドレスをお持ちでない場合は、メール欄を空欄のままにしてください。"
     }
   },
   "bookingDashboard": {
@@ -1351,7 +1395,10 @@
     "preview": "プレビュー",
     "previewOf": "{name}を新しいタブで開く",
     "purgedNote": "このファイルは削除されました。",
-    "downloadNote": "ダウンロードした写しは、クリニックが安全に管理し、不要になったら削除してください。"
+    "downloadNote": "ダウンロードした写しは、クリニックが安全に管理し、不要になったら削除してください。",
+    "smsOptIn": "SMSでの連絡",
+    "smsOptInYes": "あり（メールアドレスがない場合があります）",
+    "smsOptInNo": "なし（メールのみ）"
   },
   "bookingAvailability": {
     "clinicLabel": "クリニックサイト",
@@ -1404,7 +1451,8 @@
       "requests": "リクエスト",
       "calendar": "カレンダー",
       "settings": "設定",
-      "team": "スタッフ"
+      "team": "スタッフ",
+      "export": "エクスポート"
     },
     "roles": {
       "owner": "オーナー",
@@ -1420,7 +1468,10 @@
       "save": "設定を保存",
       "interpretation": "通訳・翻訳に対応しています：どの医師でも、当院が対応するすべての言語で患者さんを診察できます",
       "interpretationHelp": "有効にすると、すべての言語・すべての受付時間に対応する通訳が1件追加されます。下で言語、時間帯、同時に担当できる件数を変更できます。",
-      "interpretationLocked": "この設定はFind a Docが有効にします。変更する場合はお問い合わせください。"
+      "interpretationLocked": "この設定はFind a Docが有効にします。変更する場合はお問い合わせください。",
+      "sms": "患者がSMSでの連絡も選べるようにする",
+      "smsHelp": "予約ページでSMSでも受け取るかを選べます。SMSを選んだ患者はメールアドレスを省略できるため、電話番号のみのリクエストもあります。",
+      "smsLocked": "この機能はFind a Docが設定します。変更をご希望の場合はお問い合わせください。"
     },
     "payment": {
       "heading": "お支払い",
@@ -1515,21 +1566,49 @@
     },
     "requestedCount": "確認待ちのリクエスト: {count}件",
     "export": {
-      "button": "CSVをダウンロード",
+      "button": "ダウンロード",
       "working": "ファイルを作成しています…",
       "failed": "ファイルを作成できませんでした。もう一度お試しください。",
-      "done": "ダウンロードする予約はありません。 | 1件の予約をダウンロードしました。 | {n}件の予約をダウンロードしました。",
-      "truncated": "新しい順に{n}件の予約をダウンロードしました。残りはステータスを選んでダウンロードしてください。",
+      "done": "該当する予約がないため、見出しだけのファイルです。 | 1件の予約をダウンロードしました。 | {n}件の予約をダウンロードしました。",
+      "truncated": "新しい順に{n}件の予約をダウンロードしました。残りは期間を短くしてダウンロードしてください。",
       "columns": {
-        "date": "日付",
-        "time": "時間（日本時間）",
         "status": "ステータス",
-        "paymentMethod": "お支払い方法",
-        "consultationLanguage": "診察言語",
-        "name": "氏名",
-        "email": "メールアドレス",
-        "phone": "電話番号",
-        "submissionId": "受付ID"
+        "requestId": "リクエストID",
+        "requestedAt": "リクエスト日時",
+        "startsAt": "予約開始",
+        "endsAt": "予約終了",
+        "durationMinutes": "時間（分）",
+        "doctor": "医師",
+        "languages": "希望言語",
+        "documentProvided": "書類の提出"
+      },
+      "heading": "予約のエクスポート",
+      "intro": "このクリニックの予約リクエストを記録用にダウンロードできます。ファイルは「ダウンロード」を押したときに作成され、Find a Docには保存されません。アップロードされた書類は含まれません。",
+      "format": "ファイル形式",
+      "formats": {
+        "csv": "CSV（Excelで開けます）",
+        "xlsx": "Excelブック（.xlsx）"
+      },
+      "period": "予約日",
+      "periods": {
+        "range": "期間を指定",
+        "all": "すべての期間"
+      },
+      "from": "開始日",
+      "to": "終了日",
+      "periodHelp": "日付は日本時間です。期間を指定すると、その期間に予約時間があるリクエストだけが含まれます。",
+      "periodInvalid": "開始日は終了日以前の日付を選んでください。",
+      "groups": {
+        "booking": "リクエスト",
+        "answer": "患者の回答",
+        "medical": "医療に関する回答"
+      },
+      "medicalWarning": "これらの回答は健康情報です。必要なときだけ含め、ファイルはクリニックの人だけが開ける場所に保管してください。",
+      "noColumns": "列を1つ以上選んでください。",
+      "tooLarge": "ファイルが大きすぎるため、一度にダウンロードできません。期間を短くするか、列を減らしてください。",
+      "values": {
+        "yes": "あり",
+        "no": "なし"
       }
     }
   },

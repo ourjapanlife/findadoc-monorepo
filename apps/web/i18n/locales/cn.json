@@ -924,7 +924,9 @@
     "contributeHeading": "有我们遗漏的诊所吗？",
     "contributeBody": "任何人都可以提交诊所或医生信息。我们的审核人员会在发布前逐一核实。",
     "contributeCta": "添加医生",
-    "searchSubspecialtyLabel": "细分专科"
+    "searchSubspecialtyLabel": "细分专科",
+    "popularHeading": "热门搜索",
+    "moreOptions": "更多选项"
   },
   "search": {
     "filters": "筛选",
@@ -962,7 +964,35 @@
     "youAreHere": "您的位置",
     "payment": "支付方式",
     "clinicLanguagesCaveat": "这些是诊所表示可以提供的语言。并非每位医生都会说，联系诊所时请先确认。",
-    "onlineNotOnMap": "所有结果都已显示在地图上 | 1 条仅限线上的结果不显示在地图上 | {n} 条仅限线上的结果不显示在地图上"
+    "onlineNotOnMap": "所有结果都已显示在地图上 | 1 条仅限线上的结果不显示在地图上 | {n} 条仅限线上的结果不显示在地图上",
+    "moreFilters": "更多筛选",
+    "showResults": "无结果 | 查看 1 条结果 | 查看 {n} 条结果",
+    "moreFiltersDoctor": "医生",
+    "moreFiltersClinic": "医疗机构",
+    "moreFiltersAny": "不限",
+    "typeLabel": "类型",
+    "typeDoctor": "医生",
+    "typeDentist": "牙医",
+    "genderLabel": "医生性别",
+    "genderFemale": "女",
+    "genderMale": "男",
+    "genderHint": "仅匹配已登记性别的医生。",
+    "insuranceLabel": "日本健康保险",
+    "insuranceAccepted": "可使用",
+    "insuranceSelfPay": "仅限自费",
+    "paymentHint": "接受其中任意一种的医疗机构都会显示。",
+    "clinicFiltersHint": "仅匹配我们已核实的医疗机构。",
+    "activeFilters": "当前筛选条件",
+    "removeFilter": "移除筛选：{label}",
+    "chipDoctors": "医生",
+    "chipDentists": "牙医",
+    "chipFemaleDoctors": "女医生",
+    "chipMaleDoctors": "男医生",
+    "chipInsuranceAccepted": "可使用日本健康保险",
+    "chipSelfPay": "仅限自费",
+    "doctorsMatch": "{total} 位医生中有 {n} 位符合筛选条件 | {total} 位医生中有 {n} 位符合筛选条件",
+    "doctorsMatchShort": "{total} 位中 {n} 位符合 | {total} 位中 {n} 位符合",
+    "matchesTag": "符合"
   },
   "clinicPage": {
     "backToSearch": "返回搜索",
@@ -1080,7 +1110,14 @@
     "relatedLanguagesHeading": "本都道府县的其他语言",
     "nearbySpecialtyHeading": "其他都道府县的{specialty}",
     "nearbyLanguageHeading": "其他都道府县的{language}诊疗",
-    "siblingCitiesHeading": "本都道府县的其他城市"
+    "siblingCitiesHeading": "本都道府县的其他城市",
+    "femaleDoctors": "女医生",
+    "maleDoctors": "男医生",
+    "gendersHeading": "按性别查找",
+    "genderHeading": "{prefecture}的{doctors}",
+    "genderMeta": "日本{prefecture}有{doctors}的诊所。地址、电话，以及工作人员使用的语言。",
+    "relatedGendersHeading": "本都道府县的其他医生",
+    "nearbyGenderHeading": "其他都道府县的{doctors}"
   },
   "breadcrumbs": {
     "navLabel": "面包屑导航",
@@ -1164,7 +1201,8 @@
       "openRequestLimit": "此电子邮箱在这家诊所已有等待回复的申请。请等待诊所回复，或通过邮件中的链接取消其中一个。",
       "confirmations": "发送请求前，请勾选两个复选框",
       "regionUnavailable": "预约目前仅向身在日本的用户开放。",
-      "phoneJapan": "请输入日本的电话号码，例如 090-1234-5678"
+      "phoneJapan": "请输入日本的电话号码，例如 090-1234-5678",
+      "smsNotOffered": "该诊所目前无法发送短信。请取消勾选短信，并填写电子邮箱。"
     },
     "slotLabel": "希望时间",
     "slotLoading": "正在加载可预约时间…",
@@ -1248,7 +1286,8 @@
       "dateOfBirth": "诊所用于核实您的身份并核对您的保险证。",
       "gender": "这可能与您的诊疗有关。",
       "consultationLanguage": "如果医生不会说该语言，诊所会尽量安排口译。部分语言或时段可能无法提供口译。",
-      "paymentMethod": "您的预约尚未确定。诊所收到首次付款后，预约即确定。我们会通过电子邮件向您发送付款说明。"
+      "paymentMethod": "您的预约尚未确定。诊所收到首次付款后，预约即确定。我们会通过电子邮件向您发送付款说明。",
+      "paymentMethodNoEmail": "您的预约尚未确定。诊所收到首次付款后，预约即确定。诊所会联系您并告知付款方式。"
     },
     "insuranceUpload": {
       "insuranceCard": "健康保险证的照片",
@@ -1286,6 +1325,11 @@
       "email": "电子邮件",
       "website": "网站",
       "clinicLink": "返回{clinic}"
+    },
+    "manageLinkHelpSms": "请保存此专属链接。您可以通过它查看或取消申请。确认短信中也有同一链接。",
+    "smsOptIn": {
+      "label": "同时通过短信（SMS）通知我",
+      "help": "我们也会把有关此预约申请的消息发送到您的电话号码。如果您没有电子邮箱，请将电子邮箱一栏留空。"
     }
   },
   "bookingDashboard": {
@@ -1351,7 +1395,10 @@
     "preview": "预览",
     "previewOf": "在新标签页中打开{name}",
     "purgedNote": "此文件已删除。",
-    "downloadNote": "下载的副本由诊所负责妥善保管，不再需要时请删除。"
+    "downloadNote": "下载的副本由诊所负责妥善保管，不再需要时请删除。",
+    "smsOptIn": "短信（SMS）通知",
+    "smsOptInYes": "是（可能没有电子邮箱）",
+    "smsOptInNo": "否，仅电子邮件"
   },
   "bookingAvailability": {
     "clinicLabel": "诊所站点",
@@ -1404,7 +1451,8 @@
       "requests": "申请",
       "calendar": "日历",
       "settings": "设置",
-      "team": "团队"
+      "team": "团队",
+      "export": "导出"
     },
     "roles": {
       "owner": "所有者",
@@ -1420,7 +1468,10 @@
       "save": "保存设置",
       "interpretation": "我们提供口译/翻译服务：任何医生都可以用我们提供的每种语言为患者看诊",
       "interpretationHelp": "开启后会添加一位口译员，覆盖所有语言和所有开放时间。可在下方设置语言、时间或每位口译员可同时负责的预约数。",
-      "interpretationLocked": "此功能由 Find a Doc 为您的诊所开启。如需更改，请联系我们。"
+      "interpretationLocked": "此功能由 Find a Doc 为您的诊所开启。如需更改，请联系我们。",
+      "sms": "患者也可选择短信（SMS）通知",
+      "smsHelp": "预约页面会询问是否同时发送短信。选择短信的患者可以不填电子邮箱，因此部分申请只有电话号码。",
+      "smsLocked": "此功能由 Find a Doc 为您的诊所开启。如需更改，请联系我们。"
     },
     "payment": {
       "heading": "付款",
@@ -1515,21 +1566,49 @@
     },
     "requestedCount": "待处理的预约请求：{count}",
     "export": {
-      "button": "下载 CSV",
-      "working": "正在生成文件…",
-      "failed": "无法生成文件，请重试。",
-      "done": "没有可下载的预约。 | 已下载 1 条预约。 | 已下载 {n} 条预约。",
-      "truncated": "已下载最新的 {n} 条预约。请选择状态以下载其余预约。",
+      "button": "下载",
+      "working": "正在准备文件…",
+      "failed": "无法生成文件。请重试。",
+      "done": "没有符合条件的预约，文件只有标题行。 | 已下载 1 条预约。 | 已下载 {n} 条预约。",
+      "truncated": "已下载最新的 {n} 条预约。请缩短日期范围以获取其余预约。",
       "columns": {
-        "date": "日期",
-        "time": "时间（日本时间）",
         "status": "状态",
-        "paymentMethod": "付款方式",
-        "consultationLanguage": "问诊语言",
-        "name": "姓名",
-        "email": "电子邮箱",
-        "phone": "电话",
-        "submissionId": "提交编号"
+        "requestId": "申请编号",
+        "requestedAt": "申请时间",
+        "startsAt": "预约开始",
+        "endsAt": "预约结束",
+        "durationMinutes": "时长（分钟）",
+        "doctor": "医生",
+        "languages": "希望语言",
+        "documentProvided": "已提供文件"
+      },
+      "heading": "导出预约",
+      "intro": "下载本诊所的预约申请，用于自己的记录。点击“下载”时才会生成文件，Find a Doc 不保留副本。上传的文件永远不会包含在内。",
+      "format": "文件类型",
+      "formats": {
+        "csv": "CSV（可用 Excel 打开）",
+        "xlsx": "Excel 工作簿（.xlsx）"
+      },
+      "period": "预约日期",
+      "periods": {
+        "range": "日期范围",
+        "all": "全部时间"
+      },
+      "from": "开始",
+      "to": "结束",
+      "periodHelp": "日期为日本时间。选择日期范围时，只包含预约时间在这些日期内的申请。",
+      "periodInvalid": "请选择不晚于结束日期的开始日期。",
+      "groups": {
+        "booking": "申请",
+        "answer": "患者回答",
+        "medical": "医疗相关回答"
+      },
+      "medicalWarning": "这些回答属于健康信息。仅在需要时包含，并将文件保存在只有本诊所能打开的地方。",
+      "noColumns": "请至少选择一列。",
+      "tooLarge": "文件太大，无法一次下载。请缩短日期范围或减少列数。",
+      "values": {
+        "yes": "是",
+        "no": "否"
       }
     }
   },

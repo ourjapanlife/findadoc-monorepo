@@ -1,6 +1,8 @@
 import { ClinicMemberRole, type BookingClinic } from '@findadoc/graphql'
 
-export type ClinicDashboardTab = 'requests' | 'calendar' | 'settings' | 'team'
+const CLINIC_DASHBOARD_TABS = ['requests', 'calendar', 'export', 'settings', 'team'] as const
+
+export type ClinicDashboardTab = typeof CLINIC_DASHBOARD_TABS[number]
 
 /** Who is looking at the clinic: their clinic membership (role) and whether they are an admin. */
 type ClinicViewer = Pick<BookingClinic, 'role' | 'isAdmin'>
@@ -10,14 +12,14 @@ export function isClinicMember(clinic: ClinicViewer): boolean {
     return clinic.role === ClinicMemberRole.Owner || clinic.role === ClinicMemberRole.Staff
 }
 
-/** Clinic owner: changes settings, payment, interpreters, staff, and exports. */
+/** Clinic owner: changes settings, payment, interpreters, and staff. */
 export function isClinicOwner(clinic: ClinicViewer): boolean {
     return clinic.role === ClinicMemberRole.Owner
 }
 
 /**
- * Tabs this user sees on one clinic's dashboard. Clinic members get requests and the
- * calendar; the clinic owner also gets Settings. Team is for the clinic owner and for an
+ * Tabs this user sees on one clinic's dashboard. Clinic members get requests, the
+ * calendar, and Export (#207); the clinic owner also gets Settings. Team is for the clinic owner and for an
  * admin. Being an admin grants no booking tab, so an admin who is not a member sees Team alone.
  */
 export function clinicDashboardTabs(clinic: ClinicViewer | null): ClinicDashboardTab[] {
@@ -26,7 +28,7 @@ export function clinicDashboardTabs(clinic: ClinicViewer | null): ClinicDashboar
     }
     const tabs: ClinicDashboardTab[] = []
     if (isClinicMember(clinic)) {
-        tabs.push('requests', 'calendar')
+        tabs.push('requests', 'calendar', 'export')
         if (isClinicOwner(clinic)) {
             tabs.push('settings')
         }
@@ -38,7 +40,7 @@ export function clinicDashboardTabs(clinic: ClinicViewer | null): ClinicDashboar
 }
 
 function isClinicDashboardTab(value: unknown): value is ClinicDashboardTab {
-    return value === 'requests' || value === 'calendar' || value === 'settings' || value === 'team'
+    return CLINIC_DASHBOARD_TABS.some(tab => tab === value)
 }
 
 /** The `?tab=` value when this user has that tab, else their first tab. */

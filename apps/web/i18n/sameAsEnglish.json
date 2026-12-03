@@ -48,8 +48,7 @@
     "bookingPage.dateLabel",
     "bookingPage.durationMinutes",
     "modFacilitySection.japaneseInsuranceSourceLabel",
-    "bookingPage.options.consultationLanguage.tl",
-    "clinicDashboard.export.columns.date"
+    "bookingPage.options.consultationLanguage.tl"
   ],
   "de": [
     "submitPage.previewName",
@@ -61,7 +60,6 @@
     "clinicDashboard.tabs.team",
     "bookingPage.options.consultationLanguage.tl",
     "clinicDashboard.export.columns.status",
-    "clinicDashboard.export.columns.name",
     "clinicCorrection.optional",
     "modDashboardTopbar.statusFilter"
   ],
@@ -70,7 +68,8 @@
     "footer.privacy",
     "submitPage.previewLocation",
     "clinicPage.onlineBreadcrumb",
-    "bookingPage.options.consultationLanguage.tl"
+    "bookingPage.options.consultationLanguage.tl",
+    "clinicDashboard.export.values.no"
   ],
   "pt": [
     "common.menu",

@@ -924,7 +924,9 @@
     "contributeHeading": "May alam ka bang klinikang wala pa sa amin?",
     "contributeBody": "Sinuman ay maaaring magmungkahi ng klinika o doktor. Sinusuri ng aming mga moderator ang bawat isinumite bago ito mailathala.",
     "contributeCta": "Magdagdag ng doktor",
-    "searchSubspecialtyLabel": "Subespesyalidad"
+    "searchSubspecialtyLabel": "Subespesyalidad",
+    "popularHeading": "Mga sikat na paghahanap",
+    "moreOptions": "Iba pang opsyon"
   },
   "search": {
     "filters": "Mga filter",
@@ -962,7 +964,35 @@
     "youAreHere": "Nandito ka",
     "payment": "Bayad",
     "clinicLanguagesCaveat": "Ito ang mga wikang sinasabi ng klinika na kaya nilang suportahan. Maaaring hindi lahat ng doktor ay nagsasalita nito, kaya magtanong kapag kinontak mo ang klinika.",
-    "onlineNotOnMap": "Nasa mapa ang lahat ng resulta | 1 online-only na resulta ang wala sa mapa | {n} online-only na resulta ang wala sa mapa"
+    "onlineNotOnMap": "Nasa mapa ang lahat ng resulta | 1 online-only na resulta ang wala sa mapa | {n} online-only na resulta ang wala sa mapa",
+    "moreFilters": "Iba pang filter",
+    "showResults": "Walang resulta | Ipakita ang 1 resulta | Ipakita ang {n} resulta",
+    "moreFiltersDoctor": "Ang doktor",
+    "moreFiltersClinic": "Ang klinika",
+    "moreFiltersAny": "Kahit ano",
+    "typeLabel": "Uri",
+    "typeDoctor": "Doktor",
+    "typeDentist": "Dentista",
+    "genderLabel": "Kasarian ng doktor",
+    "genderFemale": "Babae",
+    "genderMale": "Lalaki",
+    "genderHint": "Ang mga doktor lang na may nakatalang kasarian ang tutugma.",
+    "insuranceLabel": "Segurong pangkalusugan ng Japan",
+    "insuranceAccepted": "Tinatanggap",
+    "insuranceSelfPay": "Sariling bayad lang",
+    "paymentHint": "Tutugma ang klinikang tumatanggap ng alinman sa mga ito.",
+    "clinicFiltersHint": "Ang mga klinikang nasuri na namin lang ang tutugma.",
+    "activeFilters": "Mga aktibong filter",
+    "removeFilter": "Alisin ang filter: {label}",
+    "chipDoctors": "Mga doktor",
+    "chipDentists": "Mga dentista",
+    "chipFemaleDoctors": "Mga babaeng doktor",
+    "chipMaleDoctors": "Mga lalaking doktor",
+    "chipInsuranceAccepted": "Tumatanggap ng insurance ng Japan",
+    "chipSelfPay": "Sariling bayad lang",
+    "doctorsMatch": "{n} sa {total} doktor ang tugma sa iyong mga filter | {n} sa {total} doktor ang tugma sa iyong mga filter",
+    "doctorsMatchShort": "{n} sa {total} ang tugma | {n} sa {total} ang tugma",
+    "matchesTag": "Tugma"
   },
   "clinicPage": {
     "backToSearch": "Bumalik sa paghahanap",
@@ -1080,7 +1110,14 @@
     "relatedLanguagesHeading": "Iba pang wika sa prefecture na ito",
     "nearbySpecialtyHeading": "{specialty} sa ibang prepektura",
     "nearbyLanguageHeading": "Pangangalaga sa {language} sa ibang prepektura",
-    "siblingCitiesHeading": "Iba pang lungsod sa prefecture na ito"
+    "siblingCitiesHeading": "Iba pang lungsod sa prefecture na ito",
+    "femaleDoctors": "Babaeng doktor",
+    "maleDoctors": "Lalaking doktor",
+    "gendersHeading": "Mga doktor ayon sa kasarian",
+    "genderHeading": "{doctors} sa {prefecture}",
+    "genderMeta": "Mga klinika na may {doctors} sa {prefecture}, Japan. Adres, telepono, at mga wika ng kawani.",
+    "relatedGendersHeading": "Nasa prefecture din na ito",
+    "nearbyGenderHeading": "{doctors} sa ibang prepektura"
   },
   "breadcrumbs": {
     "navLabel": "Landas ng pahina",
@@ -1164,7 +1201,8 @@
       "openRequestLimit": "May mga kahilingan na ang email na ito na naghihintay sa klinikang ito. Hintayin ang sagot ng klinika, o kanselahin ang isa gamit ang link sa iyong email.",
       "confirmations": "Lagyan ng tsek ang dalawang kahon bago ipadala ang kahilingan",
       "regionUnavailable": "Sa ngayon, para lang sa mga nasa Japan ang booking.",
-      "phoneJapan": "Maglagay ng numero ng telepono sa Japan, gaya ng 090-1234-5678"
+      "phoneJapan": "Maglagay ng numero ng telepono sa Japan, gaya ng 090-1234-5678",
+      "smsNotOffered": "Hindi makapagpadala ng mensahe sa telepono ang klinikang ito ngayon. Alisin ang tsek sa SMS at magbigay ng email."
     },
     "slotLabel": "Gustong oras",
     "slotLoading": "Naglo-load ng bukas na oras…",
@@ -1248,7 +1286,8 @@
       "dateOfBirth": "Ginagamit ito ng klinika para makilala ka at itugma sa iyong insurance card.",
       "gender": "Maaaring mahalaga ito sa iyong pangangalaga.",
       "consultationLanguage": "Kung hindi nagsasalita ng wikang ito ang iyong doktor, sisikapin ng klinika na magsaayos ng interpreter. Maaaring walang interpreter para sa bawat wika o oras.",
-      "paymentMethod": "Hindi pa kumpirmado ang iyong reserbasyon. Makukumpirma ito kapag natanggap na ng klinika ang unang bayad. Padadalhan ka namin ng email na may mga tagubilin sa pagbabayad."
+      "paymentMethod": "Hindi pa kumpirmado ang iyong reserbasyon. Makukumpirma ito kapag natanggap na ng klinika ang unang bayad. Padadalhan ka namin ng email na may mga tagubilin sa pagbabayad.",
+      "paymentMethodNoEmail": "Hindi pa kumpirmado ang iyong reserbasyon. Makukumpirma ito kapag natanggap na ng klinika ang unang bayad. Kokontakin ka ng klinika para sa mga tagubilin sa pagbabayad."
     },
     "insuranceUpload": {
       "insuranceCard": "Larawan ng iyong health insurance card",
@@ -1286,6 +1325,11 @@
       "email": "Email",
       "website": "Website",
       "clinicLink": "Bumalik sa {clinic}"
+    },
+    "manageLinkHelpSms": "I-save ang pribadong link na ito. Makikita mo rito ang iyong kahilingan at maaari mo itong kanselahin. Nasa text message ng kumpirmasyon din ang link na ito.",
+    "smsOptIn": {
+      "label": "Padalhan din ako ng mensahe sa telepono (SMS)",
+      "help": "Ipapadala rin namin ang mga mensahe tungkol sa kahilingang ito sa numero ng iyong telepono. Kung wala kang email, iwanang blangko ang email."
     }
   },
   "bookingDashboard": {
@@ -1351,7 +1395,10 @@
     "preview": "Silipin",
     "previewOf": "Buksan ang {name} sa bagong tab",
     "purgedNote": "Nabura na ang file na ito.",
-    "downloadNote": "Ang kopyang na-download ay pananagutan ng klinika na ingatan at burahin kapag hindi na kailangan."
+    "downloadNote": "Ang kopyang na-download ay pananagutan ng klinika na ingatan at burahin kapag hindi na kailangan.",
+    "smsOptIn": "Mensahe sa telepono (SMS)",
+    "smsOptInYes": "Oo. Maaaring walang email.",
+    "smsOptInNo": "Hindi, email lang"
   },
   "bookingAvailability": {
     "clinicLabel": "Site ng klinika",
@@ -1404,7 +1451,8 @@
       "requests": "Mga kahilingan",
       "calendar": "Kalendaryo",
       "settings": "Mga setting",
-      "team": "Koponan"
+      "team": "Koponan",
+      "export": "I-export"
     },
     "roles": {
       "owner": "May-ari",
@@ -1420,7 +1468,10 @@
       "save": "I-save ang mga setting",
       "interpretation": "Nag-aalok kami ng interpretasyon/pagsasalin: kahit sinong doktor ay makakakita ng pasyente sa bawat wikang inaalok namin",
       "interpretationHelp": "Kapag in-on ito, magdadagdag ng isang interpreter para sa bawat wika sa lahat ng oras na bukas. Baguhin sa ibaba ang mga wika, oras, o ilang pagbisita ang kaya ng bawat interpreter nang sabay.",
-      "interpretationLocked": "Ang Find a Doc ang nag-o-on nito para sa inyong klinika. Makipag-ugnayan sa amin para baguhin ito."
+      "interpretationLocked": "Ang Find a Doc ang nag-o-on nito para sa inyong klinika. Makipag-ugnayan sa amin para baguhin ito.",
+      "sms": "Maaari ring piliin ng pasyente ang mensahe sa telepono (SMS)",
+      "smsHelp": "Tinatanong ng Book page kung magpapadala rin ng mensahe sa telepono. Maaaring iwanang blangko ng pasyenteng pumili ng SMS ang email, kaya may mga kahilingang numero ng telepono lang ang laman.",
+      "smsLocked": "Ang Find a Doc ang nag-o-on nito para sa iyong klinika. Makipag-ugnayan sa amin para baguhin ito."
     },
     "payment": {
       "heading": "Pagbabayad",
@@ -1515,21 +1566,49 @@
     },
     "requestedCount": "Mga naghihintay na kahilingan: {count}",
     "export": {
-      "button": "I-download ang CSV",
+      "button": "I-download",
       "working": "Inihahanda ang file…",
       "failed": "Hindi magawa ang file. Subukang muli.",
-      "done": "Walang booking na mada-download. | Na-download ang 1 booking. | Na-download ang {n} na booking.",
-      "truncated": "Na-download ang {n} pinakabagong booking. Pumili ng status para makuha ang iba.",
+      "done": "Walang tugmang booking, kaya mga heading lang ang nasa file. | Na-download ang 1 booking. | Na-download ang {n} booking.",
+      "truncated": "Na-download ang {n} pinakabagong booking. Pumili ng mas maikling saklaw ng petsa para makuha ang iba.",
       "columns": {
-        "date": "Petsa",
-        "time": "Oras (Japan)",
         "status": "Katayuan",
-        "paymentMethod": "Paraan ng pagbabayad",
-        "consultationLanguage": "Wika ng konsultasyon",
-        "name": "Pangalan",
-        "email": "Email address",
-        "phone": "Telepono",
-        "submissionId": "ID ng kahilingan"
+        "requestId": "ID ng kahilingan",
+        "requestedAt": "Petsa ng kahilingan",
+        "startsAt": "Simula ng appointment",
+        "endsAt": "Katapusan ng appointment",
+        "durationMinutes": "Haba (minuto)",
+        "doctor": "Doktor",
+        "languages": "Mga hiniling na wika",
+        "documentProvided": "May ibinigay na dokumento"
+      },
+      "heading": "I-export ang mga booking",
+      "intro": "I-download ang mga booking request ng klinikang ito para sa sarili ninyong rekord. Ginagawa ng Find a Doc ang file kapag pinindot ninyo ang I-download, at hindi ito nagtatago ng kopya. Hindi kailanman kasama ang mga in-upload na dokumento.",
+      "format": "Uri ng file",
+      "formats": {
+        "csv": "CSV (nabubuksan sa Excel)",
+        "xlsx": "Workbook ng Excel (.xlsx)"
+      },
+      "period": "Mga petsa ng appointment",
+      "periods": {
+        "range": "Saklaw ng petsa",
+        "all": "Lahat ng panahon"
+      },
+      "from": "Mula",
+      "to": "Hanggang",
+      "periodHelp": "Nasa oras ng Japan ang mga petsa. Kasama lang sa saklaw ng petsa ang mga request na may oras ng appointment sa mga araw na iyon.",
+      "periodInvalid": "Pumili ng petsa ng simula na hindi lalampas sa petsa ng pagtatapos.",
+      "groups": {
+        "booking": "Kahilingan",
+        "answer": "Mga sagot ng pasyente",
+        "medical": "Mga medikal na sagot"
+      },
+      "medicalWarning": "Impormasyong pangkalusugan ang mga sagot na ito. Isama lang kung kailangan, at itago ang file kung saan ang klinika lang ninyo ang makakabukas.",
+      "noColumns": "Pumili ng kahit isang column.",
+      "tooLarge": "Masyadong malaki ang file para i-download nang isang beses. Pumili ng mas maikling saklaw ng petsa o mas kaunting column.",
+      "values": {
+        "yes": "Oo",
+        "no": "Hindi"
       }
     }
   },

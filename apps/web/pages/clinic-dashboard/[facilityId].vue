@@ -59,7 +59,6 @@
                 <ClinicBookingRequests
                     v-else-if="tab === 'requests' && isClinicMember(clinic)"
                     :facility-id="facilityId"
-                    :can-manage="isClinicOwner(clinic)"
                     :takes-payment="clinic.takesPayment"
                     @open-booking="openBooking"
                 />
@@ -72,6 +71,10 @@
                         @open-booking="openBooking"
                     />
                 </div>
+                <ClinicExportPanel
+                    v-else-if="tab === 'export' && isClinicMember(clinic)"
+                    :facility-id="facilityId"
+                />
                 <ClinicSettingsPanel
                     v-else-if="tab === 'settings' && isClinicOwner(clinic)"
                     :facility-id="facilityId"
@@ -107,7 +110,7 @@ import { formatPageTitle } from '~/utils/site'
 
 /**
  * `/clinic-dashboard/{facilityId}`: one clinic's booking requests, calendar,
- * settings (owners), and team (owners and admins). An admin who is not a member
+ * export (#207), settings (owners), and team (owners and admins). An admin who is not a member
  * sees the team and the interpretation switch only, never a booking (#192). A clinic subdomain's
  * `/dashboard` redirects here so sign-in stays on one origin.
  * A clinic with a clinic page gets its own header (online consult v2 §4), which keeps
@@ -136,6 +139,7 @@ const openBookingId = computed(() =>
 const tabLabels = computed((): Record<ClinicDashboardTab, string> => ({
     requests: t('clinicDashboard.tabs.requests'),
     calendar: t('clinicDashboard.tabs.calendar'),
+    export: t('clinicDashboard.tabs.export'),
     settings: t('clinicDashboard.tabs.settings'),
     team: t('clinicDashboard.tabs.team')
 }))

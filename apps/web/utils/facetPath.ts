@@ -1,5 +1,6 @@
 import { slugifySegment } from './clinicPath'
 import { isReservedHubSegment, prefectureHubPathFromSlug } from './hubPath'
+import { DOCTOR_GENDER, type DoctorGender } from './searchMoreFilters'
 import { Locale, Specialty } from '@findadoc/graphql'
 
 /** Combinations below this professional count 404 and stay out of the sitemap. */
@@ -58,6 +59,24 @@ for (const locale of LOCALE_VALUES) {
     slugToLanguage.set(slug, locale)
 }
 
+/*
+ * Doctors by gender in a prefecture (#344), the one /search filter people search for by name
+ * ("female doctors in Tokyo"). Only a gender on record counts, as on /search (#336).
+ */
+const GENDER_FACET_SLUGS: Readonly<Record<DoctorGender, string>> = {
+    [DOCTOR_GENDER.FEMALE]: 'female-doctors',
+    [DOCTOR_GENDER.MALE]: 'male-doctors'
+}
+
+const GENDER_FACET_LABELS: Readonly<Record<DoctorGender, string>> = {
+    [DOCTOR_GENDER.FEMALE]: 'Female doctors',
+    [DOCTOR_GENDER.MALE]: 'Male doctors'
+}
+
+const slugToGender = new Map<string, DoctorGender>(
+    (Object.entries(GENDER_FACET_SLUGS) as [DoctorGender, string][]).map(([gender, slug]) => [slug, gender])
+)
+
 export function isIndexableFacet(professionalCount: number): boolean {
     return professionalCount >= INDEXABLE_FACET_MIN_RESULTS
 }
@@ -78,6 +97,19 @@ export function languageFromFacetSlug(slug: string): Locale | undefined {
     return slugToLanguage.get(slug)
 }
 
+export function genderFacetSlug(gender: DoctorGender): string {
+    return GENDER_FACET_SLUGS[gender]
+}
+
+export function genderFromFacetSlug(slug: string): DoctorGender | undefined {
+    return slugToGender.get(slug)
+}
+
+/** The English label a gender facet is indexed under ("Female doctors"). */
+export function genderFacetDisplayName(gender: DoctorGender): string {
+    return GENDER_FACET_LABELS[gender]
+}
+
 export function languageFacetDisplayName(locale: Locale): string {
     const languageTag = locale.split('_')[0] ?? locale
     return englishLanguageName(languageTag)
@@ -91,12 +123,13 @@ export function specialtyFacetDisplayName(specialty: Specialty): string {
 }
 
 export function isFacetSecondSegment(slug: string): boolean {
-    return Boolean(specialtyFromFacetSlug(slug) || languageFromFacetSlug(slug))
+    return Boolean(specialtyFromFacetSlug(slug) || languageFromFacetSlug(slug) || genderFromFacetSlug(slug))
 }
 
 export type PrefectureSecondSegment
     = | { kind: 'language', locale: Locale, slug: string }
       | { kind: 'specialty', specialty: Specialty, slug: string }
+      | { kind: 'gender', gender: DoctorGender, slug: string }
       | { kind: 'city', slug: string }
 
 export function parsePrefectureSecondSegment(slug: string): PrefectureSecondSegment | undefined {
@@ -112,6 +145,11 @@ export function parsePrefectureSecondSegment(slug: string): PrefectureSecondSegm
     const specialty = specialtyFromFacetSlug(slug)
     if (specialty) {
         return { kind: 'specialty', specialty, slug }
+    }
+
+    const gender = genderFromFacetSlug(slug)
+    if (gender) {
+        return { kind: 'gender', gender, slug }
     }
 
     return { kind: 'city', slug }
@@ -139,4 +177,9 @@ export function languageFacetPathFromSlugs(
         return undefined
     }
     return `${prefecturePath}/${languageSlug}`
+}
+
+export function genderFacetPathFromSlugs(prefectureSlug: string, gender: DoctorGender): string | undefined {
+    const prefecturePath = prefectureHubPathFromSlug(prefectureSlug)
+    return prefecturePath ? `${prefecturePath}/${genderFacetSlug(gender)}` : undefined
 }

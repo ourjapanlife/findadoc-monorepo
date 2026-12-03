@@ -1,4 +1,5 @@
 import { computed } from 'vue'
+import type { HealthcareProfessional } from '@findadoc/graphql'
 import { useNearMeStore } from '~/stores/nearMeStore'
 import { SEARCH_RESULTS_PER_PAGE, useSearchResultsStore } from '~/stores/searchResultsStore'
 import { NEAR_ME_SORT, sortByDistance } from '~/utils/nearMe'
@@ -59,26 +60,27 @@ export function useSearchDirectory() {
         }
     }
 
+    const professionalsById = computed(() =>
+        new Map(professionals.value.map(professional => [professional.id, professional])))
+
     /**
      * Resolved from the current results first, then from the whole directory: a shared link
      * to a facility should still open even when the link's filters exclude every professional
-     * there. In that case the panel shows everyone at the facility.
+     * there. Either way the panel lists everyone at the facility. It puts the doctors who match
+     * first and dims the rest, rather than hiding them (#336).
      */
     const activeFacility = computed<FacilitySearchResult | undefined>(() => {
         const id = store.activeFacilityId
         if (!id) return undefined
 
-        const fromResults = searchResultsList.value.find(facility => facility.id === id)
-        if (fromResults) return fromResults
-
-        const facility = facilities.value.find(candidate => candidate.id === id)
+        const facility = searchResultsList.value.find(candidate => candidate.id === id)
+          ?? facilities.value.find(candidate => candidate.id === id)
         if (!facility) return undefined
 
-        const professionalIds = new Set(facility.healthcareProfessionalIds)
-        return {
-            ...facility,
-            healthcareProfessionals: professionals.value.filter(professional => professionalIds.has(professional.id))
-        }
+        const healthcareProfessionals = (facility.healthcareProfessionalIds ?? [])
+            .map(professionalId => professionalsById.value.get(professionalId))
+            .filter((professional): professional is HealthcareProfessional => professional !== undefined)
+        return { ...facility, healthcareProfessionals }
     })
 
     /** Retry after a failed load. */

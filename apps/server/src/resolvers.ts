@@ -29,6 +29,7 @@ import * as clinicSiteService from './services/clinicSiteService.js'
 import * as bookingService from './services/bookingService.js'
 import * as availabilityService from './services/availabilityService.js'
 import * as staffBookingService from './services/staffBookingService.js'
+import * as bookingExportService from './services/bookingExportService.js'
 import * as appointmentService from './services/appointmentService.js'
 import * as clinicAccessService from './services/clinicAccessService.js'
 import * as interpreterService from './services/interpreterService.js'
@@ -48,14 +49,14 @@ import type { FacilityParent, ProfessionalParent } from './typeDefs/resolverPare
 // FacilityOwner or FacilityStaff gets from clinic_memberships. The service checks which clinic.
 // Bookings, appointments, uploads, calendar, and settings take own-clinic scopes only, so
 // only a member reaches them (#192). An admin sets up clinic accounts: the clinic, its
-// settings summary, its members, and interpretation. Services still check the facility.
+// settings summary, its members, and the paid add-ons (interpretation, SMS). Services still check the facility.
 const CLINIC_READ_SCOPES = [Scope['read:own_clinic_bookings']]
 const CLINIC_SETUP_READ_SCOPES = [Scope['write:clinic_memberships'], Scope['read:own_clinic_bookings']]
 const CLINIC_AVAILABILITY_SCOPES = [Scope['write:own_clinic_availability']]
 const CLINIC_STATUS_SCOPES = [Scope['write:own_clinic_bookings']]
 const CLINIC_MEMBER_SCOPES = [Scope['write:clinic_memberships'], Scope['write:own_clinic_memberships']]
 const CLINIC_SETTINGS_SCOPES = [Scope['write:own_clinic_settings']]
-const CLINIC_INTERPRETATION_SCOPES = [Scope['write:clinic_memberships']]
+const CLINIC_ADD_ON_SCOPES = [Scope['write:clinic_memberships']]
 
 const resolvers = {
     Query: {
@@ -190,16 +191,27 @@ const resolvers = {
             context: UserContext
         ): Promise<gqlType.BookingSubmissionDetail | null> =>
             staffBookingService.getBookingSubmissionDetail(args.id, await bookingAccessForContext(context))),
-        // The export is an owner action (spec §3.2), so it takes the owner settings scopes, not
-        // the read scopes staff hold. The service also checks isClinicOwner for the clinic.
-        bookingSubmissionsExport: withClinicScope(CLINIC_SETTINGS_SCOPES, async (
+        // Owners and staff export their own clinic, the people who already read its requests (#207).
+        // The service checks the facility through isClinicMember, so an admin who is not a member gets none.
+        bookingExportColumns: withClinicScope(CLINIC_READ_SCOPES, async (
             _parent: unknown,
-            args: { facilityId: string, appointmentStatus?: gqlType.BookingAppointmentStatus | null },
+            args: { facilityId: string },
             context: UserContext
-        ): Promise<gqlType.BookingSubmissionExport> => {
-            const result = await staffBookingService.exportBookingSubmissions(
+        ): Promise<gqlType.BookingExportColumn[]> => {
+            const result = await bookingExportService.listBookingExportColumns(
                 args.facilityId,
-                args.appointmentStatus,
+                await bookingAccessForContext(context)
+            )
+            convertErrorsToGqlErrors(result)
+            return result.data
+        }),
+        bookingSubmissionsExport: withClinicScope(CLINIC_READ_SCOPES, async (
+            _parent: unknown,
+            args: { input: gqlType.BookingExportInput },
+            context: UserContext
+        ): Promise<gqlType.BookingExportFile> => {
+            const result = await bookingExportService.exportBookings(
+                args.input,
                 await bookingAccessForContext(context),
                 context.user?.sub
             )
@@ -928,12 +940,26 @@ const resolvers = {
 
         // CLINIC_SETTINGS_SCOPES lets an owner reach the service, which refuses anyone
         // canChangeInterpretation does not allow (#205).
-        setBookingInterpretation: withClinicScope(CLINIC_INTERPRETATION_SCOPES, async (
+        setBookingInterpretation: withClinicScope(CLINIC_ADD_ON_SCOPES, async (
             _parent: unknown,
             args: { input: gqlType.SetBookingInterpretationInput },
             context: UserContext
         ): Promise<gqlType.BookingSettings> => {
             const result = await clinicAccessService.setBookingInterpretation(
+                args.input,
+                await bookingAccessForContext(context)
+            )
+            convertErrorsToGqlErrors(result)
+            return result.data
+        }),
+
+        // Same scope as interpretation; the service refuses anyone canChangeSms does not allow (#206).
+        setBookingSms: withClinicScope(CLINIC_ADD_ON_SCOPES, async (
+            _parent: unknown,
+            args: { input: gqlType.SetBookingSmsInput },
+            context: UserContext
+        ): Promise<gqlType.BookingSettings> => {
+            const result = await clinicAccessService.setBookingSms(
                 args.input,
                 await bookingAccessForContext(context)
             )

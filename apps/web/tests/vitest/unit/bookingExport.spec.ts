@@ -1,126 +1,91 @@
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { expect } from 'chai'
-import { createI18n } from 'vue-i18n'
-import { BookingAppointmentStatus, BookingPaymentMethod, type BookingSubmissionExportRow } from '@findadoc/graphql'
+import { describe, expect, it } from 'vitest'
+import { BookingExportColumnGroup, Locale, type BookingExportColumn } from '@findadoc/graphql'
 import {
-    CSV_BOM,
-    EXPORT_COLUMNS,
-    bookingExportCsv,
-    bookingExportFileName,
-    csvCell
-} from '@/utils/booking/exportCsv'
-import { staffActionLabelKey, staffActionsFor } from '@/utils/booking/appointmentStatus'
+    defaultExportColumnIds,
+    defaultExportPeriod,
+    exportLabels,
+    exportNameLocale,
+    isExportPeriodValid,
+    orderedExportColumnIds
+} from '~/utils/booking/bookingExport'
 
-// The raw English file: the i18n module compiles an imported locale into message functions.
-const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
-const en: unknown = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8'))
+const columns: BookingExportColumn[] = [
+    {
+        id: 'status',
+        labelKey: 'clinicDashboard.export.columns.status',
+        group: BookingExportColumnGroup.Booking,
+        valueLabelKeys: ['bookingDashboard.appointmentStatus.confirmed']
+    },
+    {
+        id: 'answer.email',
+        labelKey: 'bookingPage.fields.email',
+        group: BookingExportColumnGroup.Answer,
+        valueLabelKeys: []
+    },
+    {
+        id: 'answer.reason',
+        labelKey: 'bookingPage.fields.reason',
+        group: BookingExportColumnGroup.Medical,
+        valueLabelKeys: []
+    }
+]
 
-function lookup(key: string): string | undefined {
-    const value = key.split('.').reduce<unknown>((node, part) =>
-        (typeof node === 'object' && node !== null ? (node as Record<string, unknown>)[part] : undefined), en)
-    return typeof value === 'string' ? value : undefined
+const messages: Record<string, string> = {
+    'clinicDashboard.export.columns.status': 'Status',
+    'bookingDashboard.appointmentStatus.confirmed': 'Confirmed',
+    'bookingPage.fields.email': 'Email',
+    'bookingPage.fields.reason': 'Reason'
 }
-const t = (key: string) => lookup(key) ?? key
-const te = (key: string) => lookup(key) !== undefined
+const t = (key: string) => messages[key] ?? key
+const te = (key: string) => key in messages
 
-const row: BookingSubmissionExportRow = {
-    id: 'submission-1',
-    // 10:00-10:30 on 3 December 2026 in Japan.
-    startsAt: '2026-12-03T01:00:00.000Z',
-    endsAt: '2026-12-03T01:30:00.000Z',
-    appointmentStatus: BookingAppointmentStatus.PendingPayment,
-    paymentMethod: BookingPaymentMethod.BankTransfer,
-    consultationLanguage: 'ne',
-    patientName: '山田 "Taro"',
-    email: 'patient@example.com',
-    phone: '090-1234-5678',
-    createdDate: '2026-11-08T00:00:00.000Z'
-}
-
-describe('booking export CSV', () => {
-    it('starts with a byte order mark so Excel reads UTF-8', () => {
-        expect(bookingExportCsv([], t, te).startsWith(CSV_BOM)).to.equal(true)
+describe('booking export (#207)', () => {
+    it('starts with every column except medical answers', () => {
+        expect(defaultExportColumnIds(columns)).to.deep.equal(['status', 'answer.email'])
     })
 
-    it('writes the header in the staff language and one line per booking, in Japan time', () => {
-        const lines = bookingExportCsv([row], t, te).slice(1).split('\r\n')
-
-        expect(lines[0]).to.equal(EXPORT_COLUMNS.map(column => csvCell(t(`clinicDashboard.export.columns.${column}`)))
-            .join(','))
-        expect(lines[1]).to.equal([
-            '"2026-12-03"',
-            '"10:00–10:30"',
-            '"Pending payment"',
-            '"Bank transfer"',
-            '"Nepali"',
-            '"山田 ""Taro"""',
-            '"patient@example.com"',
-            '"090-1234-5678"',
-            '"submission-1"'
-        ].join(','))
-        expect(lines[2]).to.equal('')
-    })
-
-    it('leaves empty cells for a booking with no visit or payment answer', () => {
-        const line = bookingExportCsv([{
-            ...row,
-            startsAt: null,
-            endsAt: null,
-            appointmentStatus: null,
-            paymentMethod: null,
-            consultationLanguage: null
-        }], t, te).split('\r\n')[1]
-
-        expect(line?.startsWith('"","","","","",')).to.equal(true)
-    })
-
-    it('neutralises a cell that a spreadsheet would run as a formula', () => {
-        expect(csvCell('=HYPERLINK("x")')).to.equal('"\'=HYPERLINK(""x"")"')
-        expect(csvCell('@SUM(A1)')).to.equal('"\'@SUM(A1)"')
-        expect(csvCell('plain')).to.equal('"plain"')
-    })
-
-    it('names the file by the Japan date only', () => {
-        expect(bookingExportFileName(new Date('2026-11-08T16:00:00.000Z'))).to.equal('bookings-2026-11-09.csv')
-    })
-})
-
-describe('pending payment actions', () => {
-    it('lets staff confirm, decline, or cancel a visit waiting on payment', () => {
-        expect(staffActionsFor(BookingAppointmentStatus.PendingPayment)).to.deep.equal([
-            BookingAppointmentStatus.Confirmed,
-            BookingAppointmentStatus.Declined,
-            BookingAppointmentStatus.Cancelled
+    it('keeps the API column order whatever order the boxes were ticked in', () => {
+        expect(orderedExportColumnIds(columns, new Set(['answer.reason', 'status']))).to.deep.equal([
+            'status',
+            'answer.reason'
         ])
     })
 
-    it('offers to mark a confirmed visit as unpaid again', () => {
-        expect(staffActionsFor(BookingAppointmentStatus.Confirmed)).to.include(BookingAppointmentStatus.PendingPayment)
-        expect(t(staffActionLabelKey(BookingAppointmentStatus.PendingPayment, BookingAppointmentStatus.Confirmed)))
-            .to.equal('Mark as unpaid')
+    it('sends heading and value text for the chosen columns only', () => {
+        expect(exportLabels(columns, ['status'], t, te)).to.deep.equal([
+            { key: 'clinicDashboard.export.columns.status', text: 'Status' },
+            { key: 'bookingDashboard.appointmentStatus.confirmed', text: 'Confirmed' }
+        ])
     })
 
-    it('says the payment arrived when confirming a visit waiting on payment', () => {
-        expect(t(staffActionLabelKey(BookingAppointmentStatus.Confirmed, BookingAppointmentStatus.PendingPayment)))
-            .to.equal('Payment received, confirm')
-        expect(t(staffActionLabelKey(BookingAppointmentStatus.Confirmed, BookingAppointmentStatus.Requested)))
-            .to.equal('Confirm')
+    it('leaves out a key the site has no text for', () => {
+        const unknown: BookingExportColumn = {
+            id: 'answer.newField',
+            labelKey: 'bookingPage.fields.newField',
+            group: BookingExportColumnGroup.Answer,
+            valueLabelKeys: []
+        }
+        expect(exportLabels([unknown], ['answer.newField'], t, te)).to.deep.equal([])
     })
-})
 
-describe('the export status line', () => {
-    it('reads as a plural that agrees with the count in English', () => {
-        const message = lookup('clinicDashboard.export.done') ?? ''
-        const i18n = createI18n({
-            legacy: false,
-            locale: 'en-US',
-            messages: { 'en-US': { clinicDashboard: { export: { done: message } } } }
+    it('names doctors in Japanese on a Japanese page and in romaji elsewhere', () => {
+        expect(exportNameLocale('ja-JP')).to.equal(Locale.JaJp)
+        expect(exportNameLocale('en-US')).to.equal(Locale.EnUs)
+        expect(exportNameLocale('vi-VN')).to.equal(Locale.EnUs)
+    })
+
+    it('opens on the last 30 Japan days, today included', () => {
+        // 23:30 UTC on 9 November is 08:30 on 10 November in Japan.
+        expect(defaultExportPeriod(new Date('2026-11-09T23:30:00.000Z'))).to.deep.equal({
+            from: '2026-10-12',
+            to: '2026-11-10'
         })
-        const done = (n: number) => i18n.global.t('clinicDashboard.export.done', { n }, n)
-        expect(done(0)).to.equal('No bookings to download.')
-        expect(done(1)).to.equal('Downloaded 1 booking.')
-        expect(done(3)).to.equal('Downloaded 3 bookings.')
+    })
+
+    it('needs both days, with the first not after the last', () => {
+        expect(isExportPeriodValid('2026-11-01', '2026-11-30')).to.equal(true)
+        expect(isExportPeriodValid('2026-11-30', '2026-11-30')).to.equal(true)
+        expect(isExportPeriodValid('2026-12-01', '2026-11-30')).to.equal(false)
+        expect(isExportPeriodValid('', '2026-11-30')).to.equal(false)
     })
 })

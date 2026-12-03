@@ -177,6 +177,68 @@ export type BookingClinic = {
   takesPayment: Scalars['Boolean']['output'];
 };
 
+/** One column a clinic member may put in an export (#207). */
+export type BookingExportColumn = {
+  __typename?: 'BookingExportColumn';
+  group: BookingExportColumnGroup;
+  /** Send this id back in BookingExportInput.columns. */
+  id: Scalars['ID']['output'];
+  /** Site i18n key for the column heading. */
+  labelKey: Scalars['String']['output'];
+  /** Site i18n keys for the values this column can hold. Send their text in BookingExportInput.labels. */
+  valueLabelKeys: Array<Scalars['String']['output']>;
+};
+
+/** Which part of the Export tab offers a column (#207). */
+export enum BookingExportColumnGroup {
+  /** A form answer that is not health information, such as the name or email. */
+  Answer = 'ANSWER',
+  /** About the request: id, status, times, doctor, languages, and whether a document was sent. */
+  Booking = 'BOOKING',
+  /** A form answer that is health information. The Export tab leaves these unchecked. */
+  Medical = 'MEDICAL'
+}
+
+/** One export file (#207). The server builds it; nothing is stored. */
+export type BookingExportFile = {
+  __typename?: 'BookingExportFile';
+  /** The file bytes, base64. */
+  contentBase64: Scalars['String']['output'];
+  contentType: Scalars['String']['output'];
+  fileName: Scalars['String']['output'];
+  rowCount: Scalars['Int']['output'];
+  /** True when more requests matched than one file holds (1000). */
+  truncated: Scalars['Boolean']['output'];
+};
+
+export enum BookingExportFormat {
+  /** UTF-8 with a byte order mark, so Excel in Japan opens it without an import step. */
+  Csv = 'CSV',
+  /** An Excel workbook with one sheet. */
+  Xlsx = 'XLSX'
+}
+
+export type BookingExportInput = {
+  /** Column ids from bookingExportColumns, in file order. */
+  columns: Array<Scalars['ID']['input']>;
+  facilityId: Scalars['ID']['input'];
+  format: BookingExportFormat;
+  /** First Japan day of appointment start, YYYY-MM-DD. Send both from and to, or neither for all time. */
+  from?: InputMaybe<Scalars['String']['input']>;
+  /** Headings and values for the chosen columns. A missing heading prints the column id, a missing value the stored value. */
+  labels: Array<BookingExportLabel>;
+  /** en_US or ja_JP: which name a doctor and a language get in the file. */
+  nameLocale: Locale;
+  /** Last Japan day of appointment start, YYYY-MM-DD, inclusive. */
+  to?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Text for one site i18n key, in the reader's language. The server has no site translations. */
+export type BookingExportLabel = {
+  key: Scalars['String']['input'];
+  text: Scalars['String']['input'];
+};
+
 /**
  * How carefully an answer or upload must be retained.
  * IDENTITY_DOCUMENT covers insurance cards, eligibility certificates, マイナポータル insurance screenshots,
@@ -221,6 +283,11 @@ export type BookingForm = {
   languages: Array<Locale>;
   /** True when the clinic has interpretation on and at least one interpreter (#205). */
   offersInterpretation: Scalars['Boolean']['output'];
+  /**
+   * True when the patient may ask for SMS as well as email (#206). The contact step then shows
+   * an "also send me text messages" box; when it is ticked the email is optional.
+   */
+  offersSms: Scalars['Boolean']['output'];
   /** Doctors at this clinic the patient may choose. */
   practitioners: Array<BookingPractitioner>;
   themePrimary?: Maybe<Scalars['String']['output']>;
@@ -371,6 +438,8 @@ export type BookingSettings = {
   allowedDurations: Array<Scalars['Int']['output']>;
   /** True when this user may turn offersInterpretation on or off. Clinic members may not. */
   canChangeInterpretation: Scalars['Boolean']['output'];
+  /** True when this user may turn offersSms on or off. Clinic members may not. */
+  canChangeSms: Scalars['Boolean']['output'];
   /** Languages the clinic lists: its own, its doctors', and its interpreters'. */
   clinicLanguages: Array<Locale>;
   /** The offered length the Book page preselects. */
@@ -386,6 +455,8 @@ export type BookingSettings = {
   offerableFormDefinitionIds: Array<Scalars['String']['output']>;
   /** The clinic may use interpreters (#205). Admins turn it on; it is meant to be a paid add-on. */
   offersInterpretation: Scalars['Boolean']['output'];
+  /** Patients may ask for SMS as well as email (#206). Admins turn it on; it is meant to be a paid add-on. */
+  offersSms: Scalars['Boolean']['output'];
 };
 
 /** Read-only staff detail. Scalar answers only; files are separate download links. */
@@ -418,6 +489,8 @@ export type BookingSubmissionDetail = {
   /** The chosen or assigned doctor's names. Empty when no doctor was named. */
   practitionerNames: Array<LocalizedName>;
   service?: Maybe<Scalars['String']['output']>;
+  /** The patient asked for SMS as well as email (#206). Then there may be no email answer. */
+  smsOptIn: Scalars['Boolean']['output'];
   /** Languages the patient asked for. */
   spokenLanguages: Array<Locale>;
   startsAt?: Maybe<Scalars['String']['output']>;
@@ -431,33 +504,6 @@ export type BookingSubmissionDetail = {
   statusReasonPurgedAt?: Maybe<Scalars['String']['output']>;
   updatedDate: Scalars['String']['output'];
   uploads: Array<BookingUploadView>;
-};
-
-export type BookingSubmissionExport = {
-  __typename?: 'BookingSubmissionExport';
-  /** Newest visits first, at most 1000. */
-  rows: Array<BookingSubmissionExportRow>;
-  /** True when more rows matched than the export returns. */
-  truncated: Scalars['Boolean']['output'];
-};
-
-/**
- * One row of the owner export (spec §3.2). Contact and scheduling fields only: medical answers,
- * the address, and files are never exported, so the file holds no health data.
- */
-export type BookingSubmissionExportRow = {
-  __typename?: 'BookingSubmissionExportRow';
-  appointmentStatus?: Maybe<BookingAppointmentStatus>;
-  /** The consultationLanguage answer, a short language code such as ja or en. */
-  consultationLanguage?: Maybe<Scalars['String']['output']>;
-  createdDate: Scalars['String']['output'];
-  email?: Maybe<Scalars['String']['output']>;
-  endsAt?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  patientName?: Maybe<Scalars['String']['output']>;
-  paymentMethod?: Maybe<BookingPaymentMethod>;
-  phone?: Maybe<Scalars['String']['output']>;
-  startsAt?: Maybe<Scalars['String']['output']>;
 };
 
 /** Staff list row. Identity files are never inlined; use bookingUploadDownloadUrl. */
@@ -1845,6 +1891,8 @@ export type Mutation = {
   saveClinicInterpreter: ClinicInterpreter;
   /** Turn clinic interpretation on or off (#205). Admins only; it is meant to be a paid add-on. */
   setBookingInterpretation: BookingSettings;
+  /** Let patients ask for SMS as well as email, or stop (#206). Admins only; it is meant to be a paid add-on. */
+  setBookingSms: BookingSettings;
   /** Replace the clinic's usual week. Members and moderators. */
   setClinicWeeklyHours: Array<ClinicWeeklyHours>;
   /**
@@ -2005,6 +2053,11 @@ export type MutationSaveClinicInterpreterArgs = {
 
 export type MutationSetBookingInterpretationArgs = {
   input: SetBookingInterpretationInput;
+};
+
+
+export type MutationSetBookingSmsArgs = {
+  input: SetBookingSmsInput;
 };
 
 
@@ -2314,6 +2367,8 @@ export type Query = {
   bookingClinic?: Maybe<BookingClinic>;
   /** Every clinic set up for booking, for the admin clinic-account picker. Admins only. Reads no bookings (#192). */
   bookingClinics: Array<BookingClinic>;
+  /** Columns a clinic member may export for this clinic (#207). */
+  bookingExportColumns: Array<BookingExportColumn>;
   /**
    * The booking intake form for a directory facility or hosted clinic.
    * Pass a facility id, clinic site id, or slug. Unknown clinics are null.
@@ -2334,10 +2389,10 @@ export type Query = {
    */
   bookingSubmissions: Array<BookingSubmissionListItem>;
   /**
-   * Contact and scheduling rows for one clinic's bookings, for a CSV the browser builds.
-   * The clinic owner only. Each call is access-logged with ids only.
+   * One clinic's booking requests as a CSV or Excel file (#207). Owners and staff of that clinic only.
+   * Purged answers and uploads are left out, and files are never included. Each call is access-logged.
    */
-  bookingSubmissionsExport: BookingSubmissionExport;
+  bookingSubmissionsExport: BookingExportFile;
   bookingSubmissionsTotalCount: Scalars['Int']['output'];
   /** Every current municipality. Pass a prefecture key or Japanese name to filter. */
   cities: Array<City>;
@@ -2469,6 +2524,11 @@ export type QueryBookingClinicArgs = {
 };
 
 
+export type QueryBookingExportColumnsArgs = {
+  facilityId: Scalars['ID']['input'];
+};
+
+
 export type QueryBookingFormArgs = {
   clinicSiteId: Scalars['ID']['input'];
   formId?: InputMaybe<Scalars['String']['input']>;
@@ -2496,8 +2556,7 @@ export type QueryBookingSubmissionsArgs = {
 
 
 export type QueryBookingSubmissionsExportArgs = {
-  appointmentStatus?: InputMaybe<BookingAppointmentStatus>;
-  facilityId: Scalars['ID']['input'];
+  input: BookingExportInput;
 };
 
 
@@ -2730,6 +2789,11 @@ export enum SchemaVersion {
 export type SetBookingInterpretationInput = {
   facilityId: Scalars['ID']['input'];
   offersInterpretation: Scalars['Boolean']['input'];
+};
+
+export type SetBookingSmsInput = {
+  facilityId: Scalars['ID']['input'];
+  offersSms: Scalars['Boolean']['input'];
 };
 
 export type SetClinicWeeklyHoursInput = {
@@ -3051,6 +3115,11 @@ export type SubmitBookingInput = {
   practitionerId?: InputMaybe<Scalars['ID']['input']>;
   /** Optional service or appointment-type key from the Book URL. */
   service?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * The patient asked for SMS as well as email (#206). Omitted means false. Refused unless the
+   * clinic offers SMS. When true the email answer is optional; one that is given is kept.
+   */
+  smsOptIn?: InputMaybe<Scalars['Boolean']['input']>;
   /** Languages the patient needs. At most 10. */
   spokenLanguages?: InputMaybe<Array<Locale>>;
   /** Required start inside a staff availability window. ISO 8601 UTC. */
@@ -3316,6 +3385,12 @@ export type ResolversTypes = {
   BookingCancelledBy: BookingCancelledBy;
   BookingCardPaymentMode: BookingCardPaymentMode;
   BookingClinic: ResolverTypeWrapper<BookingClinic>;
+  BookingExportColumn: ResolverTypeWrapper<BookingExportColumn>;
+  BookingExportColumnGroup: BookingExportColumnGroup;
+  BookingExportFile: ResolverTypeWrapper<BookingExportFile>;
+  BookingExportFormat: BookingExportFormat;
+  BookingExportInput: BookingExportInput;
+  BookingExportLabel: BookingExportLabel;
   BookingFieldSensitivity: BookingFieldSensitivity;
   BookingForm: ResolverTypeWrapper<BookingForm>;
   BookingFormField: ResolverTypeWrapper<BookingFormField>;
@@ -3330,8 +3405,6 @@ export type ResolversTypes = {
   BookingPractitioner: ResolverTypeWrapper<BookingPractitioner>;
   BookingSettings: ResolverTypeWrapper<BookingSettings>;
   BookingSubmissionDetail: ResolverTypeWrapper<BookingSubmissionDetail>;
-  BookingSubmissionExport: ResolverTypeWrapper<BookingSubmissionExport>;
-  BookingSubmissionExportRow: ResolverTypeWrapper<BookingSubmissionExportRow>;
   BookingSubmissionListItem: ResolverTypeWrapper<BookingSubmissionListItem>;
   BookingSubmissionResult: ResolverTypeWrapper<BookingSubmissionResult>;
   BookingSubmissionSearchFilters: BookingSubmissionSearchFilters;
@@ -3440,6 +3513,7 @@ export type ResolversTypes = {
   SaveClinicInterpreterInput: SaveClinicInterpreterInput;
   SchemaVersion: SchemaVersion;
   SetBookingInterpretationInput: SetBookingInterpretationInput;
+  SetBookingSmsInput: SetBookingSmsInput;
   SetClinicWeeklyHoursInput: SetClinicWeeklyHoursInput;
   Specialty: Specialty;
   SpecialtyCategory: SpecialtyCategory;
@@ -3472,6 +3546,10 @@ export type ResolversParentTypes = {
   BookingAnswerView: BookingAnswerView;
   BookingAppointment: BookingAppointment;
   BookingClinic: BookingClinic;
+  BookingExportColumn: BookingExportColumn;
+  BookingExportFile: BookingExportFile;
+  BookingExportInput: BookingExportInput;
+  BookingExportLabel: BookingExportLabel;
   BookingForm: BookingForm;
   BookingFormField: BookingFormField;
   BookingFormFieldCondition: BookingFormFieldCondition;
@@ -3482,8 +3560,6 @@ export type ResolversParentTypes = {
   BookingPractitioner: BookingPractitioner;
   BookingSettings: BookingSettings;
   BookingSubmissionDetail: BookingSubmissionDetail;
-  BookingSubmissionExport: BookingSubmissionExport;
-  BookingSubmissionExportRow: BookingSubmissionExportRow;
   BookingSubmissionListItem: BookingSubmissionListItem;
   BookingSubmissionResult: BookingSubmissionResult;
   BookingSubmissionSearchFilters: BookingSubmissionSearchFilters;
@@ -3568,6 +3644,7 @@ export type ResolversParentTypes = {
   Reservation: Reservation;
   SaveClinicInterpreterInput: SaveClinicInterpreterInput;
   SetBookingInterpretationInput: SetBookingInterpretationInput;
+  SetBookingSmsInput: SetBookingSmsInput;
   SetClinicWeeklyHoursInput: SetClinicWeeklyHoursInput;
   SpecialtyCategoryDefinition: SpecialtyCategoryDefinition;
   SpecialtyDefinition: SpecialtyDefinition;
@@ -3642,6 +3719,21 @@ export type BookingClinicResolvers<ContextType = any, ParentType extends Resolve
   takesPayment?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
 };
 
+export type BookingExportColumnResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookingExportColumn'] = ResolversParentTypes['BookingExportColumn']> = {
+  group?: Resolver<ResolversTypes['BookingExportColumnGroup'], ParentType, ContextType>;
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  labelKey?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  valueLabelKeys?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
+};
+
+export type BookingExportFileResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookingExportFile'] = ResolversParentTypes['BookingExportFile']> = {
+  contentBase64?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  contentType?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  fileName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  rowCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  truncated?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+};
+
 export type BookingFormResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookingForm'] = ResolversParentTypes['BookingForm']> = {
   allowedDurations?: Resolver<Array<ResolversTypes['Int']>, ParentType, ContextType>;
   branding?: Resolver<Maybe<ResolversTypes['ClinicBranding']>, ParentType, ContextType>;
@@ -3656,6 +3748,7 @@ export type BookingFormResolvers<ContextType = any, ParentType extends Resolvers
   interpreters?: Resolver<Array<ResolversTypes['BookingFormInterpreter']>, ParentType, ContextType>;
   languages?: Resolver<Array<ResolversTypes['Locale']>, ParentType, ContextType>;
   offersInterpretation?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  offersSms?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
   practitioners?: Resolver<Array<ResolversTypes['BookingPractitioner']>, ParentType, ContextType>;
   themePrimary?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   version?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
@@ -3729,12 +3822,14 @@ export type BookingPractitionerResolvers<ContextType = any, ParentType extends R
 export type BookingSettingsResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookingSettings'] = ResolversParentTypes['BookingSettings']> = {
   allowedDurations?: Resolver<Array<ResolversTypes['Int']>, ParentType, ContextType>;
   canChangeInterpretation?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  canChangeSms?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
   clinicLanguages?: Resolver<Array<ResolversTypes['Locale']>, ParentType, ContextType>;
   defaultDuration?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   facilityId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   formDefinitionIds?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
   offerableFormDefinitionIds?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
   offersInterpretation?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  offersSms?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
 };
 
 export type BookingSubmissionDetailResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookingSubmissionDetail'] = ResolversParentTypes['BookingSubmissionDetail']> = {
@@ -3758,6 +3853,7 @@ export type BookingSubmissionDetailResolvers<ContextType = any, ParentType exten
   practitionerId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
   practitionerNames?: Resolver<Array<ResolversTypes['LocalizedName']>, ParentType, ContextType>;
   service?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  smsOptIn?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
   spokenLanguages?: Resolver<Array<ResolversTypes['Locale']>, ParentType, ContextType>;
   startsAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   status?: Resolver<ResolversTypes['BookingSubmissionStatus'], ParentType, ContextType>;
@@ -3765,24 +3861,6 @@ export type BookingSubmissionDetailResolvers<ContextType = any, ParentType exten
   statusReasonPurgedAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   updatedDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   uploads?: Resolver<Array<ResolversTypes['BookingUploadView']>, ParentType, ContextType>;
-};
-
-export type BookingSubmissionExportResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookingSubmissionExport'] = ResolversParentTypes['BookingSubmissionExport']> = {
-  rows?: Resolver<Array<ResolversTypes['BookingSubmissionExportRow']>, ParentType, ContextType>;
-  truncated?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
-};
-
-export type BookingSubmissionExportRowResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookingSubmissionExportRow'] = ResolversParentTypes['BookingSubmissionExportRow']> = {
-  appointmentStatus?: Resolver<Maybe<ResolversTypes['BookingAppointmentStatus']>, ParentType, ContextType>;
-  consultationLanguage?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
-  createdDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
-  email?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
-  endsAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
-  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
-  patientName?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
-  paymentMethod?: Resolver<Maybe<ResolversTypes['BookingPaymentMethod']>, ParentType, ContextType>;
-  phone?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
-  startsAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
 };
 
 export type BookingSubmissionListItemResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookingSubmissionListItem'] = ResolversParentTypes['BookingSubmissionListItem']> = {
@@ -4243,6 +4321,7 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   removeClinicMember?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationRemoveClinicMemberArgs, 'id'>>;
   saveClinicInterpreter?: Resolver<ResolversTypes['ClinicInterpreter'], ParentType, ContextType, RequireFields<MutationSaveClinicInterpreterArgs, 'input'>>;
   setBookingInterpretation?: Resolver<ResolversTypes['BookingSettings'], ParentType, ContextType, RequireFields<MutationSetBookingInterpretationArgs, 'input'>>;
+  setBookingSms?: Resolver<ResolversTypes['BookingSettings'], ParentType, ContextType, RequireFields<MutationSetBookingSmsArgs, 'input'>>;
   setClinicWeeklyHours?: Resolver<Array<ResolversTypes['ClinicWeeklyHours']>, ParentType, ContextType, RequireFields<MutationSetClinicWeeklyHoursArgs, 'input'>>;
   submitBooking?: Resolver<ResolversTypes['BookingSubmissionResult'], ParentType, ContextType, RequireFields<MutationSubmitBookingArgs, 'input'>>;
   submitFacilityCorrection?: Resolver<ResolversTypes['FacilityCorrectionResult'], ParentType, ContextType, RequireFields<MutationSubmitFacilityCorrectionArgs, 'input'>>;
@@ -4321,13 +4400,14 @@ export type QueryResolvers<ContextType = any, ParentType extends ResolversParent
   bookingAvailable?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
   bookingClinic?: Resolver<Maybe<ResolversTypes['BookingClinic']>, ParentType, ContextType, RequireFields<QueryBookingClinicArgs, 'facilityId'>>;
   bookingClinics?: Resolver<Array<ResolversTypes['BookingClinic']>, ParentType, ContextType>;
+  bookingExportColumns?: Resolver<Array<ResolversTypes['BookingExportColumn']>, ParentType, ContextType, RequireFields<QueryBookingExportColumnsArgs, 'facilityId'>>;
   bookingForm?: Resolver<Maybe<ResolversTypes['BookingForm']>, ParentType, ContextType, RequireFields<QueryBookingFormArgs, 'clinicSiteId'>>;
   bookingFormTypes?: Resolver<Array<ResolversTypes['BookingFormType']>, ParentType, ContextType>;
   bookingPaymentSettings?: Resolver<Maybe<ResolversTypes['BookingPaymentSettings']>, ParentType, ContextType, RequireFields<QueryBookingPaymentSettingsArgs, 'facilityId'>>;
   bookingSettings?: Resolver<Maybe<ResolversTypes['BookingSettings']>, ParentType, ContextType, RequireFields<QueryBookingSettingsArgs, 'facilityId'>>;
   bookingSubmission?: Resolver<Maybe<ResolversTypes['BookingSubmissionDetail']>, ParentType, ContextType, RequireFields<QueryBookingSubmissionArgs, 'id'>>;
   bookingSubmissions?: Resolver<Array<ResolversTypes['BookingSubmissionListItem']>, ParentType, ContextType, RequireFields<QueryBookingSubmissionsArgs, 'filters'>>;
-  bookingSubmissionsExport?: Resolver<ResolversTypes['BookingSubmissionExport'], ParentType, ContextType, RequireFields<QueryBookingSubmissionsExportArgs, 'facilityId'>>;
+  bookingSubmissionsExport?: Resolver<ResolversTypes['BookingExportFile'], ParentType, ContextType, RequireFields<QueryBookingSubmissionsExportArgs, 'input'>>;
   bookingSubmissionsTotalCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType, RequireFields<QueryBookingSubmissionsTotalCountArgs, 'filters'>>;
   cities?: Resolver<Array<ResolversTypes['City']>, ParentType, ContextType, Partial<QueryCitiesArgs>>;
   cityFacilities?: Resolver<Array<ResolversTypes['Facility']>, ParentType, ContextType, RequireFields<QueryCityFacilitiesArgs, 'citySlug' | 'prefecture'>>;
@@ -4423,6 +4503,8 @@ export type Resolvers<ContextType = any> = {
   BookingAnswerView?: BookingAnswerViewResolvers<ContextType>;
   BookingAppointment?: BookingAppointmentResolvers<ContextType>;
   BookingClinic?: BookingClinicResolvers<ContextType>;
+  BookingExportColumn?: BookingExportColumnResolvers<ContextType>;
+  BookingExportFile?: BookingExportFileResolvers<ContextType>;
   BookingForm?: BookingFormResolvers<ContextType>;
   BookingFormField?: BookingFormFieldResolvers<ContextType>;
   BookingFormFieldCondition?: BookingFormFieldConditionResolvers<ContextType>;
@@ -4433,8 +4515,6 @@ export type Resolvers<ContextType = any> = {
   BookingPractitioner?: BookingPractitionerResolvers<ContextType>;
   BookingSettings?: BookingSettingsResolvers<ContextType>;
   BookingSubmissionDetail?: BookingSubmissionDetailResolvers<ContextType>;
-  BookingSubmissionExport?: BookingSubmissionExportResolvers<ContextType>;
-  BookingSubmissionExportRow?: BookingSubmissionExportRowResolvers<ContextType>;
   BookingSubmissionListItem?: BookingSubmissionListItemResolvers<ContextType>;
   BookingSubmissionResult?: BookingSubmissionResultResolvers<ContextType>;
   BookingUploadDownloadUrl?: BookingUploadDownloadUrlResolvers<ContextType>;

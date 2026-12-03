@@ -1654,6 +1654,11 @@ type BookingForm {
   """True when the clinic has interpretation on and at least one interpreter (#205)."""
   offersInterpretation: Boolean!
   """
+  True when the patient may ask for SMS as well as email (#206). The contact step then shows
+  an "also send me text messages" box; when it is ticked the email is optional.
+  """
+  offersSms: Boolean!
+  """
   What each interpreter covers, for the doctor list. A doctor who does not speak a chosen
   language is listed when one interpreter covers every such language. Times come from
   bookingAvailableStarts, which also checks each interpreter's hours and capacity.
@@ -1834,6 +1839,10 @@ type BookingSettings {
   offersInterpretation: Boolean!
   """True when this user may turn offersInterpretation on or off. Clinic members may not."""
   canChangeInterpretation: Boolean!
+  """Patients may ask for SMS as well as email (#206). Admins turn it on; it is meant to be a paid add-on."""
+  offersSms: Boolean!
+  """True when this user may turn offersSms on or off. Clinic members may not."""
+  canChangeSms: Boolean!
   """Languages the clinic lists: its own, its doctors', and its interpreters'."""
   clinicLanguages: [Locale!]!
 }
@@ -1966,6 +1975,8 @@ type BookingSubmissionDetail {
   appointmentStatus: BookingAppointmentStatus
   """The paymentMethod answer. Null when the form did not ask."""
   paymentMethod: BookingPaymentMethod
+  """The patient asked for SMS as well as email (#206). Then there may be no email answer."""
+  smsOptIn: Boolean!
   cancelledBy: BookingCancelledBy
   """Reason staff or the patient gave for a decline or cancel."""
   statusReason: String
@@ -2034,28 +2045,63 @@ input BookingSubmissionSearchFilters {
   orderBy: [OrderBy!]
 }
 
-"""
-One row of the owner export (spec §3.2). Contact and scheduling fields only: medical answers,
-the address, and files are never exported, so the file holds no health data.
-"""
-type BookingSubmissionExportRow {
-  id: ID!
-  startsAt: String
-  endsAt: String
-  appointmentStatus: BookingAppointmentStatus
-  paymentMethod: BookingPaymentMethod
-  """The consultationLanguage answer, a short language code such as ja or en."""
-  consultationLanguage: String
-  patientName: String
-  email: String
-  phone: String
-  createdDate: String!
+"""Which part of the Export tab offers a column (#207)."""
+enum BookingExportColumnGroup {
+  """About the request: id, status, times, doctor, languages, and whether a document was sent."""
+  BOOKING
+  """A form answer that is not health information, such as the name or email."""
+  ANSWER
+  """A form answer that is health information. The Export tab leaves these unchecked."""
+  MEDICAL
 }
 
-type BookingSubmissionExport {
-  """Newest visits first, at most 1000."""
-  rows: [BookingSubmissionExportRow!]!
-  """True when more rows matched than the export returns."""
+"""One column a clinic member may put in an export (#207)."""
+type BookingExportColumn {
+  """Send this id back in BookingExportInput.columns."""
+  id: ID!
+  """Site i18n key for the column heading."""
+  labelKey: String!
+  group: BookingExportColumnGroup!
+  """Site i18n keys for the values this column can hold. Send their text in BookingExportInput.labels."""
+  valueLabelKeys: [String!]!
+}
+
+enum BookingExportFormat {
+  """UTF-8 with a byte order mark, so Excel in Japan opens it without an import step."""
+  CSV
+  """An Excel workbook with one sheet."""
+  XLSX
+}
+
+"""Text for one site i18n key, in the reader's language. The server has no site translations."""
+input BookingExportLabel {
+  key: String!
+  text: String!
+}
+
+input BookingExportInput {
+  facilityId: ID!
+  format: BookingExportFormat!
+  """First Japan day of appointment start, YYYY-MM-DD. Send both from and to, or neither for all time."""
+  from: String
+  """Last Japan day of appointment start, YYYY-MM-DD, inclusive."""
+  to: String
+  """Column ids from bookingExportColumns, in file order."""
+  columns: [ID!]!
+  """Headings and values for the chosen columns. A missing heading prints the column id, a missing value the stored value."""
+  labels: [BookingExportLabel!]!
+  """en_US or ja_JP: which name a doctor and a language get in the file."""
+  nameLocale: Locale!
+}
+
+"""One export file (#207). The server builds it; nothing is stored."""
+type BookingExportFile {
+  fileName: String!
+  contentType: String!
+  """The file bytes, base64."""
+  contentBase64: String!
+  rowCount: Int!
+  """True when more requests matched than one file holds (1000)."""
   truncated: Boolean!
 }
 
@@ -2286,6 +2332,11 @@ input SetBookingInterpretationInput {
   offersInterpretation: Boolean!
 }
 
+input SetBookingSmsInput {
+  facilityId: ID!
+  offersSms: Boolean!
+}
+
 input SubmitBookingInput {
   """Facility id, clinic site id, or clinic site slug."""
   clinicSiteId: ID!
@@ -2293,6 +2344,11 @@ input SubmitBookingInput {
   formVersion: Int!
   locale: String!
   answers: [BookingAnswerInput!]!
+  """
+  The patient asked for SMS as well as email (#206). Omitted means false. Refused unless the
+  clinic offers SMS. When true the email answer is optional; one that is given is kept.
+  """
+  smsOptIn: Boolean
   """Required start inside a staff availability window. ISO 8601 UTC."""
   startsAt: String!
   """Visit length in minutes. Must be one of the clinic's allowedDurations."""
@@ -2404,11 +2460,14 @@ type Query {
   """Staff read-only detail for one booking submission."""
   bookingSubmission(id: ID!): BookingSubmissionDetail
 
+  """Columns a clinic member may export for this clinic (#207)."""
+  bookingExportColumns(facilityId: ID!): [BookingExportColumn!]!
+
   """
-  Contact and scheduling rows for one clinic's bookings, for a CSV the browser builds.
-  The clinic owner only. Each call is access-logged with ids only.
+  One clinic's booking requests as a CSV or Excel file (#207). Owners and staff of that clinic only.
+  Purged answers and uploads are left out, and files are never included. Each call is access-logged.
   """
-  bookingSubmissionsExport(facilityId: ID!, appointmentStatus: BookingAppointmentStatus): BookingSubmissionExport!
+  bookingSubmissionsExport(input: BookingExportInput!): BookingExportFile!
 
   """Staff availability windows for the calendar editor."""
   clinicAvailabilityWindows(clinicSiteId: ID!, from: String!, to: String!): [ClinicAvailabilityWindow!]!
@@ -2832,6 +2891,8 @@ type Mutation {
 
   """Turn clinic interpretation on or off (#205). Admins only; it is meant to be a paid add-on."""
   setBookingInterpretation(input: SetBookingInterpretationInput!): BookingSettings!
+  """Let patients ask for SMS as well as email, or stop (#206). Admins only; it is meant to be a paid add-on."""
+  setBookingSms(input: SetBookingSmsInput!): BookingSettings!
 
   """Add or change one interpreter, with their whole week (#205). The clinic owner only."""
   saveClinicInterpreter(input: SaveClinicInterpreterInput!): ClinicInterpreter!

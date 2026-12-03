@@ -7,6 +7,7 @@ import {
     FacilitySource,
     FacilityVerificationStatus,
     Gender,
+    JapaneseInsurance,
     LicenseReviewStatus,
     NameReviewStatus,
     Locale,
@@ -80,6 +81,8 @@ export type FacilitySeed = {
     updated_date: string
     firestore_id: string | null
     payment_options: PaymentOptionSeed[] | null
+    /** Null is unknown (#18). */
+    japanese_insurance: EnumValue<JapaneseInsurance> | null
     city_id: CityRef | null
     google_place_id: string | null
     source: EnumValue<FacilitySource> | null
@@ -232,6 +235,7 @@ const sourceValues = enumValues(FacilitySource)
 const licenseReviewValues = enumValues(LicenseReviewStatus)
 const nameReviewValues = enumValues(NameReviewStatus)
 const genderValues = enumValues(Gender)
+const insuranceValues = enumValues(JapaneseInsurance)
 const submissionStatuses = new Set<SubmissionStatusEnum>(['pending', 'under_review', 'approved', 'rejected'])
 const submissionKinds = new Set<SubmissionKindEnum>(['listing', 'correction'])
 const correctionReasonValues = enumValues(FacilityCorrectionReason)
@@ -284,6 +288,7 @@ export function parseSeed(value: unknown): SeedFile {
 
         readEnum(facility.verification_status, verificationValues, `${facility.id} verification_status`, problems)
         readEnum(facility.source, sourceValues, `${facility.id} source`, problems)
+        readEnum(facility.japanese_insurance, insuranceValues, `${facility.id} japanese_insurance`, problems)
         readEnumList(facility.supported_languages, localeValues, `${facility.id} supported_languages`, problems)
 
         if (!Array.isArray(facility.opening_hours)) {

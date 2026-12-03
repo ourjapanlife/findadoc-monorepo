@@ -5,6 +5,7 @@ import {
     FacilitySource,
     FacilityVerificationStatus,
     Gender,
+    JapaneseInsurance,
     Locale,
     OpeningDay,
     PaymentType,
@@ -92,8 +93,38 @@ const extraLanguages = [
 
 const statuses = ['pending', 'under_review', 'approved', 'rejected'] as const
 
-// Fake rows cover every gender (#224). Most stay UNKNOWN, as real rows do until a moderator checks.
-const genders = [Gender.Unknown, Gender.Female, Gender.Unknown, Gender.Male, Gender.Unspecified] as const
+/*
+ * Fake rows cover every gender (#224). After the #319 backfill most real rows have one, so most
+ * seed rows do too, and the /search gender filter (#336) has both answers to find. The six Tokyo
+ * doctors (the three pinned Minato dentists and the team clinic) hold three women on record, so
+ * generate writes `/tokyo/female-doctors` (#344).
+ */
+const genders = [
+    Gender.Female,
+    Gender.Male,
+    Gender.Female,
+    Gender.Female,
+    Gender.Unknown,
+    Gender.Male,
+    Gender.Female,
+    Gender.Unspecified
+] as const
+
+// Japanese insurance (#18). Takes it, self-pay only, and unknown, so each /search answer has rows (#336).
+const insuranceAnswers = [
+    JapaneseInsurance.Accepted,
+    JapaneseInsurance.Accepted,
+    null,
+    JapaneseInsurance.NotAccepted,
+    JapaneseInsurance.Accepted,
+    null
+] as const
+
+/**
+ * The first clinic also lists the next few seed doctors, so a clinic page has a team to narrow
+ * by type and gender, and a search shows "2 of 6 doctors match" (#336).
+ */
+const TEAM_CLINIC_DOCTOR_COUNT = 6
 
 // Payment from the controlled list (#20). Most rows stay unknown, as most real clinics do.
 const paymentSets: Array<SeedFile['facilities'][number]['payment_options']> = [
@@ -282,6 +313,7 @@ function buildSeed(): SeedFile {
             updated_date: created,
             firestore_id: null,
             payment_options: paymentSets[index % paymentSets.length]!,
+            japanese_insurance: insuranceAnswers[index % insuranceAnswers.length] ?? null,
             city_id: { prefectureEn: city.prefectureEn, nameEn: city.nameEn },
             // Fake, but Places-shaped: a clinic with an address needs one (#228).
             google_place_id: `ChIJFindadocSeed${String(index).padStart(6, '0')}`,
@@ -324,6 +356,10 @@ function buildSeed(): SeedFile {
         })
 
         hpsFacilities.push({ hps_id: hpId, facilities_id: facilityId })
+        const teamClinicId = facilities[0]?.id
+        if (index > 0 && index < TEAM_CLINIC_DOCTOR_COUNT && teamClinicId !== undefined) {
+            hpsFacilities.push({ hps_id: hpId, facilities_id: teamClinicId })
+        }
 
         const status = statuses[index % statuses.length]!
         const linked = status === 'approved'

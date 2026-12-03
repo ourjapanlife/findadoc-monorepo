@@ -2,6 +2,8 @@
 import { expect } from 'chai'
 import {
     INDEXABLE_FACET_MIN_RESULTS,
+    genderFacetPathFromSlugs,
+    genderFromFacetSlug,
     isFacetSecondSegment,
     languageFacetPathFromSlugs,
     languageFacetSlug,
@@ -48,6 +50,19 @@ describe('facet slugs', () => {
         expect(isFacetSecondSegment('dentistry')).to.equal(true)
         expect(isFacetSecondSegment('english-speaking')).to.equal(true)
         expect(isFacetSecondSegment('shibuya')).to.equal(false)
+    })
+
+    it('names doctors by gender, and no other word, as a facet (#344)', () => {
+        expect(parsePrefectureSecondSegment('female-doctors')).to.deep.equal({
+            kind: 'gender',
+            gender: 'female',
+            slug: 'female-doctors'
+        })
+        expect(genderFromFacetSlug('male-doctors')).to.equal('male')
+        expect(genderFromFacetSlug('unknown-doctors')).to.equal(undefined)
+        expect(isFacetSecondSegment('female-doctors')).to.equal(true)
+        expect(genderFacetPathFromSlugs('tokyo', 'female')).to.equal('/tokyo/female-doctors')
+        expect(genderFacetPathFromSlugs('search', 'female')).to.equal(undefined)
     })
 
     it('builds prefecture facet paths and skips reserved prefectures', () => {

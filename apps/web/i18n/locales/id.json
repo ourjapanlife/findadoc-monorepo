@@ -107,7 +107,9 @@
     "contributeHeading": "Tahu klinik yang belum ada di daftar kami?",
     "contributeBody": "Siapa pun dapat mengusulkan klinik atau dokter. Moderator kami memeriksa setiap pengajuan sebelum ditayangkan.",
     "contributeCta": "Tambahkan dokter",
-    "searchSubspecialtyLabel": "Subspesialis"
+    "searchSubspecialtyLabel": "Subspesialis",
+    "popularHeading": "Pencarian populer",
+    "moreOptions": "Opsi lainnya"
   },
   "common": {
     "loading": "Memuat",
@@ -968,7 +970,35 @@
     "youAreHere": "Lokasi Anda",
     "payment": "Pembayaran",
     "clinicLanguagesCaveat": "Ini adalah bahasa yang menurut klinik dapat dilayani. Belum tentu setiap dokter menguasainya, jadi tanyakan saat menghubungi klinik.",
-    "onlineNotOnMap": "Semua hasil ada di peta | 1 hasil khusus daring tidak ada di peta | {n} hasil khusus daring tidak ada di peta"
+    "onlineNotOnMap": "Semua hasil ada di peta | 1 hasil khusus daring tidak ada di peta | {n} hasil khusus daring tidak ada di peta",
+    "moreFilters": "Filter lainnya",
+    "showResults": "Tidak ada hasil | Tampilkan 1 hasil | Tampilkan {n} hasil",
+    "moreFiltersDoctor": "Dokter",
+    "moreFiltersClinic": "Klinik",
+    "moreFiltersAny": "Semua",
+    "typeLabel": "Jenis",
+    "typeDoctor": "Dokter",
+    "typeDentist": "Dokter gigi",
+    "genderLabel": "Jenis kelamin dokter",
+    "genderFemale": "Perempuan",
+    "genderMale": "Laki-laki",
+    "genderHint": "Hanya dokter yang jenis kelaminnya tercatat yang cocok.",
+    "insuranceLabel": "Asuransi kesehatan Jepang",
+    "insuranceAccepted": "Diterima",
+    "insuranceSelfPay": "Hanya biaya sendiri",
+    "paymentHint": "Klinik yang menerima salah satu dari ini akan cocok.",
+    "clinicFiltersHint": "Hanya klinik yang sudah kami periksa yang cocok.",
+    "activeFilters": "Filter aktif",
+    "removeFilter": "Hapus filter: {label}",
+    "chipDoctors": "Dokter",
+    "chipDentists": "Dokter gigi",
+    "chipFemaleDoctors": "Dokter perempuan",
+    "chipMaleDoctors": "Dokter laki-laki",
+    "chipInsuranceAccepted": "Menerima asuransi Jepang",
+    "chipSelfPay": "Hanya biaya sendiri",
+    "doctorsMatch": "{n} dari {total} dokter cocok dengan filter Anda | {n} dari {total} dokter cocok dengan filter Anda",
+    "doctorsMatchShort": "{n} dari {total} cocok | {n} dari {total} cocok",
+    "matchesTag": "Cocok"
   },
   "breadcrumbs": {
     "navLabel": "Navigasi jalur",
@@ -1090,7 +1120,14 @@
     "relatedLanguagesHeading": "Bahasa lain di prefektur ini",
     "nearbySpecialtyHeading": "{specialty} di prefektur lain",
     "nearbyLanguageHeading": "Layanan berbahasa {language} di prefektur lain",
-    "siblingCitiesHeading": "Kota lain di prefektur ini"
+    "siblingCitiesHeading": "Kota lain di prefektur ini",
+    "femaleDoctors": "Dokter perempuan",
+    "maleDoctors": "Dokter laki-laki",
+    "gendersHeading": "Dokter menurut gender",
+    "genderHeading": "{doctors} di {prefecture}",
+    "genderMeta": "Klinik dengan {doctors} di {prefecture}, Jepang. Alamat, telepon, dan bahasa yang digunakan oleh staf.",
+    "relatedGendersHeading": "Juga di prefektur ini",
+    "nearbyGenderHeading": "{doctors} di prefektur lain"
   },
   "toast": {
     "successTitle": "Selesai",
@@ -1164,7 +1201,8 @@
       "openRequestLimit": "Email ini sudah memiliki permintaan yang menunggu di klinik ini. Tunggu jawaban klinik, atau batalkan salah satunya melalui tautan di email Anda.",
       "confirmations": "Centang kedua kotak sebelum mengirim permintaan",
       "regionUnavailable": "Saat ini reservasi hanya tersedia bagi orang yang berada di Jepang.",
-      "phoneJapan": "Masukkan nomor telepon Jepang, misalnya 090-1234-5678"
+      "phoneJapan": "Masukkan nomor telepon Jepang, misalnya 090-1234-5678",
+      "smsNotOffered": "Klinik ini belum bisa mengirim SMS saat ini. Hapus centang SMS dan isi email."
     },
     "slotLabel": "Waktu yang diinginkan",
     "slotLoading": "Memuat waktu yang tersedia…",
@@ -1248,7 +1286,8 @@
       "dateOfBirth": "Klinik menggunakan ini untuk memastikan identitas Anda dan mencocokkannya dengan kartu asuransi Anda.",
       "gender": "Ini bisa berkaitan dengan perawatan Anda.",
       "consultationLanguage": "Jika dokter Anda tidak berbicara bahasa ini, klinik akan berusaha menyediakan penerjemah. Penerjemah mungkin tidak tersedia untuk setiap bahasa atau waktu.",
-      "paymentMethod": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Kami akan mengirimkan email berisi petunjuk pembayaran."
+      "paymentMethod": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Kami akan mengirimkan email berisi petunjuk pembayaran.",
+      "paymentMethodNoEmail": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Klinik akan menghubungi Anda dengan petunjuk pembayaran."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto kartu asuransi kesehatan Anda",
@@ -1286,6 +1325,11 @@
       "email": "Email",
       "website": "Situs web",
       "clinicLink": "Kembali ke {clinic}"
+    },
+    "manageLinkHelpSms": "Simpan tautan pribadi ini. Tautan ini menampilkan permintaan Anda dan memungkinkan Anda membatalkannya. Tautan yang sama ada di SMS konfirmasi Anda.",
+    "smsOptIn": {
+      "label": "Kirimkan juga pesan singkat (SMS) kepada saya",
+      "help": "Kami juga akan mengirim pesan tentang permintaan ini ke nomor telepon Anda. Jika Anda tidak punya email, kosongkan kolom email."
     }
   },
   "bookingDashboard": {
@@ -1351,7 +1395,10 @@
     "preview": "Pratinjau",
     "previewOf": "Buka {name} di tab baru",
     "purgedNote": "File ini sudah dihapus.",
-    "downloadNote": "Salinan yang diunduh menjadi tanggung jawab klinik untuk dijaga keamanannya dan dihapus jika tidak diperlukan lagi."
+    "downloadNote": "Salinan yang diunduh menjadi tanggung jawab klinik untuk dijaga keamanannya dan dihapus jika tidak diperlukan lagi.",
+    "smsOptIn": "Pesan singkat (SMS)",
+    "smsOptInYes": "Ya. Mungkin tidak ada email.",
+    "smsOptInNo": "Tidak, hanya email"
   },
   "bookingAvailability": {
     "clinicLabel": "Lokasi klinik",
@@ -1404,7 +1451,8 @@
       "requests": "Permintaan",
       "calendar": "Kalender",
       "settings": "Pengaturan",
-      "team": "Tim"
+      "team": "Tim",
+      "export": "Ekspor"
     },
     "roles": {
       "owner": "Pemilik",
@@ -1420,7 +1468,10 @@
       "save": "Simpan pengaturan",
       "interpretation": "Kami menyediakan juru bahasa/penerjemah: setiap dokter dapat melayani pasien dalam semua bahasa yang kami tawarkan",
       "interpretationHelp": "Mengaktifkan ini menambahkan satu juru bahasa untuk semua bahasa di semua jam buka. Ubah di bawah untuk mengatur bahasa, jam, atau jumlah kunjungan sekaligus per juru bahasa.",
-      "interpretationLocked": "Find a Doc mengaktifkan ini untuk klinik Anda. Hubungi kami untuk mengubahnya."
+      "interpretationLocked": "Find a Doc mengaktifkan ini untuk klinik Anda. Hubungi kami untuk mengubahnya.",
+      "sms": "Pasien juga dapat memilih SMS",
+      "smsHelp": "Halaman Pemesanan menanyakan apakah juga mengirim SMS. Pasien yang memilih SMS boleh mengosongkan email, jadi beberapa permintaan hanya berisi nomor telepon.",
+      "smsLocked": "Find a Doc yang mengaktifkan fitur ini untuk klinik Anda. Hubungi kami untuk mengubahnya."
     },
     "payment": {
       "heading": "Pembayaran",
@@ -1515,21 +1566,49 @@
     },
     "requestedCount": "Permintaan menunggu: {count}",
     "export": {
-      "button": "Unduh CSV",
-      "working": "Menyiapkan file…",
-      "failed": "File tidak dapat dibuat. Coba lagi.",
-      "done": "Tidak ada pemesanan untuk diunduh. | 1 pemesanan telah diunduh. | {n} pemesanan telah diunduh.",
-      "truncated": "{n} pemesanan terbaru telah diunduh. Pilih status untuk mengunduh sisanya.",
+      "button": "Unduh",
+      "working": "Menyiapkan berkas…",
+      "failed": "Berkas tidak dapat dibuat. Coba lagi.",
+      "done": "Tidak ada pemesanan yang cocok, jadi berkas hanya berisi judul kolom. | 1 pemesanan diunduh. | {n} pemesanan diunduh.",
+      "truncated": "{n} pemesanan terbaru telah diunduh. Pilih rentang tanggal yang lebih pendek untuk mendapatkan sisanya.",
       "columns": {
-        "date": "Tanggal",
-        "time": "Waktu (Jepang)",
         "status": "Status pemesanan",
-        "paymentMethod": "Metode pembayaran",
-        "consultationLanguage": "Bahasa konsultasi",
-        "name": "Nama",
-        "email": "Alamat email",
-        "phone": "Telepon",
-        "submissionId": "ID permintaan"
+        "requestId": "ID permintaan",
+        "requestedAt": "Diminta pada",
+        "startsAt": "Mulai janji temu",
+        "endsAt": "Selesai janji temu",
+        "durationMinutes": "Durasi (menit)",
+        "doctor": "Dokter",
+        "languages": "Bahasa yang diminta",
+        "documentProvided": "Dokumen diberikan"
+      },
+      "heading": "Ekspor pemesanan",
+      "intro": "Unduh permintaan janji temu klinik ini untuk catatan Anda sendiri. Find a Doc membuat berkas saat Anda menekan Unduh dan tidak menyimpan salinannya. Dokumen yang diunggah tidak pernah disertakan.",
+      "format": "Jenis berkas",
+      "formats": {
+        "csv": "CSV (terbuka di Excel)",
+        "xlsx": "Buku kerja Excel (.xlsx)"
+      },
+      "period": "Tanggal janji temu",
+      "periods": {
+        "range": "Rentang tanggal",
+        "all": "Sepanjang waktu"
+      },
+      "from": "Dari",
+      "to": "Sampai",
+      "periodHelp": "Tanggal mengikuti waktu Jepang. Rentang tanggal hanya mencakup permintaan dengan waktu janji temu pada hari-hari tersebut.",
+      "periodInvalid": "Pilih tanggal mulai yang tidak setelah tanggal akhir.",
+      "groups": {
+        "booking": "Permintaan",
+        "answer": "Jawaban pasien",
+        "medical": "Jawaban medis"
+      },
+      "medicalWarning": "Jawaban ini adalah informasi kesehatan. Sertakan hanya jika diperlukan, dan simpan berkas di tempat yang hanya bisa dibuka oleh klinik Anda.",
+      "noColumns": "Pilih setidaknya satu kolom.",
+      "tooLarge": "Berkas terlalu besar untuk diunduh sekaligus. Pilih rentang tanggal yang lebih pendek atau lebih sedikit kolom.",
+      "values": {
+        "yes": "Ya",
+        "no": "Tidak"
       }
     }
   },

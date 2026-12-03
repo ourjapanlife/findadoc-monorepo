@@ -924,7 +924,9 @@
     "contributeHeading": "Conosci una clinica che ci manca?",
     "contributeBody": "Chiunque può segnalare una clinica o un medico. I nostri moderatori verificano ogni segnalazione prima della pubblicazione.",
     "contributeCta": "Aggiungi un medico",
-    "searchSubspecialtyLabel": "Sottospecialità"
+    "searchSubspecialtyLabel": "Sottospecialità",
+    "popularHeading": "Ricerche frequenti",
+    "moreOptions": "Altre opzioni"
   },
   "search": {
     "filters": "Filtri",
@@ -962,7 +964,35 @@
     "youAreHere": "Tu sei qui",
     "payment": "Pagamento",
     "clinicLanguagesCaveat": "Sono le lingue che la clinica dichiara di supportare. Non tutti i medici potrebbero parlarle: chiedi quando contatti la clinica.",
-    "onlineNotOnMap": "Tutti i risultati sono sulla mappa | 1 risultato solo online non è sulla mappa | {n} risultati solo online non sono sulla mappa"
+    "onlineNotOnMap": "Tutti i risultati sono sulla mappa | 1 risultato solo online non è sulla mappa | {n} risultati solo online non sono sulla mappa",
+    "moreFilters": "Altri filtri",
+    "showResults": "Nessun risultato | Mostra 1 risultato | Mostra {n} risultati",
+    "moreFiltersDoctor": "Il medico",
+    "moreFiltersClinic": "La struttura",
+    "moreFiltersAny": "Tutti",
+    "typeLabel": "Tipo",
+    "typeDoctor": "Medico",
+    "typeDentist": "Dentista",
+    "genderLabel": "Genere del medico",
+    "genderFemale": "Donna",
+    "genderMale": "Uomo",
+    "genderHint": "Corrispondono solo i medici di cui conosciamo il genere.",
+    "insuranceLabel": "Assicurazione sanitaria giapponese",
+    "insuranceAccepted": "Accettata",
+    "insuranceSelfPay": "Non accettata, solo a proprie spese",
+    "paymentHint": "Corrisponde una struttura che accetta almeno uno di questi metodi.",
+    "clinicFiltersHint": "Corrispondono solo le strutture che abbiamo verificato.",
+    "activeFilters": "Filtri attivi",
+    "removeFilter": "Rimuovi filtro: {label}",
+    "chipDoctors": "Medici",
+    "chipDentists": "Dentisti",
+    "chipFemaleDoctors": "Medici donne",
+    "chipMaleDoctors": "Medici uomini",
+    "chipInsuranceAccepted": "Accetta l'assicurazione giapponese",
+    "chipSelfPay": "Non accetta l’assicurazione giapponese (solo a proprie spese)",
+    "doctorsMatch": "{n} medico su {total} corrisponde ai tuoi filtri | {n} medici su {total} corrispondono ai tuoi filtri",
+    "doctorsMatchShort": "{n} su {total} corrisponde | {n} su {total} corrispondono",
+    "matchesTag": "Corrisponde"
   },
   "clinicPage": {
     "backToSearch": "Torna alla ricerca",
@@ -1080,7 +1110,14 @@
     "relatedLanguagesHeading": "Altre lingue in questa prefettura",
     "nearbySpecialtyHeading": "{specialty} in altre prefetture",
     "nearbyLanguageHeading": "Assistenza in {language} in altre prefetture",
-    "siblingCitiesHeading": "Altre città in questa prefettura"
+    "siblingCitiesHeading": "Altre città in questa prefettura",
+    "femaleDoctors": "Dottoresse",
+    "maleDoctors": "Medici uomini",
+    "gendersHeading": "Medici per genere",
+    "genderHeading": "{doctors} a {prefecture}",
+    "genderMeta": "Cliniche con {doctors} a {prefecture}, in Giappone. Indirizzo, telefono e lingue del personale.",
+    "relatedGendersHeading": "Anche in questa prefettura",
+    "nearbyGenderHeading": "{doctors} in altre prefetture"
   },
   "breadcrumbs": {
     "navLabel": "Percorso di navigazione",
@@ -1164,7 +1201,8 @@
       "openRequestLimit": "Questo indirizzo email ha già richieste in attesa presso questa clinica. Attendi la risposta della clinica, oppure annullane una dal link nella tua email.",
       "confirmations": "Spunta entrambe le caselle prima di inviare la richiesta",
       "regionUnavailable": "Al momento la prenotazione è disponibile solo per chi si trova in Giappone.",
-      "phoneJapan": "Inserisci un numero di telefono giapponese, ad esempio 090-1234-5678"
+      "phoneJapan": "Inserisci un numero di telefono giapponese, ad esempio 090-1234-5678",
+      "smsNotOffered": "Questa clinica al momento non può inviare SMS. Togli la spunta dagli SMS e indica un’email."
     },
     "slotLabel": "Orario preferito",
     "slotLoading": "Caricamento orari…",
@@ -1248,7 +1286,8 @@
       "dateOfBirth": "La clinica lo usa per identificarti e confrontarlo con la tua tessera assicurativa.",
       "gender": "Può essere importante per le tue cure.",
       "consultationLanguage": "Se il medico non parla questa lingua, la clinica cercherà di organizzare un interprete. Potrebbe non esserci un interprete per ogni lingua o orario.",
-      "paymentMethod": "La tua prenotazione non è ancora confermata. Sarà confermata quando la clinica riceverà il pagamento iniziale. Ti invieremo un'email con le istruzioni per il pagamento."
+      "paymentMethod": "La tua prenotazione non è ancora confermata. Sarà confermata quando la clinica riceverà il pagamento iniziale. Ti invieremo un'email con le istruzioni per il pagamento.",
+      "paymentMethodNoEmail": "La tua prenotazione non è ancora confermata. Sarà confermata quando la clinica riceverà il pagamento iniziale. La clinica ti contatterà con le istruzioni per il pagamento."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto della tessera sanitaria",
@@ -1286,6 +1325,11 @@
       "email": "E-mail",
       "website": "Sito web",
       "clinicLink": "Torna a {clinic}"
+    },
+    "manageLinkHelpSms": "Salva questo link privato. Mostra la tua richiesta e ti permette di annullarla. Lo stesso link è nell’SMS di conferma.",
+    "smsOptIn": {
+      "label": "Inviami anche messaggi (SMS)",
+      "help": "Invieremo i messaggi su questa richiesta anche al tuo numero di telefono. Se non hai un’email, lascia vuoto il campo."
     }
   },
   "bookingDashboard": {
@@ -1351,7 +1395,10 @@
     "preview": "Anteprima",
     "previewOf": "Apri {name} in una nuova scheda",
     "purgedNote": "Questo file è stato eliminato.",
-    "downloadNote": "Una copia scaricata è responsabilità della clinica, che deve custodirla e cancellarla quando non serve più."
+    "downloadNote": "Una copia scaricata è responsabilità della clinica, che deve custodirla e cancellarla quando non serve più.",
+    "smsOptIn": "Messaggi via SMS",
+    "smsOptInYes": "Sì. Potrebbe non esserci un’email.",
+    "smsOptInNo": "No, solo email"
   },
   "bookingAvailability": {
     "clinicLabel": "Sito della clinica",
@@ -1404,7 +1451,8 @@
       "requests": "Richieste",
       "calendar": "Calendario",
       "settings": "Impostazioni",
-      "team": "Staff"
+      "team": "Staff",
+      "export": "Esporta"
     },
     "roles": {
       "owner": "Titolare",
@@ -1420,7 +1468,10 @@
       "save": "Salva impostazioni",
       "interpretation": "Offriamo interpretariato/traduzione: ogni medico può visitare i pazienti in tutte le lingue che offriamo",
       "interpretationHelp": "Attivandolo si aggiunge un interprete per tutte le lingue in tutti gli orari di apertura. Modificalo qui sotto per impostare lingue, orari o quante visite contemporanee segue ciascun interprete.",
-      "interpretationLocked": "Find a Doc attiva questa opzione per la vostra clinica. Contattateci per modificarla."
+      "interpretationLocked": "Find a Doc attiva questa opzione per la vostra clinica. Contattateci per modificarla.",
+      "sms": "I pazienti possono scegliere anche gli SMS",
+      "smsHelp": "La pagina di prenotazione chiede se inviare anche SMS. Chi sceglie gli SMS può lasciare vuota l’email, quindi alcune richieste avranno solo un numero di telefono.",
+      "smsLocked": "Find a Doc attiva questa opzione per la tua clinica. Contattaci per modificarla."
     },
     "payment": {
       "heading": "Pagamento",
@@ -1515,21 +1566,49 @@
     },
     "requestedCount": "Richieste in attesa: {count}",
     "export": {
-      "button": "Scarica CSV",
+      "button": "Scarica",
       "working": "Preparazione del file…",
       "failed": "Impossibile creare il file. Riprova.",
-      "done": "Nessuna prenotazione da scaricare. | 1 prenotazione scaricata. | {n} prenotazioni scaricate.",
-      "truncated": "Sono state scaricate le {n} prenotazioni più recenti. Scegli uno stato per ottenere le altre.",
+      "done": "Nessuna prenotazione corrisponde: il file contiene solo le intestazioni. | 1 prenotazione scaricata. | {n} prenotazioni scaricate.",
+      "truncated": "Scaricate le {n} prenotazioni più recenti. Scegli un intervallo più breve per ottenere le altre.",
       "columns": {
-        "date": "Data",
-        "time": "Ora (Giappone)",
         "status": "Stato",
-        "paymentMethod": "Metodo di pagamento",
-        "consultationLanguage": "Lingua della visita",
-        "name": "Nome",
-        "email": "Indirizzo email",
-        "phone": "Telefono",
-        "submissionId": "ID richiesta"
+        "requestId": "ID richiesta",
+        "requestedAt": "Richiesta il",
+        "startsAt": "Inizio appuntamento",
+        "endsAt": "Fine appuntamento",
+        "durationMinutes": "Durata (minuti)",
+        "doctor": "Medico",
+        "languages": "Lingue richieste",
+        "documentProvided": "Documento fornito"
+      },
+      "heading": "Esporta prenotazioni",
+      "intro": "Scarica le richieste di prenotazione di questa clinica per il tuo archivio. Find a Doc crea il file quando premi Scarica e non ne conserva una copia. I documenti caricati non sono mai inclusi.",
+      "format": "Tipo di file",
+      "formats": {
+        "csv": "CSV (si apre in Excel)",
+        "xlsx": "Cartella di lavoro Excel (.xlsx)"
+      },
+      "period": "Date degli appuntamenti",
+      "periods": {
+        "range": "Intervallo di date",
+        "all": "Tutto il periodo"
+      },
+      "from": "Dal",
+      "to": "Al",
+      "periodHelp": "Le date sono nell’ora del Giappone. Un intervallo include solo le richieste con un appuntamento in quei giorni.",
+      "periodInvalid": "Scegli una data di inizio non successiva alla data di fine.",
+      "groups": {
+        "booking": "Richiesta",
+        "answer": "Risposte del paziente",
+        "medical": "Risposte mediche"
+      },
+      "medicalWarning": "Queste risposte sono informazioni sanitarie. Includile solo se ti servono e conserva il file dove solo la tua clinica può aprirlo.",
+      "noColumns": "Scegli almeno una colonna.",
+      "tooLarge": "Il file è troppo grande per un solo download. Scegli un intervallo più breve o meno colonne.",
+      "values": {
+        "yes": "Sì",
+        "no": "No"
       }
     }
   },

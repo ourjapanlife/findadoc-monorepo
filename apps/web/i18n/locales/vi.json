@@ -924,7 +924,9 @@
     "contributeHeading": "Bạn biết phòng khám nào chúng tôi còn thiếu?",
     "contributeBody": "Bất kỳ ai cũng có thể đề xuất một phòng khám hoặc bác sĩ. Người kiểm duyệt của chúng tôi xem xét mọi đề xuất trước khi đăng.",
     "contributeCta": "Thêm bác sĩ",
-    "searchSubspecialtyLabel": "Chuyên khoa sâu"
+    "searchSubspecialtyLabel": "Chuyên khoa sâu",
+    "popularHeading": "Tìm kiếm phổ biến",
+    "moreOptions": "Tùy chọn khác"
   },
   "search": {
     "filters": "Bộ lọc",
@@ -962,7 +964,35 @@
     "youAreHere": "Bạn ở đây",
     "payment": "Thanh toán",
     "clinicLanguagesCaveat": "Đây là các ngôn ngữ phòng khám cho biết có thể hỗ trợ. Không phải bác sĩ nào cũng nói được, vì vậy hãy hỏi khi liên hệ phòng khám.",
-    "onlineNotOnMap": "Tất cả kết quả đều có trên bản đồ | 1 kết quả chỉ trực tuyến không có trên bản đồ | {n} kết quả chỉ trực tuyến không có trên bản đồ"
+    "onlineNotOnMap": "Tất cả kết quả đều có trên bản đồ | 1 kết quả chỉ trực tuyến không có trên bản đồ | {n} kết quả chỉ trực tuyến không có trên bản đồ",
+    "moreFilters": "Bộ lọc khác",
+    "showResults": "Không có kết quả | Xem 1 kết quả | Xem {n} kết quả",
+    "moreFiltersDoctor": "Bác sĩ",
+    "moreFiltersClinic": "Cơ sở y tế",
+    "moreFiltersAny": "Bất kỳ",
+    "typeLabel": "Loại",
+    "typeDoctor": "Bác sĩ",
+    "typeDentist": "Nha sĩ",
+    "genderLabel": "Giới tính bác sĩ",
+    "genderFemale": "Nữ",
+    "genderMale": "Nam",
+    "genderHint": "Chỉ những bác sĩ đã được ghi nhận giới tính mới phù hợp.",
+    "insuranceLabel": "Bảo hiểm y tế Nhật Bản",
+    "insuranceAccepted": "Chấp nhận",
+    "insuranceSelfPay": "Chỉ tự chi trả",
+    "paymentHint": "Cơ sở chấp nhận bất kỳ hình thức nào trong số này đều phù hợp.",
+    "clinicFiltersHint": "Chỉ những cơ sở chúng tôi đã kiểm tra mới phù hợp.",
+    "activeFilters": "Bộ lọc đang dùng",
+    "removeFilter": "Bỏ bộ lọc: {label}",
+    "chipDoctors": "Bác sĩ",
+    "chipDentists": "Nha sĩ",
+    "chipFemaleDoctors": "Bác sĩ nữ",
+    "chipMaleDoctors": "Bác sĩ nam",
+    "chipInsuranceAccepted": "Nhận bảo hiểm Nhật Bản",
+    "chipSelfPay": "Chỉ tự chi trả",
+    "doctorsMatch": "{n}/{total} bác sĩ phù hợp với bộ lọc | {n}/{total} bác sĩ phù hợp với bộ lọc",
+    "doctorsMatchShort": "{n}/{total} phù hợp | {n}/{total} phù hợp",
+    "matchesTag": "Phù hợp"
   },
   "clinicPage": {
     "backToSearch": "Về tìm kiếm",
@@ -1080,7 +1110,14 @@
     "relatedLanguagesHeading": "Các ngôn ngữ khác trong tỉnh này",
     "nearbySpecialtyHeading": "{specialty} ở tỉnh khác",
     "nearbyLanguageHeading": "Khám chữa bằng {language} ở tỉnh khác",
-    "siblingCitiesHeading": "Các thành phố khác trong tỉnh này"
+    "siblingCitiesHeading": "Các thành phố khác trong tỉnh này",
+    "femaleDoctors": "Bác sĩ nữ",
+    "maleDoctors": "Bác sĩ nam",
+    "gendersHeading": "Bác sĩ theo giới tính",
+    "genderHeading": "{doctors} tại {prefecture}",
+    "genderMeta": "Phòng khám có {doctors} tại {prefecture}, Nhật Bản. Địa chỉ, điện thoại và ngôn ngữ của nhân viên.",
+    "relatedGendersHeading": "Cũng trong tỉnh này",
+    "nearbyGenderHeading": "{doctors} ở tỉnh khác"
   },
   "breadcrumbs": {
     "navLabel": "Đường dẫn",
@@ -1164,7 +1201,8 @@
       "openRequestLimit": "Email này đã có yêu cầu đang chờ tại phòng khám này. Hãy đợi phòng khám trả lời, hoặc hủy một yêu cầu bằng liên kết trong email của bạn.",
       "confirmations": "Hãy đánh dấu cả hai ô trước khi gửi yêu cầu",
       "regionUnavailable": "Hiện chỉ những người đang ở Nhật Bản mới có thể đặt lịch.",
-      "phoneJapan": "Hãy nhập số điện thoại Nhật Bản, ví dụ 090-1234-5678"
+      "phoneJapan": "Hãy nhập số điện thoại Nhật Bản, ví dụ 090-1234-5678",
+      "smsNotOffered": "Phòng khám này hiện không gửi được tin nhắn. Vui lòng bỏ chọn SMS và nhập email."
     },
     "slotLabel": "Giờ mong muốn",
     "slotLoading": "Đang tải giờ trống…",
@@ -1248,7 +1286,8 @@
       "dateOfBirth": "Phòng khám dùng thông tin này để xác minh danh tính và đối chiếu với thẻ bảo hiểm của bạn.",
       "gender": "Thông tin này có thể liên quan đến việc khám chữa bệnh.",
       "consultationLanguage": "Nếu bác sĩ không nói được ngôn ngữ này, phòng khám sẽ cố gắng sắp xếp phiên dịch. Có thể không có phiên dịch cho mọi ngôn ngữ hoặc mọi khung giờ.",
-      "paymentMethod": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Chúng tôi sẽ gửi email hướng dẫn thanh toán cho bạn."
+      "paymentMethod": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Chúng tôi sẽ gửi email hướng dẫn thanh toán cho bạn.",
+      "paymentMethodNoEmail": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Phòng khám sẽ liên hệ với bạn để hướng dẫn thanh toán."
     },
     "insuranceUpload": {
       "insuranceCard": "Ảnh thẻ bảo hiểm y tế",
@@ -1286,6 +1325,11 @@
       "email": "Thư điện tử",
       "website": "Trang web",
       "clinicLink": "Quay lại {clinic}"
+    },
+    "manageLinkHelpSms": "Hãy lưu đường dẫn riêng này. Bạn có thể xem và hủy yêu cầu tại đây. Tin nhắn xác nhận cũng có đường dẫn này.",
+    "smsOptIn": {
+      "label": "Gửi thêm cho tôi bằng tin nhắn (SMS)",
+      "help": "Chúng tôi cũng sẽ gửi tin nhắn về yêu cầu này đến số điện thoại của bạn. Nếu bạn không có email, hãy để trống ô email."
     }
   },
   "bookingDashboard": {
@@ -1351,7 +1395,10 @@
     "preview": "Xem trước",
     "previewOf": "Mở {name} trong thẻ mới",
     "purgedNote": "Tệp này đã bị xóa.",
-    "downloadNote": "Bản đã tải xuống do phòng khám giữ an toàn và xóa khi không còn cần."
+    "downloadNote": "Bản đã tải xuống do phòng khám giữ an toàn và xóa khi không còn cần.",
+    "smsOptIn": "Tin nhắn (SMS)",
+    "smsOptInYes": "Có. Có thể không có email.",
+    "smsOptInNo": "Không, chỉ email"
   },
   "bookingAvailability": {
     "clinicLabel": "Trang phòng khám",
@@ -1404,7 +1451,8 @@
       "requests": "Yêu cầu",
       "calendar": "Lịch",
       "settings": "Cài đặt",
-      "team": "Nhân viên"
+      "team": "Nhân viên",
+      "export": "Xuất"
     },
     "roles": {
       "owner": "Chủ sở hữu",
@@ -1420,7 +1468,10 @@
       "save": "Lưu cài đặt",
       "interpretation": "Chúng tôi có phiên dịch/biên dịch: bác sĩ nào cũng có thể khám cho bệnh nhân bằng mọi ngôn ngữ chúng tôi cung cấp",
       "interpretationHelp": "Bật tính năng này sẽ thêm một phiên dịch viên cho mọi ngôn ngữ vào mọi giờ mở cửa. Thay đổi bên dưới để đặt ngôn ngữ, giờ hoặc số lượt khám cùng lúc của mỗi phiên dịch viên.",
-      "interpretationLocked": "Find a Doc bật tính năng này cho phòng khám của bạn. Hãy liên hệ với chúng tôi để thay đổi."
+      "interpretationLocked": "Find a Doc bật tính năng này cho phòng khám của bạn. Hãy liên hệ với chúng tôi để thay đổi.",
+      "sms": "Bệnh nhân có thể chọn thêm tin nhắn (SMS)",
+      "smsHelp": "Trang Đặt lịch sẽ hỏi có gửi thêm tin nhắn hay không. Bệnh nhân chọn SMS có thể bỏ trống email, nên một số yêu cầu chỉ có số điện thoại.",
+      "smsLocked": "Find a Doc sẽ bật tính năng này cho phòng khám của bạn. Hãy liên hệ với chúng tôi để thay đổi."
     },
     "payment": {
       "heading": "Thanh toán",
@@ -1515,21 +1566,49 @@
     },
     "requestedCount": "Yêu cầu đang chờ: {count}",
     "export": {
-      "button": "Tải xuống CSV",
-      "working": "Đang tạo tệp…",
+      "button": "Tải xuống",
+      "working": "Đang chuẩn bị tệp…",
       "failed": "Không thể tạo tệp. Hãy thử lại.",
-      "done": "Không có lịch hẹn nào để tải xuống. | Đã tải xuống 1 lịch hẹn. | Đã tải xuống {n} lịch hẹn.",
-      "truncated": "Đã tải xuống {n} lịch hẹn mới nhất. Hãy chọn một trạng thái để tải phần còn lại.",
+      "done": "Không có lịch hẹn phù hợp, tệp chỉ có tiêu đề. | Đã tải xuống 1 lịch hẹn. | Đã tải xuống {n} lịch hẹn.",
+      "truncated": "Đã tải xuống {n} lịch hẹn mới nhất. Hãy chọn khoảng ngày ngắn hơn để lấy phần còn lại.",
       "columns": {
-        "date": "Ngày",
-        "time": "Giờ (Nhật Bản)",
         "status": "Trạng thái",
-        "paymentMethod": "Phương thức thanh toán",
-        "consultationLanguage": "Ngôn ngữ khám",
-        "name": "Họ và tên",
-        "email": "Địa chỉ email",
-        "phone": "Số điện thoại",
-        "submissionId": "Mã yêu cầu"
+        "requestId": "Mã yêu cầu",
+        "requestedAt": "Thời điểm yêu cầu",
+        "startsAt": "Bắt đầu hẹn",
+        "endsAt": "Kết thúc hẹn",
+        "durationMinutes": "Thời lượng (phút)",
+        "doctor": "Bác sĩ",
+        "languages": "Ngôn ngữ yêu cầu",
+        "documentProvided": "Đã nộp tài liệu"
+      },
+      "heading": "Xuất lịch hẹn",
+      "intro": "Tải xuống các yêu cầu đặt lịch của phòng khám này để lưu hồ sơ của bạn. Find a Doc tạo tệp khi bạn nhấn Tải xuống và không giữ bản sao. Tài liệu đã tải lên không bao giờ được đưa vào.",
+      "format": "Loại tệp",
+      "formats": {
+        "csv": "CSV (mở bằng Excel)",
+        "xlsx": "Sổ làm việc Excel (.xlsx)"
+      },
+      "period": "Ngày hẹn",
+      "periods": {
+        "range": "Khoảng ngày",
+        "all": "Toàn bộ thời gian"
+      },
+      "from": "Từ",
+      "to": "Đến",
+      "periodHelp": "Ngày tính theo giờ Nhật Bản. Khoảng ngày chỉ gồm các yêu cầu có giờ hẹn trong những ngày đó.",
+      "periodInvalid": "Hãy chọn ngày bắt đầu không sau ngày kết thúc.",
+      "groups": {
+        "booking": "Yêu cầu",
+        "answer": "Câu trả lời của bệnh nhân",
+        "medical": "Câu trả lời về y tế"
+      },
+      "medicalWarning": "Những câu trả lời này là thông tin sức khỏe. Chỉ đưa vào khi cần, và lưu tệp ở nơi chỉ phòng khám của bạn mở được.",
+      "noColumns": "Hãy chọn ít nhất một cột.",
+      "tooLarge": "Tệp quá lớn để tải xuống một lần. Hãy chọn khoảng ngày ngắn hơn hoặc ít cột hơn.",
+      "values": {
+        "yes": "Có",
+        "no": "Không"
       }
     }
   },

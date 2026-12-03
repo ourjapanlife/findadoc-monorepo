@@ -96,6 +96,7 @@
         "dotenv": "^16.3.1",
         "fastify": "^5.2.2",
         "fastify-healthcheck": "^5.1.0",
+        "fflate": "^0.8.3",
         "get-jwks": "^11.0.0",
         "graphql": "catalog:",
         "graphql-import-node": "^0.0.5",
