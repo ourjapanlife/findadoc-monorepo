@@ -875,6 +875,7 @@
     "browseAreaHeading": "Procurar por região",
     "browseAreaLead": "Onde estão hoje a maioria dos nossos registos.",
     "browseAreaAll": "Ver todas as regiões",
+    "popularHeading": "Buscas frequentes",
     "howHeading": "Como funciona",
     "howStep1Title": "Diga-nos do que precisa",
     "howStep1Body": "Escolha um tipo de cuidado, uma língua ou uma região. Qualquer um deles basta para começar.",
@@ -1074,7 +1075,14 @@
     "relatedLanguagesHeading": "Outros idiomas nesta prefeitura",
     "nearbySpecialtyHeading": "{specialty} em outras prefeituras",
     "nearbyLanguageHeading": "Atendimento em {language} em outras prefeituras",
-    "siblingCitiesHeading": "Outras cidades nesta prefeitura"
+    "siblingCitiesHeading": "Outras cidades nesta prefeitura",
+    "femaleDoctors": "Médicas",
+    "maleDoctors": "Médicos homens",
+    "gendersHeading": "Médicos por gênero",
+    "genderHeading": "{doctors} em {prefecture}",
+    "genderMeta": "Clínicas com {doctors} em {prefecture}, Japão. Endereço, telefone e idiomas da equipe.",
+    "relatedGendersHeading": "Também nesta prefeitura",
+    "nearbyGenderHeading": "{doctors} em outras prefeituras"
   },
   "breadcrumbs": {
     "navLabel": "Trilha",

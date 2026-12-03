@@ -127,4 +127,27 @@ test.describe('Specialty and language facet pages', () => {
         await expect(page.getByTestId('search-result-card').first()).toBeVisible()
         expect(languageFacetPathFromSlugs(prefecturePath.slice(1), Locale.EnUs)).toMatch(/-speaking$/)
     })
+
+    /*
+     * The seed puts three women on record among its six Tokyo doctors (#344), so generate and the
+     * dev server both have `/tokyo/female-doctors`. A gender with fewer than three stays a 404.
+     */
+    test('renders the seeded female doctors page for Tokyo and links it from the prefecture (#344)', async ({ page }) => {
+        try {
+            await page.request.post('http://127.0.0.1:4000', { data: { query: '{ __typename }' } })
+        } catch (error) {
+            skipIfLocalApiIsDown(error)
+            return
+        }
+
+        await page.goto('/tokyo')
+        await expect(page.getByTestId('hub-gender-list').locator('a[href="/tokyo/female-doctors"]')).toBeVisible()
+
+        await page.goto('/tokyo/female-doctors')
+        await expect(page.getByTestId('hub-facet-page')).toBeVisible()
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Female doctors in Tokyo')
+        await expect(page.getByTestId('hub-gender-note')).toBeVisible()
+        await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(0)
+        await expect(page.getByTestId('search-result-card').first()).toBeVisible()
+    })
 })

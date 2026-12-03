@@ -1,10 +1,11 @@
 import { Locale, SpecialtyCategory } from '@findadoc/graphql'
 import type { Specialty } from '@findadoc/graphql'
 import type { DirectoryStats } from './directoryStats'
-import { specialtyFacetPathFromSlugs, specialtyFacetSlug } from './facetPath'
+import { genderFacetPathFromSlugs, specialtyFacetPathFromSlugs, specialtyFacetSlug } from './facetPath'
 import { prefectureHubPath } from './hubPath'
 import { listPrefectureJapanEn, listPrefectureJapanJa } from './prefectureNames'
 import { specialtySearchParam } from './searchDirectory'
+import { DOCTOR_GENDERS, type DoctorGender } from './searchMoreFilters'
 
 /**
  * Entry points for the homepage.
@@ -241,3 +242,33 @@ export const BROWSE_CATEGORIES: readonly SpecialtyCategory[] = [
     SpecialtyCategory.EyeAndVision,
     SpecialtyCategory.Ent
 ] as const
+
+/** At most this many links in the homepage "Popular searches" row (#344). */
+export const HOME_POPULAR_LIMIT = 6
+
+export type HomePopularLink = { path: string, gender: DoctorGender, prefecture: PrefectureEntry }
+
+/**
+ * "Female doctors in Tokyo" and the like: the gender pages this build generated, in the order
+ * of the homepage area chips, female first (#344). They are indexable pages, so the homepage
+ * links them instead of a noindex filtered search. Outside generate (`nuxi dev`) the list is
+ * not known, so the row offers Tokyo's two pages, as "Browse by need" offers Tokyo's specialties.
+ */
+export function homePopularLinks(
+    generatedFacetPaths: readonly string[] | null | undefined,
+    prefectures: readonly PrefectureEntry[]
+): HomePopularLink[] {
+    const linksFor = (prefecture: PrefectureEntry) => DOCTOR_GENDERS.flatMap(gender => {
+        const hub = prefectureHubPath(prefecture.name)
+        const path = hub ? genderFacetPathFromSlugs(hub.slice(1), gender) : undefined
+        return path ? [{ path, gender, prefecture }] : []
+    })
+    if (!Array.isArray(generatedFacetPaths)) {
+        const busiest = ALL_PREFECTURES.find(entry => prefectureHubPath(entry.name) === `/${HOME_NEED_PREFECTURE_SLUG}`)
+        return busiest ? linksFor(busiest) : []
+    }
+    return prefectures
+        .flatMap(linksFor)
+        .filter(link => generatedFacetPaths.includes(link.path))
+        .slice(0, HOME_POPULAR_LIMIT)
+}

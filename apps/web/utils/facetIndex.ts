@@ -1,4 +1,6 @@
 import {
+    genderFacetDisplayName,
+    genderFacetPathFromSlugs,
     isIndexableFacet,
     languageFacetDisplayName,
     languageFacetPathFromSlugs,
@@ -8,11 +10,15 @@ import {
 import { locationPrefectureSlug } from './clinicPath'
 import { prefectureHubPathFromSlug } from './hubPath'
 import type { FacilitySearchResult } from './searchDirectory'
+import { DOCTOR_GENDERS, doctorGenderOf, type DoctorGender } from './searchMoreFilters'
 import type { HealthcareProfessional, Locale, Specialty } from '@findadoc/graphql'
+
+export type FacetKind = 'specialty' | 'language' | 'gender'
 
 export type FacetProfessional = Pick<HealthcareProfessional, 'id'> & {
     specialties?: HealthcareProfessional['specialties'] | null
     spokenLanguages?: HealthcareProfessional['spokenLanguages'] | null
+    gender?: HealthcareProfessional['gender'] | null
     updatedDate?: string | null
 }
 
@@ -35,7 +41,7 @@ export type FacetFacilitySource = {
 }
 
 export type FacetPage = {
-    kind: 'specialty' | 'language'
+    kind: FacetKind
     prefectureSlug: string
     prefectureEn: string
     prefectureJa: string
@@ -43,6 +49,7 @@ export type FacetPage = {
     slug: string
     specialty?: Specialty
     locale?: Locale
+    gender?: DoctorGender
     label: string
     professionalCount: number
     facilities: FacilitySearchResult[]
@@ -50,7 +57,7 @@ export type FacetPage = {
 }
 
 type MutableFacet = {
-    kind: 'specialty' | 'language'
+    kind: FacetKind
     prefectureSlug: string
     prefectureEnLabels: string[]
     prefectureJaLabels: string[]
@@ -58,6 +65,7 @@ type MutableFacet = {
     slug: string
     specialty?: Specialty
     locale?: Locale
+    gender?: DoctorGender
     label: string
     professionalIds: Set<string>
     facilitiesById: Map<string, FacilitySearchResult>
@@ -185,6 +193,7 @@ function finishFacet(facet: MutableFacet): FacetPage | undefined {
         slug: facet.slug,
         specialty: facet.specialty,
         locale: facet.locale,
+        gender: facet.gender,
         label: facet.label,
         professionalCount: facet.professionalIds.size,
         facilities,
@@ -192,9 +201,109 @@ function finishFacet(facet: MutableFacet): FacetPage | undefined {
     }
 }
 
+export type FacetBucket = { specialties: FacetPage[], languages: FacetPage[], genders: FacetPage[] }
+
+/** One facet a facility may add its staff to: a key, the page it fills, and who on staff counts. */
+type FacetCandidate = {
+    key: string
+    init: Omit<MutableFacet, 'professionalIds' | 'facilitiesById' | 'updatedDates'>
+    matches: (professional: FacetProfessional) => boolean
+}
+
+function facetCandidates(
+    prefectureSlug: string,
+    prefecturePath: string,
+    professionals: readonly FacetProfessional[]
+): FacetCandidate[] {
+    const shared = { prefectureSlug, prefectureEnLabels: [], prefectureJaLabels: [] }
+    const slugOf = (path: string) => path.slice(prefecturePath.length + 1)
+    const candidates: FacetCandidate[] = []
+
+    for (const specialty of new Set(professionals.flatMap(professional => professional.specialties ?? []))) {
+        const path = specialtyFacetPathFromSlugs(prefectureSlug, specialty)
+        if (path) {
+            candidates.push({
+                key: `${prefectureSlug}:specialty:${specialty}`,
+                init: {
+                    ...shared,
+                    kind: 'specialty',
+                    path,
+                    slug: slugOf(path),
+                    specialty,
+                    label: specialtyFacetDisplayName(specialty)
+                },
+                matches: professional => (professional.specialties ?? []).includes(specialty)
+            })
+        }
+    }
+
+    for (const locale of new Set(professionals.flatMap(professional => professional.spokenLanguages ?? []))) {
+        const path = languageFacetPathFromSlugs(prefectureSlug, locale)
+        if (path) {
+            candidates.push({
+                key: `${prefectureSlug}:language:${locale}`,
+                init: {
+                    ...shared,
+                    kind: 'language',
+                    path,
+                    slug: slugOf(path),
+                    locale,
+                    label: languageFacetDisplayName(locale)
+                },
+                matches: professional => (professional.spokenLanguages ?? []).includes(locale)
+            })
+        }
+    }
+
+    // A gender on record only (#344): UNKNOWN and UNSPECIFIED count toward neither page.
+    for (const gender of DOCTOR_GENDERS) {
+        const path = genderFacetPathFromSlugs(prefectureSlug, gender)
+        if (path) {
+            candidates.push({
+                key: `${prefectureSlug}:gender:${gender}`,
+                init: {
+                    ...shared,
+                    kind: 'gender',
+                    path,
+                    slug: slugOf(path),
+                    gender,
+                    label: genderFacetDisplayName(gender)
+                },
+                matches: professional => doctorGenderOf(professional.gender) === gender
+            })
+        }
+    }
+
+    return candidates
+}
+
+function bucketByPrefecture(resolved: readonly FacetPage[]): Record<string, FacetBucket> {
+    const byPrefecture: Record<string, FacetBucket> = {}
+    const listOf: Record<FacetKind, keyof FacetBucket> = {
+        specialty: 'specialties',
+        language: 'languages',
+        gender: 'genders'
+    }
+    for (const facet of resolved) {
+        const bucket = byPrefecture[facet.prefectureSlug] ?? { specialties: [], languages: [], genders: [] }
+        bucket[listOf[facet.kind]].push(facet)
+        byPrefecture[facet.prefectureSlug] = bucket
+    }
+
+    for (const bucket of Object.values(byPrefecture)) {
+        bucket.specialties.sort((left, right) => compareName(left.label, right.label))
+        bucket.languages.sort((left, right) => compareName(left.label, right.label))
+        // Female first, as on /search: the order of DOCTOR_GENDERS.
+        bucket.genders.sort((left, right) => (
+            DOCTOR_GENDERS.indexOf(left.gender ?? 'female') - DOCTOR_GENDERS.indexOf(right.gender ?? 'female')
+        ))
+    }
+    return byPrefecture
+}
+
 export function buildFacetIndex(
     facilities: readonly FacetFacilitySource[]
-): { facets: FacetPage[], byPrefecture: Record<string, { specialties: FacetPage[], languages: FacetPage[] }> } {
+): { facets: FacetPage[], byPrefecture: Record<string, FacetBucket> } {
     const facets = new Map<string, MutableFacet>()
 
     for (const facility of facilities) {
@@ -209,56 +318,11 @@ export function buildFacetIndex(
             continue
         }
 
-        const professionals = facility.healthcareProfessionals ?? []
-
-        for (const specialty of new Set(professionals.flatMap(professional => professional.specialties ?? []))) {
-            const path = specialtyFacetPathFromSlugs(prefectureSlug, specialty)
-            if (!path) {
-                continue
-            }
-            const matched = matchingProfessionals(
-                facility,
-                professional => (professional.specialties ?? []).includes(specialty)
-            )
+        for (const candidate of facetCandidates(prefectureSlug, prefecturePath, facility.healthcareProfessionals ?? [])) {
             addToFacet(
-                ensureFacet(facets, `${prefectureSlug}:specialty:${specialty}`, {
-                    kind: 'specialty',
-                    prefectureSlug,
-                    prefectureEnLabels: [],
-                    prefectureJaLabels: [],
-                    path,
-                    slug: path.slice(prefecturePath.length + 1),
-                    specialty,
-                    label: specialtyFacetDisplayName(specialty)
-                }),
+                ensureFacet(facets, candidate.key, candidate.init),
                 facility,
-                matched,
-                address ?? undefined
-            )
-        }
-
-        for (const locale of new Set(professionals.flatMap(professional => professional.spokenLanguages ?? []))) {
-            const path = languageFacetPathFromSlugs(prefectureSlug, locale)
-            if (!path) {
-                continue
-            }
-            const matched = matchingProfessionals(
-                facility,
-                professional => (professional.spokenLanguages ?? []).includes(locale)
-            )
-            addToFacet(
-                ensureFacet(facets, `${prefectureSlug}:language:${locale}`, {
-                    kind: 'language',
-                    prefectureSlug,
-                    prefectureEnLabels: [],
-                    prefectureJaLabels: [],
-                    path,
-                    slug: path.slice(prefecturePath.length + 1),
-                    locale,
-                    label: languageFacetDisplayName(locale)
-                }),
-                facility,
-                matched,
+                matchingProfessionals(facility, candidate.matches),
                 address ?? undefined
             )
         }
@@ -271,23 +335,7 @@ export function buildFacetIndex(
             compareName(left.label, right.label) || compareName(left.prefectureEn, right.prefectureEn)
         ))
 
-    const byPrefecture: Record<string, { specialties: FacetPage[], languages: FacetPage[] }> = {}
-    for (const facet of resolved) {
-        const bucket = byPrefecture[facet.prefectureSlug] ?? { specialties: [], languages: [] }
-        if (facet.kind === 'specialty') {
-            bucket.specialties.push(facet)
-        } else {
-            bucket.languages.push(facet)
-        }
-        byPrefecture[facet.prefectureSlug] = bucket
-    }
-
-    for (const bucket of Object.values(byPrefecture)) {
-        bucket.specialties.sort((left, right) => compareName(left.label, right.label))
-        bucket.languages.sort((left, right) => compareName(left.label, right.label))
-    }
-
-    return { facets: resolved, byPrefecture }
+    return { facets: resolved, byPrefecture: bucketByPrefecture(resolved) }
 }
 
 export function facetPathsFromFacilities(facilities: readonly FacetFacilitySource[]): string[] {

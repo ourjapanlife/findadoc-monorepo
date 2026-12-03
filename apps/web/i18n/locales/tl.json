@@ -875,6 +875,7 @@
     "browseAreaHeading": "Ayon sa lugar",
     "browseAreaLead": "Kung saan naroon ang karamihan ng aming listahan ngayon.",
     "browseAreaAll": "Tingnan lahat ng lugar",
+    "popularHeading": "Mga sikat na paghahanap",
     "howHeading": "Paano ito gumagana",
     "howStep1Title": "Sabihin sa amin ang kailangan mo",
     "howStep1Body": "Pumili ng uri ng pangangalaga, wika, o lugar. Sapat na ang isa sa mga ito para magsimula.",
@@ -1074,7 +1075,14 @@
     "relatedLanguagesHeading": "Iba pang wika sa prefecture na ito",
     "nearbySpecialtyHeading": "{specialty} sa ibang prepektura",
     "nearbyLanguageHeading": "Pangangalaga sa {language} sa ibang prepektura",
-    "siblingCitiesHeading": "Iba pang lungsod sa prefecture na ito"
+    "siblingCitiesHeading": "Iba pang lungsod sa prefecture na ito",
+    "femaleDoctors": "Babaeng doktor",
+    "maleDoctors": "Lalaking doktor",
+    "gendersHeading": "Mga doktor ayon sa kasarian",
+    "genderHeading": "{doctors} sa {prefecture}",
+    "genderMeta": "Mga klinika na may {doctors} sa {prefecture}, Japan. Adres, telepono, at mga wika ng kawani.",
+    "relatedGendersHeading": "Nasa prefecture din na ito",
+    "nearbyGenderHeading": "{doctors} sa ibang prepektura"
   },
   "breadcrumbs": {
     "navLabel": "Landas ng pahina",

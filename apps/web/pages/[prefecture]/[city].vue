@@ -48,6 +48,14 @@
             <p class="m-0 text-sm text-primary-text-muted">
                 {{ professionalCountText }}
             </p>
+            <!-- The same promise as the /search filter: only a gender on record counts (#344). -->
+            <p
+                v-if="facet.kind === 'gender'"
+                data-testid="hub-gender-note"
+                class="m-0 text-sm text-primary-text-muted"
+            >
+                {{ t('search.genderHint') }}
+            </p>
         </header>
 
         <HubRelatedFacets
@@ -149,6 +157,12 @@ const heading = computed(() => {
             prefecture: displayPrefecture.value
         })
     }
+    if (facet.value?.kind === 'gender') {
+        return t('hubPage.genderHeading', {
+            doctors: facetLabel.value,
+            prefecture: displayPrefecture.value
+        })
+    }
     return t('hubPage.cityHeading', {
         city: displayCity.value,
         prefecture: displayPrefecture.value
@@ -185,14 +199,18 @@ const siblingCityItems = computed(() => (related.value?.siblingCities ?? []).map
     path: item.path,
     label: hubPlaceName(item.label, item.labelJa, locale.value)
 })))
-const samePlaceHeading = computed(() => (
-    facet.value?.kind === 'language'
-        ? t('hubPage.relatedLanguagesHeading')
-        : t('hubPage.relatedSpecialtiesHeading')
-))
+const SAME_PLACE_HEADING_KEYS = {
+    specialty: 'hubPage.relatedSpecialtiesHeading',
+    language: 'hubPage.relatedLanguagesHeading',
+    gender: 'hubPage.relatedGendersHeading'
+} as const
+const samePlaceHeading = computed(() => t(SAME_PLACE_HEADING_KEYS[facet.value?.kind ?? 'specialty']))
 const nearbyHeading = computed(() => {
     if (facet.value?.kind === 'language') {
         return t('hubPage.nearbyLanguageHeading', { language: facetLabel.value })
+    }
+    if (facet.value?.kind === 'gender') {
+        return t('hubPage.nearbyGenderHeading', { doctors: facetLabel.value })
     }
     return t('hubPage.nearbySpecialtyHeading', { specialty: facetLabel.value })
 })
@@ -219,6 +237,12 @@ const metaDescription = computed(() => {
     if (facet.value?.kind === 'language') {
         return t('hubPage.languageMeta', {
             language: facetLabel.value,
+            prefecture: displayPrefecture.value
+        })
+    }
+    if (facet.value?.kind === 'gender') {
+        return t('hubPage.genderMeta', {
+            doctors: facetLabel.value,
             prefecture: displayPrefecture.value
         })
     }

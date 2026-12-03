@@ -92,6 +92,7 @@
     "browseAreaHeading": "क्षेत्र अनुसार हेर्नुहोस्",
     "browseAreaLead": "हाल हाम्रो सूचीमा धेरैजसो यी ठाउँहरूका छन्।",
     "browseAreaAll": "सबै क्षेत्र हेर्नुहोस्",
+    "popularHeading": "लोकप्रिय खोजहरू",
     "howHeading": "यसले कसरी काम गर्छ",
     "howStep1Title": "तपाईंलाई के चाहिएको छ भन्नुहोस्",
     "howStep1Body": "उपचारको प्रकार, भाषा वा क्षेत्र छान्नुहोस्। सुरु गर्न यीमध्ये कुनै एउटा भए पुग्छ।",
@@ -1084,7 +1085,14 @@
     "relatedLanguagesHeading": "यस प्रिफेक्चरका अन्य भाषाहरू",
     "nearbySpecialtyHeading": "अन्य प्रिफेक्चरमा {specialty}",
     "nearbyLanguageHeading": "अन्य प्रिफेक्चरमा {language} भाषामा उपचार",
-    "siblingCitiesHeading": "यस प्रिफेक्चरका अन्य सहरहरू"
+    "siblingCitiesHeading": "यस प्रिफेक्चरका अन्य सहरहरू",
+    "femaleDoctors": "महिला डाक्टर",
+    "maleDoctors": "पुरुष डाक्टर",
+    "gendersHeading": "लिङ्ग अनुसार डाक्टर",
+    "genderHeading": "{prefecture} मा {doctors}",
+    "genderMeta": "जापानको {prefecture} मा {doctors} भएका क्लिनिक। ठेगाना, फोन र कर्मचारीले बोल्ने भाषाहरू।",
+    "relatedGendersHeading": "यस प्रिफेक्चरमा पनि",
+    "nearbyGenderHeading": "अन्य प्रिफेक्चरमा {doctors}"
   },
   "toast": {
     "successTitle": "सम्पन्न",

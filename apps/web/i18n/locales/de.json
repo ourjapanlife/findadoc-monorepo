@@ -875,6 +875,7 @@
     "browseAreaHeading": "Nach Region suchen",
     "browseAreaLead": "Wo die meisten unserer Einträge derzeit liegen.",
     "browseAreaAll": "Alle Regionen ansehen",
+    "popularHeading": "Beliebte Suchen",
     "howHeading": "So funktioniert es",
     "howStep1Title": "Sagen Sie uns, was Sie brauchen",
     "howStep1Body": "Wählen Sie eine Versorgungsart, eine Sprache oder eine Region. Eines davon genügt zum Start.",
@@ -1074,7 +1075,14 @@
     "relatedLanguagesHeading": "Weitere Sprachen in dieser Präfektur",
     "nearbySpecialtyHeading": "{specialty} in anderen Präfekturen",
     "nearbyLanguageHeading": "Versorgung auf {language} in anderen Präfekturen",
-    "siblingCitiesHeading": "Weitere Städte in dieser Präfektur"
+    "siblingCitiesHeading": "Weitere Städte in dieser Präfektur",
+    "femaleDoctors": "Ärztinnen",
+    "maleDoctors": "Ärzte (männlich)",
+    "gendersHeading": "Ärzte nach Geschlecht",
+    "genderHeading": "{doctors}, Präfektur {prefecture}",
+    "genderMeta": "Kliniken mit {doctors} in {prefecture}, Japan. Adresse, Telefon und Sprachen des Personals.",
+    "relatedGendersHeading": "Ebenfalls in dieser Präfektur",
+    "nearbyGenderHeading": "{doctors} in anderen Präfekturen"
   },
   "breadcrumbs": {
     "navLabel": "Brotkrumen",

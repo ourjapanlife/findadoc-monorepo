@@ -875,6 +875,7 @@
     "browseAreaHeading": "Tìm theo khu vực",
     "browseAreaLead": "Nơi có nhiều cơ sở nhất hiện nay.",
     "browseAreaAll": "Xem tất cả khu vực",
+    "popularHeading": "Tìm kiếm phổ biến",
     "howHeading": "Cách hoạt động",
     "howStep1Title": "Cho chúng tôi biết bạn cần gì",
     "howStep1Body": "Chọn loại hình chăm sóc, ngôn ngữ hoặc khu vực. Chỉ cần một trong số đó là đủ để bắt đầu.",
@@ -1074,7 +1075,14 @@
     "relatedLanguagesHeading": "Các ngôn ngữ khác trong tỉnh này",
     "nearbySpecialtyHeading": "{specialty} ở tỉnh khác",
     "nearbyLanguageHeading": "Khám chữa bằng {language} ở tỉnh khác",
-    "siblingCitiesHeading": "Các thành phố khác trong tỉnh này"
+    "siblingCitiesHeading": "Các thành phố khác trong tỉnh này",
+    "femaleDoctors": "Bác sĩ nữ",
+    "maleDoctors": "Bác sĩ nam",
+    "gendersHeading": "Bác sĩ theo giới tính",
+    "genderHeading": "{doctors} tại {prefecture}",
+    "genderMeta": "Phòng khám có {doctors} tại {prefecture}, Nhật Bản. Địa chỉ, điện thoại và ngôn ngữ của nhân viên.",
+    "relatedGendersHeading": "Cũng trong tỉnh này",
+    "nearbyGenderHeading": "{doctors} ở tỉnh khác"
   },
   "breadcrumbs": {
     "navLabel": "Đường dẫn",
