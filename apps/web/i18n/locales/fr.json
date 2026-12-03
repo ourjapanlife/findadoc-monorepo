@@ -1010,7 +1010,8 @@
     "genderMale": "Homme"
   },
   "insuranceNote": {
-    "notAccepted": "Ce cabinet n'accepte pas l'assurance maladie publique japonaise. La consultation est à vos frais.",
+    "accepted": "Accepte l'assurance maladie japonaise",
+    "selfPay": "À vos frais : pas d'assurance maladie japonaise",
     "guideLink": "Comment payer ses soins au Japon"
   },
   "hubPage": {

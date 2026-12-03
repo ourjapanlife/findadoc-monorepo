@@ -1010,7 +1010,8 @@
     "genderMale": "Männlich"
   },
   "insuranceNote": {
-    "notAccepted": "Diese Praxis akzeptiert die japanische gesetzliche Krankenversicherung nicht. Der Besuch ist Selbstzahlung.",
+    "accepted": "Akzeptiert die japanische Krankenversicherung",
+    "selfPay": "Selbstzahlung: keine japanische Krankenversicherung",
     "guideLink": "So funktioniert die Bezahlung der Behandlung in Japan"
   },
   "hubPage": {

@@ -1010,7 +1010,8 @@
     "genderMale": "Nam"
   },
   "insuranceNote": {
-    "notAccepted": "Phòng khám này không nhận bảo hiểm y tế công của Nhật. Lần khám là tự chi trả.",
+    "accepted": "Nhận bảo hiểm y tế Nhật Bản",
+    "selfPay": "Tự chi trả: không nhận bảo hiểm y tế Nhật Bản",
     "guideLink": "Cách chi trả chi phí khám chữa bệnh tại Nhật Bản"
   },
   "hubPage": {

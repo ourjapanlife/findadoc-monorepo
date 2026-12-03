@@ -1010,7 +1010,8 @@
     "genderMale": "Lalaki"
   },
   "insuranceNote": {
-    "notAccepted": "Hindi tumatanggap ang klinikang ito ng pampublikong health insurance ng Japan. Self-pay ang konsultasyon.",
+    "accepted": "Tumatanggap ng health insurance ng Japan",
+    "selfPay": "Self-pay: walang health insurance ng Japan",
     "guideLink": "Paano gumagana ang pagbabayad para sa pangangalagang medikal sa Japan"
   },
   "hubPage": {

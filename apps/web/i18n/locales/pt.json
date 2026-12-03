@@ -1010,7 +1010,8 @@
     "genderMale": "Masculino"
   },
   "insuranceNote": {
-    "notAccepted": "Esta clínica não aceita o seguro de saúde público japonês. A consulta é particular.",
+    "accepted": "Aceita o seguro de saúde japonês",
+    "selfPay": "Particular: não aceita o seguro de saúde japonês",
     "guideLink": "Como funciona o pagamento do atendimento no Japão"
   },
   "hubPage": {

@@ -1,18 +1,34 @@
 <template>
-    <p
-        v-if="value === JapaneseInsurance.NotAccepted"
-        class="m-0 flex flex-col gap-1 text-sm text-primary-text"
-        data-testid="japanese-insurance-not-accepted"
+    <div
+        v-if="label"
+        class="flex flex-wrap items-center gap-x-3 gap-y-1.5"
     >
-        <span class="font-semibold">{{ t('insuranceNote.notAccepted') }}</span>
+        <span
+            class="chip h-7 gap-1.5 px-2.5 text-xs"
+            :data-testid="testId"
+        >
+            <svg
+                class="size-3.5 shrink-0 stroke-current"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" />
+            </svg>
+            {{ label }}
+        </span>
         <NuxtLink
+            v-if="value === JapaneseInsurance.NotAccepted"
             :to="guidePath"
-            class="w-fit text-primary underline"
+            class="w-fit text-sm text-primary underline"
             data-testid="japanese-insurance-guide-link"
         >
             {{ t('insuranceNote.guideLink') }}
         </NuxtLink>
-    </p>
+    </div>
 </template>
 
 <script setup lang="ts">
@@ -23,13 +39,28 @@ import { INSURANCE_GUIDE_PATH } from '~/utils/japaneseInsurance'
 import { localizedPath } from '~/utils/localePath'
 
 /**
- * Shown only when a clinic does not take Japanese public health insurance (#18).
- * Taking it is the normal case, so a yes or an unknown shows nothing.
+ * A clinic's Japanese public health insurance answer as one neutral pill (#18). Both answers
+ * show; unknown shows nothing. Self-pay links the /insurance guide. The moderator's source note
+ * stays internal and is never shown here.
  */
-defineProps<{
+const props = defineProps<{
     value: JapaneseInsurance | null | undefined
 }>()
 
 const { t, locale } = useI18n()
 const guidePath = computed(() => localizedPath(INSURANCE_GUIDE_PATH, String(locale.value)))
+
+const label = computed(() => {
+    if (props.value === JapaneseInsurance.Accepted) {
+        return t('insuranceNote.accepted')
+    }
+    if (props.value === JapaneseInsurance.NotAccepted) {
+        return t('insuranceNote.selfPay')
+    }
+    return ''
+})
+
+const testId = computed(() => props.value === JapaneseInsurance.Accepted
+    ? 'japanese-insurance-accepted'
+    : 'japanese-insurance-not-accepted')
 </script>

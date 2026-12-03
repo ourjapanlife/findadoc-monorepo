@@ -1010,7 +1010,8 @@
     "genderMale": "男"
   },
   "insuranceNote": {
-    "notAccepted": "该诊所不接受日本公共医疗保险。就诊需自费。",
+    "accepted": "可使用日本公共医疗保险",
+    "selfPay": "仅限自费：不可使用日本公共医疗保险",
     "guideLink": "在日本就医如何付费"
   },
   "hubPage": {

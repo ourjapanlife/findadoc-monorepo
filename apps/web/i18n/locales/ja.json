@@ -1016,7 +1016,8 @@
     "genderMale": "男性"
   },
   "insuranceNote": {
-    "notAccepted": "このクリニックは公的医療保険を扱っていません。受診は自費になります。",
+    "accepted": "公的医療保険が使えます",
+    "selfPay": "自費診療のみ（公的医療保険は使えません）",
     "guideLink": "日本での医療費の支払いについて"
   },
   "hubPage": {
