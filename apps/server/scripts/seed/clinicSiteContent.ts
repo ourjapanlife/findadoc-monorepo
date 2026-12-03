@@ -48,6 +48,7 @@ export const showcaseClinicFacility: FacilitySeed = {
     updated_date: SHOWCASE_SEEDED_AT,
     firestore_id: null,
     payment_options: [],
+    japanese_insurance: null,
     city_id: null,
     // The seed row is not marked online, so it carries a fake place id (#228).
     google_place_id: 'ChIJFindadocSeedShowcase',

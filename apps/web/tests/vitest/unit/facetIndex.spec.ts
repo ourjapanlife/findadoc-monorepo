@@ -6,7 +6,7 @@ import {
     facetPathsFromFacilities,
     facetSitemapUrls
 } from '@/utils/facetIndex'
-import { Locale, Specialty } from '@findadoc/graphql'
+import { Gender, Locale, Specialty } from '@findadoc/graphql'
 
 function professional(
     id: string,
@@ -129,5 +129,47 @@ describe('buildFacetIndex', () => {
             '/tokyo/dentistry',
             '/tokyo/english-speaking'
         ])
+    })
+
+    describe('doctors by gender (#344)', () => {
+        function withGender(id: string, gender: Gender) {
+            return { ...professional(id, [Specialty.InternalMedicine], [Locale.JaJp]), gender }
+        }
+
+        it('counts only a gender on record, and needs three in one prefecture', () => {
+            const { facets, byPrefecture } = buildFacetIndex([
+                facility('f1', 'Tokyo', 'Minato', [withGender('w1', Gender.Female), withGender('w2', Gender.Female)]),
+                facility('f2', 'Tokyo', 'Shibuya', [
+                    withGender('w3', Gender.Female),
+                    withGender('m1', Gender.Male),
+                    withGender('u1', Gender.Unknown),
+                    withGender('u2', Gender.Unspecified)
+                ]),
+                facility('f3', 'Osaka', 'Kita', [withGender('m2', Gender.Male), withGender('m3', Gender.Male)])
+            ])
+
+            const genderPaths = facets.filter(facet => facet.kind === 'gender').map(facet => facet.path)
+            expect(genderPaths).to.deep.equal(['/tokyo/female-doctors'])
+            expect(byPrefecture.tokyo?.genders.map(facet => facet.professionalCount)).to.deep.equal([3])
+            expect(byPrefecture.tokyo?.genders[0]?.label).to.equal('Female doctors')
+            // Each clinic on the page carries only its doctors who match.
+            expect(byPrefecture.tokyo?.genders[0]?.facilities.map(row => row.healthcareProfessionals.length))
+                .to.deep.equal([2, 1])
+        })
+
+        it('lists female before male in a prefecture', () => {
+            const { byPrefecture } = buildFacetIndex([
+                facility('f1', 'Tokyo', 'Minato', [
+                    withGender('m1', Gender.Male),
+                    withGender('m2', Gender.Male),
+                    withGender('m3', Gender.Male),
+                    withGender('w1', Gender.Female),
+                    withGender('w2', Gender.Female),
+                    withGender('w3', Gender.Female)
+                ])
+            ])
+
+            expect(byPrefecture.tokyo?.genders.map(facet => facet.slug)).to.deep.equal(['female-doctors', 'male-doctors'])
+        })
     })
 })

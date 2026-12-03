@@ -14,7 +14,7 @@ import {
     type FacetIndexByPrefecture
 } from '@/utils/directoryLinks'
 import { buildFacetIndex } from '@/utils/facetIndex'
-import { Locale, Specialty } from '@findadoc/graphql'
+import { Gender, Locale, Specialty } from '@findadoc/graphql'
 
 function professional(
     id: string,
@@ -225,6 +225,23 @@ describe('relatedFacetLinks', () => {
                 .sort()
         )
         expect(related.nearbySame.map(link => link.path)).to.include('/osaka/english-speaking')
+    })
+
+    it('links the other gender here and the same gender elsewhere (#344)', () => {
+        const women = (prefix: string) => threeOf(prefix, [Specialty.Psychiatry], [Locale.JaJp])
+            .map(row => ({ ...row, gender: Gender.Female }))
+        const men = (prefix: string) => threeOf(prefix, [Specialty.Psychiatry], [Locale.JaJp])
+            .map(row => ({ ...row, gender: Gender.Male }))
+        const index = buildFacetIndex([
+            facility('tokyo-team', 'Tokyo', 'Minato', [...women('tw'), ...men('tm')]),
+            facility('osaka-team', 'Osaka', 'Kita', women('ow'))
+        ])
+        const tokyoWomen = index.byPrefecture.tokyo!.genders.find(facet => facet.gender === 'female')!
+
+        const related = relatedFacetLinks(tokyoWomen, index.byPrefecture)
+
+        expect(related.samePlace.map(link => link.path)).to.deep.equal(['/tokyo/male-doctors'])
+        expect(related.nearbySame.map(link => link.path)).to.deep.equal(['/osaka/female-doctors'])
     })
 
     it('caps each group at RELATED_LINK_LIMIT', () => {

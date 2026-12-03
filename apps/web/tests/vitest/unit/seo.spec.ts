@@ -102,6 +102,12 @@ describe('isNoindexRoute', () => {
         expect(isNoindexRoute('/search', { specialty: 'dentistry' })).to.equal(true)
         expect(isNoindexRoute('/search?facility=abc')).to.equal(true)
         expect(isNoindexRoute('/search?page=2')).to.equal(true)
+        // Every /search filter word, the more filters included (#336, #344).
+        for (const query of ['group=dental', 'region=kanto', 'sort=near', 'type=doctor', 'gender=female',
+                             'insurance=accepted', 'payment=cash']) {
+            expect(isNoindexRoute(`/search?${query}`), query).to.equal(true)
+        }
+        expect(isNoindexRoute('/tokyo/female-doctors')).to.equal(false)
         expect(isNoindexRoute('/search', { specialty: ['', 'dentistry'] })).to.equal(true)
         expect(isNoindexRoute('/404')).to.equal(true)
         expect(isNoindexRoute('/ja-JP/my-page')).to.equal(true)

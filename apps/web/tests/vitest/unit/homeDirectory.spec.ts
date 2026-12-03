@@ -5,6 +5,7 @@ import {
     areaPrefectureLink,
     categorySpecialtyLink,
     homeAreaPrefectures,
+    homePopularLinks,
     prefectureOptionLabel,
     SEARCHABLE_LANGUAGES,
     TOP_PREFECTURES,
@@ -133,5 +134,31 @@ describe('SEARCHABLE_LANGUAGES', () => {
         expect(SEARCHABLE_LANGUAGES.indexOf(Locale.KoKr)).to.be.lessThan(
             SEARCHABLE_LANGUAGES.indexOf(Locale.TlPh)
         )
+    })
+})
+
+describe('homePopularLinks (#344)', () => {
+    it('links only the gender pages this build generated, in area order, female first', () => {
+        const links = homePopularLinks(
+            ['/osaka/male-doctors', '/tokyo/dentistry', '/tokyo/male-doctors', '/tokyo/female-doctors'],
+            [tokyo, osaka]
+        )
+
+        expect(links.map(link => link.path)).to.deep.equal([
+            '/tokyo/female-doctors',
+            '/tokyo/male-doctors',
+            '/osaka/male-doctors'
+        ])
+    })
+
+    it('shows nothing when generate built no gender page', () => {
+        expect(homePopularLinks([], [tokyo, osaka])).to.deep.equal([])
+    })
+
+    it('offers Tokyo outside generate, where the list is unknown', () => {
+        expect(homePopularLinks(null, [osaka, tokyo]).map(link => link.path)).to.deep.equal([
+            '/tokyo/female-doctors',
+            '/tokyo/male-doctors'
+        ])
     })
 })

@@ -89,6 +89,31 @@
             </ul>
         </section>
 
+        <section
+            v-if="facets.genders.length"
+            class="flex flex-col gap-3"
+        >
+            <h2 class="text-lg font-semibold text-primary-text">
+                {{ t('hubPage.gendersHeading') }}
+            </h2>
+            <ul
+                class="m-0 flex list-none flex-wrap gap-2 p-0"
+                data-testid="hub-gender-list"
+            >
+                <li
+                    v-for="entry in facets.genders"
+                    :key="entry.path"
+                >
+                    <NuxtLink
+                        :to="entry.path"
+                        class="chip h-8 px-3 text-sm"
+                    >
+                        {{ facetLabel(entry) }}
+                    </NuxtLink>
+                </li>
+            </ul>
+        </section>
+
         <section class="flex flex-col gap-3">
             <h2 class="text-lg font-semibold text-primary-text">
                 {{ t('hubPage.facilitiesHeading') }}
@@ -144,7 +169,7 @@ if (!data.value) {
 }
 
 const prefecture = computed(() => data.value!)
-const facets = computed(() => facetData.value ?? { specialties: [], languages: [] })
+const facets = computed(() => facetData.value ?? { specialties: [], languages: [], genders: [] })
 const displayPrefecture = computed(() => hubPlaceName(
     prefecture.value.prefectureEn,
     prefecture.value.prefectureJa,

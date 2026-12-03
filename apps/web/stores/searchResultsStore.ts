@@ -3,7 +3,8 @@ import { computed, ref, watch, type Ref } from 'vue'
 import type { SearchFilters } from '~/utils/searchDirectory'
 import type { JapanRegion } from '~/utils/japanRegions'
 import type { SearchSort } from '~/utils/nearMe'
-import type { Locale, Specialty, SpecialtyCategory } from '@findadoc/graphql'
+import type { DoctorGender, InsuranceFilter, ProfessionalType } from '~/utils/searchMoreFilters'
+import type { Locale, PaymentType, Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
 /** Results shown per "load more" step. */
 export const SEARCH_RESULTS_PER_PAGE = 25
@@ -19,6 +20,11 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
     const selectedSpecialtyGroup: Ref<SpecialtyCategory | undefined> = ref()
     const selectedSpecialties: Ref<Specialty[] | undefined> = ref()
     const selectedLanguages: Ref<Locale[] | undefined> = ref()
+    // "More filters" (#336). Undefined is "Any".
+    const selectedProfessionalType: Ref<ProfessionalType | undefined> = ref()
+    const selectedGender: Ref<DoctorGender | undefined> = ref()
+    const selectedInsurance: Ref<InsuranceFilter | undefined> = ref()
+    const selectedPayments: Ref<PaymentType[] | undefined> = ref()
 
     const filters = computed<SearchFilters>(() => ({
         city: selectedCity.value,
@@ -26,7 +32,11 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         region: selectedRegion.value,
         specialtyGroup: selectedSpecialtyGroup.value,
         specialties: selectedSpecialties.value,
-        languages: selectedLanguages.value
+        languages: selectedLanguages.value,
+        professionalType: selectedProfessionalType.value,
+        gender: selectedGender.value,
+        insurance: selectedInsurance.value,
+        payments: selectedPayments.value
     }))
 
     /*
@@ -62,6 +72,15 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         selectedSpecialtyGroup.value = undefined
         selectedSpecialties.value = undefined
         selectedLanguages.value = undefined
+        clearMoreFilters()
+    }
+
+    /** Back to "Any" for type, gender, insurance, and payment. The main filters stay. */
+    function clearMoreFilters() {
+        selectedProfessionalType.value = undefined
+        selectedGender.value = undefined
+        selectedInsurance.value = undefined
+        selectedPayments.value = undefined
     }
 
     return {
@@ -71,8 +90,13 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         selectedSpecialtyGroup,
         selectedSpecialties,
         selectedLanguages,
+        selectedProfessionalType,
+        selectedGender,
+        selectedInsurance,
+        selectedPayments,
         filters,
         clearFilters,
+        clearMoreFilters,
         sort,
         currentPage,
         activeFacilityId,

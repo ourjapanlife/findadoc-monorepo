@@ -1,4 +1,5 @@
 import type { Locale, Specialty } from '@findadoc/graphql'
+import type { DoctorGender } from './searchMoreFilters'
 import { DEFAULT_LOCALE_CODE } from './localePath'
 import { languageName } from './languageName'
 
@@ -22,18 +23,25 @@ export function specialtyMessageKey(specialty: Specialty): string {
 }
 
 export type HubFacetLabelSource = {
-    kind: 'specialty' | 'language'
-    /** English facet label, as indexed today ("Dentistry", "English"). */
+    kind: 'specialty' | 'language' | 'gender'
+    /** English facet label, as indexed today ("Dentistry", "English", "Female doctors"). */
     label: string
     specialty?: Specialty
     locale?: Locale
+    gender?: DoctorGender
+}
+
+/** Message keys for "Female doctors" and "Male doctors" (#344). */
+const GENDER_FACET_MESSAGE_KEYS: Readonly<Record<DoctorGender, string>> = {
+    female: 'hubPage.femaleDoctors',
+    male: 'hubPage.maleDoctors'
 }
 
 type Translate = (key: string) => string
 
 /** The fields `hubFacetLabel` reads, copied off a facet so a chip does not carry its facilities. */
 export function hubFacetLabelSource(facet: HubFacetLabelSource): HubFacetLabelSource {
-    return { kind: facet.kind, label: facet.label, specialty: facet.specialty, locale: facet.locale }
+    return { kind: facet.kind, label: facet.label, specialty: facet.specialty, locale: facet.locale, gender: facet.gender }
 }
 
 /**
@@ -44,6 +52,9 @@ export function hubFacetLabelSource(facet: HubFacetLabelSource): HubFacetLabelSo
 export function hubFacetLabel(facet: HubFacetLabelSource, uiLocale: string, t: Translate): string {
     if (facet.kind === 'language') {
         return facet.locale ? languageName(facet.locale, uiLocale) : facet.label
+    }
+    if (facet.kind === 'gender') {
+        return facet.gender ? t(GENDER_FACET_MESSAGE_KEYS[facet.gender]) : facet.label
     }
     if (!facet.specialty || uiLocale === DEFAULT_LOCALE_CODE) {
         return facet.label

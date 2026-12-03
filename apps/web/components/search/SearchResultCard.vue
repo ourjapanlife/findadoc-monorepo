@@ -64,6 +64,15 @@
             </li>
         </ul>
 
+        <!-- With a doctor filter set, say how many of the clinic's doctors it left (#336). -->
+        <DoctorMatchMeter
+            v-if="matchCountText"
+            :text="matchCountText"
+            :matching="result.healthcareProfessionals.length"
+            :total="result.listedProfessionalCount ?? 0"
+            test-id="search-result-match-count"
+        />
+
         <p
             v-if="listsNoDoctors"
             data-testid="search-result-no-professionals"
@@ -110,6 +119,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import DoctorMatchMeter from '~/components/search/DoctorMatchMeter.vue'
 import { useI18n } from 'vue-i18n'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
 import { formatHealthcareProfessionalName } from '~/utils/nameUtils'
@@ -125,6 +135,8 @@ const props = defineProps<{
     result: FacilitySearchResult
     from: 'results' | 'hub'
     active?: boolean
+    /** True while a doctor-level filter is set, so "2 of 8 doctors match" means something. */
+    showMatchCount?: boolean
 }>()
 
 const { track } = useUmami()
@@ -197,6 +209,14 @@ const moreProfessionalsText = computed(() => t('search.moreProfessionals', { n: 
 const distanceText = computed(() => {
     const meters = props.result.distanceMeters
     return meters === undefined ? '' : t('search.distanceAway', { distance: formatDistance(meters, locale.value) })
+})
+
+const matchCountText = computed(() => {
+    const total = props.result.listedProfessionalCount ?? 0
+    const matching = props.result.healthcareProfessionals.length
+    // "1 of 1" says nothing a lone doctor's name does not.
+    if (!props.showMatchCount || total < 2 || !matching) return ''
+    return t('search.doctorsMatch', { n: matching, total }, matching)
 })
 
 const detailsRoute = computed(() => facilityPath(props.result))

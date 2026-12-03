@@ -41,7 +41,28 @@ export type FacetLinkEntry = Omit<FacetPage, 'facilities'>
 export type FacetIndexByPrefecture = Record<string, {
     specialties: readonly FacetLinkEntry[]
     languages: readonly FacetLinkEntry[]
+    /** Doctors by gender (#344). Older catalogs may not carry it. */
+    genders?: readonly FacetLinkEntry[]
 }>
+
+function facetsOfKind(
+    entry: FacetIndexByPrefecture[string] | undefined,
+    kind: FacetLinkEntry['kind']
+): readonly FacetLinkEntry[] {
+    if (kind === 'specialty') return entry?.specialties ?? []
+    if (kind === 'language') return entry?.languages ?? []
+    return entry?.genders ?? []
+}
+
+/** The same specialty, language, or gender as `current`, wherever it is. */
+function isSameFacet(
+    facet: FacetLinkEntry,
+    current: Pick<FacetPage, 'kind' | 'specialty' | 'locale' | 'gender'>
+): boolean {
+    if (current.kind === 'specialty') return facet.specialty === current.specialty
+    if (current.kind === 'language') return facet.locale === current.locale
+    return facet.gender === current.gender
+}
 
 export type ProfessionalFacetLink = {
     path: string
@@ -161,14 +182,11 @@ export function facilityHubPaths(
  * no adjacency graph.
  */
 export function relatedFacetLinks(
-    current: Pick<FacetPage, 'kind' | 'path' | 'prefectureSlug' | 'specialty' | 'locale'>,
+    current: Pick<FacetPage, 'kind' | 'path' | 'prefectureSlug' | 'specialty' | 'locale' | 'gender'>,
     byPrefecture: FacetIndexByPrefecture,
     limit = RELATED_LINK_LIMIT
 ): { samePlace: RelatedFacetLink[], nearbySame: RelatedFacetLink[] } {
-    const bucket = byPrefecture[current.prefectureSlug]
-    const sameKindHere = current.kind === 'specialty'
-        ? (bucket?.specialties ?? [])
-        : (bucket?.languages ?? [])
+    const sameKindHere = facetsOfKind(byPrefecture[current.prefectureSlug], current.kind)
 
     const samePlace = sameKindHere
         .filter(facet => facet.path !== current.path)
@@ -187,10 +205,7 @@ export function relatedFacetLinks(
         if (prefectureSlug === current.prefectureSlug) {
             continue
         }
-        const list = current.kind === 'specialty' ? entry.specialties : entry.languages
-        const match = current.kind === 'specialty'
-            ? list.find(facet => facet.specialty === current.specialty)
-            : list.find(facet => facet.locale === current.locale)
+        const match = facetsOfKind(entry, current.kind).find(facet => isSameFacet(facet, current))
         if (match) {
             nearby.push(match)
         }

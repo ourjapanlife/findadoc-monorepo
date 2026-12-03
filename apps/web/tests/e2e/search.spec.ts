@@ -155,6 +155,12 @@ async function locationRequests(page: Page): Promise<number> {
     return page.evaluate(() => (window as unknown as { findadocLocationRequests: number }).findadocLocationRequests)
 }
 
+/** Every filter is in one sheet, closed on arrival (#336). */
+async function openFilters(page: Page) {
+    await page.getByTestId('search-filters-toggle').click()
+    await expect(page.getByTestId('search-filters')).toBeVisible()
+}
+
 function cardNames(page: Page) {
     return page.getByTestId('search-result-card').locator('h3')
 }
@@ -324,36 +330,98 @@ test.describe('Search page', () => {
             await expect(page.getByRole('link', { name: 'Tokyo Family Clinic' })).toBeVisible()
         })
 
-        test('collapses the filters to a one-line summary and opens them again', async ({ page }) => {
+        test('shows the active filters as chips while the sheet is closed, and in the sheet while open', async ({ page }) => {
             await page.goto('/search?specialty=dentistry&language=en&prefecture=tokyo')
 
             const toggle = page.getByTestId('search-filters-toggle')
             const filters = page.getByTestId('search-filters')
-            const summary = page.getByTestId('search-filter-summary')
-            await expect(filters).toBeVisible()
-            await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-            await expect(summary).toBeHidden()
-
-            await toggle.click()
-
+            const chips = page.getByTestId('search-filter-summary').getByRole('listitem')
             await expect(filters).toBeHidden()
             await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-            await expect(summary).toHaveText(`${enUS.specialties.dentistry} · English · Tokyo`)
+            await expect(chips).toHaveText([enUS.specialties.dentistry, 'English', 'Tokyo'])
             await expect(page.getByTestId('search-result-card')).toHaveCount(1)
 
             await toggle.click()
 
             await expect(filters).toBeVisible()
-            await expect(summary).toBeHidden()
+            await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+            // The open sheet shows every filter, so the chips step aside to leave it room.
+            await expect(page.getByTestId('search-filter-summary')).toBeHidden()
+            await expect(page.getByTestId('search-language')).toHaveValue('en_US')
+
+            await toggle.click()
+
+            await expect(filters).toBeHidden()
+            await expect(chips).toHaveText([enUS.specialties.dentistry, 'English', 'Tokyo'])
+        })
+
+        test('keeps a chip for a linked city with no prefecture (#336)', async ({ page }) => {
+            await page.goto('/search?city=minato')
+
+            await expect(page.getByTestId('search-filters-toggle')).toContainText('1')
+            await expect(page.getByTestId('search-filter-chip-city')).toBeVisible()
+            await page.getByTestId('search-filter-chip-city').getByRole('button').click()
+
+            await expect(page).not.toHaveURL(/city=/)
+        })
+
+        test('removes one filter from its chip (#336)', async ({ page }) => {
+            await page.goto('/search?language=en&prefecture=tokyo&gender=female')
+
+            await expect(page.getByTestId('search-filters-toggle')).toContainText('3')
+            await page.getByTestId('search-filter-chip-gender').getByRole('button').click()
+
+            await expect(page).not.toHaveURL(/gender=/)
+            await expect(page.getByTestId('search-filter-summary').getByRole('listitem')).toHaveText(['English', 'Tokyo'])
+        })
+
+        test('opens every filter at Any and writes a pick to the link (#336)', async ({ page }) => {
+            await page.goto('/search')
+
+            await openFilters(page)
+            const panel = page.getByTestId('search-more-filters')
+            await expect(panel).toBeVisible()
+            for (const group of ['type', 'gender', 'insurance']) {
+                await expect(panel.getByTestId(`search-filter-${group}-any`).locator('input')).toBeChecked()
+            }
+
+            await panel.getByTestId('search-filter-type-dentist').click()
+            await panel.getByTestId('search-filter-payment-CASH').click()
+
+            await expect(page).toHaveURL(/type=dentist/)
+            await expect(page).toHaveURL(/payment=cash/)
+            await expect(page.getByTestId('search-filters-toggle')).toContainText('2')
+        })
+
+        test('opens the filters as a sheet over the results and closes it every way (#336)', async ({ page }) => {
+            await page.goto('/search')
+            const bar = page.getByTestId('search-filter-bar')
+            const filters = page.getByTestId('search-filters')
+            await expect(bar).toHaveCSS('position', 'sticky')
+
+            await openFilters(page)
+            await expect(bar).toHaveCSS('position', 'sticky')
+            await expect(page.getByTestId('search-filters-done')).toBeInViewport()
+            await page.keyboard.press('Escape')
+            await expect(filters).toBeHidden()
+            await expect(page.getByTestId('search-filters-toggle')).toBeFocused()
+
+            await openFilters(page)
+            await page.getByTestId('search-filters-done').click()
+            await expect(filters).toBeHidden()
+
+            await openFilters(page)
+            // The scrim's top is under the sticky nav, so tap it in the bottom corner, beside the sheet.
+            const viewport = page.viewportSize()
+            await page.getByTestId('search-filters-scrim').click({ position: { x: 10, y: (viewport?.height ?? 600) - 10 } })
+            await expect(filters).toBeHidden()
         })
 
         test('names the region in the summary when no prefecture is picked', async ({ page }) => {
             await page.goto('/search?language=en&region=kanto')
 
-            await expect(page.getByTestId('search-filters-toggle')).toHaveAttribute('aria-expanded', 'true')
-            await page.getByTestId('search-filters-toggle').click()
-
-            await expect(page.getByTestId('search-filter-summary')).toHaveText(`English · ${enUS.regions.kanto}`)
+            await expect(page.getByTestId('search-filter-summary').getByRole('listitem'))
+                .toHaveText(['English', enUS.regions.kanto])
         })
 
         test('offers the prefectures and specialties the directory has (#21)', async ({ page }) => {
@@ -376,6 +444,7 @@ test.describe('Search page', () => {
                 })
             })
             await page.goto('/search')
+            await openFilters(page)
 
             await expect(page.getByTestId('search-area').locator('option[value="hiroshima"]'))
                 .toHaveText('Hiroshima (24)')
@@ -391,6 +460,7 @@ test.describe('Search page', () => {
 
         test('searches a whole region, then narrows to a prefecture inside it', async ({ page }) => {
             await page.goto('/search')
+            await openFilters(page)
             await page.getByTestId('search-region').selectOption('KANTO')
 
             await expect(page).toHaveURL(/region=kanto/)
@@ -416,6 +486,7 @@ test.describe('Search page', () => {
 
         test('updates the URL and the results as soon as a filter changes', async ({ page }) => {
             await page.goto('/search')
+            await openFilters(page)
             await page.getByTestId('search-specialty-group').selectOption('DERMATOLOGY')
             await page.getByTestId('search-specialty').selectOption('DERMATOLOGY')
 
@@ -440,6 +511,7 @@ test.describe('Search page', () => {
 
         test('browser back restores the previous filter state', async ({ page }) => {
             await page.goto('/search')
+            await openFilters(page)
             await page.getByTestId('search-specialty-group').selectOption('DENTAL')
             await page.getByTestId('search-specialty').selectOption('DENTISTRY')
             await expect(page).toHaveURL(/specialty=dentistry/)
@@ -642,7 +714,24 @@ test.describe('Search page', () => {
             await page.goto('/search?language=en&prefecture=tokyo')
 
             await expect(page.getByTestId('search-filters')).toBeHidden()
-            await expect(page.getByTestId('search-filter-summary')).toHaveText('English · Tokyo')
+            await expect(page.getByTestId('search-filter-summary').getByRole('listitem')).toHaveText(['English', 'Tokyo'])
+        })
+
+        test('keeps the sheet roomy and its footer on screen on a small phone (#336)', async ({ page }) => {
+            await page.goto('/search?language=en&prefecture=tokyo&gender=female&insurance=accepted')
+            await expect(page.getByTestId('search-filter-summary')).toBeVisible()
+            await page.mouse.wheel(0, 400)
+
+            await openFilters(page)
+
+            // The chips step aside, since the sheet shows every filter, and the footer stays in reach.
+            await expect(page.getByTestId('search-filter-summary')).toBeHidden()
+            await expect(page.getByTestId('search-filters-done')).toBeInViewport({ ratio: 1 })
+            const body = await page.getByTestId('search-filters-body').boundingBox()
+            expect(body?.height ?? 0).toBeGreaterThan(240)
+
+            await page.getByTestId('search-filters-done').click()
+            await expect(page.getByTestId('search-filter-summary')).toBeVisible()
         })
 
         test('clinic page links are real hrefs in portrait too', async ({ page }) => {
