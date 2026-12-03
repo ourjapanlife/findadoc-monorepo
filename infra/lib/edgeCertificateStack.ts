@@ -9,6 +9,9 @@ export interface EdgeCertificateStackProps extends StackProps {
     // The first name is the certificate's subject. The rest are alternative names.
     apiDomainNames: string[]
     mcpDomainNames: string[]
+    // The static site (#253) and its pull request previews (*.preview.findadoc.jp).
+    webDomainNames: string[]
+    webPreviewDomainNames: string[]
 }
 
 // CloudFront only accepts certificates from us-east-1, so this one stack lives there.
@@ -17,6 +20,8 @@ export interface EdgeCertificateStackProps extends StackProps {
 export class EdgeCertificateStack extends Stack {
     readonly apiCertificate: Certificate
     readonly mcpCertificate: Certificate
+    readonly webCertificate: Certificate
+    readonly webPreviewCertificate: Certificate
 
     constructor(scope: Construct, id: string, props: EdgeCertificateStackProps) {
         super(scope, id, props)
@@ -34,5 +39,7 @@ export class EdgeCertificateStack extends Stack {
 
         this.apiCertificate = certificate('ApiCertificate', props.apiDomainNames)
         this.mcpCertificate = certificate('McpCertificate', props.mcpDomainNames)
+        this.webCertificate = certificate('WebCertificate', props.webDomainNames)
+        this.webPreviewCertificate = certificate('WebPreviewCertificate', props.webPreviewDomainNames)
     }
 }

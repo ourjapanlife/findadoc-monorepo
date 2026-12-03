@@ -37,7 +37,8 @@
 | [Vitest](https://vitest.dev/) | ユニットテスト |
 | [Playwright](https://playwright.dev/) | E2Eテスト |
 | [Storybook](https://storybook.js.org/) | コンポーネント開発とドキュメント |
-| [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html) | ホスティング |
+| [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html) | ホスティング（S3 と CloudFront への移行まで） |
+| [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) と [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html) | 各Webアプリとそのプレビューのホスティング（#253） |
 
 ## API（`apps/server`）
 

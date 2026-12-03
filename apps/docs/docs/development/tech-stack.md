@@ -37,7 +37,8 @@ One `renovate.json` at the repository root covers the workspace. Renovate opens 
 | [Vitest](https://vitest.dev/) | Unit testing |
 | [Playwright](https://playwright.dev/) | End-to-end testing |
 | [Storybook](https://storybook.js.org/) | Component development and documentation |
-| [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html) | Hosting |
+| [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html) | Hosting, until the move to S3 and CloudFront |
+| [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) and [CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html) | Hosting for each web app and its previews (#253) |
 
 ## API (`apps/server`)
 

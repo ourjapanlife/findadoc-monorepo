@@ -15,6 +15,7 @@ on:
       - .nvmrc
       - .github/workflows/web.yml
       - .github/scripts/amplify-hosting.sh
+      - .github/scripts/static-site.sh
       - .github/scripts/run-lighthouse.sh
       - .github/scripts/preview-comment.mjs
   pull_request:
@@ -28,6 +29,7 @@ on:
       - .nvmrc
       - .github/workflows/web.yml
       - .github/scripts/amplify-hosting.sh
+      - .github/scripts/static-site.sh
       - .github/scripts/run-lighthouse.sh
       - .github/scripts/preview-comment.mjs
 
@@ -197,14 +199,20 @@ jobs:
             echo "::warning::No search snapshot was written. /search will wait for the API."
           fi
 
-      - name: Configure AWS credentials
+      # WEB_HOSTING (a repository variable) moves publishing to S3 and CloudFront (#253). Until it is
+      # `cloudfront`, everything publishes to Amplify as before. With it, main publishes to both: the
+      # wildcard *.findadoc.jp (clinic hostnames) stays on the Amplify build until the clinic sites app
+      # exists. A pull request publishes to pr-<number>-web.preview.findadoc.jp instead of Amplify.
+      - name: Configure AWS credentials for Amplify
+        if: github.event_name != 'pull_request' || vars.WEB_HOSTING != 'cloudfront'
         uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ github.event_name == 'pull_request' && 'arn:aws:iam::677501681118:role/findadoc-github-web-preview' || 'arn:aws:iam::677501681118:role/findadoc-github-web-deploy' }}
           aws-region: ap-northeast-1
 
       - name: Publish to Amplify
-        id: publish
+        id: amplify
+        if: github.event_name != 'pull_request' || vars.WEB_HOSTING != 'cloudfront'
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
@@ -213,6 +221,33 @@ jobs:
           else
             bash .github/scripts/amplify-hosting.sh deploy main
           fi
+
+      # The roles are created by the FindadocWebSite and FindadocWebPreview stacks in infra/.
+      - name: Configure AWS credentials for CloudFront
+        if: vars.WEB_HOSTING == 'cloudfront'
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ github.event_name == 'pull_request' && 'arn:aws:iam::677501681118:role/findadoc-github-web-site-preview' || 'arn:aws:iam::677501681118:role/findadoc-github-web-site-deploy' }}
+          aws-region: ap-northeast-1
+
+      - name: Publish to CloudFront
+        id: cloudfront
+        if: vars.WEB_HOSTING == 'cloudfront'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            bash .github/scripts/static-site.sh deploy web-preview "pr-${PR_NUMBER}-web"
+          else
+            bash .github/scripts/static-site.sh deploy web
+          fi
+
+      - name: Preview URL
+        id: publish
+        if: github.event_name == 'pull_request'
+        env:
+          URL: ${{ steps.cloudfront.outputs.url || steps.amplify.outputs.url }}
+        run: echo "url=${URL}" >> "$GITHUB_OUTPUT"
 
       - name: Measure the preview
         if: github.event_name == 'pull_request'

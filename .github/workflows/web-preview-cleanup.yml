@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   cleanup:
-    name: Delete preview branch
+    name: Delete preview
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -30,3 +30,18 @@ jobs:
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: bash .github/scripts/amplify-hosting.sh delete "pr-${PR_NUMBER}"
+
+      # Previews on CloudFront (#253): pr-<number>-web.preview.findadoc.jp. Files left behind
+      # expire after 30 days anyway.
+      - name: Configure AWS credentials for CloudFront
+        if: vars.WEB_HOSTING == 'cloudfront'
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::677501681118:role/findadoc-github-web-site-preview
+          aws-region: ap-northeast-1
+
+      - name: Delete CloudFront preview
+        if: vars.WEB_HOSTING == 'cloudfront'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bash .github/scripts/static-site.sh delete web-preview "pr-${PR_NUMBER}-web"

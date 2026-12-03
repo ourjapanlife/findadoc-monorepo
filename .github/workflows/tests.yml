@@ -33,7 +33,7 @@ jobs:
         run: node --test .github/scripts/preview-comment.test.mjs
 
       - name: Unit tests
-        run: pnpm exec turbo test $AFFECTED --filter=@findadoc/web --filter=@findadoc/mcp --filter=@findadoc/utils
+        run: pnpm exec turbo test $AFFECTED --filter=@findadoc/web --filter=@findadoc/mcp --filter=@findadoc/utils --filter=@findadoc/infra
 
       # Coverage comments only for a package whose own files changed. A package that ran
       # only because a dependency changed keeps its threshold gate but gets no comment.

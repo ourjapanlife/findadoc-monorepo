@@ -29,15 +29,19 @@ function packageScripts() {
     const scriptsByPackage = new Map()
     const root = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
     scriptsByPackage.set('root', new Set(Object.keys(root.scripts ?? {})))
-    for (const group of ['apps', 'packages']) {
-        for (const name of fs.readdirSync(path.join(repoRoot, group))) {
-            const manifestPath = path.join(repoRoot, group, name, 'package.json')
-            if (!fs.existsSync(manifestPath)) {
-                continue
-            }
-            const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
-            scriptsByPackage.set(manifest.name, new Set(Object.keys(manifest.scripts ?? {})))
+    // The workspace in pnpm-workspace.yaml: apps/*, packages/*, and infra.
+    const packageDirs = [
+        ...['apps', 'packages'].flatMap(group =>
+            fs.readdirSync(path.join(repoRoot, group)).map(name => path.join(repoRoot, group, name))),
+        path.join(repoRoot, 'infra')
+    ]
+    for (const dir of packageDirs) {
+        const manifestPath = path.join(dir, 'package.json')
+        if (!fs.existsSync(manifestPath)) {
+            continue
         }
+        const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+        scriptsByPackage.set(manifest.name, new Set(Object.keys(manifest.scripts ?? {})))
     }
     return { scriptsByPackage, packageManager: root.packageManager }
 }

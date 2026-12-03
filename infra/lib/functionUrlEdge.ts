@@ -18,11 +18,11 @@ import {
 } from 'aws-cdk-lib/aws-cloudfront'
 import { FunctionUrlOrigin } from 'aws-cdk-lib/aws-cloudfront-origins'
 import { FunctionUrlAuthType, type IFunction, type FunctionUrl } from 'aws-cdk-lib/aws-lambda'
-import { ARecord, AaaaRecord, HostedZone, RecordTarget } from 'aws-cdk-lib/aws-route53'
-import { CloudFrontTarget } from 'aws-cdk-lib/aws-route53-targets'
+import { HostedZone } from 'aws-cdk-lib/aws-route53'
 import type { Construct } from 'constructs'
 import { Duration } from 'aws-cdk-lib'
 import type { HostnameState } from './environment.js'
+import { addHostnameRecords, distributionAliases } from './hostnameRecords.js'
 
 export interface FunctionUrlEdgeProps {
     fn: IFunction & { addFunctionUrl: (options: { authType: FunctionUrlAuthType }) => FunctionUrl }
@@ -127,10 +127,7 @@ export function addFunctionUrlEdge(scope: Construct, props: FunctionUrlEdgeProps
         ].join('\n')),
     })
 
-    const hostnames = Object.entries(props.hostnames)
-    const aliases = hostnames
-        .filter(([, state]) => state === 'live' || state === 'alias')
-        .map(([name]) => name)
+    const aliases = distributionAliases(props.hostnames)
 
     if (props.cachePublicReads && !props.ids.cachePolicy) {
         throw new Error(`${props.label}: cachePublicReads needs ids.cachePolicy`)
@@ -165,19 +162,7 @@ export function addFunctionUrlEdge(scope: Construct, props: FunctionUrlEdgeProps
         hostedZoneId: props.hostedZoneId,
         zoneName: props.zoneName,
     })
-    const target = RecordTarget.fromAlias(new CloudFrontTarget(distribution))
-
-    for (const [name, state] of hostnames) {
-        if (state === 'alias') {
-            continue
-        }
-
-        const recordName = name.replace(`.${props.zoneName}`, '')
-        const id = `Record${recordName.split(/[^a-z0-9]/).map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('')}`
-
-        new ARecord(scope, `${id}A`, { zone, recordName, target })
-        new AaaaRecord(scope, `${id}Aaaa`, { zone, recordName, target })
-    }
+    addHostnameRecords(scope, zone, props.hostnames, distribution)
 
     return { distribution, functionUrl }
 }

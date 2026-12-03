@@ -8,7 +8,8 @@
         "synth": "cdk synth",
         "diff": "cdk diff",
         "deploy": "cdk deploy",
-        "typecheck": "tsc -p tsconfig.json --noEmit"
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "test": "vitest run"
     },
     "dependencies": {
         "aws-cdk-lib": "^2.274.0",
@@ -20,6 +21,7 @@
         "aws-cdk": "2.1146.1",
         "esbuild": "0.25.11",
         "tsx": "^4.23.15",
-        "typescript": "catalog:"
+        "typescript": "catalog:",
+        "vitest": "^4.1.11"
     }
 }

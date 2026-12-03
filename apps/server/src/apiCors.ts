@@ -1,6 +1,11 @@
 // Amplify gives each branch https://<branch>.<app-id>.amplifyapp.com.
-// Production publishes `main`. A pull request publishes `pr-<number>`.
+// Production publishes `main`. A pull request publishes `pr-<number>`. Both go once the site
+// and its previews are on CloudFront and Amplify is removed (#253).
 const AMPLIFY_BRANCH = /^https:\/\/(?:main|pr-\d+)\.d[a-z0-9]+\.amplifyapp\.com$/
+
+// A pull request preview on CloudFront: one distribution per app, one label per pull request (#253),
+// such as https://pr-123-web.preview.findadoc.jp.
+const PREVIEW_SITE = /^https:\/\/pr-\d+-[a-z]+\.preview\.findadoc\.jp$/
 
 // The Route 53 zone is ours. Apex, www, api, docs, mcp, and every clinic
 // hostname (`{slug}.findadoc.jp`) share this pattern. One extra label only.
@@ -23,7 +28,7 @@ export function isAllowedApiOrigin(
         return true
     }
 
-    if (AMPLIFY_BRANCH.test(origin) || FINDADOC_HOST.test(origin)) {
+    if (AMPLIFY_BRANCH.test(origin) || PREVIEW_SITE.test(origin) || FINDADOC_HOST.test(origin)) {
         return true
     }
 

@@ -52,6 +52,31 @@ export const MCP_HOSTNAMES: Record<string, HostnameState> = {
     [MCP_STAGING_DOMAIN]: 'live',
     [MCP_DOMAIN]: 'live',
 }
+
+// The static site on S3 and CloudFront (#253) is checked on www-staging before www and the apex
+// move from Amplify. The wildcard *.findadoc.jp (clinic hostnames) stays on Amplify until the
+// clinic sites app exists. See "Static sites" in the README for the order of the switch.
+export const WEB_STAGING_DOMAIN = 'www-staging.findadoc.jp'
+export const WEB_DOMAIN = 'www.findadoc.jp'
+
+// Names on the certificate. Being on it changes no traffic; WEB_HOSTNAMES does.
+export const WEB_CERTIFICATE_NAMES = [WEB_STAGING_DOMAIN, WEB_DOMAIN, FINDADOC_DOMAIN]
+
+export const WEB_HOSTNAMES: Record<string, HostnameState> = {
+    [WEB_STAGING_DOMAIN]: 'dns',
+}
+
+// One preview distribution for the site: pr-<number>-web.preview.findadoc.jp. A later app adds its
+// own preview stack under the same wildcard, with its own label (pr-<number>-book).
+export const WEB_PREVIEW_DOMAIN = 'preview.findadoc.jp'
+export const WEB_PREVIEW_HOSTNAMES: Record<string, HostnameState> = {
+    [`*.${WEB_PREVIEW_DOMAIN}`]: 'dns',
+}
+
+// The Umami proxy paths the page loads (apps/web/utils/nuxt/umamiProxy.ts), same upstreams as Amplify.
+export const UMAMI_SCRIPT_URL = 'https://cloud.umami.is/script.js'
+export const UMAMI_COLLECT_URL = 'https://gateway.umami.is/api/send'
+
 // The MCP tools read the live directory. After the cutover this is the AWS API.
 export const MCP_GRAPHQL_ENDPOINT = 'https://api.findadoc.jp'
 
@@ -72,6 +97,10 @@ export const GITHUB_DEPLOY_ROLE_NAME = 'findadoc-github-cdk-deploy'
 // .github/workflows/web.yml assumes these roles by name.
 export const GITHUB_WEB_DEPLOY_ROLE_NAME = 'findadoc-github-web-deploy'
 export const GITHUB_WEB_PREVIEW_ROLE_NAME = 'findadoc-github-web-preview'
+
+// .github/workflows/web.yml assumes these for the S3 and CloudFront site (#253).
+export const GITHUB_WEB_SITE_DEPLOY_ROLE_NAME = 'findadoc-github-web-site-deploy'
+export const GITHUB_WEB_SITE_PREVIEW_ROLE_NAME = 'findadoc-github-web-site-preview'
 
 // The API connects to RDS as this login role with an IAM auth token, never a password.
 // The migration that creates it runs only on RDS, where the rds_iam role exists.

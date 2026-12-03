@@ -16,7 +16,9 @@ AWS CDK app for the Find a Doc AWS account.
 | `FindadocNetwork` | VPC with two private dual-stack subnets (`ap-northeast-1a`, `ap-northeast-1c`). No NAT gateway. IPv6 traffic leaves through an egress-only internet gateway. An S3 gateway endpoint reaches the uploads bucket. |
 | `FindadocDatabase` | RDS PostgreSQL 17 for the API, plus the `DatabaseClients` security group that may connect to it and a monthly AWS Backup plan. |
 | `FindadocAlerts` | SNS topic `findadoc-alarms`, the AWS Chatbot link that posts it to `#alerts` in Slack, and the database alarms. Also SNS topic `findadoc-submissions`, which Chatbot posts to the moderators' submissions channel. |
-| `FindadocEdgeCertificates` | **us-east-1.** The ACM certificates for `api-staging`/`api.findadoc.jp` and `mcp-staging`/`mcp.findadoc.jp`. CloudFront only accepts certificates from us-east-1. |
+| `FindadocEdgeCertificates` | **us-east-1.** The ACM certificates for `api-staging`/`api.findadoc.jp`, `mcp-staging`/`mcp.findadoc.jp`, the site (`www-staging`, `www`, and the apex), and `*.preview.findadoc.jp`. CloudFront only accepts certificates from us-east-1. |
+| `FindadocWebSite` | The site on S3 and CloudFront (`lib/staticSiteStack.ts`), next to Amplify until `www` and the apex switch. See [Static sites](#static-sites). |
+| `FindadocWebPreview` | Pull request previews of the site at `pr-<number>-web.preview.findadoc.jp`, one distribution for every pull request. |
 | `FindadocApiSecrets` | The `findadoc/api` secret: `GOOGLE_API_KEY`, `SENTRY_DSN`, and a generated `EDGE_SHARED_SECRET`. |
 | `FindadocEmail` | Verifies `findadoc.jp` in Amazon SES, writes the DKIM and MAIL FROM records, and lets the API Lambda send from `noreply@findadoc.jp`. |
 | `FindadocApi` | The API Lambda (`findadoc-api`) and its Function URL, the CloudFront distribution and DNS for `api-staging.findadoc.jp`, the migration Lambda that runs on every deploy, the daily booking upload purge (`findadoc-booking-purge`), API alarms, and saved log queries. |
@@ -46,6 +48,7 @@ Prices are Tokyo on-demand list prices. Nothing in these stacks bills by the hou
 | `findadoc-db-jump` t4g.nano while running (stops itself 20 minutes after the last connection) | about $0.005 an hour |
 | EC2 Instance Connect Endpoint | $0 |
 | CloudFront distribution and the viewer-IP CloudFront Function | $0 inside the free 1 TB, 10M requests and 2M function invocations |
+| Site and preview buckets, distributions, and routing functions | Cents: S3 holds a few hundred MB, and CloudFront shares the free tier above. Invalidating `/*` once a deploy stays inside the free 1,000 paths a month |
 | ACM certificate, Route 53 alias records | $0 |
 | Secrets Manager secret `findadoc/api` | $0.40 |
 | SES domain, configuration set, and DNS records | $0 while nothing sends, then $0.10 per 1,000 emails |
@@ -147,11 +150,41 @@ The site is hosted on Amplify. `FindadocWeb` associates `findadoc.jp` and `*.fin
 
 ## Previews
 
+Previews move to CloudFront when `WEB_HOSTING` is `cloudfront`. See [Static sites](#static-sites). Until then:
+
 A pull request that changes the site publishes an Amplify branch named `pr-<number>`. The URL is `https://pr-<number>.<default-domain>`, on `amplifyapp.com`. It is not a `findadoc.jp` name: `*.findadoc.jp` serves the production branch, and a preview hostname there would be the live site. The API allows that preview origin, and `https://main.<app-id>.amplifyapp.com`, so the page can read `https://api.findadoc.jp`.
 
 The preview role can publish and delete only `pr-*` branches. Closing the pull request deletes that branch. Deploy `FindadocWeb` once so `findadoc-github-web-preview` exists; until then the Web workflow cannot assume it.
 
 The pull request comment is replaced on each publish. It shows the preview URL, then mobile Lighthouse scores for the homepage: performance, accessibility, best practices, and SEO. Under those it shows first contentful paint, largest contentful paint, total blocking time, cumulative layout shift, and speed index, each beside the same run of `https://www.findadoc.jp`. A lower timing is the faster one. The three largest savings opportunities are listed, and the HTML reports are attached to the workflow run.
+
+## Static sites
+
+Amplify cannot give each app its own distribution or hold many clinic domains, so the web apps move to S3 and CloudFront (#253). `StaticSiteStack` (`lib/staticSiteStack.ts`) is one site. Every later app (book, clinic sites, app, admin) is another instance of it.
+
+- A private bucket that only CloudFront reads, through origin access control. CloudFront may also list it, so a missing file is a 404 and not a 403.
+- A CloudFront Function picks the file for each path, as Amplify's custom rules do (`lib/webRouting.ts`). `/` is `index.html`, `/about` is `about.html`, the client-only pages (`/search`, `/book/*`, `/clinic-dashboard/*`, and the rest in `apps/web/public/_redirects`) are `/200.html`, and clinic and doctor URLs in locales that do not generate them are `/200.html` too. A trailing slash redirects to the slashless URL. Anything else that is missing is `/404.html` with status 404. `infra/__tests__/webRouting.test.ts` runs the function against every app-shell rule in `_redirects`.
+- `/stats.js` and `/api/send` go to Umami as their own behaviors. Umami gets the user agent, the content type, and the viewer address in `X-Forwarded-For`. No cookies.
+- `/_nuxt/*` is cached for a year (`immutable`). Every other file is uploaded with `max-age=0, s-maxage=31536000`: browsers ask each time, and CloudFront keeps the file until the deploy invalidates `/*`.
+- HSTS (two years, subdomains), `nosniff`, `strict-origin-when-cross-origin`, same-origin framing, and a `Permissions-Policy` that keeps geolocation for Near me. Previews also send `X-Robots-Tag: noindex`.
+- The deploy role can sync only that bucket, invalidate only that distribution, and read the site's SSM parameters (`/findadoc/static-sites/<name>/`). The preview role is limited to `pr-*` keys.
+
+`.github/scripts/static-site.sh` publishes a build: new hashed files, then every other file (deleting pages the build no longer has), then the invalidation, then the old hashed files. A tab still open on the old build that asks for a deleted chunk gets a 404, and Nuxt reloads the page.
+
+### Previews
+
+Each app gets one preview distribution, not one per pull request. `pr-<number>-<app>.preview.findadoc.jp` (`pr-123-web`) is served from the `pr-123-web/` prefix of that app's preview bucket. A hostname that does not match is a 404. Closing the pull request deletes the prefix, and anything left behind expires after 30 days. The API allows `https://pr-<number>-<app>.preview.findadoc.jp` (`apps/server/src/apiCors.ts`). A preview has no `404.html` at the bucket root, so its misses show S3's plain 404. A preview on CloudFront runs the same routing function as production, which Amplify previews cannot.
+
+### Switching
+
+The publish is behind the `WEB_HOSTING` repository variable. Until it is `cloudfront`, the Web workflow publishes to Amplify as before. Then `main` publishes to both, because the wildcard `*.findadoc.jp` (clinic hostnames) stays on the Amplify build until the clinic sites app exists, and pull requests publish to the preview distribution instead of Amplify.
+
+1. Merge the stacks with `www-staging.findadoc.jp` and `*.preview.findadoc.jp` at `dns` in `lib/environment.ts`. Those names move off the Amplify wildcard, which served the live site on them. Nothing else changes.
+2. Change both to `live`, and merge.
+3. Add `https://www-staging.findadoc.jp` and `https://*.preview.findadoc.jp` to the Auth0 application's allowed callback, logout, and web origin URLs. Then set `WEB_HOSTING` to `cloudfront` and run the Web workflow on `main`.
+4. Check `https://www-staging.findadoc.jp`: the homepage, an English and a Japanese clinic page, a Chinese clinic page (rendered in the browser), `/search`, `/book/<id>`, `/clinic-dashboard`, an unknown path (404), `/about/` (redirect), sign-in, `/stats.js`, a POST to `/api/send`, the response headers, and Lighthouse against `www`.
+5. Move `www` and then the apex in their own pull request. `www` has an alias record that predates CDK, and the apex is held by `FindadocWeb`'s domain association, so both are still served by Amplify's distribution, and CloudFront refuses a name that another distribution serves. Plan that move with AWS's procedure for moving an alternate domain name between distributions, and keep the Amplify site until the switch is checked.
+6. Amplify stays for the wildcard. When the clinic sites app has its own `StaticSiteStack`, remove `FindadocWeb`, the Amplify steps in the Web workflows, `amplify-hosting.sh`, and `AMPLIFY_BRANCH` in `apps/server/src/apiCors.ts`.
 
 ## Context lookups
 
@@ -237,13 +270,13 @@ Saved Logs Insights queries for `/aws/lambda/findadoc-api`: `findadoc/api/slow-o
 - The `findadoc-booking-purge` role may `s3:DeleteObject` on `uploads/booking/*` only. It cannot read a file.
 - `STORAGE_BACKEND=s3`, `S3_BUCKET`, and `S3_REGION` are set on `findadoc-api` and `findadoc-booking-purge` so clinic booking can store insurance uploads under `uploads/booking/*`. Local development leaves the variables unset and uses the API’s `/dev-uploads/*` path instead.
 - An incomplete multipart upload is aborted after 7 days.
-- CORS allows `PUT` and `GET` from the site, clinic hostnames, Amplify previews, and localhost. The signature is what authorizes the call.
+- CORS allows `PUT` and `GET` from the site, clinic hostnames, previews (Amplify and `*.preview.findadoc.jp`), and localhost. The signature is what authorizes the call.
 
 The API reaches S3 through the gateway endpoint on `FindadocNetwork`, so a later feature can read and write without a NAT gateway. Signing a URL does not call S3.
 
 ## Hostnames on CloudFront
 
-Every `*.findadoc.jp` name without its own Route 53 record resolves to the Amplify wildcard (`FindadocWeb`). CloudFront refuses to add a hostname whose DNS points at another distribution ("One or more aliases specified for the distribution includes an incorrectly configured DNS record that points to another CloudFront distribution"). So, as AWS documents for this error, a new hostname goes on in two deploys. Its state in `API_HOSTNAMES` or `MCP_HOSTNAMES` (`lib/environment.ts`) says which step it is at:
+Every `*.findadoc.jp` name without its own Route 53 record resolves to the Amplify wildcard (`FindadocWeb`). CloudFront refuses to add a hostname whose DNS points at another distribution ("One or more aliases specified for the distribution includes an incorrectly configured DNS record that points to another CloudFront distribution"). So, as AWS documents for this error, a new hostname goes on in two deploys. Its state in `API_HOSTNAMES`, `MCP_HOSTNAMES`, `WEB_HOSTNAMES`, or `WEB_PREVIEW_HOSTNAMES` (`lib/environment.ts`) says which step it is at:
 
 1. `dns`: only its A and AAAA records, pointing at our distribution. Merge, and let it deploy.
 2. `live`: the records, plus the hostname and certificate on the distribution.

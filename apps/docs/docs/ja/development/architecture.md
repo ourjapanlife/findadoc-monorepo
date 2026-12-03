@@ -19,7 +19,7 @@ Find a Docは1つのモノレポにある3つのアプリで構成され、1つ�
 
 ### ウェブサイト（`apps/web`）
 
-- **フレームワーク**：Nuxt 4（`nuxi generate`でプリレンダリングし、AWS Amplifyでホスティング）
+- **フレームワーク**：Nuxt 4（`nuxi generate`でプリレンダリングし、AWS Amplifyでホスティング。S3 と CloudFront へ移行中（#253））
 - **UI**：Vue 3 Composition API + Tailwind CSS
 - **状態管理**：UIの状態（フィルター、モーダル、未保存の編集）だけを持つPiniaストア
 - **サーバーデータ**：TanStack Query（`@tanstack/vue-query`）。下の「ウェブアプリのデータ取得」を参照

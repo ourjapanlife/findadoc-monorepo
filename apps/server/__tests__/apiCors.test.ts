@@ -21,6 +21,19 @@ describe('API CORS origins', () => {
         expect(isAllowedApiOrigin(undefined, production)).toBe(false)
     })
 
+    it('allows a pull request preview on the preview distribution', () => {
+        expect(isAllowedApiOrigin('https://pr-123-web.preview.findadoc.jp', production)).toBe(true)
+        expect(isAllowedApiOrigin('https://pr-7-book.preview.findadoc.jp', production)).toBe(true)
+    })
+
+    it('rejects anything else under preview.findadoc.jp', () => {
+        expect(isAllowedApiOrigin('http://pr-123-web.preview.findadoc.jp', production)).toBe(false)
+        expect(isAllowedApiOrigin('https://main-web.preview.findadoc.jp', production)).toBe(false)
+        expect(isAllowedApiOrigin('https://pr-123-web.preview.findadoc.jp.evil.example', production)).toBe(false)
+        expect(isAllowedApiOrigin('https://a.pr-123-web.preview.findadoc.jp', production)).toBe(false)
+        expect(isAllowedApiOrigin('https://pr-123-web.preview.findadoc.jp:8443', production)).toBe(false)
+    })
+
     it('allows every hostname we own under findadoc.jp', () => {
         expect(isAllowedApiOrigin('https://multilingual-online-clinic.findadoc.jp', production)).toBe(true)
         expect(isAllowedApiOrigin('https://api.findadoc.jp', production)).toBe(true)

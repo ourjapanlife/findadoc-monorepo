@@ -19,7 +19,7 @@ Find a Doc is three apps in one monorepo, sharing the types generated from one G
 
 ### Website (`apps/web`)
 
-- **Framework**: Nuxt 4, prerendered with `nuxi generate` and hosted on AWS Amplify
+- **Framework**: Nuxt 4, prerendered with `nuxi generate` and hosted on AWS Amplify, moving to S3 and CloudFront (#253)
 - **UI**: Vue 3 Composition API with Tailwind CSS
 - **State**: Pinia stores for UI state only (filters, modals, unsaved edits)
 - **Server data**: TanStack Query (`@tanstack/vue-query`). See [Fetching data in the web app](#fetching-data-in-the-web-app)

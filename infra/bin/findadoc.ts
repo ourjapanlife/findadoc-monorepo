@@ -22,6 +22,8 @@ import {
     GITHUB_REPOSITORY,
     GITHUB_WEB_DEPLOY_ROLE_NAME,
     GITHUB_WEB_PREVIEW_ROLE_NAME,
+    GITHUB_WEB_SITE_DEPLOY_ROLE_NAME,
+    GITHUB_WEB_SITE_PREVIEW_ROLE_NAME,
     MCP_DOMAIN,
     MCP_GRAPHQL_ENDPOINT,
     MCP_HOSTNAMES,
@@ -29,12 +31,21 @@ import {
     SLACK_ALERTS_CHANNEL_ID,
     SLACK_SUBMISSIONS_CHANNEL_ID,
     SLACK_WORKSPACE_ID,
+    UMAMI_COLLECT_URL,
+    UMAMI_SCRIPT_URL,
+    WEB_CERTIFICATE_NAMES,
+    WEB_HOSTNAMES,
+    WEB_PREVIEW_DOMAIN,
+    WEB_PREVIEW_HOSTNAMES,
+    WEB_STAGING_DOMAIN,
 } from '../lib/environment.js'
 import { GithubDeployStack } from '../lib/githubDeployStack.js'
 import { NetworkStack } from '../lib/networkStack.js'
 import { OperatorAccessStack } from '../lib/operatorAccessStack.js'
+import { StaticSiteStack } from '../lib/staticSiteStack.js'
 import { UploadsStack } from '../lib/uploadsStack.js'
 import { WebStack } from '../lib/webStack.js'
+import { webRoutingFunctionCode } from '../lib/webRouting.js'
 
 const app = new App()
 
@@ -91,6 +102,8 @@ const edgeCertificates = new EdgeCertificateStack(app, 'FindadocEdgeCertificates
     zoneName: FINDADOC_DOMAIN,
     apiDomainNames: [API_STAGING_DOMAIN, API_DOMAIN],
     mcpDomainNames: [MCP_STAGING_DOMAIN, MCP_DOMAIN],
+    webDomainNames: WEB_CERTIFICATE_NAMES,
+    webPreviewDomainNames: [`*.${WEB_PREVIEW_DOMAIN}`],
 })
 
 // The deploy role can use the us-east-1 bootstrap only after this change reaches it.
@@ -152,4 +165,48 @@ new UploadsStack(app, 'FindadocUploads', {
     env: FINDADOC_ENV,
     apiFunction: api.apiFunction,
     purgeFunction: api.purgeFunction,
+})
+
+// The site on S3 and CloudFront (#253), next to Amplify until www and the apex switch.
+new StaticSiteStack(app, 'FindadocWebSite', {
+    env: FINDADOC_ENV,
+    crossRegionReferences: true,
+    name: 'web',
+    description: 'site (www.findadoc.jp)',
+    hostnames: WEB_HOSTNAMES,
+    siteDomain: WEB_STAGING_DOMAIN,
+    certificate: edgeCertificates.webCertificate,
+    hostedZoneId: FINDADOC_HOSTED_ZONE_ID,
+    zoneName: FINDADOC_DOMAIN,
+    routingCode: webRoutingFunctionCode(),
+    proxies: [
+        { path: '/stats.js', target: UMAMI_SCRIPT_URL },
+        { path: '/api/send', target: UMAMI_COLLECT_URL, allowPost: true },
+    ],
+    deployer: {
+        roleName: GITHUB_WEB_SITE_DEPLOY_ROLE_NAME,
+        subject: `${GITHUB_OIDC_SUBJECT_PREFIX}:ref:refs/heads/main`,
+        description: `GitHub Actions publish of ${GITHUB_REPOSITORY} to the S3 site`,
+    },
+})
+
+// Pull request previews of the site: pr-<number>-web.preview.findadoc.jp, one distribution for all.
+new StaticSiteStack(app, 'FindadocWebPreview', {
+    env: FINDADOC_ENV,
+    crossRegionReferences: true,
+    name: 'web-preview',
+    description: 'site previews (pr-<number>-web.preview.findadoc.jp)',
+    hostnames: WEB_PREVIEW_HOSTNAMES,
+    siteDomain: WEB_PREVIEW_DOMAIN,
+    certificate: edgeCertificates.webPreviewCertificate,
+    hostedZoneId: FINDADOC_HOSTED_ZONE_ID,
+    zoneName: FINDADOC_DOMAIN,
+    routingCode: webRoutingFunctionCode({ previewLabel: /^pr-\d+-web$/ }),
+    preview: true,
+    deployer: {
+        roleName: GITHUB_WEB_SITE_PREVIEW_ROLE_NAME,
+        subject: `${GITHUB_OIDC_SUBJECT_PREFIX}:pull_request`,
+        description: `GitHub Actions previews of ${GITHUB_REPOSITORY} on the S3 preview site`,
+        keyPrefix: 'pr-*',
+    },
 })
