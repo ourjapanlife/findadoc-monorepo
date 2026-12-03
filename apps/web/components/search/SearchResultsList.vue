@@ -89,6 +89,7 @@
                         :result="result"
                         from="results"
                         :active="searchResultsStore.activeFacilityId === result.id"
+                        :show-match-count="hasDoctorFilters"
                     />
                 </li>
             </ul>
@@ -119,7 +120,7 @@ import { useSearchResultsStore } from '~/stores/searchResultsStore'
 import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { resultsShownProps } from '~/utils/analyticsEvents'
-import { hasActiveFilters } from '~/utils/searchDirectory'
+import { hasActiveFilters, hasProfessionalFilters } from '~/utils/searchDirectory'
 
 const { t } = useI18n()
 const searchResultsStore = useSearchResultsStore()
@@ -136,6 +137,7 @@ const {
 const { track } = useUmami()
 
 const hasFilters = computed(() => hasActiveFilters(searchResultsStore.filters))
+const hasDoctorFilters = computed(() => hasProfessionalFilters(searchResultsStore.filters))
 
 const remainingResults = computed(() =>
     totalResults.value - paginatedResults.value.length)

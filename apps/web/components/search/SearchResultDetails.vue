@@ -189,14 +189,47 @@
             </p>
         </section>
 
-        <!-- Hidden when the clinic lists doctors but the search filtered every one of them out. -->
         <section
             v-if="professionals.length || listsNoDoctors"
             class="flex flex-col gap-3"
         >
-            <h3 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
-                {{ professionalsCountText }}
-            </h3>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <h3 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
+                    {{ professionalsCountText }}
+                </h3>
+                <p
+                    v-if="isFiltering"
+                    data-testid="search-details-match-count"
+                    aria-live="polite"
+                    class="m-0 text-sm font-medium text-primary"
+                >
+                    {{ matchCountText }}
+                </p>
+            </div>
+            <!--
+                The clinic page narrows its own list by type and gender, even with no search (#336).
+                Nobody is hidden: matches move up and the rest are dimmed.
+            -->
+            <div
+                v-if="showClinicDoctorFilters"
+                data-testid="clinic-doctor-filters"
+                class="grid grid-cols-1 gap-4 landscape:grid-cols-2"
+            >
+                <FilterSegments
+                    v-if="clinicHasBothTypes"
+                    v-model="clinicType"
+                    :legend="t('search.typeLabel')"
+                    :options="professionalTypeOptions(t)"
+                    test-id="clinic-filter-type"
+                />
+                <FilterSegments
+                    v-model="clinicGender"
+                    :legend="t('search.genderLabel')"
+                    :options="genderOptions(t)"
+                    :hint="t('search.genderHint')"
+                    test-id="clinic-filter-gender"
+                />
+            </div>
             <!-- A clinic can be listed before anyone names a doctor there (#21). Say so rather than leave a bare heading. -->
             <div
                 v-if="listsNoDoctors"
@@ -223,17 +256,30 @@
                     :key="professional.id"
                     :ref="element => setProfessionalItem(element, index)"
                     data-testid="search-details-professional"
-                    class="card flex flex-col gap-3 p-4"
+                    :data-matches="isFiltering ? String(professional.matches) : undefined"
+                    class="card flex flex-col gap-3 p-4 transition-opacity"
+                    :class="isFiltering && !professional.matches
+                        ? 'opacity-70 focus-within:opacity-100 hover:opacity-100'
+                        : ''"
                     tabindex="-1"
                 >
                     <div class="flex flex-col">
-                        <NuxtLink
-                            :to="professional.path"
-                            class="text-lg/snug font-semibold text-primary hover:underline"
-                            @click="track('Doctor opened', { from: surface })"
-                        >
-                            {{ professional.name }}
-                        </NuxtLink>
+                        <div class="flex items-start justify-between gap-3">
+                            <NuxtLink
+                                :to="professional.path"
+                                class="text-lg/snug font-semibold text-primary hover:underline"
+                                @click="track('Doctor opened', { from: surface })"
+                            >
+                                {{ professional.name }}
+                            </NuxtLink>
+                            <span
+                                v-if="isFiltering && professional.matches"
+                                data-testid="search-details-professional-matches"
+                                class="chip chip-primary h-6 shrink-0 px-2.5 text-xs"
+                            >
+                                {{ t('search.matchesTag') }}
+                            </span>
+                        </div>
                         <p
                             v-if="professional.degrees"
                             class="m-0 text-sm text-primary-text-muted"
@@ -364,6 +410,7 @@ import { computed, nextTick, ref, watch, type ComponentPublicInstance } from 'vu
 import { useI18n } from 'vue-i18n'
 import { FacilitySource } from '@findadoc/graphql'
 import OpenMapsButton from '~/components/common/OpenMapsButton.vue'
+import FilterSegments from '~/components/search/FilterSegments.vue'
 import SVGGlobeIcon from '~/assets/icons/globe-icon.svg'
 import SVGPhoneIcon from '~/assets/icons/phone-icon.svg'
 import SVGEmailIcon from '~/assets/icons/email-icon.svg'
@@ -383,12 +430,29 @@ import { facilityEmail,
     facilityPhoneHref,
     facilityWebsiteLabel,
     facilityWebsiteUrl,
-    type FacilitySearchResult } from '~/utils/searchDirectory'
+    hasProfessionalFilters,
+    matchesProfessional,
+    type FacilitySearchResult,
+    type SearchFilters } from '~/utils/searchDirectory'
+import { genderOptions, professionalTypeOptions } from '~/utils/searchMoreFilterLabels'
+import {
+    PROFESSIONAL_TYPE,
+    isDoctorGender,
+    isProfessionalType,
+    professionalTypeOf,
+    type DoctorGender,
+    type ProfessionalType
+} from '~/utils/searchMoreFilters'
 
 const props = withDefaults(defineProps<{
     facility: FacilitySearchResult
     heading?: 'h1' | 'h2'
     surface?: EventProps['Call clicked']['surface']
+    /**
+     * The search's filters, on /search. The panel lists every doctor here and puts the ones
+     * that match first (#336). Without it, the clinic page offers its own type and gender.
+     */
+    filters?: SearchFilters
 }>(), {
     heading: 'h2',
     surface: 'search_details'
@@ -459,7 +523,55 @@ const facilityLanguages = computed(() => spokenLanguageNames(props.facility.supp
 const hoursRows = computed(() => openingHoursRows(props.facility.openingHours, t))
 const note = computed(() => visitorNote(props.facility, isJapanese.value))
 
-const professionals = computed(() => props.facility.healthcareProfessionals.map(professional => ({
+// The clinic page's own type and gender, both Any at first. '' is Any.
+const clinicTypeValue = ref<ProfessionalType | undefined>()
+const clinicGenderValue = ref<DoctorGender | undefined>()
+
+const clinicType = computed({
+    get: () => clinicTypeValue.value ?? '',
+    set: (value: string) => {
+        clinicTypeValue.value = isProfessionalType(value) ? value : undefined
+    }
+})
+
+const clinicGender = computed({
+    get: () => clinicGenderValue.value ?? '',
+    set: (value: string) => {
+        clinicGenderValue.value = isDoctorGender(value) ? value : undefined
+    }
+})
+
+/** A list of one has nothing to narrow, and a search already has the bar. */
+const showClinicDoctorFilters = computed(() => props.filters === undefined
+  && props.facility.healthcareProfessionals.length > 1)
+
+/** Type is offered only where both doctors and dentists work, so it can narrow something. */
+const clinicHasBothTypes = computed(() => {
+    const types = new Set(props.facility.healthcareProfessionals.map(professionalTypeOf))
+    return types.has(PROFESSIONAL_TYPE.DOCTOR) && types.has(PROFESSIONAL_TYPE.DENTIST)
+})
+
+const doctorFilters = computed<SearchFilters>(() => props.filters
+  ?? { professionalType: clinicTypeValue.value, gender: clinicGenderValue.value })
+
+const isFiltering = computed(() => hasProfessionalFilters(doctorFilters.value))
+
+/** Matches first, each group in directory order. Without a filter, the order is unchanged. */
+const orderedProfessionals = computed(() => {
+    const all = props.facility.healthcareProfessionals.map(professional => ({
+        professional,
+        matches: isFiltering.value && matchesProfessional(professional, doctorFilters.value)
+    }))
+    return isFiltering.value ? [...all.filter(entry => entry.matches), ...all.filter(entry => !entry.matches)] : all
+})
+
+const matchCountText = computed(() => t('search.doctorsMatchShort', {
+    n: orderedProfessionals.value.filter(entry => entry.matches).length,
+    total: orderedProfessionals.value.length
+}))
+
+const professionals = computed(() => orderedProfessionals.value.map(({ professional, matches }) => ({
+    matches,
     id: professional.id,
     path: professionalPath(professional),
     name: formatHealthcareProfessionalName(professional.names, toGqlLocale(locale.value)),
@@ -474,10 +586,7 @@ const professionals = computed(() => props.facility.healthcareProfessionals.map(
 })))
 
 // In script rather than the template: i18n/cleanUnusedLocaleKeys.js only sees template t() calls with no second argument.
-/*
- * On search, `healthcareProfessionals` holds only the doctors who match the filters. A language
- * search can match the clinic's own languages and none of its doctors (#21).
- */
+/* `healthcareProfessionals` is everyone the directory lists here, on search and on the clinic page. */
 const listsNoDoctors = computed(() => !props.facility.healthcareProfessionals.length
   && !(props.facility.healthcareProfessionalIds ?? []).length)
 

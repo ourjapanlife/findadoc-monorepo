@@ -31,6 +31,7 @@
             <SearchResultDetails
                 v-if="activeFacility"
                 :facility="activeFacility"
+                :filters="searchResultsStore.filters"
             />
         </SearchDetailsPanel>
     </div>
@@ -92,6 +93,18 @@ function applyQuery(query: LocationQuery) {
     }
     if (!sameList(searchResultsStore.selectedLanguages, state.languages)) {
         searchResultsStore.selectedLanguages = state.languages
+    }
+    if (searchResultsStore.selectedProfessionalType !== state.professionalType) {
+        searchResultsStore.selectedProfessionalType = state.professionalType
+    }
+    if (searchResultsStore.selectedGender !== state.gender) {
+        searchResultsStore.selectedGender = state.gender
+    }
+    if (searchResultsStore.selectedInsurance !== state.insurance) {
+        searchResultsStore.selectedInsurance = state.insurance
+    }
+    if (!sameList(searchResultsStore.selectedPayments, state.payments)) {
+        searchResultsStore.selectedPayments = state.payments
     }
     if (searchResultsStore.sort !== state.sort) {
         searchResultsStore.sort = state.sort

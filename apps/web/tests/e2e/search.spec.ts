@@ -324,27 +324,54 @@ test.describe('Search page', () => {
             await expect(page.getByRole('link', { name: 'Tokyo Family Clinic' })).toBeVisible()
         })
 
-        test('collapses the filters to a one-line summary and opens them again', async ({ page }) => {
+        test('keeps the active filters as chips while the bar collapses and opens again', async ({ page }) => {
             await page.goto('/search?specialty=dentistry&language=en&prefecture=tokyo')
 
             const toggle = page.getByTestId('search-filters-toggle')
             const filters = page.getByTestId('search-filters')
-            const summary = page.getByTestId('search-filter-summary')
+            const chips = page.getByTestId('search-filter-summary').getByRole('listitem')
             await expect(filters).toBeVisible()
             await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-            await expect(summary).toBeHidden()
+            await expect(chips).toHaveText([enUS.specialties.dentistry, 'English', 'Tokyo'])
 
             await toggle.click()
 
             await expect(filters).toBeHidden()
             await expect(toggle).toHaveAttribute('aria-expanded', 'false')
-            await expect(summary).toHaveText(`${enUS.specialties.dentistry} · English · Tokyo`)
+            await expect(chips).toHaveText([enUS.specialties.dentistry, 'English', 'Tokyo'])
             await expect(page.getByTestId('search-result-card')).toHaveCount(1)
 
             await toggle.click()
 
             await expect(filters).toBeVisible()
-            await expect(summary).toBeHidden()
+        })
+
+        test('removes one filter from its chip (#336)', async ({ page }) => {
+            await page.goto('/search?language=en&prefecture=tokyo&gender=female')
+
+            await expect(page.getByTestId('search-filters-toggle')).toContainText('3')
+            await page.getByTestId('search-filter-chip-gender').getByRole('button').click()
+
+            await expect(page).not.toHaveURL(/gender=/)
+            await expect(page.getByTestId('search-filter-summary').getByRole('listitem')).toHaveText(['English', 'Tokyo'])
+        })
+
+        test('opens More filters at Any and writes a pick to the link (#336)', async ({ page }) => {
+            await page.goto('/search')
+
+            await page.getByTestId('search-more-filters-toggle').click()
+            const panel = page.getByTestId('search-more-filters')
+            await expect(panel).toBeVisible()
+            for (const group of ['type', 'gender', 'insurance']) {
+                await expect(panel.getByTestId(`search-filter-${group}-any`).locator('input')).toBeChecked()
+            }
+
+            await panel.getByTestId('search-filter-type-dentist').click()
+            await panel.getByTestId('search-filter-payment-CASH').click()
+
+            await expect(page).toHaveURL(/type=dentist/)
+            await expect(page).toHaveURL(/payment=cash/)
+            await expect(page.getByTestId('search-more-filters-count')).toHaveText('2')
         })
 
         test('names the region in the summary when no prefecture is picked', async ({ page }) => {
@@ -353,7 +380,8 @@ test.describe('Search page', () => {
             await expect(page.getByTestId('search-filters-toggle')).toHaveAttribute('aria-expanded', 'true')
             await page.getByTestId('search-filters-toggle').click()
 
-            await expect(page.getByTestId('search-filter-summary')).toHaveText(`English · ${enUS.regions.kanto}`)
+            await expect(page.getByTestId('search-filter-summary').getByRole('listitem'))
+                .toHaveText(['English', enUS.regions.kanto])
         })
 
         test('offers the prefectures and specialties the directory has (#21)', async ({ page }) => {
@@ -642,7 +670,7 @@ test.describe('Search page', () => {
             await page.goto('/search?language=en&prefecture=tokyo')
 
             await expect(page.getByTestId('search-filters')).toBeHidden()
-            await expect(page.getByTestId('search-filter-summary')).toHaveText('English · Tokyo')
+            await expect(page.getByTestId('search-filter-summary').getByRole('listitem')).toHaveText(['English', 'Tokyo'])
         })
 
         test('clinic page links are real hrefs in portrait too', async ({ page }) => {

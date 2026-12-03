@@ -22,7 +22,7 @@ const BROWSE_KIND = ['specialty', 'prefecture', 'all'] as const
 const CLINIC_FROM = ['results', 'hub', 'doctor'] as const
 const DOCTOR_FROM = ['results', 'hub', 'search_details', 'clinic'] as const
 const CONTACT_SURFACE = ['search_details', 'clinic'] as const
-const FILTER_FROM = ['filter_bar', 'empty_results'] as const
+const FILTER_FROM = ['filter_bar', 'empty_results', 'filter_chips', 'more_filters'] as const
 const RESULT_OUTCOME = ['empty', 'some'] as const
 const MAP_STATE = ['shown', 'hidden'] as const
 const NEAR_ME_RESULT = ['located', 'denied', 'unavailable', 'off'] as const
@@ -47,18 +47,24 @@ export const eventCatalog = {
         has_specialty: YES_NO,
         has_language: YES_NO,
         has_region: YES_NO,
-        has_prefecture: YES_NO
+        has_prefecture: YES_NO,
+        has_more_options: YES_NO
     },
     'Browse clicked': {
         kind: BROWSE_KIND
     },
     'Filters opened': null,
+    'More filters opened': null,
     'Filters changed': {
         has_specialty: YES_NO,
         has_language: YES_NO,
         has_region: YES_NO,
         has_prefecture: YES_NO,
-        has_city: YES_NO
+        has_city: YES_NO,
+        has_type: YES_NO,
+        has_gender: YES_NO,
+        has_insurance: YES_NO,
+        has_payment: YES_NO
     },
     'Filter unavailable': {
         control: ['city', 'specialty'] as const
@@ -184,12 +190,14 @@ export function searchSubmittedProps(input: {
     language: boolean
     region: boolean
     prefecture: boolean
+    moreOptions: boolean
 }): EventProps['Search submitted'] {
     return {
         has_specialty: yesNo(input.specialty),
         has_language: yesNo(input.language),
         has_region: yesNo(input.region),
-        has_prefecture: yesNo(input.prefecture)
+        has_prefecture: yesNo(input.prefecture),
+        has_more_options: yesNo(input.moreOptions)
     }
 }
 
@@ -210,6 +218,10 @@ export function searchFilterFlags(filters: {
     region?: string
     prefecture?: string
     city?: string
+    professionalType?: string
+    gender?: string
+    insurance?: string
+    payments?: readonly unknown[]
 }): EventProps['Filters changed'] {
     return {
         // A specialty group alone is still a specialty filter (#277).
@@ -217,7 +229,11 @@ export function searchFilterFlags(filters: {
         has_language: yesNo(Boolean(filters.languages?.length)),
         has_region: yesNo(Boolean(filters.region)),
         has_prefecture: yesNo(Boolean(filters.prefecture)),
-        has_city: yesNo(Boolean(filters.city))
+        has_city: yesNo(Boolean(filters.city)),
+        has_type: yesNo(Boolean(filters.professionalType)),
+        has_gender: yesNo(Boolean(filters.gender)),
+        has_insurance: yesNo(Boolean(filters.insurance)),
+        has_payment: yesNo(Boolean(filters.payments?.length))
     }
 }
 

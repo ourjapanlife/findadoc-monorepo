@@ -109,6 +109,49 @@
             </select>
         </div>
 
+        <!--
+            One closed line, so the card stays short (#336). A native <details>, so it opens before
+            hydration too. Payment stays on /search.
+        -->
+        <details
+            data-testid="home-more-options"
+            class="group rounded-lg border border-accent-bg"
+        >
+            <summary
+                class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3
+                    text-sm font-semibold text-primary hover:bg-primary/5 focus-visible:outline-2
+                    focus-visible:outline-primary [&::-webkit-details-marker]:hidden"
+            >
+                {{ t('home.moreOptions') }}
+                <SVGAccordionArrow
+                    class="size-3 shrink-0 fill-current transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                />
+            </summary>
+            <div class="flex flex-col gap-4 border-t border-accent-bg p-3">
+                <FilterSegments
+                    name="type"
+                    :legend="t('search.typeLabel')"
+                    :options="professionalTypeOptions(t)"
+                    test-id="home-filter-type"
+                />
+                <FilterSegments
+                    name="gender"
+                    :legend="t('search.genderLabel')"
+                    :options="genderOptions(t)"
+                    :hint="t('search.genderHint')"
+                    test-id="home-filter-gender"
+                />
+                <FilterSegments
+                    name="insurance"
+                    :legend="t('search.insuranceLabel')"
+                    :options="insuranceOptions(t)"
+                    :hint="t('search.clinicFiltersHint')"
+                    test-id="home-filter-insurance"
+                />
+            </div>
+        </details>
+
         <button
             type="submit"
             data-testid="home-search-submit"
@@ -124,6 +167,9 @@ import { computed, ref } from 'vue'
 import type { PrefectureEntry } from '~/utils/homeDirectory'
 import { useI18n } from 'vue-i18n'
 import { navigateTo } from '#imports'
+import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
+import FilterSegments from '~/components/search/FilterSegments.vue'
+import { genderOptions, insuranceOptions, professionalTypeOptions } from '~/utils/searchMoreFilterLabels'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { searchSubmittedProps } from '~/utils/analyticsEvents'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
@@ -241,7 +287,8 @@ function submitSearch(event: Event) {
         specialty: Boolean(query.specialty),
         language: Boolean(query.language),
         region: Boolean(query.region),
-        prefecture: Boolean(query.prefecture)
+        prefecture: Boolean(query.prefecture),
+        moreOptions: Boolean(query.type || query.gender || query.insurance)
     }))
     void navigateTo({ path: '/search', query })
 }

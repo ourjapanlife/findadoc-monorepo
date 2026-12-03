@@ -1,7 +1,8 @@
 <template>
     <div
         data-testid="search-filter-bar"
-        class="sticky top-16 z-20 w-full border-b border-accent-bg bg-primary-bg/95 backdrop-blur-md"
+        class="sticky top-16 z-20 max-h-[calc(100dvh-4rem)] w-full overflow-y-auto border-b border-accent-bg
+            bg-primary-bg/95 backdrop-blur-md"
     >
         <div class="page-container flex flex-col gap-3 px-4 py-3 landscape:px-6">
             <!-- Summary row: count and controls side by side; on narrow screens the count drops below. -->
@@ -133,22 +134,12 @@
                 </button>
             </div>
 
-            <!-- What the collapsed bar is filtering on, so the visitor does not have to open it to check. -->
-            <p
-                v-if="filterSummary"
-                data-testid="search-filter-summary"
-                class="m-0 truncate text-sm text-primary-text"
-                :class="summaryClass"
-            >
-                {{ filterSummary }}
-            </p>
-
             <!-- Filters: open by default in landscape, closed in portrait; the toggle collapses them in both. -->
             <form
                 id="search-filters"
                 data-testid="search-filters"
                 :class="formClass"
-                class="grid-cols-1 gap-3 xl:grid-cols-[1fr_1fr_1fr_1fr_1fr_1fr_auto] landscape:grid-cols-2 landscape:items-end"
+                class="grid-cols-1 gap-3 xl:grid-cols-6 landscape:grid-cols-2 landscape:items-end"
                 @submit.prevent
             >
                 <div class="min-w-0">
@@ -322,17 +313,54 @@
                     />
                 </div>
 
-                <button
-                    type="button"
-                    data-testid="search-clear-filters"
-                    class="btn btn-ghost h-12 px-4"
-                    :class="hasFilters ? '' : 'invisible portrait:hidden'"
-                    :tabindex="hasFilters ? undefined : -1"
-                    @click="clearFromBar"
-                >
-                    {{ t('search.clearFilters') }}
-                </button>
+                <!-- Its own row under the selects: More filters on the left, Clear on the right. -->
+                <div class="col-span-full flex flex-wrap items-center justify-between gap-2">
+                    <button
+                        type="button"
+                        data-testid="search-more-filters-toggle"
+                        :aria-expanded="moreFiltersOpen"
+                        aria-controls="search-more-filters"
+                        class="btn btn-secondary btn-sm aria-expanded:border-primary aria-expanded:bg-primary/5"
+                        @click="toggleMoreFilters"
+                    >
+                        {{ t('search.moreFilters') }}
+                        <span
+                            v-if="moreFilterCount"
+                            data-testid="search-more-filters-count"
+                            class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5
+                                text-xs font-bold text-primary-text-inverted"
+                        >{{ moreFilterCount }}</span>
+                        <SVGAccordionArrow
+                            class="size-3 shrink-0 fill-current transition-transform"
+                            :class="moreFiltersOpen ? 'rotate-180' : ''"
+                            aria-hidden="true"
+                        />
+                    </button>
+                    <button
+                        type="button"
+                        data-testid="search-clear-filters"
+                        class="btn btn-ghost btn-sm"
+                        :class="hasFilters ? '' : 'invisible'"
+                        :tabindex="hasFilters ? undefined : -1"
+                        @click="clearFromBar"
+                    >
+                        {{ t('search.clearFilters') }}
+                    </button>
+                </div>
+
+                <SearchMoreFilters
+                    v-if="moreFiltersOpen"
+                    class="col-span-full"
+                    @change="onFilterChange"
+                    @clear="clearMoreFromPanel"
+                />
             </form>
+
+            <SearchActiveFilterChips
+                :chips="activeChips"
+                @remove="removeChip"
+                @clear="clearFromChips"
+            />
         </div>
     </div>
 </template>
@@ -343,6 +371,8 @@ import { useI18n } from 'vue-i18n'
 import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
 import SVGFiltersIcon from '~/assets/icons/equalizer-icon.svg'
 import SVGMapPinIcon from '~/assets/icons/map-pin-icon.svg'
+import SearchActiveFilterChips from '~/components/search/SearchActiveFilterChips.vue'
+import SearchMoreFilters from '~/components/search/SearchMoreFilters.vue'
 import { NEAR_ME_STATUS, useNearMeStore } from '~/stores/nearMeStore'
 import { useSearchResultsStore } from '~/stores/searchResultsStore'
 import { NEAR_ME_SORT } from '~/utils/nearMe'
@@ -353,7 +383,9 @@ import { languageName } from '~/utils/languageName'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { searchFilterFlags } from '~/utils/analyticsEvents'
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel } from '~/utils/homeDirectory'
-import { hasActiveFilters } from '~/utils/searchDirectory'
+import { countMoreFilters, hasActiveFilters } from '~/utils/searchDirectory'
+import { genderChipLabel, insuranceChipLabel, professionalTypeChipLabel } from '~/utils/searchMoreFilterLabels'
+import { paymentTypeLabel } from '~/utils/paymentOptions'
 import {
     REGION_LABEL_KEYS,
     isJapanRegion,
@@ -388,10 +420,8 @@ const formClass = computed(() => {
     return filtersOpen.value ? 'grid' : 'hidden'
 })
 
-const summaryClass = computed(() => {
-    if (filtersOpen.value === null) return 'landscape:hidden'
-    return filtersOpen.value ? 'hidden' : ''
-})
+/** Closed on arrival. A link's more filters still show as chips under the bar. */
+const moreFiltersOpen = ref(false)
 
 onMounted(async () => {
     filtersOpen.value = window.matchMedia('(orientation: landscape)').matches
@@ -507,6 +537,11 @@ function toggleFilters() {
     if (filtersOpen.value) track('Filters opened')
 }
 
+function toggleMoreFilters() {
+    moreFiltersOpen.value = !moreFiltersOpen.value
+    if (moreFiltersOpen.value) track('More filters opened')
+}
+
 function toggleMap() {
     const next = !props.showMap
     emit('update:showMap', next)
@@ -574,30 +609,103 @@ function clearFromBar() {
     track('Filters cleared', { from: 'filter_bar' })
 }
 
+function clearFromChips() {
+    searchResultsStore.clearFilters()
+    track('Filters cleared', { from: 'filter_chips' })
+}
+
+function clearMoreFromPanel() {
+    searchResultsStore.clearMoreFilters()
+    track('Filters cleared', { from: 'more_filters' })
+}
+
+const moreFilterCount = computed(() => countMoreFilters(searchResultsStore.filters))
+
 const activeFilterCount = computed(() =>
     [specialtyGroup.value, specialty.value, language.value, region.value, prefecture.value, searchResultsStore.selectedCity]
-        .filter(Boolean).length)
+        .filter(Boolean).length + moreFilterCount.value)
 
-/** The chosen filters' labels in the order of the controls, for the collapsed bar. */
-const filterSummary = computed(() => {
+const CHIP = {
+    SPECIALTY: 'specialty',
+    LANGUAGE: 'language',
+    AREA: 'area',
+    CITY: 'city',
+    TYPE: 'type',
+    GENDER: 'gender',
+    INSURANCE: 'insurance',
+    PAYMENT: 'payment-'
+} as const
+
+/** The main filters' chips, in the order of the controls. */
+function mainChips(): { key: string, label: string | undefined }[] {
     const isJapanese = locale.value === 'ja-JP'
     const prefectureEntry = prefectures.value.find(entry => entry.name.toLowerCase() === prefecture.value)
     const cityEntry = cityOptions.value.find(option => option.slug === city.value)
     // A specialty names its group already, so the group is shown only on its own.
     const specialtyOption = specialtyOptions.value.find(option => option.code === specialty.value)
     const groupOption = specialtyGroupOptions.value.find(option => option.code === specialtyGroup.value)
-    const specialtyLabel = specialtyOption?.displayText ?? groupOption?.displayText
     // Likewise a prefecture names its region, so the region is shown only on its own.
     const prefectureLabel = isJapanese ? prefectureEntry?.nameJa : prefectureEntry?.name
     const regionLabel = isJapanRegion(region.value) ? t(REGION_LABEL_KEYS[region.value]) : undefined
-    const labels = [
-        specialtyLabel,
-        language.value ? languageName(language.value, locale.value) : undefined,
-        prefectureLabel ?? regionLabel,
-        cityEntry ? (isJapanese ? cityEntry.nameJa : cityEntry.nameEn) : undefined
+    return [
+        { key: CHIP.SPECIALTY, label: specialtyOption?.displayText ?? groupOption?.displayText },
+        { key: CHIP.LANGUAGE, label: language.value ? languageName(language.value, locale.value) : undefined },
+        { key: CHIP.AREA, label: prefectureLabel ?? regionLabel },
+        { key: CHIP.CITY, label: cityEntry ? (isJapanese ? cityEntry.nameJa : cityEntry.nameEn) : undefined }
     ]
-    return labels.filter((label): label is string => !!label).join(' · ')
+}
+
+/** One chip per filter in force: the main filters, then the more filters (#336). */
+const activeChips = computed(() => {
+    const store = searchResultsStore
+    const chips = [
+        ...mainChips(),
+        {
+            key: CHIP.TYPE,
+            label: store.selectedProfessionalType ? professionalTypeChipLabel(store.selectedProfessionalType, t) : undefined
+        },
+        { key: CHIP.GENDER, label: store.selectedGender ? genderChipLabel(store.selectedGender, t) : undefined },
+        { key: CHIP.INSURANCE, label: store.selectedInsurance ? insuranceChipLabel(store.selectedInsurance, t) : undefined },
+        ...(store.selectedPayments ?? []).map(type => ({ key: `${CHIP.PAYMENT}${type}`, label: paymentTypeLabel(type, t) }))
+    ]
+    return chips.filter((chip): chip is { key: string, label: string } => !!chip.label)
 })
+
+/** Removing the area chip clears the whole place: region, prefecture, and city. */
+function removeChip(key: string) {
+    const store = searchResultsStore
+    switch (key) {
+        case CHIP.SPECIALTY:
+            store.selectedSpecialtyGroup = undefined
+            store.selectedSpecialties = undefined
+            break
+        case CHIP.LANGUAGE:
+            store.selectedLanguages = undefined
+            break
+        case CHIP.AREA:
+            store.selectedRegion = undefined
+            store.selectedPrefecture = undefined
+            store.selectedCity = undefined
+            break
+        case CHIP.CITY:
+            store.selectedCity = undefined
+            break
+        case CHIP.TYPE:
+            store.selectedProfessionalType = undefined
+            break
+        case CHIP.GENDER:
+            store.selectedGender = undefined
+            break
+        case CHIP.INSURANCE:
+            store.selectedInsurance = undefined
+            break
+        default: {
+            const remaining = (store.selectedPayments ?? []).filter(type => `${CHIP.PAYMENT}${type}` !== key)
+            store.selectedPayments = remaining.length ? remaining : undefined
+        }
+    }
+    onFilterChange()
+}
 
 const countText = computed(() => {
     if (isLoading.value) return t('search.loading')

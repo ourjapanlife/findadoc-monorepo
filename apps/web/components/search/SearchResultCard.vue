@@ -63,6 +63,15 @@
             </li>
         </ul>
 
+        <!-- With a doctor filter set, say how many of the clinic's doctors it left (#336). -->
+        <p
+            v-if="matchCountText"
+            data-testid="search-result-match-count"
+            class="m-0 text-sm font-medium text-primary"
+        >
+            {{ matchCountText }}
+        </p>
+
         <p
             v-if="listsNoDoctors"
             data-testid="search-result-no-professionals"
@@ -124,6 +133,8 @@ const props = defineProps<{
     result: FacilitySearchResult
     from: 'results' | 'hub'
     active?: boolean
+    /** True while a doctor-level filter is set, so "2 of 8 doctors match" means something. */
+    showMatchCount?: boolean
 }>()
 
 const { track } = useUmami()
@@ -196,6 +207,13 @@ const moreProfessionalsText = computed(() => t('search.moreProfessionals', { n: 
 const distanceText = computed(() => {
     const meters = props.result.distanceMeters
     return meters === undefined ? '' : t('search.distanceAway', { distance: formatDistance(meters, locale.value) })
+})
+
+const matchCountText = computed(() => {
+    const total = props.result.listedProfessionalCount ?? 0
+    const matching = props.result.healthcareProfessionals.length
+    if (!props.showMatchCount || !total || !matching) return ''
+    return t('search.doctorsMatch', { n: matching, total }, matching)
 })
 
 const detailsRoute = computed(() => facilityPath(props.result))
