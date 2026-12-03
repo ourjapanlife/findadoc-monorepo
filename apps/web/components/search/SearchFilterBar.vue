@@ -60,8 +60,9 @@
                             {{ t('search.filters') }}
                             <span
                                 v-if="activeFilterCount"
-                                class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5
-                                       text-xs font-bold text-primary-text-inverted"
+                                class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-primary
+                                       px-1.5 text-xs leading-none font-bold text-primary-text-inverted tabular-nums
+                                       [text-box:trim-both_cap_alphabetic]"
                             >{{ activeFilterCount }}</span>
                             <SVGAccordionArrow
                                 class="size-3 shrink-0 fill-current transition-transform portrait:hidden"
@@ -129,14 +130,15 @@
 
                 <!--
                     What Near me is doing, and the privacy line. Polite live region: it reports
-                    "finding", "sorted", or why it could not, without moving focus.
+                    "finding", "sorted", or why it could not, without moving focus. It and the chips step
+                    aside while the sheet is open, which shows every filter, so a phone keeps room for it.
                 -->
                 <div
                     id="search-near-me-status"
                     data-testid="search-near-me-status"
                     aria-live="polite"
                     class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
-                    :class="nearMeMessage ? '' : 'sr-only'"
+                    :class="nearMeMessage && !filtersOpen ? '' : 'sr-only'"
                 >
                     <p
                         v-if="nearMeMessage"
@@ -157,6 +159,7 @@
                 </div>
 
                 <SearchActiveFilterChips
+                    v-show="!filtersOpen"
                     :chips="activeChips"
                     @remove="removeChip"
                     @clear="clearFromChips"
@@ -164,16 +167,23 @@
             </div>
         </div>
 
-        <!-- The sheet: closed on arrival in every orientation; the chips above show what is in force. -->
-        <div class="absolute inset-x-0 top-full landscape:px-6">
+        <!--
+            The sheet: closed on arrival in every orientation; the chips above show what is in force.
+            It hangs from the bar and its frame ends at the foot of the screen, so the footer stays in view
+            whatever a phone's browser bars do. The frame lets taps through below a short sheet.
+        -->
+        <div
+            v-show="filtersOpen"
+            data-testid="search-filters-frame"
+            class="pointer-events-none fixed inset-x-0 bottom-0 flex flex-col landscape:px-6"
+            :style="{ top: sheetTop }"
+        >
             <form
                 id="search-filters"
                 data-testid="search-filters"
                 :aria-label="t('search.filters')"
-                :class="filtersOpen ? 'flex' : 'hidden'"
-                class="page-container flex-col overflow-hidden border-b border-accent-bg bg-primary-bg shadow-overlay
-                       landscape:rounded-b-2xl landscape:border-x"
-                :style="{ maxHeight: sheetMaxHeight }"
+                class="page-container pointer-events-auto flex max-h-full min-h-0 flex-col overflow-hidden border-b
+                       border-accent-bg bg-primary-bg shadow-overlay landscape:rounded-b-2xl landscape:border-x"
                 @submit.prevent
             >
                 <div
@@ -361,8 +371,8 @@
 
                 <!-- Always in reach at the foot of the sheet, however far its body scrolls. -->
                 <div
-                    class="flex shrink-0 items-center justify-between gap-3 border-t border-accent-bg px-4 py-3
-                           landscape:px-6"
+                    class="flex shrink-0 items-center justify-between gap-3 border-t border-accent-bg px-4 pt-3
+                           pb-[max(0.75rem,env(safe-area-inset-bottom))] landscape:px-6"
                 >
                     <button
                         type="button"
@@ -438,14 +448,17 @@ const barRoot = ref<HTMLElement | null>(null)
 const filtersToggle = ref<HTMLButtonElement | null>(null)
 
 /*
- * The sheet ends at the bottom of the screen and scrolls inside, so its foot is always in reach.
- * Measured from the bar, which grows when the chips wrap.
+ * The sheet starts under the bar and its frame is pinned to the bottom of the screen, so the body
+ * scrolls inside and the footer is always in reach. No viewport units: a phone's URL bar changes
+ * those as it slides. Measured from the bar, which grows when the chips wrap.
  */
-const sheetMaxHeight = ref<string | undefined>()
+const sheetTop = ref('100%')
 
 function measureSheet() {
-    const bottom = barRoot.value?.getBoundingClientRect().bottom ?? 0
-    sheetMaxHeight.value = `calc(100dvh - ${Math.round(bottom)}px)`
+    const bottom = barRoot.value?.getBoundingClientRect().bottom
+    if (bottom !== undefined) {
+        sheetTop.value = `${Math.round(bottom)}px`
+    }
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -456,20 +469,27 @@ function onKeydown(event: KeyboardEvent) {
 watch(filtersOpen, async open => {
     document.documentElement.classList.toggle('overflow-hidden', open)
     if (open) {
-        window.addEventListener('resize', measureSheet)
-        document.addEventListener('keydown', onKeydown)
-        await nextTick()
         measureSheet()
+        window.addEventListener('resize', measureSheet)
+        window.visualViewport?.addEventListener('resize', measureSheet)
+        document.addEventListener('keydown', onKeydown)
+        // Again once the page has settled under the lock.
+        await nextTick()
+        requestAnimationFrame(measureSheet)
         return
     }
-    window.removeEventListener('resize', measureSheet)
-    document.removeEventListener('keydown', onKeydown)
+    stopSheetListeners()
 })
+
+function stopSheetListeners() {
+    window.removeEventListener('resize', measureSheet)
+    window.visualViewport?.removeEventListener('resize', measureSheet)
+    document.removeEventListener('keydown', onKeydown)
+}
 
 onBeforeUnmount(() => {
     document.documentElement.classList.remove('overflow-hidden')
-    window.removeEventListener('resize', measureSheet)
-    document.removeEventListener('keydown', onKeydown)
+    stopSheetListeners()
 })
 
 onMounted(async () => {
