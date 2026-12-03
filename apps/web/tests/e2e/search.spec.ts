@@ -408,7 +408,9 @@ test.describe('Search page', () => {
             await expect(filters).toBeHidden()
 
             await openFilters(page)
-            await page.getByTestId('search-filters-scrim').click({ position: { x: 10, y: 10 } })
+            // The scrim's top is under the sticky nav, so tap it in the bottom corner, beside the sheet.
+            const viewport = page.viewportSize()
+            await page.getByTestId('search-filters-scrim').click({ position: { x: 10, y: (viewport?.height ?? 600) - 10 } })
             await expect(filters).toBeHidden()
         })
 
