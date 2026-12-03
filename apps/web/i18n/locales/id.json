@@ -924,6 +924,7 @@
     "mapUnavailable": "Peta tidak dapat dimuat.",
     "mapUnavailableHint": "Hasil lainnya tidak terpengaruh.",
     "notOnMap": "Semua hasil ada di peta | 1 hasil belum ada di peta | {n} hasil belum ada di peta",
+    "onlineNotOnMap": "Semua hasil ada di peta | 1 hasil khusus daring tidak ada di peta | {n} hasil khusus daring tidak ada di peta",
     "nearMe": "Di dekat saya",
     "nearMeLocating": "Mencari lokasi Anda… Lokasi tetap di perangkat ini.",
     "nearMeSorted": "Terdekat lebih dulu, menurut jarak garis lurus. Lokasi Anda tetap di perangkat ini.",

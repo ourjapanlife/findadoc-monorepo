@@ -8,6 +8,7 @@ type PinSource = {
     nameJa?: string | null
     mapLatitude?: number | null
     mapLongitude?: number | null
+    online?: boolean | null
 }
 
 /** The position of a facility's pin, or undefined when it has no usable coordinates. */
@@ -28,4 +29,24 @@ export function mapPins(facilities: readonly PinSource[]): MapPin[] {
             ? [{ id: facility.id, position, title: facility.nameEn || facility.nameJa || 'Facility' }]
             : []
     })
+}
+
+/**
+ * Why results are missing from the map. An online facility has no street address, so it never
+ * has a pin and the note says it is online. A missing pin on an in-person facility is a data gap.
+ */
+export function unmappedCounts(facilities: readonly PinSource[]): { online: number, missingPin: number } {
+    let online = 0
+    let missingPin = 0
+    for (const facility of facilities) {
+        if (pinPosition(facility)) {
+            continue
+        }
+        if (facility.online === true) {
+            online++
+        } else {
+            missingPin++
+        }
+    }
+    return { online, missingPin }
 }

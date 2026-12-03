@@ -924,6 +924,7 @@
     "mapUnavailable": "The map could not be loaded.",
     "mapUnavailableHint": "The rest of the results are unaffected.",
     "notOnMap": "Every result is on the map | 1 result is not on the map yet | {n} results are not on the map yet",
+    "onlineNotOnMap": "Every result is on the map | 1 online-only result is not on the map | {n} online-only results are not on the map",
     "nearMe": "Near me",
     "nearMeLocating": "Finding your location… It stays on this device.",
     "nearMeSorted": "Nearest first, by straight-line distance. Your location stays on this device.",

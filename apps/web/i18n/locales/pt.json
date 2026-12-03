@@ -918,6 +918,7 @@
     "mapUnavailable": "Não foi possível carregar o mapa.",
     "mapUnavailableHint": "Os demais resultados não foram afetados.",
     "notOnMap": "Todos os resultados estão no mapa | 1 resultado ainda não está no mapa | {n} resultados ainda não estão no mapa",
+    "onlineNotOnMap": "Todos os resultados estão no mapa | 1 resultado apenas online não aparece no mapa | {n} resultados apenas online não aparecem no mapa",
     "nearMe": "Perto de mim",
     "nearMeLocating": "Buscando sua localização… Ela fica neste aparelho.",
     "nearMeSorted": "Mais próximos primeiro, em linha reta. Sua localização fica neste aparelho.",

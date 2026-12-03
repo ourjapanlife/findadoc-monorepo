@@ -918,6 +918,7 @@
     "mapUnavailable": "Không tải được bản đồ.",
     "mapUnavailableHint": "Các kết quả còn lại không bị ảnh hưởng.",
     "notOnMap": "Tất cả kết quả đều có trên bản đồ | 1 kết quả chưa có trên bản đồ | {n} kết quả chưa có trên bản đồ",
+    "onlineNotOnMap": "Tất cả kết quả đều có trên bản đồ | 1 kết quả chỉ trực tuyến không có trên bản đồ | {n} kết quả chỉ trực tuyến không có trên bản đồ",
     "nearMe": "Gần tôi",
     "nearMeLocating": "Đang tìm vị trí của bạn… Vị trí chỉ ở trên thiết bị này.",
     "nearMeSorted": "Gần nhất trước, theo đường chim bay. Vị trí của bạn chỉ ở trên thiết bị này.",
