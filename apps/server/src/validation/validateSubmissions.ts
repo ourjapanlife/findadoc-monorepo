@@ -1,4 +1,5 @@
 import * as gqlTypes from '@findadoc/graphql'
+import { validateGoogleMapsUrlInput } from '@findadoc/utils'
 import { ErrorCode, Result } from '../result.js'
 import { hasScriptTags, isInvalidName } from '../../utils/stringUtils.js'
 import { UUID_REGEX, validateContactInput, validateGooglePlaceId, validatePaymentOptions } from './validateFacility.js'
@@ -377,9 +378,20 @@ function validateSubmissionFacilityChoice(
         results.errors?.push({ field: 'facilityId', errorCode: ErrorCode.INVALID_ID, httpStatus: 400 })
     }
 
-    if (!facilityId && !input.googleMapsUrl?.trim()) {
+    const mapsUrl = input.googleMapsUrl?.trim()
+    if (!facilityId && !mapsUrl) {
         results.hasErrors = true
         results.errors?.push({ field: 'facility', errorCode: ErrorCode.SUBMISSION_FACILITY_REQUIRED, httpStatus: 400 })
+    }
+
+    // The same Maps check the public form runs, so any link it takes is still accepted.
+    if (mapsUrl && !validateGoogleMapsUrlInput(mapsUrl)) {
+        results.hasErrors = true
+        results.errors?.push({
+            field: 'googleMapsUrl',
+            errorCode: ErrorCode.SUBMISSION_MAPS_URL_INVALID,
+            httpStatus: 400
+        })
     }
 }
 

@@ -232,3 +232,56 @@ describe('validateCreateSubmissionInputs facility fields', () => {
         expect(result.hasErrors).toBe(false)
     })
 })
+
+describe('validateCreateSubmissionInputs Maps link', () => {
+    const accepted = [
+        'https://www.google.com/maps/place/Some+Clinic/@35.66,139.73,17z',
+        'https://google.co.jp/maps/search/?api=1&query=35.66,139.73',
+        'https://maps.google.com/?cid=1234567890',
+        'https://maps.app.goo.gl/abc123XYZ',
+        'https://goo.gl/maps/abc123XYZ'
+    ]
+
+    test.each(accepted)('accepts the Google Maps link %s', url => {
+        const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ googleMapsUrl: url }))
+
+        expect(result.hasErrors).toBe(false)
+    })
+
+    const refused = [
+        'not-a-url',
+        'http://www.google.com/maps/place/Some+Clinic',
+        'https://example.com/maps/place/Some+Clinic',
+        'https://www.google.com/search?q=clinic',
+        'javascript:alert(1)'
+    ]
+
+    test.each(refused)('refuses %s as the facility', url => {
+        const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ googleMapsUrl: url }))
+
+        expect(result.errors).toContainEqual(expect.objectContaining({
+            field: 'googleMapsUrl',
+            errorCode: ErrorCode.SUBMISSION_MAPS_URL_INVALID
+        }))
+    })
+
+    test('refuses a bad Maps link even next to a directory facility', () => {
+        const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({
+            facilityId: '00000000-0000-4000-8000-000000000001',
+            googleMapsUrl: 'not-a-url'
+        }))
+
+        expect(result.errors).toContainEqual(expect.objectContaining({
+            errorCode: ErrorCode.SUBMISSION_MAPS_URL_INVALID
+        }))
+    })
+
+    test('the API refuses a submission whose only facility is a bad link', async () => {
+        const response = await createSubmission(submissionWithoutMapsUrl({ googleMapsUrl: 'not-a-url' }))
+
+        expect(errorsOf(response.body)).toContainEqual(expect.objectContaining({
+            field: 'googleMapsUrl',
+            errorCode: ErrorCode.SUBMISSION_MAPS_URL_INVALID
+        }))
+    })
+})

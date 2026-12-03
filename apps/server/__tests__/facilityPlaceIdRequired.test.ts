@@ -12,6 +12,8 @@ import { removeTestFacility } from './fixtures/removeTestFacility.js'
 
 const MODERATOR = 'test|moderator'
 const NOT_A_MAPS_LINK = 'https://example.com/clinic'
+// A visitor's link must be a Maps link. This one names a search, so it carries no place id.
+const MAPS_LINK_WITHOUT_PLACE_ID = 'https://www.google.com/maps/search/Some+Clinic'
 const createdFacilityIds: string[] = []
 
 function addressedFacility(overrides: { googlePlaceId?: string | null } = {}) {
@@ -132,7 +134,7 @@ describe('facility place id (#228)', () => {
 describe('submission approval and the place id (#228)', () => {
     async function submissionWithFacility(googlePlaceId: string | null): Promise<string> {
         const created = await submissionService.createSubmission(
-            { ...generateRandomCreateSubmissionInput(), googleMapsUrl: NOT_A_MAPS_LINK },
+            { ...generateRandomCreateSubmissionInput(), googleMapsUrl: MAPS_LINK_WITHOUT_PLACE_ID },
             MODERATOR
         )
         expect(created.hasErrors).toBe(false)

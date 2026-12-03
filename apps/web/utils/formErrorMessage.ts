@@ -36,6 +36,7 @@ const SENTENCE_BY_CODE: Readonly<Record<string, string>> = {
     SUBMISSION_STATUS_CHANGED: 'serverErrorMessages.submissionStatusChanged',
     // A doctor submission names one of our facilities or a Maps link; an approved one keeps its facility.
     SUBMISSION_FACILITY_REQUIRED: 'serverErrorMessages.submissionFacilityRequired',
+    SUBMISSION_MAPS_URL_INVALID: 'serverErrorMessages.submissionMapsUrlInvalid',
     SUBMISSION_FACILITY_LOCKED: 'serverErrorMessages.submissionFacilityLocked',
     // Moderators archive facilities and professionals instead of deleting them.
     ALREADY_ARCHIVED: 'serverErrorMessages.alreadyArchived',

@@ -188,6 +188,7 @@
     "alreadyArchived": "This record is already archived. Reload the page to see it.",
     "notArchived": "This record is not archived. Reload the page to see it.",
     "submissionFacilityRequired": "Choose one of our clinics or hospitals, or add its Google Maps link.",
+    "submissionMapsUrlInvalid": "Paste a Google Maps link to the clinic or hospital, or choose one of ours.",
     "submissionFacilityLocked": "This submission's doctor was already created at its facility, so the facility cannot change here. Edit the doctor instead.",
     "alreadyHidden": "This facility is already hidden. Reload the page to see it.",
     "notHidden": "This facility is not hidden. Reload the page to see it.",

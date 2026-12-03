@@ -689,6 +689,7 @@
     "alreadyArchived": "Este registro já está arquivado. Recarregue a página para vê-lo.",
     "notArchived": "Este registro não está arquivado. Recarregue a página para vê-lo.",
     "submissionFacilityRequired": "Escolha uma de nossas clínicas ou hospitais, ou adicione o link do Google Maps.",
+    "submissionMapsUrlInvalid": "Cole um link do Google Maps da clínica ou hospital, ou escolha um dos nossos.",
     "submissionFacilityLocked": "O médico desta submissão já foi criado no estabelecimento, então o estabelecimento não pode ser alterado aqui. Edite o médico em vez disso.",
     "alreadyHidden": "Este estabelecimento já está oculto. Recarregue a página para ver.",
     "notHidden": "Este estabelecimento não está oculto. Recarregue a página para ver.",

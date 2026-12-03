@@ -84,6 +84,8 @@ export enum ErrorCode {
     SUBMISSION_STATUS_CHANGED = 'SUBMISSION_STATUS_CHANGED',
     /** A new doctor submission names no facility: neither a directory facility nor a Maps link. */
     SUBMISSION_FACILITY_REQUIRED = 'SUBMISSION_FACILITY_REQUIRED',
+    /** A new doctor submission's Maps link is not an https Google Maps link. */
+    SUBMISSION_MAPS_URL_INVALID = 'SUBMISSION_MAPS_URL_INVALID',
     /** The listing's professional already exists, so its facility cannot change from the submission. */
     SUBMISSION_FACILITY_LOCKED = 'SUBMISSION_FACILITY_LOCKED',
     /** An opening-hours block has a bad time, closes before it opens, or overlaps another (#294). */

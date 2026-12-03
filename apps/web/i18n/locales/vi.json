@@ -689,6 +689,7 @@
     "alreadyArchived": "Hồ sơ này đã được lưu trữ. Tải lại trang để xem.",
     "notArchived": "Hồ sơ này chưa được lưu trữ. Tải lại trang để xem.",
     "submissionFacilityRequired": "Chọn một phòng khám hoặc bệnh viện của chúng tôi, hoặc thêm liên kết Google Maps.",
+    "submissionMapsUrlInvalid": "Dán liên kết Google Maps của phòng khám hoặc bệnh viện, hoặc chọn một cơ sở của chúng tôi.",
     "submissionFacilityLocked": "Bác sĩ của bài gửi này đã được tạo tại cơ sở của mình nên không thể đổi cơ sở tại đây. Hãy chỉnh sửa bác sĩ thay vào đó.",
     "alreadyHidden": "Cơ sở này đã bị ẩn. Hãy tải lại trang để xem.",
     "notHidden": "Cơ sở này không bị ẩn. Hãy tải lại trang để xem.",

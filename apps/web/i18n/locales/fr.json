@@ -731,6 +731,7 @@
     "alreadyArchived": "Cette fiche est déjà archivée. Rechargez la page pour la voir.",
     "notArchived": "Cette fiche n'est pas archivée. Rechargez la page pour la voir.",
     "submissionFacilityRequired": "Choisissez l'une de nos cliniques ou l'un de nos hôpitaux, ou ajoutez son lien Google Maps.",
+    "submissionMapsUrlInvalid": "Collez un lien Google Maps vers la clinique ou l'hôpital, ou choisissez l'un des nôtres.",
     "submissionFacilityLocked": "Le médecin de cette soumission a déjà été créé dans son établissement : l'établissement ne peut pas être modifié ici. Modifiez plutôt le médecin.",
     "alreadyHidden": "Cet établissement est déjà masqué. Rechargez la page pour le voir.",
     "notHidden": "Cet établissement n’est pas masqué. Rechargez la page pour le voir.",

@@ -689,6 +689,7 @@
     "alreadyArchived": "此记录已归档。请重新加载页面查看。",
     "notArchived": "此记录未归档。请重新加载页面查看。",
     "submissionFacilityRequired": "请选择我们收录的诊所或医院，或添加其 Google 地图链接。",
+    "submissionMapsUrlInvalid": "请粘贴诊所或医院的 Google 地图链接，或选择我们收录的诊所或医院。",
     "submissionFacilityLocked": "此提交的医生已在其机构中创建，因此无法在此更改机构。请改为编辑该医生。",
     "alreadyHidden": "此机构已被隐藏。请重新加载页面查看。",
     "notHidden": "此机构未被隐藏。请重新加载页面查看。",

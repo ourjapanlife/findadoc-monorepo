@@ -636,6 +636,7 @@
     "alreadyArchived": "Naka-archive na ang record na ito. I-reload ang pahina para makita ito.",
     "notArchived": "Hindi naka-archive ang record na ito. I-reload ang pahina para makita ito.",
     "submissionFacilityRequired": "Pumili ng isa sa aming mga klinika o ospital, o idagdag ang link nito sa Google Maps.",
+    "submissionMapsUrlInvalid": "I-paste ang link ng Google Maps ng klinika o ospital, o pumili ng isa sa amin.",
     "submissionFacilityLocked": "Nagawa na ang doktor ng submission na ito sa pasilidad nito, kaya hindi mapapalitan dito ang pasilidad. I-edit na lang ang doktor.",
     "alreadyHidden": "Nakatago na ang pasilidad na ito. I-reload ang page para makita ito.",
     "notHidden": "Hindi nakatago ang pasilidad na ito. I-reload ang page para makita ito.",

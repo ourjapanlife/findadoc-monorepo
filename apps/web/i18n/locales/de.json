@@ -784,6 +784,7 @@
     "alreadyArchived": "Dieser Eintrag ist bereits archiviert. Lade die Seite neu, um ihn zu sehen.",
     "notArchived": "Dieser Eintrag ist nicht archiviert. Lade die Seite neu, um ihn zu sehen.",
     "submissionFacilityRequired": "Wählen Sie eine unserer Kliniken oder Krankenhäuser oder fügen Sie den Google-Maps-Link hinzu.",
+    "submissionMapsUrlInvalid": "Fügen Sie einen Google-Maps-Link zur Klinik oder zum Krankenhaus ein oder wählen Sie eine unserer Einrichtungen.",
     "submissionFacilityLocked": "Die Ärztin oder der Arzt dieser Einreichung wurde bereits bei der Einrichtung angelegt, daher kann die Einrichtung hier nicht geändert werden. Bearbeiten Sie stattdessen die Ärztin oder den Arzt.",
     "alreadyHidden": "Diese Einrichtung ist bereits ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
     "notHidden": "Diese Einrichtung ist nicht ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
