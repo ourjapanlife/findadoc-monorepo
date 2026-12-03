@@ -128,6 +128,14 @@
                         :value="facility.japaneseInsurance"
                         class="mt-2"
                     />
+                    <p
+                        v-if="facility.payment"
+                        class="m-0 text-sm text-primary-text-muted"
+                        data-testid="doctor-facility-payment"
+                    >
+                        <span class="font-semibold">{{ t('search.payment') }}</span>
+                        {{ facility.payment }}
+                    </p>
                 </li>
             </ul>
         </section>
@@ -143,6 +151,7 @@ import { useUmami } from '~/composables/useUmamiTracking'
 import { formatHealthcareProfessionalName } from '~/utils/nameUtils'
 import { isJapaneseLocale, toGqlLocale } from '~/utils/activeLocale'
 import { facilityPath } from '~/utils/clinicPath'
+import { formatPaymentTypes } from '~/utils/paymentOptions'
 import type { ProfessionalSearchResult } from '~/utils/clinicPrerender'
 import type { ProfessionalFacetLink } from '~/utils/directoryLinks'
 import { Gender, Locale, type LocalizedName, type Specialty } from '@findadoc/graphql'
@@ -227,7 +236,9 @@ const facilities = computed(() => props.professional.facilities.map(facility => 
         path: facilityPath(facility),
         name: (isJapanese.value ? facility.nameJa : facility.nameEn) || facility.nameEn,
         address: addressText,
-        japaneseInsurance: facility.japaneseInsurance
+        japaneseInsurance: facility.japaneseInsurance,
+        // Types only here; the clinic page lists the brands (#20). Unknown shows nothing.
+        payment: formatPaymentTypes(facility.paymentOptions, t)
     }
 }))
 </script>

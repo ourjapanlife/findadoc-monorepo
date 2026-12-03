@@ -3,7 +3,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { defineComponent, ref } from 'vue'
 import { createI18n } from 'vue-i18n'
-import { Gender, Locale } from '@findadoc/graphql'
+import { Gender, Locale, PaymentType, type Facility } from '@findadoc/graphql'
 import enUS from '~/i18n/locales/en.json'
 import DoctorDetails from '~/components/search/DoctorDetails.vue'
 import ModProfessionalGenderField from '~/components/moderation-panel/ModProfessionalGenderField.vue'
@@ -59,6 +59,39 @@ describe('doctor page gender (#224)', () => {
     it('shows nothing when the professional chose not to say or nobody has checked', () => {
         expect(mountDoctor(Gender.Unspecified).find('[data-testid="doctor-gender"]').exists()).toBe(false)
         expect(mountDoctor(Gender.Unknown).find('[data-testid="doctor-gender"]').exists()).toBe(false)
+    })
+})
+
+describe('doctor page clinic card payment (#20)', () => {
+    beforeEach(() => {
+        setActivePinia(createPinia())
+    })
+
+    function mountWithClinic(paymentOptions: Facility['paymentOptions']) {
+        const clinic = {
+            id: 'facility-1',
+            nameEn: 'Test Clinic',
+            nameJa: 'テストクリニック',
+            paymentOptions,
+            contact: { address: { cityEn: 'Minato', prefectureEn: 'Tokyo' } }
+        } as Facility
+        return mount(DoctorDetails, {
+            props: { professional: { ...professional(Gender.Unknown), facilities: [clinic] } },
+            global: { plugins: [i18n], stubs: { NuxtLink: true, ChipTag: true, JapaneseInsuranceNote: true } }
+        })
+    }
+
+    it('lists payment types without brands, so the card stays short', () => {
+        const payment = mountWithClinic([
+            { paymentType: PaymentType.Cash, paymentBrands: [] },
+            { paymentType: PaymentType.CreditCard, paymentBrands: ['Visa'] }
+        ]).get('[data-testid="doctor-facility-payment"]').text()
+
+        expect(payment).toBe('Payment Cash, Credit card')
+    })
+
+    it('shows nothing when payment is unknown', () => {
+        expect(mountWithClinic([]).find('[data-testid="doctor-facility-payment"]').exists()).toBe(false)
     })
 })
 

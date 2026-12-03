@@ -7,9 +7,9 @@ import JapaneseInsuranceNote from '~/components/search/JapaneseInsuranceNote.vue
 
 const i18n = createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': enUS }, missingWarn: false })
 
-function mountNote(value: JapaneseInsurance | null) {
+function mountNote(value: JapaneseInsurance | null, guideLink?: boolean) {
     return mount(JapaneseInsuranceNote, {
-        props: { value },
+        props: { value, guideLink },
         global: { plugins: [i18n], stubs: { NuxtLink: { template: '<a><slot /></a>' } } }
     })
 }
@@ -35,6 +35,13 @@ describe('JapaneseInsuranceNote (#18)', () => {
         const selfPay = mountNote(JapaneseInsurance.NotAccepted).get('[data-testid="japanese-insurance-not-accepted"]')
 
         expect(accepted.classes()).toEqual(selfPay.classes())
+    })
+
+    it('keeps the pill but drops the guide link on a search card, which is one big link', () => {
+        const wrapper = mountNote(JapaneseInsurance.NotAccepted, false)
+
+        expect(wrapper.find('[data-testid="japanese-insurance-not-accepted"]').exists()).toBe(true)
+        expect(wrapper.find('[data-testid="japanese-insurance-guide-link"]').exists()).toBe(false)
     })
 
     it('shows nothing when nobody has checked', () => {

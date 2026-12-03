@@ -10,6 +10,7 @@ import { getChangedFacilityFieldsForUpdate, type FacilitySectionFields } from '~
 import {
     changedPaymentOptions,
     formatPaymentOptions,
+    formatPaymentTypes,
     togglePaymentBrand,
     togglePaymentType
 } from '~/utils/paymentOptions'
@@ -29,6 +30,22 @@ const i18n = createI18n({
 const t = (key: string) => i18n.global.t(key)
 
 describe('payment option helpers', () => {
+    it('lists payment types without brands for compact cards, and nothing when unknown', () => {
+        expect(formatPaymentTypes([
+            { paymentType: PaymentType.ElectronicMoney, paymentBrands: ['IC'] },
+            { paymentType: PaymentType.CreditCard, paymentBrands: ['JCB', 'Visa'] },
+            { paymentType: PaymentType.Cash, paymentBrands: [] }
+        ], t)).toBe(formatPaymentOptions([
+            { paymentType: PaymentType.ElectronicMoney, paymentBrands: [] },
+            { paymentType: PaymentType.CreditCard, paymentBrands: [] },
+            { paymentType: PaymentType.Cash, paymentBrands: [] }
+        ], t))
+        expect(formatPaymentTypes([{ paymentType: PaymentType.CreditCard, paymentBrands: ['Visa'] }], t))
+            .not.toContain('Visa')
+        expect(formatPaymentTypes([], t)).toBe('')
+        expect(formatPaymentTypes(null, t)).toBe('')
+    })
+
     it('shows nothing for an unknown clinic', () => {
         expect(formatPaymentOptions([], t)).toBe('')
         expect(formatPaymentOptions(null, t)).toBe('')

@@ -21,7 +21,7 @@
             {{ label }}
         </span>
         <NuxtLink
-            v-if="value === JapaneseInsurance.NotAccepted"
+            v-if="guideLink && value === JapaneseInsurance.NotAccepted"
             :to="guidePath"
             class="w-fit text-sm text-primary underline"
             data-testid="japanese-insurance-guide-link"
@@ -41,11 +41,13 @@ import { localizedPath } from '~/utils/localePath'
 /**
  * A clinic's Japanese public health insurance answer as one neutral pill (#18). Both answers
  * show; unknown shows nothing. Self-pay links the /insurance guide. The moderator's source note
- * stays internal and is never shown here.
+ * stays internal and is never shown here. A card that is one big link (search results) hides
+ * the guide link so the card stays a single tap target.
  */
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     value: JapaneseInsurance | null | undefined
-}>()
+    guideLink?: boolean
+}>(), { guideLink: true })
 
 const { t, locale } = useI18n()
 const guidePath = computed(() => localizedPath(INSURANCE_GUIDE_PATH, String(locale.value)))
