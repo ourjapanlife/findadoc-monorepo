@@ -65,12 +65,14 @@ async function runSeed() {
                     id, code, name_en, name_ja, contact, map_latitude, map_longitude,
                     created_date, updated_date, firestore_id, payment_options,
                     city_id, google_place_id, source, verification_status,
-                    supported_languages, opening_hours, additional_info_en, additional_info_ja
+                    supported_languages, opening_hours, additional_info_en, additional_info_ja,
+                    japanese_insurance
                 ) VALUES (
                     $1, $2, $3, $4, $5::jsonb, $6, $7,
                     $8, $9, $10, $11::jsonb,
                     $12, $13, $14, $15,
-                    $16::jsonb, $17::jsonb, $18, $19
+                    $16::jsonb, $17::jsonb, $18, $19,
+                    $20
                 )`,
                 [
                     facility.id,
@@ -91,7 +93,8 @@ async function runSeed() {
                     JSON.stringify(facility.supported_languages),
                     JSON.stringify(facility.opening_hours),
                     facility.additional_info_en,
-                    facility.additional_info_ja
+                    facility.additional_info_ja,
+                    facility.japanese_insurance
                 ]
             )
         }
