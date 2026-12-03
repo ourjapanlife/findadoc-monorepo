@@ -346,6 +346,16 @@ test.describe('Search page', () => {
             await expect(filters).toBeVisible()
         })
 
+        test('keeps a chip for a linked city with no prefecture (#336)', async ({ page }) => {
+            await page.goto('/search?city=minato')
+
+            await expect(page.getByTestId('search-filters-toggle')).toContainText('1')
+            await expect(page.getByTestId('search-filter-chip-city')).toBeVisible()
+            await page.getByTestId('search-filter-chip-city').getByRole('button').click()
+
+            await expect(page).not.toHaveURL(/city=/)
+        })
+
         test('removes one filter from its chip (#336)', async ({ page }) => {
             await page.goto('/search?language=en&prefecture=tokyo&gender=female')
 

@@ -654,7 +654,8 @@ function mainChips(): { key: string, label: string | undefined }[] {
         { key: CHIP.SPECIALTY, label: specialtyOption?.displayText ?? groupOption?.displayText },
         { key: CHIP.LANGUAGE, label: language.value ? languageName(language.value, locale.value) : undefined },
         { key: CHIP.AREA, label: prefectureLabel ?? regionLabel },
-        { key: CHIP.CITY, label: cityEntry ? (isJapanese ? cityEntry.nameJa : cityEntry.nameEn) : undefined }
+        // A city from a link with no prefecture has no options loaded; its slug still names the chip.
+        { key: CHIP.CITY, label: cityEntry ? (isJapanese ? cityEntry.nameJa : cityEntry.nameEn) : city.value || undefined }
     ]
 }
 
