@@ -1,11 +1,25 @@
+import pg from 'pg'
 import request from 'supertest'
 import { expect, describe, test } from 'vitest'
 import { Error, ErrorCode } from '../src/result.js'
 import { generateRandomCreateHealthcareProfessionalInput as generateCreateProfessionalInput } from '../src/fakeData/fakeHealthcareProfessionals.js'
 import { gqlMutation, gqlRequest } from '../utils/gqlTool.js'
-import { CreateHealthcareProfessionalInput, Degree, HealthcareProfessional, Specialty } from '@findadoc/graphql'
+import { CreateHealthcareProfessionalInput, Degree, Gender, HealthcareProfessional, Specialty } from '@findadoc/graphql'
 import { gqlApiUrl, sharedFacilityIds } from './testSetup.test.js'
 import { logger } from '../src/logger.js'
+import { scriptDatabaseConfig } from '../utils/scriptDatabase.js'
+
+/** The stored gender. The API hides it from the test user, who cannot edit professionals (#224). */
+async function storedGender(id: string): Promise<string | undefined> {
+    const client = new pg.Client(scriptDatabaseConfig())
+    await client.connect()
+    try {
+        const result = await client.query<{ gender: string }>('select gender from hps where id = $1', [id])
+        return result.rows[0]?.gender
+    } finally {
+        await client.end()
+    }
+}
 
 describe('createHealthcareProfessional', () => {
     test('creates a new HealthcareProfessional and adds it to the list of facilities', async () => {
@@ -51,6 +65,10 @@ describe('createHealthcareProfessional', () => {
         expect(searchedProfessional.names[0].middleName).toEqual(originalInputValues.names[0].middleName || null)
         expect(searchedProfessional.degrees).toEqual(originalInputValues.degrees)
         expect(searchedProfessional.spokenLanguages).toEqual(originalInputValues.spokenLanguages)
+        // Nobody has checked a new professional's gender yet (#224).
+        expect(originalInputValues.gender).toBeUndefined()
+        expect(searchedProfessional.gender).toBeNull()
+        expect(await storedGender(searchedProfessional.id)).toBe(Gender.Unknown)
         expect(searchedProfessional.createdDate).toBeDefined()
         expect(searchedProfessional.updatedDate).toBeDefined()
     })
@@ -89,7 +107,8 @@ describe('updateHealthcareProfessional', () => {
                     names: updatedValues.names,
                     degrees: updatedValues.degrees,
                     specialties: updatedValues.specialties,
-                    spokenLanguages: updatedValues.spokenLanguages
+                    spokenLanguages: updatedValues.spokenLanguages,
+                    gender: Gender.Female
                 }
             }
         } as gqlRequest
@@ -124,6 +143,8 @@ describe('updateHealthcareProfessional', () => {
         expect(persistedProfessional.degrees).toEqual(updatedValues.degrees)
         expect(persistedProfessional.specialties).toEqual(updatedValues.specialties)
         expect(persistedProfessional.spokenLanguages).toEqual(updatedValues.spokenLanguages)
+        expect(persistedProfessional.gender).toBeNull()
+        expect(await storedGender(createdProfessional.id)).toBe(Gender.Female)
     })
 })
 
@@ -403,6 +424,7 @@ export const createHealthcareProfessionalMutation = `mutation test_createHealthc
         specialties
         facilityIds
         spokenLanguages
+        gender
         createdDate
         updatedDate
         additionalInfoForPatients
@@ -422,6 +444,7 @@ const updateHealthcareProfessionalMutation = `mutation test_updateHealthcareProf
         specialties
         facilityIds
         spokenLanguages
+        gender
         createdDate
         updatedDate
         additionalInfoForPatients
@@ -441,6 +464,7 @@ const getHealthcareProfessionalByIdQuery = `query test_getHealthcareProfessional
         specialties
         facilityIds
         spokenLanguages
+        gender
         createdDate
         updatedDate
     }

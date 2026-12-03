@@ -37,6 +37,7 @@
                     v-model="hpStore.healthcareProfessionalSectionFields.specialties"
                     test-id="mod-healthcare-professional-section-specialties"
                 />
+                <ModProfessionalGenderField v-model="editGender" />
                 <div class="mod-picker">
                     <label
                         for="locales"
@@ -91,7 +92,7 @@ import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessional
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import { useModerationScreenStore } from '~/stores/moderationScreenStore'
 import { useLocaleStore } from '~/stores/localeStore'
-import { Locale, NameReviewStatus } from '@findadoc/graphql'
+import { Gender, Locale, NameReviewStatus } from '@findadoc/graphql'
 import { useI18n } from '#imports'
 import { stableStringify } from '~/utils/stableStringify'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
@@ -132,6 +133,14 @@ watch(
     },
     { flush: 'sync' }
 )
+
+// The API types gender as nullable because the public cannot read it; the form always holds one (#224).
+const editGender = computed({
+    get: () => hpStore.healthcareProfessionalSectionFields.gender ?? Gender.Unknown,
+    set: (value: Gender) => {
+        hpStore.healthcareProfessionalSectionFields.gender = value
+    }
+})
 
 const spokenLanguageLabels = computed(() =>
     (hpStore.healthcareProfessionalSectionFields.spokenLanguages ?? [])
