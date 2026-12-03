@@ -35,7 +35,12 @@ describe('API CORS origins', () => {
 
     it('allows a local browser only outside production', () => {
         const local = { isLocal: true, websiteURL: undefined }
-        expect(isAllowedApiOrigin('http://localhost:3000', production)).toBe(true)
+        expect(isAllowedApiOrigin('http://localhost:3000', production)).toBe(false)
+        expect(isAllowedApiOrigin('http://localhost:4242', production)).toBe(false)
+        expect(isAllowedApiOrigin('http://127.0.0.1:4242', production)).toBe(false)
+        expect(isAllowedApiOrigin('http://localhost:3000', local)).toBe(true)
+        expect(isAllowedApiOrigin('http://localhost:4242', local)).toBe(true)
+        expect(isAllowedApiOrigin('http://127.0.0.1:4242', local)).toBe(true)
         expect(isAllowedApiOrigin('http://localhost:5173', production)).toBe(false)
         expect(isAllowedApiOrigin('http://localhost:5173', local)).toBe(true)
         expect(isAllowedApiOrigin('http://multilingual-online-clinic.localhost:3000', production)).toBe(false)

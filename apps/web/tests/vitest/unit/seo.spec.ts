@@ -229,6 +229,14 @@ describe('prerender HTML layout', () => {
         expect(page404).to.match(/layout:\s*false\b/)
         expect(page404).to.match(/name=["']error-layout["']/)
     })
+
+    it('marks the error layout noindex itself, because error.vue skips the app.vue head', () => {
+        const errorPage = readFileSync(join(rootDir, 'error.vue'), 'utf8')
+        const errorLayout = readFileSync(join(rootDir, 'layouts', 'errorLayout.vue'), 'utf8')
+
+        expect(errorPage).to.match(/name=["']error-layout["']/)
+        expect(errorLayout).to.match(/name:\s*'robots',\s*content:\s*'noindex',\s*key:\s*'robots'/)
+    })
 })
 
 /** `nitro.prerender { … }` with comment lines removed, so this cannot pass on comment text. */

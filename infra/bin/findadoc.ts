@@ -27,6 +27,7 @@ import {
     MCP_HOSTNAMES,
     MCP_STAGING_DOMAIN,
     SLACK_ALERTS_CHANNEL_ID,
+    SLACK_SUBMISSIONS_CHANNEL_ID,
     SLACK_WORKSPACE_ID,
 } from '../lib/environment.js'
 import { GithubDeployStack } from '../lib/githubDeployStack.js'
@@ -69,6 +70,7 @@ const alerts = new AlertsStack(app, 'FindadocAlerts', {
     env: FINDADOC_ENV,
     slackWorkspaceId: SLACK_WORKSPACE_ID,
     slackChannelId: SLACK_ALERTS_CHANNEL_ID,
+    slackSubmissionsChannelId: SLACK_SUBMISSIONS_CHANNEL_ID,
     database: database.instance,
 })
 
