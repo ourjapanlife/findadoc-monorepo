@@ -2,7 +2,7 @@
     <div
         data-testid="search-filter-bar"
         class="z-20 w-full border-b border-accent-bg bg-primary-bg/95 backdrop-blur-md"
-        :class="moreFiltersOpen ? 'relative' : 'sticky top-16'"
+        :class="expandedPanelShown ? 'relative' : 'sticky top-16'"
     >
         <div class="page-container flex flex-col gap-3 px-4 py-3 landscape:px-6">
             <!-- Summary row: count and controls side by side; on narrow screens the count drops below. -->
@@ -426,6 +426,9 @@ const formClass = computed(() => {
  * tall would cover the results it filters.
  */
 const moreFiltersOpen = ref(false)
+
+/** More filters is on screen only while Filters is open too; a collapsed bar is sticky again. */
+const expandedPanelShown = computed(() => moreFiltersOpen.value && filtersOpen.value !== false)
 
 onMounted(async () => {
     filtersOpen.value = window.matchMedia('(orientation: landscape)').matches

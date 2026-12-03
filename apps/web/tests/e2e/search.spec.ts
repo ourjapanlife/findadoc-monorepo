@@ -374,6 +374,19 @@ test.describe('Search page', () => {
             await expect(page.getByTestId('search-more-filters-count')).toHaveText('2')
         })
 
+        test('keeps the bar sticky unless More filters is on screen (#336)', async ({ page }) => {
+            await page.goto('/search')
+            const bar = page.getByTestId('search-filter-bar')
+            await expect(bar).toHaveCSS('position', 'sticky')
+
+            await page.getByTestId('search-more-filters-toggle').click()
+            await expect(bar).toHaveCSS('position', 'relative')
+
+            await page.getByTestId('search-filters-toggle').click()
+            await expect(page.getByTestId('search-more-filters')).toBeHidden()
+            await expect(bar).toHaveCSS('position', 'sticky')
+        })
+
         test('names the region in the summary when no prefecture is picked', async ({ page }) => {
             await page.goto('/search?language=en&region=kanto')
 

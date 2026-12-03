@@ -953,7 +953,7 @@
     "chipFemaleDoctors": "Medici donne",
     "chipMaleDoctors": "Medici uomini",
     "chipInsuranceAccepted": "Accetta l'assicurazione giapponese",
-    "chipSelfPay": "Senza assicurazione giapponese",
+    "chipSelfPay": "Non accetta l’assicurazione giapponese (solo a proprie spese)",
     "doctorsMatch": "{n} medico su {total} corrisponde ai tuoi filtri | {n} medici su {total} corrispondono ai tuoi filtri",
     "doctorsMatchShort": "{n} su {total} corrisponde | {n} su {total} corrispondono",
     "matchesTag": "Corrisponde"
