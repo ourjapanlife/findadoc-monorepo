@@ -769,7 +769,8 @@
     "alreadyArchived": "Dieser Eintrag ist bereits archiviert. Lade die Seite neu, um ihn zu sehen.",
     "notArchived": "Dieser Eintrag ist nicht archiviert. Lade die Seite neu, um ihn zu sehen.",
     "alreadyHidden": "Diese Einrichtung ist bereits ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
-    "notHidden": "Diese Einrichtung ist nicht ausgeblendet. Laden Sie die Seite neu, um es zu sehen."
+    "notHidden": "Diese Einrichtung ist nicht ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
+    "facilityHidden": "Diese Einrichtung ist ausgeblendet. Blenden Sie sie ein, bevor Sie sie archivieren."
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Gesprochene Sprachen",

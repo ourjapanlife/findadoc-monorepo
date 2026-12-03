@@ -186,7 +186,8 @@
     "alreadyArchived": "This record is already archived. Reload the page to see it.",
     "notArchived": "This record is not archived. Reload the page to see it.",
     "alreadyHidden": "This facility is already hidden. Reload the page to see it.",
-    "notHidden": "This facility is not hidden. Reload the page to see it."
+    "notHidden": "This facility is not hidden. Reload the page to see it.",
+    "facilityHidden": "This facility is hidden. Unhide it before you archive it."
   },
   "footer": {
     "poweredBy": "Powered by {name}",

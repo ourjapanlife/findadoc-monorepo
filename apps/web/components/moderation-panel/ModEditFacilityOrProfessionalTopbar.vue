@@ -46,7 +46,8 @@
                     <ButtonSpinner v-if="isPending('updateAndExit')" />
                     {{ t('modEditFacilityOrHPTopbar.updateAndExit') }}
                 </button>
-                <template v-if="moderationScreenStore.editFacilityScreenIsActive()">
+                <!-- Archived and hidden do not combine, so an archived facility offers neither. -->
+                <template v-if="moderationScreenStore.editFacilityScreenIsActive() && !selectedIsArchived">
                     <button
                         v-if="selectedIsHidden"
                         type="button"

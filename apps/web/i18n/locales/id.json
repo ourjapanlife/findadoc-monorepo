@@ -186,7 +186,8 @@
     "alreadyArchived": "Data ini sudah diarsipkan. Muat ulang halaman untuk melihatnya.",
     "notArchived": "Data ini tidak diarsipkan. Muat ulang halaman untuk melihatnya.",
     "alreadyHidden": "Fasilitas ini sudah disembunyikan. Muat ulang halaman untuk melihatnya.",
-    "notHidden": "Fasilitas ini tidak disembunyikan. Muat ulang halaman untuk melihatnya."
+    "notHidden": "Fasilitas ini tidak disembunyikan. Muat ulang halaman untuk melihatnya.",
+    "facilityHidden": "Fasilitas ini disembunyikan. Tampilkan lagi sebelum Anda mengarsipkannya."
   },
   "footer": {
     "poweredBy": "Didukung oleh {name}",

@@ -59,6 +59,8 @@ export enum ErrorCode {
     ALREADY_HIDDEN = 'ALREADY_HIDDEN',
     /** Unhide was asked for a facility that is not hidden. */
     NOT_HIDDEN = 'NOT_HIDDEN',
+    /** A hidden facility is not archived. The moderator unhides it first. */
+    FACILITY_HIDDEN = 'FACILITY_HIDDEN',
     INTERPRETER_HAS_BOOKINGS = 'INTERPRETER_HAS_BOOKINGS',
     /** A facility that is not online needs a Google place id (#228). */
     PLACE_ID_REQUIRED = 'PLACE_ID_REQUIRED',

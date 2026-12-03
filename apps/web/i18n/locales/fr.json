@@ -716,7 +716,8 @@
     "alreadyArchived": "Cette fiche est déjà archivée. Rechargez la page pour la voir.",
     "notArchived": "Cette fiche n'est pas archivée. Rechargez la page pour la voir.",
     "alreadyHidden": "Cet établissement est déjà masqué. Rechargez la page pour le voir.",
-    "notHidden": "Cet établissement n’est pas masqué. Rechargez la page pour le voir."
+    "notHidden": "Cet établissement n’est pas masqué. Rechargez la page pour le voir.",
+    "facilityHidden": "Cet établissement est masqué. Affichez-le avant de l’archiver."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Informations sur le professionnel de santé",

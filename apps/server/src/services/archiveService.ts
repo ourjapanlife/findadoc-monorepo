@@ -107,6 +107,12 @@ async function setFacilityArchive(
             throw new ArchiveRefused(ErrorCode.NOT_FOUND, 404)
         }
 
+        // Archived and hidden do not combine (facilities_archived_or_hidden). Unhiding first
+        // means unarchiving later cannot leave the clinic silently hidden.
+        if (change.archive && existing.hidden_at !== null) {
+            throw new ArchiveRefused(ErrorCode.FACILITY_HIDDEN, 409)
+        }
+
         if (change.archive) {
             const upcoming = await countUpcomingAppointments(transaction, id)
 

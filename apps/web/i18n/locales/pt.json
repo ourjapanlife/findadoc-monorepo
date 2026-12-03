@@ -674,7 +674,8 @@
     "alreadyArchived": "Este registro já está arquivado. Recarregue a página para vê-lo.",
     "notArchived": "Este registro não está arquivado. Recarregue a página para vê-lo.",
     "alreadyHidden": "Este estabelecimento já está oculto. Recarregue a página para ver.",
-    "notHidden": "Este estabelecimento não está oculto. Recarregue a página para ver."
+    "notHidden": "Este estabelecimento não está oculto. Recarregue a página para ver.",
+    "facilityHidden": "Este estabelecimento está oculto. Mostre-o novamente antes de arquivá-lo."
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Idiomas falados",

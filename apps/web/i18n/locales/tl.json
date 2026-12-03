@@ -621,7 +621,8 @@
     "alreadyArchived": "Naka-archive na ang record na ito. I-reload ang pahina para makita ito.",
     "notArchived": "Hindi naka-archive ang record na ito. I-reload ang pahina para makita ito.",
     "alreadyHidden": "Nakatago na ang pasilidad na ito. I-reload ang page para makita ito.",
-    "notHidden": "Hindi nakatago ang pasilidad na ito. I-reload ang page para makita ito."
+    "notHidden": "Hindi nakatago ang pasilidad na ito. I-reload ang page para makita ito.",
+    "facilityHidden": "Nakatago ang pasilidad na ito. Ipakita muli ito bago mo i-archive."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Detalye ng propesyonal sa kalusugan",

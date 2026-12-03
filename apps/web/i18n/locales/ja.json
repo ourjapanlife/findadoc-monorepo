@@ -674,7 +674,8 @@
     "alreadyArchived": "この記録はすでにアーカイブされています。ページを再読み込みしてください。",
     "notArchived": "この記録はアーカイブされていません。ページを再読み込みしてください。",
     "alreadyHidden": "この施設はすでに非表示です。ページを再読み込みして確認してください。",
-    "notHidden": "この施設は非表示ではありません。ページを再読み込みして確認してください。"
+    "notHidden": "この施設は非表示ではありません。ページを再読み込みして確認してください。",
+    "facilityHidden": "この施設は非表示です。アーカイブする前に表示に戻してください。"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "対応言語",

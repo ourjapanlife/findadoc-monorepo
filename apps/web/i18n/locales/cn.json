@@ -674,7 +674,8 @@
     "alreadyArchived": "此记录已归档。请重新加载页面查看。",
     "notArchived": "此记录未归档。请重新加载页面查看。",
     "alreadyHidden": "此机构已被隐藏。请重新加载页面查看。",
-    "notHidden": "此机构未被隐藏。请重新加载页面查看。"
+    "notHidden": "此机构未被隐藏。请重新加载页面查看。",
+    "facilityHidden": "此机构已被隐藏。请先取消隐藏，再进行归档。"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "使用语言",

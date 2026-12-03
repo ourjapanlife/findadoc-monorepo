@@ -42,6 +42,12 @@ async function setFacilityHidden(id: string, change: HideChange, updatedBy: stri
             throw new HideRefused(ErrorCode.NOT_FOUND, 404)
         }
 
+        // Archived and hidden do not combine (facilities_archived_or_hidden). An archived
+        // facility is already out of the directory and takes no bookings.
+        if (change.hide && existing.archived_at !== null) {
+            throw new HideRefused(ErrorCode.ALREADY_ARCHIVED, 409)
+        }
+
         const updated = await transaction.updateTable('facilities')
             .set({ ...hiddenColumns(change, updatedBy), updated_date: new Date().toISOString() })
             .where('id', '=', id)

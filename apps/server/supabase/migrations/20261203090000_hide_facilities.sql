@@ -9,6 +9,10 @@
 -- A hidden facility is left out of the public directory reads: search, clinic pages, hubs,
 -- the sitemap, the MCP server, and the doctor pages' clinic links. Booking does not read these
 -- columns. Later states (temporarily closed, and so on) are a separate change.
+--
+-- A facility is archived or hidden, never both: the two say different things about booking, and
+-- unarchiving must not leave a clinic silently hidden. The API refuses the second state, and
+-- facilities_archived_or_hidden is the last check.
 -- All columns are nullable, so existing rows stay listed and no backfill is needed. The table
 -- already grants the API and the db:prod roles, and the new columns hold no personal data, so
 -- no grant or policy changes.
@@ -28,3 +32,7 @@ ALTER TABLE facilities
       AND coalesce(btrim(hidden_by), '') <> ''
     )
   );
+
+ALTER TABLE facilities
+  ADD CONSTRAINT facilities_archived_or_hidden
+  CHECK (archived_at IS NULL OR hidden_at IS NULL);

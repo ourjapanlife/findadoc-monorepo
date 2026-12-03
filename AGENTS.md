@@ -240,7 +240,7 @@ Moderation forms that already have saved data open in preview. Create forms stay
 
 ## Hidden facilities
 
-A moderator hides a facility that is not ready for the public, such as a clinic testing booking (`hideFacility`, `facilities.hidden_at`). Hidden is not archived. Public directory reads leave a hidden facility out: search, counts, the clinic page, hubs and city lists, the sitemap and prerender, the MCP server, Maps-link matches, corrections, and doctor pages' clinic links. Moderators see it with a Hidden badge. Booking does not read `hidden_at`, so the booking link and clinic site keep working; an archived facility takes no bookings. A new public facility read filters `hidden_at` next to `archived_at`. Later states (temporarily closed and so on) are a separate change.
+A moderator hides a facility that is not ready for the public, such as a clinic testing booking (`hideFacility`, `facilities.hidden_at`). Hidden is not archived, and a facility is never both (`facilities_archived_or_hidden`): hiding an archived facility is refused, and a hidden one is unhidden before it is archived. Public directory reads leave a hidden facility out: search, counts, the clinic page, hubs and city lists, the sitemap and prerender, the MCP server, Maps-link matches, corrections, and doctor pages' clinic links. Moderators see it with a Hidden badge. Booking does not read `hidden_at`, so the booking link and clinic site keep working; an archived facility takes no bookings. A new public facility read filters `hidden_at` next to `archived_at`. Later states (temporarily closed and so on) are a separate change.
 
 ## Clinic hostnames
 

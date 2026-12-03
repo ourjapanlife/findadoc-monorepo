@@ -144,7 +144,8 @@
     "alreadyArchived": "Questa scheda è già archiviata. Ricarica la pagina per vederla.",
     "notArchived": "Questa scheda non è archiviata. Ricarica la pagina per vederla.",
     "alreadyHidden": "Questa struttura è già nascosta. Ricarica la pagina per vederlo.",
-    "notHidden": "Questa struttura non è nascosta. Ricarica la pagina per vederlo."
+    "notHidden": "Questa struttura non è nascosta. Ricarica la pagina per vederlo.",
+    "facilityHidden": "Questa struttura è nascosta. Mostrala di nuovo prima di archiviarla."
   },
   "footer": {
     "poweredBy": "Offerto da {name}",

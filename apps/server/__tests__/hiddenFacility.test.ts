@@ -9,6 +9,7 @@ import { generateRandomCreateFacilityInput } from '../src/fakeData/fakeFacilitie
 import { generateRandomCreateHealthcareProfessionalInput } from '../src/fakeData/fakeHealthcareProfessionals.js'
 import { featureIdToPlaceId } from '../src/places/mapsLink.js'
 import { ErrorCode } from '../src/result.js'
+import * as archiveService from '../src/services/archiveService.js'
 import * as clinicAccessService from '../src/services/clinicAccessService.js'
 import * as facilityService from '../src/services/facilityService.js'
 import * as facilityVisibilityService from '../src/services/facilityVisibilityService.js'
@@ -121,6 +122,38 @@ describe('hideFacility', () => {
             .set({ hidden_reason: 'Testing' })
             .where('id', '=', facilityId)
             .execute()).rejects.toThrow(/facilities_hidden_reason/)
+    })
+})
+
+describe('hidden and archived', () => {
+    it('refuses to hide an archived facility', async () => {
+        const facilityId = await createFacility()
+        expect((await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)).hasErrors).toBe(false)
+
+        const hidden = await facilityVisibilityService.hideFacility(facilityId, 'Testing', MODERATOR)
+
+        expect(hidden.errors?.[0]).toMatchObject({ field: 'hideFacility', errorCode: ErrorCode.ALREADY_ARCHIVED })
+    })
+
+    it('refuses to archive a hidden facility until it is unhidden', async () => {
+        const facilityId = await createFacility()
+        await hide(facilityId)
+
+        const archived = await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)
+        expect(archived.errors?.[0]).toMatchObject({ field: 'archiveFacility', errorCode: ErrorCode.FACILITY_HIDDEN })
+
+        expect((await facilityVisibilityService.unhideFacility(facilityId, MODERATOR)).hasErrors).toBe(false)
+        expect((await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)).hasErrors).toBe(false)
+    })
+
+    it('is enforced by the database', async () => {
+        const facilityId = await createFacility()
+        await hide(facilityId)
+
+        await expect(db.updateTable('facilities')
+            .set({ archived_at: new Date().toISOString(), archived_reason: 'Closed', archived_by: MODERATOR })
+            .where('id', '=', facilityId)
+            .execute()).rejects.toThrow(/facilities_archived_or_hidden/)
     })
 })
 
