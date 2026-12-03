@@ -942,7 +942,7 @@
     "genderHint": "Corrispondono solo i medici di cui conosciamo il genere.",
     "insuranceLabel": "Assicurazione sanitaria giapponese",
     "insuranceAccepted": "Accettata",
-    "insuranceSelfPay": "Solo a pagamento",
+    "insuranceSelfPay": "Non accettata, solo a proprie spese",
     "paymentHint": "Corrisponde una struttura che accetta almeno uno di questi metodi.",
     "clinicFiltersHint": "Corrispondono solo le strutture che abbiamo verificato.",
     "clearMoreFilters": "Cancella altri filtri",
@@ -953,9 +953,9 @@
     "chipFemaleDoctors": "Medici donne",
     "chipMaleDoctors": "Medici uomini",
     "chipInsuranceAccepted": "Accetta l'assicurazione giapponese",
-    "chipSelfPay": "Solo a pagamento",
+    "chipSelfPay": "Senza assicurazione giapponese",
     "doctorsMatch": "{n} medico su {total} corrisponde ai tuoi filtri | {n} medici su {total} corrispondono ai tuoi filtri",
-    "doctorsMatchShort": "{n} su {total} corrispondono",
+    "doctorsMatchShort": "{n} su {total} corrisponde | {n} su {total} corrispondono",
     "matchesTag": "Corrisponde"
   },
   "clinicPage": {

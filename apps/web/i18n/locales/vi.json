@@ -955,7 +955,7 @@
     "chipInsuranceAccepted": "Nhận bảo hiểm Nhật Bản",
     "chipSelfPay": "Chỉ tự chi trả",
     "doctorsMatch": "{n}/{total} bác sĩ phù hợp với bộ lọc | {n}/{total} bác sĩ phù hợp với bộ lọc",
-    "doctorsMatchShort": "{n}/{total} phù hợp",
+    "doctorsMatchShort": "{n}/{total} phù hợp | {n}/{total} phù hợp",
     "matchesTag": "Phù hợp"
   },
   "clinicPage": {

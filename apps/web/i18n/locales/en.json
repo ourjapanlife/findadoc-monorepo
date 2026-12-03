@@ -961,7 +961,7 @@
     "chipInsuranceAccepted": "Takes Japanese insurance",
     "chipSelfPay": "Self-pay only",
     "doctorsMatch": "{n} of {total} doctors matches your filters | {n} of {total} doctors match your filters",
-    "doctorsMatchShort": "{n} of {total} match",
+    "doctorsMatchShort": "{n} of {total} matches | {n} of {total} match",
     "matchesTag": "Matches"
   },
   "breadcrumbs": {

@@ -193,19 +193,9 @@
             v-if="professionals.length || listsNoDoctors"
             class="flex flex-col gap-3"
         >
-            <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <h3 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
-                    {{ professionalsCountText }}
-                </h3>
-                <p
-                    v-if="isFiltering"
-                    data-testid="search-details-match-count"
-                    aria-live="polite"
-                    class="m-0 text-sm font-medium text-primary"
-                >
-                    {{ matchCountText }}
-                </p>
-            </div>
+            <h3 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
+                {{ professionalsCountText }}
+            </h3>
             <!--
                 The clinic page narrows its own list by type and gender, even with no search (#336).
                 Nobody is hidden: matches move up and the rest are dimmed.
@@ -230,6 +220,13 @@
                     test-id="clinic-filter-gender"
                 />
             </div>
+            <DoctorMatchMeter
+                v-if="isFiltering"
+                :text="matchCountText"
+                :matching="matchingCount"
+                :total="orderedProfessionals.length"
+                test-id="search-details-match-count"
+            />
             <!-- A clinic can be listed before anyone names a doctor there (#21). Say so rather than leave a bare heading. -->
             <div
                 v-if="listsNoDoctors"
@@ -410,6 +407,7 @@ import { computed, nextTick, ref, watch, type ComponentPublicInstance } from 'vu
 import { useI18n } from 'vue-i18n'
 import { FacilitySource } from '@findadoc/graphql'
 import OpenMapsButton from '~/components/common/OpenMapsButton.vue'
+import DoctorMatchMeter from '~/components/search/DoctorMatchMeter.vue'
 import FilterSegments from '~/components/search/FilterSegments.vue'
 import SVGGlobeIcon from '~/assets/icons/globe-icon.svg'
 import SVGPhoneIcon from '~/assets/icons/phone-icon.svg'
@@ -565,10 +563,13 @@ const orderedProfessionals = computed(() => {
     return isFiltering.value ? [...all.filter(entry => entry.matches), ...all.filter(entry => !entry.matches)] : all
 })
 
+const matchingCount = computed(() => orderedProfessionals.value.filter(entry => entry.matches).length)
+
+// Plural on the matching count: "1 of 6 matches", "2 of 6 match".
 const matchCountText = computed(() => t('search.doctorsMatchShort', {
-    n: orderedProfessionals.value.filter(entry => entry.matches).length,
+    n: matchingCount.value,
     total: orderedProfessionals.value.length
-}))
+}, matchingCount.value))
 
 const professionals = computed(() => orderedProfessionals.value.map(({ professional, matches }) => ({
     matches,

@@ -83,6 +83,6 @@ describe('doctor matches on the clinic details (#336)', () => {
         await wrapper.find('[data-testid="clinic-filter-type-dentist"] input').setValue(true)
 
         expect(names(wrapper)[0]).toBe('Mei Example')
-        expect(wrapper.find('[data-testid="search-details-match-count"]').text()).toBe('1 of 4 match')
+        expect(wrapper.find('[data-testid="search-details-match-count"]').text()).toBe('1 of 4 matches')
     })
 })

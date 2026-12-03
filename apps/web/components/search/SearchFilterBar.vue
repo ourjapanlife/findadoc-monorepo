@@ -1,8 +1,8 @@
 <template>
     <div
         data-testid="search-filter-bar"
-        class="sticky top-16 z-20 max-h-[calc(100dvh-4rem)] w-full overflow-y-auto border-b border-accent-bg
-            bg-primary-bg/95 backdrop-blur-md"
+        class="z-20 w-full border-b border-accent-bg bg-primary-bg/95 backdrop-blur-md"
+        :class="moreFiltersOpen ? 'relative' : 'sticky top-16'"
     >
         <div class="page-container flex flex-col gap-3 px-4 py-3 landscape:px-6">
             <!-- Summary row: count and controls side by side; on narrow screens the count drops below. -->
@@ -420,7 +420,11 @@ const formClass = computed(() => {
     return filtersOpen.value ? 'grid' : 'hidden'
 })
 
-/** Closed on arrival. A link's more filters still show as chips under the bar. */
+/**
+ * Closed on arrival. A link's more filters still show as chips under the bar. While it is open
+ * the bar stops being sticky: open, it can be taller than a short screen, and a sticky bar that
+ * tall would cover the results it filters.
+ */
 const moreFiltersOpen = ref(false)
 
 onMounted(async () => {

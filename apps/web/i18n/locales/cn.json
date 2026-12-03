@@ -955,7 +955,7 @@
     "chipInsuranceAccepted": "可使用日本健康保险",
     "chipSelfPay": "仅限自费",
     "doctorsMatch": "{total} 位医生中有 {n} 位符合筛选条件 | {total} 位医生中有 {n} 位符合筛选条件",
-    "doctorsMatchShort": "{total} 位中 {n} 位符合",
+    "doctorsMatchShort": "{total} 位中 {n} 位符合 | {total} 位中 {n} 位符合",
     "matchesTag": "符合"
   },
   "clinicPage": {

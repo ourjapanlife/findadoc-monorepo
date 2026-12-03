@@ -955,7 +955,7 @@
     "chipInsuranceAccepted": "일본 건강보험 적용",
     "chipSelfPay": "자비 진료만",
     "doctorsMatch": "의사 {total}명 중 {n}명이 필터와 일치 | 의사 {total}명 중 {n}명이 필터와 일치",
-    "doctorsMatchShort": "{total}명 중 {n}명 일치",
+    "doctorsMatchShort": "{total}명 중 {n}명 일치 | {total}명 중 {n}명 일치",
     "matchesTag": "일치"
   },
   "breadcrumbs": {

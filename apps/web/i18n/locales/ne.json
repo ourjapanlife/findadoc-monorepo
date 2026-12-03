@@ -961,7 +961,7 @@
     "chipInsuranceAccepted": "जापानी बीमा स्वीकार्छ",
     "chipSelfPay": "आफ्नै खर्चमा मात्र",
     "doctorsMatch": "{total} जना डाक्टरमध्ये {n} जना तपाईंको फिल्टरसँग मिल्छन् | {total} जना डाक्टरमध्ये {n} जना तपाईंको फिल्टरसँग मिल्छन्",
-    "doctorsMatchShort": "{total} मध्ये {n} मिल्छन्",
+    "doctorsMatchShort": "{total} मध्ये {n} मिल्छन् | {total} मध्ये {n} मिल्छन्",
     "matchesTag": "मिल्छ"
   },
   "breadcrumbs": {

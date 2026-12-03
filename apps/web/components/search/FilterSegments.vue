@@ -11,14 +11,14 @@
         <legend class="field-label">
             {{ legend }}
         </legend>
-        <div class="flex w-full rounded-lg border border-border-strong bg-secondary-bg">
+        <div class="flex w-full rounded-full border border-border-strong bg-secondary-bg">
             <label
                 v-for="option in options"
                 :key="option.value"
                 :data-testid="`${testId}-${option.value || 'any'}`"
-                class="relative flex min-h-10 min-w-0 flex-1 cursor-pointer items-center justify-center px-2 py-1.5
+                class="relative flex min-h-10 min-w-0 flex-1 cursor-pointer items-center justify-center px-3 py-1.5
                     text-center text-sm/tight font-medium text-primary-text transition-colors not-first:border-l
-                    not-first:border-border-strong first:rounded-l-[7px] last:rounded-r-[7px] hover:bg-primary/5
+                    not-first:border-border-strong first:rounded-l-full last:rounded-r-full hover:bg-primary/5
                     has-checked:bg-primary has-checked:text-primary-text-inverted has-focus-visible:z-10
                     has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"
             >

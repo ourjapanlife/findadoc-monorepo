@@ -961,7 +961,7 @@
     "chipInsuranceAccepted": "日本の健康保険が使える",
     "chipSelfPay": "自費のみ",
     "doctorsMatch": "{total}人中{n}人の医師が条件に一致 | {total}人中{n}人の医師が条件に一致",
-    "doctorsMatchShort": "{total}人中{n}人が一致",
+    "doctorsMatchShort": "{total}人中{n}人が一致 | {total}人中{n}人が一致",
     "matchesTag": "一致"
   },
   "clinicPage": {

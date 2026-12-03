@@ -955,7 +955,7 @@
     "chipInsuranceAccepted": "Принимает японскую страховку",
     "chipSelfPay": "Только за свой счёт",
     "doctorsMatch": "Подходят под фильтры: {n} из {total} врачей | Подходят под фильтры: {n} из {total} врачей",
-    "doctorsMatchShort": "Подходят: {n} из {total}",
+    "doctorsMatchShort": "Подходят: {n} из {total} | Подходят: {n} из {total}",
     "matchesTag": "Подходит"
   },
   "clinicPage": {

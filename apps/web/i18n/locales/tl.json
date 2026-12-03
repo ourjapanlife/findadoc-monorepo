@@ -955,7 +955,7 @@
     "chipInsuranceAccepted": "Tumatanggap ng insurance ng Japan",
     "chipSelfPay": "Sariling bayad lang",
     "doctorsMatch": "{n} sa {total} doktor ang tugma sa iyong mga filter | {n} sa {total} doktor ang tugma sa iyong mga filter",
-    "doctorsMatchShort": "{n} sa {total} ang tugma",
+    "doctorsMatchShort": "{n} sa {total} ang tugma | {n} sa {total} ang tugma",
     "matchesTag": "Tugma"
   },
   "clinicPage": {

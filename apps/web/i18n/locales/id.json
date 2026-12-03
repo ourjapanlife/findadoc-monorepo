@@ -961,7 +961,7 @@
     "chipInsuranceAccepted": "Menerima asuransi Jepang",
     "chipSelfPay": "Hanya biaya sendiri",
     "doctorsMatch": "{n} dari {total} dokter cocok dengan filter Anda | {n} dari {total} dokter cocok dengan filter Anda",
-    "doctorsMatchShort": "{n} dari {total} cocok",
+    "doctorsMatchShort": "{n} dari {total} cocok | {n} dari {total} cocok",
     "matchesTag": "Cocok"
   },
   "breadcrumbs": {

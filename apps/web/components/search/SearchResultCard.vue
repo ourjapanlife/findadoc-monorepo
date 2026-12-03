@@ -64,13 +64,13 @@
         </ul>
 
         <!-- With a doctor filter set, say how many of the clinic's doctors it left (#336). -->
-        <p
+        <DoctorMatchMeter
             v-if="matchCountText"
-            data-testid="search-result-match-count"
-            class="m-0 text-sm font-medium text-primary"
-        >
-            {{ matchCountText }}
-        </p>
+            :text="matchCountText"
+            :matching="result.healthcareProfessionals.length"
+            :total="result.listedProfessionalCount ?? 0"
+            test-id="search-result-match-count"
+        />
 
         <p
             v-if="listsNoDoctors"
@@ -118,6 +118,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import DoctorMatchMeter from '~/components/search/DoctorMatchMeter.vue'
 import { useI18n } from 'vue-i18n'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
 import { formatHealthcareProfessionalName } from '~/utils/nameUtils'

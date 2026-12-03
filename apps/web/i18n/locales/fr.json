@@ -955,7 +955,7 @@
     "chipInsuranceAccepted": "Accepte l'assurance japonaise",
     "chipSelfPay": "Paiement intégral uniquement",
     "doctorsMatch": "{n} médecin sur {total} correspond à vos filtres | {n} médecins sur {total} correspondent à vos filtres",
-    "doctorsMatchShort": "{n} sur {total} correspondent",
+    "doctorsMatchShort": "{n} sur {total} correspond | {n} sur {total} correspondent",
     "matchesTag": "Correspond"
   },
   "clinicPage": {
