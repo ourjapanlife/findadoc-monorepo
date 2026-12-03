@@ -714,6 +714,23 @@ test.describe('Search page', () => {
             await expect(page.getByTestId('search-filter-summary').getByRole('listitem')).toHaveText(['English', 'Tokyo'])
         })
 
+        test('keeps the sheet roomy and its footer on screen on a small phone (#336)', async ({ page }) => {
+            await page.goto('/search?language=en&prefecture=tokyo&gender=female&insurance=accepted')
+            await expect(page.getByTestId('search-filter-summary')).toBeVisible()
+            await page.mouse.wheel(0, 400)
+
+            await openFilters(page)
+
+            // The chips step aside, since the sheet shows every filter, and the footer stays in reach.
+            await expect(page.getByTestId('search-filter-summary')).toBeHidden()
+            await expect(page.getByTestId('search-filters-done')).toBeInViewport({ ratio: 1 })
+            const body = await page.getByTestId('search-filters-body').boundingBox()
+            expect(body?.height ?? 0).toBeGreaterThan(240)
+
+            await page.getByTestId('search-filters-done').click()
+            await expect(page.getByTestId('search-filter-summary')).toBeVisible()
+        })
+
         test('clinic page links are real hrefs in portrait too', async ({ page }) => {
             await page.goto('/search')
 
