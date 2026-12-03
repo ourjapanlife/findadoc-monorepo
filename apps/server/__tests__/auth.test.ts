@@ -340,6 +340,29 @@ describe('getEffectiveScopes()', () => {
         expect(scopes.includes(Scope['create:bookings'])).toBe(true)
     })
 
+    it('strips archive scopes in production from a user whose token claims them (#347)', () => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(true)
+        const tokenUser = {
+            sub: 'user1',
+            name: 'User',
+            email: 'u@u.com',
+            roles: [Role.User],
+            scope: 'archive:facilities archive:healthcareprofessionals read:facilities'
+        }
+        const scopes = getEffectiveScopes(tokenUser)
+        expect(scopes).not.toContain(Scope['archive:facilities'])
+        expect(scopes).not.toContain(Scope['archive:healthcareprofessionals'])
+        expect(scopes).toContain(Scope['read:facilities'])
+    })
+
+    it('keeps archive scopes in production for a Moderator (#347)', () => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(true)
+        const modUser = { sub: 'mod1', name: 'Mod', email: 'm@m.com', roles: [Role.Moderator], scope: '' }
+        const scopes = getEffectiveScopes(modUser)
+        expect(scopes).toContain(Scope['archive:facilities'])
+        expect(scopes).toContain(Scope['archive:healthcareprofessionals'])
+    })
+
     it('strips write:clinic_memberships in production for Dev', () => {
         vi.spyOn(envVariables, 'isProduction').mockReturnValue(true)
         const devUser = {
@@ -455,7 +478,8 @@ describe('roleScopes invariant: no accidental changes', () => {
     const expectedRoleScopes: Record<Role, Scope[]> = {
         [Role.Admin]: [
             Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
-            Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'],
+            Scope['archive:healthcareprofessionals'],
+            Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
             Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
             Scope['read:users'], Scope['write:users'], Scope['delete:users'],
             Scope['read:profile'],
@@ -466,7 +490,8 @@ describe('roleScopes invariant: no accidental changes', () => {
         ],
         [Role.Moderator]: [
             Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
-            Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'],
+            Scope['archive:healthcareprofessionals'],
+            Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
             Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
             Scope['read:profile'], 
             Scope['write:posts'],
@@ -475,7 +500,8 @@ describe('roleScopes invariant: no accidental changes', () => {
         ],
         [Role.Dev]: [
             Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
-            Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'],
+            Scope['archive:healthcareprofessionals'],
+            Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
             Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
             Scope['read:users'], Scope['write:users'], Scope['delete:users'],
             Scope['read:profile'], 

@@ -247,6 +247,25 @@ describe('archive scopes', () => {
             .rejects.toMatchObject(unauthorized)
     })
 
+    const facilityScopes = [Scope['archive:facilities'], Scope['delete:facilities']] as const
+    const professionalScopes = [Scope['archive:healthcareprofessionals'], Scope['delete:healthcareprofessionals']] as const
+
+    it.each([
+        ['archiveFacility', ...facilityScopes],
+        ['unarchiveFacility', ...facilityScopes],
+        ['archiveHealthcareProfessional', ...professionalScopes],
+        ['unarchiveHealthcareProfessional', ...professionalScopes]
+    ])('%s takes the archive scope or the old delete scope from the token (#347)', async (name, archive, legacy) => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const args = { id: 'not-a-uuid', reason: 'Closed' }
+        const run = (context: UserContext) => Promise.resolve().then(() => mutation(name)({}, args, context, info))
+
+        await expect(run(contextWithScopes(archive))).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+        await expect(run(contextWithScopes(legacy))).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+        await expect(run(contextWithScopes(Scope['write:facilities'], Scope['write:healthcareprofessionals'])))
+            .rejects.toMatchObject(unauthorized)
+    })
+
     it.each(['hideFacility', 'unhideFacility'])(
         '%s lets a moderator through to validation and refuses a signed-in user',
         async name => {

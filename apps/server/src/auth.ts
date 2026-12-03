@@ -26,9 +26,13 @@ export enum Scope {
     'read:healthcareprofessionals' = 'read:healthcareprofessionals',
     'write:healthcareprofessionals' = 'write:healthcareprofessionals',
     'delete:healthcareprofessionals' = 'delete:healthcareprofessionals',
+    /** Archive and unarchive professionals (#347). Replaces delete:healthcareprofessionals (#348). */
+    'archive:healthcareprofessionals' = 'archive:healthcareprofessionals',
     'read:facilities' = 'read:facilities',
     'write:facilities' = 'write:facilities',
     'delete:facilities' = 'delete:facilities',
+    /** Archive and unarchive facilities (#347). Replaces delete:facilities (#348). */
+    'archive:facilities' = 'archive:facilities',
     'read:submissions' = 'read:submissions',
     'write:submissions' = 'write:submissions',
     'delete:submissions' = 'delete:submissions',
@@ -76,7 +80,8 @@ export const FACILITY_ROLES: readonly Role[] = [Role.FacilityOwner, Role.Facilit
 const roleScopes: Record<Role, Scope[]> = {
     [Role.Admin]: [
         Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
-        Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'],
+        Scope['archive:healthcareprofessionals'],
+        Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
         Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
         Scope['read:users'], Scope['write:users'], Scope['delete:users'],
         Scope['read:profile'], 
@@ -87,7 +92,8 @@ const roleScopes: Record<Role, Scope[]> = {
     ],
     [Role.Moderator]: [
         Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
-        Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'],
+        Scope['archive:healthcareprofessionals'],
+        Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
         Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
         Scope['read:profile'], 
         Scope['write:posts'],
@@ -96,7 +102,8 @@ const roleScopes: Record<Role, Scope[]> = {
     ],
     [Role.Dev]: [
         Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
-        Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'],
+        Scope['archive:healthcareprofessionals'],
+        Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
         Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
         Scope['read:users'], Scope['write:users'], Scope['delete:users'],
         Scope['read:profile'], 

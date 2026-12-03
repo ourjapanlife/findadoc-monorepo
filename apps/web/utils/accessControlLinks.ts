@@ -59,6 +59,11 @@ export const ACCESS_CONTROL_ENTRIES: AccessControlEntry[] = [
         kind: 'info'
     },
     {
+        scope: 'archive:facilities',
+        labelKey: 'accessPanel.scopes.archive_facilities',
+        kind: 'info'
+    },
+    {
         scope: 'read:healthcareprofessionals',
         labelKey: 'accessPanel.scopes.read_healthcareprofessionals',
         kind: 'route',
@@ -74,6 +79,11 @@ export const ACCESS_CONTROL_ENTRIES: AccessControlEntry[] = [
     {
         scope: 'delete:healthcareprofessionals',
         labelKey: 'accessPanel.scopes.delete_healthcareprofessionals',
+        kind: 'info'
+    },
+    {
+        scope: 'archive:healthcareprofessionals',
+        labelKey: 'accessPanel.scopes.archive_healthcareprofessionals',
         kind: 'info'
     },
     {
