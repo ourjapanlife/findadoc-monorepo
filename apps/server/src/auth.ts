@@ -1,4 +1,4 @@
-import { FastifyInstance, FastifyRequest } from 'fastify'
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { GraphQLError, type GraphQLResolveInfo } from 'graphql'
 import fastifyJwt from '@fastify/jwt'
 import buildGetJwks from 'get-jwks'
@@ -368,7 +368,7 @@ export const EMAIL_VERIFIED_CLAIM = 'https://findadoc.jp/email_verified'
 // This function builds the user context from the FastifyRequest object so it can be used in the graphQL resolvers.
 export async function buildUserContext(req: FastifyRequest): Promise<UserContext> {
     const userFromRequest = req?.user as User
-    const tokenRoles = userFromRequest['https://findadoc.jp/roles'] as Role[] || userFromRequest?.roles as Role[] || []
+    const tokenRoles = userFromRequest?.['https://findadoc.jp/roles'] as Role[] || userFromRequest?.roles as Role[] || []
 
     return {
         user: {
@@ -390,6 +390,85 @@ export async function buildUserContext(req: FastifyRequest): Promise<UserContext
 
 // This function intializes the auth server integration. 
 // It sets up the JWT authentication and verifies the token on every request.
+/** Body for a request whose bearer token does not verify, in GraphQL error shape so clients read the code. */
+export const INVALID_TOKEN_RESPONSE = {
+    errors: [{ message: 'Invalid or expired token', extensions: { code: 'UNAUTHENTICATED' } }]
+} as const
+
+/**
+ * Verifies the bearer token on every request. No header means the anonymous user.
+ * A header that does not verify (malformed, expired, wrong issuer) is the client's fault,
+ * so it gets 401 UNAUTHENTICATED instead of reaching the context builder with no user (#123).
+ */
+/** Body for a request whose token could not be checked because the signing keys could not be loaded. */
+export const KEY_SERVICE_UNAVAILABLE_RESPONSE = {
+    errors: [{ message: 'Sign-in could not be checked. Try again.', extensions: { code: 'SERVICE_UNAVAILABLE' } }]
+} as const
+
+/**
+ * The Auth0 signing keys could not be loaded, so the token was never checked. That is our failure,
+ * not the client's, so it must not answer 401 the way a bad token does (#334 follow-up).
+ */
+export class KeyServiceUnavailableError extends Error {
+    readonly code: string
+
+    constructor(code: string) {
+        super('Signing keys unavailable')
+        this.name = 'KeyServiceUnavailableError'
+        this.code = code
+    }
+}
+
+// get-jwks codes that mean the token itself is wrong: no key with its kid, or a domain we do not trust.
+const TOKEN_KEY_ERROR_CODES: ReadonlySet<string> = new Set(['JWK_NOT_FOUND', 'DOMAIN_NOT_ALLOWED'])
+
+function errorCodeOf(error: unknown): string | undefined {
+    const code = error instanceof Error ? (error as { code?: unknown }).code : undefined
+    return typeof code === 'string' ? code : undefined
+}
+
+/**
+ * Loads the public key for a token. A token whose key is not in the set stays a token error (401).
+ * Any other failure (Auth0 unreachable, a bad response) becomes KeyServiceUnavailableError.
+ */
+export async function loadTokenKey(loadKey: () => Promise<string>): Promise<string> {
+    try {
+        return await loadKey()
+    } catch (error) {
+        const code = errorCodeOf(error)
+        if (code !== undefined && TOKEN_KEY_ERROR_CODES.has(code)) {
+            throw error
+        }
+        throw new KeyServiceUnavailableError(code ?? 'KEY_FETCH_FAILED')
+    }
+}
+
+export async function authenticateRequest(request: FastifyRequest, reply: FastifyReply): Promise<void> {
+    const authHeader = request.headers.authorization
+    if (authHeader === undefined || authHeader === '') {
+        request.user = {
+            sub: ANONYMOUS_USER_SUB,
+            name: 'Anonymous',
+            email: '',
+            roles: [Role.User],
+            scope: ''
+        } satisfies User
+        return
+    }
+
+    try {
+        await request.jwtVerify()
+    } catch (err) {
+        if (err instanceof KeyServiceUnavailableError) {
+            logger.error('Could not load the signing keys to check a bearer token', errorLogFields(err))
+            await reply.code(503).send(KEY_SERVICE_UNAVAILABLE_RESPONSE)
+            return
+        }
+        logger.warn('Rejected an invalid bearer token', errorLogFields(err))
+        await reply.code(401).send(INVALID_TOKEN_RESPONSE)
+    }
+}
+
 export async function initializeAuth(fastify: FastifyInstance) {
     logger.debug('🔓 Initializing Auth system...')
 
@@ -405,9 +484,11 @@ export async function initializeAuth(fastify: FastifyInstance) {
         secret: async (request: any, token: any) => {
             const { kid, alg } = token.header
 
-            return getJwks.getPublicKey({kid, 
-                domain: 'https://findadoc.jp.auth0.com', 
-                alg})
+            return loadTokenKey(() => getJwks.getPublicKey({
+                kid,
+                domain: 'https://findadoc.jp.auth0.com',
+                alg
+            }))
         },
         // Correcting the 'algorithm' property
         sign: {
@@ -415,36 +496,7 @@ export async function initializeAuth(fastify: FastifyInstance) {
         }
     })
 
-    //We want the user to be authenticated for every request. This hook will verify the JWT token on every request
-    // This also allows us to retrieve the user object from the JWT token
-    fastify.addHook('preHandler', async (request: FastifyRequest) => {
-        // Check if Authorization header exists
-        const authHeader = request.headers.authorization
-        const tokenExists = !!authHeader
-        
-        if (tokenExists) {
-            try {
-                // If token exists, verify it
-                await request.jwtVerify()
-                // Token is valid, request.user is now available
-                    
-                return
-            } catch (err) {
-                // Token is invalid
-                logger.error('Invalid token', errorLogFields(err)) 
-                return
-            }
-        }
-            
-        // If no token, continue without authentication (as anonymous user)
-        request.user = {
-            sub: ANONYMOUS_USER_SUB,
-            name: 'Anonymous',
-            email: '',
-            roles: [Role.User],
-            scope: ''
-        } satisfies User
-    })
+    fastify.addHook('preHandler', authenticateRequest)
 
     logger.debug('🔐 Initialized Auth system.')
 }

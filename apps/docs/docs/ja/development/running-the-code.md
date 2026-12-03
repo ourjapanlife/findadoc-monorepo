@@ -49,12 +49,11 @@ pnpm dev
 | `pnpm dev` | サイト、ローカルAPI、MCPサーバー |
 | `pnpm dev:web` | サイトとローカルAPI（MCPサーバーなし） |
 | `pnpm dev:seeded` | ローカルデータベースをリセット・シードしてから、サイトとAPI |
-| `pnpm dev:api` | サイトのみ（本番API `https://api.findadoc.jp` に接続） |
 | `pnpm dev:server` | ローカルAPIのみ |
 | `pnpm dev:mcp` | STDIOのMCPサーバー |
 | `pnpm dev:mcp:http` | Streamable HTTPのMCPサーバー |
 
-サイトは `http://localhost:3000`、APIは `http://127.0.0.1:4000` で動きます。
+サイトは `http://localhost:3000`、APIは `http://127.0.0.1:4000` で動きます。ローカルのサイトは常にローカルAPIを使います。本番APIは `localhost` と `127.0.0.1` のオリジンを拒否します（`apps/server/src/apiCors.ts`）。
 
 ## ウェブサイト（`apps/web`）
 
@@ -211,6 +210,8 @@ pnpm test                # web、MCP、utilsのユニットテスト（カバレ
 pnpm test:server         # APIのテスト（カバレッジ付き、ローカルデータベースが必要）
 pnpm test:e2e            # ウェブサイトのPlaywright
 ```
+
+Playwright はモデレーター権限を持つ Auth0 テストユーザーでサインインし、モデレーションのスペックは実際に編集を保存します。接続先はローカル API だけにしてください。テストモード（`NUXT_IS_TESTING_MODE`）では、サイトのクエリは常に `http://127.0.0.1:4000` に送られます。すべてのスペックは `apps/web/tests/e2e/fixtures.ts` から `test` を読み込み、これが `api.findadoc.jp` への通信をブロックして、呼び出したテストを失敗させます。ページのモックは `api.findadoc.jp` に一致させないでください。その `route.continue()` がこのブロックを飛ばしてしまいます。
 
 ウェブサイトのリントは、`eslint-plugin-better-tailwindcss` で Tailwind のクラスを `apps/web/assets/css/tailwind.css` と照合します。Tailwind v4 の正規の書き方があるクラス（`h-5 w-5` は `size-5`）、非推奨や不明なクラス、矛盾・重複するクラス、余分な空白、Tailwind の順序に沿わないクラス（`btn` などのコンポーネントクラスが先頭）があると失敗します。ほとんどは `pnpm lint:fix` で直ります。Tailwind ではないフック用のクラスは、`apps/web/eslint.config.js` のルールの `ignore` に加えます。
 

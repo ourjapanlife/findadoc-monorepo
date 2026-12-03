@@ -1,6 +1,5 @@
-import { test as setup } from '@playwright/test'
 
-import { auth0Login, consentDeniedCookie } from './fixtures'
+import { auth0Login, consentDeniedCookie, test as setup } from './fixtures'
 
 /**
  * Resource-owner login + cookies used by Nuxt testing mode (auth_token / id_token).

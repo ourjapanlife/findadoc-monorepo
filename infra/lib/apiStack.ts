@@ -161,6 +161,10 @@ export class ApiStack extends Stack {
 
         props.database.grantConnect(this.apiFunction, props.apiDatabaseUser)
 
+        // New-submission notices for the moderators' Slack channel (FindadocAlerts).
+        props.alerts.submissionsTopic.grantPublish(this.apiFunction)
+        this.apiFunction.addEnvironment('SUBMISSIONS_TOPIC_ARN', props.alerts.submissionsTopic.topicArn)
+
         // Booking upload retention (#159, apps/server/docs/booking-retention.md). Same network and
         // database user as the API. FindadocUploads grants it S3 delete and sets the bucket.
         this.purgeFunction = new NodejsFunction(this, 'BookingPurge', {

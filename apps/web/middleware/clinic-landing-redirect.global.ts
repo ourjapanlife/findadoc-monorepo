@@ -14,8 +14,7 @@ export default defineNuxtRouteMiddleware(async to => {
         return
     }
 
-    const config = useRuntimeConfig()
-    const sites = await hostedClinicIndex(graphqlEndpoint(config.public.NUXT_USE_LOCAL_API))
+    const sites = await hostedClinicIndex(graphqlEndpoint())
     const target = clinicLandingRedirectTarget(to.fullPath, mode, sites, useRequestHost().host)
     if (target === undefined) {
         return
