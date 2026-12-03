@@ -212,7 +212,8 @@ const distanceText = computed(() => {
 const matchCountText = computed(() => {
     const total = props.result.listedProfessionalCount ?? 0
     const matching = props.result.healthcareProfessionals.length
-    if (!props.showMatchCount || !total || !matching) return ''
+    // "1 of 1" says nothing a lone doctor's name does not.
+    if (!props.showMatchCount || total < 2 || !matching) return ''
     return t('search.doctorsMatch', { n: matching, total }, matching)
 })
 

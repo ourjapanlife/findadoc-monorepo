@@ -43,7 +43,7 @@
             v-if="chips.length > 1"
             type="button"
             data-testid="search-filter-chips-clear"
-            class="h-8 rounded-full px-2 text-sm font-medium text-primary underline-offset-2 hover:underline"
+            class="h-8 text-sm font-medium text-primary underline-offset-2 hover:underline"
             @click="emit('clear')"
         >
             {{ t('search.clearFilters') }}

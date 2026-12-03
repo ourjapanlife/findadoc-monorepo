@@ -621,10 +621,6 @@ function clearMoreFromPanel() {
 
 const moreFilterCount = computed(() => countMoreFilters(searchResultsStore.filters))
 
-const activeFilterCount = computed(() =>
-    [specialtyGroup.value, specialty.value, language.value, region.value, prefecture.value, searchResultsStore.selectedCity]
-        .filter(Boolean).length + moreFilterCount.value)
-
 const CHIP = {
     SPECIALTY: 'specialty',
     LANGUAGE: 'language',
@@ -670,6 +666,12 @@ const activeChips = computed(() => {
     ]
     return chips.filter((chip): chip is { key: string, label: string } => !!chip.label)
 })
+
+/*
+ * One per chip, so the badge and the chips always agree. A prefecture names its region and a
+ * specialty its group, so neither counts twice.
+ */
+const activeFilterCount = computed(() => activeChips.value.length)
 
 /** Removing the area chip clears the whole place: region, prefecture, and city. */
 function removeChip(key: string) {
