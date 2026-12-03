@@ -1554,6 +1554,11 @@
     "title": "Oras ng bukas",
     "closed": "Sarado",
     "disclaimer": "Oras sa Japan. Maaaring magbago ang oras, kaya magtanong muna sa klinika bago pumunta.",
+    "today": "Ngayon: {times}",
+    "todayHoliday": "Ngayon (pista opisyal): {times}",
+    "closedToday": "Sarado ngayon",
+    "closedTodayHoliday": "Sarado ngayon (pista opisyal)",
+    "todayMarker": "Ngayon",
     "days": {
       "monday": "Lunes",
       "tuesday": "Martes",

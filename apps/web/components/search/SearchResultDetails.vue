@@ -132,6 +132,7 @@
                     </dd>
                 </div>
             </dl>
+            <OpeningToday :hours="facility.openingHours" />
             <JapaneseInsuranceNote :value="facility.japaneseInsurance" />
         </header>
 
@@ -153,12 +154,17 @@
                     v-for="row in hoursRows"
                     :key="row.day"
                 >
-                    <dt class="font-semibold text-primary-text">
+                    <dt class="flex items-center gap-2 font-semibold text-primary-text">
                         {{ row.label }}
+                        <span
+                            v-if="row.day === todayRow"
+                            class="chip h-5 px-2 text-xs"
+                            data-testid="facility-opening-hours-today"
+                        >{{ t('openingHours.todayMarker') }}</span>
                     </dt>
                     <dd
                         class="m-0"
-                        :class="row.closed ? 'text-primary-text-muted' : 'text-primary-text'"
+                        :class="hoursRowClass(row)"
                     >
                         {{ row.times }}
                     </dd>
@@ -376,7 +382,8 @@ import { noteSearchDetailsContact, type EventProps } from '~/utils/analyticsEven
 import { professionalPath } from '~/utils/doctorPath'
 import { formatPaymentOptions } from '~/utils/paymentOptions'
 import { spokenLanguageNames } from '~/utils/languageName'
-import { openingHoursRows, visitorNote } from '~/utils/openingHours'
+import { openingDayOn, openingHoursRows, visitorNote, type OpeningHoursRow } from '~/utils/openingHours'
+import { useJapanToday } from '~/composables/useJapanToday'
 import { facilityEmail,
     facilityMapsUrl,
     facilityPhone,
@@ -457,6 +464,17 @@ const facilityLanguages = computed(() => spokenLanguageNames(props.facility.supp
 
 // Unknown hours are an empty list and show nothing. The note follows the reader's language (#294).
 const hoursRows = computed(() => openingHoursRows(props.facility.openingHours, t))
+// Today's row is marked in the browser only; the page is prerendered (#294).
+const japanToday = useJapanToday()
+const todayRow = computed(() => (japanToday.value ? openingDayOn(japanToday.value) : null))
+
+function hoursRowClass(row: OpeningHoursRow): string[] {
+    const classes = [row.closed ? 'text-primary-text-muted' : 'text-primary-text']
+    if (row.day === todayRow.value) {
+        classes.push('font-semibold')
+    }
+    return classes
+}
 const note = computed(() => visitorNote(props.facility, isJapanese.value))
 
 const professionals = computed(() => props.facility.healthcareProfessionals.map(professional => ({

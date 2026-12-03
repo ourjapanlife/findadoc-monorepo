@@ -66,6 +66,7 @@ export {
 export type { OptionalsRemoved } from './types.js'
 export { distanceMeters, type GeoPoint } from './geo.js'
 export { hasUsableMapPin } from './mapPin.js'
+export { isJapanesePublicHoliday, japanesePublicHolidays } from './japaneseHolidays.js'
 export {
     cleanHoursRepeat,
     EVERY_WEEK,

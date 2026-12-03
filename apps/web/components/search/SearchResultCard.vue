@@ -45,6 +45,7 @@
             </svg>
         </div>
 
+        <OpeningToday :hours="result.openingHours" />
         <JapaneseInsuranceNote
             :value="result.japaneseInsurance"
             :guide-link="false"

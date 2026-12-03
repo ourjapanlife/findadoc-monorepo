@@ -1554,6 +1554,11 @@
     "title": "Giờ làm việc",
     "closed": "Nghỉ",
     "disclaimer": "Giờ Nhật Bản. Giờ làm việc có thể thay đổi, vì vậy hãy hỏi phòng khám trước khi đến.",
+    "today": "Hôm nay: {times}",
+    "todayHoliday": "Hôm nay (ngày lễ): {times}",
+    "closedToday": "Hôm nay nghỉ",
+    "closedTodayHoliday": "Hôm nay nghỉ (ngày lễ)",
+    "todayMarker": "Hôm nay",
     "days": {
       "monday": "Thứ Hai",
       "tuesday": "Thứ Ba",

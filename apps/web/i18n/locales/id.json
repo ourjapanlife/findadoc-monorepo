@@ -1554,6 +1554,11 @@
     "title": "Jam buka",
     "closed": "Tutup",
     "disclaimer": "Waktu Jepang. Jam buka bisa berubah, jadi tanyakan ke klinik sebelum datang.",
+    "today": "Hari ini: {times}",
+    "todayHoliday": "Hari ini (hari libur nasional): {times}",
+    "closedToday": "Tutup hari ini",
+    "closedTodayHoliday": "Tutup hari ini (hari libur nasional)",
+    "todayMarker": "Hari ini",
     "days": {
       "monday": "Senin",
       "tuesday": "Selasa",

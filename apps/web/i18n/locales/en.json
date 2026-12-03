@@ -1554,6 +1554,11 @@
     "title": "Opening hours",
     "closed": "Closed",
     "disclaimer": "Japan time. Hours can change, so check with the clinic before you go.",
+    "today": "Today: {times}",
+    "todayHoliday": "Today (public holiday): {times}",
+    "closedToday": "Closed today",
+    "closedTodayHoliday": "Closed today (public holiday)",
+    "todayMarker": "Today",
     "days": {
       "monday": "Monday",
       "tuesday": "Tuesday",

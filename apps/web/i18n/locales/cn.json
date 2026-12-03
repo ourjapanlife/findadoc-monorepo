@@ -1554,6 +1554,11 @@
     "title": "营业时间",
     "closed": "休诊",
     "disclaimer": "日本时间。时间可能变动，前往前请先向诊所确认。",
+    "today": "今天: {times}",
+    "todayHoliday": "今天（法定节假日）: {times}",
+    "closedToday": "今天休诊",
+    "closedTodayHoliday": "今天休诊（法定节假日）",
+    "todayMarker": "今天",
     "days": {
       "monday": "星期一",
       "tuesday": "星期二",
