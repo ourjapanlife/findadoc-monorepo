@@ -1440,9 +1440,9 @@ export type HealthcareProfessional = {
   facilityIds: Array<Scalars['ID']['output']>;
   /**
    * The professional's gender (#224). UNKNOWN until a moderator sets it from a source.
-   * Internal until doctor pages show it: null unless the user can edit healthcare professionals.
+   * Doctor pages show MALE and FEMALE only; UNSPECIFIED and UNKNOWN show nothing.
    */
-  gender?: Maybe<Gender>;
+  gender: Gender;
   /** Unique identifier for the healthcare professional. */
   id: Scalars['ID']['output'];
   /** Suggestion for a dual license. A moderator decides whether to apply it. */
@@ -4120,7 +4120,7 @@ export type HealthcareProfessionalResolvers<ContextType = any, ParentType extend
   createdDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   degrees?: Resolver<Array<ResolversTypes['Degree']>, ParentType, ContextType>;
   facilityIds?: Resolver<Array<ResolversTypes['ID']>, ParentType, ContextType>;
-  gender?: Resolver<Maybe<ResolversTypes['Gender']>, ParentType, ContextType>;
+  gender?: Resolver<ResolversTypes['Gender'], ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   licenseRecommendation?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   licenseReview?: Resolver<Maybe<ResolversTypes['LicenseReviewStatus']>, ParentType, ContextType>;

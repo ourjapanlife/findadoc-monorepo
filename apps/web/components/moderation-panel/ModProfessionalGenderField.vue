@@ -9,22 +9,26 @@
         <p class="m-0 text-sm text-primary-text-muted">
             {{ t('modHealthcareProfessionalSection.genderHint') }}
         </p>
-        <label
-            v-for="option in options"
-            :key="option.value"
-            class="flex items-start gap-2 text-sm text-primary-text"
-        >
-            <input
-                v-model="gender"
-                :data-testid="option.testId"
-                class="mt-1"
-                type="radio"
-                :name="radioName"
-                :value="option.value"
-                :disabled="!isEditing"
+        <div class="flex flex-wrap gap-2">
+            <label
+                v-for="option in options"
+                :key="option.value"
+                class="chip cursor-pointer has-checked:border-primary has-checked:bg-primary
+                    has-checked:text-primary-text-inverted has-focus-visible:outline-2 has-focus-visible:outline-offset-2
+                    has-focus-visible:outline-primary has-disabled:cursor-not-allowed has-disabled:opacity-70"
             >
-            <span>{{ option.label }}</span>
-        </label>
+                <input
+                    v-model="gender"
+                    :data-testid="option.testId"
+                    class="sr-only"
+                    type="radio"
+                    :name="radioName"
+                    :value="option.value"
+                    :disabled="!isEditing"
+                >
+                <span>{{ option.label }}</span>
+            </label>
+        </div>
     </fieldset>
 </template>
 
@@ -38,6 +42,7 @@ import { useModerationFormEditing } from '~/composables/useModerationFormMode'
  * A professional's gender (#224). Unknown is the default and means nobody has checked.
  * A moderator sets it only from a source, such as the clinic's site or a call, and never
  * guesses from a name or a photo. "Chose not to say" is an answer, not a blank.
+ * Each choice is a pill with the same colors, so no gender gets its own color.
  */
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()

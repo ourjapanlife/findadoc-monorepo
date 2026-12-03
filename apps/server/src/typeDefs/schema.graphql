@@ -262,9 +262,9 @@ type HealthcareProfessional {
   nameReview: NameReviewStatus
   """
   The professional's gender (#224). UNKNOWN until a moderator sets it from a source.
-  Internal until doctor pages show it: null unless the user can edit healthcare professionals.
+  Doctor pages show MALE and FEMALE only; UNSPECIFIED and UNKNOWN show nothing.
   """
-  gender: Gender
+  gender: Gender!
   """Medical specialties practiced."""
   specialties: [Specialty!]!
   """IDs of facilities where this professional practices."""

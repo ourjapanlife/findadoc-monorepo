@@ -45,6 +45,10 @@
             </svg>
         </div>
 
+        <JapaneseInsuranceNote
+            :value="result.japaneseInsurance"
+            :guide-link="false"
+        />
         <ul
             v-if="languages.length"
             class="m-0 flex list-none flex-wrap gap-1.5 p-0"

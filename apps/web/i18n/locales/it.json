@@ -1013,10 +1013,14 @@
     "specialties": "Specialità",
     "languages": "Lingue parlate",
     "additionalInfo": "Per i pazienti",
-    "facilities": "Cliniche"
+    "facilities": "Cliniche",
+    "gender": "Genere",
+    "genderFemale": "Femmina",
+    "genderMale": "Maschio"
   },
   "insuranceNote": {
-    "notAccepted": "Questo studio non accetta l'assicurazione sanitaria pubblica giapponese. La visita è a pagamento privato.",
+    "accepted": "Accetta l'assicurazione sanitaria giapponese",
+    "selfPay": "A pagamento privato: niente assicurazione sanitaria giapponese",
     "guideLink": "Come funziona il pagamento delle cure in Giappone"
   },
   "hubPage": {

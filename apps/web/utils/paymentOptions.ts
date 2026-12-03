@@ -109,6 +109,19 @@ export function paymentOptionsInput(options: readonly PaymentOption[]): PaymentO
  * One line for the clinic page, such as "Cash, Credit card (Visa, JCB)".
  * Empty when the list is unknown, so the page shows nothing.
  */
+/**
+ * Payment types only, without brands, for compact cards such as the doctor page's clinic list (#20).
+ * The clinic page shows the brands. Unknown (an empty list) is ''.
+ */
+export function formatPaymentTypes(
+    options: readonly PaymentOption[] | null | undefined,
+    t: Translate
+): string {
+    return normalizePaymentOptions(options ?? [])
+        .map(option => paymentTypeLabel(option.paymentType, t))
+        .join(', ')
+}
+
 export function formatPaymentOptions(
     options: readonly PaymentOption[] | null | undefined,
     t: Translate
