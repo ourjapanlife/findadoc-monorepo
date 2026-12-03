@@ -469,7 +469,8 @@
     "archiveFilterActive": "仅有效",
     "archiveFilterArchived": "仅已归档",
     "archiveFilterAll": "公开和已归档",
-    "archivedBadge": "已归档"
+    "archivedBadge": "已归档",
+    "hiddenBadge": "已隐藏"
   },
   "modFacilitySection": {
     "addresses": "地址",
@@ -610,7 +611,20 @@
     "archivedBannerTitle": "已归档",
     "archivedBannerFacility": "此医疗机构对公众隐藏，记录仍然保留。",
     "archivedBannerHealthcareProfessional": "此医疗专业人员对公众隐藏，记录仍然保留。",
-    "archivedReason": "原因：{reason}"
+    "archivedReason": "原因：{reason}",
+    "hide": "隐藏",
+    "unhide": "取消隐藏",
+    "hideButtonText": "从目录中隐藏",
+    "hideTitleFacility": "要隐藏此机构吗？",
+    "hideExplanationFacility": "机构 {facility}（ID：{id}）将不会出现在搜索、诊所页面、汇总页面和医生页面中。它仍可通过预约链接和诊所网站接受预约，因此诊所可以测试预约功能。不会删除任何内容，之后可以取消隐藏。",
+    "hideReasonLabel": "隐藏原因（必填）",
+    "hideReasonPlaceholder": "例如：诊所正在测试预约",
+    "hideReasonRequired": "隐藏前请填写原因。",
+    "facilityHiddenSuccessfully": "已隐藏机构。它不在公开目录中，但仍接受预约。",
+    "facilityUnhiddenSuccessfully": "已取消隐藏机构。它重新出现在公开目录中。",
+    "unhideConfirmationFacility": "要在公开目录中重新显示机构 {facility}（ID：{id}）吗？",
+    "hiddenBannerTitle": "已隐藏",
+    "hiddenBannerFacility": "此机构不在公开目录中，但仍接受预约。"
   },
   "modCopyId": {
     "facilityId": "机构 ID",
@@ -658,7 +672,10 @@
     "invalidOpeningHours": "请检查营业时间：每个时段的结束时间必须晚于开始时间，同一天的时段不能重叠。",
     "additionalInfoBothLanguages": "请用英语和日语填写访客说明，或两者都留空。",
     "alreadyArchived": "此记录已归档。请重新加载页面查看。",
-    "notArchived": "此记录未归档。请重新加载页面查看。"
+    "notArchived": "此记录未归档。请重新加载页面查看。",
+    "alreadyHidden": "此机构已被隐藏。请重新加载页面查看。",
+    "notHidden": "此机构未被隐藏。请重新加载页面查看。",
+    "facilityHidden": "此机构已被隐藏。请先取消隐藏，再进行归档。"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "使用语言",
@@ -918,6 +935,7 @@
     "mapUnavailable": "地图无法加载。",
     "mapUnavailableHint": "其余结果不受影响。",
     "notOnMap": "所有结果都已显示在地图上 | 1 条结果暂未显示在地图上 | {n} 条结果暂未显示在地图上",
+    "onlineNotOnMap": "所有结果都已显示在地图上 | 1 条仅限线上的结果不显示在地图上 | {n} 条仅限线上的结果不显示在地图上",
     "nearMe": "我附近",
     "nearMeLocating": "正在获取您的位置…位置信息仅在此设备上使用。",
     "nearMeSorted": "按直线距离由近到远排列。位置信息仅在此设备上使用。",

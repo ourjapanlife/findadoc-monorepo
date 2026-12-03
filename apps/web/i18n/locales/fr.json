@@ -511,7 +511,8 @@
     "archiveFilterActive": "Actifs uniquement",
     "archiveFilterArchived": "Archivés uniquement",
     "archiveFilterAll": "Actifs et archivés",
-    "archivedBadge": "Archivé"
+    "archivedBadge": "Archivé",
+    "hiddenBadge": "Masqué"
   },
   "modFacilitySection": {
     "addresses": "Adresses",
@@ -652,7 +653,20 @@
     "archivedBannerTitle": "Archivé",
     "archivedBannerFacility": "Cet établissement est masqué pour le public. Sa fiche est conservée.",
     "archivedBannerHealthcareProfessional": "Ce professionnel de santé est masqué pour le public. Sa fiche est conservée.",
-    "archivedReason": "Motif : {reason}"
+    "archivedReason": "Motif : {reason}",
+    "hide": "Masquer",
+    "unhide": "Afficher",
+    "hideButtonText": "Masquer de l’annuaire",
+    "hideTitleFacility": "Masquer cet établissement ?",
+    "hideExplanationFacility": "L’établissement {facility} (ID : {id}) n’apparaîtra plus dans la recherche, sur sa page clinique, sur les pages de synthèse ni sur les pages des médecins. Il accepte toujours les réservations via son lien de réservation et son site clinique, afin que la clinique puisse tester la réservation. Rien n’est supprimé, et vous pourrez l’afficher à nouveau plus tard.",
+    "hideReasonLabel": "Motif du masquage (obligatoire)",
+    "hideReasonPlaceholder": "Par exemple : la clinique teste la réservation",
+    "hideReasonRequired": "Saisissez un motif avant de masquer.",
+    "facilityHiddenSuccessfully": "Établissement masqué. Il n’est plus dans l’annuaire public et accepte toujours les réservations.",
+    "facilityUnhiddenSuccessfully": "Établissement affiché. Il est de nouveau dans l’annuaire public.",
+    "unhideConfirmationFacility": "Afficher à nouveau l’établissement {facility} (ID : {id}) dans l’annuaire public ?",
+    "hiddenBannerTitle": "Masqué",
+    "hiddenBannerFacility": "Cet établissement n’apparaît pas dans l’annuaire public. Il accepte toujours les réservations."
   },
   "modCopyId": {
     "facilityId": "ID de l’établissement",
@@ -700,7 +714,10 @@
     "invalidOpeningHours": "Vérifiez les horaires : chaque plage doit se terminer après son début, et les plages d'un même jour ne peuvent pas se chevaucher.",
     "additionalInfoBothLanguages": "Rédigez la note pour les visiteurs en anglais et en japonais, ou laissez les deux vides.",
     "alreadyArchived": "Cette fiche est déjà archivée. Rechargez la page pour la voir.",
-    "notArchived": "Cette fiche n'est pas archivée. Rechargez la page pour la voir."
+    "notArchived": "Cette fiche n'est pas archivée. Rechargez la page pour la voir.",
+    "alreadyHidden": "Cet établissement est déjà masqué. Rechargez la page pour le voir.",
+    "notHidden": "Cet établissement n’est pas masqué. Rechargez la page pour le voir.",
+    "facilityHidden": "Cet établissement est masqué. Affichez-le avant de l’archiver."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Informations sur le professionnel de santé",
@@ -918,6 +935,7 @@
     "mapUnavailable": "La carte n’a pas pu être chargée.",
     "mapUnavailableHint": "Les autres résultats ne sont pas affectés.",
     "notOnMap": "Tous les résultats sont sur la carte | 1 résultat n’est pas encore sur la carte | {n} résultats ne sont pas encore sur la carte",
+    "onlineNotOnMap": "Tous les résultats sont sur la carte | 1 résultat uniquement en ligne n’est pas sur la carte | {n} résultats uniquement en ligne ne sont pas sur la carte",
     "nearMe": "Près de moi",
     "nearMeLocating": "Recherche de votre position… Elle reste sur cet appareil.",
     "nearMeSorted": "Les plus proches d'abord, à vol d'oiseau. Votre position reste sur cet appareil.",

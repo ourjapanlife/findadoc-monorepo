@@ -85,6 +85,7 @@ async function loadAvailablePrefectures(): Promise<Result<AvailablePrefecture[]>
             ])
             .where('facilities.online', '=', false)
             .where('facilities.archived_at', 'is', null)
+            .where('facilities.hidden_at', 'is', null)
             .groupBy([
                 sql`facilities.contact->'address'->>'prefectureEn'`,
                 sql`facilities.contact->'address'->>'prefectureJa'`
@@ -141,6 +142,7 @@ async function loadAvailableCities(prefectureKey: string | undefined): Promise<R
             ])
             .where('facilities.online', '=', false)
             .where('facilities.archived_at', 'is', null)
+            .where('facilities.hidden_at', 'is', null)
             .groupBy(['cities.id', 'prefectures.id'])
 
         if (prefectureKey) {
@@ -198,10 +200,11 @@ async function loadAvailableSpecialties(prefectureKey: string | undefined): Prom
                 join => join.onTrue()
             )
             .leftJoin('hps_facilities', 'hps_facilities.hps_id', 'hps.id')
-            // An archived facility counts for nothing, and neither does an archived professional.
+            // An archived or hidden facility counts for nothing, and neither does an archived professional.
             .leftJoin('facilities', join => join
                 .onRef('facilities.id', '=', 'hps_facilities.facilities_id')
-                .on('facilities.archived_at', 'is', null))
+                .on('facilities.archived_at', 'is', null)
+                .on('facilities.hidden_at', 'is', null))
             .select([
                 'specialty.value as specialty',
                 sql<string>`count(distinct hps.id)`.as('professional_count'),

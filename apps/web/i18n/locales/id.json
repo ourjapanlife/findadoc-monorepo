@@ -184,7 +184,10 @@
     "invalidOpeningHours": "Periksa jam buka: setiap rentang harus tutup setelah buka, dan rentang pada hari yang sama tidak boleh tumpang tindih.",
     "additionalInfoBothLanguages": "Tulis catatan untuk pengunjung dalam bahasa Inggris dan Jepang, atau kosongkan keduanya.",
     "alreadyArchived": "Data ini sudah diarsipkan. Muat ulang halaman untuk melihatnya.",
-    "notArchived": "Data ini tidak diarsipkan. Muat ulang halaman untuk melihatnya."
+    "notArchived": "Data ini tidak diarsipkan. Muat ulang halaman untuk melihatnya.",
+    "alreadyHidden": "Fasilitas ini sudah disembunyikan. Muat ulang halaman untuk melihatnya.",
+    "notHidden": "Fasilitas ini tidak disembunyikan. Muat ulang halaman untuk melihatnya.",
+    "facilityHidden": "Fasilitas ini disembunyikan. Tampilkan lagi sebelum Anda mengarsipkannya."
   },
   "footer": {
     "poweredBy": "Didukung oleh {name}",
@@ -524,7 +527,8 @@
     "archiveFilterActive": "Hanya yang aktif",
     "archiveFilterArchived": "Hanya yang diarsipkan",
     "archiveFilterAll": "Aktif dan diarsipkan",
-    "archivedBadge": "Diarsipkan"
+    "archivedBadge": "Diarsipkan",
+    "hiddenBadge": "Disembunyikan"
   },
   "modEditFacilityOrHPTopbar": {
     "update": "Perbarui",
@@ -553,7 +557,20 @@
     "archivedBannerTitle": "Diarsipkan",
     "archivedBannerFacility": "Fasilitas ini disembunyikan dari publik. Datanya tetap disimpan.",
     "archivedBannerHealthcareProfessional": "Tenaga kesehatan ini disembunyikan dari publik. Datanya tetap disimpan.",
-    "archivedReason": "Alasan: {reason}"
+    "archivedReason": "Alasan: {reason}",
+    "hide": "Sembunyikan",
+    "unhide": "Tampilkan lagi",
+    "hideButtonText": "Sembunyikan dari direktori",
+    "hideTitleFacility": "Sembunyikan fasilitas ini?",
+    "hideExplanationFacility": "Fasilitas {facility} (ID: {id}) tidak akan muncul di pencarian, halaman kliniknya, halaman ringkasan, dan halaman dokter. Fasilitas ini tetap menerima pemesanan melalui tautan pemesanan dan situs kliniknya, sehingga klinik dapat menguji pemesanan. Tidak ada yang dihapus, dan Anda dapat menampilkannya lagi nanti.",
+    "hideReasonLabel": "Alasan menyembunyikan (wajib)",
+    "hideReasonPlaceholder": "Contoh: klinik sedang menguji pemesanan",
+    "hideReasonRequired": "Masukkan alasan sebelum menyembunyikan.",
+    "facilityHiddenSuccessfully": "Fasilitas disembunyikan. Fasilitas tidak ada di direktori publik dan tetap menerima pemesanan.",
+    "facilityUnhiddenSuccessfully": "Fasilitas ditampilkan lagi. Fasilitas kembali ada di direktori publik.",
+    "unhideConfirmationFacility": "Tampilkan lagi fasilitas {facility} (ID: {id}) di direktori publik?",
+    "hiddenBannerTitle": "Disembunyikan",
+    "hiddenBannerFacility": "Fasilitas ini tidak ada di direktori publik. Fasilitas ini tetap menerima pemesanan."
   },
   "modCopyId": {
     "facilityId": "ID fasilitas",
@@ -924,6 +941,7 @@
     "mapUnavailable": "Peta tidak dapat dimuat.",
     "mapUnavailableHint": "Hasil lainnya tidak terpengaruh.",
     "notOnMap": "Semua hasil ada di peta | 1 hasil belum ada di peta | {n} hasil belum ada di peta",
+    "onlineNotOnMap": "Semua hasil ada di peta | 1 hasil khusus daring tidak ada di peta | {n} hasil khusus daring tidak ada di peta",
     "nearMe": "Di dekat saya",
     "nearMeLocating": "Mencari lokasi Anda… Lokasi tetap di perangkat ini.",
     "nearMeSorted": "Terdekat lebih dulu, menurut jarak garis lurus. Lokasi Anda tetap di perangkat ini.",

@@ -37,6 +37,10 @@ const SENTENCE_BY_CODE: Readonly<Record<string, string>> = {
     // Moderators archive facilities and professionals instead of deleting them.
     ALREADY_ARCHIVED: 'serverErrorMessages.alreadyArchived',
     NOT_ARCHIVED: 'serverErrorMessages.notArchived',
+    // Moderators hide a facility that is not ready for the public directory.
+    ALREADY_HIDDEN: 'serverErrorMessages.alreadyHidden',
+    NOT_HIDDEN: 'serverErrorMessages.notHidden',
+    FACILITY_HIDDEN: 'serverErrorMessages.facilityHidden',
     CREATEPROFFESIONAL_FACILITYIDS_REQUIRED: 'serverErrorMessages.clinicRequired',
     UPDATEPROFFESIONAL_FACILITYIDS_REQUIRED: 'serverErrorMessages.clinicRequired',
     CONTAINS_JAPANESE_CHARACTER: 'serverErrorMessages.japaneseInEnglishField',

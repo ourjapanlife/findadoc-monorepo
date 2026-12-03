@@ -469,7 +469,8 @@
     "archiveFilterActive": "有効なもののみ",
     "archiveFilterArchived": "アーカイブ済みのみ",
     "archiveFilterAll": "公開中とアーカイブ済み",
-    "archivedBadge": "アーカイブ済み"
+    "archivedBadge": "アーカイブ済み",
+    "hiddenBadge": "非表示"
   },
   "modFacilitySection": {
     "addresses": "住所",
@@ -610,7 +611,20 @@
     "archivedBannerTitle": "アーカイブ済み",
     "archivedBannerFacility": "この医療機関は一般に表示されていません。記録は保管されています。",
     "archivedBannerHealthcareProfessional": "この医療従事者は一般に表示されていません。記録は保管されています。",
-    "archivedReason": "理由：{reason}"
+    "archivedReason": "理由：{reason}",
+    "hide": "非表示にする",
+    "unhide": "表示に戻す",
+    "hideButtonText": "ディレクトリから非表示にする",
+    "hideTitleFacility": "この施設を非表示にしますか？",
+    "hideExplanationFacility": "施設 {facility}（ID: {id}）は、検索、クリニックページ、ハブページ、医師ページに表示されなくなります。予約リンクとクリニックサイトからの予約は引き続き受け付けるため、クリニックは予約をテストできます。何も削除されず、後で表示に戻せます。",
+    "hideReasonLabel": "非表示にする理由（必須）",
+    "hideReasonPlaceholder": "例：クリニックが予約をテスト中",
+    "hideReasonRequired": "非表示にする前に理由を入力してください。",
+    "facilityHiddenSuccessfully": "施設を非表示にしました。公開ディレクトリには表示されず、予約は引き続き受け付けます。",
+    "facilityUnhiddenSuccessfully": "施設を表示に戻しました。公開ディレクトリに再び表示されます。",
+    "unhideConfirmationFacility": "施設 {facility}（ID: {id}）を公開ディレクトリに再び表示しますか？",
+    "hiddenBannerTitle": "非表示",
+    "hiddenBannerFacility": "この施設は公開ディレクトリに表示されていません。予約は引き続き受け付けます。"
   },
   "modCopyId": {
     "facilityId": "施設ID",
@@ -658,7 +672,10 @@
     "invalidOpeningHours": "診療時間を確認してください。終了時刻は開始時刻より後にし、同じ曜日の時間帯は重ならないようにしてください。",
     "additionalInfoBothLanguages": "来院者向けのご案内は英語と日本語の両方で書くか、両方とも空欄にしてください。",
     "alreadyArchived": "この記録はすでにアーカイブされています。ページを再読み込みしてください。",
-    "notArchived": "この記録はアーカイブされていません。ページを再読み込みしてください。"
+    "notArchived": "この記録はアーカイブされていません。ページを再読み込みしてください。",
+    "alreadyHidden": "この施設はすでに非表示です。ページを再読み込みして確認してください。",
+    "notHidden": "この施設は非表示ではありません。ページを再読み込みして確認してください。",
+    "facilityHidden": "この施設は非表示です。アーカイブする前に表示に戻してください。"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "対応言語",
@@ -924,6 +941,7 @@
     "mapUnavailable": "地図を読み込めませんでした。",
     "mapUnavailableHint": "検索結果の表示には影響ありません。",
     "notOnMap": "すべての結果が地図に表示されています | 1件はまだ地図に表示されていません | {n}件はまだ地図に表示されていません",
+    "onlineNotOnMap": "すべての結果が地図に表示されています | オンライン診療のみの1件は地図に表示されません | オンライン診療のみの{n}件は地図に表示されません",
     "nearMe": "現在地の近く",
     "nearMeLocating": "現在地を確認しています…位置情報はこの端末の中だけで使います。",
     "nearMeSorted": "直線距離の近い順に表示しています。位置情報はこの端末の中だけで使います。",

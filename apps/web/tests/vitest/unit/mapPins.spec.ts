@@ -1,6 +1,6 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
-import { mapPins, pinPosition } from '@/utils/mapPins'
+import { mapPins, pinPosition, unmappedCounts } from '@/utils/mapPins'
 
 describe('mapPins', () => {
     it('leaves a facility with no coordinates off the map instead of placing it in Tokyo', () => {
@@ -24,5 +24,20 @@ describe('mapPins', () => {
 describe('pinPosition', () => {
     it('has no position for a facility without coordinates', () => {
         expect(pinPosition({ id: 'a', mapLatitude: null, mapLongitude: 132.46 })).to.equal(undefined)
+    })
+})
+
+describe('unmappedCounts', () => {
+    it('counts an online facility apart from an in-person facility with no pin', () => {
+        expect(unmappedCounts([
+            { id: 'mapped', mapLatitude: 34.39, mapLongitude: 132.46 },
+            { id: 'telehealth', online: true, mapLatitude: null, mapLongitude: null },
+            { id: 'gap', online: false, mapLatitude: null, mapLongitude: null }
+        ])).to.deep.equal({ online: 1, missingPin: 1 })
+    })
+
+    it('does not count a mapped facility', () => {
+        expect(unmappedCounts([{ id: 'a', mapLatitude: 34.39, mapLongitude: 132.46 }]))
+            .to.deep.equal({ online: 0, missingPin: 0 })
     })
 })

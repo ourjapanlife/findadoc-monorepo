@@ -50,7 +50,7 @@ import {
 } from '~/utils/moderationSubmissionStatus'
 import { CORRECTION_REASON_OPTIONS } from '~/utils/facilityCorrection'
 import { runBulkSubmissionAction } from '~/utils/moderationTable'
-import { isArchived } from '~/utils/archive'
+import { isArchived, isHidden } from '~/utils/archive'
 
 const { t } = useI18n()
 
@@ -119,7 +119,7 @@ const rows = computed((): ModerationTableRow[] => {
             href: `/my-page/edit-facility/${facility.id}`,
             testId: `mod-facility-list-item-${index + 1}`,
             linkColumn: 'englishName',
-            badges: archivedBadges(facility),
+            badges: [...archivedBadges(facility), ...hiddenBadges(facility)],
             cells: {
                 englishName: facility.nameEn ?? '',
                 japaneseName: facility.nameJa ?? '',
@@ -294,6 +294,13 @@ function linkedFacilitiesCell(professional: HealthcareProfessional): string {
 function archivedBadges(record: { archivedAt?: string | null }): ModerationTableBadge[] {
     return isArchived(record)
         ? [{ label: t('modDashboardTopbar.archivedBadge'), className: 'bg-warning/80' }]
+        : []
+}
+
+/** A hidden facility is in the moderator's list but not the public directory, and says so. */
+function hiddenBadges(record: { hiddenAt?: string | null }): ModerationTableBadge[] {
+    return isHidden(record)
+        ? [{ label: t('modDashboardTopbar.hiddenBadge'), className: 'bg-info/80' }]
         : []
 }
 

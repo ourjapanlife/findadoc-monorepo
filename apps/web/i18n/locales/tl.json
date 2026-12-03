@@ -341,7 +341,8 @@
     "archiveFilterActive": "Aktibo lang",
     "archiveFilterArchived": "Naka-archive lang",
     "archiveFilterAll": "Aktibo at naka-archive",
-    "archivedBadge": "Naka-archive"
+    "archivedBadge": "Naka-archive",
+    "hiddenBadge": "Nakatago"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "I-update at I-Exit",
@@ -370,7 +371,20 @@
     "archivedBannerTitle": "Naka-archive",
     "archivedBannerFacility": "Nakatago sa publiko ang pasilidad na ito. Nananatili ang record nito.",
     "archivedBannerHealthcareProfessional": "Nakatago sa publiko ang propesyonal sa kalusugan na ito. Nananatili ang record.",
-    "archivedReason": "Dahilan: {reason}"
+    "archivedReason": "Dahilan: {reason}",
+    "hide": "Itago",
+    "unhide": "Ipakita muli",
+    "hideButtonText": "Itago sa direktoryo",
+    "hideTitleFacility": "Itago ang pasilidad na ito?",
+    "hideExplanationFacility": "Hindi na lalabas ang pasilidad na {facility} (ID: {id}) sa paghahanap, sa page ng klinika nito, sa mga hub page, at sa mga page ng doktor. Tumatanggap pa rin ito ng booking sa booking link at clinic site nito, kaya masusubukan ng klinika ang booking. Walang mabubura, at maipapakita mo itong muli mamaya.",
+    "hideReasonLabel": "Dahilan ng pagtatago (kailangan)",
+    "hideReasonPlaceholder": "Halimbawa: sinusubukan ng klinika ang booking",
+    "hideReasonRequired": "Maglagay ng dahilan bago mo itago.",
+    "facilityHiddenSuccessfully": "Naitago ang pasilidad. Wala ito sa pampublikong direktoryo at tumatanggap pa rin ng booking.",
+    "facilityUnhiddenSuccessfully": "Naipakita muli ang pasilidad. Nasa pampublikong direktoryo na ito ulit.",
+    "unhideConfirmationFacility": "Ipakita muli ang pasilidad na {facility} (ID: {id}) sa pampublikong direktoryo?",
+    "hiddenBannerTitle": "Nakatago",
+    "hiddenBannerFacility": "Wala ang pasilidad na ito sa pampublikong direktoryo. Tumatanggap pa rin ito ng booking."
   },
   "modCopyId": {
     "facilityId": "ID ng pasilidad",
@@ -605,7 +619,10 @@
     "invalidOpeningHours": "Suriin ang oras ng bukas: dapat magsara ang bawat oras pagkatapos itong magbukas, at hindi puwedeng magpatong ang mga oras sa iisang araw.",
     "additionalInfoBothLanguages": "Isulat ang paalala para sa bisita sa Ingles at Hapon, o iwanang blangko ang dalawa.",
     "alreadyArchived": "Naka-archive na ang record na ito. I-reload ang pahina para makita ito.",
-    "notArchived": "Hindi naka-archive ang record na ito. I-reload ang pahina para makita ito."
+    "notArchived": "Hindi naka-archive ang record na ito. I-reload ang pahina para makita ito.",
+    "alreadyHidden": "Nakatago na ang pasilidad na ito. I-reload ang page para makita ito.",
+    "notHidden": "Hindi nakatago ang pasilidad na ito. I-reload ang page para makita ito.",
+    "facilityHidden": "Nakatago ang pasilidad na ito. Ipakita muli ito bago mo i-archive."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Detalye ng propesyonal sa kalusugan",
@@ -918,6 +935,7 @@
     "mapUnavailable": "Hindi ma-load ang mapa.",
     "mapUnavailableHint": "Hindi apektado ang iba pang resulta.",
     "notOnMap": "Nasa mapa ang lahat ng resulta | 1 resulta ang wala pa sa mapa | {n} resulta ang wala pa sa mapa",
+    "onlineNotOnMap": "Nasa mapa ang lahat ng resulta | 1 online-only na resulta ang wala sa mapa | {n} online-only na resulta ang wala sa mapa",
     "nearMe": "Malapit sa akin",
     "nearMeLocating": "Hinahanap ang iyong lokasyon… Nananatili ito sa device na ito.",
     "nearMeSorted": "Pinakamalapit muna, ayon sa tuwid na layo. Nananatili sa device na ito ang iyong lokasyon.",

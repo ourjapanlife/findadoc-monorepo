@@ -143,7 +143,10 @@ export async function facilityIdsByHpIds(
         .innerJoin('facilities', 'facilities.id', 'hps_facilities.facilities_id')
         .select(['hps_facilities.hps_id', 'hps_facilities.facilities_id'])
         .where('hps_facilities.hps_id', 'in', hpIds)
-        .$if(options.includeArchived !== true, query => query.where('facilities.archived_at', 'is', null))
+        // A hidden facility is not linked from a public doctor page, like an archived one.
+        .$if(options.includeArchived !== true, query => query
+            .where('facilities.archived_at', 'is', null)
+            .where('facilities.hidden_at', 'is', null))
         .execute()
 
     for (const relation of relations) {
