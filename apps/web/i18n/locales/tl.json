@@ -1020,7 +1020,7 @@
   },
   "insuranceNote": {
     "accepted": "Tumatanggap ng health insurance ng Japan",
-    "selfPay": "Self-pay: walang health insurance ng Japan",
+    "selfPay": "Self-pay lang: hindi tumatanggap ng health insurance ng Japan",
     "guideLink": "Paano gumagana ang pagbabayad para sa pangangalagang medikal sa Japan"
   },
   "hubPage": {
