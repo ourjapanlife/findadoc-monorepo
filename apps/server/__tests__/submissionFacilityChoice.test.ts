@@ -126,7 +126,9 @@ describe('approveSubmission with a directory facility', () => {
             field: 'healthcareProfessionals[0].facilityIds',
             errorCode: ErrorCode.SUBMISSION_FACILITY_LOCKED
         }))
-        const kept = await update({ healthcareProfessionals: [{ ...professional, facilityIds: [firstFacilityId] }] })
+        const kept = await update({
+            healthcareProfessionals: [{ ...professional, facilityIds: [firstFacilityId.toUpperCase()] }]
+        })
         expect(kept.body.errors).toBeUndefined()
         expect(kept.body.data.updateSubmission.facilityId).toBe(firstFacilityId)
     })
@@ -168,6 +170,20 @@ describe('validateCreateSubmissionInputs facility fields', () => {
             errorCode: ErrorCode.MAX_LIMIT
         }))
         expect(result.errors?.some(error => error.errorCode === ErrorCode.INVALID_ID)).toBe(false)
+    })
+
+    test('accepts an explicit null Maps link when a directory facility is picked', () => {
+        const result = validateCreateSubmissionInputs(
+            submissionWithoutMapsUrl({ facilityId: '00000000-0000-4000-8000-000000000001', googleMapsUrl: null })
+        )
+
+        expect(result.hasErrors).toBe(false)
+    })
+
+    test('still refuses a null Maps link with no directory facility', () => {
+        const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ googleMapsUrl: null }))
+
+        expect(result.hasErrors).toBe(true)
     })
 
     test('accepts a Maps link alone, as before', () => {

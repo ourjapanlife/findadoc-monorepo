@@ -15,7 +15,7 @@ function listing(fields: Partial<Submission>): Submission {
 
 describe('initialSubmissionFacilityIds', () => {
     it('links the submitter-picked facility when there is no professional draft', () => {
-        expect(initialSubmissionFacilityIds(listing({}), true)).toEqual([FACILITY_ID])
+        expect(initialSubmissionFacilityIds(listing({}), null)).toEqual([FACILITY_ID])
     })
 
     it('links the facility of a reopened listing whose professional draft lists none', () => {
@@ -23,7 +23,7 @@ describe('initialSubmissionFacilityIds', () => {
             healthcareProfessionals: [{ names: [], facilityIds: [] }] as unknown as Submission['healthcareProfessionals']
         })
 
-        expect(initialSubmissionFacilityIds(reopened, true)).toEqual([FACILITY_ID])
+        expect(initialSubmissionFacilityIds(reopened, null)).toEqual([FACILITY_ID])
     })
 
     it('keeps the facilities the professional draft already lists', () => {
@@ -31,15 +31,19 @@ describe('initialSubmissionFacilityIds', () => {
             healthcareProfessionals: [{ names: [], facilityIds: [OTHER_ID] }] as unknown as Submission['healthcareProfessionals']
         })
 
-        expect(initialSubmissionFacilityIds(drafted, true)).toEqual([OTHER_ID])
+        expect(initialSubmissionFacilityIds(drafted, null)).toEqual([OTHER_ID])
     })
 
     it('does not bring back an unlinked facility when the form refills itself', () => {
-        expect(initialSubmissionFacilityIds(listing({}), false)).toEqual([])
+        expect(initialSubmissionFacilityIds(listing({}), [])).toEqual([])
+    })
+
+    it('keeps a still-linked facility when the form refills, even if its record did not load', () => {
+        expect(initialSubmissionFacilityIds(listing({}), [FACILITY_ID])).toEqual([FACILITY_ID])
     })
 
     it('never links the reported facility of a correction', () => {
-        expect(initialSubmissionFacilityIds(listing({ kind: SubmissionKind.Correction }), true)).toEqual([])
+        expect(initialSubmissionFacilityIds(listing({ kind: SubmissionKind.Correction }), null)).toEqual([])
     })
 })
 

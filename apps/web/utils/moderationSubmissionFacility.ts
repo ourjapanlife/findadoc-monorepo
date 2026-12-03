@@ -8,13 +8,19 @@ import { SubmissionKind, type Submission } from '@findadoc/graphql'
  * the listing was reopened. Saving the form then keeps it, so re-approval reuses that
  * facility instead of creating a second one.
  *
- * Only the first load adds `facilityId`. The form refills itself while the moderator searches,
- * and a facility they unlinked must not come back then.
+ * `currentIds` is the form's list before a refill, or null on the first load. The form refills
+ * itself while the moderator searches: a facility they unlinked must not come back then, and one
+ * that is still linked stays linked even when its record did not load and the picker shows none.
  */
-export function initialSubmissionFacilityIds(submission: Submission | undefined, firstLoad: boolean): string[] {
+export function initialSubmissionFacilityIds(
+    submission: Submission | undefined,
+    currentIds: readonly string[] | null
+): string[] {
     const draftIds = submission?.healthcareProfessionals?.[0]?.facilityIds ?? []
     if (draftIds.length > 0) return [...draftIds]
-    if (firstLoad && submission?.kind === SubmissionKind.Listing && submission.facilityId) return [submission.facilityId]
+    const facilityId = submission?.facilityId
+    const stillLinked = currentIds === null || (facilityId ? currentIds.includes(facilityId) : false)
+    if (stillLinked && submission?.kind === SubmissionKind.Listing && submission.facilityId) return [submission.facilityId]
     return []
 }
 

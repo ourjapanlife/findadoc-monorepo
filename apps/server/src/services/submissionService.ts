@@ -131,7 +131,8 @@ function listingFacilityAfterUpdate(
     if (!decided) {
         return requested
     }
-    if (requested !== current.facilities_id) {
+    // UUID_REGEX accepts uppercase hex, and Postgres returns uuids in lowercase.
+    if (requested?.toLowerCase() !== current.facilities_id?.toLowerCase()) {
         refuseUpdate('healthcareProfessionals[0].facilityIds', ErrorCode.SUBMISSION_FACILITY_LOCKED, 409)
     }
     return current.facilities_id

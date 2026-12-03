@@ -470,7 +470,10 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
         = hp?.names ?? namesFromSubmittedName(submittedHealthcareProfessionalName)
 
     healthcareProfessionalSections.facilityIds
-        = initialSubmissionFacilityIds(submissionData, !isEditSubmissionFormInitialized.value)
+        = initialSubmissionFacilityIds(
+            submissionData,
+            isEditSubmissionFormInitialized.value ? healthcareProfessionalSections.facilityIds : null
+        )
     // A searched clinic may sit outside the preloaded page. Keep the object already picked.
     currentFacilityRelations.value = mapIdsToEntities(
         healthcareProfessionalSections.facilityIds,

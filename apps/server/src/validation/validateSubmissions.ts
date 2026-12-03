@@ -391,7 +391,10 @@ export function validateCreateSubmissionInputs(input:gqlTypes.CreateSubmissionIn
     }
 
     validateSubmissionName(input, validateSubmissionInputs)
-    validateSubmissionGoogleMapsUrl(input, validateSubmissionInputs)
+    // A directory facility makes the Maps link optional, so an explicit null is the same as leaving it out.
+    if (!(input.googleMapsUrl === null && input.facilityId)) {
+        validateSubmissionGoogleMapsUrl(input, validateSubmissionInputs)
+    }
     validateSubmissionSpokenLanguage(input, validateSubmissionInputs)
     validateSubmissionFacilityChoice(input, validateSubmissionInputs)
 
