@@ -745,27 +745,22 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     }
 
     /**
-     * Archives the selected facility with the moderator's reason, or brings it back.
-     * Nothing is deleted. On success the edit screen shows the saved archive state.
+     * Runs an archive or hide mutation and keeps the edit screen, the picker cache, and the list
+     * in step with the saved facility. Archive and hide share this so a fix lands in both.
      */
-    async function setFacilityArchived(
+    async function saveFacilityVisibility(
         facilityId: string,
-        archive: { reason: string } | null
+        mutation: string,
+        variables: Record<string, string>,
+        resultField: 'archiveFacility' | 'unarchiveFacility' | 'hideFacility' | 'unhideFacility'
     ): Promise<ServerResponse<Facility>> {
-        const response = archive === null
-            ? await graphQLClientRequestWithRetry<Mutation>(
-                gqlClient.request.bind(gqlClient),
-                unarchiveFacilityGqlMutation,
-                { id: facilityId },
-                { abortAfterMs: 15000 }
-            )
-            : await graphQLClientRequestWithRetry<Mutation>(
-                gqlClient.request.bind(gqlClient),
-                archiveFacilityGqlMutation,
-                { id: facilityId, reason: archive.reason },
-                { abortAfterMs: 15000 }
-            )
-        const saved = archive === null ? response.data?.unarchiveFacility : response.data?.archiveFacility
+        const response = await graphQLClientRequestWithRetry<Mutation>(
+            gqlClient.request.bind(gqlClient),
+            mutation,
+            { id: facilityId, ...variables },
+            { abortAfterMs: 15000 }
+        )
+        const saved = response.data?.[resultField]
         const serverResponse: ServerResponse<Facility> = {
             ...response,
             data: saved as Facility
@@ -781,6 +776,26 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         }
 
         return serverResponse
+    }
+
+    /**
+     * Archives the selected facility with the moderator's reason, or brings it back.
+     * Nothing is deleted. On success the edit screen shows the saved archive state.
+     */
+    function setFacilityArchived(facilityId: string, archive: { reason: string } | null) {
+        return archive === null
+            ? saveFacilityVisibility(facilityId, unarchiveFacilityGqlMutation, {}, 'unarchiveFacility')
+            : saveFacilityVisibility(facilityId, archiveFacilityGqlMutation, { reason: archive.reason }, 'archiveFacility')
+    }
+
+    /**
+     * Hides the selected facility from the public directory with the moderator's reason, or lists
+     * it again. A hidden facility still takes bookings.
+     */
+    function setFacilityHidden(facilityId: string, hide: { reason: string } | null) {
+        return hide === null
+            ? saveFacilityVisibility(facilityId, unhideFacilityGqlMutation, {}, 'unhideFacility')
+            : saveFacilityVisibility(facilityId, hideFacilityGqlMutation, { reason: hide.reason }, 'hideFacility')
     }
 
     function setArchiveFilter(value: ArchiveFilter) {
@@ -827,6 +842,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         unsavedChangesResetTick,
         selectedFacilityId,
         setFacilityArchived,
+        setFacilityHidden,
         archiveFilter,
         setArchiveFilter,
         selectedFacilityData,
@@ -868,6 +884,22 @@ const unarchiveFacilityGqlMutation = gql`
         }
     }
 `
+const hideFacilityGqlMutation = gql`
+    mutation Mutation($id: ID!, $reason: String!) {
+        hideFacility(id: $id, reason: $reason) {
+            ${facilitySelection}
+        }
+    }
+`
+
+const unhideFacilityGqlMutation = gql`
+    mutation Mutation($id: ID!) {
+        unhideFacility(id: $id) {
+            ${facilitySelection}
+        }
+    }
+`
+
 const createFacilityGqlMutation = gql`
     mutation Mutation($input: CreateFacilityInput!) {
         createFacility(input: $input) {

@@ -484,7 +484,8 @@
     "archiveFilterActive": "仅有效",
     "archiveFilterArchived": "仅已归档",
     "archiveFilterAll": "公开和已归档",
-    "archivedBadge": "已归档"
+    "archivedBadge": "已归档",
+    "hiddenBadge": "已隐藏"
   },
   "modFacilitySection": {
     "addresses": "地址",
@@ -625,7 +626,20 @@
     "archivedBannerTitle": "已归档",
     "archivedBannerFacility": "此医疗机构对公众隐藏，记录仍然保留。",
     "archivedBannerHealthcareProfessional": "此医疗专业人员对公众隐藏，记录仍然保留。",
-    "archivedReason": "原因：{reason}"
+    "archivedReason": "原因：{reason}",
+    "hide": "隐藏",
+    "unhide": "取消隐藏",
+    "hideButtonText": "从目录中隐藏",
+    "hideTitleFacility": "要隐藏此机构吗？",
+    "hideExplanationFacility": "机构 {facility}（ID：{id}）将不会出现在搜索、诊所页面、汇总页面和医生页面中。它仍可通过预约链接和诊所网站接受预约，因此诊所可以测试预约功能。不会删除任何内容，之后可以取消隐藏。",
+    "hideReasonLabel": "隐藏原因（必填）",
+    "hideReasonPlaceholder": "例如：诊所正在测试预约",
+    "hideReasonRequired": "隐藏前请填写原因。",
+    "facilityHiddenSuccessfully": "已隐藏机构。它不在公开目录中，但仍接受预约。",
+    "facilityUnhiddenSuccessfully": "已取消隐藏机构。它重新出现在公开目录中。",
+    "unhideConfirmationFacility": "要在公开目录中重新显示机构 {facility}（ID：{id}）吗？",
+    "hiddenBannerTitle": "已隐藏",
+    "hiddenBannerFacility": "此机构不在公开目录中，但仍接受预约。"
   },
   "modCopyId": {
     "facilityId": "机构 ID",
@@ -675,7 +689,10 @@
     "alreadyArchived": "此记录已归档。请重新加载页面查看。",
     "notArchived": "此记录未归档。请重新加载页面查看。",
     "submissionFacilityRequired": "请选择我们收录的诊所或医院，或添加其 Google 地图链接。",
-    "submissionFacilityLocked": "此提交的医生已在其机构中创建，因此无法在此更改机构。请改为编辑该医生。"
+    "submissionFacilityLocked": "此提交的医生已在其机构中创建，因此无法在此更改机构。请改为编辑该医生。",
+    "alreadyHidden": "此机构已被隐藏。请重新加载页面查看。",
+    "notHidden": "此机构未被隐藏。请重新加载页面查看。",
+    "facilityHidden": "此机构已被隐藏。请先取消隐藏，再进行归档。"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "使用语言",
@@ -944,7 +961,8 @@
     "distanceAway": "距您 {distance}",
     "youAreHere": "您的位置",
     "payment": "支付方式",
-    "clinicLanguagesCaveat": "这些是诊所表示可以提供的语言。并非每位医生都会说，联系诊所时请先确认。"
+    "clinicLanguagesCaveat": "这些是诊所表示可以提供的语言。并非每位医生都会说，联系诊所时请先确认。",
+    "onlineNotOnMap": "所有结果都已显示在地图上 | 1 条仅限线上的结果不显示在地图上 | {n} 条仅限线上的结果不显示在地图上"
   },
   "clinicPage": {
     "backToSearch": "返回搜索",
@@ -1580,7 +1598,12 @@
       "saturday": "星期六",
       "sunday": "星期日",
       "publicHoliday": "法定节假日"
-    }
+    },
+    "today": "今天: {times}",
+    "todayHoliday": "今天（法定节假日）: {times}",
+    "closedToday": "今天休诊",
+    "closedTodayHoliday": "今天休诊（法定节假日）",
+    "todayMarker": "今天"
   },
   "facilityAdditionalInfo": {
     "title": "须知"

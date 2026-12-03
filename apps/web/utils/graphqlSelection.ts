@@ -93,6 +93,8 @@ export const facilitySelection = selection<Facility>({
     additionalInfoJa: true,
     archivedAt: true,
     archivedReason: true,
+    hiddenAt: true,
+    hiddenReason: true,
     bookingEnabled: true,
     city: block('city', citySelection),
     cityId: true,

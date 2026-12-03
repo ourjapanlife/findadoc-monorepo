@@ -526,7 +526,8 @@
     "archiveFilterActive": "Actifs uniquement",
     "archiveFilterArchived": "Archivés uniquement",
     "archiveFilterAll": "Actifs et archivés",
-    "archivedBadge": "Archivé"
+    "archivedBadge": "Archivé",
+    "hiddenBadge": "Masqué"
   },
   "modFacilitySection": {
     "addresses": "Adresses",
@@ -667,7 +668,20 @@
     "archivedBannerTitle": "Archivé",
     "archivedBannerFacility": "Cet établissement est masqué pour le public. Sa fiche est conservée.",
     "archivedBannerHealthcareProfessional": "Ce professionnel de santé est masqué pour le public. Sa fiche est conservée.",
-    "archivedReason": "Motif : {reason}"
+    "archivedReason": "Motif : {reason}",
+    "hide": "Masquer",
+    "unhide": "Afficher",
+    "hideButtonText": "Masquer de l’annuaire",
+    "hideTitleFacility": "Masquer cet établissement ?",
+    "hideExplanationFacility": "L’établissement {facility} (ID : {id}) n’apparaîtra plus dans la recherche, sur sa page clinique, sur les pages de synthèse ni sur les pages des médecins. Il accepte toujours les réservations via son lien de réservation et son site clinique, afin que la clinique puisse tester la réservation. Rien n’est supprimé, et vous pourrez l’afficher à nouveau plus tard.",
+    "hideReasonLabel": "Motif du masquage (obligatoire)",
+    "hideReasonPlaceholder": "Par exemple : la clinique teste la réservation",
+    "hideReasonRequired": "Saisissez un motif avant de masquer.",
+    "facilityHiddenSuccessfully": "Établissement masqué. Il n’est plus dans l’annuaire public et accepte toujours les réservations.",
+    "facilityUnhiddenSuccessfully": "Établissement affiché. Il est de nouveau dans l’annuaire public.",
+    "unhideConfirmationFacility": "Afficher à nouveau l’établissement {facility} (ID : {id}) dans l’annuaire public ?",
+    "hiddenBannerTitle": "Masqué",
+    "hiddenBannerFacility": "Cet établissement n’apparaît pas dans l’annuaire public. Il accepte toujours les réservations."
   },
   "modCopyId": {
     "facilityId": "ID de l’établissement",
@@ -717,7 +731,10 @@
     "alreadyArchived": "Cette fiche est déjà archivée. Rechargez la page pour la voir.",
     "notArchived": "Cette fiche n'est pas archivée. Rechargez la page pour la voir.",
     "submissionFacilityRequired": "Choisissez l'une de nos cliniques ou l'un de nos hôpitaux, ou ajoutez son lien Google Maps.",
-    "submissionFacilityLocked": "Le médecin de cette soumission a déjà été créé dans son établissement : l'établissement ne peut pas être modifié ici. Modifiez plutôt le médecin."
+    "submissionFacilityLocked": "Le médecin de cette soumission a déjà été créé dans son établissement : l'établissement ne peut pas être modifié ici. Modifiez plutôt le médecin.",
+    "alreadyHidden": "Cet établissement est déjà masqué. Rechargez la page pour le voir.",
+    "notHidden": "Cet établissement n’est pas masqué. Rechargez la page pour le voir.",
+    "facilityHidden": "Cet établissement est masqué. Affichez-le avant de l’archiver."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Informations sur le professionnel de santé",
@@ -944,7 +961,8 @@
     "distanceAway": "à {distance}",
     "youAreHere": "Vous êtes ici",
     "payment": "Paiement",
-    "clinicLanguagesCaveat": "La clinique indique pouvoir vous accueillir dans ces langues. Tous les médecins ne les parlent pas forcément : demandez-le en contactant la clinique."
+    "clinicLanguagesCaveat": "La clinique indique pouvoir vous accueillir dans ces langues. Tous les médecins ne les parlent pas forcément : demandez-le en contactant la clinique.",
+    "onlineNotOnMap": "Tous les résultats sont sur la carte | 1 résultat uniquement en ligne n’est pas sur la carte | {n} résultats uniquement en ligne ne sont pas sur la carte"
   },
   "clinicPage": {
     "backToSearch": "Retour à la recherche",
@@ -1580,7 +1598,12 @@
       "saturday": "Samedi",
       "sunday": "Dimanche",
       "publicHoliday": "Jours fériés"
-    }
+    },
+    "today": "Aujourd'hui : {times}",
+    "todayHoliday": "Aujourd'hui (jour férié) : {times}",
+    "closedToday": "Fermé aujourd'hui",
+    "closedTodayHoliday": "Fermé aujourd'hui (jour férié)",
+    "todayMarker": "Aujourd'hui"
   },
   "facilityAdditionalInfo": {
     "title": "Bon à savoir"

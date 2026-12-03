@@ -124,6 +124,10 @@
                     >
                         {{ facility.address }}
                     </p>
+                    <OpeningToday
+                        :hours="facility.openingHours"
+                        class="mt-1"
+                    />
                     <JapaneseInsuranceNote
                         :value="facility.japaneseInsurance"
                         class="mt-2"
@@ -237,6 +241,7 @@ const facilities = computed(() => props.professional.facilities.map(facility => 
         name: (isJapanese.value ? facility.nameJa : facility.nameEn) || facility.nameEn,
         address: addressText,
         japaneseInsurance: facility.japaneseInsurance,
+        openingHours: facility.openingHours,
         // Types only here; the clinic page lists the brands (#20). Unknown shows nothing.
         payment: formatPaymentTypes(facility.paymentOptions, t)
     }

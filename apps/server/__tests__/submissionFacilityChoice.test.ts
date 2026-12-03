@@ -7,6 +7,20 @@ import { generateRandomCreateSubmissionInput } from '../src/fakeData/fakeSubmiss
 import { generateRandomCreateHealthcareProfessionalInput } from '../src/fakeData/fakeHealthcareProfessionals.js'
 import { validateCreateSubmissionInputs, validateUpdateSubmissionInput } from '../src/validation/validateSubmissions.js'
 import { gqlApiUrl, sharedFacilityIds } from './testSetup.test.js'
+import { generateRandomCreateFacilityInput } from '../src/fakeData/fakeFacilities.js'
+import * as facilityService from '../src/services/facilityService.js'
+import * as facilityVisibilityService from '../src/services/facilityVisibilityService.js'
+
+const MODERATOR = 'test|moderator'
+
+/** A facility a moderator hid from the public directory. */
+async function hiddenFacilityId(): Promise<string> {
+    const created = await facilityService.createFacility(generateRandomCreateFacilityInput(), MODERATOR)
+    expect(created.hasErrors).toBe(false)
+    const hidden = await facilityVisibilityService.hideFacility(created.data.id, 'Testing booking', MODERATOR)
+    expect(hidden.hasErrors).toBe(false)
+    return created.data.id
+}
 
 const createSubmissionMutation = `mutation test_createSubmissionFacility($input: CreateSubmissionInput!) {
     createSubmission(input: $input) {
@@ -71,6 +85,32 @@ describe('createSubmission facility choice', () => {
             field: 'facilityId',
             errorCode: ErrorCode.NOT_FOUND
         }))
+    })
+})
+
+describe('hidden facilities', () => {
+    test('refuses a visitor submission that names a hidden facility', async () => {
+        const response = await createSubmission(submissionWithoutMapsUrl({ facilityId: await hiddenFacilityId() }))
+
+        expect(errorsOf(response.body)).toContainEqual(expect.objectContaining({
+            field: 'facilityId',
+            errorCode: ErrorCode.NOT_FOUND
+        }))
+    })
+
+    test('lets a moderator approve a listing linked to a hidden facility', async () => {
+        const facilityId = await hiddenFacilityId()
+        const created = await createSubmission(generateRandomCreateSubmissionInput())
+        const submissionId = (created.body.data.createSubmission as Submission).id
+        const update = (input: Record<string, unknown>) => request(gqlApiUrl).post('')
+            .send({ query: updateSubmissionMutation, variables: { id: submissionId, input } })
+
+        const professional = { ...generateRandomCreateHealthcareProfessionalInput(), facilityIds: [facilityId] }
+        expect((await update({ healthcareProfessionals: [professional] })).body.errors).toBeUndefined()
+        const approved = await update({ isApproved: true })
+
+        expect(approved.body.errors).toBeUndefined()
+        expect(approved.body.data.updateSubmission.facilityId).toBe(facilityId)
     })
 })
 

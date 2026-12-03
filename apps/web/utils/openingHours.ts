@@ -1,5 +1,11 @@
 import { OpeningDay, type Facility, type OpeningHours, type OpeningHoursInput } from '@findadoc/graphql'
-import { normalizeOpeningHours, OPENING_DAYS, openingHoursProblem, openingMinutes } from '@findadoc/utils'
+import {
+    isJapanesePublicHoliday,
+    normalizeOpeningHours,
+    OPENING_DAYS,
+    openingHoursProblem,
+    openingMinutes
+} from '@findadoc/utils'
 
 /**
  * Published opening hours on a facility (#294). Structured, so every locale reads them with no
@@ -51,6 +57,61 @@ export function openingHoursRows(blocks: readonly OpeningHours[] | null | undefi
             closed: !times.length
         }
     })
+}
+
+const WEEKDAY_OPENING_DAYS: readonly OpeningDay[] = [
+    OpeningDay.Sunday,
+    OpeningDay.Monday,
+    OpeningDay.Tuesday,
+    OpeningDay.Wednesday,
+    OpeningDay.Thursday,
+    OpeningDay.Friday,
+    OpeningDay.Saturday
+]
+
+/**
+ * Which row of the hours applies on a Japan date ('YYYY-MM-DD'): the public-holiday row on a
+ * Japanese public holiday, otherwise that weekday (#294).
+ */
+export function openingDayOn(dateKey: string): OpeningDay {
+    if (isJapanesePublicHoliday(dateKey)) {
+        return OpeningDay.PublicHoliday
+    }
+    const weekday = new Date(`${dateKey}T00:00:00.000Z`).getUTCDay()
+    return WEEKDAY_OPENING_DAYS[weekday] ?? OpeningDay.Monday
+}
+
+export type TodayHours = {
+    day: OpeningDay
+    /** "Today: 09:00–12:30, 15:00–18:30" or "Closed today", in the reader's language. */
+    text: string
+    closed: boolean
+}
+
+type TranslateWith = (key: string, params?: Record<string, string>) => string
+
+/**
+ * The one-line answer for a Japan date, or null when the hours are unknown. Once any hours are
+ * known, a day with no block is closed, the same rule as the full table.
+ */
+export function todayHours(
+    blocks: readonly OpeningHours[] | null | undefined,
+    dateKey: string,
+    t: TranslateWith
+): TodayHours | null {
+    const row = openingHoursRows(blocks, t).find(candidate => candidate.day === openingDayOn(dateKey))
+    if (!row) {
+        return null
+    }
+    const holiday = row.day === OpeningDay.PublicHoliday
+    if (row.closed) {
+        return { day: row.day, closed: true, text: t(holiday ? 'openingHours.closedTodayHoliday' : 'openingHours.closedToday') }
+    }
+    return {
+        day: row.day,
+        closed: false,
+        text: t(holiday ? 'openingHours.todayHoliday' : 'openingHours.today', { times: row.times })
+    }
 }
 
 /**

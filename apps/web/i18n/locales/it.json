@@ -144,7 +144,10 @@
     "alreadyArchived": "Questa scheda è già archiviata. Ricarica la pagina per vederla.",
     "notArchived": "Questa scheda non è archiviata. Ricarica la pagina per vederla.",
     "submissionFacilityRequired": "Scegli una delle nostre cliniche o ospedali, oppure aggiungi il suo link di Google Maps.",
-    "submissionFacilityLocked": "Il medico di questa segnalazione è già stato creato nella sua struttura, quindi la struttura non può essere cambiata qui. Modifica invece il medico."
+    "submissionFacilityLocked": "Il medico di questa segnalazione è già stato creato nella sua struttura, quindi la struttura non può essere cambiata qui. Modifica invece il medico.",
+    "alreadyHidden": "Questa struttura è già nascosta. Ricarica la pagina per vederlo.",
+    "notHidden": "Questa struttura non è nascosta. Ricarica la pagina per vederlo.",
+    "facilityHidden": "Questa struttura è nascosta. Mostrala di nuovo prima di archiviarla."
   },
   "footer": {
     "poweredBy": "Offerto da {name}",
@@ -397,7 +400,8 @@
     "archiveFilterActive": "Solo attivi",
     "archiveFilterArchived": "Solo archiviati",
     "archiveFilterAll": "Attivi e archiviati",
-    "archivedBadge": "Archiviato"
+    "archivedBadge": "Archiviato",
+    "hiddenBadge": "Nascosta"
   },
   "modEditFacilityOrHPTopbar": {
     "update": "Aggiorna",
@@ -426,7 +430,20 @@
     "archivedBannerTitle": "Archiviato",
     "archivedBannerFacility": "Questa struttura è nascosta al pubblico. La sua scheda è conservata.",
     "archivedBannerHealthcareProfessional": "Questo professionista sanitario è nascosto al pubblico. La sua scheda è conservata.",
-    "archivedReason": "Motivo: {reason}"
+    "archivedReason": "Motivo: {reason}",
+    "hide": "Nascondi",
+    "unhide": "Mostra di nuovo",
+    "hideButtonText": "Nascondi dalla directory",
+    "hideTitleFacility": "Nascondere questa struttura?",
+    "hideExplanationFacility": "La struttura {facility} (ID: {id}) non comparirà più nella ricerca, nella sua pagina clinica, nelle pagine di riepilogo e nelle pagine dei medici. Continua ad accettare prenotazioni tramite il suo link di prenotazione e il suo sito clinico, così la clinica può provare la prenotazione. Non viene eliminato nulla e potrai mostrarla di nuovo in seguito.",
+    "hideReasonLabel": "Motivo per nasconderla (obbligatorio)",
+    "hideReasonPlaceholder": "Per esempio: la clinica sta provando la prenotazione",
+    "hideReasonRequired": "Inserisci un motivo prima di nasconderla.",
+    "facilityHiddenSuccessfully": "Struttura nascosta. Non è nella directory pubblica e continua ad accettare prenotazioni.",
+    "facilityUnhiddenSuccessfully": "Struttura mostrata di nuovo. È di nuovo nella directory pubblica.",
+    "unhideConfirmationFacility": "Mostrare di nuovo la struttura {facility} (ID: {id}) nella directory pubblica?",
+    "hiddenBannerTitle": "Nascosta",
+    "hiddenBannerFacility": "Questa struttura non è nella directory pubblica. Continua ad accettare prenotazioni."
   },
   "modCopyId": {
     "facilityId": "ID struttura",
@@ -944,7 +961,8 @@
     "distanceAway": "a {distance}",
     "youAreHere": "Tu sei qui",
     "payment": "Pagamento",
-    "clinicLanguagesCaveat": "Sono le lingue che la clinica dichiara di supportare. Non tutti i medici potrebbero parlarle: chiedi quando contatti la clinica."
+    "clinicLanguagesCaveat": "Sono le lingue che la clinica dichiara di supportare. Non tutti i medici potrebbero parlarle: chiedi quando contatti la clinica.",
+    "onlineNotOnMap": "Tutti i risultati sono sulla mappa | 1 risultato solo online non è sulla mappa | {n} risultati solo online non sono sulla mappa"
   },
   "clinicPage": {
     "backToSearch": "Torna alla ricerca",
@@ -1580,7 +1598,12 @@
       "saturday": "Sabato",
       "sunday": "Domenica",
       "publicHoliday": "Festivi"
-    }
+    },
+    "today": "Oggi: {times}",
+    "todayHoliday": "Oggi (festivo): {times}",
+    "closedToday": "Chiuso oggi",
+    "closedTodayHoliday": "Chiuso oggi (festivo)",
+    "todayMarker": "Oggi"
   },
   "facilityAdditionalInfo": {
     "title": "Da sapere"

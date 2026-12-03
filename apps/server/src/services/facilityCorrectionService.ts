@@ -43,13 +43,17 @@ function refused(field: string, errorCode: ErrorCode, httpStatus: number): Resul
 
 type Publication = 'missing' | 'unpublished' | 'published'
 
-/** Published means the clinic page exists: a city, and not UNVERIFIED_LOCATION. An archived clinic is gone. */
+/**
+ * Published means the clinic page exists: a city, and not UNVERIFIED_LOCATION. An archived clinic
+ * is gone, and a hidden one has no public page to correct.
+ */
 function publicationOf(facility: {
     city_id: string | null
     verification_status: string
     archived_at: string | null
+    hidden_at: string | null
 } | undefined): Publication {
-    if (facility === undefined || facility.archived_at !== null) {
+    if (facility === undefined || facility.archived_at !== null || facility.hidden_at !== null) {
         return 'missing'
     }
     if (facility.city_id === null
@@ -65,7 +69,7 @@ function publicationOf(facility: {
  */
 async function lockedPublication(transaction: Transaction<Database>, facilityId: string): Promise<Publication> {
     const facility = await transaction.selectFrom('facilities')
-        .select(['city_id', 'verification_status', 'archived_at'])
+        .select(['city_id', 'verification_status', 'archived_at', 'hidden_at'])
         .where('id', '=', facilityId)
         .forShare()
         .executeTakeFirst()
@@ -176,7 +180,7 @@ export async function approveCorrectionInTransaction(
 
     // Locked for the rest of the approval, so publication cannot change before the write.
     const stored = await transaction.selectFrom('facilities')
-        .select(['contact', 'city_id', 'verification_status', 'archived_at'])
+        .select(['contact', 'city_id', 'verification_status', 'archived_at', 'hidden_at'])
         .where('id', '=', facilityId)
         .forUpdate()
         .executeTakeFirst()

@@ -186,7 +186,10 @@
     "alreadyArchived": "Data ini sudah diarsipkan. Muat ulang halaman untuk melihatnya.",
     "notArchived": "Data ini tidak diarsipkan. Muat ulang halaman untuk melihatnya.",
     "submissionFacilityRequired": "Pilih salah satu klinik atau rumah sakit kami, atau tambahkan tautan Google Maps-nya.",
-    "submissionFacilityLocked": "Dokter dalam kiriman ini sudah dibuat di fasilitasnya, jadi fasilitas tidak dapat diubah di sini. Ubah data dokternya saja."
+    "submissionFacilityLocked": "Dokter dalam kiriman ini sudah dibuat di fasilitasnya, jadi fasilitas tidak dapat diubah di sini. Ubah data dokternya saja.",
+    "alreadyHidden": "Fasilitas ini sudah disembunyikan. Muat ulang halaman untuk melihatnya.",
+    "notHidden": "Fasilitas ini tidak disembunyikan. Muat ulang halaman untuk melihatnya.",
+    "facilityHidden": "Fasilitas ini disembunyikan. Tampilkan lagi sebelum Anda mengarsipkannya."
   },
   "footer": {
     "poweredBy": "Didukung oleh {name}",
@@ -540,7 +543,8 @@
     "archiveFilterActive": "Hanya yang aktif",
     "archiveFilterArchived": "Hanya yang diarsipkan",
     "archiveFilterAll": "Aktif dan diarsipkan",
-    "archivedBadge": "Diarsipkan"
+    "archivedBadge": "Diarsipkan",
+    "hiddenBadge": "Disembunyikan"
   },
   "modEditFacilityOrHPTopbar": {
     "update": "Perbarui",
@@ -569,7 +573,20 @@
     "archivedBannerTitle": "Diarsipkan",
     "archivedBannerFacility": "Fasilitas ini disembunyikan dari publik. Datanya tetap disimpan.",
     "archivedBannerHealthcareProfessional": "Tenaga kesehatan ini disembunyikan dari publik. Datanya tetap disimpan.",
-    "archivedReason": "Alasan: {reason}"
+    "archivedReason": "Alasan: {reason}",
+    "hide": "Sembunyikan",
+    "unhide": "Tampilkan lagi",
+    "hideButtonText": "Sembunyikan dari direktori",
+    "hideTitleFacility": "Sembunyikan fasilitas ini?",
+    "hideExplanationFacility": "Fasilitas {facility} (ID: {id}) tidak akan muncul di pencarian, halaman kliniknya, halaman ringkasan, dan halaman dokter. Fasilitas ini tetap menerima pemesanan melalui tautan pemesanan dan situs kliniknya, sehingga klinik dapat menguji pemesanan. Tidak ada yang dihapus, dan Anda dapat menampilkannya lagi nanti.",
+    "hideReasonLabel": "Alasan menyembunyikan (wajib)",
+    "hideReasonPlaceholder": "Contoh: klinik sedang menguji pemesanan",
+    "hideReasonRequired": "Masukkan alasan sebelum menyembunyikan.",
+    "facilityHiddenSuccessfully": "Fasilitas disembunyikan. Fasilitas tidak ada di direktori publik dan tetap menerima pemesanan.",
+    "facilityUnhiddenSuccessfully": "Fasilitas ditampilkan lagi. Fasilitas kembali ada di direktori publik.",
+    "unhideConfirmationFacility": "Tampilkan lagi fasilitas {facility} (ID: {id}) di direktori publik?",
+    "hiddenBannerTitle": "Disembunyikan",
+    "hiddenBannerFacility": "Fasilitas ini tidak ada di direktori publik. Fasilitas ini tetap menerima pemesanan."
   },
   "modCopyId": {
     "facilityId": "ID fasilitas",
@@ -950,7 +967,8 @@
     "distanceAway": "{distance} dari Anda",
     "youAreHere": "Lokasi Anda",
     "payment": "Pembayaran",
-    "clinicLanguagesCaveat": "Ini adalah bahasa yang menurut klinik dapat dilayani. Belum tentu setiap dokter menguasainya, jadi tanyakan saat menghubungi klinik."
+    "clinicLanguagesCaveat": "Ini adalah bahasa yang menurut klinik dapat dilayani. Belum tentu setiap dokter menguasainya, jadi tanyakan saat menghubungi klinik.",
+    "onlineNotOnMap": "Semua hasil ada di peta | 1 hasil khusus daring tidak ada di peta | {n} hasil khusus daring tidak ada di peta"
   },
   "breadcrumbs": {
     "navLabel": "Navigasi jalur",
@@ -1580,7 +1598,12 @@
       "saturday": "Sabtu",
       "sunday": "Minggu",
       "publicHoliday": "Hari libur nasional"
-    }
+    },
+    "today": "Hari ini: {times}",
+    "todayHoliday": "Hari ini (hari libur nasional): {times}",
+    "closedToday": "Tutup hari ini",
+    "closedTodayHoliday": "Tutup hari ini (hari libur nasional)",
+    "todayMarker": "Hari ini"
   },
   "facilityAdditionalInfo": {
     "title": "Perlu diketahui"

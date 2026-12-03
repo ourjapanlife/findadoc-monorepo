@@ -29,7 +29,7 @@
                 :for="reasonId"
                 class="field-label mt-4"
             >
-                {{ t('modEditFacilityOrHPTopbar.archiveReasonLabel') }}
+                {{ reasonLabel ?? t('modEditFacilityOrHPTopbar.archiveReasonLabel') }}
             </label>
             <textarea
                 :id="reasonId"
@@ -38,7 +38,7 @@
                 class="field field-textarea"
                 data-testid="mod-archive-reason"
                 :maxlength="ARCHIVE_REASON_MAX"
-                :placeholder="t('modEditFacilityOrHPTopbar.archiveReasonPlaceholder')"
+                :placeholder="reasonPlaceholder ?? t('modEditFacilityOrHPTopbar.archiveReasonPlaceholder')"
                 :aria-invalid="showRequired"
                 :aria-describedby="showRequired ? errorId : undefined"
                 :disabled="pending"
@@ -49,7 +49,7 @@
                 :id="errorId"
                 class="mt-1 text-sm text-error"
             >
-                {{ t('modEditFacilityOrHPTopbar.archiveReasonRequired') }}
+                {{ reasonRequired ?? t('modEditFacilityOrHPTopbar.archiveReasonRequired') }}
             </p>
             <div class="mt-6 flex justify-end gap-3">
                 <button
@@ -63,13 +63,13 @@
                 </button>
                 <button
                     type="button"
-                    class="btn btn-danger btn-sm"
+                    :class="['btn btn-sm', danger === false ? 'btn-primary' : 'btn-danger']"
                     :disabled="pending"
                     data-testid="mod-archive-confirm"
                     @click="confirm"
                 >
                     <ButtonSpinner v-if="pending" />
-                    {{ t('modEditFacilityOrHPTopbar.archiveButtonText') }}
+                    {{ confirmText ?? t('modEditFacilityOrHPTopbar.archiveButtonText') }}
                 </button>
             </div>
         </div>
@@ -83,11 +83,20 @@ import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
 import { useFocusTrap } from '~/composables/useFocusTrap'
 import { ARCHIVE_REASON_MAX, archiveReasonForSubmit } from '~/utils/archive'
 
+/*
+ * Asks for a moderator's reason before a record leaves the public directory. It archives by
+ * default; Hide passes its own labels and a button that is not styled as dangerous.
+ */
 const props = defineProps<{
     open: boolean
     title: string
     message: string
     pending: boolean
+    reasonLabel?: string
+    reasonPlaceholder?: string
+    reasonRequired?: string
+    confirmText?: string
+    danger?: boolean
 }>()
 
 const emit = defineEmits<{

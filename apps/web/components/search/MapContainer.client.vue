@@ -85,16 +85,28 @@
         </GoogleMap>
         <!--
             A facility without a pin stays in the list but off the map. Drawing it at a default
-            spot put hundreds of clinics in central Tokyo.
+            spot put hundreds of clinics in central Tokyo. Online facilities never have a pin, so
+            they get their own line instead of reading as missing data.
         -->
-        <p
-            v-if="!authFailed && unmappedCount > 0"
-            data-testid="map-unmapped-count"
-            class="absolute inset-x-3 bottom-3 m-0 rounded-lg bg-primary-bg/90 px-3 py-2 text-sm text-primary-text
-                shadow-sm"
+        <div
+            v-if="!authFailed && (unmapped.online > 0 || unmapped.missingPin > 0)"
+            class="absolute inset-x-3 bottom-3 rounded-lg bg-primary-bg/90 px-3 py-2 text-sm text-primary-text shadow-sm"
         >
-            {{ t('search.notOnMap', unmappedCount) }}
-        </p>
+            <p
+                v-if="unmapped.online > 0"
+                data-testid="map-online-count"
+                class="m-0"
+            >
+                {{ t('search.onlineNotOnMap', unmapped.online) }}
+            </p>
+            <p
+                v-if="unmapped.missingPin > 0"
+                data-testid="map-unmapped-count"
+                class="m-0"
+            >
+                {{ t('search.notOnMap', unmapped.missingPin) }}
+            </p>
+        </div>
     </div>
 </template>
 
@@ -111,7 +123,7 @@ import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import { useRuntimeConfig } from '#imports'
 import { useThemeColors } from '~/composables/useThemeColors'
 import pinTemplate from '~/assets/icons/map-pin-template.svg?raw'
-import { mapPins, pinPosition } from '~/utils/mapPins'
+import { mapPins, pinPosition, unmappedCounts } from '~/utils/mapPins'
 
 /*
  * The map is a view over the store's results and nothing more: pins mirror
@@ -148,7 +160,7 @@ const visitorPosition = computed<Location | undefined>(() => {
 /** Results that can be placed. The rest stay in the list only. */
 const mappedResults = computed(() => mapPins(searchResultsList.value))
 
-const unmappedCount = computed(() => searchResultsList.value.length - mappedResults.value.length)
+const unmapped = computed(() => unmappedCounts(searchResultsList.value))
 
 const isMapReady = ref(false)
 const authFailed = ref(false)

@@ -579,7 +579,8 @@
     "archiveFilterActive": "Nur aktive",
     "archiveFilterArchived": "Nur archivierte",
     "archiveFilterAll": "Aktive und archivierte",
-    "archivedBadge": "Archiviert"
+    "archivedBadge": "Archiviert",
+    "hiddenBadge": "Ausgeblendet"
   },
   "modFacilitySection": {
     "addresses": "Adressen",
@@ -720,7 +721,20 @@
     "archivedBannerTitle": "Archiviert",
     "archivedBannerFacility": "Diese Einrichtung ist öffentlich ausgeblendet. Ihr Eintrag bleibt erhalten.",
     "archivedBannerHealthcareProfessional": "Diese medizinische Fachkraft ist öffentlich ausgeblendet. Ihr Eintrag bleibt erhalten.",
-    "archivedReason": "Grund: {reason}"
+    "archivedReason": "Grund: {reason}",
+    "hide": "Ausblenden",
+    "unhide": "Einblenden",
+    "hideButtonText": "Aus dem Verzeichnis ausblenden",
+    "hideTitleFacility": "Diese Einrichtung ausblenden?",
+    "hideExplanationFacility": "Die Einrichtung {facility} (ID: {id}) erscheint nicht mehr in der Suche, auf ihrer Klinikseite, auf Übersichtsseiten und auf Arztseiten. Über ihren Buchungslink und ihre Klinikwebsite nimmt sie weiterhin Buchungen an, damit die Klinik die Buchung testen kann. Nichts wird gelöscht, und Sie können sie später wieder einblenden.",
+    "hideReasonLabel": "Grund für das Ausblenden (erforderlich)",
+    "hideReasonPlaceholder": "Zum Beispiel: Die Klinik testet die Buchung",
+    "hideReasonRequired": "Geben Sie einen Grund ein, bevor Sie ausblenden.",
+    "facilityHiddenSuccessfully": "Einrichtung ausgeblendet. Sie ist nicht im öffentlichen Verzeichnis und nimmt weiterhin Buchungen an.",
+    "facilityUnhiddenSuccessfully": "Einrichtung eingeblendet. Sie ist wieder im öffentlichen Verzeichnis.",
+    "unhideConfirmationFacility": "Die Einrichtung {facility} (ID: {id}) wieder im öffentlichen Verzeichnis zeigen?",
+    "hiddenBannerTitle": "Ausgeblendet",
+    "hiddenBannerFacility": "Diese Einrichtung ist nicht im öffentlichen Verzeichnis. Sie nimmt weiterhin Buchungen an."
   },
   "modCopyId": {
     "facilityId": "Einrichtungs-ID",
@@ -770,7 +784,10 @@
     "alreadyArchived": "Dieser Eintrag ist bereits archiviert. Lade die Seite neu, um ihn zu sehen.",
     "notArchived": "Dieser Eintrag ist nicht archiviert. Lade die Seite neu, um ihn zu sehen.",
     "submissionFacilityRequired": "Wählen Sie eine unserer Kliniken oder Krankenhäuser oder fügen Sie den Google-Maps-Link hinzu.",
-    "submissionFacilityLocked": "Die Ärztin oder der Arzt dieser Einreichung wurde bereits bei der Einrichtung angelegt, daher kann die Einrichtung hier nicht geändert werden. Bearbeiten Sie stattdessen die Ärztin oder den Arzt."
+    "submissionFacilityLocked": "Die Ärztin oder der Arzt dieser Einreichung wurde bereits bei der Einrichtung angelegt, daher kann die Einrichtung hier nicht geändert werden. Bearbeiten Sie stattdessen die Ärztin oder den Arzt.",
+    "alreadyHidden": "Diese Einrichtung ist bereits ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
+    "notHidden": "Diese Einrichtung ist nicht ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
+    "facilityHidden": "Diese Einrichtung ist ausgeblendet. Blenden Sie sie ein, bevor Sie sie archivieren."
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Gesprochene Sprachen",
@@ -944,7 +961,8 @@
     "distanceAway": "{distance} entfernt",
     "youAreHere": "Ihr Standort",
     "payment": "Zahlung",
-    "clinicLanguagesCaveat": "Diese Sprachen unterstützt die Klinik nach eigenen Angaben. Nicht jede Ärztin und jeder Arzt spricht sie. Fragen Sie nach, wenn Sie die Klinik kontaktieren."
+    "clinicLanguagesCaveat": "Diese Sprachen unterstützt die Klinik nach eigenen Angaben. Nicht jede Ärztin und jeder Arzt spricht sie. Fragen Sie nach, wenn Sie die Klinik kontaktieren.",
+    "onlineNotOnMap": "Alle Ergebnisse sind auf der Karte | 1 reines Online-Ergebnis ist nicht auf der Karte | {n} reine Online-Ergebnisse sind nicht auf der Karte"
   },
   "clinicPage": {
     "backToSearch": "Zurück zur Suche",
@@ -1580,7 +1598,12 @@
       "saturday": "Samstag",
       "sunday": "Sonntag",
       "publicHoliday": "Feiertage"
-    }
+    },
+    "today": "Heute: {times}",
+    "todayHoliday": "Heute (Feiertag): {times}",
+    "closedToday": "Heute geschlossen",
+    "closedTodayHoliday": "Heute geschlossen (Feiertag)",
+    "todayMarker": "Heute"
   },
   "facilityAdditionalInfo": {
     "title": "Gut zu wissen"

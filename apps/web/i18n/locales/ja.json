@@ -484,7 +484,8 @@
     "archiveFilterActive": "有効なもののみ",
     "archiveFilterArchived": "アーカイブ済みのみ",
     "archiveFilterAll": "公開中とアーカイブ済み",
-    "archivedBadge": "アーカイブ済み"
+    "archivedBadge": "アーカイブ済み",
+    "hiddenBadge": "非表示"
   },
   "modFacilitySection": {
     "addresses": "住所",
@@ -625,7 +626,20 @@
     "archivedBannerTitle": "アーカイブ済み",
     "archivedBannerFacility": "この医療機関は一般に表示されていません。記録は保管されています。",
     "archivedBannerHealthcareProfessional": "この医療従事者は一般に表示されていません。記録は保管されています。",
-    "archivedReason": "理由：{reason}"
+    "archivedReason": "理由：{reason}",
+    "hide": "非表示にする",
+    "unhide": "表示に戻す",
+    "hideButtonText": "ディレクトリから非表示にする",
+    "hideTitleFacility": "この施設を非表示にしますか？",
+    "hideExplanationFacility": "施設 {facility}（ID: {id}）は、検索、クリニックページ、ハブページ、医師ページに表示されなくなります。予約リンクとクリニックサイトからの予約は引き続き受け付けるため、クリニックは予約をテストできます。何も削除されず、後で表示に戻せます。",
+    "hideReasonLabel": "非表示にする理由（必須）",
+    "hideReasonPlaceholder": "例：クリニックが予約をテスト中",
+    "hideReasonRequired": "非表示にする前に理由を入力してください。",
+    "facilityHiddenSuccessfully": "施設を非表示にしました。公開ディレクトリには表示されず、予約は引き続き受け付けます。",
+    "facilityUnhiddenSuccessfully": "施設を表示に戻しました。公開ディレクトリに再び表示されます。",
+    "unhideConfirmationFacility": "施設 {facility}（ID: {id}）を公開ディレクトリに再び表示しますか？",
+    "hiddenBannerTitle": "非表示",
+    "hiddenBannerFacility": "この施設は公開ディレクトリに表示されていません。予約は引き続き受け付けます。"
   },
   "modCopyId": {
     "facilityId": "施設ID",
@@ -675,7 +689,10 @@
     "alreadyArchived": "この記録はすでにアーカイブされています。ページを再読み込みしてください。",
     "notArchived": "この記録はアーカイブされていません。ページを再読み込みしてください。",
     "submissionFacilityRequired": "登録済みの医療機関を選ぶか、Googleマップのリンクを追加してください。",
-    "submissionFacilityLocked": "この投稿の医師はすでに医療機関に登録されているため、ここでは医療機関を変更できません。医師の編集画面で変更してください。"
+    "submissionFacilityLocked": "この投稿の医師はすでに医療機関に登録されているため、ここでは医療機関を変更できません。医師の編集画面で変更してください。",
+    "alreadyHidden": "この施設はすでに非表示です。ページを再読み込みして確認してください。",
+    "notHidden": "この施設は非表示ではありません。ページを再読み込みして確認してください。",
+    "facilityHidden": "この施設は非表示です。アーカイブする前に表示に戻してください。"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "対応言語",
@@ -950,7 +967,8 @@
     "distanceAway": "現在地から{distance}",
     "youAreHere": "現在地",
     "payment": "支払い方法",
-    "clinicLanguagesCaveat": "クリニックが対応可能としている言語です。すべての医師が話せるとは限らないため、連絡の際にご確認ください。"
+    "clinicLanguagesCaveat": "クリニックが対応可能としている言語です。すべての医師が話せるとは限らないため、連絡の際にご確認ください。",
+    "onlineNotOnMap": "すべての結果が地図に表示されています | オンライン診療のみの1件は地図に表示されません | オンライン診療のみの{n}件は地図に表示されません"
   },
   "clinicPage": {
     "backToSearch": "検索に戻る",
@@ -1580,7 +1598,12 @@
       "saturday": "土曜日",
       "sunday": "日曜日",
       "publicHoliday": "祝日"
-    }
+    },
+    "today": "本日: {times}",
+    "todayHoliday": "本日（祝日）: {times}",
+    "closedToday": "本日休診",
+    "closedTodayHoliday": "本日休診（祝日）",
+    "todayMarker": "本日"
   },
   "facilityAdditionalInfo": {
     "title": "ご案内"

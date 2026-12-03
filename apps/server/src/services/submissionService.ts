@@ -596,15 +596,24 @@ export async function countSubmissions(
     }
 }
 
-/** True when the facility exists and is not archived. Locks the row for the rest of the transaction. */
-async function isActiveFacility(transaction: Transaction<Database>, facilityId: string): Promise<boolean> {
+/**
+ * True when the facility exists and is not archived. Locks the row for the rest of the transaction.
+ * `allowHidden` is for moderators: a hidden facility is left out of the public directory, so a
+ * visitor's submission cannot name one, but approval may still link a doctor to it.
+ */
+async function isActiveFacility(
+    transaction: Transaction<Database>,
+    facilityId: string,
+    options: { allowHidden: boolean }
+): Promise<boolean> {
     const facility = await transaction.selectFrom('facilities')
-        .select(['id', 'archived_at'])
+        .select(['id', 'archived_at', 'hidden_at'])
         .where('id', '=', facilityId)
         .forShare()
         .executeTakeFirst()
 
     return facility !== undefined && facility.archived_at === null
+        && (options.allowHidden || facility.hidden_at === null)
 }
 
 export const createSubmission = async (
@@ -630,7 +639,7 @@ export const createSubmission = async (
 
         const gqlSubmission = await db.transaction().execute(async transaction => {
             // A picked facility must still be in the directory. FOR SHARE keeps it from being archived meanwhile.
-            if (facilityId !== null && !await isActiveFacility(transaction, facilityId)) {
+            if (facilityId !== null && !await isActiveFacility(transaction, facilityId, { allowHidden: false })) {
                 return null
             }
 
@@ -980,7 +989,7 @@ export const approveSubmission = async (
             let finalFacilityId = currentSubmission.facilities_id
 
             // The directory facility the submitter or moderator picked must still be active.
-            if (finalFacilityId && !await isActiveFacility(transaction, finalFacilityId)) {
+            if (finalFacilityId && !await isActiveFacility(transaction, finalFacilityId, { allowHidden: true })) {
                 throw new SubmissionApprovalValidationError([{
                     field: 'facilityId',
                     errorCode: ErrorCode.NOT_FOUND,

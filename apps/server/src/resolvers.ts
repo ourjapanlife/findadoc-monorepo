@@ -35,6 +35,7 @@ import * as interpreterService from './services/interpreterService.js'
 import * as paymentSettingsService from './services/paymentSettingsService.js'
 import * as taxonomyService from './services/taxonomyService.js'
 import * as archiveService from './services/archiveService.js'
+import * as facilityVisibilityService from './services/facilityVisibilityService.js'
 import { envVariables } from '../utils/environmentVariables.js'
 import { ErrorCode, Result } from './result.js'
 import { logger } from './logger.js'
@@ -304,7 +305,9 @@ const resolvers = {
             info: GraphQLResolveInfo)
         : Promise<FacilityParent[]> => {
             assertArchiveFilterAllowed(args.filters?.archive, canReadArchivedFacilities(context.user))
-            const queryResults = await facilityService.searchFacilities(args.filters, facilityListMaxLimit(info))
+            const queryResults = await facilityService.searchFacilities(args.filters, facilityListMaxLimit(info), {
+                includeHidden: canReadArchivedFacilities(context.user)
+            })
 
             convertErrorsToGqlErrors(queryResults)
             return queryResults.data
@@ -314,7 +317,9 @@ const resolvers = {
         }, context: UserContext)
         : Promise<number> => {
             assertArchiveFilterAllowed(args.filters?.archive, canReadArchivedFacilities(context.user))
-            const countResults = await facilityService.countFacilities(args.filters)
+            const countResults = await facilityService.countFacilities(args.filters, {
+                includeHidden: canReadArchivedFacilities(context.user)
+            })
 
             convertErrorsToGqlErrors(countResults)
             return countResults.data
@@ -497,7 +502,10 @@ const resolvers = {
             canReadModeratorNotes(context.user) ? parent.japaneseInsuranceSource ?? null : null,
         // A moderator note. Only users who can see archived facilities read it.
         archivedReason: (parent: FacilityParent, _args: unknown, context: ApiContext): string | null =>
-            canReadArchivedFacilities(context.user) ? parent.archivedReason ?? null : null
+            canReadArchivedFacilities(context.user) ? parent.archivedReason ?? null : null,
+        // A moderator note, like archivedReason.
+        hiddenReason: (parent: FacilityParent, _args: unknown, context: ApiContext): string | null =>
+            canReadArchivedFacilities(context.user) ? parent.hiddenReason ?? null : null
     },
 
     HealthcareProfessional: {
@@ -556,6 +564,24 @@ const resolvers = {
             id: string
         }, context: UserContext): Promise<FacilityParent> => {
             const result = await archiveService.unarchiveFacility(args.id, context.user.sub)
+
+            convertErrorsToGqlErrors(result)
+            return result.data
+        }),
+        // Hiding is an edit a moderator can undo, so it takes the edit scope, not the delete one.
+        hideFacility: withScope(Scope['write:facilities'], async (_parent: unknown, args: {
+            id: string,
+            reason: string
+        }, context: UserContext): Promise<FacilityParent> => {
+            const result = await facilityVisibilityService.hideFacility(args.id, args.reason, context.user.sub)
+
+            convertErrorsToGqlErrors(result)
+            return result.data
+        }),
+        unhideFacility: withScope(Scope['write:facilities'], async (_parent: unknown, args: {
+            id: string
+        }, context: UserContext): Promise<FacilityParent> => {
+            const result = await facilityVisibilityService.unhideFacility(args.id, context.user.sub)
 
             convertErrorsToGqlErrors(result)
             return result.data

@@ -186,7 +186,10 @@
     "alreadyArchived": "이 기록은 이미 보관되었습니다. 페이지를 새로고침하세요.",
     "notArchived": "이 기록은 보관되지 않았습니다. 페이지를 새로고침하세요.",
     "submissionFacilityRequired": "등록된 병원 또는 의원을 선택하거나 Google 지도 링크를 추가하세요.",
-    "submissionFacilityLocked": "이 제출의 의사는 이미 해당 시설에 등록되어 있어 여기에서 시설을 변경할 수 없습니다. 의사 편집 화면에서 변경하세요."
+    "submissionFacilityLocked": "이 제출의 의사는 이미 해당 시설에 등록되어 있어 여기에서 시설을 변경할 수 없습니다. 의사 편집 화면에서 변경하세요.",
+    "alreadyHidden": "이 시설은 이미 숨겨져 있습니다. 페이지를 새로 고쳐 확인하세요.",
+    "notHidden": "이 시설은 숨겨져 있지 않습니다. 페이지를 새로 고쳐 확인하세요.",
+    "facilityHidden": "이 시설은 숨겨져 있습니다. 보관하기 전에 다시 표시하세요."
   },
   "footer": {
     "poweredBy": "{name} 제공",
@@ -540,7 +543,8 @@
     "archiveFilterActive": "활성 항목만",
     "archiveFilterArchived": "보관된 항목만",
     "archiveFilterAll": "공개 및 보관된 항목",
-    "archivedBadge": "보관됨"
+    "archivedBadge": "보관됨",
+    "hiddenBadge": "숨김"
   },
   "modEditFacilityOrHPTopbar": {
     "update": "업데이트",
@@ -569,7 +573,20 @@
     "archivedBannerTitle": "보관됨",
     "archivedBannerFacility": "이 의료기관은 일반에게 숨겨져 있습니다. 기록은 보존됩니다.",
     "archivedBannerHealthcareProfessional": "이 의료인은 일반에게 숨겨져 있습니다. 기록은 보존됩니다.",
-    "archivedReason": "사유: {reason}"
+    "archivedReason": "사유: {reason}",
+    "hide": "숨기기",
+    "unhide": "다시 표시",
+    "hideButtonText": "디렉터리에서 숨기기",
+    "hideTitleFacility": "이 시설을 숨기시겠습니까?",
+    "hideExplanationFacility": "시설 {facility}(ID: {id})은(는) 검색, 클리닉 페이지, 허브 페이지, 의사 페이지에 표시되지 않습니다. 예약 링크와 클리닉 사이트를 통한 예약은 계속 받으므로 클리닉이 예약을 테스트할 수 있습니다. 아무것도 삭제되지 않으며 나중에 다시 표시할 수 있습니다.",
+    "hideReasonLabel": "숨기는 이유(필수)",
+    "hideReasonPlaceholder": "예: 클리닉이 예약을 테스트하는 중",
+    "hideReasonRequired": "숨기기 전에 이유를 입력하세요.",
+    "facilityHiddenSuccessfully": "시설을 숨겼습니다. 공개 디렉터리에는 표시되지 않으며 예약은 계속 받습니다.",
+    "facilityUnhiddenSuccessfully": "시설을 다시 표시했습니다. 공개 디렉터리에 다시 표시됩니다.",
+    "unhideConfirmationFacility": "시설 {facility}(ID: {id})을(를) 공개 디렉터리에 다시 표시하시겠습니까?",
+    "hiddenBannerTitle": "숨김",
+    "hiddenBannerFacility": "이 시설은 공개 디렉터리에 표시되지 않습니다. 예약은 계속 받습니다."
   },
   "modCopyId": {
     "facilityId": "시설 ID",
@@ -944,7 +961,8 @@
     "distanceAway": "{distance} 거리",
     "youAreHere": "현재 위치",
     "payment": "결제 수단",
-    "clinicLanguagesCaveat": "클리닉이 지원한다고 밝힌 언어입니다. 모든 의사가 사용하는 것은 아닐 수 있으니 연락할 때 확인하세요."
+    "clinicLanguagesCaveat": "클리닉이 지원한다고 밝힌 언어입니다. 모든 의사가 사용하는 것은 아닐 수 있으니 연락할 때 확인하세요.",
+    "onlineNotOnMap": "모든 결과가 지도에 있습니다 | 온라인 전용 결과 1건은 지도에 표시되지 않습니다 | 온라인 전용 결과 {n}건은 지도에 표시되지 않습니다"
   },
   "breadcrumbs": {
     "navLabel": "탐색 경로",
@@ -1580,7 +1598,12 @@
       "saturday": "토요일",
       "sunday": "일요일",
       "publicHoliday": "공휴일"
-    }
+    },
+    "today": "오늘: {times}",
+    "todayHoliday": "오늘(공휴일): {times}",
+    "closedToday": "오늘 휴진",
+    "closedTodayHoliday": "오늘 휴진(공휴일)",
+    "todayMarker": "오늘"
   },
   "facilityAdditionalInfo": {
     "title": "알아두기"

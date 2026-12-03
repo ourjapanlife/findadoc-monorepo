@@ -186,7 +186,10 @@
     "alreadyArchived": "This record is already archived. Reload the page to see it.",
     "notArchived": "This record is not archived. Reload the page to see it.",
     "submissionFacilityRequired": "Choose one of our clinics or hospitals, or add its Google Maps link.",
-    "submissionFacilityLocked": "This submission's doctor was already created at its facility, so the facility cannot change here. Edit the doctor instead."
+    "submissionFacilityLocked": "This submission's doctor was already created at its facility, so the facility cannot change here. Edit the doctor instead.",
+    "alreadyHidden": "This facility is already hidden. Reload the page to see it.",
+    "notHidden": "This facility is not hidden. Reload the page to see it.",
+    "facilityHidden": "This facility is hidden. Unhide it before you archive it."
   },
   "footer": {
     "poweredBy": "Powered by {name}",
@@ -540,7 +543,8 @@
     "archiveFilterActive": "Active only",
     "archiveFilterArchived": "Archived only",
     "archiveFilterAll": "Active and archived",
-    "archivedBadge": "Archived"
+    "archivedBadge": "Archived",
+    "hiddenBadge": "Hidden"
   },
   "modEditFacilityOrHPTopbar": {
     "update": "Update",
@@ -569,7 +573,20 @@
     "archivedBannerTitle": "Archived",
     "archivedBannerFacility": "This facility is hidden from the public. Its record is kept.",
     "archivedBannerHealthcareProfessional": "This healthcare professional is hidden from the public. Their record is kept.",
-    "archivedReason": "Reason: {reason}"
+    "archivedReason": "Reason: {reason}",
+    "hide": "Hide",
+    "unhide": "Unhide",
+    "hideButtonText": "Hide from the directory",
+    "hideTitleFacility": "Hide this facility?",
+    "hideExplanationFacility": "The facility {facility} (ID: {id}) will be left out of search, its clinic page, hub pages, and doctor pages. It still takes bookings through its booking link and clinic site, so the clinic can test booking. Nothing is deleted, and you can unhide it later.",
+    "hideReasonLabel": "Reason for hiding (required)",
+    "hideReasonPlaceholder": "For example: the clinic is testing booking",
+    "hideReasonRequired": "Enter a reason before you hide it.",
+    "facilityHiddenSuccessfully": "Facility hidden. It is out of the public directory and still takes bookings.",
+    "facilityUnhiddenSuccessfully": "Facility unhidden. It is in the public directory again.",
+    "unhideConfirmationFacility": "Show the facility {facility} (ID: {id}) in the public directory again?",
+    "hiddenBannerTitle": "Hidden",
+    "hiddenBannerFacility": "This facility is left out of the public directory. It still takes bookings."
   },
   "modCopyId": {
     "facilityId": "Facility ID",
@@ -950,7 +967,8 @@
     "distanceAway": "{distance} away",
     "youAreHere": "You are here",
     "payment": "Payment",
-    "clinicLanguagesCaveat": "These are languages the clinic says it supports. Not every doctor may speak them, so ask when you contact the clinic."
+    "clinicLanguagesCaveat": "These are languages the clinic says it supports. Not every doctor may speak them, so ask when you contact the clinic.",
+    "onlineNotOnMap": "Every result is on the map | 1 online-only result is not on the map | {n} online-only results are not on the map"
   },
   "breadcrumbs": {
     "navLabel": "Breadcrumb",
@@ -1580,7 +1598,12 @@
       "saturday": "Saturday",
       "sunday": "Sunday",
       "publicHoliday": "Public holidays"
-    }
+    },
+    "today": "Today: {times}",
+    "todayHoliday": "Today (public holiday): {times}",
+    "closedToday": "Closed today",
+    "closedTodayHoliday": "Closed today (public holiday)",
+    "todayMarker": "Today"
   },
   "facilityAdditionalInfo": {
     "title": "Good to know"

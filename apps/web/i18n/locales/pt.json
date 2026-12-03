@@ -484,7 +484,8 @@
     "archiveFilterActive": "Somente ativos",
     "archiveFilterArchived": "Somente arquivados",
     "archiveFilterAll": "Ativos e arquivados",
-    "archivedBadge": "Arquivado"
+    "archivedBadge": "Arquivado",
+    "hiddenBadge": "Oculto"
   },
   "modFacilitySection": {
     "addresses": "Endereços",
@@ -625,7 +626,20 @@
     "archivedBannerTitle": "Arquivado",
     "archivedBannerFacility": "Esta instituição está oculta para o público. O registro é mantido.",
     "archivedBannerHealthcareProfessional": "Este profissional de saúde está oculto para o público. O registro é mantido.",
-    "archivedReason": "Motivo: {reason}"
+    "archivedReason": "Motivo: {reason}",
+    "hide": "Ocultar",
+    "unhide": "Mostrar novamente",
+    "hideButtonText": "Ocultar do diretório",
+    "hideTitleFacility": "Ocultar este estabelecimento?",
+    "hideExplanationFacility": "O estabelecimento {facility} (ID: {id}) deixará de aparecer na pesquisa, na página da clínica, nas páginas de resumo e nas páginas dos médicos. Ele continua aceitando agendamentos pelo link de agendamento e pelo site da clínica, para que a clínica possa testar o agendamento. Nada é excluído, e você pode mostrá-lo novamente depois.",
+    "hideReasonLabel": "Motivo para ocultar (obrigatório)",
+    "hideReasonPlaceholder": "Por exemplo: a clínica está testando o agendamento",
+    "hideReasonRequired": "Informe um motivo antes de ocultar.",
+    "facilityHiddenSuccessfully": "Estabelecimento ocultado. Ele não está no diretório público e continua aceitando agendamentos.",
+    "facilityUnhiddenSuccessfully": "Estabelecimento mostrado novamente. Ele voltou ao diretório público.",
+    "unhideConfirmationFacility": "Mostrar novamente o estabelecimento {facility} (ID: {id}) no diretório público?",
+    "hiddenBannerTitle": "Oculto",
+    "hiddenBannerFacility": "Este estabelecimento não está no diretório público. Ele continua aceitando agendamentos."
   },
   "modCopyId": {
     "facilityId": "ID da instituição",
@@ -675,7 +689,10 @@
     "alreadyArchived": "Este registro já está arquivado. Recarregue a página para vê-lo.",
     "notArchived": "Este registro não está arquivado. Recarregue a página para vê-lo.",
     "submissionFacilityRequired": "Escolha uma de nossas clínicas ou hospitais, ou adicione o link do Google Maps.",
-    "submissionFacilityLocked": "O médico desta submissão já foi criado no estabelecimento, então o estabelecimento não pode ser alterado aqui. Edite o médico em vez disso."
+    "submissionFacilityLocked": "O médico desta submissão já foi criado no estabelecimento, então o estabelecimento não pode ser alterado aqui. Edite o médico em vez disso.",
+    "alreadyHidden": "Este estabelecimento já está oculto. Recarregue a página para ver.",
+    "notHidden": "Este estabelecimento não está oculto. Recarregue a página para ver.",
+    "facilityHidden": "Este estabelecimento está oculto. Mostre-o novamente antes de arquivá-lo."
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Idiomas falados",
@@ -944,7 +961,8 @@
     "distanceAway": "a {distance}",
     "youAreHere": "Você está aqui",
     "payment": "Pagamento",
-    "clinicLanguagesCaveat": "Estes são os idiomas que a clínica diz atender. Nem todo médico pode falá-los, então pergunte ao entrar em contato com a clínica."
+    "clinicLanguagesCaveat": "Estes são os idiomas que a clínica diz atender. Nem todo médico pode falá-los, então pergunte ao entrar em contato com a clínica.",
+    "onlineNotOnMap": "Todos os resultados estão no mapa | 1 resultado apenas online não aparece no mapa | {n} resultados apenas online não aparecem no mapa"
   },
   "clinicPage": {
     "backToSearch": "Voltar à pesquisa",
@@ -1580,7 +1598,12 @@
       "saturday": "Sábado",
       "sunday": "Domingo",
       "publicHoliday": "Feriados"
-    }
+    },
+    "today": "Hoje: {times}",
+    "todayHoliday": "Hoje (feriado): {times}",
+    "closedToday": "Fechado hoje",
+    "closedTodayHoliday": "Fechado hoje (feriado)",
+    "todayMarker": "Hoje"
   },
   "facilityAdditionalInfo": {
     "title": "Bom saber"

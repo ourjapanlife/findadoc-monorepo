@@ -1185,6 +1185,13 @@ export type Facility = {
   googlePlaceId?: Maybe<Scalars['String']['output']>;
   /** IDs of healthcare professionals associated with this facility. */
   healthcareProfessionalIds: Array<Scalars['ID']['output']>;
+  /**
+   * When a moderator hid this facility. Null while it is listed.
+   * A hidden facility is left out of public directory reads but still takes bookings, and only moderators can read it.
+   */
+  hiddenAt?: Maybe<Scalars['String']['output']>;
+  /** Why a moderator hid this facility. Null when listed, and for anyone who cannot edit facilities. */
+  hiddenReason?: Maybe<Scalars['String']['output']>;
   /** Unique identifier for the facility. */
   id: Scalars['ID']['output'];
   /** Whether this clinic takes Japanese public health insurance. Null is unknown. */
@@ -1822,6 +1829,12 @@ export type Mutation = {
   deleteClinicInterpreter: DeleteResult;
   /** Delete a submission by ID. */
   deleteSubmission: DeleteResult;
+  /**
+   * Hide a facility from the public directory: search, its clinic page, hubs, the sitemap, and
+   * doctor pages. It still takes bookings, so a clinic can test booking before it is listed.
+   * The reason is required, at most 500 characters, and only moderators can read it.
+   */
+  hideFacility: Facility;
   /** Invite an email to one clinic. Admins invite anyone; an owner invites staff. */
   inviteClinicMember: ClinicMember;
   /** Store a city place id. Does not store a Places name, address, or coordinate. */
@@ -1848,6 +1861,8 @@ export type Mutation = {
   unarchiveFacility: Facility;
   /** Bring an archived healthcare professional back. Clears the archive reason. */
   unarchiveHealthcareProfessional: HealthcareProfessional;
+  /** List a hidden facility again. Clears the hidden reason. */
+  unhideFacility: Facility;
   /** Staff confirm, decline, cancel, complete, or mark a confirmed visit unpaid. Declined and cancelled free the slot. */
   updateBookingAppointmentStatus: BookingAppointment;
   /** Change how the clinic takes the initial fee (online consult v2 §3.3). The clinic owner only. */
@@ -1961,6 +1976,12 @@ export type MutationDeleteSubmissionArgs = {
 };
 
 
+export type MutationHideFacilityArgs = {
+  id: Scalars['ID']['input'];
+  reason: Scalars['String']['input'];
+};
+
+
 export type MutationInviteClinicMemberArgs = {
   input: InviteClinicMemberInput;
 };
@@ -2008,6 +2029,11 @@ export type MutationUnarchiveFacilityArgs = {
 
 
 export type MutationUnarchiveHealthcareProfessionalArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationUnhideFacilityArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -4066,6 +4092,8 @@ export type FacilityResolvers<ContextType = any, ParentType extends ResolversPar
   createdDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   googlePlaceId?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   healthcareProfessionalIds?: Resolver<Array<ResolversTypes['ID']>, ParentType, ContextType>;
+  hiddenAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  hiddenReason?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   japaneseInsurance?: Resolver<Maybe<ResolversTypes['JapaneseInsurance']>, ParentType, ContextType>;
   japaneseInsuranceSource?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
@@ -4209,6 +4237,7 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   deleteClinicAvailabilityWindow?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicAvailabilityWindowArgs, 'id'>>;
   deleteClinicInterpreter?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicInterpreterArgs, 'id'>>;
   deleteSubmission?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteSubmissionArgs, 'id'>>;
+  hideFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationHideFacilityArgs, 'id' | 'reason'>>;
   inviteClinicMember?: Resolver<ResolversTypes['ClinicMember'], ParentType, ContextType, RequireFields<MutationInviteClinicMemberArgs, 'input'>>;
   recordCityPlaceId?: Resolver<ResolversTypes['City'], ParentType, ContextType, RequireFields<MutationRecordCityPlaceIdArgs, 'cityId' | 'placeId'>>;
   removeClinicMember?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationRemoveClinicMemberArgs, 'id'>>;
@@ -4219,6 +4248,7 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   submitFacilityCorrection?: Resolver<ResolversTypes['FacilityCorrectionResult'], ParentType, ContextType, RequireFields<MutationSubmitFacilityCorrectionArgs, 'input'>>;
   unarchiveFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationUnarchiveFacilityArgs, 'id'>>;
   unarchiveHealthcareProfessional?: Resolver<ResolversTypes['HealthcareProfessional'], ParentType, ContextType, RequireFields<MutationUnarchiveHealthcareProfessionalArgs, 'id'>>;
+  unhideFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationUnhideFacilityArgs, 'id'>>;
   updateBookingAppointmentStatus?: Resolver<ResolversTypes['BookingAppointment'], ParentType, ContextType, RequireFields<MutationUpdateBookingAppointmentStatusArgs, 'input'>>;
   updateBookingPaymentSettings?: Resolver<ResolversTypes['BookingPaymentSettings'], ParentType, ContextType, RequireFields<MutationUpdateBookingPaymentSettingsArgs, 'input'>>;
   updateBookingSettings?: Resolver<ResolversTypes['BookingSettings'], ParentType, ContextType, RequireFields<MutationUpdateBookingSettingsArgs, 'input'>>;

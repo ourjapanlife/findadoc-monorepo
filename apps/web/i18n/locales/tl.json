@@ -355,7 +355,8 @@
     "archiveFilterActive": "Aktibo lang",
     "archiveFilterArchived": "Naka-archive lang",
     "archiveFilterAll": "Aktibo at naka-archive",
-    "archivedBadge": "Naka-archive"
+    "archivedBadge": "Naka-archive",
+    "hiddenBadge": "Nakatago"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "I-update at I-Exit",
@@ -384,7 +385,20 @@
     "archivedBannerTitle": "Naka-archive",
     "archivedBannerFacility": "Nakatago sa publiko ang pasilidad na ito. Nananatili ang record nito.",
     "archivedBannerHealthcareProfessional": "Nakatago sa publiko ang propesyonal sa kalusugan na ito. Nananatili ang record.",
-    "archivedReason": "Dahilan: {reason}"
+    "archivedReason": "Dahilan: {reason}",
+    "hide": "Itago",
+    "unhide": "Ipakita muli",
+    "hideButtonText": "Itago sa direktoryo",
+    "hideTitleFacility": "Itago ang pasilidad na ito?",
+    "hideExplanationFacility": "Hindi na lalabas ang pasilidad na {facility} (ID: {id}) sa paghahanap, sa page ng klinika nito, sa mga hub page, at sa mga page ng doktor. Tumatanggap pa rin ito ng booking sa booking link at clinic site nito, kaya masusubukan ng klinika ang booking. Walang mabubura, at maipapakita mo itong muli mamaya.",
+    "hideReasonLabel": "Dahilan ng pagtatago (kailangan)",
+    "hideReasonPlaceholder": "Halimbawa: sinusubukan ng klinika ang booking",
+    "hideReasonRequired": "Maglagay ng dahilan bago mo itago.",
+    "facilityHiddenSuccessfully": "Naitago ang pasilidad. Wala ito sa pampublikong direktoryo at tumatanggap pa rin ng booking.",
+    "facilityUnhiddenSuccessfully": "Naipakita muli ang pasilidad. Nasa pampublikong direktoryo na ito ulit.",
+    "unhideConfirmationFacility": "Ipakita muli ang pasilidad na {facility} (ID: {id}) sa pampublikong direktoryo?",
+    "hiddenBannerTitle": "Nakatago",
+    "hiddenBannerFacility": "Wala ang pasilidad na ito sa pampublikong direktoryo. Tumatanggap pa rin ito ng booking."
   },
   "modCopyId": {
     "facilityId": "ID ng pasilidad",
@@ -622,7 +636,10 @@
     "alreadyArchived": "Naka-archive na ang record na ito. I-reload ang pahina para makita ito.",
     "notArchived": "Hindi naka-archive ang record na ito. I-reload ang pahina para makita ito.",
     "submissionFacilityRequired": "Pumili ng isa sa aming mga klinika o ospital, o idagdag ang link nito sa Google Maps.",
-    "submissionFacilityLocked": "Nagawa na ang doktor ng submission na ito sa pasilidad nito, kaya hindi mapapalitan dito ang pasilidad. I-edit na lang ang doktor."
+    "submissionFacilityLocked": "Nagawa na ang doktor ng submission na ito sa pasilidad nito, kaya hindi mapapalitan dito ang pasilidad. I-edit na lang ang doktor.",
+    "alreadyHidden": "Nakatago na ang pasilidad na ito. I-reload ang page para makita ito.",
+    "notHidden": "Hindi nakatago ang pasilidad na ito. I-reload ang page para makita ito.",
+    "facilityHidden": "Nakatago ang pasilidad na ito. Ipakita muli ito bago mo i-archive."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Detalye ng propesyonal sa kalusugan",
@@ -944,7 +961,8 @@
     "distanceAway": "{distance} ang layo",
     "youAreHere": "Nandito ka",
     "payment": "Bayad",
-    "clinicLanguagesCaveat": "Ito ang mga wikang sinasabi ng klinika na kaya nilang suportahan. Maaaring hindi lahat ng doktor ay nagsasalita nito, kaya magtanong kapag kinontak mo ang klinika."
+    "clinicLanguagesCaveat": "Ito ang mga wikang sinasabi ng klinika na kaya nilang suportahan. Maaaring hindi lahat ng doktor ay nagsasalita nito, kaya magtanong kapag kinontak mo ang klinika.",
+    "onlineNotOnMap": "Nasa mapa ang lahat ng resulta | 1 online-only na resulta ang wala sa mapa | {n} online-only na resulta ang wala sa mapa"
   },
   "clinicPage": {
     "backToSearch": "Bumalik sa paghahanap",
@@ -1580,7 +1598,12 @@
       "saturday": "Sabado",
       "sunday": "Linggo",
       "publicHoliday": "Mga pista opisyal"
-    }
+    },
+    "today": "Ngayon: {times}",
+    "todayHoliday": "Ngayon (pista opisyal): {times}",
+    "closedToday": "Sarado ngayon",
+    "closedTodayHoliday": "Sarado ngayon (pista opisyal)",
+    "todayMarker": "Ngayon"
   },
   "facilityAdditionalInfo": {
     "title": "Mabuting malaman"

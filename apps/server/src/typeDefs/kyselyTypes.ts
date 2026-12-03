@@ -60,6 +60,12 @@ export interface FacilitiesTable {
     archived_reason: ColumnType<string | null, string | null | undefined, string | null>
     /** Auth0 sub of the moderator who archived it, like audit_logs.updated_by. */
     archived_by: ColumnType<string | null, string | null | undefined, string | null>
+    /** When a moderator hid the row. Null is listed; hidden rows stay out of public directory reads. */
+    hidden_at: ColumnType<string | null, string | null | undefined, string | null>
+    /** Why it was hidden. Set exactly when hidden_at is set (CHECK facilities_hidden_reason). */
+    hidden_reason: ColumnType<string | null, string | null | undefined, string | null>
+    /** Auth0 sub of the moderator who hid it, like audit_logs.updated_by. */
+    hidden_by: ColumnType<string | null, string | null | undefined, string | null>
 }
 
 export interface PrefecturesTable {
