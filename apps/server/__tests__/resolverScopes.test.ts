@@ -42,6 +42,7 @@ const clinicFields = new Set([
     'bookingSubmissionsTotalCount',
     'bookingSubmission',
     'bookingSubmissionsExport',
+    'bookingExportColumns',
     'clinicAvailabilityWindows',
     'bookingUploadDownloadUrl',
     'createClinicAvailabilityWindow',
@@ -139,6 +140,7 @@ describe('root resolver scopes', () => {
         const refused = new Set(adminRefusedFields.map(([name]) => fieldName(name)))
         for (const read of [
             'bookingSubmissions', 'bookingSubmissionsTotalCount', 'bookingSubmission', 'bookingSubmissionsExport',
+            'bookingExportColumns',
             'bookingUploadDownloadUrl', 'clinicAppointments', 'bookingPaymentSettings', 'clinicInterpreters',
             'clinicAvailabilityWindows', 'clinicWeeklyHours', 'clinicAvailabilityClosures', 'clinicPractitioners'
         ]) {

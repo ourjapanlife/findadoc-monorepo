@@ -83,5 +83,7 @@ export enum ErrorCode {
     /** A facility visitor note needs both English and Japanese, or neither (#294). */
     ADDITIONAL_INFO_BOTH_LANGUAGES = 'ADDITIONAL_INFO_BOTH_LANGUAGES',
     /** A professional gender outside MALE, FEMALE, UNSPECIFIED, and UNKNOWN (#224). */
-    INVALID_GENDER = 'INVALID_GENDER'
+    INVALID_GENDER = 'INVALID_GENDER',
+    /** The export file would pass what one API response can carry. Pick a shorter period or fewer columns (#207). */
+    EXPORT_TOO_LARGE = 'EXPORT_TOO_LARGE'
 }

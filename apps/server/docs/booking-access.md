@@ -10,8 +10,8 @@ page (`clinic_sites`) is optional branding.
 | Who | How | Can |
 |---|---|---|
 | Admin | `write:clinic_memberships` scope | Set up any clinic's account: list the clinics, invite and remove owners and staff, turn interpretation on or off. No bookings. |
-| Clinic owner | `Role.FacilityOwner`, from `clinic_memberships.role = 'owner'` | That clinic's requests, calendar, settings, payment, interpreters, export, and staff. |
-| Clinic staff | `Role.FacilityStaff`, from `clinic_memberships.role = 'staff'` | That clinic's requests and calendar. |
+| Clinic owner | `Role.FacilityOwner`, from `clinic_memberships.role = 'owner'` | That clinic's requests, calendar, export, settings, payment, interpreters, and staff. |
+| Clinic staff | `Role.FacilityStaff`, from `clinic_memberships.role = 'staff'` | That clinic's requests, calendar, and export. |
 | Patient | Private token from the confirmation email | Their own booking: view and cancel. |
 
 Admin and clinic member are separate, and the code keeps their names apart:
@@ -58,10 +58,10 @@ after it is claimed, and a removed member loses the role on their next request.
 
 | Scope | Owner | Staff | Resolvers |
 |---|---|---|---|
-| `read:own_clinic_bookings` | yes | yes | clinic, requests, appointments, uploads, settings read |
+| `read:own_clinic_bookings` | yes | yes | clinic, requests, appointments, uploads, settings read, export |
 | `write:own_clinic_bookings` | yes | yes | appointment status |
 | `write:own_clinic_availability` | yes | yes | weekly hours, windows, closures, doctors |
-| `write:own_clinic_settings` | yes | no | booking settings, booking export |
+| `write:own_clinic_settings` | yes | no | booking settings |
 | `write:own_clinic_memberships` | yes | no | members, invite, remove |
 
 Clinic resolvers use `withClinicScope`. Booking reads and writes take only the
@@ -212,18 +212,35 @@ The folder is gitignored and holds the message, so it never runs on AWS.
 
 ### Export
 
-Owners can download one clinic's bookings as a CSV from the
-Requests tab (`bookingSubmissionsExport`, spec §3.2). The resolver takes the
-owner settings scope and the service checks `isClinicOwner`, so staff and
-admins who are not the owner cannot export. The query filters by facility in SQL and returns at most 1000
-rows, newest visit first, with `truncated` when more matched. The browser
-builds the file as UTF-8 with a byte order mark, so Excel opens Japanese
-names correctly; nothing is stored on the server. The columns are visit
-date, time, status, payment method, consultation language, name, email,
-phone, and the submission id. Medical answers, the address, and files are
-never exported, so the file holds no health data. Each call logs
-`bookingExport` with the facility id, the status filter, the row count, and
-the actor's sub, never a patient field.
+Owners and staff download their own clinic's bookings from the Export tab
+(#207), the same people who read its requests. `bookingExportColumns` lists the
+columns and `bookingSubmissionsExport` returns the file. Both take the
+`read:own_clinic_bookings` scope, and the service checks `isClinicMember`, so an
+admin who is not a member of the clinic gets not found (#192).
+
+- **Columns.** Request columns (id, status, requested at, appointment start and
+  end in Japan time, length, doctor, languages, and whether a document was
+  provided), then one column per answer field of the forms the clinic offers or
+  its requests used. File fields are never a column, and the file bytes are
+  never read. Answer fields with `sensitivity: medical` are their own group,
+  unchecked until the clinic ticks them.
+- **Period.** Whole Japan days of appointment start, both ends inclusive, or all
+  time. A request with no appointment time is in an all-time export only.
+- **Purged data.** A request whose answers were purged (#212) has blank answer
+  columns. An upload with `purged_at` does not count as a document provided.
+- **Labels.** The API has no site translations, so the site sends the text for
+  the heading and value keys of the chosen columns. A missing heading prints the
+  column id, and a missing value prints the stored value.
+- **File.** The API builds a CSV (UTF-8 with a byte order mark, every cell
+  quoted, a cell that starts with `=`, `+`, `-`, `@`, tab, or carriage return
+  gets a leading apostrophe) or an `.xlsx` whose text cells are inline strings,
+  so Excel never runs one as a formula. One file holds at most 1000 requests,
+  newest visit first, with `truncated` when more matched, and at most 3 MiB
+  before base64 (`EXPORT_TOO_LARGE`), because Lambda answers at most 6 MB.
+  Nothing is stored.
+- **Log.** Each export logs `bookingExport` with the facility id, the format,
+  the period, the column ids, the row count, `truncated`, the byte size, and
+  the actor's sub. Never a patient field.
 
 The patient token is 32 random bytes in the URL fragment of
 `/book/manage#{token}`, so it is never in a server or CDN log. Only its sha256

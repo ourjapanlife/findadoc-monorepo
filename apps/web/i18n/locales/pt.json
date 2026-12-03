@@ -1386,6 +1386,7 @@
     "tabs": {
       "requests": "Pedidos",
       "calendar": "Calendário",
+      "export": "Exportar",
       "settings": "Configurações",
       "team": "Equipe"
     },
@@ -1498,21 +1499,49 @@
     },
     "requestedCount": "Pedidos pendentes: {count}",
     "export": {
-      "button": "Baixar CSV",
+      "heading": "Exportar agendamentos",
+      "intro": "Baixe os pedidos de agendamento desta clínica para seus próprios registros. O Find a Doc cria o arquivo quando você clica em Baixar e não guarda uma cópia. Documentos enviados nunca são incluídos.",
+      "format": "Tipo de arquivo",
+      "formats": {
+        "csv": "CSV (abre no Excel)",
+        "xlsx": "Pasta de trabalho do Excel (.xlsx)"
+      },
+      "period": "Datas da consulta",
+      "periods": {
+        "range": "Período",
+        "all": "Todo o período"
+      },
+      "from": "De",
+      "to": "Até",
+      "periodHelp": "As datas estão no horário do Japão. Um período inclui apenas pedidos com consulta nesses dias.",
+      "periodInvalid": "Escolha uma data de início igual ou anterior à data de término.",
+      "groups": {
+        "booking": "Pedido",
+        "answer": "Respostas do paciente",
+        "medical": "Respostas médicas"
+      },
+      "medicalWarning": "Essas respostas são informações de saúde. Inclua-as somente quando precisar e guarde o arquivo onde apenas sua clínica possa abri-lo.",
+      "noColumns": "Escolha pelo menos uma coluna.",
+      "button": "Baixar",
       "working": "Preparando o arquivo…",
       "failed": "Não foi possível criar o arquivo. Tente novamente.",
-      "done": "Nenhuma reserva para baixar. | 1 reserva baixada. | {n} reservas baixadas.",
-      "truncated": "As {n} reservas mais recentes foram baixadas. Escolha um status para obter as demais.",
+      "tooLarge": "O arquivo é grande demais para baixar de uma vez. Escolha um período menor ou menos colunas.",
+      "done": "Nenhum agendamento encontrado; o arquivo tem apenas os cabeçalhos. | 1 agendamento baixado. | {n} agendamentos baixados.",
+      "truncated": "Os {n} agendamentos mais recentes foram baixados. Escolha um período menor para obter os outros.",
       "columns": {
-        "date": "Data",
-        "time": "Horário (Japão)",
+        "requestId": "ID do pedido",
         "status": "Situação",
-        "paymentMethod": "Forma de pagamento",
-        "consultationLanguage": "Idioma da consulta",
-        "name": "Nome",
-        "email": "E-mail",
-        "phone": "Telefone",
-        "submissionId": "ID da solicitação"
+        "requestedAt": "Pedido em",
+        "startsAt": "Início da consulta",
+        "endsAt": "Fim da consulta",
+        "durationMinutes": "Duração (minutos)",
+        "doctor": "Médico",
+        "languages": "Idiomas solicitados",
+        "documentProvided": "Documento enviado"
+      },
+      "values": {
+        "yes": "Sim",
+        "no": "Não"
       }
     }
   },

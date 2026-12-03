@@ -8,12 +8,12 @@ const adminNotMember = { role: null, isAdmin: true }
 const adminWhoIsStaff = { role: ClinicMemberRole.Staff, isAdmin: true }
 
 describe('clinicDashboardTabs', () => {
-    it('gives the owner requests, calendar, settings, and team', () => {
-        expect(clinicDashboardTabs(owner)).to.deep.equal(['requests', 'calendar', 'settings', 'team'])
+    it('gives the owner requests, calendar, export, settings, and team', () => {
+        expect(clinicDashboardTabs(owner)).to.deep.equal(['requests', 'calendar', 'export', 'settings', 'team'])
     })
 
-    it('gives staff requests and calendar only', () => {
-        expect(clinicDashboardTabs(staff)).to.deep.equal(['requests', 'calendar'])
+    it('gives staff requests, calendar, and export (#207)', () => {
+        expect(clinicDashboardTabs(staff)).to.deep.equal(['requests', 'calendar', 'export'])
     })
 
     it('gives an admin who is not a member the team tab alone, never a booking tab', () => {
@@ -21,7 +21,7 @@ describe('clinicDashboardTabs', () => {
     })
 
     it('gives an admin who is clinic staff the staff tabs plus team, never settings', () => {
-        expect(clinicDashboardTabs(adminWhoIsStaff)).to.deep.equal(['requests', 'calendar', 'team'])
+        expect(clinicDashboardTabs(adminWhoIsStaff)).to.deep.equal(['requests', 'calendar', 'export', 'team'])
     })
 
     it('gives nothing before the clinic loads', () => {
@@ -34,8 +34,9 @@ describe('selectedClinicDashboardTab', () => {
         expect(selectedClinicDashboardTab('calendar', clinicDashboardTabs(staff))).to.equal('calendar')
     })
 
-    it('opens the team tab for an admin who asks for requests', () => {
+    it('opens the team tab for an admin who asks for requests or export', () => {
         expect(selectedClinicDashboardTab('requests', clinicDashboardTabs(adminNotMember))).to.equal('team')
+        expect(selectedClinicDashboardTab('export', clinicDashboardTabs(adminNotMember))).to.equal('team')
     })
 
     it('falls back to the first tab for a tab the user lacks or an unknown value', () => {

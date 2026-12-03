@@ -1386,6 +1386,7 @@
     "tabs": {
       "requests": "Mga kahilingan",
       "calendar": "Kalendaryo",
+      "export": "I-export",
       "settings": "Mga setting",
       "team": "Koponan"
     },
@@ -1498,21 +1499,49 @@
     },
     "requestedCount": "Mga naghihintay na kahilingan: {count}",
     "export": {
-      "button": "I-download ang CSV",
+      "heading": "I-export ang mga booking",
+      "intro": "I-download ang mga booking request ng klinikang ito para sa sarili ninyong rekord. Ginagawa ng Find a Doc ang file kapag pinindot ninyo ang I-download, at hindi ito nagtatago ng kopya. Hindi kailanman kasama ang mga in-upload na dokumento.",
+      "format": "Uri ng file",
+      "formats": {
+        "csv": "CSV (nabubuksan sa Excel)",
+        "xlsx": "Workbook ng Excel (.xlsx)"
+      },
+      "period": "Mga petsa ng appointment",
+      "periods": {
+        "range": "Saklaw ng petsa",
+        "all": "Lahat ng panahon"
+      },
+      "from": "Mula",
+      "to": "Hanggang",
+      "periodHelp": "Nasa oras ng Japan ang mga petsa. Kasama lang sa saklaw ng petsa ang mga request na may oras ng appointment sa mga araw na iyon.",
+      "periodInvalid": "Pumili ng petsa ng simula na hindi lalampas sa petsa ng pagtatapos.",
+      "groups": {
+        "booking": "Kahilingan",
+        "answer": "Mga sagot ng pasyente",
+        "medical": "Mga medikal na sagot"
+      },
+      "medicalWarning": "Impormasyong pangkalusugan ang mga sagot na ito. Isama lang kung kailangan, at itago ang file kung saan ang klinika lang ninyo ang makakabukas.",
+      "noColumns": "Pumili ng kahit isang column.",
+      "button": "I-download",
       "working": "Inihahanda ang file…",
       "failed": "Hindi magawa ang file. Subukang muli.",
-      "done": "Walang booking na mada-download. | Na-download ang 1 booking. | Na-download ang {n} na booking.",
-      "truncated": "Na-download ang {n} pinakabagong booking. Pumili ng status para makuha ang iba.",
+      "tooLarge": "Masyadong malaki ang file para i-download nang isang beses. Pumili ng mas maikling saklaw ng petsa o mas kaunting column.",
+      "done": "Walang tugmang booking, kaya mga heading lang ang nasa file. | Na-download ang 1 booking. | Na-download ang {n} booking.",
+      "truncated": "Na-download ang {n} pinakabagong booking. Pumili ng mas maikling saklaw ng petsa para makuha ang iba.",
       "columns": {
-        "date": "Petsa",
-        "time": "Oras (Japan)",
+        "requestId": "ID ng kahilingan",
         "status": "Katayuan",
-        "paymentMethod": "Paraan ng pagbabayad",
-        "consultationLanguage": "Wika ng konsultasyon",
-        "name": "Pangalan",
-        "email": "Email address",
-        "phone": "Telepono",
-        "submissionId": "ID ng kahilingan"
+        "requestedAt": "Petsa ng kahilingan",
+        "startsAt": "Simula ng appointment",
+        "endsAt": "Katapusan ng appointment",
+        "durationMinutes": "Haba (minuto)",
+        "doctor": "Doktor",
+        "languages": "Mga hiniling na wika",
+        "documentProvided": "May ibinigay na dokumento"
+      },
+      "values": {
+        "yes": "Oo",
+        "no": "Hindi"
       }
     }
   },

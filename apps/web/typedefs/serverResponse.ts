@@ -80,6 +80,8 @@ export enum ErrorCode {
     FACILITY_NOT_PUBLISHED = 'FACILITY_NOT_PUBLISHED',
     INVALID_LISTING_URL = 'INVALID_LISTING_URL',
     INVALID_GENDER = 'INVALID_GENDER',
+    /** The export file would be too large for one answer; pick a shorter period or fewer columns (#207). */
+    EXPORT_TOO_LARGE = 'EXPORT_TOO_LARGE',
     /** The request never produced GraphQL errors: a timeout, a dropped connection, or an empty failure. */
     NETWORK = 'NETWORK',
     /** A mutation got no answer: a timeout, a dropped connection, or a 502/503/504. It may have been saved (#219). */

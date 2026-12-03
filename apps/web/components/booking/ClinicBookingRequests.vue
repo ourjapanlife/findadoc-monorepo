@@ -23,29 +23,7 @@
                     {{ option.label }}
                 </button>
             </div>
-            <!-- Owners and admins only; the API refuses staff too (spec §3.2). -->
-            <button
-                v-if="canManage"
-                type="button"
-                class="btn btn-secondary btn-sm"
-                :disabled="exporting"
-                data-testid="clinic-booking-export"
-                :aria-busy="exporting"
-                @click="exportCsv"
-            >
-                <ButtonSpinner v-if="exporting" />
-                {{ exporting ? t('clinicDashboard.export.working') : t('clinicDashboard.export.button') }}
-            </button>
         </div>
-        <p
-            v-if="exportMessage"
-            class="text-sm"
-            :class="exportFailed ? 'field-error' : 'text-primary-text-muted'"
-            :role="exportFailed ? 'alert' : 'status'"
-            data-testid="clinic-booking-export-message"
-        >
-            {{ exportMessage }}
-        </p>
 
         <ul
             v-if="loading"
@@ -221,13 +199,11 @@
 </template>
 
 <script setup lang="ts">
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookingAppointmentStatus, type BookingSubmissionListItem } from '@findadoc/graphql'
 import { appointmentStatusLabelKey, paymentMethodLabelKey } from '~/utils/booking/appointmentStatus'
-import { fetchBookingSubmissions, fetchBookingSubmissionsExport } from '~/utils/booking/staffQuery'
-import { bookingExportCsv, bookingExportFileName, downloadCsv } from '~/utils/booking/exportCsv'
+import { fetchBookingSubmissions } from '~/utils/booking/staffQuery'
 import { JAPAN_TIME_ZONE } from '~/utils/booking/japanTime'
 
 const PAGE_SIZE = 25
@@ -253,8 +229,6 @@ const STATUS_BADGE_CLASS: Record<BookingAppointmentStatus, string> = {
 
 const props = defineProps<{
     facilityId: string
-    /** Owners and admins see the CSV export. */
-    canManage?: boolean
     /** The clinic offers a form that asks how the patient pays, so new visits start as pending payment. */
     takesPayment?: boolean
 }>()
@@ -263,7 +237,7 @@ const emit = defineEmits<{
     'open-booking': [bookingSubmissionId: string]
 }>()
 
-const { t, te, locale } = useI18n()
+const { t, locale } = useI18n()
 // Visits waiting on payment are what staff act on first (spec §3.2). A clinic with no payment
 // form never has them, so its list opens on Requested, the status its new visits start in.
 const statusFilter = ref<BookingAppointmentStatus | ''>(props.takesPayment === true
@@ -273,9 +247,6 @@ const rows = ref<BookingSubmissionListItem[]>([])
 const totalCount = ref(0)
 const offset = ref(0)
 const loading = ref(true)
-const exporting = ref(false)
-const exportMessage = ref('')
-const exportFailed = ref(false)
 
 const filterOptions = computed(() => [
     ...FILTER_ORDER.map(status => ({ value: status, label: t(appointmentStatusLabelKey(status)) })),
@@ -325,27 +296,6 @@ async function load(): Promise<void> {
     rows.value = result.rows
     totalCount.value = result.totalCount
     loading.value = false
-}
-
-/** Downloads the bookings under the current status filter as a CSV. */
-async function exportCsv(): Promise<void> {
-    exporting.value = true
-    exportMessage.value = ''
-    exportFailed.value = false
-    const result = await fetchBookingSubmissionsExport(
-        props.facilityId,
-        statusFilter.value === '' ? null : statusFilter.value
-    )
-    exporting.value = false
-    if (result === null) {
-        exportFailed.value = true
-        exportMessage.value = t('clinicDashboard.export.failed')
-        return
-    }
-    downloadCsv(bookingExportCsv(result.rows, t, te), bookingExportFileName())
-    exportMessage.value = result.truncated
-        ? t('clinicDashboard.export.truncated', { n: result.rows.length })
-        : t('clinicDashboard.export.done', { n: result.rows.length }, result.rows.length)
 }
 
 watch(statusFilter, () => {

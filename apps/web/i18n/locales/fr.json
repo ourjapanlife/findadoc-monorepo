@@ -1386,6 +1386,7 @@
     "tabs": {
       "requests": "Demandes",
       "calendar": "Calendrier",
+      "export": "Exporter",
       "settings": "Paramètres",
       "team": "Équipe"
     },
@@ -1498,21 +1499,49 @@
     },
     "requestedCount": "Demandes en attente : {count}",
     "export": {
-      "button": "Télécharger le CSV",
-      "working": "Création du fichier…",
-      "failed": "Le fichier n'a pas pu être créé. Réessayez.",
-      "done": "Aucune réservation à télécharger. | 1 réservation téléchargée. | {n} réservations téléchargées.",
-      "truncated": "Les {n} réservations les plus récentes ont été téléchargées. Choisissez un statut pour obtenir les autres.",
+      "heading": "Exporter les réservations",
+      "intro": "Téléchargez les demandes de rendez-vous de cette clinique pour vos propres archives. Find a Doc crée le fichier lorsque vous cliquez sur Télécharger et n’en garde aucune copie. Les documents envoyés ne sont jamais inclus.",
+      "format": "Type de fichier",
+      "formats": {
+        "csv": "CSV (s’ouvre dans Excel)",
+        "xlsx": "Classeur Excel (.xlsx)"
+      },
+      "period": "Dates de rendez-vous",
+      "periods": {
+        "range": "Période",
+        "all": "Toute la période"
+      },
+      "from": "Du",
+      "to": "Au",
+      "periodHelp": "Les dates sont à l’heure du Japon. Une période ne comprend que les demandes avec un rendez-vous ces jours-là.",
+      "periodInvalid": "Choisissez une date de début antérieure ou égale à la date de fin.",
+      "groups": {
+        "booking": "Demande",
+        "answer": "Réponses du patient",
+        "medical": "Réponses médicales"
+      },
+      "medicalWarning": "Ces réponses sont des informations de santé. Incluez-les seulement si vous en avez besoin, et conservez le fichier là où seule votre clinique peut l’ouvrir.",
+      "noColumns": "Choisissez au moins une colonne.",
+      "button": "Télécharger",
+      "working": "Préparation du fichier…",
+      "failed": "Le fichier n’a pas pu être créé. Réessayez.",
+      "tooLarge": "Le fichier est trop volumineux pour être téléchargé en une fois. Choisissez une période plus courte ou moins de colonnes.",
+      "done": "Aucune réservation ne correspond : le fichier ne contient que les en-têtes. | 1 réservation téléchargée. | {n} réservations téléchargées.",
+      "truncated": "Les {n} réservations les plus récentes ont été téléchargées. Choisissez une période plus courte pour obtenir les autres.",
       "columns": {
-        "date": "Date",
-        "time": "Heure (Japon)",
+        "requestId": "ID de la demande",
         "status": "Statut",
-        "paymentMethod": "Mode de paiement",
-        "consultationLanguage": "Langue de consultation",
-        "name": "Nom",
-        "email": "E-mail",
-        "phone": "Téléphone",
-        "submissionId": "Identifiant de la demande"
+        "requestedAt": "Demandé le",
+        "startsAt": "Début du rendez-vous",
+        "endsAt": "Fin du rendez-vous",
+        "durationMinutes": "Durée (minutes)",
+        "doctor": "Médecin",
+        "languages": "Langues demandées",
+        "documentProvided": "Document fourni"
+      },
+      "values": {
+        "yes": "Oui",
+        "no": "Non"
       }
     }
   },
