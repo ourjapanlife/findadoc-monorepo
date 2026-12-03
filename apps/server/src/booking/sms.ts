@@ -1,6 +1,7 @@
 import type { BookingAccess } from './access.js'
 import { lockClinicBookings } from './target.js'
 import { db } from '../kyselyClient.js'
+import { envVariables } from '../../utils/environmentVariables.js'
 
 /**
  * SMS as well as email for the patient's messages (#206).
@@ -18,13 +19,21 @@ export const SMS_SOURCE = {
 
 type Executor = Pick<typeof db, 'selectFrom'>
 
-/** Who may turn SMS on or off: admins only, until there is a plan to check. */
+/**
+ * True once the API can send SMS (SMS_ENABLED). Until then no clinic offers SMS, even
+ * with a booking_sms row, so a patient is never told a text is coming that cannot be sent.
+ */
+export function smsAvailable(): boolean {
+    return envVariables.smsEnabled()
+}
+
+/** Who may turn SMS on or off: admins only, until there is a plan to check, and only once SMS can be sent. */
 export function canChangeSms(access: BookingAccess): boolean {
-    return access.isAdmin
+    return access.isAdmin && smsAvailable()
 }
 
 export async function offersSms(facilityId: string | null, executor: Executor = db): Promise<boolean> {
-    if (facilityId === null) {
+    if (facilityId === null || !smsAvailable()) {
         return false
     }
     const row = await executor.selectFrom('booking_sms')

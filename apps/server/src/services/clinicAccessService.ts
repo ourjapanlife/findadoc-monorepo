@@ -33,7 +33,7 @@ import {
 import { clinicLanguages, facilityLanguagesFor, listFacilityPractitioners } from '../booking/practitioners.js'
 import { OPEN_REQUEST_STATUSES } from '../booking/lifecycle.js'
 import { isAppointmentDuration, resolveDefaultDuration } from '../booking/schedule.js'
-import { canChangeSms, offersSms, setSms } from '../booking/sms.js'
+import { canChangeSms, offersSms, setSms, smsAvailable } from '../booking/sms.js'
 import { resolveBookingTarget, settingsForFacility } from '../booking/target.js'
 import { db } from '../kyselyClient.js'
 import { errorLogFields, logger } from '../logger.js'
@@ -378,8 +378,15 @@ export async function setBookingSms(
     input: SetBookingSmsInput,
     access: BookingAccess
 ): Promise<Result<BookingSettings>> {
-    if (!canChangeSms(access)) {
+    if (!access.isAdmin) {
         return forbidden('offersSms')
+    }
+    if (!smsAvailable()) {
+        return {
+            data: undefined as never,
+            hasErrors: true,
+            errors: [{ field: 'offersSms', errorCode: ErrorCode.SMS_NOT_AVAILABLE, httpStatus: 409 }]
+        }
     }
     if (!UUID_REGEX.test(input.facilityId)) {
         return invalid('facilityId')
