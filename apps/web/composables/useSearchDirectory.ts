@@ -1,5 +1,7 @@
 import { computed } from 'vue'
+import { useNearMeStore } from '~/stores/nearMeStore'
 import { SEARCH_RESULTS_PER_PAGE, useSearchResultsStore } from '~/stores/searchResultsStore'
+import { NEAR_ME_SORT, sortByDistance } from '~/utils/nearMe'
 import { filterDirectory, type FacilitySearchResult } from '~/utils/searchDirectory'
 import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
 
@@ -14,6 +16,7 @@ import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
  */
 export function useSearchDirectory() {
     const store = useSearchResultsStore()
+    const nearMe = useNearMeStore()
     const query = useSearchDirectoryQuery()
 
     const facilities = computed(() => query.data.value?.facilities ?? [])
@@ -27,8 +30,22 @@ export function useSearchDirectory() {
     const isLoading = computed(() => !hasDirectory.value && (query.isPending.value || query.isFetching.value))
     const hasLoadError = computed(() => !hasDirectory.value && query.isError.value && !query.isFetching.value)
 
-    const searchResultsList = computed<FacilitySearchResult[]>(() =>
+    const filteredResults = computed<FacilitySearchResult[]>(() =>
         filterDirectory(facilities.value, professionals.value, store.filters))
+
+    /** True while results are in distance order: the visitor chose it and a position is known. */
+    const isSortedByDistance = computed(() => store.sort === NEAR_ME_SORT && nearMe.position !== undefined)
+
+    /*
+     * "Near me" orders the filtered results and removes none, so it combines with every filter.
+     * Without a position yet (a shared `?sort=near` link), the directory order stands.
+     */
+    const searchResultsList = computed<FacilitySearchResult[]>(() => {
+        const origin = nearMe.position
+        return isSortedByDistance.value && origin
+            ? sortByDistance(filteredResults.value, origin)
+            : filteredResults.value
+    })
 
     const totalResults = computed(() => searchResultsList.value.length)
 
@@ -75,6 +92,7 @@ export function useSearchDirectory() {
         hasLoadError,
         reloadDirectory,
         searchResultsList,
+        isSortedByDistance,
         paginatedResults,
         totalResults,
         hasMore,

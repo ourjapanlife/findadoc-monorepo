@@ -24,6 +24,16 @@
                 >
                     {{ degrees }}
                 </p>
+                <p
+                    v-if="genderLabel"
+                    class="m-0 mt-1"
+                >
+                    <span class="sr-only">{{ t('doctorPage.gender') }}</span>
+                    <span
+                        class="chip h-7 px-2.5 text-xs"
+                        data-testid="doctor-gender"
+                    >{{ genderLabel }}</span>
+                </p>
             </div>
         </header>
 
@@ -118,6 +128,14 @@
                         :value="facility.japaneseInsurance"
                         class="mt-2"
                     />
+                    <p
+                        v-if="facility.payment"
+                        class="m-0 text-sm text-primary-text-muted"
+                        data-testid="doctor-facility-payment"
+                    >
+                        <span class="font-semibold">{{ t('search.payment') }}</span>
+                        {{ facility.payment }}
+                    </p>
                 </li>
             </ul>
         </section>
@@ -133,9 +151,10 @@ import { useUmami } from '~/composables/useUmamiTracking'
 import { formatHealthcareProfessionalName } from '~/utils/nameUtils'
 import { isJapaneseLocale, toGqlLocale } from '~/utils/activeLocale'
 import { facilityPath } from '~/utils/clinicPath'
+import { formatPaymentTypes } from '~/utils/paymentOptions'
 import type { ProfessionalSearchResult } from '~/utils/clinicPrerender'
 import type { ProfessionalFacetLink } from '~/utils/directoryLinks'
-import { Locale, type LocalizedName, type Specialty } from '@findadoc/graphql'
+import { Gender, Locale, type LocalizedName, type Specialty } from '@findadoc/graphql'
 
 const props = defineProps<{
     professional: ProfessionalSearchResult
@@ -169,6 +188,18 @@ const otherLanguageName = computed(() => {
 })
 
 const degrees = computed(() => (props.professional.degrees ?? []).join(', '))
+
+// Only a sourced answer is shown (#224). "Chose not to say" and "not checked yet" show nothing.
+// One neutral chip for every gender: no pink or blue.
+const genderLabel = computed(() => {
+    if (props.professional.gender === Gender.Female) {
+        return t('doctorPage.genderFemale')
+    }
+    if (props.professional.gender === Gender.Male) {
+        return t('doctorPage.genderMale')
+    }
+    return ''
+})
 
 const specialtyItems = computed(() => (props.professional.specialties ?? [])
     .map(code => ({
@@ -205,7 +236,9 @@ const facilities = computed(() => props.professional.facilities.map(facility => 
         path: facilityPath(facility),
         name: (isJapanese.value ? facility.nameJa : facility.nameEn) || facility.nameEn,
         address: addressText,
-        japaneseInsurance: facility.japaneseInsurance
+        japaneseInsurance: facility.japaneseInsurance,
+        // Types only here; the clinic page lists the brands (#20). Unknown shows nothing.
+        payment: formatPaymentTypes(facility.paymentOptions, t)
     }
 }))
 </script>
