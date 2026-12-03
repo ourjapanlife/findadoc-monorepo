@@ -1184,7 +1184,8 @@
       "openRequestLimit": "Email này đã có yêu cầu đang chờ tại phòng khám này. Hãy đợi phòng khám trả lời, hoặc hủy một yêu cầu bằng liên kết trong email của bạn.",
       "confirmations": "Hãy đánh dấu cả hai ô trước khi gửi yêu cầu",
       "regionUnavailable": "Hiện chỉ những người đang ở Nhật Bản mới có thể đặt lịch.",
-      "phoneJapan": "Hãy nhập số điện thoại Nhật Bản, ví dụ 090-1234-5678"
+      "phoneJapan": "Hãy nhập số điện thoại Nhật Bản, ví dụ 090-1234-5678",
+      "smsNotOffered": "Phòng khám này hiện không gửi được tin nhắn. Vui lòng bỏ chọn SMS và nhập email."
     },
     "slotLabel": "Giờ mong muốn",
     "slotLoading": "Đang tải giờ trống…",
@@ -1268,7 +1269,8 @@
       "dateOfBirth": "Phòng khám dùng thông tin này để xác minh danh tính và đối chiếu với thẻ bảo hiểm của bạn.",
       "gender": "Thông tin này có thể liên quan đến việc khám chữa bệnh.",
       "consultationLanguage": "Nếu bác sĩ không nói được ngôn ngữ này, phòng khám sẽ cố gắng sắp xếp phiên dịch. Có thể không có phiên dịch cho mọi ngôn ngữ hoặc mọi khung giờ.",
-      "paymentMethod": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Chúng tôi sẽ gửi email hướng dẫn thanh toán cho bạn."
+      "paymentMethod": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Chúng tôi sẽ gửi email hướng dẫn thanh toán cho bạn.",
+      "paymentMethodNoEmail": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Phòng khám sẽ liên hệ với bạn để hướng dẫn thanh toán."
     },
     "insuranceUpload": {
       "insuranceCard": "Ảnh thẻ bảo hiểm y tế",
@@ -1306,6 +1308,11 @@
       "email": "Thư điện tử",
       "website": "Trang web",
       "clinicLink": "Quay lại {clinic}"
+    },
+    "manageLinkHelpSms": "Hãy lưu đường dẫn riêng này. Bạn có thể xem và hủy yêu cầu tại đây. Tin nhắn xác nhận cũng có đường dẫn này.",
+    "smsOptIn": {
+      "label": "Gửi thêm cho tôi bằng tin nhắn (SMS)",
+      "help": "Chúng tôi cũng sẽ gửi tin nhắn về yêu cầu này đến số điện thoại của bạn. Nếu bạn không có email, hãy để trống ô email."
     }
   },
   "bookingDashboard": {
@@ -1371,7 +1378,10 @@
     "preview": "Xem trước",
     "previewOf": "Mở {name} trong thẻ mới",
     "purgedNote": "Tệp này đã bị xóa.",
-    "downloadNote": "Bản đã tải xuống do phòng khám giữ an toàn và xóa khi không còn cần."
+    "downloadNote": "Bản đã tải xuống do phòng khám giữ an toàn và xóa khi không còn cần.",
+    "smsOptIn": "Tin nhắn (SMS)",
+    "smsOptInYes": "Có. Có thể không có email.",
+    "smsOptInNo": "Không, chỉ email"
   },
   "bookingAvailability": {
     "clinicLabel": "Trang phòng khám",
@@ -1440,7 +1450,10 @@
       "save": "Lưu cài đặt",
       "interpretation": "Chúng tôi có phiên dịch/biên dịch: bác sĩ nào cũng có thể khám cho bệnh nhân bằng mọi ngôn ngữ chúng tôi cung cấp",
       "interpretationHelp": "Bật tính năng này sẽ thêm một phiên dịch viên cho mọi ngôn ngữ vào mọi giờ mở cửa. Thay đổi bên dưới để đặt ngôn ngữ, giờ hoặc số lượt khám cùng lúc của mỗi phiên dịch viên.",
-      "interpretationLocked": "Find a Doc bật tính năng này cho phòng khám của bạn. Hãy liên hệ với chúng tôi để thay đổi."
+      "interpretationLocked": "Find a Doc bật tính năng này cho phòng khám của bạn. Hãy liên hệ với chúng tôi để thay đổi.",
+      "sms": "Bệnh nhân có thể chọn thêm tin nhắn (SMS)",
+      "smsHelp": "Trang Đặt lịch sẽ hỏi có gửi thêm tin nhắn hay không. Bệnh nhân chọn SMS có thể bỏ trống email, nên một số yêu cầu chỉ có số điện thoại.",
+      "smsLocked": "Find a Doc sẽ bật tính năng này cho phòng khám của bạn. Hãy liên hệ với chúng tôi để thay đổi."
     },
     "payment": {
       "heading": "Thanh toán",

@@ -1184,7 +1184,8 @@
       "openRequestLimit": "Für diese E-Mail-Adresse warten bereits Anfragen bei dieser Klinik auf Antwort. Warten Sie auf die Antwort der Klinik oder stornieren Sie eine Anfrage über den Link in Ihrer E-Mail.",
       "confirmations": "Setzen Sie vor dem Absenden beide Häkchen",
       "regionUnavailable": "Terminanfragen sind derzeit nur für Personen in Japan möglich.",
-      "phoneJapan": "Geben Sie eine japanische Telefonnummer ein, z. B. 090-1234-5678"
+      "phoneJapan": "Geben Sie eine japanische Telefonnummer ein, z. B. 090-1234-5678",
+      "smsNotOffered": "Diese Klinik kann gerade keine SMS senden. Entfernen Sie das SMS-Häkchen und geben Sie eine E-Mail-Adresse an."
     },
     "slotLabel": "Wunschzeit",
     "slotLoading": "Freie Zeiten werden geladen…",
@@ -1268,7 +1269,8 @@
       "dateOfBirth": "Die Klinik nutzt das, um Sie zu identifizieren und mit Ihrer Versicherungskarte abzugleichen.",
       "gender": "Das kann für Ihre Behandlung wichtig sein.",
       "consultationLanguage": "Wenn Ihre Ärztin oder Ihr Arzt diese Sprache nicht spricht, versucht die Klinik, eine Dolmetscherin oder einen Dolmetscher zu organisieren. Das ist nicht für jede Sprache und jede Uhrzeit möglich.",
-      "paymentMethod": "Ihre Reservierung ist noch nicht bestätigt. Sie wird bestätigt, sobald die Klinik die erste Zahlung erhalten hat. Wir senden Ihnen eine E-Mail mit der Zahlungsanleitung."
+      "paymentMethod": "Ihre Reservierung ist noch nicht bestätigt. Sie wird bestätigt, sobald die Klinik die erste Zahlung erhalten hat. Wir senden Ihnen eine E-Mail mit der Zahlungsanleitung.",
+      "paymentMethodNoEmail": "Ihre Reservierung ist noch nicht bestätigt. Sie wird bestätigt, sobald die Klinik die erste Zahlung erhalten hat. Die Klinik meldet sich bei Ihnen mit der Zahlungsanleitung."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto Ihrer Krankenversicherungskarte",
@@ -1306,6 +1308,11 @@
       "email": "E-Mail",
       "website": "Webseite",
       "clinicLink": "Zurück zu {clinic}"
+    },
+    "manageLinkHelpSms": "Speichern Sie diesen privaten Link. Er zeigt Ihre Anfrage, und Sie können sie dort stornieren. Derselbe Link steht in Ihrer Bestätigungs-SMS.",
+    "smsOptIn": {
+      "label": "Mir zusätzlich SMS senden",
+      "help": "Wir senden Nachrichten zu dieser Anfrage auch an Ihre Telefonnummer. Wenn Sie keine E-Mail-Adresse haben, lassen Sie das Feld leer."
     }
   },
   "bookingDashboard": {
@@ -1371,7 +1378,10 @@
     "preview": "Vorschau",
     "previewOf": "{name} in neuem Tab öffnen",
     "purgedNote": "Diese Datei wurde gelöscht.",
-    "downloadNote": "Für eine heruntergeladene Kopie ist die Praxis verantwortlich: sicher aufbewahren und löschen, wenn sie nicht mehr gebraucht wird."
+    "downloadNote": "Für eine heruntergeladene Kopie ist die Praxis verantwortlich: sicher aufbewahren und löschen, wenn sie nicht mehr gebraucht wird.",
+    "smsOptIn": "Nachrichten per SMS",
+    "smsOptInYes": "Ja. Möglicherweise gibt es keine E-Mail.",
+    "smsOptInNo": "Nein, nur E-Mail"
   },
   "bookingAvailability": {
     "clinicLabel": "Klinikseite",
@@ -1440,7 +1450,10 @@
       "save": "Einstellungen speichern",
       "interpretation": "Wir bieten Dolmetschen/Übersetzen an: Alle Ärztinnen und Ärzte können Patienten in jeder unserer Sprachen behandeln",
       "interpretationHelp": "Beim Einschalten wird ein Dolmetscher für alle Sprachen zu allen Öffnungszeiten angelegt. Unten können Sie Sprachen, Zeiten und die Zahl gleichzeitiger Termine pro Dolmetscher ändern.",
-      "interpretationLocked": "Find a Doc schaltet dies für Ihre Praxis ein. Kontaktieren Sie uns, um es zu ändern."
+      "interpretationLocked": "Find a Doc schaltet dies für Ihre Praxis ein. Kontaktieren Sie uns, um es zu ändern.",
+      "sms": "Patienten können zusätzlich SMS wählen",
+      "smsHelp": "Die Buchungsseite fragt, ob zusätzlich SMS gesendet werden sollen. Wer SMS wählt, kann die E-Mail leer lassen, daher haben manche Anfragen nur eine Telefonnummer.",
+      "smsLocked": "Find a Doc schaltet dies für Ihre Klinik frei. Kontaktieren Sie uns, um es zu ändern."
     },
     "payment": {
       "heading": "Zahlung",
