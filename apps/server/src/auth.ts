@@ -25,13 +25,11 @@ export enum Role {
 export enum Scope {
     'read:healthcareprofessionals' = 'read:healthcareprofessionals',
     'write:healthcareprofessionals' = 'write:healthcareprofessionals',
-    'delete:healthcareprofessionals' = 'delete:healthcareprofessionals',
-    /** Archive and unarchive professionals (#347). Replaces delete:healthcareprofessionals (#348). */
+    /** Archive and unarchive professionals. It replaced delete:healthcareprofessionals (#347, #348). */
     'archive:healthcareprofessionals' = 'archive:healthcareprofessionals',
     'read:facilities' = 'read:facilities',
     'write:facilities' = 'write:facilities',
-    'delete:facilities' = 'delete:facilities',
-    /** Archive and unarchive facilities (#347). Replaces delete:facilities (#348). */
+    /** Archive and unarchive facilities. It replaced delete:facilities (#347, #348). */
     'archive:facilities' = 'archive:facilities',
     'read:submissions' = 'read:submissions',
     'write:submissions' = 'write:submissions',
@@ -64,8 +62,15 @@ export enum Scope {
 // and staff reach their own clinic's bookings through clinic_memberships (src/booking/access.ts).
 const ALL_CLINIC_SCOPES: readonly Scope[] = [Scope['write:clinic_memberships']]
 
-// Every-clinic booking scopes removed in #192. An Auth0 token may still name them; they are dropped.
-const RETIRED_SCOPES: readonly string[] = ['read:bookings', 'write:clinic_availability']
+// Scopes the API no longer checks. An Auth0 token may still name them; they are dropped.
+// read:bookings and write:clinic_availability were every-clinic booking scopes (#192).
+// delete:facilities and delete:healthcareprofessionals became archive:* (#348).
+const RETIRED_SCOPES: readonly string[] = [
+    'read:bookings',
+    'write:clinic_availability',
+    'delete:facilities',
+    'delete:healthcareprofessionals'
+]
 
 // Own-clinic scopes come only from FacilityOwner and FacilityStaff. A scope alone does not
 // name a clinic: the booking services still check the facility (src/booking/access.ts).
@@ -79,9 +84,9 @@ export const FACILITY_ROLES: readonly Role[] = [Role.FacilityOwner, Role.Facilit
 
 const roleScopes: Record<Role, Scope[]> = {
     [Role.Admin]: [
-        Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
+        Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'],
         Scope['archive:healthcareprofessionals'],
-        Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
+        Scope['read:facilities'], Scope['write:facilities'], Scope['archive:facilities'],
         Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
         Scope['read:users'], Scope['write:users'], Scope['delete:users'],
         Scope['read:profile'], 
@@ -91,9 +96,9 @@ const roleScopes: Record<Role, Scope[]> = {
         Scope['create:bookings'], Scope['write:clinic_memberships']
     ],
     [Role.Moderator]: [
-        Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
+        Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'],
         Scope['archive:healthcareprofessionals'],
-        Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
+        Scope['read:facilities'], Scope['write:facilities'], Scope['archive:facilities'],
         Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
         Scope['read:profile'], 
         Scope['write:posts'],
@@ -101,9 +106,9 @@ const roleScopes: Record<Role, Scope[]> = {
         Scope['create:bookings']
     ],
     [Role.Dev]: [
-        Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
+        Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'],
         Scope['archive:healthcareprofessionals'],
-        Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
+        Scope['read:facilities'], Scope['write:facilities'], Scope['archive:facilities'],
         Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
         Scope['read:users'], Scope['write:users'], Scope['delete:users'],
         Scope['read:profile'], 

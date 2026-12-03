@@ -56,10 +56,6 @@ const CLINIC_STATUS_SCOPES = [Scope['write:own_clinic_bookings']]
 const CLINIC_MEMBER_SCOPES = [Scope['write:clinic_memberships'], Scope['write:own_clinic_memberships']]
 const CLINIC_SETTINGS_SCOPES = [Scope['write:own_clinic_settings']]
 const CLINIC_INTERPRETATION_SCOPES = [Scope['write:clinic_memberships']]
-// archive:* names what the mutation does. delete:* is the old name and is accepted until
-// Auth0 issues archive:* to every moderator and admin; #348 removes it.
-const ARCHIVE_FACILITY_SCOPES = [Scope['archive:facilities'], Scope['delete:facilities']]
-const ARCHIVE_PROFESSIONAL_SCOPES = [Scope['archive:healthcareprofessionals'], Scope['delete:healthcareprofessionals']]
 
 const resolvers = {
     Query: {
@@ -554,9 +550,8 @@ const resolvers = {
             return result.data as gqlType.Facility
         }),
 
-        // Archiving replaced deleting, and nothing is deleted. archive:facilities names what it does;
-        // delete:facilities still works until Auth0 issues the new scope everywhere (#347, #348).
-        archiveFacility: withAnyScope(ARCHIVE_FACILITY_SCOPES, async (_parent: unknown, args: {
+        // Archiving replaced deleting, and nothing is deleted. The scope says so (#347, #348).
+        archiveFacility: withScope(Scope['archive:facilities'], async (_parent: unknown, args: {
             id: string,
             reason: string
         }, context: UserContext): Promise<FacilityParent> => {
@@ -565,7 +560,7 @@ const resolvers = {
             convertErrorsToGqlErrors(result)
             return result.data
         }),
-        unarchiveFacility: withAnyScope(ARCHIVE_FACILITY_SCOPES, async (_parent: unknown, args: {
+        unarchiveFacility: withScope(Scope['archive:facilities'], async (_parent: unknown, args: {
             id: string
         }, context: UserContext): Promise<FacilityParent> => {
             const result = await archiveService.unarchiveFacility(args.id, context.user.sub)
@@ -613,7 +608,7 @@ const resolvers = {
             return updateHealthcareProfessionalResult.data
         }),
 
-        archiveHealthcareProfessional: withAnyScope(ARCHIVE_PROFESSIONAL_SCOPES, async (_parent: unknown, args: {
+        archiveHealthcareProfessional: withScope(Scope['archive:healthcareprofessionals'], async (_parent: unknown, args: {
             id: string,
             reason: string
         }, context: UserContext): Promise<ProfessionalParent> => {
@@ -622,7 +617,7 @@ const resolvers = {
             convertErrorsToGqlErrors(result)
             return result.data
         }),
-        unarchiveHealthcareProfessional: withAnyScope(ARCHIVE_PROFESSIONAL_SCOPES, async (_parent: unknown, args: {
+        unarchiveHealthcareProfessional: withScope(Scope['archive:healthcareprofessionals'], async (_parent: unknown, args: {
             id: string
         }, context: UserContext): Promise<ProfessionalParent> => {
             const result = await archiveService.unarchiveHealthcareProfessional(args.id, context.user.sub)

@@ -247,23 +247,18 @@ describe('archive scopes', () => {
             .rejects.toMatchObject(unauthorized)
     })
 
-    const facilityScopes = [Scope['archive:facilities'], Scope['delete:facilities']] as const
-    const professionalScopes = [Scope['archive:healthcareprofessionals'], Scope['delete:healthcareprofessionals']] as const
-
     it.each([
-        ['archiveFacility', ...facilityScopes],
-        ['unarchiveFacility', ...facilityScopes],
-        ['archiveHealthcareProfessional', ...professionalScopes],
-        ['unarchiveHealthcareProfessional', ...professionalScopes]
-    ])('%s takes the archive scope or the old delete scope from the token (#347)', async (name, archive, legacy) => {
+        ['archiveFacility', Scope['archive:facilities'], 'delete:facilities'],
+        ['unarchiveFacility', Scope['archive:facilities'], 'delete:facilities'],
+        ['archiveHealthcareProfessional', Scope['archive:healthcareprofessionals'], 'delete:healthcareprofessionals'],
+        ['unarchiveHealthcareProfessional', Scope['archive:healthcareprofessionals'], 'delete:healthcareprofessionals']
+    ])('%s takes the archive scope and refuses the retired delete scope (#348)', async (name, archive, retired) => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const args = { id: 'not-a-uuid', reason: 'Closed' }
         const run = (context: UserContext) => Promise.resolve().then(() => mutation(name)({}, args, context, info))
 
         await expect(run(contextWithScopes(archive))).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
-        await expect(run(contextWithScopes(legacy))).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
-        await expect(run(contextWithScopes(Scope['write:facilities'], Scope['write:healthcareprofessionals'])))
-            .rejects.toMatchObject(unauthorized)
+        await expect(run(contextWithScopes(retired as Scope))).rejects.toMatchObject(unauthorized)
     })
 
     it.each(['hideFacility', 'unhideFacility'])(

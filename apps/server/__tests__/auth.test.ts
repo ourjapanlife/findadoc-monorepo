@@ -41,10 +41,10 @@ describe('authorize()', () => {
         // Admins should have access to all scopes
         expect(authorize(adminUser, [Scope['read:healthcareprofessionals']])).toBe(true)
         expect(authorize(adminUser, [Scope['write:healthcareprofessionals']])).toBe(true)
-        expect(authorize(adminUser, [Scope['delete:healthcareprofessionals']])).toBe(true)
+        expect(authorize(adminUser, [Scope['archive:healthcareprofessionals']])).toBe(true)
         expect(authorize(adminUser, [Scope['read:facilities']])).toBe(true)
         expect(authorize(adminUser, [Scope['write:facilities']])).toBe(true)
-        expect(authorize(adminUser, [Scope['delete:facilities']])).toBe(true)
+        expect(authorize(adminUser, [Scope['archive:facilities']])).toBe(true)
         expect(authorize(adminUser, [Scope['read:submissions']])).toBe(true)
         expect(authorize(adminUser, [Scope['write:submissions']])).toBe(true)
         expect(authorize(adminUser, [Scope['delete:submissions']])).toBe(true)
@@ -72,10 +72,10 @@ describe('authorize()', () => {
         // Moderators should have access to moderator and user scopes
         expect(authorize(adminUser, [Scope['read:healthcareprofessionals']])).toBe(true)
         expect(authorize(adminUser, [Scope['write:healthcareprofessionals']])).toBe(true)
-        expect(authorize(adminUser, [Scope['delete:healthcareprofessionals']])).toBe(true)
+        expect(authorize(adminUser, [Scope['archive:healthcareprofessionals']])).toBe(true)
         expect(authorize(adminUser, [Scope['read:facilities']])).toBe(true)
         expect(authorize(adminUser, [Scope['write:facilities']])).toBe(true)
-        expect(authorize(adminUser, [Scope['delete:facilities']])).toBe(true)
+        expect(authorize(adminUser, [Scope['archive:facilities']])).toBe(true)
         expect(authorize(adminUser, [Scope['read:submissions']])).toBe(true)
         expect(authorize(adminUser, [Scope['write:submissions']])).toBe(true)
         expect(authorize(adminUser, [Scope['delete:submissions']])).toBe(true)
@@ -133,9 +133,9 @@ describe('authorize()', () => {
 
         // users should not have access to moderator or admin scopes
         expect(authorize(adminUser, [Scope['write:healthcareprofessionals']])).toBe(false)
-        expect(authorize(adminUser, [Scope['delete:healthcareprofessionals']])).toBe(false)
+        expect(authorize(adminUser, [Scope['archive:healthcareprofessionals']])).toBe(false)
         expect(authorize(adminUser, [Scope['write:facilities']])).toBe(false)
-        expect(authorize(adminUser, [Scope['delete:facilities']])).toBe(false)
+        expect(authorize(adminUser, [Scope['archive:facilities']])).toBe(false)
         expect(authorize(adminUser, [Scope['read:submissions']])).toBe(false)
         expect(authorize(adminUser, [Scope['write:submissions']])).toBe(false)
         expect(authorize(adminUser, [Scope['delete:submissions']])).toBe(false)
@@ -160,7 +160,7 @@ describe('authorize()', () => {
         expect(authorize(normalUser, [Scope['read:facilities']])).toBe(true)
     })
 
-    it('should deny User from deleting facilities', () => {
+    it('should deny User from archiving facilities', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const normalUser = {
             sub: 'findadocNormalUser',
@@ -170,10 +170,10 @@ describe('authorize()', () => {
             scope: ''
         }
 
-        expect(authorize(normalUser, [Scope['delete:facilities']])).toBe(false)
+        expect(authorize(normalUser, [Scope['archive:facilities']])).toBe(false)
     })
 
-    it('should allow a Moderator to delete facilities', () => {
+    it('should allow a Moderator to archive facilities', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const modUser = {
             sub: 'findadocMod',
@@ -183,7 +183,7 @@ describe('authorize()', () => {
             scope: ''
         }
 
-        expect(authorize(modUser, [Scope['delete:facilities']])).toBe(true)
+        expect(authorize(modUser, [Scope['archive:facilities']])).toBe(true)
     })
 
     it('should deny Moderator from reading logs', () => {
@@ -213,7 +213,7 @@ describe('authorize()', () => {
         expect(authorize(modUser, [Scope['read:logs']])).toBe(true)
     })
 
-    it('should allow Admin to delete facilities', () => {
+    it('should allow Admin to archive facilities', () => {
         const findadocAdmin = {
             sub: 'findadocAdmin',
             name: 'Admin',
@@ -222,7 +222,7 @@ describe('authorize()', () => {
             scope: ''
         }
 
-        expect(authorize(findadocAdmin, [Scope['delete:facilities']])).toBe(true)
+        expect(authorize(findadocAdmin, [Scope['archive:facilities']])).toBe(true)
     })
 })
 
@@ -252,11 +252,11 @@ describe('authorizeAnyScope()', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const logs = spyOnLogs()
 
-        expect(authorizeAnyScope(reader, [Scope['write:facilities'], Scope['delete:facilities']])).toBe(false)
+        expect(authorizeAnyScope(reader, [Scope['write:facilities'], Scope['archive:facilities']])).toBe(false)
         expect(logs.warn).toHaveBeenCalledTimes(2)
         expect(logs.warn).toHaveBeenNthCalledWith(
             1,
-            'Auth: ❌ User auth0|reader is NOT authorized for the required scopes: write:facilities, delete:facilities'
+            'Auth: ❌ User auth0|reader is NOT authorized for the required scopes: write:facilities, archive:facilities'
         )
         expect(logs.warn.mock.calls[1]?.[0]).toMatch(/^Auth: User's current roles User and scopes: /)
         expect(logs.info).not.toHaveBeenCalled()
@@ -273,7 +273,7 @@ describe('authorizeAnyScope()', () => {
     it('skips the check in the testing environment', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(true)
 
-        expect(authorizeAnyScope(reader, [Scope['delete:facilities']])).toBe(true)
+        expect(authorizeAnyScope(reader, [Scope['archive:facilities']])).toBe(true)
     })
 
     it('allows no one for an empty list', () => {
@@ -300,7 +300,7 @@ describe('withAnyScope()', () => {
     it('throws UNAUTHORIZED when no accepted scope matches', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         vi.spyOn(logger, 'warn').mockImplementation(() => logger)
-        const resolver = withAnyScope([Scope['write:facilities'], Scope['delete:facilities']], () => 'ran')
+        const resolver = withAnyScope([Scope['write:facilities'], Scope['archive:facilities']], () => 'ran')
 
         expect(() => resolver({}, {}, { user: reader }, info)).toThrow('User is not authorized')
     })
@@ -381,6 +381,22 @@ describe('getEffectiveScopes()', () => {
         const scopes: string[] = getEffectiveScopes(user)
         expect(scopes).not.toContain('read:bookings')
         expect(scopes).not.toContain('write:clinic_availability')
+    })
+
+    it('drops the retired delete scopes from the token and keeps the archive scopes for a Moderator (#348)', () => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(false)
+        const mod = {
+            sub: 'm1',
+            name: 'Mod',
+            email: 'm@m.com',
+            roles: [Role.Moderator],
+            scope: 'delete:facilities delete:healthcareprofessionals'
+        }
+        const scopes: string[] = getEffectiveScopes(mod)
+        expect(scopes).not.toContain('delete:facilities')
+        expect(scopes).not.toContain('delete:healthcareprofessionals')
+        expect(scopes).toContain(Scope['archive:facilities'])
+        expect(scopes).toContain(Scope['archive:healthcareprofessionals'])
     })
 
     it.each([true, false])('never gives a Moderator the every-clinic account scope (production %s)', production => {
@@ -477,9 +493,9 @@ describe('getEffectiveScopes()', () => {
 describe('roleScopes invariant: no accidental changes', () => {
     const expectedRoleScopes: Record<Role, Scope[]> = {
         [Role.Admin]: [
-            Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
+            Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'],
             Scope['archive:healthcareprofessionals'],
-            Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
+            Scope['read:facilities'], Scope['write:facilities'], Scope['archive:facilities'],
             Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
             Scope['read:users'], Scope['write:users'], Scope['delete:users'],
             Scope['read:profile'],
@@ -489,9 +505,9 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['create:bookings'], Scope['write:clinic_memberships']
         ],
         [Role.Moderator]: [
-            Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
+            Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'],
             Scope['archive:healthcareprofessionals'],
-            Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
+            Scope['read:facilities'], Scope['write:facilities'], Scope['archive:facilities'],
             Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
             Scope['read:profile'], 
             Scope['write:posts'],
@@ -499,9 +515,9 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['create:bookings']
         ],
         [Role.Dev]: [
-            Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
+            Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'],
             Scope['archive:healthcareprofessionals'],
-            Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'], Scope['archive:facilities'],
+            Scope['read:facilities'], Scope['write:facilities'], Scope['archive:facilities'],
             Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
             Scope['read:users'], Scope['write:users'], Scope['delete:users'],
             Scope['read:profile'], 
