@@ -1,22 +1,32 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import type { VueWrapper } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
-import { Degree, Gender, Locale, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
+import {
+    Degree,
+    FacilityVerificationStatus,
+    Gender,
+    Locale,
+    type HealthcareProfessional
+} from '@findadoc/graphql'
 import SearchResultDetails from '~/components/search/SearchResultDetails.vue'
 import type { FacilitySearchResult } from '~/utils/searchDirectory'
+
+const FAKE_DATE = '2026-11-01T00:00:00.000Z'
 
 function doctor(id: string, firstName: string, gender: Gender, primaryLicense: Degree): HealthcareProfessional {
     return {
         id,
-        slug: id,
         names: [{ firstName, lastName: 'Example', locale: Locale.EnUs }],
         gender,
         primaryLicense,
         degrees: [primaryLicense],
+        additionalCredentials: [],
         specialties: [],
         spokenLanguages: [],
-        facilityIds: ['fake-clinic']
-    } as unknown as HealthcareProfessional
+        facilityIds: ['fake-clinic'],
+        createdDate: FAKE_DATE,
+        updatedDate: FAKE_DATE
+    } satisfies HealthcareProfessional
 }
 
 // Fake people, in directory order: a man first, so "matches first" is visible.
@@ -29,15 +39,32 @@ const healthcareProfessionals = [
 
 const clinic = {
     id: 'fake-clinic',
-    slug: 'fake-clinic',
     nameEn: 'Fake Clinic',
     nameJa: 'フェイククリニック',
+    bookingEnabled: false,
+    online: false,
+    openingHours: [],
     supportedLanguages: [],
     paymentOptions: [],
+    verificationStatus: FacilityVerificationStatus.Unverified,
     healthcareProfessionalIds: healthcareProfessionals.map(professional => professional.id),
-    contact: { address: { cityEn: 'Minato', cityJa: '港区', prefectureEn: 'Tokyo', prefectureJa: '東京都' } },
+    contact: {
+        googleMapsUrl: 'https://maps.google.com/?cid=1',
+        phone: '03-0000-0000',
+        address: {
+            addressLine1En: '1-1 Example',
+            addressLine1Ja: '例1-1',
+            cityEn: 'Minato',
+            cityJa: '港区',
+            postalCode: '000-0000',
+            prefectureEn: 'Tokyo',
+            prefectureJa: '東京都'
+        }
+    },
+    createdDate: FAKE_DATE,
+    updatedDate: FAKE_DATE,
     healthcareProfessionals
-} as unknown as Facility & FacilitySearchResult
+} satisfies FacilitySearchResult
 
 const ITEM = '[data-testid="search-details-professional"]'
 

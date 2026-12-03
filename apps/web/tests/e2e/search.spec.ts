@@ -155,6 +155,12 @@ async function locationRequests(page: Page): Promise<number> {
     return page.evaluate(() => (window as unknown as { findadocLocationRequests: number }).findadocLocationRequests)
 }
 
+/** Every filter is in one sheet, closed on arrival (#336). */
+async function openFilters(page: Page) {
+    await page.getByTestId('search-filters-toggle').click()
+    await expect(page.getByTestId('search-filters')).toBeVisible()
+}
+
 function cardNames(page: Page) {
     return page.getByTestId('search-result-card').locator('h3')
 }
@@ -330,12 +336,6 @@ test.describe('Search page', () => {
             const toggle = page.getByTestId('search-filters-toggle')
             const filters = page.getByTestId('search-filters')
             const chips = page.getByTestId('search-filter-summary').getByRole('listitem')
-            await expect(filters).toBeVisible()
-            await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-            await expect(chips).toHaveText([enUS.specialties.dentistry, 'English', 'Tokyo'])
-
-            await toggle.click()
-
             await expect(filters).toBeHidden()
             await expect(toggle).toHaveAttribute('aria-expanded', 'false')
             await expect(chips).toHaveText([enUS.specialties.dentistry, 'English', 'Tokyo'])
@@ -344,6 +344,12 @@ test.describe('Search page', () => {
             await toggle.click()
 
             await expect(filters).toBeVisible()
+            await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+            await expect(chips).toHaveText([enUS.specialties.dentistry, 'English', 'Tokyo'])
+
+            await toggle.click()
+
+            await expect(filters).toBeHidden()
         })
 
         test('keeps a chip for a linked city with no prefecture (#336)', async ({ page }) => {
@@ -366,10 +372,10 @@ test.describe('Search page', () => {
             await expect(page.getByTestId('search-filter-summary').getByRole('listitem')).toHaveText(['English', 'Tokyo'])
         })
 
-        test('opens More filters at Any and writes a pick to the link (#336)', async ({ page }) => {
+        test('opens every filter at Any and writes a pick to the link (#336)', async ({ page }) => {
             await page.goto('/search')
 
-            await page.getByTestId('search-more-filters-toggle').click()
+            await openFilters(page)
             const panel = page.getByTestId('search-more-filters')
             await expect(panel).toBeVisible()
             for (const group of ['type', 'gender', 'insurance']) {
@@ -381,27 +387,33 @@ test.describe('Search page', () => {
 
             await expect(page).toHaveURL(/type=dentist/)
             await expect(page).toHaveURL(/payment=cash/)
-            await expect(page.getByTestId('search-more-filters-count')).toHaveText('2')
+            await expect(page.getByTestId('search-filters-toggle')).toContainText('2')
         })
 
-        test('keeps the bar sticky unless More filters is on screen (#336)', async ({ page }) => {
+        test('opens the filters as a sheet over the results and closes it every way (#336)', async ({ page }) => {
             await page.goto('/search')
             const bar = page.getByTestId('search-filter-bar')
+            const filters = page.getByTestId('search-filters')
             await expect(bar).toHaveCSS('position', 'sticky')
 
-            await page.getByTestId('search-more-filters-toggle').click()
-            await expect(bar).toHaveCSS('position', 'relative')
-
-            await page.getByTestId('search-filters-toggle').click()
-            await expect(page.getByTestId('search-more-filters')).toBeHidden()
+            await openFilters(page)
             await expect(bar).toHaveCSS('position', 'sticky')
+            await expect(page.getByTestId('search-filters-done')).toBeInViewport()
+            await page.keyboard.press('Escape')
+            await expect(filters).toBeHidden()
+            await expect(page.getByTestId('search-filters-toggle')).toBeFocused()
+
+            await openFilters(page)
+            await page.getByTestId('search-filters-done').click()
+            await expect(filters).toBeHidden()
+
+            await openFilters(page)
+            await page.getByTestId('search-filters-scrim').click({ position: { x: 10, y: 10 } })
+            await expect(filters).toBeHidden()
         })
 
         test('names the region in the summary when no prefecture is picked', async ({ page }) => {
             await page.goto('/search?language=en&region=kanto')
-
-            await expect(page.getByTestId('search-filters-toggle')).toHaveAttribute('aria-expanded', 'true')
-            await page.getByTestId('search-filters-toggle').click()
 
             await expect(page.getByTestId('search-filter-summary').getByRole('listitem'))
                 .toHaveText(['English', enUS.regions.kanto])
@@ -427,6 +439,7 @@ test.describe('Search page', () => {
                 })
             })
             await page.goto('/search')
+            await openFilters(page)
 
             await expect(page.getByTestId('search-area').locator('option[value="hiroshima"]'))
                 .toHaveText('Hiroshima (24)')
@@ -442,6 +455,7 @@ test.describe('Search page', () => {
 
         test('searches a whole region, then narrows to a prefecture inside it', async ({ page }) => {
             await page.goto('/search')
+            await openFilters(page)
             await page.getByTestId('search-region').selectOption('KANTO')
 
             await expect(page).toHaveURL(/region=kanto/)
@@ -467,6 +481,7 @@ test.describe('Search page', () => {
 
         test('updates the URL and the results as soon as a filter changes', async ({ page }) => {
             await page.goto('/search')
+            await openFilters(page)
             await page.getByTestId('search-specialty-group').selectOption('DERMATOLOGY')
             await page.getByTestId('search-specialty').selectOption('DERMATOLOGY')
 
@@ -491,6 +506,7 @@ test.describe('Search page', () => {
 
         test('browser back restores the previous filter state', async ({ page }) => {
             await page.goto('/search')
+            await openFilters(page)
             await page.getByTestId('search-specialty-group').selectOption('DENTAL')
             await page.getByTestId('search-specialty').selectOption('DENTISTRY')
             await expect(page).toHaveURL(/specialty=dentistry/)

@@ -176,10 +176,16 @@ const resultsSignature = computed(() => {
     if (!isReady.value) return ''
     const filters = searchResultsStore.filters
     return [
+        filters.specialtyGroup ?? '',
         filters.specialties?.[0] ?? '',
         filters.languages?.[0] ?? '',
+        filters.region ?? '',
         filters.prefecture ?? '',
         filters.city ?? '',
+        filters.professionalType ?? '',
+        filters.gender ?? '',
+        filters.insurance ?? '',
+        filters.payments?.join(',') ?? '',
         totalResults.value
     ].join('|')
 })

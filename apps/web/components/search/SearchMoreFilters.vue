@@ -1,12 +1,12 @@
 <template>
     <!--
-        Behind "More filters" so the main bar stays quiet (#336). Two groups: facts about the
-        doctor narrow the doctors, facts about the clinic narrow the clinics. Each starts at Any.
+        The more filters, under the main ones in the filter sheet (#336). Two groups: facts about
+        the doctor narrow the doctors, facts about the clinic narrow the clinics. Each starts at Any.
     -->
     <div
         id="search-more-filters"
         data-testid="search-more-filters"
-        class="card grid grid-cols-1 gap-x-8 gap-y-5 p-4 landscape:grid-cols-2 landscape:p-5"
+        class="grid grid-cols-1 gap-x-8 gap-y-5 landscape:grid-cols-2"
     >
         <section
             class="flex min-w-0 flex-col gap-4"
@@ -65,20 +65,6 @@
                 {{ t('search.clinicFiltersHint') }}
             </p>
         </section>
-
-        <div
-            v-if="moreFilterCount"
-            class="flex justify-end landscape:col-span-2"
-        >
-            <button
-                type="button"
-                data-testid="search-clear-more-filters"
-                class="btn btn-ghost btn-sm"
-                @click="emit('clear')"
-            >
-                {{ t('search.clearMoreFilters') }}
-            </button>
-        </div>
     </div>
 </template>
 
@@ -89,7 +75,6 @@ import { PAYMENT_TYPES } from '@findadoc/utils'
 import FilterCheckChips from '~/components/search/FilterCheckChips.vue'
 import FilterSegments from '~/components/search/FilterSegments.vue'
 import { useSearchResultsStore } from '~/stores/searchResultsStore'
-import { countMoreFilters } from '~/utils/searchDirectory'
 import {
     genderOptions,
     insuranceOptions,
@@ -100,7 +85,6 @@ import { isDoctorGender, isInsuranceFilter, isProfessionalType } from '~/utils/s
 
 const emit = defineEmits<{
     change: []
-    clear: []
 }>()
 
 const { t } = useI18n()
@@ -136,6 +120,4 @@ const payments = computed<string[]>({
         store.selectedPayments = picked.length ? picked : undefined
     }
 })
-
-const moreFilterCount = computed(() => countMoreFilters(store.filters))
 </script>

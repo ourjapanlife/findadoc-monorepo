@@ -22,7 +22,7 @@ const BROWSE_KIND = ['specialty', 'prefecture', 'all'] as const
 const CLINIC_FROM = ['results', 'hub', 'doctor'] as const
 const DOCTOR_FROM = ['results', 'hub', 'search_details', 'clinic'] as const
 const CONTACT_SURFACE = ['search_details', 'clinic'] as const
-const FILTER_FROM = ['filter_bar', 'empty_results', 'filter_chips', 'more_filters'] as const
+const FILTER_FROM = ['filter_bar', 'empty_results', 'filter_chips'] as const
 const RESULT_OUTCOME = ['empty', 'some'] as const
 const MAP_STATE = ['shown', 'hidden'] as const
 const NEAR_ME_RESULT = ['located', 'denied', 'unavailable', 'off'] as const
@@ -54,7 +54,6 @@ export const eventCatalog = {
         kind: BROWSE_KIND
     },
     'Filters opened': null,
-    'More filters opened': null,
     'Filters changed': {
         has_specialty: YES_NO,
         has_language: YES_NO,

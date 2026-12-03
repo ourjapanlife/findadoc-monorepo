@@ -1,341 +1,369 @@
 <template>
+    <!--
+        Always sticky (#336). Every filter lives in one top sheet that opens under the bar and
+        over the results, scrolls inside the screen, and closes with the toggle, Show results,
+        Escape, or a tap on the results. The blur sits on the inner bar, not here: a backdrop
+        filter would make this the box the fixed scrim is placed in.
+    -->
     <div
+        ref="barRoot"
         data-testid="search-filter-bar"
-        class="z-20 w-full border-b border-accent-bg bg-primary-bg/95 backdrop-blur-md"
-        :class="expandedPanelShown ? 'relative' : 'sticky top-16'"
+        class="sticky top-16 z-20 w-full"
     >
-        <div class="page-container flex flex-col gap-3 px-4 py-3 landscape:px-6">
-            <!-- Summary row: count and controls side by side; on narrow screens the count drops below. -->
-            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <p
-                    data-testid="search-result-count"
-                    aria-live="polite"
-                    class="m-0 min-w-0 text-sm font-medium text-primary-text-muted portrait:order-last portrait:basis-full"
-                >
-                    {{ countText }}
-                </p>
+        <Transition
+            enter-active-class="transition-opacity duration-200"
+            enter-from-class="opacity-0"
+            leave-active-class="transition-opacity duration-150"
+            leave-to-class="opacity-0"
+        >
+            <div
+                v-if="filtersOpen"
+                data-testid="search-filters-scrim"
+                class="fixed inset-0 bg-scrim/40"
+                aria-hidden="true"
+                @click="closeFilters"
+            />
+        </Transition>
+        <div class="relative border-b border-accent-bg bg-primary-bg/95 backdrop-blur-md">
+            <div class="page-container flex flex-col gap-3 px-4 py-3 landscape:px-6">
+                <!-- Summary row: count and controls side by side; on narrow screens the count drops below. -->
+                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                    <p
+                        data-testid="search-result-count"
+                        aria-live="polite"
+                        class="m-0 min-w-0 text-sm font-medium text-primary-text-muted portrait:order-last portrait:basis-full"
+                    >
+                        {{ countText }}
+                    </p>
+                    <!--
+                        Three equal columns on a phone, so a long translation wraps inside its own button
+                        instead of pushing the last one off screen.
+                    -->
+                    <div
+                        class="flex shrink-0 items-center gap-2 portrait:grid portrait:w-full portrait:grid-cols-3
+                               portrait:items-stretch"
+                    >
+                        <button
+                            ref="filtersToggle"
+                            type="button"
+                            data-testid="search-filters-toggle"
+                            :aria-expanded="filtersOpen"
+                            aria-controls="search-filters"
+                            class="btn btn-secondary btn-sm portrait:h-auto portrait:min-h-10 portrait:gap-1.5 portrait:px-2
+                                   portrait:py-1.5 portrait:text-sm/tight portrait:whitespace-normal"
+                            @click="toggleFilters"
+                        >
+                            <SVGFiltersIcon
+                                class="size-4 fill-current"
+                                aria-hidden="true"
+                            />
+                            {{ t('search.filters') }}
+                            <span
+                                v-if="activeFilterCount"
+                                class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5
+                                       text-xs font-bold text-primary-text-inverted"
+                            >{{ activeFilterCount }}</span>
+                            <SVGAccordionArrow
+                                class="size-3 shrink-0 fill-current transition-transform portrait:hidden"
+                                :class="filtersOpen ? 'rotate-180' : ''"
+                                aria-hidden="true"
+                            />
+                        </button>
+                        <!--
+                            Near me sorts the results; it filters nothing. The browser is asked for a
+                            position only from this tap, never on page load.
+                        -->
+                        <button
+                            v-if="nearMe.isSupported"
+                            type="button"
+                            data-testid="search-near-me"
+                            :aria-pressed="isSortedByDistance"
+                            :aria-busy="isLocating"
+                            aria-describedby="search-near-me-status"
+                            class="btn btn-secondary btn-sm aria-pressed:border-primary aria-pressed:bg-primary/10 portrait:h-auto
+                                   portrait:min-h-10 portrait:gap-1.5 portrait:px-2 portrait:py-1.5 portrait:text-sm/tight
+                                   portrait:whitespace-normal"
+                            @click="toggleNearMe"
+                        >
+                            <svg
+                                class="size-4 shrink-0 stroke-current"
+                                :class="isLocating ? 'animate-pulse' : ''"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="7"
+                                />
+                                <circle
+                                    cx="12"
+                                    cy="12"
+                                    r="2.5"
+                                    :class="isSortedByDistance ? 'fill-current' : ''"
+                                />
+                                <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                            </svg>
+                            {{ t('search.nearMe') }}
+                        </button>
+                        <button
+                            type="button"
+                            data-testid="search-map-toggle"
+                            :aria-pressed="showMap"
+                            class="btn btn-secondary btn-sm portrait:h-auto portrait:min-h-10 portrait:gap-1.5 portrait:px-2
+                                   portrait:py-1.5 portrait:text-sm/tight portrait:whitespace-normal"
+                            @click="toggleMap"
+                        >
+                            <SVGMapPinIcon
+                                class="size-4 stroke-current"
+                                aria-hidden="true"
+                            />
+                            {{ showMap ? t('search.hideMap') : t('search.showMap') }}
+                        </button>
+                    </div>
+                </div>
+
                 <!--
-                    Three equal columns on a phone, so a long translation wraps inside its own button
-                    instead of pushing the last one off screen.
+                    What Near me is doing, and the privacy line. Polite live region: it reports
+                    "finding", "sorted", or why it could not, without moving focus.
                 -->
                 <div
-                    class="flex shrink-0 items-center gap-2 portrait:grid portrait:w-full portrait:grid-cols-3
-                           portrait:items-stretch"
+                    id="search-near-me-status"
+                    data-testid="search-near-me-status"
+                    aria-live="polite"
+                    class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
+                    :class="nearMeMessage ? '' : 'sr-only'"
                 >
-                    <button
-                        type="button"
-                        data-testid="search-filters-toggle"
-                        :aria-expanded="filtersOpen ?? false"
-                        aria-controls="search-filters"
-                        class="btn btn-secondary btn-sm portrait:h-auto portrait:min-h-10 portrait:gap-1.5 portrait:px-2
-                               portrait:py-1.5 portrait:text-sm/tight portrait:whitespace-normal"
-                        @click="toggleFilters"
+                    <p
+                        v-if="nearMeMessage"
+                        class="m-0"
+                        :class="nearMeFailed ? 'text-primary-text' : 'text-primary-text-muted'"
                     >
-                        <SVGFiltersIcon
-                            class="size-4 fill-current"
-                            aria-hidden="true"
-                        />
-                        {{ t('search.filters') }}
-                        <span
-                            v-if="activeFilterCount"
-                            class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5
-                                   text-xs font-bold text-primary-text-inverted"
-                        >{{ activeFilterCount }}</span>
-                        <SVGAccordionArrow
-                            class="size-3 shrink-0 fill-current transition-transform portrait:hidden"
-                            :class="filtersOpen ? 'rotate-180' : ''"
-                            aria-hidden="true"
-                        />
-                    </button>
-                    <!--
-                        Near me sorts the results; it filters nothing. The browser is asked for a
-                        position only from this tap, never on page load.
-                    -->
+                        {{ nearMeMessage }}
+                    </p>
                     <button
-                        v-if="nearMe.isSupported"
+                        v-if="nearMeFailed"
                         type="button"
-                        data-testid="search-near-me"
-                        :aria-pressed="isSortedByDistance"
-                        :aria-busy="isLocating"
-                        aria-describedby="search-near-me-status"
-                        class="btn btn-secondary btn-sm aria-pressed:border-primary aria-pressed:bg-primary/10 portrait:h-auto
-                               portrait:min-h-10 portrait:gap-1.5 portrait:px-2 portrait:py-1.5 portrait:text-sm/tight
-                               portrait:whitespace-normal"
-                        @click="toggleNearMe"
+                        data-testid="search-near-me-choose-area"
+                        class="font-medium text-primary underline-offset-2 hover:underline"
+                        @click="chooseAreaInstead"
                     >
-                        <svg
-                            class="size-4 shrink-0 stroke-current"
-                            :class="isLocating ? 'animate-pulse' : ''"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                        >
-                            <circle
-                                cx="12"
-                                cy="12"
-                                r="7"
-                            />
-                            <circle
-                                cx="12"
-                                cy="12"
-                                r="2.5"
-                                :class="isSortedByDistance ? 'fill-current' : ''"
-                            />
-                            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-                        </svg>
-                        {{ t('search.nearMe') }}
-                    </button>
-                    <button
-                        type="button"
-                        data-testid="search-map-toggle"
-                        :aria-pressed="showMap"
-                        class="btn btn-secondary btn-sm portrait:h-auto portrait:min-h-10 portrait:gap-1.5 portrait:px-2
-                               portrait:py-1.5 portrait:text-sm/tight portrait:whitespace-normal"
-                        @click="toggleMap"
-                    >
-                        <SVGMapPinIcon
-                            class="size-4 stroke-current"
-                            aria-hidden="true"
-                        />
-                        {{ showMap ? t('search.hideMap') : t('search.showMap') }}
+                        {{ t('search.nearMeChooseArea') }}
                     </button>
                 </div>
-            </div>
 
-            <!--
-                What Near me is doing, and the privacy line. Polite live region: it reports
-                "finding", "sorted", or why it could not, without moving focus.
-            -->
-            <div
-                id="search-near-me-status"
-                data-testid="search-near-me-status"
-                aria-live="polite"
-                class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
-                :class="nearMeMessage ? '' : 'sr-only'"
-            >
-                <p
-                    v-if="nearMeMessage"
-                    class="m-0"
-                    :class="nearMeFailed ? 'text-primary-text' : 'text-primary-text-muted'"
-                >
-                    {{ nearMeMessage }}
-                </p>
-                <button
-                    v-if="nearMeFailed"
-                    type="button"
-                    data-testid="search-near-me-choose-area"
-                    class="font-medium text-primary underline-offset-2 hover:underline"
-                    @click="chooseAreaInstead"
-                >
-                    {{ t('search.nearMeChooseArea') }}
-                </button>
+                <SearchActiveFilterChips
+                    :chips="activeChips"
+                    @remove="removeChip"
+                    @clear="clearFromChips"
+                />
             </div>
+        </div>
 
-            <!-- Filters: open by default in landscape, closed in portrait; the toggle collapses them in both. -->
+        <!-- The sheet: closed on arrival in every orientation; the chips above show what is in force. -->
+        <div class="absolute inset-x-0 top-full landscape:px-6">
             <form
                 id="search-filters"
                 data-testid="search-filters"
-                :class="formClass"
-                class="grid-cols-1 gap-3 xl:grid-cols-6 landscape:grid-cols-2 landscape:items-end"
+                :aria-label="t('search.filters')"
+                :class="filtersOpen ? 'flex' : 'hidden'"
+                class="page-container flex-col overflow-hidden border-b border-accent-bg bg-primary-bg shadow-overlay
+                       landscape:rounded-b-2xl landscape:border-x"
+                :style="{ maxHeight: sheetMaxHeight }"
                 @submit.prevent
             >
-                <div class="min-w-0">
-                    <label
-                        for="search-specialty-group"
-                        class="field-label"
-                    >{{ t('home.searchSpecialtyLabel') }}</label>
-                    <select
-                        id="search-specialty-group"
-                        v-model="specialtyGroup"
-                        data-testid="search-specialty-group"
-                        class="field"
-                        @change="onFilterChange"
-                    >
-                        <option value="">
-                            {{ t('searchBar.allSpecialties') }}
-                        </option>
-                        <option
-                            v-for="option in specialtyGroupOptions"
-                            :key="option.code"
-                            :value="option.code"
-                        >
-                            {{ option.displayText }}
-                        </option>
-                    </select>
+                <div
+                    data-testid="search-filters-body"
+                    class="flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain p-4 landscape:px-6
+                           landscape:py-5"
+                >
+                    <div class="grid grid-cols-1 gap-3 xl:grid-cols-3 landscape:grid-cols-2">
+                        <div class="min-w-0">
+                            <label
+                                for="search-specialty-group"
+                                class="field-label"
+                            >{{ t('home.searchSpecialtyLabel') }}</label>
+                            <select
+                                id="search-specialty-group"
+                                v-model="specialtyGroup"
+                                data-testid="search-specialty-group"
+                                class="field"
+                                @change="onFilterChange"
+                            >
+                                <option value="">
+                                    {{ t('searchBar.allSpecialties') }}
+                                </option>
+                                <option
+                                    v-for="option in specialtyGroupOptions"
+                                    :key="option.code"
+                                    :value="option.code"
+                                >
+                                    {{ option.displayText }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="relative min-w-0">
+                            <label
+                                for="search-specialty"
+                                class="field-label"
+                            >{{ t('home.searchSubspecialtyLabel') }}</label>
+                            <select
+                                id="search-specialty"
+                                v-model="specialty"
+                                data-testid="search-specialty"
+                                class="field"
+                                :disabled="!specialtyGroup"
+                                @change="onFilterChange"
+                            >
+                                <option value="">
+                                    {{ t('searchBar.allSubspecialties') }}
+                                </option>
+                                <option
+                                    v-for="option in specialtyOptions"
+                                    :key="option.code"
+                                    :value="option.code"
+                                >
+                                    {{ option.displayText }}
+                                </option>
+                            </select>
+                            <!-- As with the city list: a disabled select takes no clicks, so this records the attempt. -->
+                            <button
+                                v-if="!specialtyGroup"
+                                type="button"
+                                class="absolute inset-0 cursor-not-allowed"
+                                :aria-label="t('home.searchSubspecialtyLabel')"
+                                @click="onSpecialtyFieldClick"
+                            />
+                        </div>
+
+                        <div class="min-w-0">
+                            <label
+                                for="search-language"
+                                class="field-label"
+                            >{{ t('home.searchLanguageLabel') }}</label>
+                            <select
+                                id="search-language"
+                                v-model="language"
+                                data-testid="search-language"
+                                class="field"
+                                @change="onFilterChange"
+                            >
+                                <option value="">
+                                    {{ t('home.searchAnyLanguage') }}
+                                </option>
+                                <option
+                                    v-for="option in languageOptions"
+                                    :key="option.code"
+                                    :value="option.code"
+                                >
+                                    {{ languageName(option.code, locale) }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="min-w-0">
+                            <label
+                                for="search-region"
+                                class="field-label"
+                            >{{ t('home.searchAreaLabel') }}</label>
+                            <select
+                                id="search-region"
+                                v-model="region"
+                                data-testid="search-region"
+                                class="field"
+                                @change="onFilterChange"
+                            >
+                                <option value="">
+                                    {{ t('home.searchAnyArea') }}
+                                </option>
+                                <option
+                                    v-for="code in regionOptions"
+                                    :key="code"
+                                    :value="code"
+                                >
+                                    {{ t(REGION_LABEL_KEYS[code]) }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="min-w-0">
+                            <label
+                                for="search-area"
+                                class="field-label"
+                            >{{ t('home.searchPrefectureLabel') }}</label>
+                            <select
+                                id="search-area"
+                                v-model="prefecture"
+                                data-testid="search-area"
+                                class="field"
+                                @change="onFilterChange"
+                            >
+                                <option value="">
+                                    {{ region ? t('home.searchAnyPrefectureInRegion') : t('home.searchAnyPrefecture') }}
+                                </option>
+                                <option
+                                    v-for="entry in prefectureOptions"
+                                    :key="entry.name"
+                                    :value="entry.name.toLowerCase()"
+                                >
+                                    {{ prefectureOptionLabel(entry, locale === 'ja-JP') }}
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="relative min-w-0">
+                            <label
+                                for="search-city"
+                                class="field-label"
+                            >{{ t('home.searchCityLabel') }}</label>
+                            <select
+                                id="search-city"
+                                v-model="city"
+                                data-testid="search-city"
+                                class="field"
+                                :disabled="!prefecture"
+                                @change="onFilterChange"
+                            >
+                                <option value="">
+                                    {{ t('home.searchAnyCity') }}
+                                </option>
+                                <option
+                                    v-for="option in cityOptions"
+                                    :key="option.id"
+                                    :value="option.slug"
+                                >
+                                    {{ locale === 'ja-JP' ? option.nameJa : option.nameEn }}
+                                </option>
+                            </select>
+                            <!--
+                                A disabled select does not receive clicks, so the attempt has to be a
+                                control of its own. It only exists until a prefecture is chosen.
+                            -->
+                            <button
+                                v-if="!prefecture"
+                                type="button"
+                                class="absolute inset-0 cursor-not-allowed"
+                                :aria-label="t('home.searchCityLabel')"
+                                @click="onCityFieldClick"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="border-t border-accent-bg pt-5">
+                        <SearchMoreFilters @change="onFilterChange" />
+                    </div>
                 </div>
 
-                <div class="relative min-w-0">
-                    <label
-                        for="search-specialty"
-                        class="field-label"
-                    >{{ t('home.searchSubspecialtyLabel') }}</label>
-                    <select
-                        id="search-specialty"
-                        v-model="specialty"
-                        data-testid="search-specialty"
-                        class="field"
-                        :disabled="!specialtyGroup"
-                        @change="onFilterChange"
-                    >
-                        <option value="">
-                            {{ t('searchBar.allSubspecialties') }}
-                        </option>
-                        <option
-                            v-for="option in specialtyOptions"
-                            :key="option.code"
-                            :value="option.code"
-                        >
-                            {{ option.displayText }}
-                        </option>
-                    </select>
-                    <!-- As with the city list: a disabled select takes no clicks, so this records the attempt. -->
-                    <button
-                        v-if="!specialtyGroup"
-                        type="button"
-                        class="absolute inset-0 cursor-not-allowed"
-                        :aria-label="t('home.searchSubspecialtyLabel')"
-                        @click="onSpecialtyFieldClick"
-                    />
-                </div>
-
-                <div class="min-w-0">
-                    <label
-                        for="search-language"
-                        class="field-label"
-                    >{{ t('home.searchLanguageLabel') }}</label>
-                    <select
-                        id="search-language"
-                        v-model="language"
-                        data-testid="search-language"
-                        class="field"
-                        @change="onFilterChange"
-                    >
-                        <option value="">
-                            {{ t('home.searchAnyLanguage') }}
-                        </option>
-                        <option
-                            v-for="option in languageOptions"
-                            :key="option.code"
-                            :value="option.code"
-                        >
-                            {{ languageName(option.code, locale) }}
-                        </option>
-                    </select>
-                </div>
-
-                <div class="min-w-0">
-                    <label
-                        for="search-region"
-                        class="field-label"
-                    >{{ t('home.searchAreaLabel') }}</label>
-                    <select
-                        id="search-region"
-                        v-model="region"
-                        data-testid="search-region"
-                        class="field"
-                        @change="onFilterChange"
-                    >
-                        <option value="">
-                            {{ t('home.searchAnyArea') }}
-                        </option>
-                        <option
-                            v-for="code in regionOptions"
-                            :key="code"
-                            :value="code"
-                        >
-                            {{ t(REGION_LABEL_KEYS[code]) }}
-                        </option>
-                    </select>
-                </div>
-
-                <div class="min-w-0">
-                    <label
-                        for="search-area"
-                        class="field-label"
-                    >{{ t('home.searchPrefectureLabel') }}</label>
-                    <select
-                        id="search-area"
-                        v-model="prefecture"
-                        data-testid="search-area"
-                        class="field"
-                        @change="onFilterChange"
-                    >
-                        <option value="">
-                            {{ region ? t('home.searchAnyPrefectureInRegion') : t('home.searchAnyPrefecture') }}
-                        </option>
-                        <option
-                            v-for="entry in prefectureOptions"
-                            :key="entry.name"
-                            :value="entry.name.toLowerCase()"
-                        >
-                            {{ prefectureOptionLabel(entry, locale === 'ja-JP') }}
-                        </option>
-                    </select>
-                </div>
-
-                <div class="relative min-w-0">
-                    <label
-                        for="search-city"
-                        class="field-label"
-                    >{{ t('home.searchCityLabel') }}</label>
-                    <select
-                        id="search-city"
-                        v-model="city"
-                        data-testid="search-city"
-                        class="field"
-                        :disabled="!prefecture"
-                        @change="onFilterChange"
-                    >
-                        <option value="">
-                            {{ t('home.searchAnyCity') }}
-                        </option>
-                        <option
-                            v-for="option in cityOptions"
-                            :key="option.id"
-                            :value="option.slug"
-                        >
-                            {{ locale === 'ja-JP' ? option.nameJa : option.nameEn }}
-                        </option>
-                    </select>
-                    <!--
-                        A disabled select does not receive clicks, so the attempt has to be a
-                        control of its own. It only exists until a prefecture is chosen.
-                    -->
-                    <button
-                        v-if="!prefecture"
-                        type="button"
-                        class="absolute inset-0 cursor-not-allowed"
-                        :aria-label="t('home.searchCityLabel')"
-                        @click="onCityFieldClick"
-                    />
-                </div>
-
-                <!-- Its own row under the selects: More filters on the left, Clear on the right. -->
-                <div class="col-span-full flex flex-wrap items-center justify-between gap-2">
-                    <button
-                        type="button"
-                        data-testid="search-more-filters-toggle"
-                        :aria-expanded="moreFiltersOpen"
-                        aria-controls="search-more-filters"
-                        class="btn btn-secondary btn-sm aria-expanded:border-primary aria-expanded:bg-primary/5"
-                        @click="toggleMoreFilters"
-                    >
-                        {{ t('search.moreFilters') }}
-                        <span
-                            v-if="moreFilterCount"
-                            data-testid="search-more-filters-count"
-                            class="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5
-                                text-xs font-bold text-primary-text-inverted"
-                        >{{ moreFilterCount }}</span>
-                        <SVGAccordionArrow
-                            class="size-3 shrink-0 fill-current transition-transform"
-                            :class="moreFiltersOpen ? 'rotate-180' : ''"
-                            aria-hidden="true"
-                        />
-                    </button>
+                <!-- Always in reach at the foot of the sheet, however far its body scrolls. -->
+                <div
+                    class="flex shrink-0 items-center justify-between gap-3 border-t border-accent-bg px-4 py-3
+                           landscape:px-6"
+                >
                     <button
                         type="button"
                         data-testid="search-clear-filters"
@@ -346,27 +374,22 @@
                     >
                         {{ t('search.clearFilters') }}
                     </button>
+                    <button
+                        type="button"
+                        data-testid="search-filters-done"
+                        class="btn btn-primary btn-sm"
+                        @click="closeFilters"
+                    >
+                        {{ showResultsText }}
+                    </button>
                 </div>
-
-                <SearchMoreFilters
-                    v-if="moreFiltersOpen"
-                    class="col-span-full"
-                    @change="onFilterChange"
-                    @clear="clearMoreFromPanel"
-                />
             </form>
-
-            <SearchActiveFilterChips
-                :chips="activeChips"
-                @remove="removeChip"
-                @clear="clearFromChips"
-            />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
 import SVGFiltersIcon from '~/assets/icons/equalizer-icon.svg'
@@ -383,7 +406,7 @@ import { languageName } from '~/utils/languageName'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { searchFilterFlags } from '~/utils/analyticsEvents'
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel } from '~/utils/homeDirectory'
-import { countMoreFilters, hasActiveFilters } from '~/utils/searchDirectory'
+import { hasActiveFilters } from '~/utils/searchDirectory'
 import { genderChipLabel, insuranceChipLabel, professionalTypeChipLabel } from '~/utils/searchMoreFilterLabels'
 import { paymentTypeLabel } from '~/utils/paymentOptions'
 import {
@@ -409,30 +432,47 @@ const nearMe = useNearMeStore()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
 
-/*
- * Null until mounted: the server cannot know the orientation, so CSS picks the first state
- * (open in landscape, closed in portrait). After mount the toggle owns it in both.
- */
-const filtersOpen = ref<boolean | null>(null)
+/** The filter sheet: every filter, closed on arrival on every screen (#336). */
+const filtersOpen = ref(false)
+const barRoot = ref<HTMLElement | null>(null)
+const filtersToggle = ref<HTMLButtonElement | null>(null)
 
-const formClass = computed(() => {
-    if (filtersOpen.value === null) return 'hidden landscape:grid'
-    return filtersOpen.value ? 'grid' : 'hidden'
+/*
+ * The sheet ends at the bottom of the screen and scrolls inside, so its foot is always in reach.
+ * Measured from the bar, which grows when the chips wrap.
+ */
+const sheetMaxHeight = ref<string | undefined>()
+
+function measureSheet() {
+    const bottom = barRoot.value?.getBoundingClientRect().bottom ?? 0
+    sheetMaxHeight.value = `calc(100dvh - ${Math.round(bottom)}px)`
+}
+
+function onKeydown(event: KeyboardEvent) {
+    if (event.key === 'Escape') closeFilters()
+}
+
+/* While the sheet is open the page behind it holds still, as under any other overlay. */
+watch(filtersOpen, async open => {
+    document.documentElement.classList.toggle('overflow-hidden', open)
+    if (open) {
+        window.addEventListener('resize', measureSheet)
+        document.addEventListener('keydown', onKeydown)
+        await nextTick()
+        measureSheet()
+        return
+    }
+    window.removeEventListener('resize', measureSheet)
+    document.removeEventListener('keydown', onKeydown)
 })
 
-/**
- * Closed on arrival. A link's more filters still show as chips under the bar. While it is open
- * the bar stops being sticky: open, it can be taller than a short screen, and a sticky bar that
- * tall would cover the results it filters.
- */
-const moreFiltersOpen = ref(false)
-
-/** More filters is on screen only while Filters is open too; a collapsed bar is sticky again. */
-const expandedPanelShown = computed(() => moreFiltersOpen.value && filtersOpen.value !== false)
+onBeforeUnmount(() => {
+    document.documentElement.classList.remove('overflow-hidden')
+    window.removeEventListener('resize', measureSheet)
+    document.removeEventListener('keydown', onKeydown)
+})
 
 onMounted(async () => {
-    filtersOpen.value = window.matchMedia('(orientation: landscape)').matches
-
     /*
      * A `?sort=near` link sorts on arrival only when the browser already allows location here,
      * so asking shows no prompt. Anyone else gets the button, and the prompt comes from a tap.
@@ -544,9 +584,11 @@ function toggleFilters() {
     if (filtersOpen.value) track('Filters opened')
 }
 
-function toggleMoreFilters() {
-    moreFiltersOpen.value = !moreFiltersOpen.value
-    if (moreFiltersOpen.value) track('More filters opened')
+/** Back to the results, with focus on the toggle that opened the sheet. */
+function closeFilters() {
+    if (!filtersOpen.value) return
+    filtersOpen.value = false
+    filtersToggle.value?.focus()
 }
 
 function toggleMap() {
@@ -620,13 +662,6 @@ function clearFromChips() {
     searchResultsStore.clearFilters()
     track('Filters cleared', { from: 'filter_chips' })
 }
-
-function clearMoreFromPanel() {
-    searchResultsStore.clearMoreFilters()
-    track('Filters cleared', { from: 'more_filters' })
-}
-
-const moreFilterCount = computed(() => countMoreFilters(searchResultsStore.filters))
 
 const CHIP = {
     SPECIALTY: 'specialty',
@@ -716,6 +751,8 @@ function removeChip(key: string) {
     }
     onFilterChange()
 }
+
+const showResultsText = computed(() => t('search.showResults', totalResults.value))
 
 const countText = computed(() => {
     if (isLoading.value) return t('search.loading')
