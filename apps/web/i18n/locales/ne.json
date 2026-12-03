@@ -1014,7 +1014,10 @@
     "specialties": "विशेषज्ञताहरू",
     "languages": "बोल्ने भाषाहरू",
     "additionalInfo": "बिरामीका लागि",
-    "facilities": "क्लिनिकहरू"
+    "facilities": "क्लिनिकहरू",
+    "gender": "लिङ्ग",
+    "genderFemale": "महिला",
+    "genderMale": "पुरुष"
   },
   "insuranceNote": {
     "notAccepted": "यो क्लिनिकले जापानको सार्वजनिक स्वास्थ्य बीमा स्वीकार्दैन। भेट सेल्फ-पे हुन्छ।",

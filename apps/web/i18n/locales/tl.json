@@ -1004,7 +1004,10 @@
     "specialties": "Mga espesyalidad",
     "languages": "Mga wikang sinasalita",
     "additionalInfo": "Para sa mga pasyente",
-    "facilities": "Mga klinika"
+    "facilities": "Mga klinika",
+    "gender": "Kasarian",
+    "genderFemale": "Babae",
+    "genderMale": "Lalaki"
   },
   "insuranceNote": {
     "notAccepted": "Hindi tumatanggap ang klinikang ito ng pampublikong health insurance ng Japan. Self-pay ang konsultasyon.",

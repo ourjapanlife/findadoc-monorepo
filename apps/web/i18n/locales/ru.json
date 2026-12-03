@@ -1004,7 +1004,10 @@
     "specialties": "Специальности",
     "languages": "Языки общения",
     "additionalInfo": "Для пациентов",
-    "facilities": "Клиники"
+    "facilities": "Клиники",
+    "gender": "Пол",
+    "genderFemale": "Женский",
+    "genderMale": "Мужской"
   },
   "insuranceNote": {
     "notAccepted": "Эта клиника не принимает японскую государственную медицинскую страховку. Прием оплачивается за свой счет.",

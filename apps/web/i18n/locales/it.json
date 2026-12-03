@@ -1004,7 +1004,10 @@
     "specialties": "Specialità",
     "languages": "Lingue parlate",
     "additionalInfo": "Per i pazienti",
-    "facilities": "Cliniche"
+    "facilities": "Cliniche",
+    "gender": "Genere",
+    "genderFemale": "Femmina",
+    "genderMale": "Maschio"
   },
   "insuranceNote": {
     "notAccepted": "Questo studio non accetta l'assicurazione sanitaria pubblica giapponese. La visita è a pagamento privato.",

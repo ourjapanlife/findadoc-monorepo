@@ -1014,7 +1014,10 @@
     "specialties": "Spesialisasi",
     "languages": "Bahasa yang digunakan",
     "additionalInfo": "Untuk pasien",
-    "facilities": "Klinik"
+    "facilities": "Klinik",
+    "gender": "Jenis kelamin",
+    "genderFemale": "Perempuan",
+    "genderMale": "Laki-laki"
   },
   "insuranceNote": {
     "notAccepted": "Klinik ini tidak menerima asuransi kesehatan publik Jepang. Kunjungan dibayar mandiri.",

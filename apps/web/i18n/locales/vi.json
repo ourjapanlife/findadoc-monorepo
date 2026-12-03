@@ -1004,7 +1004,10 @@
     "specialties": "Chuyên khoa",
     "languages": "Ngôn ngữ sử dụng",
     "additionalInfo": "Cho người bệnh",
-    "facilities": "Phòng khám"
+    "facilities": "Phòng khám",
+    "gender": "Giới tính",
+    "genderFemale": "Nữ",
+    "genderMale": "Nam"
   },
   "insuranceNote": {
     "notAccepted": "Phòng khám này không nhận bảo hiểm y tế công của Nhật. Lần khám là tự chi trả.",

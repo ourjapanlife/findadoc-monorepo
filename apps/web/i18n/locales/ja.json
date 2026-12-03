@@ -1010,7 +1010,10 @@
     "specialties": "専門",
     "languages": "対応言語",
     "additionalInfo": "患者の方へ",
-    "facilities": "クリニック"
+    "facilities": "クリニック",
+    "gender": "性別",
+    "genderFemale": "女性",
+    "genderMale": "男性"
   },
   "insuranceNote": {
     "notAccepted": "このクリニックは公的医療保険を扱っていません。受診は自費になります。",

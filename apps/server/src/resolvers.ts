@@ -7,7 +7,6 @@ import {
     Scope,
     getEffectiveScopes,
     canReadModeratorNotes,
-    canReadProfessionalGender,
     canReadArchivedFacilities,
     canReadArchivedProfessionals
 } from './auth.js'
@@ -505,9 +504,6 @@ const resolvers = {
         facilityIds: (parent: ProfessionalParent, _args: unknown, context: ApiContext)
         : string[] | Promise<string[]> =>
             parent.facilityIds ?? context.loaders.facilityIdsByProfessional.load(parent.id),
-        // Internal until doctor pages show it (#224). Signed-out readers and prerendered pages get null.
-        gender: (parent: ProfessionalParent, _args: unknown, context: ApiContext): gqlType.Gender | null =>
-            canReadProfessionalGender(context.user) ? parent.gender ?? null : null,
         // A moderator note. Only users who can see archived professionals read it.
         archivedReason: (parent: ProfessionalParent, _args: unknown, context: ApiContext): string | null =>
             canReadArchivedProfessionals(context.user) ? parent.archivedReason ?? null : null

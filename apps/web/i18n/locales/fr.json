@@ -1004,7 +1004,10 @@
     "specialties": "Spécialités",
     "languages": "Langues parlées",
     "additionalInfo": "Pour les patients",
-    "facilities": "Cliniques"
+    "facilities": "Cliniques",
+    "gender": "Genre",
+    "genderFemale": "Femme",
+    "genderMale": "Homme"
   },
   "insuranceNote": {
     "notAccepted": "Ce cabinet n'accepte pas l'assurance maladie publique japonaise. La consultation est à vos frais.",

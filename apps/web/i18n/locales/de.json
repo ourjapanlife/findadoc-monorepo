@@ -1004,7 +1004,10 @@
     "specialties": "Fachgebiete",
     "languages": "Gesprochene Sprachen",
     "additionalInfo": "Für Patientinnen und Patienten",
-    "facilities": "Kliniken"
+    "facilities": "Kliniken",
+    "gender": "Geschlecht",
+    "genderFemale": "Weiblich",
+    "genderMale": "Männlich"
   },
   "insuranceNote": {
     "notAccepted": "Diese Praxis akzeptiert die japanische gesetzliche Krankenversicherung nicht. Der Besuch ist Selbstzahlung.",
