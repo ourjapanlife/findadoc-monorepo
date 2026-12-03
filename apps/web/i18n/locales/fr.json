@@ -1554,6 +1554,11 @@
     "title": "Horaires d'ouverture",
     "closed": "Fermé",
     "disclaimer": "Heure du Japon. Les horaires peuvent changer : vérifiez auprès de la clinique avant de vous déplacer.",
+    "today": "Aujourd'hui : {times}",
+    "todayHoliday": "Aujourd'hui (jour férié) : {times}",
+    "closedToday": "Fermé aujourd'hui",
+    "closedTodayHoliday": "Fermé aujourd'hui (jour férié)",
+    "todayMarker": "Aujourd'hui",
     "days": {
       "monday": "Lundi",
       "tuesday": "Mardi",

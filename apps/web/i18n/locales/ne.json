@@ -1554,6 +1554,11 @@
     "title": "खुल्ने समय",
     "closed": "बन्द",
     "disclaimer": "जापानको समय। समय परिवर्तन हुन सक्छ, त्यसैले जानुअघि क्लिनिकसँग सोध्नुहोस्।",
+    "today": "आज: {times}",
+    "todayHoliday": "आज (सार्वजनिक बिदा): {times}",
+    "closedToday": "आज बन्द",
+    "closedTodayHoliday": "आज बन्द (सार्वजनिक बिदा)",
+    "todayMarker": "आज",
     "days": {
       "monday": "सोमबार",
       "tuesday": "मङ्गलबार",

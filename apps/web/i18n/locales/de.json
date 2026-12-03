@@ -1554,6 +1554,11 @@
     "title": "Öffnungszeiten",
     "closed": "Geschlossen",
     "disclaimer": "Japanische Zeit. Die Zeiten können sich ändern. Fragen Sie vor dem Besuch bei der Klinik nach.",
+    "today": "Heute: {times}",
+    "todayHoliday": "Heute (Feiertag): {times}",
+    "closedToday": "Heute geschlossen",
+    "closedTodayHoliday": "Heute geschlossen (Feiertag)",
+    "todayMarker": "Heute",
     "days": {
       "monday": "Montag",
       "tuesday": "Dienstag",

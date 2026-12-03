@@ -1554,6 +1554,11 @@
     "title": "진료 시간",
     "closed": "휴진",
     "disclaimer": "일본 시간 기준입니다. 시간이 바뀔 수 있으니 방문 전에 클리닉에 확인하세요.",
+    "today": "오늘: {times}",
+    "todayHoliday": "오늘(공휴일): {times}",
+    "closedToday": "오늘 휴진",
+    "closedTodayHoliday": "오늘 휴진(공휴일)",
+    "todayMarker": "오늘",
     "days": {
       "monday": "월요일",
       "tuesday": "화요일",
