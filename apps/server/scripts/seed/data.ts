@@ -95,12 +95,14 @@ const statuses = ['pending', 'under_review', 'approved', 'rejected'] as const
 
 /*
  * Fake rows cover every gender (#224). After the #319 backfill most real rows have one, so most
- * seed rows do too, and the /search gender filter (#336) has both answers to find.
+ * seed rows do too, and the /search gender filter (#336) has both answers to find. The six Tokyo
+ * doctors (the three pinned Minato dentists and the team clinic) hold three women on record, so
+ * generate writes `/tokyo/female-doctors` (#344).
  */
 const genders = [
     Gender.Female,
     Gender.Male,
-    Gender.Male,
+    Gender.Female,
     Gender.Female,
     Gender.Unknown,
     Gender.Male,

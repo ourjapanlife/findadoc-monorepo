@@ -875,6 +875,7 @@
     "browseAreaHeading": "Parcourir par région",
     "browseAreaLead": "Où se trouvent aujourd’hui la plupart de nos fiches.",
     "browseAreaAll": "Voir toutes les régions",
+    "popularHeading": "Recherches fréquentes",
     "howHeading": "Comment ça marche",
     "howStep1Title": "Dites-nous ce dont vous avez besoin",
     "howStep1Body": "Choisissez un type de soins, une langue ou une région. L’un des trois suffit pour commencer.",
@@ -1074,7 +1075,14 @@
     "relatedLanguagesHeading": "Autres langues dans cette préfecture",
     "nearbySpecialtyHeading": "{specialty} dans d’autres préfectures",
     "nearbyLanguageHeading": "Soins en {language} dans d’autres préfectures",
-    "siblingCitiesHeading": "Autres villes dans cette préfecture"
+    "siblingCitiesHeading": "Autres villes dans cette préfecture",
+    "femaleDoctors": "Femmes médecins",
+    "maleDoctors": "Hommes médecins",
+    "gendersHeading": "Médecins par genre",
+    "genderHeading": "{doctors} à {prefecture}",
+    "genderMeta": "Cliniques avec des {doctors} à {prefecture}, au Japon. Adresse, téléphone et langues du personnel.",
+    "relatedGendersHeading": "Aussi dans cette préfecture",
+    "nearbyGenderHeading": "{doctors} dans d’autres préfectures"
   },
   "breadcrumbs": {
     "navLabel": "Fil d’Ariane",

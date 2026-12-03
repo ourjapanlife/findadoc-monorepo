@@ -158,7 +158,22 @@ export function robotsTxt(): string {
  * the index so they cannot compete with the curated facet pages (`/tokyo/dentistry`).
  * Bare `/search` remains indexable.
  */
-const SEARCH_NOINDEX_QUERY_KEYS = ['city', 'specialty', 'language', 'prefecture', 'page', 'facility'] as const
+const SEARCH_NOINDEX_QUERY_KEYS = [
+    'city',
+    'specialty',
+    'group',
+    'language',
+    'region',
+    'prefecture',
+    'page',
+    'facility',
+    'sort',
+    // More filters (#336). "Female doctors in Tokyo" has its own page instead (#344).
+    'type',
+    'gender',
+    'insurance',
+    'payment'
+] as const
 
 function queryValueIsPresent(value: unknown): boolean {
     if (typeof value === 'string') return value.length > 0

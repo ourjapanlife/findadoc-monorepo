@@ -875,6 +875,7 @@
     "browseAreaHeading": "按地区浏览",
     "browseAreaLead": "目前收录最多的地区。",
     "browseAreaAll": "查看所有地区",
+    "popularHeading": "热门搜索",
     "howHeading": "使用方法",
     "howStep1Title": "告诉我们您的需求",
     "howStep1Body": "选择诊疗类型、语言或地区，任选其一即可开始。",
@@ -1074,7 +1075,14 @@
     "relatedLanguagesHeading": "本都道府县的其他语言",
     "nearbySpecialtyHeading": "其他都道府县的{specialty}",
     "nearbyLanguageHeading": "其他都道府县的{language}诊疗",
-    "siblingCitiesHeading": "本都道府县的其他城市"
+    "siblingCitiesHeading": "本都道府县的其他城市",
+    "femaleDoctors": "女医生",
+    "maleDoctors": "男医生",
+    "gendersHeading": "按性别查找",
+    "genderHeading": "{prefecture}的{doctors}",
+    "genderMeta": "日本{prefecture}有{doctors}的诊所。地址、电话，以及工作人员使用的语言。",
+    "relatedGendersHeading": "本都道府县的其他医生",
+    "nearbyGenderHeading": "其他都道府县的{doctors}"
   },
   "breadcrumbs": {
     "navLabel": "面包屑导航",

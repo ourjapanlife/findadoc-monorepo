@@ -92,6 +92,7 @@
     "browseAreaHeading": "지역으로 찾기",
     "browseAreaLead": "현재 등록이 많은 지역입니다.",
     "browseAreaAll": "모든 지역 보기",
+    "popularHeading": "인기 검색",
     "howHeading": "이용 방법",
     "howStep1Title": "필요한 것을 알려 주세요",
     "howStep1Body": "진료 분야, 언어, 지역 중 하나만 골라도 검색을 시작할 수 있습니다.",
@@ -1078,7 +1079,14 @@
     "relatedLanguagesHeading": "이 도도부현의 다른 언어",
     "nearbySpecialtyHeading": "다른 도도부현의 {specialty}",
     "nearbyLanguageHeading": "다른 도도부현의 {language} 진료",
-    "siblingCitiesHeading": "이 도도부현의 다른 시·구"
+    "siblingCitiesHeading": "이 도도부현의 다른 시·구",
+    "femaleDoctors": "여성 의사",
+    "maleDoctors": "남성 의사",
+    "gendersHeading": "성별로 찾기",
+    "genderHeading": "{prefecture}의 {doctors}",
+    "genderMeta": "일본 {prefecture}에서 {doctors}가 있는 병원. 주소, 전화, 직원이 구사하는 언어.",
+    "relatedGendersHeading": "이 도도부현의 다른 의사",
+    "nearbyGenderHeading": "다른 도도부현의 {doctors}"
   },
   "modForm": {
     "edit": "편집",

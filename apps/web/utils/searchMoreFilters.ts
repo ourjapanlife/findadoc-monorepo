@@ -94,6 +94,11 @@ export function matchesDoctorGender(
     return selected === undefined || professional.gender === GENDER_ON_RECORD[selected]
 }
 
+/** The filter word for a gender on record; `UNKNOWN` and `UNSPECIFIED` have none. */
+export function doctorGenderOf(gender: Gender | null | undefined): DoctorGender | undefined {
+    return DOCTOR_GENDERS.find(word => GENDER_ON_RECORD[word] === gender)
+}
+
 const INSURANCE_ON_RECORD: Readonly<Record<InsuranceFilter, JapaneseInsurance>> = {
     [INSURANCE_FILTER.ACCEPTED]: JapaneseInsurance.Accepted,
     [INSURANCE_FILTER.SELF_PAY]: JapaneseInsurance.NotAccepted

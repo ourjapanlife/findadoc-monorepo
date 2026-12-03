@@ -1,6 +1,6 @@
 import prerenderCities from '#prerender-cities'
 import { graphqlEndpoint } from './graphqlEndpoint'
-import { buildFacetIndex, type FacetPage } from './facetIndex'
+import { buildFacetIndex, type FacetBucket, type FacetPage } from './facetIndex'
 import type { FacetIndexByPrefecture } from './directoryLinks'
 import { parsePrefectureSecondSegment } from './facetPath'
 import { buildHubIndex, type HubCity, type HubPrefecture } from './hubIndex'
@@ -269,6 +269,7 @@ function withoutFacilities(facet: FacetPage): Omit<FacetPage, 'facilities'> {
         slug: facet.slug,
         specialty: facet.specialty,
         locale: facet.locale,
+        gender: facet.gender,
         label: facet.label,
         professionalCount: facet.professionalCount,
         updatedDate: facet.updatedDate
@@ -299,7 +300,8 @@ export async function loadFacetLinkCatalog(): Promise<FacetIndexByPrefecture | n
             for (const [slug, bucket] of Object.entries(index.byPrefecture)) {
                 byPrefecture[slug] = {
                     specialties: bucket.specialties.map(withoutFacilities),
-                    languages: bucket.languages.map(withoutFacilities)
+                    languages: bucket.languages.map(withoutFacilities),
+                    genders: bucket.genders.map(withoutFacilities)
                 }
             }
             cachedLinkCatalog = byPrefecture
@@ -316,9 +318,9 @@ export async function loadFacetLinkCatalog(): Promise<FacetIndexByPrefecture | n
 
 export async function loadPrefectureFacets(
     prefectureSlug: string
-): Promise<{ specialties: FacetPage[], languages: FacetPage[] }> {
+): Promise<FacetBucket> {
     const index = await loadFacetIndex()
-    return index?.byPrefecture[prefectureSlug] ?? { specialties: [], languages: [] }
+    return index?.byPrefecture[prefectureSlug] ?? { specialties: [], languages: [], genders: [] }
 }
 
 export async function loadPrefectureLeaf(
@@ -330,9 +332,10 @@ export async function loadPrefectureLeaf(
         return null
     }
 
-    if (parsed.kind === 'specialty' || parsed.kind === 'language') {
+    if (parsed.kind !== 'city') {
         const facets = await loadPrefectureFacets(prefectureSlug)
-        const list = parsed.kind === 'specialty' ? facets.specialties : facets.languages
+        const lists = { specialty: facets.specialties, language: facets.languages, gender: facets.genders }
+        const list = lists[parsed.kind]
         const facet = list.find(entry => entry.slug === parsed.slug)
         return facet ? { type: 'facet', facet } : null
     }

@@ -92,6 +92,7 @@
     "browseAreaHeading": "Telusuri berdasarkan wilayah",
     "browseAreaLead": "Wilayah dengan daftar terbanyak saat ini.",
     "browseAreaAll": "Lihat semua wilayah",
+    "popularHeading": "Pencarian populer",
     "howHeading": "Cara kerjanya",
     "howStep1Title": "Beri tahu kami apa yang Anda butuhkan",
     "howStep1Body": "Pilih jenis perawatan, bahasa, atau wilayah. Satu pilihan saja sudah cukup untuk mulai.",
@@ -1084,7 +1085,14 @@
     "relatedLanguagesHeading": "Bahasa lain di prefektur ini",
     "nearbySpecialtyHeading": "{specialty} di prefektur lain",
     "nearbyLanguageHeading": "Layanan berbahasa {language} di prefektur lain",
-    "siblingCitiesHeading": "Kota lain di prefektur ini"
+    "siblingCitiesHeading": "Kota lain di prefektur ini",
+    "femaleDoctors": "Dokter perempuan",
+    "maleDoctors": "Dokter laki-laki",
+    "gendersHeading": "Dokter menurut gender",
+    "genderHeading": "{doctors} di {prefecture}",
+    "genderMeta": "Klinik dengan {doctors} di {prefecture}, Jepang. Alamat, telepon, dan bahasa yang digunakan oleh staf.",
+    "relatedGendersHeading": "Juga di prefektur ini",
+    "nearbyGenderHeading": "{doctors} di prefektur lain"
   },
   "toast": {
     "successTitle": "Selesai",

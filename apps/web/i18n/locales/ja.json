@@ -881,6 +881,7 @@
     "browseAreaHeading": "エリアから探す",
     "browseAreaLead": "現在、掲載の多い地域です。",
     "browseAreaAll": "すべてのエリアを見る",
+    "popularHeading": "よく使われる検索",
     "howHeading": "ご利用の流れ",
     "howStep1Title": "必要な情報を選ぶ",
     "howStep1Body": "診療科、言語、エリアのいずれかを選ぶだけで検索を始められます。",
@@ -1080,7 +1081,14 @@
     "relatedLanguagesHeading": "この都道府県の他の言語",
     "nearbySpecialtyHeading": "ほかの都道府県の{specialty}",
     "nearbyLanguageHeading": "ほかの都道府県の{language}対応",
-    "siblingCitiesHeading": "この都道府県の他の市区町村"
+    "siblingCitiesHeading": "この都道府県の他の市区町村",
+    "femaleDoctors": "女性医師",
+    "maleDoctors": "男性医師",
+    "gendersHeading": "性別で探す",
+    "genderHeading": "{prefecture}の{doctors}",
+    "genderMeta": "{prefecture}で{doctors}がいるクリニック。住所、電話番号、スタッフが話す言語。",
+    "relatedGendersHeading": "この都道府県のほかの医師",
+    "nearbyGenderHeading": "ほかの都道府県の{doctors}"
   },
   "breadcrumbs": {
     "navLabel": "パンくず",

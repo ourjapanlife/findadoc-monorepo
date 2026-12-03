@@ -101,6 +101,34 @@
                         </NuxtLink>
                     </li>
                 </ul>
+
+                <!-- Indexable filtered pages, not noindex filtered searches (#344). -->
+                <div
+                    v-if="popularLinks.length"
+                    class="mt-6 flex flex-col gap-2"
+                >
+                    <h3 class="m-0 text-sm font-semibold text-primary-text-muted">
+                        {{ t('home.popularHeading') }}
+                    </h3>
+                    <ul
+                        data-testid="home-popular"
+                        class="m-0 flex list-none flex-wrap gap-2 p-0"
+                    >
+                        <li
+                            v-for="link in popularLinks"
+                            :key="link.path"
+                        >
+                            <NuxtLink
+                                :to="link.path"
+                                :data-testid="`home-popular-${link.path.slice(1).replace('/', '-')}`"
+                                class="chip h-9 px-3 text-sm transition-colors hover:border-primary hover:bg-primary/5"
+                                @click="track('Browse clicked', { kind: 'popular' })"
+                            >
+                                {{ popularLabel(link) }}
+                            </NuxtLink>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -192,8 +220,11 @@ import {
     directoryCounts,
     directoryPrefectures,
     homeAreaPrefectures,
+    homePopularLinks,
+    type HomePopularLink,
     type PrefectureEntry
 } from '~/utils/homeDirectory'
+import { hubFacetLabel, hubPlaceName } from '~/utils/hubLabels'
 import type { SpecialtyCategory } from '@findadoc/graphql'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import generatedFacetPaths from '#generated-facet-paths'
@@ -238,6 +269,16 @@ function categoryLink(code: SpecialtyCategory) {
 /** Area chips land on prefecture hubs so crawlers can reach the directory graph from the homepage. */
 function areaLink(prefecture: PrefectureEntry) {
     return areaPrefectureLink(prefecture, generatedPrefectureHubs)
+}
+
+const popularLinks = homePopularLinks(generatedFacetPaths, prefectures)
+
+/** "Female doctors in Tokyo", in the reader's language, as the page it opens is titled. */
+function popularLabel(link: HomePopularLink): string {
+    return t('hubPage.genderHeading', {
+        doctors: hubFacetLabel({ kind: 'gender', label: '', gender: link.gender }, locale.value, t),
+        prefecture: hubPlaceName(link.prefecture.name, link.prefecture.nameJa, locale.value)
+    })
 }
 
 const steps = computed(() => [

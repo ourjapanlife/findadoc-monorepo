@@ -875,6 +875,7 @@
     "browseAreaHeading": "По региону",
     "browseAreaLead": "Где сейчас больше всего наших записей.",
     "browseAreaAll": "Все регионы",
+    "popularHeading": "Популярные запросы",
     "howHeading": "Как это работает",
     "howStep1Title": "Скажите, что вам нужно",
     "howStep1Body": "Выберите вид помощи, язык или регион. Достаточно чего-то одного.",
@@ -1074,7 +1075,14 @@
     "relatedLanguagesHeading": "Другие языки в этой префектуре",
     "nearbySpecialtyHeading": "{specialty} в других префектурах",
     "nearbyLanguageHeading": "Помощь на {language} в других префектурах",
-    "siblingCitiesHeading": "Другие города в этой префектуре"
+    "siblingCitiesHeading": "Другие города в этой префектуре",
+    "femaleDoctors": "Женщины-врачи",
+    "maleDoctors": "Мужчины-врачи",
+    "gendersHeading": "Врачи по полу",
+    "genderHeading": "{doctors}: {prefecture}",
+    "genderMeta": "Клиники, где принимают {doctors}, в {prefecture}, Япония. Адрес, телефон и языки персонала.",
+    "relatedGendersHeading": "Также в этой префектуре",
+    "nearbyGenderHeading": "{doctors} в других префектурах"
   },
   "breadcrumbs": {
     "navLabel": "Навигационная цепочка",

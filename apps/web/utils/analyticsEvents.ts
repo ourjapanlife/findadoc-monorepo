@@ -18,7 +18,7 @@ import {
  */
 
 const YES_NO = ['yes', 'no'] as const
-const BROWSE_KIND = ['specialty', 'prefecture', 'all'] as const
+const BROWSE_KIND = ['specialty', 'prefecture', 'all', 'popular'] as const
 const CLINIC_FROM = ['results', 'hub', 'doctor'] as const
 const DOCTOR_FROM = ['results', 'hub', 'search_details', 'clinic'] as const
 const CONTACT_SURFACE = ['search_details', 'clinic'] as const
