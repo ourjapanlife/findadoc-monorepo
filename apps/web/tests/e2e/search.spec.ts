@@ -330,7 +330,7 @@ test.describe('Search page', () => {
             await expect(page.getByRole('link', { name: 'Tokyo Family Clinic' })).toBeVisible()
         })
 
-        test('keeps the active filters as chips while the bar collapses and opens again', async ({ page }) => {
+        test('shows the active filters as chips while the sheet is closed, and in the sheet while open', async ({ page }) => {
             await page.goto('/search?specialty=dentistry&language=en&prefecture=tokyo')
 
             const toggle = page.getByTestId('search-filters-toggle')
@@ -345,11 +345,14 @@ test.describe('Search page', () => {
 
             await expect(filters).toBeVisible()
             await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-            await expect(chips).toHaveText([enUS.specialties.dentistry, 'English', 'Tokyo'])
+            // The open sheet shows every filter, so the chips step aside to leave it room.
+            await expect(page.getByTestId('search-filter-summary')).toBeHidden()
+            await expect(page.getByTestId('search-language')).toHaveValue('en_US')
 
             await toggle.click()
 
             await expect(filters).toBeHidden()
+            await expect(chips).toHaveText([enUS.specialties.dentistry, 'English', 'Tokyo'])
         })
 
         test('keeps a chip for a linked city with no prefecture (#336)', async ({ page }) => {
