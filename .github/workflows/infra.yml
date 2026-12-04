@@ -53,6 +53,15 @@ jobs:
       - name: Synth
         run: pnpm --filter @findadoc/infra synth --quiet
 
+      # Synth builds each Lambda bundle but never loads one. A bundle that does not parse
+      # (a package declaring the banner's createRequire again) deploys and answers 502.
+      - name: Check the Lambda bundles parse
+        run: |
+          shopt -s nullglob
+          bundles=(infra/cdk.out/asset.*/index.mjs)
+          if [ ${#bundles[@]} -eq 0 ]; then echo "No Lambda bundles in cdk.out"; exit 1; fi
+          for bundle in "${bundles[@]}"; do node --check "$bundle"; done
+
   deploy:
     name: CDK deploy
     if: github.event_name == 'push'
