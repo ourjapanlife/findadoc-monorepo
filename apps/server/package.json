@@ -24,9 +24,7 @@
         "purge:booking-uploads": "node --loader ts-node/esm utils/purgeExpiredBookingUploads.ts",
         "purge:booking-uploads:write": "node --loader ts-node/esm utils/purgeExpiredBookingUploads.ts --write",
         "lint": "eslint -c eslint.config.js .",
-        "typecheck": "tsc --noEmit && node --loader ts-node/esm scripts/seed/data.ts",
-        "backfill:professional-gender": "node --loader ts-node/esm utils/backfillProfessionalGender.ts",
-        "backfill:professional-gender:write": "node --loader ts-node/esm utils/backfillProfessionalGender.ts --write"
+        "typecheck": "tsc --noEmit && node --loader ts-node/esm scripts/seed/data.ts"
     },
     "repository": {
         "type": "git",
