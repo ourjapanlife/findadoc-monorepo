@@ -44,13 +44,15 @@ export interface ApiStackProps extends StackProps {
 
 // One esbuild bundle per function: ESM for Node 24, with pg-native left out
 // (pg falls back to its JavaScript driver).
+// The banner names its import bundleCreateRequire: a bundled package that imports createRequire
+// itself (fflate does) would otherwise declare it twice, and the function fails to load.
 function bundling(afterBundling: (inputDir: string, outputDir: string) => string[]): BundlingOptions {
     return {
         format: OutputFormat.ESM,
         target: 'node24',
         mainFields: ['module', 'main'],
         externalModules: ['pg-native'],
-        banner: 'import { createRequire } from \'module\'; const require = createRequire(import.meta.url);',
+        banner: 'import { createRequire as bundleCreateRequire } from \'module\'; const require = bundleCreateRequire(import.meta.url);',
         commandHooks: {
             beforeBundling: () => [],
             beforeInstall: () => [],

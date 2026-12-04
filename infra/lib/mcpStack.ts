@@ -60,7 +60,7 @@ export class McpStack extends Stack {
                 format: OutputFormat.ESM,
                 target: 'node24',
                 mainFields: ['module', 'main'],
-                banner: 'import { createRequire } from \'module\'; const require = createRequire(import.meta.url);',
+                banner: 'import { createRequire as bundleCreateRequire } from \'module\'; const require = bundleCreateRequire(import.meta.url);',
                 commandHooks: {
                     beforeBundling: () => [],
                     beforeInstall: () => [],
