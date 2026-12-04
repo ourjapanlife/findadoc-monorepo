@@ -78,14 +78,6 @@ const SUBMISSION_EQ_QUERY_FILTERS = [
 ] as const
 
 /** Scalar fields copied directly onto a submission update patch. */
-const SUBMISSION_SCALAR_UPDATE_FIELDS = [
-    ['googleMapsUrl', 'google_maps_url'],
-    ['healthcareProfessionalName', 'healthcare_professional_name'],
-    ['notes', 'notes']
-] as const satisfies ReadonlyArray<
-    readonly [keyof gqlTypes.UpdateSubmissionInput, string]
->
-
 /**
  * Resolves at most one DB status from GraphQL boolean status flags.
  * Single-pass: O(n) with no intermediate arrays.
@@ -138,14 +130,18 @@ function listingFacilityAfterUpdate(
     return current.facilities_id
 }
 
+/**
+ * The update for the fields every submission shares. Typed as the table's update object, so a
+ * misspelled column, or a value of the wrong type, fails typecheck.
+ */
 function buildSubmissionUpdatePatch(
     current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date' | 'kind' | 'hps_id' | 'facilities_id'>,
     fieldsToUpdate: Partial<gqlTypes.UpdateSubmissionInput>
-): Record<string, unknown> {
+): UpdateObject<Database, 'submissions'> {
     const nextStatus = resolveSubmissionStatusFilter(fieldsToUpdate, () => {
         throw new Error('INVALID_INPUT')
     }) ?? current.status
-    const patch: Record<string, unknown> = {
+    const patch: UpdateObject<Database, 'submissions'> = {
         updated_date: new Date().toISOString(),
         status: nextStatus
     }
@@ -155,12 +151,14 @@ function buildSubmissionUpdatePatch(
         patch.retain_until = submissionRetainUntil(nextStatus, current.created_date)
     }
 
-    for (const [inputField, column] of SUBMISSION_SCALAR_UPDATE_FIELDS) {
-        const value = fieldsToUpdate[inputField]
-
-        if (value !== undefined) {
-            patch[column] = value
-        }
+    if (fieldsToUpdate.googleMapsUrl !== undefined) {
+        patch.google_maps_url = fieldsToUpdate.googleMapsUrl
+    }
+    if (fieldsToUpdate.healthcareProfessionalName !== undefined) {
+        patch.healthcare_professional_name = fieldsToUpdate.healthcareProfessionalName
+    }
+    if (fieldsToUpdate.notes !== undefined) {
+        patch.notes = fieldsToUpdate.notes
     }
 
     if (fieldsToUpdate.spokenLanguages !== undefined) {
@@ -239,10 +237,10 @@ async function canonicalizeSubmissionMapsUrls(
 
 function mapsUrlForApprovalFacility(submission: {
     google_maps_url: string | null
-    facility_partial: gqlTypes.FacilitySubmission | null
+    facility_partial: gqlTypes.CreateFacilityInput | null
 }): string {
     if (submission.facility_partial) {
-        return (submission.facility_partial as gqlTypes.CreateFacilityInput).contact?.googleMapsUrl ?? ''
+        return submission.facility_partial.contact.googleMapsUrl ?? ''
     }
     return submission.google_maps_url ?? ''
 }

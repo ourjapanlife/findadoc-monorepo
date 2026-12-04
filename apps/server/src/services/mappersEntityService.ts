@@ -217,6 +217,45 @@ export function facilityLocationFields(row: {
 
 // ==== SUBMISSIONS MAPPERS ====
 
+/** The Contact of a stored contact input. googleMapsUrl is non-null in GraphQL, so a missing one reads as ''. */
+function contactFromStored(contact: gqlTypes.ContactInput): gqlTypes.Contact {
+    return {
+        phone: contact.phone,
+        email: contact.email ?? null,
+        website: contact.website ?? null,
+        googleMapsUrl: contact.googleMapsUrl ?? '',
+        address: contact.address ?? null
+    }
+}
+
+/** facility_partial holds the facility input a moderator saved; Submission.facility shows its public fields. */
+function facilitySubmissionFromStored(stored: gqlTypes.CreateFacilityInput): gqlTypes.FacilitySubmission {
+    return {
+        nameEn: stored.nameEn,
+        nameJa: stored.nameJa,
+        contact: contactFromStored(stored.contact),
+        mapLatitude: stored.mapLatitude ?? null,
+        mapLongitude: stored.mapLongitude ?? null,
+        online: stored.online ?? null,
+        healthcareProfessionalIds: stored.healthcareProfessionalIds ?? []
+    }
+}
+
+/** healthcare_professionals_partial holds professional inputs. spokenLanguages is non-null in GraphQL. */
+function professionalSubmissionFromStored(
+    stored: gqlTypes.CreateHealthcareProfessionalInput
+): gqlTypes.HealthcareProfessionalSubmission {
+    return {
+        names: stored.names,
+        facilityIds: stored.facilityIds,
+        spokenLanguages: stored.spokenLanguages ?? [],
+        degrees: stored.degrees ?? null,
+        specialties: stored.specialties ?? null,
+        gender: stored.gender ?? null,
+        additionalInfoForPatients: stored.additionalInfoForPatients ?? null
+    }
+}
+
 /** Maps a submissions row to the GraphQL Submission. The three status flags come from `status`. */
 export function submissionFromRow(row: Selectable<SubmissionsTable>): gqlTypes.Submission {
     const isCorrection = row.kind === SUBMISSION_KIND.CORRECTION
@@ -227,11 +266,8 @@ export function submissionFromRow(row: Selectable<SubmissionsTable>): gqlTypes.S
         googleMapsUrl: row.google_maps_url ?? '',
         healthcareProfessionalName: row.healthcare_professional_name ?? '',
         spokenLanguages: row.spoken_languages ?? [],
-        facility: row.facility_partial ? {
-            ...row.facility_partial,
-            healthcareProfessionalIds: row.facility_partial.healthcareProfessionalIds ?? []
-        } : undefined,
-        healthcareProfessionals: row.healthcare_professionals_partial ?? [],
+        facility: row.facility_partial ? facilitySubmissionFromStored(row.facility_partial) : undefined,
+        healthcareProfessionals: (row.healthcare_professionals_partial ?? []).map(professionalSubmissionFromStored),
         isUnderReview: row.status === SUBMISSION_STATUS.UNDER_REVIEW,
         isApproved: row.status === SUBMISSION_STATUS.APPROVED,
         isRejected: row.status === SUBMISSION_STATUS.REJECTED,
