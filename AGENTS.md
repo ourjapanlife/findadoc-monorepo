@@ -50,7 +50,7 @@ Every package extends `@findadoc/tsconfig/base.json` with `strict: true`. Do not
 - Server and MCP imports are ESM with a `.js` extension (`'./logger.js'`). Web imports use the `~/` alias.
 - Use `import type` for type-only imports.
 - Fixed string sets are `as const` objects or string enums with a type guard, like `MEMBERSHIP_ROLE` and `isMembershipRole` in `apps/server/src/booking/access.ts`.
-- Exported functions that are not obvious get a short `/** */` comment that says what they do and why. Comments explain a decision or a rule, with the issue number when there is one (`(#173)`). Do not leave commented-out code or a commented-out import.
+- Exported functions that are not obvious get a short `/** */` comment that says what they do and why. Keep comments short. They explain what the code does, how to use it, and the rule or decision behind it. They do not carry issue numbers or history: those belong in the commit and the pull request. GraphQL schema descriptions are not affected. Shorten an existing comment when you touch its file. Do not leave commented-out code or a commented-out import.
 
 ## API code
 
