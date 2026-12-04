@@ -239,10 +239,10 @@ async function canonicalizeSubmissionMapsUrls(
 
 function mapsUrlForApprovalFacility(submission: {
     google_maps_url: string | null
-    facility_partial: gqlTypes.FacilitySubmission | null
+    facility_partial: gqlTypes.CreateFacilityInput | null
 }): string {
     if (submission.facility_partial) {
-        return (submission.facility_partial as gqlTypes.CreateFacilityInput).contact?.googleMapsUrl ?? ''
+        return submission.facility_partial.contact.googleMapsUrl ?? ''
     }
     return submission.google_maps_url ?? ''
 }
