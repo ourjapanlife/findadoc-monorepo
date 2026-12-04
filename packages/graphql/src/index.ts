@@ -1115,7 +1115,12 @@ export type CreateReservationInput = {
 
 /** Input for creating a new community submission. */
 export type CreateSubmissionInput = {
-  /** Google Maps URL for the facility. */
+  /** A facility from the directory where the professional works. */
+  facilityId?: InputMaybe<Scalars['ID']['input']>;
+  /**
+   * Google Maps URL for the facility. A submission names its facility with googleMapsUrl,
+   * facilityId, or both.
+   */
   googleMapsUrl?: InputMaybe<Scalars['String']['input']>;
   /** Name of the healthcare professional being submitted. */
   healthcareProfessionalName?: InputMaybe<Scalars['String']['input']>;
@@ -2997,6 +3002,11 @@ export type Submission = {
   createdDate: Scalars['String']['output'];
   /** Facility data included in this submission. */
   facility?: Maybe<FacilitySubmission>;
+  /**
+   * The directory facility the submitter picked, or the one approval linked the professional to.
+   * On a CORRECTION this is the reported facility.
+   */
+  facilityId?: Maybe<Scalars['ID']['output']>;
   /** Google Maps URL for the facility associated with this submission. */
   googleMapsUrl: Scalars['String']['output'];
   /** Name of the healthcare professional being submitted. */
@@ -4463,6 +4473,7 @@ export type SubmissionResolvers<ContextType = any, ParentType extends ResolversP
   correction?: Resolver<Maybe<ResolversTypes['FacilityCorrection']>, ParentType, ContextType>;
   createdDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   facility?: Resolver<Maybe<ResolversTypes['FacilitySubmission']>, ParentType, ContextType>;
+  facilityId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
   googleMapsUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   healthcareProfessionalName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   healthcareProfessionals?: Resolver<Maybe<Array<ResolversTypes['HealthcareProfessionalSubmission']>>, ParentType, ContextType>;

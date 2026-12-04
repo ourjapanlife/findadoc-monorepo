@@ -392,6 +392,11 @@ type Submission {
   updatedDate: String!
   """Optional notes from the submitter or moderator."""
   notes: String
+  """
+  The directory facility the submitter picked, or the one approval linked the professional to.
+  On a CORRECTION this is the reported facility.
+  """
+  facilityId: ID
   """LISTING for a new clinic or professional. CORRECTION for a visitor's report from a clinic page."""
   kind: SubmissionKind!
   """The visitor's report. Null unless kind is CORRECTION."""
@@ -561,8 +566,13 @@ type HealthcareProfessionalSubmission {
 
 """Input for creating a new community submission."""
 input CreateSubmissionInput {
-  """Google Maps URL for the facility."""
+  """
+  Google Maps URL for the facility. A submission names its facility with googleMapsUrl,
+  facilityId, or both.
+  """
   googleMapsUrl: String
+  """A facility from the directory where the professional works."""
+  facilityId: ID
   """Name of the healthcare professional being submitted."""
   healthcareProfessionalName: String
   """Languages spoken by the healthcare professional."""

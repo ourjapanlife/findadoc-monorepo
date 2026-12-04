@@ -231,7 +231,21 @@
     "optional": "Tùy chọn",
     "otherNotes": "Ghi chú khác",
     "submissionSuccessful": "Cảm ơn bạn đã đóng góp! Bài gửi của bạn về bác sĩ đã được ghi nhận thành công. Chúng tôi rất biết ơn sự hỗ trợ của bạn!",
-    "existingPlacePossible": "Liên kết này có thể trùng với một cơ sở y tế đã có trong cơ sở dữ liệu:"
+    "existingPlacePossible": "Liên kết này có thể trùng với một cơ sở y tế đã có trong cơ sở dữ liệu:",
+    "facilityHeading": "Bác sĩ này làm việc ở đâu?",
+    "facilityHint": "Tìm trong các phòng khám và bệnh viện của chúng tôi. Nếu không có, hãy dán liên kết Google Maps của nơi đó.",
+    "facilityName": "Tên phòng khám hoặc bệnh viện",
+    "facilityChange": "Thay đổi",
+    "facilitySuggestions": "Phòng khám và bệnh viện trên Find a Doc",
+    "facilitySuggestionsCount": "{n} phòng khám hoặc bệnh viện phù hợp",
+    "facilityNoMatch": "Chưa có trên Find a Doc. Hãy dán liên kết Google Maps bên dưới.",
+    "facilityValidation": "Chọn phòng khám hoặc bệnh viện, hoặc thêm liên kết Google Maps",
+    "existingPlaceUse": "Thêm bác sĩ vào phòng khám này",
+    "previewFacility": "Phòng khám hoặc bệnh viện",
+    "facilityLoading": "Đang tải phòng khám và bệnh viện…",
+    "googleMapsNotListed": "Không có trong danh sách? Dán liên kết Google Maps",
+    "facilityLoadError": "Không thể tải danh sách phòng khám và bệnh viện. Bạn vẫn có thể dán liên kết Google Maps.",
+    "facilityRetry": "Thử lại"
   },
   "searchBar": {
     "allSpecialties": "Tất cả chuyên khoa",
@@ -632,7 +646,8 @@
     "successMessageApproved": "Đã duyệt nội dung gửi",
     "useExistingFacility": "Dùng cơ sở này",
     "linkedRecordsFailed": "Không thể tải cơ sở hoặc chuyên gia được liên kết. Nếu duyệt bây giờ, mục này sẽ được thêm như mới. Hãy thử lại.",
-    "retryLinkedRecords": "Thử lại"
+    "retryLinkedRecords": "Thử lại",
+    "linkedFacilityReplacesNew": "Bác sĩ sẽ được thêm vào cơ sở này. Không tạo cơ sở mới và thông tin cơ sở mới sẽ không được lưu."
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Không thể hoàn tất. Vui lòng thử lại.",
@@ -673,6 +688,9 @@
     "additionalInfoBothLanguages": "Hãy viết ghi chú cho khách bằng cả tiếng Anh và tiếng Nhật, hoặc để trống cả hai.",
     "alreadyArchived": "Hồ sơ này đã được lưu trữ. Tải lại trang để xem.",
     "notArchived": "Hồ sơ này chưa được lưu trữ. Tải lại trang để xem.",
+    "submissionFacilityRequired": "Chọn một phòng khám hoặc bệnh viện của chúng tôi, hoặc thêm liên kết Google Maps.",
+    "submissionMapsUrlInvalid": "Dán liên kết Google Maps của phòng khám hoặc bệnh viện, hoặc chọn một cơ sở của chúng tôi.",
+    "submissionFacilityLocked": "Bác sĩ của bài gửi này đã được tạo tại cơ sở của mình nên không thể đổi cơ sở tại đây. Hãy chỉnh sửa bác sĩ thay vào đó.",
     "alreadyHidden": "Cơ sở này đã bị ẩn. Hãy tải lại trang để xem.",
     "notHidden": "Cơ sở này không bị ẩn. Hãy tải lại trang để xem.",
     "facilityHidden": "Cơ sở này đang bị ẩn. Hãy hiện lại trước khi lưu trữ."
@@ -892,7 +910,6 @@
     "browseAreaHeading": "Tìm theo khu vực",
     "browseAreaLead": "Nơi có nhiều cơ sở nhất hiện nay.",
     "browseAreaAll": "Xem tất cả khu vực",
-    "popularHeading": "Tìm kiếm phổ biến",
     "howHeading": "Cách hoạt động",
     "howStep1Title": "Cho chúng tôi biết bạn cần gì",
     "howStep1Body": "Chọn loại hình chăm sóc, ngôn ngữ hoặc khu vực. Chỉ cần một trong số đó là đủ để bắt đầu.",
@@ -909,6 +926,7 @@
     "contributeBody": "Bất kỳ ai cũng có thể đề xuất một phòng khám hoặc bác sĩ. Người kiểm duyệt của chúng tôi xem xét mọi đề xuất trước khi đăng.",
     "contributeCta": "Thêm bác sĩ",
     "searchSubspecialtyLabel": "Chuyên khoa sâu",
+    "popularHeading": "Tìm kiếm phổ biến",
     "moreOptions": "Tùy chọn khác"
   },
   "search": {
@@ -937,7 +955,6 @@
     "mapUnavailable": "Không tải được bản đồ.",
     "mapUnavailableHint": "Các kết quả còn lại không bị ảnh hưởng.",
     "notOnMap": "Tất cả kết quả đều có trên bản đồ | 1 kết quả chưa có trên bản đồ | {n} kết quả chưa có trên bản đồ",
-    "onlineNotOnMap": "Tất cả kết quả đều có trên bản đồ | 1 kết quả chỉ trực tuyến không có trên bản đồ | {n} kết quả chỉ trực tuyến không có trên bản đồ",
     "nearMe": "Gần tôi",
     "nearMeLocating": "Đang tìm vị trí của bạn… Vị trí chỉ ở trên thiết bị này.",
     "nearMeSorted": "Gần nhất trước, theo đường chim bay. Vị trí của bạn chỉ ở trên thiết bị này.",
@@ -948,6 +965,7 @@
     "youAreHere": "Bạn ở đây",
     "payment": "Thanh toán",
     "clinicLanguagesCaveat": "Đây là các ngôn ngữ phòng khám cho biết có thể hỗ trợ. Không phải bác sĩ nào cũng nói được, vì vậy hãy hỏi khi liên hệ phòng khám.",
+    "onlineNotOnMap": "Tất cả kết quả đều có trên bản đồ | 1 kết quả chỉ trực tuyến không có trên bản đồ | {n} kết quả chỉ trực tuyến không có trên bản đồ",
     "moreFilters": "Bộ lọc khác",
     "showResults": "Không có kết quả | Xem 1 kết quả | Xem {n} kết quả",
     "moreFiltersDoctor": "Bác sĩ",
@@ -1433,9 +1451,9 @@
     "tabs": {
       "requests": "Yêu cầu",
       "calendar": "Lịch",
-      "export": "Xuất",
       "settings": "Cài đặt",
-      "team": "Nhân viên"
+      "team": "Nhân viên",
+      "export": "Xuất"
     },
     "roles": {
       "owner": "Chủ sở hữu",
@@ -1549,6 +1567,22 @@
     },
     "requestedCount": "Yêu cầu đang chờ: {count}",
     "export": {
+      "button": "Tải xuống",
+      "working": "Đang chuẩn bị tệp…",
+      "failed": "Không thể tạo tệp. Hãy thử lại.",
+      "done": "Không có lịch hẹn phù hợp, tệp chỉ có tiêu đề. | Đã tải xuống 1 lịch hẹn. | Đã tải xuống {n} lịch hẹn.",
+      "truncated": "Đã tải xuống {n} lịch hẹn mới nhất. Hãy chọn khoảng ngày ngắn hơn để lấy phần còn lại.",
+      "columns": {
+        "status": "Trạng thái",
+        "requestId": "Mã yêu cầu",
+        "requestedAt": "Thời điểm yêu cầu",
+        "startsAt": "Bắt đầu hẹn",
+        "endsAt": "Kết thúc hẹn",
+        "durationMinutes": "Thời lượng (phút)",
+        "doctor": "Bác sĩ",
+        "languages": "Ngôn ngữ yêu cầu",
+        "documentProvided": "Đã nộp tài liệu"
+      },
       "heading": "Xuất lịch hẹn",
       "intro": "Tải xuống các yêu cầu đặt lịch của phòng khám này để lưu hồ sơ của bạn. Find a Doc tạo tệp khi bạn nhấn Tải xuống và không giữ bản sao. Tài liệu đã tải lên không bao giờ được đưa vào.",
       "format": "Loại tệp",
@@ -1572,23 +1606,7 @@
       },
       "medicalWarning": "Những câu trả lời này là thông tin sức khỏe. Chỉ đưa vào khi cần, và lưu tệp ở nơi chỉ phòng khám của bạn mở được.",
       "noColumns": "Hãy chọn ít nhất một cột.",
-      "button": "Tải xuống",
-      "working": "Đang chuẩn bị tệp…",
-      "failed": "Không thể tạo tệp. Hãy thử lại.",
       "tooLarge": "Tệp quá lớn để tải xuống một lần. Hãy chọn khoảng ngày ngắn hơn hoặc ít cột hơn.",
-      "done": "Không có lịch hẹn phù hợp, tệp chỉ có tiêu đề. | Đã tải xuống 1 lịch hẹn. | Đã tải xuống {n} lịch hẹn.",
-      "truncated": "Đã tải xuống {n} lịch hẹn mới nhất. Hãy chọn khoảng ngày ngắn hơn để lấy phần còn lại.",
-      "columns": {
-        "requestId": "Mã yêu cầu",
-        "status": "Trạng thái",
-        "requestedAt": "Thời điểm yêu cầu",
-        "startsAt": "Bắt đầu hẹn",
-        "endsAt": "Kết thúc hẹn",
-        "durationMinutes": "Thời lượng (phút)",
-        "doctor": "Bác sĩ",
-        "languages": "Ngôn ngữ yêu cầu",
-        "documentProvided": "Đã nộp tài liệu"
-      },
       "values": {
         "yes": "Có",
         "no": "Không"
@@ -1651,11 +1669,6 @@
     "title": "Giờ làm việc",
     "closed": "Nghỉ",
     "disclaimer": "Giờ Nhật Bản. Giờ làm việc có thể thay đổi, vì vậy hãy hỏi phòng khám trước khi đến.",
-    "today": "Hôm nay: {times}",
-    "todayHoliday": "Hôm nay (ngày lễ): {times}",
-    "closedToday": "Hôm nay nghỉ",
-    "closedTodayHoliday": "Hôm nay nghỉ (ngày lễ)",
-    "todayMarker": "Hôm nay",
     "days": {
       "monday": "Thứ Hai",
       "tuesday": "Thứ Ba",
@@ -1665,7 +1678,12 @@
       "saturday": "Thứ Bảy",
       "sunday": "Chủ Nhật",
       "publicHoliday": "Ngày lễ"
-    }
+    },
+    "today": "Hôm nay: {times}",
+    "todayHoliday": "Hôm nay (ngày lễ): {times}",
+    "closedToday": "Hôm nay nghỉ",
+    "closedTodayHoliday": "Hôm nay nghỉ (ngày lễ)",
+    "todayMarker": "Hôm nay"
   },
   "facilityAdditionalInfo": {
     "title": "Cần biết"

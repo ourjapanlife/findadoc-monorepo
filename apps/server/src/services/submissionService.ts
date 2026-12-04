@@ -115,8 +115,31 @@ function resolveSubmissionStatusFilter(
     return resolved
 }
 
+/**
+ * The facility a listing keeps after a professionals save. On an open listing the professional's
+ * first linked facility is the one approval uses: the moderator can keep the submitter's pick,
+ * choose another, or unlink it. Once approval has decided (status APPROVED, or a professional
+ * created as hps_id) the facility is fixed, and a different one is refused instead of being
+ * stored where approval would not apply it to the professional.
+ */
+function listingFacilityAfterUpdate(
+    current: Pick<Selectable<SubmissionsTable>, 'status' | 'hps_id' | 'facilities_id'>,
+    healthcareProfessionals: gqlTypes.CreateHealthcareProfessionalInput[] | null | undefined
+): string | null {
+    const requested = healthcareProfessionals?.[0]?.facilityIds?.[0] ?? null
+    const decided = current.status === SUBMISSION_STATUS.APPROVED || current.hps_id !== null
+    if (!decided) {
+        return requested
+    }
+    // UUID_REGEX accepts uppercase hex, and Postgres returns uuids in lowercase.
+    if (requested?.toLowerCase() !== current.facilities_id?.toLowerCase()) {
+        refuseUpdate('healthcareProfessionals[0].facilityIds', ErrorCode.SUBMISSION_FACILITY_LOCKED, 409)
+    }
+    return current.facilities_id
+}
+
 function buildSubmissionUpdatePatch(
-    current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date'>,
+    current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date' | 'kind' | 'hps_id' | 'facilities_id'>,
     fieldsToUpdate: Partial<gqlTypes.UpdateSubmissionInput>
 ): Record<string, unknown> {
     const nextStatus = resolveSubmissionStatusFilter(fieldsToUpdate, () => {
@@ -146,6 +169,9 @@ function buildSubmissionUpdatePatch(
 
     if (fieldsToUpdate.healthcareProfessionals !== undefined) {
         patch.healthcare_professionals_partial = asJsonb(fieldsToUpdate.healthcareProfessionals ?? [])
+        if (current.kind === SUBMISSION_KIND.LISTING) {
+            patch.facilities_id = listingFacilityAfterUpdate(current, fieldsToUpdate.healthcareProfessionals)
+        }
     }
 
     if (fieldsToUpdate.facility !== undefined) {
@@ -570,6 +596,26 @@ export async function countSubmissions(
     }
 }
 
+/**
+ * True when the facility exists and is not archived. Locks the row for the rest of the transaction.
+ * `allowHidden` is for moderators: a hidden facility is left out of the public directory, so a
+ * visitor's submission cannot name one, but approval may still link a doctor to it.
+ */
+async function isActiveFacility(
+    transaction: Transaction<Database>,
+    facilityId: string,
+    options: { allowHidden: boolean }
+): Promise<boolean> {
+    const facility = await transaction.selectFrom('facilities')
+        .select(['id', 'archived_at', 'hidden_at'])
+        .where('id', '=', facilityId)
+        .forShare()
+        .executeTakeFirst()
+
+    return facility !== undefined && facility.archived_at === null
+        && (options.allowHidden || facility.hidden_at === null)
+}
+
 export const createSubmission = async (
     submissionInput: gqlTypes.CreateSubmissionInput,
     updatedBy: string
@@ -589,8 +635,14 @@ export const createSubmission = async (
         }
 
         const mapsUrl = await canonicalMapsFields(submissionInput.googleMapsUrl)
+        const facilityId = submissionInput.facilityId ?? null
 
         const gqlSubmission = await db.transaction().execute(async transaction => {
+            // A picked facility must still be in the directory. FOR SHARE keeps it from being archived meanwhile.
+            if (facilityId !== null && !await isActiveFacility(transaction, facilityId, { allowHidden: false })) {
+                return null
+            }
+
             // Insert submission
             const createdDate = new Date().toISOString()
             const insertedSubmission = await transaction
@@ -603,7 +655,7 @@ export const createSubmission = async (
                     facility_partial: null,
                     healthcare_professionals_partial: null,
                     hps_id: null,
-                    facilities_id: null,
+                    facilities_id: facilityId,
                     notes: submissionInput.notes ?? null,
                     created_date: createdDate,
                     updated_date: createdDate,
@@ -624,6 +676,14 @@ export const createSubmission = async (
 
             return plainGqlSubmission
         })
+
+        if (gqlSubmission === null) {
+            return {
+                data: {} as gqlTypes.Submission,
+                hasErrors: true,
+                errors: [{ field: 'facilityId', errorCode: ErrorCode.NOT_FOUND, httpStatus: 404 }]
+            }
+        }
 
         logger.info(`DB-CREATE: submission ${gqlSubmission.id} created`)
         // Awaited so Lambda does not freeze before the post. It never throws and times out after 3 s.
@@ -695,12 +755,17 @@ export const updateSubmission = async (
                 ...await correctionUpdatePatch(currentSubmission, fields)
             }
 
-            // Compare-and-set on the status read above, so two moderators cannot both decide.
+            // Compare-and-set on the status and hps_id read above, so two moderators cannot both
+            // decide, and an approve-and-reopen in between (which sets hps_id) refuses a stale save
+            // instead of letting it move the facility away from the professional approval created.
             const updatedSubmission = await transaction
                 .updateTable('submissions')
                 .set(patch)
                 .where('id', '=', submissionId)
                 .where('status', '=', currentSubmission.status)
+                .where(eb => currentSubmission.hps_id === null
+                    ? eb('hps_id', 'is', null)
+                    : eb('hps_id', '=', currentSubmission.hps_id))
                 .returningAll()
                 .executeTakeFirst()
 
@@ -922,6 +987,15 @@ export const approveSubmission = async (
             }
 
             let finalFacilityId = currentSubmission.facilities_id
+
+            // The directory facility the submitter or moderator picked must still be active.
+            if (finalFacilityId && !await isActiveFacility(transaction, finalFacilityId, { allowHidden: true })) {
+                throw new SubmissionApprovalValidationError([{
+                    field: 'facilityId',
+                    errorCode: ErrorCode.NOT_FOUND,
+                    httpStatus: 404
+                }])
+            }
 
             // Create facility if needed
             if (!finalFacilityId) {

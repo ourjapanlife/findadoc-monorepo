@@ -1,4 +1,5 @@
 import * as gqlTypes from '@findadoc/graphql'
+import { validateGoogleMapsUrlInput } from '@findadoc/utils'
 import { ErrorCode, Result } from '../result.js'
 import { hasScriptTags, isInvalidName } from '../../utils/stringUtils.js'
 import { UUID_REGEX, validateContactInput, validateGooglePlaceId, validatePaymentOptions } from './validateFacility.js'
@@ -359,6 +360,41 @@ export function validateOpenCorrectionCountIds(facilityIds: readonly string[]): 
     return { data: undefined, hasErrors: false, errors: [] }
 }
 
+/** The most facilities one submitted professional may be linked to. */
+const SUBMISSION_FACILITY_IDS_MAX = 100
+
+/**
+ * A new doctor submission names its facility with one of ours, a Maps link, or both.
+ * The Maps link is optional once a directory facility is picked.
+ */
+function validateSubmissionFacilityChoice(
+    input: gqlTypes.CreateSubmissionInput,
+    results: Result<unknown>
+): void {
+    const facilityId = input.facilityId
+
+    if (facilityId !== undefined && facilityId !== null && !UUID_REGEX.test(facilityId)) {
+        results.hasErrors = true
+        results.errors?.push({ field: 'facilityId', errorCode: ErrorCode.INVALID_ID, httpStatus: 400 })
+    }
+
+    const mapsUrl = input.googleMapsUrl?.trim()
+    if (!facilityId && !mapsUrl) {
+        results.hasErrors = true
+        results.errors?.push({ field: 'facility', errorCode: ErrorCode.SUBMISSION_FACILITY_REQUIRED, httpStatus: 400 })
+    }
+
+    // The same Maps check the public form runs, so any link it takes is still accepted.
+    if (mapsUrl && !validateGoogleMapsUrlInput(mapsUrl)) {
+        results.hasErrors = true
+        results.errors?.push({
+            field: 'googleMapsUrl',
+            errorCode: ErrorCode.SUBMISSION_MAPS_URL_INVALID,
+            httpStatus: 400
+        })
+    }
+}
+
 export function validateCreateSubmissionInputs(input:gqlTypes.CreateSubmissionInput): Result<unknown> {
     const validateSubmissionInputs: Result<unknown> = {
         data: undefined,
@@ -367,8 +403,12 @@ export function validateCreateSubmissionInputs(input:gqlTypes.CreateSubmissionIn
     }
 
     validateSubmissionName(input, validateSubmissionInputs)
-    validateSubmissionGoogleMapsUrl(input, validateSubmissionInputs)
+    // A directory facility makes the Maps link optional, so an explicit null is the same as leaving it out.
+    if (!(input.googleMapsUrl === null && input.facilityId)) {
+        validateSubmissionGoogleMapsUrl(input, validateSubmissionInputs)
+    }
     validateSubmissionSpokenLanguage(input, validateSubmissionInputs)
+    validateSubmissionFacilityChoice(input, validateSubmissionInputs)
 
     return validateSubmissionInputs
 }
@@ -470,6 +510,24 @@ export function validateUpdateSubmissionInput(
 
     if (input.healthcareProfessionals && input.healthcareProfessionals.length > 0) {
         input.healthcareProfessionals.forEach((hp, index) => {
+            // The first linked facility becomes the facility approval links the professional to.
+            if ((hp.facilityIds?.length ?? 0) > SUBMISSION_FACILITY_IDS_MAX) {
+                validationResults.hasErrors = true
+                validationResults.errors?.push({
+                    field: `healthcareProfessionals[${index}].facilityIds`,
+                    errorCode: ErrorCode.MAX_LIMIT,
+                    httpStatus: 400
+                })
+            }
+            if (hp.facilityIds?.some(id => !UUID_REGEX.test(id))) {
+                validationResults.hasErrors = true
+                validationResults.errors?.push({
+                    field: `healthcareProfessionals[${index}].facilityIds`,
+                    errorCode: ErrorCode.INVALID_ID,
+                    httpStatus: 400
+                })
+            }
+
             if (hp.names) {
                 const namesValidation: Result<unknown> = {
                     data: undefined,

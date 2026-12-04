@@ -1,6 +1,7 @@
 import { gql } from 'graphql-request'
 import { gqlClient, graphQLClientRequestWithRetry } from './graphql'
 import { facilitySelection } from './graphqlSelection'
+import type { Facility } from '@findadoc/graphql'
 
 export type ExistingFacilityMatch = {
     id: string
@@ -64,6 +65,22 @@ export async function fetchFacilityMatchingMapsUrl(url: string): Promise<Existin
     )
 
     return matchFromFacility(response.hasErrors ? null : response.data?.facilityMatchingMapsUrl)
+}
+
+/** The match shape for a facility the browser already holds, such as one from the /search directory. */
+export function existingFacilityFromDirectory(facility: Facility): ExistingFacilityMatch {
+    return {
+        id: facility.id,
+        nameEn: facility.nameEn,
+        nameJa: facility.nameJa,
+        prefectureEn: facility.contact?.address?.prefectureEn ?? '',
+        cityEn: facility.contact?.address?.cityEn ?? '',
+        googleMapsUrl: facility.contact?.googleMapsUrl ?? '',
+        mapLatitude: facility.mapLatitude ?? null,
+        mapLongitude: facility.mapLongitude ?? null,
+        googlePlaceId: facility.googlePlaceId ?? null,
+        online: facility.online === true
+    }
 }
 
 function matchFromFacility(

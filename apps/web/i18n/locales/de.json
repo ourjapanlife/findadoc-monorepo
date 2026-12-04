@@ -231,7 +231,21 @@
     "optional": "optional",
     "otherNotes": "Andere Anmerkungen",
     "submissionSuccessful": "Danke für Ihren Beitrag. Ihre Angaben zur Ärztin oder zum Arzt wurden gespeichert. Wir danken Ihnen für die Unterstützung.",
-    "existingPlacePossible": "Dieser Link könnte bereits einer Klinik in der Datenbank entsprechen:"
+    "existingPlacePossible": "Dieser Link könnte bereits einer Klinik in der Datenbank entsprechen:",
+    "facilityHeading": "Wo arbeitet diese Ärztin oder dieser Arzt?",
+    "facilityHint": "Suchen Sie in unseren Kliniken und Krankenhäusern. Ist sie nicht dabei, fügen Sie stattdessen ihren Google-Maps-Link ein.",
+    "facilityName": "Name der Klinik oder des Krankenhauses",
+    "facilityChange": "Ändern",
+    "facilitySuggestions": "Kliniken und Krankenhäuser bei Find a Doc",
+    "facilitySuggestionsCount": "{n} passende Kliniken oder Krankenhäuser",
+    "facilityNoMatch": "Noch nicht bei Find a Doc. Fügen Sie unten den Google-Maps-Link ein.",
+    "facilityValidation": "Wählen Sie eine Klinik oder ein Krankenhaus oder fügen Sie den Google-Maps-Link hinzu",
+    "existingPlaceUse": "Ärztin oder Arzt bei dieser Klinik hinzufügen",
+    "previewFacility": "Klinik oder Krankenhaus",
+    "facilityLoading": "Kliniken und Krankenhäuser werden geladen…",
+    "googleMapsNotListed": "Nicht dabei? Google-Maps-Link einfügen",
+    "facilityLoadError": "Kliniken und Krankenhäuser konnten nicht geladen werden. Sie können trotzdem einen Google-Maps-Link einfügen.",
+    "facilityRetry": "Erneut versuchen"
   },
   "searchBar": {
     "allSpecialties": "Alle Fachgebiete",
@@ -537,7 +551,8 @@
     "successMessageApproved": "Einreichung genehmigt",
     "useExistingFacility": "Diese Klinik verwenden",
     "linkedRecordsFailed": "Die verknüpfte Einrichtung oder Fachkraft konnte nicht geladen werden. Eine Freigabe würde sie jetzt neu anlegen. Versuchen Sie es erneut.",
-    "retryLinkedRecords": "Erneut versuchen"
+    "retryLinkedRecords": "Erneut versuchen",
+    "linkedFacilityReplacesNew": "Die Ärztin oder der Arzt wird dieser Einrichtung hinzugefügt. Es wird keine neue Einrichtung angelegt, und die Angaben zur neuen Einrichtung werden nicht gespeichert."
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "Name der Einrichtung unbekannt",
@@ -768,6 +783,9 @@
     "additionalInfoBothLanguages": "Schreiben Sie den Hinweis für Besucher auf Englisch und Japanisch, oder lassen Sie beide Felder leer.",
     "alreadyArchived": "Dieser Eintrag ist bereits archiviert. Lade die Seite neu, um ihn zu sehen.",
     "notArchived": "Dieser Eintrag ist nicht archiviert. Lade die Seite neu, um ihn zu sehen.",
+    "submissionFacilityRequired": "Wählen Sie eine unserer Kliniken oder Krankenhäuser oder fügen Sie den Google-Maps-Link hinzu.",
+    "submissionMapsUrlInvalid": "Fügen Sie einen Google-Maps-Link zur Klinik oder zum Krankenhaus ein oder wählen Sie eine unserer Einrichtungen.",
+    "submissionFacilityLocked": "Die Ärztin oder der Arzt dieser Einreichung wurde bereits bei der Einrichtung angelegt, daher kann die Einrichtung hier nicht geändert werden. Bearbeiten Sie stattdessen die Ärztin oder den Arzt.",
     "alreadyHidden": "Diese Einrichtung ist bereits ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
     "notHidden": "Diese Einrichtung ist nicht ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
     "facilityHidden": "Diese Einrichtung ist ausgeblendet. Blenden Sie sie ein, bevor Sie sie archivieren."
@@ -892,7 +910,6 @@
     "browseAreaHeading": "Nach Region suchen",
     "browseAreaLead": "Wo die meisten unserer Einträge derzeit liegen.",
     "browseAreaAll": "Alle Regionen ansehen",
-    "popularHeading": "Beliebte Suchen",
     "howHeading": "So funktioniert es",
     "howStep1Title": "Sagen Sie uns, was Sie brauchen",
     "howStep1Body": "Wählen Sie eine Versorgungsart, eine Sprache oder eine Region. Eines davon genügt zum Start.",
@@ -909,6 +926,7 @@
     "contributeBody": "Jede und jeder kann eine Klinik oder eine Ärztin bzw. einen Arzt vorschlagen. Unsere Moderatorinnen und Moderatoren prüfen jede Einreichung vor der Veröffentlichung.",
     "contributeCta": "Arzt hinzufügen",
     "searchSubspecialtyLabel": "Fachgebiet",
+    "popularHeading": "Beliebte Suchen",
     "moreOptions": "Weitere Optionen"
   },
   "search": {
@@ -937,7 +955,6 @@
     "mapUnavailable": "Die Karte konnte nicht geladen werden.",
     "mapUnavailableHint": "Die übrigen Ergebnisse sind davon nicht betroffen.",
     "notOnMap": "Alle Ergebnisse sind auf der Karte | 1 Ergebnis ist noch nicht auf der Karte | {n} Ergebnisse sind noch nicht auf der Karte",
-    "onlineNotOnMap": "Alle Ergebnisse sind auf der Karte | 1 reines Online-Ergebnis ist nicht auf der Karte | {n} reine Online-Ergebnisse sind nicht auf der Karte",
     "nearMe": "In meiner Nähe",
     "nearMeLocating": "Ihr Standort wird ermittelt… Er bleibt auf diesem Gerät.",
     "nearMeSorted": "Nächste zuerst, nach Luftlinie. Ihr Standort bleibt auf diesem Gerät.",
@@ -948,6 +965,7 @@
     "youAreHere": "Ihr Standort",
     "payment": "Zahlung",
     "clinicLanguagesCaveat": "Diese Sprachen unterstützt die Klinik nach eigenen Angaben. Nicht jede Ärztin und jeder Arzt spricht sie. Fragen Sie nach, wenn Sie die Klinik kontaktieren.",
+    "onlineNotOnMap": "Alle Ergebnisse sind auf der Karte | 1 reines Online-Ergebnis ist nicht auf der Karte | {n} reine Online-Ergebnisse sind nicht auf der Karte",
     "moreFilters": "Weitere Filter",
     "showResults": "Keine Ergebnisse | 1 Ergebnis anzeigen | {n} Ergebnisse anzeigen",
     "moreFiltersDoctor": "Ärztin oder Arzt",
@@ -1433,9 +1451,9 @@
     "tabs": {
       "requests": "Anfragen",
       "calendar": "Kalender",
-      "export": "Exportieren",
       "settings": "Einstellungen",
-      "team": "Team"
+      "team": "Team",
+      "export": "Exportieren"
     },
     "roles": {
       "owner": "Inhaber/in",
@@ -1549,6 +1567,22 @@
     },
     "requestedCount": "Offene Anfragen: {count}",
     "export": {
+      "button": "Herunterladen",
+      "working": "Datei wird vorbereitet…",
+      "failed": "Die Datei konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
+      "done": "Keine passenden Buchungen, die Datei enthält nur die Überschriften. | 1 Buchung heruntergeladen. | {n} Buchungen heruntergeladen.",
+      "truncated": "Die neuesten {n} Buchungen wurden heruntergeladen. Wählen Sie einen kürzeren Zeitraum für die übrigen.",
+      "columns": {
+        "status": "Status",
+        "requestId": "Anfrage-ID",
+        "requestedAt": "Angefragt am",
+        "startsAt": "Terminbeginn",
+        "endsAt": "Terminende",
+        "durationMinutes": "Dauer (Minuten)",
+        "doctor": "Ärztin oder Arzt",
+        "languages": "Gewünschte Sprachen",
+        "documentProvided": "Dokument eingereicht"
+      },
       "heading": "Buchungen exportieren",
       "intro": "Laden Sie die Buchungsanfragen dieser Klinik für Ihre eigenen Unterlagen herunter. Find a Doc erstellt die Datei, wenn Sie auf „Herunterladen“ klicken, und behält keine Kopie. Hochgeladene Dokumente sind nie enthalten.",
       "format": "Dateityp",
@@ -1572,23 +1606,7 @@
       },
       "medicalWarning": "Diese Angaben sind Gesundheitsdaten. Nehmen Sie sie nur auf, wenn Sie sie brauchen, und speichern Sie die Datei dort, wo nur Ihre Klinik sie öffnen kann.",
       "noColumns": "Wählen Sie mindestens eine Spalte.",
-      "button": "Herunterladen",
-      "working": "Datei wird vorbereitet…",
-      "failed": "Die Datei konnte nicht erstellt werden. Bitte versuchen Sie es erneut.",
       "tooLarge": "Die Datei ist zu groß für einen Download. Wählen Sie einen kürzeren Zeitraum oder weniger Spalten.",
-      "done": "Keine passenden Buchungen, die Datei enthält nur die Überschriften. | 1 Buchung heruntergeladen. | {n} Buchungen heruntergeladen.",
-      "truncated": "Die neuesten {n} Buchungen wurden heruntergeladen. Wählen Sie einen kürzeren Zeitraum für die übrigen.",
-      "columns": {
-        "requestId": "Anfrage-ID",
-        "status": "Status",
-        "requestedAt": "Angefragt am",
-        "startsAt": "Terminbeginn",
-        "endsAt": "Terminende",
-        "durationMinutes": "Dauer (Minuten)",
-        "doctor": "Ärztin oder Arzt",
-        "languages": "Gewünschte Sprachen",
-        "documentProvided": "Dokument eingereicht"
-      },
       "values": {
         "yes": "Ja",
         "no": "Nein"
@@ -1651,11 +1669,6 @@
     "title": "Öffnungszeiten",
     "closed": "Geschlossen",
     "disclaimer": "Japanische Zeit. Die Zeiten können sich ändern. Fragen Sie vor dem Besuch bei der Klinik nach.",
-    "today": "Heute: {times}",
-    "todayHoliday": "Heute (Feiertag): {times}",
-    "closedToday": "Heute geschlossen",
-    "closedTodayHoliday": "Heute geschlossen (Feiertag)",
-    "todayMarker": "Heute",
     "days": {
       "monday": "Montag",
       "tuesday": "Dienstag",
@@ -1665,7 +1678,12 @@
       "saturday": "Samstag",
       "sunday": "Sonntag",
       "publicHoliday": "Feiertage"
-    }
+    },
+    "today": "Heute: {times}",
+    "todayHoliday": "Heute (Feiertag): {times}",
+    "closedToday": "Heute geschlossen",
+    "closedTodayHoliday": "Heute geschlossen (Feiertag)",
+    "todayMarker": "Heute"
   },
   "facilityAdditionalInfo": {
     "title": "Gut zu wissen"

@@ -16,6 +16,7 @@
         <textarea
             :id="textareaId"
             v-model="model"
+            v-auto-grow
             class="field field-textarea"
             :placeholder="placeholder"
             :readonly="!isEditing"
@@ -28,6 +29,7 @@
 import { useId } from 'vue'
 import { useI18n } from '#imports'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
+import { vAutoGrow } from '~/composables/useAutoGrowTextarea'
 
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()

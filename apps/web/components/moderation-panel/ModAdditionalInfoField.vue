@@ -13,6 +13,7 @@
             {{ t('modFacilitySection.additionalInfoEnLabel') }}
             <textarea
                 v-model="english"
+                v-auto-grow
                 lang="en"
                 class="field field-textarea"
                 data-testid="mod-facility-section-additional-info-en"
@@ -25,6 +26,7 @@
             {{ t('modFacilitySection.additionalInfoJaLabel') }}
             <textarea
                 v-model="japanese"
+                v-auto-grow
                 lang="ja"
                 class="field field-textarea"
                 data-testid="mod-facility-section-additional-info-ja"
@@ -49,6 +51,7 @@ import { computed } from 'vue'
 import { useI18n } from '#imports'
 import { ADDITIONAL_INFO_MAX_LENGTH } from '@findadoc/utils'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
+import { vAutoGrow } from '~/composables/useAutoGrowTextarea'
 
 /**
  * The facility's visitor note (#294). The moderator writes it in English and in Japanese:

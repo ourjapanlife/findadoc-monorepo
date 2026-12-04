@@ -231,7 +231,21 @@
     "optional": "opcional",
     "otherNotes": "Observações",
     "submissionSuccessful": "Obrigado por contribuir! Seu envio sobre o médico foi gravado com sucesso. Estamos gratos por seu apoio!",
-    "existingPlacePossible": "Este link pode corresponder a uma clínica que já está na base:"
+    "existingPlacePossible": "Este link pode corresponder a uma clínica que já está na base:",
+    "facilityHeading": "Onde este médico trabalha?",
+    "facilityHint": "Pesquise nossas clínicas e hospitais. Se não estiver na lista, cole o link do Google Maps.",
+    "facilityName": "Nome da clínica ou hospital",
+    "facilityChange": "Alterar",
+    "facilitySuggestions": "Clínicas e hospitais no Find a Doc",
+    "facilitySuggestionsCount": "{n} clínicas ou hospitais correspondentes",
+    "facilityNoMatch": "Ainda não está no Find a Doc. Cole o link do Google Maps abaixo.",
+    "facilityValidation": "Escolha uma clínica ou hospital, ou adicione o link do Google Maps",
+    "existingPlaceUse": "Adicionar o médico a esta clínica",
+    "previewFacility": "Clínica ou hospital",
+    "facilityLoading": "Carregando clínicas e hospitais…",
+    "googleMapsNotListed": "Não encontrou? Cole o link do Google Maps",
+    "facilityLoadError": "Não foi possível carregar nossas clínicas e hospitais. Você ainda pode colar um link do Google Maps.",
+    "facilityRetry": "Tentar novamente"
   },
   "searchBar": {
     "allSpecialties": "Todas as especialidades",
@@ -435,7 +449,8 @@
     "successMessageApproved": "Envio aprovado",
     "useExistingFacility": "Usar esta clínica",
     "linkedRecordsFailed": "Não foi possível carregar a instituição ou o profissional vinculado. Aprovar agora o adicionaria como novo. Tente novamente.",
-    "retryLinkedRecords": "Tentar novamente"
+    "retryLinkedRecords": "Tentar novamente",
+    "linkedFacilityReplacesNew": "O médico será adicionado a este estabelecimento. Nenhum novo estabelecimento é criado e os dados do novo estabelecimento não são salvos."
   },
   "login": {
     "checkingauth": "Verificando a autenticação…",
@@ -673,6 +688,9 @@
     "additionalInfoBothLanguages": "Escreva a nota para visitantes em inglês e em japonês, ou deixe as duas em branco.",
     "alreadyArchived": "Este registro já está arquivado. Recarregue a página para vê-lo.",
     "notArchived": "Este registro não está arquivado. Recarregue a página para vê-lo.",
+    "submissionFacilityRequired": "Escolha uma de nossas clínicas ou hospitais, ou adicione o link do Google Maps.",
+    "submissionMapsUrlInvalid": "Cole um link do Google Maps da clínica ou hospital, ou escolha um dos nossos.",
+    "submissionFacilityLocked": "O médico desta submissão já foi criado no estabelecimento, então o estabelecimento não pode ser alterado aqui. Edite o médico em vez disso.",
     "alreadyHidden": "Este estabelecimento já está oculto. Recarregue a página para ver.",
     "notHidden": "Este estabelecimento não está oculto. Recarregue a página para ver.",
     "facilityHidden": "Este estabelecimento está oculto. Mostre-o novamente antes de arquivá-lo."
@@ -892,7 +910,6 @@
     "browseAreaHeading": "Procurar por região",
     "browseAreaLead": "Onde estão hoje a maioria dos nossos registos.",
     "browseAreaAll": "Ver todas as regiões",
-    "popularHeading": "Buscas frequentes",
     "howHeading": "Como funciona",
     "howStep1Title": "Diga-nos do que precisa",
     "howStep1Body": "Escolha um tipo de cuidado, uma língua ou uma região. Qualquer um deles basta para começar.",
@@ -909,6 +926,7 @@
     "contributeBody": "Qualquer pessoa pode sugerir uma clínica ou um médico. Os nossos moderadores verificam cada submissão antes de ser publicada.",
     "contributeCta": "Adicionar um médico",
     "searchSubspecialtyLabel": "Subespecialidade",
+    "popularHeading": "Buscas frequentes",
     "moreOptions": "Mais opções"
   },
   "search": {
@@ -937,7 +955,6 @@
     "mapUnavailable": "Não foi possível carregar o mapa.",
     "mapUnavailableHint": "Os demais resultados não foram afetados.",
     "notOnMap": "Todos os resultados estão no mapa | 1 resultado ainda não está no mapa | {n} resultados ainda não estão no mapa",
-    "onlineNotOnMap": "Todos os resultados estão no mapa | 1 resultado apenas online não aparece no mapa | {n} resultados apenas online não aparecem no mapa",
     "nearMe": "Perto de mim",
     "nearMeLocating": "Buscando sua localização… Ela fica neste aparelho.",
     "nearMeSorted": "Mais próximos primeiro, em linha reta. Sua localização fica neste aparelho.",
@@ -948,6 +965,7 @@
     "youAreHere": "Você está aqui",
     "payment": "Pagamento",
     "clinicLanguagesCaveat": "Estes são os idiomas que a clínica diz atender. Nem todo médico pode falá-los, então pergunte ao entrar em contato com a clínica.",
+    "onlineNotOnMap": "Todos os resultados estão no mapa | 1 resultado apenas online não aparece no mapa | {n} resultados apenas online não aparecem no mapa",
     "moreFilters": "Mais filtros",
     "showResults": "Nenhum resultado | Ver 1 resultado | Ver {n} resultados",
     "moreFiltersDoctor": "O médico",
@@ -1433,9 +1451,9 @@
     "tabs": {
       "requests": "Pedidos",
       "calendar": "Calendário",
-      "export": "Exportar",
       "settings": "Configurações",
-      "team": "Equipe"
+      "team": "Equipe",
+      "export": "Exportar"
     },
     "roles": {
       "owner": "Proprietário",
@@ -1549,6 +1567,22 @@
     },
     "requestedCount": "Pedidos pendentes: {count}",
     "export": {
+      "button": "Baixar",
+      "working": "Preparando o arquivo…",
+      "failed": "Não foi possível criar o arquivo. Tente novamente.",
+      "done": "Nenhum agendamento encontrado; o arquivo tem apenas os cabeçalhos. | 1 agendamento baixado. | {n} agendamentos baixados.",
+      "truncated": "Os {n} agendamentos mais recentes foram baixados. Escolha um período menor para obter os outros.",
+      "columns": {
+        "status": "Situação",
+        "requestId": "ID do pedido",
+        "requestedAt": "Pedido em",
+        "startsAt": "Início da consulta",
+        "endsAt": "Fim da consulta",
+        "durationMinutes": "Duração (minutos)",
+        "doctor": "Médico",
+        "languages": "Idiomas solicitados",
+        "documentProvided": "Documento enviado"
+      },
       "heading": "Exportar agendamentos",
       "intro": "Baixe os pedidos de agendamento desta clínica para seus próprios registros. O Find a Doc cria o arquivo quando você clica em Baixar e não guarda uma cópia. Documentos enviados nunca são incluídos.",
       "format": "Tipo de arquivo",
@@ -1572,23 +1606,7 @@
       },
       "medicalWarning": "Essas respostas são informações de saúde. Inclua-as somente quando precisar e guarde o arquivo onde apenas sua clínica possa abri-lo.",
       "noColumns": "Escolha pelo menos uma coluna.",
-      "button": "Baixar",
-      "working": "Preparando o arquivo…",
-      "failed": "Não foi possível criar o arquivo. Tente novamente.",
       "tooLarge": "O arquivo é grande demais para baixar de uma vez. Escolha um período menor ou menos colunas.",
-      "done": "Nenhum agendamento encontrado; o arquivo tem apenas os cabeçalhos. | 1 agendamento baixado. | {n} agendamentos baixados.",
-      "truncated": "Os {n} agendamentos mais recentes foram baixados. Escolha um período menor para obter os outros.",
-      "columns": {
-        "requestId": "ID do pedido",
-        "status": "Situação",
-        "requestedAt": "Pedido em",
-        "startsAt": "Início da consulta",
-        "endsAt": "Fim da consulta",
-        "durationMinutes": "Duração (minutos)",
-        "doctor": "Médico",
-        "languages": "Idiomas solicitados",
-        "documentProvided": "Documento enviado"
-      },
       "values": {
         "yes": "Sim",
         "no": "Não"
@@ -1651,11 +1669,6 @@
     "title": "Horário de funcionamento",
     "closed": "Fechado",
     "disclaimer": "Horário do Japão. Os horários podem mudar, então confirme com a clínica antes de ir.",
-    "today": "Hoje: {times}",
-    "todayHoliday": "Hoje (feriado): {times}",
-    "closedToday": "Fechado hoje",
-    "closedTodayHoliday": "Fechado hoje (feriado)",
-    "todayMarker": "Hoje",
     "days": {
       "monday": "Segunda-feira",
       "tuesday": "Terça-feira",
@@ -1665,7 +1678,12 @@
       "saturday": "Sábado",
       "sunday": "Domingo",
       "publicHoliday": "Feriados"
-    }
+    },
+    "today": "Hoje: {times}",
+    "todayHoliday": "Hoje (feriado): {times}",
+    "closedToday": "Fechado hoje",
+    "closedTodayHoliday": "Fechado hoje (feriado)",
+    "todayMarker": "Hoje"
   },
   "facilityAdditionalInfo": {
     "title": "Bom saber"

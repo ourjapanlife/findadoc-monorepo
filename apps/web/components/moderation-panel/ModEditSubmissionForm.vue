@@ -66,6 +66,13 @@
                         @search-input-change="handleFacilitySearchInputChange"
                     />
                     <ModTokenList :labels="linkedFacilityLabels" />
+                    <p
+                        v-if="currentFacilityRelations.length"
+                        class="mt-2 text-sm text-primary-text-muted"
+                        data-testid="mod-submission-linked-facility-note"
+                    >
+                        {{ t('modSubmissionForm.linkedFacilityReplacesNew') }}
+                    </p>
                 </div>
                 <div
                     v-show="!currentFacilityRelations.length"
@@ -123,6 +130,11 @@ import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
 import { useAppToast } from '~/composables/useAppToast'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
+import {
+    hiddenFacilityNamesToKeep,
+    initialSubmissionFacilityIds,
+    submissionNewFacilityNames
+} from '~/utils/moderationSubmissionFacility'
 import type { Submission,
     MutationUpdateSubmissionArgs,
     Facility,
@@ -457,7 +469,11 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
     healthcareProfessionalSections.names
         = hp?.names ?? namesFromSubmittedName(submittedHealthcareProfessionalName)
 
-    healthcareProfessionalSections.facilityIds = [...(hp?.facilityIds ?? [])]
+    healthcareProfessionalSections.facilityIds
+        = initialSubmissionFacilityIds(
+            submissionData,
+            isEditSubmissionFormInitialized.value ? healthcareProfessionalSections.facilityIds : null
+        )
     // A searched clinic may sit outside the preloaded page. Keep the object already picked.
     currentFacilityRelations.value = mapIdsToEntities(
         healthcareProfessionalSections.facilityIds,
@@ -513,8 +529,7 @@ async function saveSubmissionDraft(
     }
 
     const facilitySubmissionUpdate = {
-        nameEn: facilitiesStore.facilitySectionFields.nameEn,
-        nameJa: facilitiesStore.facilitySectionFields.nameJa,
+        ...submissionNewFacilityNames(facilitiesStore.facilitySectionFields, currentFacilityRelations.value.length > 0),
         contact: {
             email: facilitiesStore.facilitySectionFields.email,
             phone: facilitiesStore.facilitySectionFields.phone,
@@ -584,8 +599,13 @@ async function saveSubmissionDraft(
     }
 
     const selectedCityId = facilitiesStore.facilitySectionFields.cityId
+    const keptNames = hiddenFacilityNamesToKeep(facilitiesStore.facilitySectionFields, currentFacilityRelations.value.length > 0)
     initializeSubmissionFormValues(updatedSubmission)
     facilitiesStore.facilitySectionFields.cityId = selectedCityId
+    if (keptNames) {
+        facilitiesStore.facilitySectionFields.nameEn = keptNames.nameEn
+        facilitiesStore.facilitySectionFields.nameJa = keptNames.nameJa
+    }
     makeNonDirty()
 
     if (options.showSuccessToast ?? true) {

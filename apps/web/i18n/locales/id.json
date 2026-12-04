@@ -92,7 +92,6 @@
     "browseAreaHeading": "Telusuri berdasarkan wilayah",
     "browseAreaLead": "Wilayah dengan daftar terbanyak saat ini.",
     "browseAreaAll": "Lihat semua wilayah",
-    "popularHeading": "Pencarian populer",
     "howHeading": "Cara kerjanya",
     "howStep1Title": "Beri tahu kami apa yang Anda butuhkan",
     "howStep1Body": "Pilih jenis perawatan, bahasa, atau wilayah. Satu pilihan saja sudah cukup untuk mulai.",
@@ -109,6 +108,7 @@
     "contributeBody": "Siapa pun dapat mengusulkan klinik atau dokter. Moderator kami memeriksa setiap pengajuan sebelum ditayangkan.",
     "contributeCta": "Tambahkan dokter",
     "searchSubspecialtyLabel": "Subspesialis",
+    "popularHeading": "Pencarian populer",
     "moreOptions": "Opsi lainnya"
   },
   "common": {
@@ -187,6 +187,9 @@
     "additionalInfoBothLanguages": "Tulis catatan untuk pengunjung dalam bahasa Inggris dan Jepang, atau kosongkan keduanya.",
     "alreadyArchived": "Data ini sudah diarsipkan. Muat ulang halaman untuk melihatnya.",
     "notArchived": "Data ini tidak diarsipkan. Muat ulang halaman untuk melihatnya.",
+    "submissionFacilityRequired": "Pilih salah satu klinik atau rumah sakit kami, atau tambahkan tautan Google Maps-nya.",
+    "submissionMapsUrlInvalid": "Tempel tautan Google Maps ke klinik atau rumah sakit, atau pilih salah satu milik kami.",
+    "submissionFacilityLocked": "Dokter dalam kiriman ini sudah dibuat di fasilitasnya, jadi fasilitas tidak dapat diubah di sini. Ubah data dokternya saja.",
     "alreadyHidden": "Fasilitas ini sudah disembunyikan. Muat ulang halaman untuk melihatnya.",
     "notHidden": "Fasilitas ini tidak disembunyikan. Muat ulang halaman untuk melihatnya.",
     "facilityHidden": "Fasilitas ini disembunyikan. Tampilkan lagi sebelum Anda mengarsipkannya."
@@ -324,7 +327,21 @@
     "submissionSuccessful": "Terima kasih atas kontribusi Anda! Pengajuan Anda tentang dokter tersebut telah berhasil dicatat. Kami sangat menghargai dukungan Anda!",
     "submitButton": "Kirim",
     "optional": "opsional",
-    "otherNotes": "Catatan lain"
+    "otherNotes": "Catatan lain",
+    "facilityHeading": "Di mana dokter ini bekerja?",
+    "facilityHint": "Cari klinik dan rumah sakit kami. Jika tidak ada, tempelkan tautan Google Maps-nya.",
+    "facilityName": "Nama klinik atau rumah sakit",
+    "facilityChange": "Ubah",
+    "facilitySuggestions": "Klinik dan rumah sakit di Find a Doc",
+    "facilitySuggestionsCount": "{n} klinik atau rumah sakit yang cocok",
+    "facilityNoMatch": "Belum ada di Find a Doc. Tempelkan tautan Google Maps-nya di bawah.",
+    "facilityValidation": "Pilih klinik atau rumah sakit, atau tambahkan tautan Google Maps-nya",
+    "existingPlaceUse": "Tambahkan dokter di klinik ini",
+    "previewFacility": "Klinik atau rumah sakit",
+    "facilityLoading": "Memuat klinik dan rumah sakit…",
+    "googleMapsNotListed": "Tidak ada? Tempelkan tautan Google Maps-nya",
+    "facilityLoadError": "Tidak dapat memuat klinik dan rumah sakit kami. Anda tetap bisa menempelkan tautan Google Maps.",
+    "facilityRetry": "Coba lagi"
   },
   "searchBar": {
     "allSpecialties": "Semua Spesialisasi",
@@ -820,7 +837,8 @@
     "successMessageApproved": "Pengajuan berhasil disetujui",
     "submissionRejected": "Pengajuan ditolak",
     "linkedRecordsFailed": "Fasilitas atau tenaga kesehatan yang tertaut tidak dapat dimuat. Menyetujui sekarang akan menambahkannya sebagai data baru. Coba lagi.",
-    "retryLinkedRecords": "Coba lagi"
+    "retryLinkedRecords": "Coba lagi",
+    "linkedFacilityReplacesNew": "Dokter akan ditambahkan ke fasilitas ini. Fasilitas baru tidak dibuat, dan detail fasilitas baru tidak disimpan."
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Bahasa yang digunakan",
@@ -943,7 +961,6 @@
     "mapUnavailable": "Peta tidak dapat dimuat.",
     "mapUnavailableHint": "Hasil lainnya tidak terpengaruh.",
     "notOnMap": "Semua hasil ada di peta | 1 hasil belum ada di peta | {n} hasil belum ada di peta",
-    "onlineNotOnMap": "Semua hasil ada di peta | 1 hasil khusus daring tidak ada di peta | {n} hasil khusus daring tidak ada di peta",
     "nearMe": "Di dekat saya",
     "nearMeLocating": "Mencari lokasi Anda… Lokasi tetap di perangkat ini.",
     "nearMeSorted": "Terdekat lebih dulu, menurut jarak garis lurus. Lokasi Anda tetap di perangkat ini.",
@@ -954,6 +971,7 @@
     "youAreHere": "Lokasi Anda",
     "payment": "Pembayaran",
     "clinicLanguagesCaveat": "Ini adalah bahasa yang menurut klinik dapat dilayani. Belum tentu setiap dokter menguasainya, jadi tanyakan saat menghubungi klinik.",
+    "onlineNotOnMap": "Semua hasil ada di peta | 1 hasil khusus daring tidak ada di peta | {n} hasil khusus daring tidak ada di peta",
     "moreFilters": "Filter lainnya",
     "showResults": "Tidak ada hasil | Tampilkan 1 hasil | Tampilkan {n} hasil",
     "moreFiltersDoctor": "Dokter",
@@ -1433,9 +1451,9 @@
     "tabs": {
       "requests": "Permintaan",
       "calendar": "Kalender",
-      "export": "Ekspor",
       "settings": "Pengaturan",
-      "team": "Tim"
+      "team": "Tim",
+      "export": "Ekspor"
     },
     "roles": {
       "owner": "Pemilik",
@@ -1549,6 +1567,22 @@
     },
     "requestedCount": "Permintaan menunggu: {count}",
     "export": {
+      "button": "Unduh",
+      "working": "Menyiapkan berkas…",
+      "failed": "Berkas tidak dapat dibuat. Coba lagi.",
+      "done": "Tidak ada pemesanan yang cocok, jadi berkas hanya berisi judul kolom. | 1 pemesanan diunduh. | {n} pemesanan diunduh.",
+      "truncated": "{n} pemesanan terbaru telah diunduh. Pilih rentang tanggal yang lebih pendek untuk mendapatkan sisanya.",
+      "columns": {
+        "status": "Status pemesanan",
+        "requestId": "ID permintaan",
+        "requestedAt": "Diminta pada",
+        "startsAt": "Mulai janji temu",
+        "endsAt": "Selesai janji temu",
+        "durationMinutes": "Durasi (menit)",
+        "doctor": "Dokter",
+        "languages": "Bahasa yang diminta",
+        "documentProvided": "Dokumen diberikan"
+      },
       "heading": "Ekspor pemesanan",
       "intro": "Unduh permintaan janji temu klinik ini untuk catatan Anda sendiri. Find a Doc membuat berkas saat Anda menekan Unduh dan tidak menyimpan salinannya. Dokumen yang diunggah tidak pernah disertakan.",
       "format": "Jenis berkas",
@@ -1572,23 +1606,7 @@
       },
       "medicalWarning": "Jawaban ini adalah informasi kesehatan. Sertakan hanya jika diperlukan, dan simpan berkas di tempat yang hanya bisa dibuka oleh klinik Anda.",
       "noColumns": "Pilih setidaknya satu kolom.",
-      "button": "Unduh",
-      "working": "Menyiapkan berkas…",
-      "failed": "Berkas tidak dapat dibuat. Coba lagi.",
       "tooLarge": "Berkas terlalu besar untuk diunduh sekaligus. Pilih rentang tanggal yang lebih pendek atau lebih sedikit kolom.",
-      "done": "Tidak ada pemesanan yang cocok, jadi berkas hanya berisi judul kolom. | 1 pemesanan diunduh. | {n} pemesanan diunduh.",
-      "truncated": "{n} pemesanan terbaru telah diunduh. Pilih rentang tanggal yang lebih pendek untuk mendapatkan sisanya.",
-      "columns": {
-        "requestId": "ID permintaan",
-        "status": "Status pemesanan",
-        "requestedAt": "Diminta pada",
-        "startsAt": "Mulai janji temu",
-        "endsAt": "Selesai janji temu",
-        "durationMinutes": "Durasi (menit)",
-        "doctor": "Dokter",
-        "languages": "Bahasa yang diminta",
-        "documentProvided": "Dokumen diberikan"
-      },
       "values": {
         "yes": "Ya",
         "no": "Tidak"
@@ -1651,11 +1669,6 @@
     "title": "Jam buka",
     "closed": "Tutup",
     "disclaimer": "Waktu Jepang. Jam buka bisa berubah, jadi tanyakan ke klinik sebelum datang.",
-    "today": "Hari ini: {times}",
-    "todayHoliday": "Hari ini (hari libur nasional): {times}",
-    "closedToday": "Tutup hari ini",
-    "closedTodayHoliday": "Tutup hari ini (hari libur nasional)",
-    "todayMarker": "Hari ini",
     "days": {
       "monday": "Senin",
       "tuesday": "Selasa",
@@ -1665,7 +1678,12 @@
       "saturday": "Sabtu",
       "sunday": "Minggu",
       "publicHoliday": "Hari libur nasional"
-    }
+    },
+    "today": "Hari ini: {times}",
+    "todayHoliday": "Hari ini (hari libur nasional): {times}",
+    "closedToday": "Tutup hari ini",
+    "closedTodayHoliday": "Tutup hari ini (hari libur nasional)",
+    "todayMarker": "Hari ini"
   },
   "facilityAdditionalInfo": {
     "title": "Perlu diketahui"

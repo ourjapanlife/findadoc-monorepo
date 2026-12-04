@@ -22,14 +22,21 @@
         >
             <div
                 class="grid grid-cols-1 items-start gap-5"
-                :class="{ 'lg:grid-cols-2': mapsLinkIsValid }"
+                :class="{ 'lg:grid-cols-2': showPreview }"
             >
                 <div class="flex min-w-0 flex-col gap-5">
-                    <div>
+                    <SubmissionFacilityPicker
+                        v-model:selected="selectedFacility"
+                        :invalid="hasVisibleError('facility')"
+                        error-id="submit-facility-error"
+                    />
+                    <div v-if="!selectedFacility">
                         <label
                             for="submit-googlemaps"
                             class="field-label"
-                        >{{ t('submitPage.googleMaps') }}</label>
+                        >
+                            {{ t('submitPage.googleMapsNotListed') }}
+                        </label>
                         <input
                             id="submit-googlemaps"
                             v-model="location"
@@ -50,6 +57,15 @@
                             {{ t('submitPage.googleMapsValidation') }}
                         </p>
                     </div>
+                    <p
+                        v-if="hasVisibleError('facility')"
+                        id="submit-facility-error"
+                        role="alert"
+                        data-testid="submit-facility-error"
+                        class="field-error mt-0"
+                    >
+                        {{ t('submitPage.facilityValidation') }}
+                    </p>
 
                     <fieldset class="m-0 min-w-0 border-0 p-0">
                         <legend class="field-label">
@@ -204,7 +220,7 @@
                     </div>
                 </div>
                 <div
-                    v-if="mapsLinkIsValid"
+                    v-if="showPreview"
                     data-testid="submit-preview"
                     class="flex flex-col gap-3 self-start rounded-lg border border-accent-bg p-4 lg:sticky lg:top-6"
                 >
@@ -216,9 +232,18 @@
                         :facility="existingFacility"
                         test-id="submit-existing-place"
                         show-contact
-                    />
+                    >
+                        <button
+                            type="button"
+                            class="btn btn-secondary btn-sm w-fit"
+                            data-testid="submit-use-existing-place"
+                            @click="useExistingFacility"
+                        >
+                            {{ t('submitPage.existingPlaceUse') }}
+                        </button>
+                    </ExistingFacilityNotice>
                     <div
-                        v-if="placeLabel || placeAddress || mapsPlaceLoading"
+                        v-if="mapsLinkIsValid && (placeLabel || placeAddress || mapsPlaceLoading)"
                         data-testid="submit-place-card"
                         class="flex flex-col gap-1"
                     >
@@ -259,7 +284,18 @@
                         </p>
                     </div>
                     <dl class="grid gap-3 text-sm">
-                        <div>
+                        <div v-if="submittedFacilityLabel">
+                            <dt class="font-semibold text-primary-text">
+                                {{ t('submitPage.previewFacility') }}
+                            </dt>
+                            <dd
+                                data-testid="submit-preview-facility"
+                                class="text-primary-text-muted"
+                            >
+                                {{ submittedFacilityLabel }}
+                            </dd>
+                        </div>
+                        <div v-if="mapsLinkIsValid">
                             <dt class="font-semibold text-primary-text">
                                 {{ t('submitPage.previewLocation') }}
                             </dt>
@@ -305,7 +341,7 @@
                 data-testid="submit-submitbutton"
                 :aria-busy="isSubmitting"
                 class="btn btn-primary w-full"
-                :disabled="isSubmitting || Boolean(existingFacility)"
+                :disabled="isSubmitting || Boolean(existingFacility) || existingFacilityPending"
                 :aria-describedby="existingFacility ? 'submit-existing-place' : undefined"
             >
                 <ButtonSpinner v-if="isSubmitting" />
@@ -327,6 +363,7 @@ import { spokenLanguageSortKey, useLocaleStore } from '~/stores/localeStore'
 import { handleServerErrorMessaging } from '~/composables/handleServerErrorMessaging'
 import { isJapaneseLocale } from '~/utils/activeLocale'
 import { fetchFacilityMatchingMapsUrl, type ExistingFacilityMatch } from '~/utils/existingFacility'
+import SubmissionFacilityPicker from '~/components/submission/SubmissionFacilityPicker.vue'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { fetchMapsPlaceDetails } from '~/utils/mapsPlaceDetails'
 
@@ -338,6 +375,7 @@ const submissionStore = useSubmissionStore()
 const localeStore = useLocaleStore()
 
 const location = ref('')
+const selectedFacility = ref<ExistingFacilityMatch | null>(null)
 const firstName = ref('')
 const lastName = ref('')
 const extraLanguages = ref<Locale[]>([])
@@ -354,7 +392,17 @@ const languagesAvailableToAdd = computed(() =>
         .sort((left, right) => spokenLanguageSortKey(left).localeCompare(
             spokenLanguageSortKey(right), 'en', { sensitivity: 'base' }
         )))
-const mapsLinkIsValid = computed(() => validations.validateGoogleMapsUrlInput(location.value))
+const mapsLinkIsValid = computed(() =>
+    !selectedFacility.value && validations.validateGoogleMapsUrlInput(location.value))
+const submittedFacilityLabel = computed(() => {
+    const facility = selectedFacility.value
+    if (facility) {
+        return (isJapaneseLocale(locale.value) ? facility.nameJa : facility.nameEn) || facility.nameEn || facility.nameJa
+    }
+    // A Maps link's name shows on the place card from Places. It is not sent or stored (places-storage.md).
+    return ''
+})
+const showPreview = computed(() => mapsLinkIsValid.value || Boolean(submittedFacilityLabel.value))
 const mapsPlace = ref<validations.MapsPlacePreview | null>(null)
 const mapsPlaceLoading = ref(false)
 const PLACE_LOOKUP_LIMIT = 8
@@ -368,6 +416,8 @@ const placeAddress = computed(() => mapsPlace.value?.address ?? null)
 const placeCategory = computed(() => mapsPlace.value?.category ?? null)
 const existingFacility = ref<ExistingFacilityMatch | null>(null)
 let existingFacilityRequest = 0
+/** True while a Maps link waits for its existing-clinic check, so a listed clinic cannot be submitted as new. */
+const existingFacilityPending = ref(false)
 const submittedName = computed(() => [firstName.value, lastName.value].map(part => part.trim()).filter(Boolean).join(' '))
 const submittedLanguageLabels = computed(() =>
     [Locale.JaJp, ...extraLanguages.value].map(code => languageLabel(code)).join(', '))
@@ -391,6 +441,7 @@ function removeLanguage(code: Locale) {
 }
 
 const validationCheckedPreviously = {
+    facility: ref(false),
     googleMapsUrl: ref(false),
     lastName: ref(false),
     firstName: ref(false),
@@ -398,6 +449,7 @@ const validationCheckedPreviously = {
 }
 
 const isValidInput = {
+    facility: ref(true),
     googleMapsUrl: ref(true),
     lastName: ref(true),
     firstName: ref(true),
@@ -413,9 +465,20 @@ type ValidatedField = keyof typeof isValidInput
 const hasVisibleError = (field: ValidatedField) =>
     validationCheckedPreviously[field].value && !isValidInput[field].value
 
+/** Without a directory facility the Maps link is the facility, so a typed link must be a Maps link. */
+const mapsLinkIsAcceptable = () =>
+    Boolean(selectedFacility.value) || location.value.trim() === ''
+    || validations.validateGoogleMapsUrlInput(location.value)
+
+/** The doctor's facility: one of ours, or a Maps link when it is not listed. */
+const facilityIsNamed = () =>
+    Boolean(selectedFacility.value) || validations.validateGoogleMapsUrlInput(location.value)
+
 const validateFields = () => {
+    validationCheckedPreviously.facility.value = true
+    isValidInput.facility.value = facilityIsNamed()
     validationCheckedPreviously.googleMapsUrl.value = true
-    isValidInput.googleMapsUrl.value = validations.validateGoogleMapsUrlInput(location.value)
+    isValidInput.googleMapsUrl.value = mapsLinkIsAcceptable()
     validationCheckedPreviously.lastName.value = true
     isValidInput.lastName.value = validations.validateUserSubmittedLastName(lastName.value)
     validationCheckedPreviously.firstName.value = true
@@ -424,7 +487,8 @@ const validateFields = () => {
     isValidInput.spokenLanguages.value = validations.validateSubmittedSpokenLanguages(extraLanguages.value)
 
     if (
-        !isValidInput.googleMapsUrl.value
+        !isValidInput.facility.value
+        || !isValidInput.googleMapsUrl.value
         || !isValidInput.lastName.value
         || !isValidInput.firstName.value
         || !isValidInput.spokenLanguages.value
@@ -436,7 +500,8 @@ const validateFields = () => {
 }
 
 async function submitNewSubmission() {
-    if (isSubmitting.value || existingFacility.value) return
+    if (isSubmitting.value || existingFacilityPending.value
+      || (existingFacility.value && !selectedFacility.value)) return
 
     const isValid = validateFields()
     if (!isValid) {
@@ -446,9 +511,12 @@ async function submitNewSubmission() {
 
     const spokenLanguages = [Locale.JaJp, ...extraLanguages.value]
 
+    const facility = selectedFacility.value
+    const mapsUrl = facility ? '' : location.value.trim()
     const newSubmission: MutationCreateSubmissionArgs
         = { input: {
-            googleMapsUrl: location.value,
+            ...(mapsUrl ? { googleMapsUrl: mapsUrl } : {}),
+            ...(facility ? { facilityId: facility.id } : {}),
             healthcareProfessionalName: `${firstName.value} ${lastName.value}`,
             spokenLanguages: spokenLanguages,
             notes: otherNotes.value
@@ -475,6 +543,7 @@ async function submitNewSubmission() {
 function resetForm() {
     submissionStore.submissionCompleted = false
     location.value = ''
+    selectedFacility.value = null
     firstName.value = ''
     lastName.value = ''
     extraLanguages.value = []
@@ -488,7 +557,7 @@ const initialValidationCheck = async (inputValue: string, field: string) => {
         case 'googleMaps':
             validationCheckedPreviously.googleMapsUrl.value = true
             await nextTick()
-            isValidInput.googleMapsUrl.value = validations.validateGoogleMapsUrlInput(inputValue)
+            isValidInput.googleMapsUrl.value = mapsLinkIsAcceptable()
             break
         case 'lastName':
             validationCheckedPreviously.lastName.value = true
@@ -510,15 +579,35 @@ const initialValidationCheck = async (inputValue: string, field: string) => {
 
 watch(() => location.value, newValue => {
     if (validationCheckedPreviously.googleMapsUrl.value) {
-        isValidInput.googleMapsUrl.value = validations.validateGoogleMapsUrlInput(newValue)
+        isValidInput.googleMapsUrl.value = mapsLinkIsAcceptable()
     }
     scheduleMapsPlace(newValue)
 })
+watch([selectedFacility, location], () => {
+    if (validationCheckedPreviously.facility.value) {
+        isValidInput.facility.value = facilityIsNamed()
+    }
+})
+watch(selectedFacility, facility => {
+    // A picked facility replaces the Maps link, so a link that was typed is not sent or checked.
+    if (facility) {
+        location.value = ''
+        isValidInput.googleMapsUrl.value = true
+    }
+})
+
+/** The Maps link already matches one of our facilities, so the doctor is added there. */
+function useExistingFacility() {
+    const match = existingFacility.value
+    if (!match) return
+    selectedFacility.value = match
+}
 
 async function lookupExistingFacility(url: string | null) {
     const request = ++existingFacilityRequest
     if (!url || !validations.validateGoogleMapsUrlInput(url)) {
         existingFacility.value = null
+        existingFacilityPending.value = false
         return
     }
 
@@ -528,8 +617,11 @@ async function lookupExistingFacility(url: string | null) {
         existingFacility.value = match
     } catch (error) {
         if (request !== existingFacilityRequest) return
+        // A failed check must not block the form for good. The moderator still sees a match.
         console.error('Checking for an existing clinic failed', error)
         existingFacility.value = null
+    } finally {
+        if (request === existingFacilityRequest) existingFacilityPending.value = false
     }
 }
 
@@ -552,10 +644,19 @@ function scheduleMapsPlace(value: string) {
     const lookupKey = placeLookupKey(trimmed)
     if (lookupKey === lastLookupKey && mapsPlace.value) {
         mapsPlaceLoading.value = false
+        // Back to a link already read: a link typed in between cleared its match, so check it again.
+        if (!existingFacility.value) {
+            existingFacilityPending.value = true
+            void lookupExistingFacility(trimmed)
+        }
         return
     }
 
     mapsPlace.value = parsed
+    // A new link: the old link's match must not stay selectable while this one is checked.
+    existingFacilityRequest++
+    existingFacility.value = null
+    existingFacilityPending.value = true
     const canLookUp = Boolean(parsed.name || parsed.placeId || validations.isResolvableShortMapsUrl(trimmed))
       && mapsPlaceLookups < PLACE_LOOKUP_LIMIT
     mapsPlaceLoading.value = canLookUp

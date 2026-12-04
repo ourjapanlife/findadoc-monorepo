@@ -231,7 +231,21 @@
     "otherNotes": "Iba pang tala",
     "submissionSuccessful": "Maraming salamat sa iyong kontribusyon! Ang iyong na-isumiteng detalye tungkol sa doktor ay matagumpay na naitala. Kami ay lubos na nagpapasalamat sa iyong suporta!",
     "spokenLanguageValidation": "Pumili ng kahit isang wika bukod sa Japanese",
-    "existingPlacePossible": "Maaaring tumugma na ang link na ito sa isang klinika sa database:"
+    "existingPlacePossible": "Maaaring tumugma na ang link na ito sa isang klinika sa database:",
+    "facilityHeading": "Saan nagtatrabaho ang doktor na ito?",
+    "facilityHint": "Hanapin ang aming mga klinika at ospital. Kung wala sa listahan, i-paste na lang ang link nito sa Google Maps.",
+    "facilityName": "Pangalan ng klinika o ospital",
+    "facilityChange": "Palitan",
+    "facilitySuggestions": "Mga klinika at ospital sa Find a Doc",
+    "facilitySuggestionsCount": "{n} tugmang klinika o ospital",
+    "facilityNoMatch": "Wala pa sa Find a Doc. I-paste sa ibaba ang link nito sa Google Maps.",
+    "facilityValidation": "Pumili ng klinika o ospital, o idagdag ang link nito sa Google Maps",
+    "existingPlaceUse": "Idagdag ang doktor sa klinikang ito",
+    "previewFacility": "Klinika o ospital",
+    "facilityLoading": "Nilo-load ang mga klinika at ospital…",
+    "googleMapsNotListed": "Wala sa listahan? I-paste ang link sa Google Maps",
+    "facilityLoadError": "Hindi ma-load ang aming mga klinika at ospital. Maaari ka pa ring mag-paste ng link ng Google Maps.",
+    "facilityRetry": "Subukang muli"
   },
   "searchBar": {
     "allSpecialties": "Lahat ng Espesyalidad",
@@ -579,7 +593,8 @@
     "successMessageApproved": "Naaprubahan ang pagsusumite",
     "useExistingFacility": "Gamitin ang klinikang ito",
     "linkedRecordsFailed": "Hindi ma-load ang naka-link na pasilidad o propesyonal. Kapag inaprubahan ngayon, idaragdag ito bilang bago. Subukang muli.",
-    "retryLinkedRecords": "Subukang muli"
+    "retryLinkedRecords": "Subukang muli",
+    "linkedFacilityReplacesNew": "Idaragdag ang doktor sa pasilidad na ito. Walang bagong pasilidad na gagawin, at hindi ise-save ang mga detalye ng bagong pasilidad."
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Hindi ito natuloy. Pakisubukan muli.",
@@ -620,6 +635,9 @@
     "additionalInfoBothLanguages": "Isulat ang paalala para sa bisita sa Ingles at Hapon, o iwanang blangko ang dalawa.",
     "alreadyArchived": "Naka-archive na ang record na ito. I-reload ang pahina para makita ito.",
     "notArchived": "Hindi naka-archive ang record na ito. I-reload ang pahina para makita ito.",
+    "submissionFacilityRequired": "Pumili ng isa sa aming mga klinika o ospital, o idagdag ang link nito sa Google Maps.",
+    "submissionMapsUrlInvalid": "I-paste ang link ng Google Maps ng klinika o ospital, o pumili ng isa sa amin.",
+    "submissionFacilityLocked": "Nagawa na ang doktor ng submission na ito sa pasilidad nito, kaya hindi mapapalitan dito ang pasilidad. I-edit na lang ang doktor.",
     "alreadyHidden": "Nakatago na ang pasilidad na ito. I-reload ang page para makita ito.",
     "notHidden": "Hindi nakatago ang pasilidad na ito. I-reload ang page para makita ito.",
     "facilityHidden": "Nakatago ang pasilidad na ito. Ipakita muli ito bago mo i-archive."
@@ -892,7 +910,6 @@
     "browseAreaHeading": "Ayon sa lugar",
     "browseAreaLead": "Kung saan naroon ang karamihan ng aming listahan ngayon.",
     "browseAreaAll": "Tingnan lahat ng lugar",
-    "popularHeading": "Mga sikat na paghahanap",
     "howHeading": "Paano ito gumagana",
     "howStep1Title": "Sabihin sa amin ang kailangan mo",
     "howStep1Body": "Pumili ng uri ng pangangalaga, wika, o lugar. Sapat na ang isa sa mga ito para magsimula.",
@@ -909,6 +926,7 @@
     "contributeBody": "Sinuman ay maaaring magmungkahi ng klinika o doktor. Sinusuri ng aming mga moderator ang bawat isinumite bago ito mailathala.",
     "contributeCta": "Magdagdag ng doktor",
     "searchSubspecialtyLabel": "Subespesyalidad",
+    "popularHeading": "Mga sikat na paghahanap",
     "moreOptions": "Iba pang opsyon"
   },
   "search": {
@@ -937,7 +955,6 @@
     "mapUnavailable": "Hindi ma-load ang mapa.",
     "mapUnavailableHint": "Hindi apektado ang iba pang resulta.",
     "notOnMap": "Nasa mapa ang lahat ng resulta | 1 resulta ang wala pa sa mapa | {n} resulta ang wala pa sa mapa",
-    "onlineNotOnMap": "Nasa mapa ang lahat ng resulta | 1 online-only na resulta ang wala sa mapa | {n} online-only na resulta ang wala sa mapa",
     "nearMe": "Malapit sa akin",
     "nearMeLocating": "Hinahanap ang iyong lokasyon… Nananatili ito sa device na ito.",
     "nearMeSorted": "Pinakamalapit muna, ayon sa tuwid na layo. Nananatili sa device na ito ang iyong lokasyon.",
@@ -948,6 +965,7 @@
     "youAreHere": "Nandito ka",
     "payment": "Bayad",
     "clinicLanguagesCaveat": "Ito ang mga wikang sinasabi ng klinika na kaya nilang suportahan. Maaaring hindi lahat ng doktor ay nagsasalita nito, kaya magtanong kapag kinontak mo ang klinika.",
+    "onlineNotOnMap": "Nasa mapa ang lahat ng resulta | 1 online-only na resulta ang wala sa mapa | {n} online-only na resulta ang wala sa mapa",
     "moreFilters": "Iba pang filter",
     "showResults": "Walang resulta | Ipakita ang 1 resulta | Ipakita ang {n} resulta",
     "moreFiltersDoctor": "Ang doktor",
@@ -1433,9 +1451,9 @@
     "tabs": {
       "requests": "Mga kahilingan",
       "calendar": "Kalendaryo",
-      "export": "I-export",
       "settings": "Mga setting",
-      "team": "Koponan"
+      "team": "Koponan",
+      "export": "I-export"
     },
     "roles": {
       "owner": "May-ari",
@@ -1549,6 +1567,22 @@
     },
     "requestedCount": "Mga naghihintay na kahilingan: {count}",
     "export": {
+      "button": "I-download",
+      "working": "Inihahanda ang file…",
+      "failed": "Hindi magawa ang file. Subukang muli.",
+      "done": "Walang tugmang booking, kaya mga heading lang ang nasa file. | Na-download ang 1 booking. | Na-download ang {n} booking.",
+      "truncated": "Na-download ang {n} pinakabagong booking. Pumili ng mas maikling saklaw ng petsa para makuha ang iba.",
+      "columns": {
+        "status": "Katayuan",
+        "requestId": "ID ng kahilingan",
+        "requestedAt": "Petsa ng kahilingan",
+        "startsAt": "Simula ng appointment",
+        "endsAt": "Katapusan ng appointment",
+        "durationMinutes": "Haba (minuto)",
+        "doctor": "Doktor",
+        "languages": "Mga hiniling na wika",
+        "documentProvided": "May ibinigay na dokumento"
+      },
       "heading": "I-export ang mga booking",
       "intro": "I-download ang mga booking request ng klinikang ito para sa sarili ninyong rekord. Ginagawa ng Find a Doc ang file kapag pinindot ninyo ang I-download, at hindi ito nagtatago ng kopya. Hindi kailanman kasama ang mga in-upload na dokumento.",
       "format": "Uri ng file",
@@ -1572,23 +1606,7 @@
       },
       "medicalWarning": "Impormasyong pangkalusugan ang mga sagot na ito. Isama lang kung kailangan, at itago ang file kung saan ang klinika lang ninyo ang makakabukas.",
       "noColumns": "Pumili ng kahit isang column.",
-      "button": "I-download",
-      "working": "Inihahanda ang file…",
-      "failed": "Hindi magawa ang file. Subukang muli.",
       "tooLarge": "Masyadong malaki ang file para i-download nang isang beses. Pumili ng mas maikling saklaw ng petsa o mas kaunting column.",
-      "done": "Walang tugmang booking, kaya mga heading lang ang nasa file. | Na-download ang 1 booking. | Na-download ang {n} booking.",
-      "truncated": "Na-download ang {n} pinakabagong booking. Pumili ng mas maikling saklaw ng petsa para makuha ang iba.",
-      "columns": {
-        "requestId": "ID ng kahilingan",
-        "status": "Katayuan",
-        "requestedAt": "Petsa ng kahilingan",
-        "startsAt": "Simula ng appointment",
-        "endsAt": "Katapusan ng appointment",
-        "durationMinutes": "Haba (minuto)",
-        "doctor": "Doktor",
-        "languages": "Mga hiniling na wika",
-        "documentProvided": "May ibinigay na dokumento"
-      },
       "values": {
         "yes": "Oo",
         "no": "Hindi"
@@ -1651,11 +1669,6 @@
     "title": "Oras ng bukas",
     "closed": "Sarado",
     "disclaimer": "Oras sa Japan. Maaaring magbago ang oras, kaya magtanong muna sa klinika bago pumunta.",
-    "today": "Ngayon: {times}",
-    "todayHoliday": "Ngayon (pista opisyal): {times}",
-    "closedToday": "Sarado ngayon",
-    "closedTodayHoliday": "Sarado ngayon (pista opisyal)",
-    "todayMarker": "Ngayon",
     "days": {
       "monday": "Lunes",
       "tuesday": "Martes",
@@ -1665,7 +1678,12 @@
       "saturday": "Sabado",
       "sunday": "Linggo",
       "publicHoliday": "Mga pista opisyal"
-    }
+    },
+    "today": "Ngayon: {times}",
+    "todayHoliday": "Ngayon (pista opisyal): {times}",
+    "closedToday": "Sarado ngayon",
+    "closedTodayHoliday": "Sarado ngayon (pista opisyal)",
+    "todayMarker": "Ngayon"
   },
   "facilityAdditionalInfo": {
     "title": "Mabuting malaman"

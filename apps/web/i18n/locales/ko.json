@@ -92,7 +92,6 @@
     "browseAreaHeading": "지역으로 찾기",
     "browseAreaLead": "현재 등록이 많은 지역입니다.",
     "browseAreaAll": "모든 지역 보기",
-    "popularHeading": "인기 검색",
     "howHeading": "이용 방법",
     "howStep1Title": "필요한 것을 알려 주세요",
     "howStep1Body": "진료 분야, 언어, 지역 중 하나만 골라도 검색을 시작할 수 있습니다.",
@@ -109,6 +108,7 @@
     "contributeBody": "누구나 병원이나 의사를 제안할 수 있습니다. 공개 전에 모더레이터가 모든 제보를 확인합니다.",
     "contributeCta": "의사 추가",
     "searchSubspecialtyLabel": "세부 진료과",
+    "popularHeading": "인기 검색",
     "moreOptions": "추가 옵션"
   },
   "common": {
@@ -187,6 +187,9 @@
     "additionalInfoBothLanguages": "방문자 안내는 영어와 일본어로 모두 작성하거나 둘 다 비워 두세요.",
     "alreadyArchived": "이 기록은 이미 보관되었습니다. 페이지를 새로고침하세요.",
     "notArchived": "이 기록은 보관되지 않았습니다. 페이지를 새로고침하세요.",
+    "submissionFacilityRequired": "등록된 병원 또는 의원을 선택하거나 Google 지도 링크를 추가하세요.",
+    "submissionMapsUrlInvalid": "병원 또는 의원의 Google 지도 링크를 붙여 넣거나 등록된 병원을 선택하세요.",
+    "submissionFacilityLocked": "이 제출의 의사는 이미 해당 시설에 등록되어 있어 여기에서 시설을 변경할 수 없습니다. 의사 편집 화면에서 변경하세요.",
     "alreadyHidden": "이 시설은 이미 숨겨져 있습니다. 페이지를 새로 고쳐 확인하세요.",
     "notHidden": "이 시설은 숨겨져 있지 않습니다. 페이지를 새로 고쳐 확인하세요.",
     "facilityHidden": "이 시설은 숨겨져 있습니다. 보관하기 전에 다시 표시하세요."
@@ -324,7 +327,21 @@
     "submitButton": "제출",
     "optional": "선택",
     "otherNotes": "기타 메모",
-    "existingPlacePossible": "이 링크는 데이터베이스에 있는 의료기관과 일치할 수 있습니다:"
+    "existingPlacePossible": "이 링크는 데이터베이스에 있는 의료기관과 일치할 수 있습니다:",
+    "facilityHeading": "이 의사는 어디에서 근무하나요?",
+    "facilityHint": "등록된 병원과 의원을 검색하세요. 없으면 Google 지도 링크를 붙여 넣으세요.",
+    "facilityName": "병원 또는 의원 이름",
+    "facilityChange": "변경",
+    "facilitySuggestions": "Find a Doc에 등록된 병원 및 의원",
+    "facilitySuggestionsCount": "일치하는 병원 또는 의원 {n}곳",
+    "facilityNoMatch": "아직 Find a Doc에 없습니다. 아래에 Google 지도 링크를 붙여 넣으세요.",
+    "facilityValidation": "병원 또는 의원을 선택하거나 Google 지도 링크를 추가하세요",
+    "existingPlaceUse": "이 의원에 의사 추가",
+    "previewFacility": "병원 또는 의원",
+    "facilityLoading": "병원과 의원을 불러오는 중…",
+    "googleMapsNotListed": "목록에 없나요? Google 지도 링크 붙여 넣기",
+    "facilityLoadError": "병원과 의원 목록을 불러오지 못했습니다. Google 지도 링크는 붙여 넣을 수 있습니다.",
+    "facilityRetry": "다시 시도"
   },
   "searchBar": {
     "allSpecialties": "모든 진료 과목",
@@ -820,7 +837,8 @@
     "successMessageApproved": "제보가 승인되었습니다",
     "useExistingFacility": "이 의료기관 사용",
     "linkedRecordsFailed": "연결된 시설 또는 의료인을 불러오지 못했습니다. 지금 승인하면 새 항목으로 추가됩니다. 다시 시도하세요.",
-    "retryLinkedRecords": "다시 시도"
+    "retryLinkedRecords": "다시 시도",
+    "linkedFacilityReplacesNew": "의사가 이 시설에 추가됩니다. 새 시설은 만들어지지 않으며, 새 시설 정보는 저장되지 않습니다."
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "구사 언어",
@@ -937,7 +955,6 @@
     "mapUnavailable": "지도를 불러오지 못했습니다.",
     "mapUnavailableHint": "나머지 검색 결과에는 영향이 없습니다.",
     "notOnMap": "모든 결과가 지도에 있습니다 | 결과 1건은 아직 지도에 없습니다 | 결과 {n}건은 아직 지도에 없습니다",
-    "onlineNotOnMap": "모든 결과가 지도에 있습니다 | 온라인 전용 결과 1건은 지도에 표시되지 않습니다 | 온라인 전용 결과 {n}건은 지도에 표시되지 않습니다",
     "nearMe": "내 주변",
     "nearMeLocating": "위치를 확인하는 중… 위치 정보는 이 기기 안에서만 사용됩니다.",
     "nearMeSorted": "직선거리가 가까운 순으로 표시합니다. 위치 정보는 이 기기 안에서만 사용됩니다.",
@@ -948,6 +965,7 @@
     "youAreHere": "현재 위치",
     "payment": "결제 수단",
     "clinicLanguagesCaveat": "클리닉이 지원한다고 밝힌 언어입니다. 모든 의사가 사용하는 것은 아닐 수 있으니 연락할 때 확인하세요.",
+    "onlineNotOnMap": "모든 결과가 지도에 있습니다 | 온라인 전용 결과 1건은 지도에 표시되지 않습니다 | 온라인 전용 결과 {n}건은 지도에 표시되지 않습니다",
     "moreFilters": "추가 필터",
     "showResults": "결과 없음 | 결과 1건 보기 | 결과 {n}건 보기",
     "moreFiltersDoctor": "의사",
@@ -1433,9 +1451,9 @@
     "tabs": {
       "requests": "요청",
       "calendar": "캘린더",
-      "export": "내보내기",
       "settings": "설정",
-      "team": "팀"
+      "team": "팀",
+      "export": "내보내기"
     },
     "roles": {
       "owner": "소유자",
@@ -1549,6 +1567,22 @@
     },
     "requestedCount": "대기 중인 예약 요청: {count}",
     "export": {
+      "button": "다운로드",
+      "working": "파일을 준비하는 중…",
+      "failed": "파일을 만들 수 없습니다. 다시 시도하세요.",
+      "done": "해당하는 예약이 없어 제목 행만 있는 파일입니다. | 예약 1건을 다운로드했습니다. | 예약 {n}건을 다운로드했습니다.",
+      "truncated": "최신 예약 {n}건을 다운로드했습니다. 나머지는 기간을 줄여 다운로드하세요.",
+      "columns": {
+        "status": "상태",
+        "requestId": "요청 ID",
+        "requestedAt": "요청 일시",
+        "startsAt": "예약 시작",
+        "endsAt": "예약 종료",
+        "durationMinutes": "시간(분)",
+        "doctor": "의사",
+        "languages": "희망 언어",
+        "documentProvided": "서류 제출"
+      },
       "heading": "예약 내보내기",
       "intro": "이 클리닉의 예약 요청을 기록용으로 다운로드합니다. 파일은 다운로드를 누를 때 만들어지며 Find a Doc에는 사본이 남지 않습니다. 업로드된 서류는 포함되지 않습니다.",
       "format": "파일 형식",
@@ -1572,23 +1606,7 @@
       },
       "medicalWarning": "이 답변은 건강 정보입니다. 필요할 때만 포함하고, 파일은 클리닉만 열 수 있는 곳에 보관하세요.",
       "noColumns": "열을 하나 이상 선택하세요.",
-      "button": "다운로드",
-      "working": "파일을 준비하는 중…",
-      "failed": "파일을 만들 수 없습니다. 다시 시도하세요.",
       "tooLarge": "파일이 너무 커서 한 번에 다운로드할 수 없습니다. 기간을 줄이거나 열 수를 줄이세요.",
-      "done": "해당하는 예약이 없어 제목 행만 있는 파일입니다. | 예약 1건을 다운로드했습니다. | 예약 {n}건을 다운로드했습니다.",
-      "truncated": "최신 예약 {n}건을 다운로드했습니다. 나머지는 기간을 줄여 다운로드하세요.",
-      "columns": {
-        "requestId": "요청 ID",
-        "status": "상태",
-        "requestedAt": "요청 일시",
-        "startsAt": "예약 시작",
-        "endsAt": "예약 종료",
-        "durationMinutes": "시간(분)",
-        "doctor": "의사",
-        "languages": "희망 언어",
-        "documentProvided": "서류 제출"
-      },
       "values": {
         "yes": "예",
         "no": "아니요"
@@ -1651,11 +1669,6 @@
     "title": "진료 시간",
     "closed": "휴진",
     "disclaimer": "일본 시간 기준입니다. 시간이 바뀔 수 있으니 방문 전에 클리닉에 확인하세요.",
-    "today": "오늘: {times}",
-    "todayHoliday": "오늘(공휴일): {times}",
-    "closedToday": "오늘 휴진",
-    "closedTodayHoliday": "오늘 휴진(공휴일)",
-    "todayMarker": "오늘",
     "days": {
       "monday": "월요일",
       "tuesday": "화요일",
@@ -1665,7 +1678,12 @@
       "saturday": "토요일",
       "sunday": "일요일",
       "publicHoliday": "공휴일"
-    }
+    },
+    "today": "오늘: {times}",
+    "todayHoliday": "오늘(공휴일): {times}",
+    "closedToday": "오늘 휴진",
+    "closedTodayHoliday": "오늘 휴진(공휴일)",
+    "todayMarker": "오늘"
   },
   "facilityAdditionalInfo": {
     "title": "알아두기"
