@@ -1,5 +1,6 @@
 import * as gqlTypes from '@findadoc/graphql'
 import { faker, fakerJA } from '@faker-js/faker'
+import { ADDITIONAL_CREDENTIALS, CLINICAL_LICENSES } from '@findadoc/utils'
 
 /**
  * Generates random data for a CreateHealthcareProfessionalInput object,
@@ -86,16 +87,15 @@ export function generateProfessionalNames(): gqlTypes.LocalizedNameInput[] {
     ]
 }
 
-export function generateDegrees({ count = 2 } = {}): gqlTypes.Degree[] {
-    return faker.helpers.multiple(
-        () => faker.helpers.enumValue(gqlTypes.Degree),
-        {
-            count: count
-                ? count
-                : faker.number.int({ min: 1, max: 2 })
-        }
-
-    )
+/**
+ * One clinical license, sometimes with one extra credential. Every saved professional has exactly
+ * one primary license, so random data never lists two clinical licenses or none.
+ */
+export function generateDegrees(): gqlTypes.Degree[] {
+    const license = faker.helpers.arrayElement(CLINICAL_LICENSES)
+    return faker.datatype.boolean()
+        ? [license, faker.helpers.arrayElement(ADDITIONAL_CREDENTIALS)]
+        : [license]
 }
 
 export function generateSpecialties({ count = 2 } = {}): gqlTypes.Specialty[] {

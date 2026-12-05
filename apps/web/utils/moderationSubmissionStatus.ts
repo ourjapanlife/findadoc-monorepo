@@ -1,4 +1,6 @@
 import { SubmissionKind, type Submission } from '@findadoc/graphql'
+import { ErrorCode } from '~/typedefs/serverResponse'
+import { formErrorKey, translatedFormError, type Translate } from '~/utils/formErrorMessage'
 
 /**
  * Where a submission sits in moderation (#22). The database keeps `pending`, `under_review`,
@@ -73,4 +75,27 @@ export function otherOpenReportsOnClinic(
     }
     const isOpen = !submission.isApproved && !submission.isRejected
     return Math.max(0, openOnClinic - (isOpen ? 1 : 0))
+}
+
+/** True when every error says the submission is already approved. */
+export function onlyAlreadyApproved(result: { errors?: { code?: string | null }[] | null } | undefined): boolean {
+    const errorCodes = result?.errors?.map(error => error.code) ?? []
+    return errorCodes.length > 0 && errorCodes.every(code => code === ErrorCode.SUBMISSION_ALREADY_APPROVED)
+}
+
+/**
+ * A draft save that lost the race with another moderator's approval (#138). The submission is
+ * read-only now, so the moderator is told so and taken back to the list instead of seeing an error.
+ * Returns true when it handled the result.
+ */
+export async function leaveIfAlreadyApproved(
+    result: { errors?: { code?: string | null }[] | null } | undefined,
+    actions: { t: Translate, showInfo: (message: string) => void, leave: () => Promise<void> }
+): Promise<boolean> {
+    if (!onlyAlreadyApproved(result)) {
+        return false
+    }
+    actions.showInfo(translatedFormError(actions.t, formErrorKey.submissionAlreadyApproved))
+    await actions.leave()
+    return true
 }

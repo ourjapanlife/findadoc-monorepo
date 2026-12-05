@@ -6,12 +6,16 @@
         <legend class="mb-2 text-sm font-medium text-primary-text">
             {{ t('modHealthcareProfessionalSection.genderLabel') }}
         </legend>
-        <p class="m-0 text-sm text-primary-text-muted">
+        <p
+            v-if="isEditing"
+            class="m-0 text-sm text-primary-text-muted"
+        >
             {{ t('modHealthcareProfessionalSection.genderHint') }}
         </p>
         <div class="flex flex-wrap gap-2">
             <label
                 v-for="option in options"
+                v-show="isEditing || option.value === gender"
                 :key="option.value"
                 class="chip cursor-pointer has-checked:border-primary has-checked:bg-primary
                     has-checked:text-primary-text-inverted has-focus-visible:outline-2 has-focus-visible:outline-offset-2
@@ -43,6 +47,7 @@ import { useModerationFormEditing } from '~/composables/useModerationFormMode'
  * A moderator sets it only from a source, such as the clinic's site or a call, and never
  * guesses from a name or a photo. "Chose not to say" is an answer, not a blank.
  * Each choice is a pill with the same colors, so no gender gets its own color.
+ * Preview shows only the saved answer, like the other pickers.
  */
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()

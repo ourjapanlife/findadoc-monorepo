@@ -62,11 +62,8 @@ export function degreesFromForm(state: {
     additionalCredentials: readonly Degree[]
     preservedClinicalLicenses: readonly Degree[]
     hiddenDegrees: readonly Degree[]
-    keepBoth: boolean
 }): Degree[] {
-    const clinical = state.keepBoth || !state.primaryLicense
-        ? state.preservedClinicalLicenses
-        : [state.primaryLicense]
+    const clinical = state.primaryLicense ? [state.primaryLicense] : state.preservedClinicalLicenses
 
     return uniqueDegrees([...clinical, ...state.additionalCredentials, ...state.hiddenDegrees])
 }

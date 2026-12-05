@@ -161,6 +161,7 @@
     "invalidInformation": "Some of this information is not valid. Check the form and try again.",
     "submissionCannotBeApproved": "This submission cannot be approved until the required clinic and professional details are complete.",
     "placeIdRequired": "This clinic needs its Google place. Paste the link to the clinic's own Google Maps page, or check Online facility if it has no street address.",
+    "primaryLicenseRequired": "Choose one primary license for this professional, such as MD or DDS.",
     "submissionAlreadyApproved": "This submission has already been approved.",
     "clinicRequired": "Choose a clinic for this healthcare professional.",
     "japaneseInEnglishField": "An English field contains Japanese characters.",
@@ -675,10 +676,9 @@
     "selectAdditionalCredentials": "Additional credentials",
     "placeholderPrimaryLicense": "Choose a primary license",
     "placeholderAdditionalCredentials": "Search credentials such as PhD or MPH",
-    "keepBothLicenses": "Keep both licenses",
     "licenseRecommendationMd": "Suggested primary license: MD. Patients still see the saved degrees until you choose.",
     "licenseRecommendationDental": "Suggested collapse: one dental license. Patients still see the saved degrees until you choose.",
-    "licenseRecommendationConfirm": "More than one clinical license is stored. Choose the primary license, or keep both.",
+    "licenseRecommendationConfirm": "More than one clinical license is stored. Choose the one primary license.",
     "storedHiddenDegrees": "Also stored, and still shown on the public listing: {degrees}",
     "listingShowsSavedDegrees": "The public listing shows every degree saved here.",
     "selectLocales": "Spoken Languages",
@@ -838,7 +838,11 @@
     "successMessageApproved": "Submission approved successfully",
     "linkedRecordsFailed": "The linked clinic or professional could not be loaded. Approving now would add it as new. Try again.",
     "retryLinkedRecords": "Try again",
-    "linkedFacilityReplacesNew": "The doctor will be added to this facility. A new facility is not created, and the new-facility details are not saved."
+    "linkedFacilityReplacesNew": "The doctor will be added to this facility. A new facility is not created, and the new-facility details are not saved.",
+    "approvedReadOnly": "This submission was approved and is read-only.",
+    "approvedEditPublished": "To change what was published, edit the clinic or the doctor.",
+    "openApprovedFacility": "Edit the clinic",
+    "openApprovedProfessional": "Edit the doctor"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Spoken languages",
@@ -848,9 +852,6 @@
     "nameLocale": "Name language",
     "editName": "Edit this name",
     "closeEditName": "Stop editing this name"
-  },
-  "noteInputField": {
-    "optional": "(optional)"
   },
   "modForm": {
     "edit": "Edit",
