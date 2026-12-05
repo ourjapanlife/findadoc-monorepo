@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ContactInput } from '@findadoc/graphql'
-import { buildFacilityUpdatePatch } from '../src/services/facilityService.js'
+import { buildFacilityUpdatePatch, storedContactInput } from '../src/services/facilityService.js'
 
 const STORED_CONTACT: ContactInput = {
     phone: '+81312345678',
@@ -54,5 +54,34 @@ describe('buildFacilityUpdatePatch contact', () => {
         const patch = contactPatch({ phone: STORED_CONTACT.phone, website: '' })
 
         expect(patch.website).toBe('')
+    })
+})
+
+describe('storedContactInput', () => {
+    it('reads a stored contact as it was saved', () => {
+        expect(storedContactInput(STORED_CONTACT)).toEqual(STORED_CONTACT)
+    })
+
+    it('reads a missing or non-string text field as empty', () => {
+        const contact = storedContactInput({ phone: 123, email: null, address: null })
+
+        expect(contact).toEqual({ phone: '', email: '', website: '', googleMapsUrl: '', address: null })
+    })
+
+    it('keeps a missing address undefined so storage fills a blank one', () => {
+        expect(storedContactInput({ phone: '+81312345678' })?.address).toBeUndefined()
+    })
+
+    it('reads a non-string address field as empty', () => {
+        const contact = storedContactInput({ address: { ...STORED_CONTACT.address, cityEn: 7 } })
+
+        expect(contact?.address?.cityEn).toBe('')
+        expect(contact?.address?.cityJa).toBe('千代田区')
+    })
+
+    it('reads anything that is not an object as no contact', () => {
+        expect(storedContactInput(null)).toBeNull()
+        expect(storedContactInput('contact')).toBeNull()
+        expect(storedContactInput([])).toBeNull()
     })
 })

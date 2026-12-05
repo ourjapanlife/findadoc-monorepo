@@ -83,7 +83,7 @@ const SUBMISSION_SCALAR_UPDATE_FIELDS = [
     ['healthcareProfessionalName', 'healthcare_professional_name'],
     ['notes', 'notes']
 ] as const satisfies ReadonlyArray<
-    readonly [keyof gqlTypes.UpdateSubmissionInput, string]
+    readonly [keyof gqlTypes.UpdateSubmissionInput, keyof SubmissionsTable]
 >
 
 /**
@@ -138,14 +138,18 @@ function listingFacilityAfterUpdate(
     return current.facilities_id
 }
 
+/**
+ * The column update for a moderator's edit to a submission. Typed as the table's update object,
+ * so a misspelled column fails typecheck.
+ */
 function buildSubmissionUpdatePatch(
     current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date' | 'kind' | 'hps_id' | 'facilities_id'>,
     fieldsToUpdate: Partial<gqlTypes.UpdateSubmissionInput>
-): Record<string, unknown> {
+): UpdateObject<Database, 'submissions'> {
     const nextStatus = resolveSubmissionStatusFilter(fieldsToUpdate, () => {
         throw new Error('INVALID_INPUT')
     }) ?? current.status
-    const patch: Record<string, unknown> = {
+    const patch: UpdateObject<Database, 'submissions'> = {
         updated_date: new Date().toISOString(),
         status: nextStatus
     }
