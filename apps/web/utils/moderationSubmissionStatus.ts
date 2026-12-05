@@ -31,6 +31,16 @@ export function moderationStatus(submission: StatusFlags): ModerationStatus {
     return MODERATION_STATUS.New
 }
 
+/**
+ * The status part of a moderator's Update. Saving a New submission starts its review. Any other
+ * status is left alone, so saving an approved or declined one does not send it back to review.
+ */
+export function statusFlagsForUpdate(submission: StatusFlags | undefined): { isUnderReview?: true } {
+    return submission !== undefined && moderationStatus(submission) === MODERATION_STATUS.New
+        ? { isUnderReview: true }
+        : {}
+}
+
 export const MODERATION_PILL_LABEL_KEYS: Readonly<Record<ModerationPill, string>> = {
     NEW: 'modListContainerItem.newSubmission',
     UNDER_REVIEW: 'modListContainerItem.underReviewSubmission',

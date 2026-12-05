@@ -155,6 +155,7 @@ import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch
 import { formatFirstLocalizedFullName } from '~/utils/nameUtils'
 import { hasBothProfessionalNames, namesFromSubmittedName } from '~/utils/professionalNames'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
+import { statusFlagsForUpdate } from '~/utils/moderationSubmissionStatus'
 import { provideModerationFormEditing } from '~/composables/useModerationFormMode'
 import {
     hasRequiredHealthcareProfessionalSelections,
@@ -578,7 +579,7 @@ async function saveSubmissionDraft(
     const submissionInputVariables: MutationUpdateSubmissionArgs = {
         id,
         input: {
-            isUnderReview: true,
+            ...statusFlagsForUpdate(moderationSubmissionStore.selectedSubmissionData),
             facility: facilitySubmissionUpdate,
             healthcareProfessionals: healthcareProfessionalUpdate,
             notes: currentSubmissionNotes.value

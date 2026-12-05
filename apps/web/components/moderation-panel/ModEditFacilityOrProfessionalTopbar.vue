@@ -171,7 +171,7 @@ import { isArchived, isHidden } from '~/utils/archive'
 import { useRouter } from 'vue-router'
 import { useI18n } from '#imports'
 import { useFacilitiesStore, getChangedFacilityFieldsForUpdate } from '~/stores/facilitiesStore'
-import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
+import { healthcareProfessionalHasChanges, useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useModerationScreenStore, ModerationScreen } from '~/stores/moderationScreenStore'
 import { useModalStore } from '~/stores/modalStore'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
@@ -292,40 +292,10 @@ const hasFacilityFormChanges = (): boolean => {
 const hasHealthcareProfessionalFormChanges = () => {
     if (!originalHealthcareProfessionalData.value) return false // No match found, no changes to compare.
 
-    const originalHealthcareProfessional = originalHealthcareProfessionalData.value
-
-    const healthcareProfessionalSections = healthcareProfessionalsStore.healthcareProfessionalSectionFields
-
-    // Compare each field in the `healthcareProfessionalSectionFields` object with the original data.
-    const areThereUnsavedHealthcareProfessionalChanges
-        = !arraysAreEqual(
-            healthcareProfessionalSections.names,
-            originalHealthcareProfessional.names
-        )
-        || healthcareProfessionalSections.additionalInfoForPatients !== originalHealthcareProfessional.additionalInfoForPatients
-        || healthcareProfessionalSections.createdDate
-        !== originalHealthcareProfessional.createdDate
-        || !arraysAreEqual(
-            healthcareProfessionalSections.degrees,
-            originalHealthcareProfessional.degrees
-        )
-        || healthcareProfessionalSections.id
-        !== originalHealthcareProfessional.id
-        || !arraysAreEqual(
-            healthcareProfessionalSections.specialties,
-            originalHealthcareProfessional.specialties
-        )
-        || !arraysAreEqual(
-            healthcareProfessionalSections.spokenLanguages,
-            originalHealthcareProfessional.spokenLanguages
-        )
-        || !arraysAreEqual(
-            healthcareProfessionalSections.facilityIds,
-            originalHealthcareProfessional.facilityIds
-        )
-        || healthcareProfessionalSections.updatedDate
-        !== originalHealthcareProfessional.updatedDate
-    return areThereUnsavedHealthcareProfessionalChanges
+    return healthcareProfessionalHasChanges(
+        originalHealthcareProfessionalData.value,
+        healthcareProfessionalsStore.healthcareProfessionalSectionFields
+    )
 }
 
 const hasPendingFormChanges = () => {
