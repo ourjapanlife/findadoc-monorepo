@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import request from 'supertest'
 import { faker } from '@faker-js/faker'
-import type { CreateSubmissionInput, Submission } from '@findadoc/graphql'
+import { Degree, type CreateSubmissionInput, type Submission } from '@findadoc/graphql'
 import { ErrorCode, type Error } from '../src/result.js'
 import { generateRandomCreateSubmissionInput } from '../src/fakeData/fakeSubmissions.js'
 import { generateRandomCreateHealthcareProfessionalInput } from '../src/fakeData/fakeHealthcareProfessionals.js'
@@ -145,6 +145,32 @@ describe('approveSubmission with a directory facility', () => {
             .send({ query: facilityProfessionalsQuery, variables: { id: facilityId } })
         const professionalsAfter = after.body.data.facility.healthcareProfessionalIds as string[]
         expect(professionalsAfter.length).toBe(professionalsBefore.length + 1)
+    })
+
+    test('refuses to approve a new professional without a primary license when the facility lists others', async () => {
+        const listed = await request(gqlApiUrl).post('')
+            .send({ query: 'query { healthcareProfessionals(filters: { limit: 1 }) { id } }' })
+        const [existing] = listed.body.data.healthcareProfessionals as { id: string }[]
+        expect(existing).toBeDefined()
+        const facilityId = sharedFacilityIds[0]
+        const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
+        const submissionId = (created.body.data.createSubmission as Submission).id
+        const update = (input: Record<string, unknown>) => request(gqlApiUrl).post('')
+            .send({ query: updateSubmissionMutation, variables: { id: submissionId, input } })
+
+        const professional = generateRandomCreateHealthcareProfessionalInput()
+        const saved = await update({
+            facility: { ...generateRandomCreateFacilityInput(), healthcareProfessionalIds: [existing?.id] },
+            healthcareProfessionals: [{ ...professional, degrees: [Degree.PhD], facilityIds: [facilityId] }]
+        })
+        expect(saved.body.errors).toBeUndefined()
+
+        const approved = await update({ isApproved: true })
+
+        expect(errorsOf(approved.body)).toContainEqual(expect.objectContaining({
+            field: 'healthcareProfessionals[0].degrees',
+            errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED
+        }))
     })
 
     test('keeps an approved listing read-only: no edit, no reopen, no decline', async () => {

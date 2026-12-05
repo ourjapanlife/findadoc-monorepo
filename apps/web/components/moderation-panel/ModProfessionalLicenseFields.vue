@@ -86,7 +86,8 @@ import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 /*
  * Every professional has exactly one primary clinical license. Picking one keeps only that
  * clinical license in the degrees; credentials such as PhD stay. The stored primary is shown even
- * when the saved degrees list more than one clinical license.
+ * when the saved degrees list more than one clinical license, and those licenses stay saved until
+ * the moderator picks a primary: a credential edit alone does not drop one.
  */
 const props = defineProps<{
     degrees?: Degree[] | null
@@ -101,6 +102,7 @@ const { t } = useI18n()
 const isEditing = useModerationFormEditing()
 
 const primaryLicense = ref<Degree | ''>('')
+const primaryPicked = ref(false)
 const additionalCredentials = ref<Degree[]>([])
 const preservedClinicalLicenses = ref<Degree[]>([])
 const hiddenDegrees = ref<Degree[]>([])
@@ -130,6 +132,7 @@ function load(degrees: readonly Degree[] | null | undefined, storedPrimary: Mayb
     const state = formStateFromDegrees(degrees)
     const keptPrimary = storedPrimary && state.preservedClinicalLicenses.includes(storedPrimary) ? storedPrimary : null
     primaryLicense.value = keptPrimary ?? state.primaryLicense ?? ''
+    primaryPicked.value = false
     additionalCredentials.value = [...state.additionalCredentials]
     preservedClinicalLicenses.value = [...state.preservedClinicalLicenses]
     hiddenDegrees.value = [...state.hiddenDegrees]
@@ -144,7 +147,7 @@ watch(
 
 function publish() {
     emit('update:degrees', degreesFromForm({
-        primaryLicense: primaryLicense.value || null,
+        primaryLicense: primaryPicked.value ? primaryLicense.value || null : null,
         additionalCredentials: additionalCredentials.value,
         preservedClinicalLicenses: preservedClinicalLicenses.value,
         hiddenDegrees: hiddenDegrees.value
@@ -153,6 +156,7 @@ function publish() {
 
 function onPrimaryChange(event: Event) {
     primaryLicense.value = (event.target as HTMLSelectElement).value as Degree | ''
+    primaryPicked.value = true
     publish()
 }
 

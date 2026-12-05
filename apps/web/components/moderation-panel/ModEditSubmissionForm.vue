@@ -532,6 +532,12 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
 // • submissionFormFieldsBeforeChanges (“before” snapshot)
 // • facilitiesStore.facilitySectionFields → facility
 // • healthcareProfessionalsStore.healthcareProfessionalSectionFields → hp
+/** True when every error says the submission is already approved. */
+function onlyAlreadyApproved(result: { errors?: { code?: string | null }[] | null } | undefined): boolean {
+    const errorCodes = result?.errors?.map(error => error.code) ?? []
+    return errorCodes.length > 0 && errorCodes.every(code => code === ErrorCode.SUBMISSION_ALREADY_APPROVED)
+}
+
 async function saveSubmissionDraft(
     e: Event,
     options: {
@@ -608,6 +614,12 @@ async function saveSubmissionDraft(
     }
 
     const result = await moderationSubmissionStore.updateSubmission(submissionInputVariables)
+    // Another moderator approved it while this form was open. It is read-only now (#138).
+    if (onlyAlreadyApproved(result)) {
+        toast.info(translatedFormError(t, formErrorKey.submissionAlreadyApproved))
+        await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+        return false
+    }
     if (handleModerationResponseErrors(result, toast, t, te)) {
         await resetModalRefs()
         return false
@@ -711,10 +723,7 @@ async function confirmAndApproveSubmission(e?: Event) {
             toast.error(translatedFormError(t, GENERIC_FORM_ERROR_KEY))
             return
         }
-        const errorCodes = result.errors?.map(error => error.code) ?? []
-        const alreadyApproved = errorCodes.length > 0
-          && errorCodes.every(code => code === ErrorCode.SUBMISSION_ALREADY_APPROVED)
-        if (alreadyApproved) {
+        if (onlyAlreadyApproved(result)) {
             returnWithSuccessToast(result, toast, t, 'modSubmissionForm.successMessageApproved')
             await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
             return

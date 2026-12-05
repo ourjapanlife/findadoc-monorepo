@@ -890,6 +890,15 @@ async function tryCreateHealthcareProfessionalForSubmissionInTransaction(
     }
 
     const licensed = licenseColumnsForDegrees(hpInput!.degrees)
+    // Checked here as well as in validateApprovalProfessionalFields: that check is skipped when the
+    // submitted facility lists existing professionals, and this professional is still created.
+    if (licensed.primaryLicense === null) {
+        throw new SubmissionApprovalValidationError([{
+            field: 'healthcareProfessionals[0].degrees',
+            errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED,
+            httpStatus: 400
+        }])
+    }
     // Create HP inline in transaction (NO Supabase calls!)
     const insertedHp = await transaction
         .insertInto('hps')
