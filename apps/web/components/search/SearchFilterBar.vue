@@ -414,7 +414,12 @@ import { useSpecialtiesStore } from '~/stores/specialtiesStore'
 import { localeDisplayOptions } from '~/stores/localeStore'
 import { languageName } from '~/utils/languageName'
 import { useUmami } from '~/composables/useUmamiTracking'
-import { searchFilterFlags } from '~/utils/analyticsEvents'
+import {
+    paymentFilterClickedProps,
+    searchFilterFlags,
+    segmentFilterClickedProps,
+    trackFilterClicked
+} from '~/utils/analyticsEvents'
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel } from '~/utils/homeDirectory'
 import { hasActiveFilters } from '~/utils/searchDirectory'
 import { genderChipLabel, insuranceChipLabel, professionalTypeChipLabel } from '~/utils/searchMoreFilterLabels'
@@ -738,6 +743,11 @@ const activeFilterCount = computed(() => activeChips.value.length)
 
 /** Removing the area chip clears the whole place: region, prefecture, and city. */
 function removeChip(key: string) {
+    removeChipFilter(key)
+    onFilterChange()
+}
+
+function removeChipFilter(key: string) {
     const store = searchResultsStore
     switch (key) {
         case CHIP.SPECIALTY:
@@ -756,20 +766,27 @@ function removeChip(key: string) {
             store.selectedCity = undefined
             break
         case CHIP.TYPE:
+            trackFilterClicked(segmentFilterClickedProps('type', store.selectedProfessionalType, undefined, 'filter_chips'))
             store.selectedProfessionalType = undefined
             break
         case CHIP.GENDER:
+            trackFilterClicked(segmentFilterClickedProps('gender', store.selectedGender, undefined, 'filter_chips'))
             store.selectedGender = undefined
             break
         case CHIP.INSURANCE:
+            trackFilterClicked(segmentFilterClickedProps('insurance', store.selectedInsurance, undefined, 'filter_chips'))
             store.selectedInsurance = undefined
             break
-        default: {
-            const remaining = (store.selectedPayments ?? []).filter(type => `${CHIP.PAYMENT}${type}` !== key)
-            store.selectedPayments = remaining.length ? remaining : undefined
-        }
+        default:
+            removePaymentChip(key)
     }
-    onFilterChange()
+}
+
+function removePaymentChip(key: string) {
+    const before = searchResultsStore.selectedPayments ?? []
+    const remaining = before.filter(type => `${CHIP.PAYMENT}${type}` !== key)
+    searchResultsStore.selectedPayments = remaining.length ? remaining : undefined
+    trackFilterClicked(paymentFilterClickedProps(before, remaining, 'filter_chips'))
 }
 
 const showResultsText = computed(() => t('search.showResults', totalResults.value))
