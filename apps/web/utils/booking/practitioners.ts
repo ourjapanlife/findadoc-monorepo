@@ -1,5 +1,6 @@
 import type { BookingPractitioner, LocalizedName } from '@findadoc/graphql'
 import { toGqlLocale } from '~/utils/activeLocale'
+import { localeCollator } from '~/utils/localeCollator'
 import { formatHealthcareProfessionalName } from '~/utils/nameUtils'
 
 /** A doctor's name for the reader's language, or '' when the row has no name. */
@@ -15,8 +16,9 @@ export function sortedPractitioners(
     practitioners: readonly BookingPractitioner[],
     i18nLocale: string
 ): BookingPractitioner[] {
+    const collator = localeCollator(i18nLocale)
     return [...practitioners].sort((a, b) =>
-        practitionerName(a.names, i18nLocale).localeCompare(practitionerName(b.names, i18nLocale), i18nLocale))
+        collator.compare(practitionerName(a.names, i18nLocale), practitionerName(b.names, i18nLocale)))
 }
 
 /** What one interpreter covers, as the Book page sees it (#205). */

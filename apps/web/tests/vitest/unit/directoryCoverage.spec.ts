@@ -53,13 +53,13 @@ describe('coverageFromResponse', () => {
 })
 
 describe('availableSpecialtyOptions', () => {
-    it('offers only specialties that have a professional, most available first', () => {
+    it('offers only specialties that have a professional, in the order it was given', () => {
         const offered = availableSpecialtyOptions(options, [Specialty.Psychiatry, Specialty.Dentistry], '')
 
-        expect(offered.map(option => option.code)).to.deep.equal([Specialty.Psychiatry, Specialty.Dentistry])
+        expect(offered.map(option => option.code)).to.deep.equal([Specialty.Dentistry, Specialty.Psychiatry])
     })
 
-    it('keeps the selected specialty, last, so a shared link still shows its filter', () => {
+    it('keeps the selected specialty, so a shared link still shows its filter', () => {
         const offered = availableSpecialtyOptions(options, [Specialty.Dentistry], Specialty.Pediatrics)
 
         expect(offered.map(option => option.code)).to.deep.equal([Specialty.Dentistry, Specialty.Pediatrics])

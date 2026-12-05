@@ -62,6 +62,7 @@ import {
     specialtiesForGroup,
     specialtyMatchesQuery
 } from '~/utils/specialtyPicker'
+import { sortByDisplayText } from '~/utils/localeCollator'
 
 /*
  * Group first, then the specialty, so a moderator scans a handful of options, not 58 (#277). Typing
@@ -71,7 +72,7 @@ import {
 defineProps<{ testId: string }>()
 const selected = defineModel<Specialty[]>({ required: true })
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const isEditing = useModerationFormEditing()
 const groupSelectId = useId()
 const group = ref<SpecialtyCategory | ''>('')
@@ -80,13 +81,13 @@ const labelOf = (code: Specialty) => t(SPECIALTY_LABEL_KEYS[code])
 
 const groups = computed(() => groupOptions(code => t(CATEGORY_LABEL_KEYS[code]), undefined, group.value || undefined))
 
-const visible = SPECIALTY_DISPLAY_ORDER
+const visible = computed(() => sortByDisplayText(SPECIALTY_DISPLAY_ORDER
     .filter(code => !HIDDEN_SPECIALTIES.has(code))
-    .map(code => ({ code }))
+    .map(code => ({ code, displayText: labelOf(code) })), locale.value))
 
 const suggestions = computed(() => (group.value
-    ? specialtiesForGroup(visible, group.value)
-    : visible).map(option => option.code))
+    ? specialtiesForGroup(visible.value, group.value)
+    : visible.value).map(option => option.code))
 
 function filterSuggestions(filteredItems: Ref<Specialty[]>, inputValue: string) {
     filteredItems.value = suggestions.value.filter(code => specialtyMatchesQuery(code, labelOf(code), inputValue))

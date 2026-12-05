@@ -39,6 +39,14 @@ describe('ModSpecialtyPicker (#277)', () => {
             .toEqual([Specialty.Gastroenterology, Specialty.Hepatology, Specialty.Proctology])
     })
 
+    it('lists specialties alphabetically by their label', () => {
+        const bar = mountPicker().findComponent(SearchBarStub)
+        const labels = (bar.props('defaultSuggestions') as Specialty[])
+            .map(code => (bar.props('fieldsToDisplayCallback') as (code: Specialty) => string[])(code)[0] ?? '')
+
+        expect(labels).toEqual([...labels].sort((left, right) => left.localeCompare(right, 'en')))
+    })
+
     it('labels each option in English with the Japanese department name', () => {
         const display = mountPicker().findComponent(SearchBarStub).props('fieldsToDisplayCallback') as
             (code: Specialty) => string[]
