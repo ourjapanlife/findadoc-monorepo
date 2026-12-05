@@ -148,24 +148,14 @@
                 <div class="flex flex-wrap gap-2">
                     <button
                         type="button"
-                        class="inline-flex items-center gap-2 rounded-lg border border-accent-bg bg-secondary-bg px-3 py-1.5
-                        text-sm font-semibold text-primary-text hover:bg-accent-bg/20 disabled:opacity-40"
-                        data-testid="mod-bulk-approve"
-                        :disabled="pending || selectedNames.length === 0"
-                        @click="startBulk('approve')"
-                    >
-                        <ButtonSpinner v-if="pending && bulkAction === 'approve'" />
-                        {{ t('moderationTable.approveSelected') }}
-                    </button>
-                    <button
-                        type="button"
-                        class="inline-flex items-center gap-2 rounded-lg border border-accent-bg bg-secondary-bg px-3 py-1.5
-                        text-sm font-semibold text-primary-text hover:bg-accent-bg/20 disabled:opacity-40"
+                        class="inline-flex items-center gap-2 rounded-lg border border-error bg-secondary-bg px-3 py-1.5
+                        text-sm font-semibold text-error hover:bg-error/10 disabled:opacity-40"
                         data-testid="mod-bulk-reject"
                         :disabled="pending || selectedNames.length === 0"
-                        @click="startBulk('reject')"
+                        :aria-busy="pending"
+                        @click="emit('reject')"
                     >
-                        <ButtonSpinner v-if="pending && bulkAction === 'reject'" />
+                        <ButtonSpinner v-if="pending" />
                         {{ t('moderationTable.rejectSelected') }}
                     </button>
                 </div>
@@ -259,15 +249,12 @@ const emit = defineEmits<{
     'toggle-row': [row: ModerationTableRow]
     'toggle-page': []
     open: [row: ModerationTableRow]
-    approve: []
     reject: []
 }>()
 
 const { t } = useI18n()
 const orderedIds = ref<string[]>([])
 const pageCheckbox = ref<HTMLInputElement | null>(null)
-// Which bulk button was pressed, so only that one spins while `pending`.
-const bulkAction = ref<'approve' | 'reject' | null>(null)
 let draggedColumnId = ''
 
 const visibleColumns = computed(() => orderedIds.value.flatMap(id => {
@@ -286,15 +273,6 @@ watchEffect(() => {
         pageCheckbox.value.indeterminate = props.pageSelection === 'some'
     }
 })
-
-function startBulk(action: 'approve' | 'reject') {
-    bulkAction.value = action
-    if (action === 'approve') {
-        emit('approve')
-    } else {
-        emit('reject')
-    }
-}
 
 function onSearchInput(event: Event) {
     emit('update:search', (event.target as HTMLInputElement).value)
