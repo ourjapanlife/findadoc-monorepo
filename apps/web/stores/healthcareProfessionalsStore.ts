@@ -74,6 +74,15 @@ function healthcareProfessionalUpdatePatch(
 }
 
 /**
+ * Whether the edit form holds a change Update would save. It asks the same patch Update sends,
+ * so a field such as "Keep both licenses" cannot be saved without enabling Update.
+ */
+export function healthcareProfessionalHasChanges(current: HealthcareProfessional, next: HealthcareProfessional): boolean {
+    return Object.keys(healthcareProfessionalUpdatePatch(current, next, [])).length > 0
+      || !arraysAreEqual(next.facilityIds ?? [], current.facilityIds ?? [])
+}
+
+/**
  * Languages a new professional starts with. A doctor practising in Japan speaks Japanese,
  * so the create form preselects it; the moderator can still remove it.
  */

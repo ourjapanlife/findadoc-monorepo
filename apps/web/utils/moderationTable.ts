@@ -40,10 +40,15 @@ export interface BulkSubmissionTarget {
     label: string
 }
 
-export interface BulkSubmissionResult {
+/** One row's outcome. A failed row carries the server's error code when it sent one. */
+export interface BulkRowOutcome {
+    succeeded: boolean
+    errorCode?: string
+}
+
+export interface BulkSubmissionResult extends BulkRowOutcome {
     id: string
     label: string
-    succeeded: boolean
 }
 
 export type PageSelection = 'none' | 'some' | 'all'
@@ -222,21 +227,28 @@ export function writeColumnOrder(view: string, columnIds: readonly string[], sto
 /** One failed row does not stop the rest, and every row is reported. */
 export async function runBulkSubmissionAction(
     targets: readonly BulkSubmissionTarget[],
-    act: (id: string) => Promise<boolean>
+    act: (id: string) => Promise<BulkRowOutcome>
 ): Promise<BulkSubmissionResult[]> {
     const results: BulkSubmissionResult[] = []
     for (const target of targets) {
-        let succeeded = false
+        let outcome: BulkRowOutcome = { succeeded: false }
         try {
-            succeeded = await act(target.id)
+            outcome = await act(target.id)
         } catch {
             // A thrown update is a failed row. The other rows still run.
         }
-        results.push({
-            id: target.id,
-            label: target.label,
-            succeeded
-        })
+        results.push({ id: target.id, label: target.label, ...outcome })
     }
     return results
+}
+
+type BulkStatusFlags = { isApproved: boolean, isRejected: boolean, isCorrection: boolean }
+
+/**
+ * Whether a submission can be ticked for bulk Reject. Only open listings: a correction is
+ * decided on its review screen, a declined one has nothing left to do, and an approved one
+ * already made directory rows. Approval is never bulk: each one is opened and checked.
+ */
+export function isBulkRejectable(submission: BulkStatusFlags): boolean {
+    return !submission.isCorrection && !submission.isApproved && !submission.isRejected
 }

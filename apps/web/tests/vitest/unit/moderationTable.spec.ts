@@ -11,7 +11,8 @@ import {
     paginationIsCompact,
     paginationItems,
     reorderColumns,
-    runBulkSubmissionAction
+    runBulkSubmissionAction,
+    isBulkRejectable
 } from '~/utils/moderationTable'
 
 describe('moderation table', () => {
@@ -72,14 +73,23 @@ describe('moderation table', () => {
                 if (id === '2') {
                     throw new Error('no')
                 }
-                return id !== '3'
+                return id === '3' ? { succeeded: false, errorCode: 'SUBMISSION_STATUS_CHANGED' } : { succeeded: true }
             }
         )
         expect(results).toEqual([
             { id: '1', label: 'A', succeeded: true },
             { id: '2', label: 'B', succeeded: false },
-            { id: '3', label: 'C', succeeded: false }
+            { id: '3', label: 'C', succeeded: false, errorCode: 'SUBMISSION_STATUS_CHANGED' }
         ])
+    })
+
+    it('lets only open listings be ticked for bulk reject', () => {
+        const open = { isApproved: false, isRejected: false, isCorrection: false }
+
+        expect(isBulkRejectable(open)).toBe(true)
+        expect(isBulkRejectable({ ...open, isApproved: true })).toBe(false)
+        expect(isBulkRejectable({ ...open, isRejected: true })).toBe(false)
+        expect(isBulkRejectable({ ...open, isCorrection: true })).toBe(false)
     })
 
     it('keeps a stored page that still has rows', () => {
