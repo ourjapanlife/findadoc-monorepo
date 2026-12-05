@@ -120,7 +120,7 @@ export function fieldLabelKeyForServerField(field: string | undefined): string |
     return FIELD_LABEL_BY_SERVER_FIELD[field]
 }
 
-type Translate = (key: string) => string | undefined
+export type Translate = (key: string) => string | undefined
 
 /** The translation for a key, or undefined when vue-i18n returns the key because the entry is missing. */
 export function translationOrUndefined(t: Translate, key: string): string | undefined {

@@ -155,7 +155,6 @@ import { stableStringify } from '~/utils/stableStringify'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
 import { guardWithErrorToastAndEffect } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '~/utils/formErrorMessage'
-import { ErrorCode } from '~/typedefs/serverResponse'
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
 import { mapIdsToEntities } from '~/utils/moderationSearchUtils'
@@ -165,7 +164,7 @@ import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch
 import { formatFirstLocalizedFullName } from '~/utils/nameUtils'
 import { hasBothProfessionalNames, namesFromSubmittedName } from '~/utils/professionalNames'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
-import { statusFlagsForUpdate } from '~/utils/moderationSubmissionStatus'
+import { leaveIfAlreadyApproved, onlyAlreadyApproved, statusFlagsForUpdate } from '~/utils/moderationSubmissionStatus'
 import { provideModerationFormEditing } from '~/composables/useModerationFormMode'
 import {
     hasRequiredHealthcareProfessionalSelections,
@@ -532,12 +531,6 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
 // • submissionFormFieldsBeforeChanges (“before” snapshot)
 // • facilitiesStore.facilitySectionFields → facility
 // • healthcareProfessionalsStore.healthcareProfessionalSectionFields → hp
-/** True when every error says the submission is already approved. */
-function onlyAlreadyApproved(result: { errors?: { code?: string | null }[] | null } | undefined): boolean {
-    const errorCodes = result?.errors?.map(error => error.code) ?? []
-    return errorCodes.length > 0 && errorCodes.every(code => code === ErrorCode.SUBMISSION_ALREADY_APPROVED)
-}
-
 async function saveSubmissionDraft(
     e: Event,
     options: {
@@ -615,9 +608,12 @@ async function saveSubmissionDraft(
 
     const result = await moderationSubmissionStore.updateSubmission(submissionInputVariables)
     // Another moderator approved it while this form was open. It is read-only now (#138).
-    if (onlyAlreadyApproved(result)) {
-        toast.info(translatedFormError(t, formErrorKey.submissionAlreadyApproved))
-        await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+    const leftApproved = await leaveIfAlreadyApproved(result, {
+        t,
+        showInfo: message => toast.info(message),
+        leave: () => leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+    })
+    if (leftApproved) {
         return false
     }
     if (handleModerationResponseErrors(result, toast, t, te)) {
