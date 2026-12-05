@@ -21,7 +21,15 @@
         v-else
         :data-mod-mode="isEditing ? 'edit' : 'preview'"
     >
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <ModApprovedSubmissionNotice
+            v-if="approvedSubmission"
+            :facility-id="approvedSubmission.facilityId"
+            :healthcare-professional-id="approvedSubmission.healthcareProfessionalId"
+        />
+        <div
+            v-else
+            class="mb-4 flex flex-wrap items-center justify-between gap-3"
+        >
             <p class="text-sm text-primary-text-muted">
                 {{ isEditing ? t('modForm.editHint') : t('modForm.previewHint') }}
             </p>
@@ -179,6 +187,17 @@ const { healthcareProfessionalSectionFields } = storeToRefs(healthcareProfession
 const currentSubmissionNotes = ref('')
 const editing = provideModerationFormEditing(false)
 const isEditing = computed(() => editing.value)
+
+// An approved submission is read-only (the API refuses changes), so it stays in preview.
+const approvedSubmission = computed(() => {
+    const selected = moderationSubmissionStore.selectedSubmissionData
+    return selected?.isApproved && selected.id === moderationSubmissionStore.selectedSubmissionId ? selected : null
+})
+watch(approvedSubmission, approved => {
+    if (approved) {
+        editing.value = false
+    }
+}, { immediate: true })
 
 // Single reactive snapshot for useUnsavedChanges (plugin shows confirmation on browser back / router leave).
 const formState = computed(() => ({
@@ -744,6 +763,11 @@ watch(
         }
 
         lastHandledActionId.value = action.id
+
+        if (approvedSubmission.value) {
+            toast.info(translatedFormError(t, formErrorKey.submissionAlreadyApproved))
+            return
+        }
 
         if (linkedRecordsFailed.value && action.type === ModerationSubmissionActionType.Approve) {
             toast.error(t('modSubmissionForm.linkedRecordsFailed'))

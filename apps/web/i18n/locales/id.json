@@ -838,7 +838,11 @@
     "submissionRejected": "Pengajuan ditolak",
     "linkedRecordsFailed": "Fasilitas atau tenaga kesehatan yang tertaut tidak dapat dimuat. Menyetujui sekarang akan menambahkannya sebagai data baru. Coba lagi.",
     "retryLinkedRecords": "Coba lagi",
-    "linkedFacilityReplacesNew": "Dokter akan ditambahkan ke fasilitas ini. Fasilitas baru tidak dibuat, dan detail fasilitas baru tidak disimpan."
+    "linkedFacilityReplacesNew": "Dokter akan ditambahkan ke fasilitas ini. Fasilitas baru tidak dibuat, dan detail fasilitas baru tidak disimpan.",
+    "approvedReadOnly": "Kiriman ini sudah disetujui dan tidak bisa diubah.",
+    "approvedEditPublished": "Untuk mengubah yang sudah diterbitkan, edit klinik atau dokternya.",
+    "openApprovedFacility": "Edit klinik",
+    "openApprovedProfessional": "Edit dokter"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Bahasa yang digunakan",

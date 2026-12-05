@@ -838,7 +838,11 @@
     "successMessageApproved": "Submission approved successfully",
     "linkedRecordsFailed": "The linked clinic or professional could not be loaded. Approving now would add it as new. Try again.",
     "retryLinkedRecords": "Try again",
-    "linkedFacilityReplacesNew": "The doctor will be added to this facility. A new facility is not created, and the new-facility details are not saved."
+    "linkedFacilityReplacesNew": "The doctor will be added to this facility. A new facility is not created, and the new-facility details are not saved.",
+    "approvedReadOnly": "This submission was approved and is read-only.",
+    "approvedEditPublished": "To change what was published, edit the clinic or the doctor.",
+    "openApprovedFacility": "Edit the clinic",
+    "openApprovedProfessional": "Edit the doctor"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Spoken languages",

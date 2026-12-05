@@ -456,7 +456,11 @@
     "useExistingFacility": "使用此医疗机构",
     "linkedRecordsFailed": "无法加载关联的机构或医疗人员。现在批准会将其作为新记录添加。请重试。",
     "retryLinkedRecords": "重试",
-    "linkedFacilityReplacesNew": "医生将被添加到此机构。不会创建新机构，新机构的信息也不会保存。"
+    "linkedFacilityReplacesNew": "医生将被添加到此机构。不会创建新机构，新机构的信息也不会保存。",
+    "approvedReadOnly": "此申请已获批准，无法编辑。",
+    "approvedEditPublished": "如需修改已发布的内容，请编辑诊所或医生。",
+    "openApprovedFacility": "编辑诊所",
+    "openApprovedProfessional": "编辑医生"
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "医疗机构名称未知",

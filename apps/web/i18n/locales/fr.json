@@ -397,7 +397,11 @@
     "useExistingFacility": "Utiliser cette clinique",
     "linkedRecordsFailed": "L’établissement ou le professionnel lié n’a pas pu être chargé. L’approuver maintenant le créerait comme nouveau. Réessayez.",
     "retryLinkedRecords": "Réessayer",
-    "linkedFacilityReplacesNew": "Le médecin sera ajouté à cet établissement. Aucun nouvel établissement n'est créé et les informations du nouvel établissement ne sont pas enregistrées."
+    "linkedFacilityReplacesNew": "Le médecin sera ajouté à cet établissement. Aucun nouvel établissement n'est créé et les informations du nouvel établissement ne sont pas enregistrées.",
+    "approvedReadOnly": "Cette soumission a été approuvée et ne peut plus être modifiée.",
+    "approvedEditPublished": "Pour changer ce qui a été publié, modifiez la clinique ou le médecin.",
+    "openApprovedFacility": "Modifier la clinique",
+    "openApprovedProfessional": "Modifier le médecin"
   },
   "login": {
     "checkingauth": "Vérification de l’authentification…",

@@ -449,7 +449,11 @@
     "useExistingFacility": "Usar esta clínica",
     "linkedRecordsFailed": "Não foi possível carregar a instituição ou o profissional vinculado. Aprovar agora o adicionaria como novo. Tente novamente.",
     "retryLinkedRecords": "Tentar novamente",
-    "linkedFacilityReplacesNew": "O médico será adicionado a este estabelecimento. Nenhum novo estabelecimento é criado e os dados do novo estabelecimento não são salvos."
+    "linkedFacilityReplacesNew": "O médico será adicionado a este estabelecimento. Nenhum novo estabelecimento é criado e os dados do novo estabelecimento não são salvos.",
+    "approvedReadOnly": "Este envio foi aprovado e não pode mais ser editado.",
+    "approvedEditPublished": "Para mudar o que foi publicado, edite a clínica ou o médico.",
+    "openApprovedFacility": "Editar a clínica",
+    "openApprovedProfessional": "Editar o médico"
   },
   "login": {
     "checkingauth": "Verificando a autenticação…",

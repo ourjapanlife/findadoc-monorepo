@@ -594,7 +594,11 @@
     "useExistingFacility": "Gamitin ang klinikang ito",
     "linkedRecordsFailed": "Hindi ma-load ang naka-link na pasilidad o propesyonal. Kapag inaprubahan ngayon, idaragdag ito bilang bago. Subukang muli.",
     "retryLinkedRecords": "Subukang muli",
-    "linkedFacilityReplacesNew": "Idaragdag ang doktor sa pasilidad na ito. Walang bagong pasilidad na gagawin, at hindi ise-save ang mga detalye ng bagong pasilidad."
+    "linkedFacilityReplacesNew": "Idaragdag ang doktor sa pasilidad na ito. Walang bagong pasilidad na gagawin, at hindi ise-save ang mga detalye ng bagong pasilidad.",
+    "approvedReadOnly": "Naaprubahan na ang submission na ito at hindi na ito mae-edit.",
+    "approvedEditPublished": "Para baguhin ang nailathala, i-edit ang klinika o ang doktor.",
+    "openApprovedFacility": "I-edit ang klinika",
+    "openApprovedProfessional": "I-edit ang doktor"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Hindi ito natuloy. Pakisubukan muli.",

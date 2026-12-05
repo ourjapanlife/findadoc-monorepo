@@ -693,7 +693,11 @@
     "useExistingFacility": "Usa questa clinica",
     "linkedRecordsFailed": "Impossibile caricare la struttura o il professionista collegato. Approvando ora verrebbe aggiunto come nuovo. Riprova.",
     "retryLinkedRecords": "Riprova",
-    "linkedFacilityReplacesNew": "Il medico verrà aggiunto a questa struttura. Non viene creata una nuova struttura e i dati della nuova struttura non vengono salvati."
+    "linkedFacilityReplacesNew": "Il medico verrà aggiunto a questa struttura. Non viene creata una nuova struttura e i dati della nuova struttura non vengono salvati.",
+    "approvedReadOnly": "Questa segnalazione è stata approvata e non si può più modificare.",
+    "approvedEditPublished": "Per cambiare ciò che è stato pubblicato, modifica la clinica o il medico.",
+    "openApprovedFacility": "Modifica la clinica",
+    "openApprovedProfessional": "Modifica il medico"
   },
   "specialties": {
     "allergyAndImmunology": "Allergologo/Allergologa",
