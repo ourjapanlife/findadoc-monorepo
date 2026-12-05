@@ -803,9 +803,6 @@
     "editName": "Modifier ce nom",
     "closeEditName": "Arrêter de modifier ce nom"
   },
-  "noteInputField": {
-    "optional": "(facultatif)"
-  },
   "modInputField": {
     "optional": "Facultatif"
   },

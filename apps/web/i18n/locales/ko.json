@@ -853,9 +853,6 @@
     "editName": "이 이름 편집",
     "closeEditName": "이 이름 편집 종료"
   },
-  "noteInputField": {
-    "optional": "(선택)"
-  },
   "modInputField": {
     "optional": "선택"
   },

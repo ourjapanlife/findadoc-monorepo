@@ -40,6 +40,7 @@
                 <div
                     v-if="!currentExistingHealthcareProfessionals.length"
                     class="mod-picker"
+                    :class="{ 'mod-edit-only': !linkedFacilityLabels.length && !matchedFacility }"
                 >
                     <label
                         for="mod-edit-submission-form-facilities"
@@ -93,6 +94,7 @@
                 <div
                     v-if="!currentFacilityRelations.length"
                     class="mod-picker"
+                    :class="{ 'mod-edit-only': !linkedHealthcareProfessionalLabels.length }"
                 >
                     <label
                         for="mod-edit-submission-form-healthcare-professionals"

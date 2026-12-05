@@ -853,9 +853,6 @@
     "editName": "यो नाम सम्पादन गर्नुहोस्",
     "closeEditName": "यो नाम सम्पादन गर्न रोक्नुहोस्"
   },
-  "noteInputField": {
-    "optional": "(ऐच्छिक)"
-  },
   "modForm": {
     "edit": "सम्पादन",
     "preview": "पूर्वावलोकन",

@@ -853,9 +853,6 @@
     "editName": "Edit nama ini",
     "closeEditName": "Berhenti mengedit nama ini"
   },
-  "noteInputField": {
-    "optional": "(opsional)"
-  },
   "modForm": {
     "edit": "Ubah",
     "preview": "Pratinjau",

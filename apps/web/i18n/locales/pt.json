@@ -803,9 +803,6 @@
     "shikoku": "Shikoku",
     "kyushu": "Kyushu e Okinawa"
   },
-  "noteInputField": {
-    "optional": "(opcional)"
-  },
   "modInputField": {
     "optional": "Opcional"
   },

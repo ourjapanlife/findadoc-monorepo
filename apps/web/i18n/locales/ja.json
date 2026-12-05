@@ -803,9 +803,6 @@
     "shikoku": "四国",
     "kyushu": "九州・沖縄"
   },
-  "noteInputField": {
-    "optional": "（任意）"
-  },
   "modForm": {
     "edit": "編集",
     "preview": "プレビュー",

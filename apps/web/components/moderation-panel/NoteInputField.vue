@@ -10,7 +10,7 @@
                 v-if="!required"
                 class="ml-1 font-normal text-primary-text-muted"
             >
-                ({{ t('noteInputField.optional') }})
+                ({{ t('modInputField.optional') }})
             </span>
         </label>
         <textarea
