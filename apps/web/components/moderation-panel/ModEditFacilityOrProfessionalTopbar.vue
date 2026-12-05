@@ -178,11 +178,11 @@ import { returnWithSuccessToast } from '~/composables/useModerationActionFeedbac
 import { guardWithErrorToast } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey } from '~/utils/formErrorMessage'
 import { handleModerationResponseErrors, toastUnexpectedModerationError } from '~/composables/useModerationResponseHandling'
-import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
+import { Locale, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
 import { ErrorCode } from '~/typedefs/serverResponse'
 import { arraysAreEqual } from '~/utils/arrayUtils'
 import { hasBothProfessionalNames } from '~/utils/professionalNames'
-import { formatHealthcareProfessionalName } from '~/utils/nameUtils'
+import { bilingualName, formatHealthcareProfessionalName } from '~/utils/nameUtils'
 import { toGqlLocale } from '~/utils/activeLocale'
 import { hasServerErrors, leaveToModerationDashboard, getModerationDashboardViewForScreen } from '~/utils/moderationUtils'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
@@ -433,11 +433,14 @@ const archiveDialogTitle = computed(() => (moderationScreenStore.editFacilityScr
 const archiveDialogMessage = computed(() => (moderationScreenStore.editFacilityScreenIsActive()
     ? t('modEditFacilityOrHPTopbar.archiveExplanationFacility', {
         id: selectedId.value,
-        facility: facilitiesStore.selectedFacilityData?.nameEn ?? ''
+        facility: bilingualName(facilitiesStore.selectedFacilityData?.nameEn, facilitiesStore.selectedFacilityData?.nameJa)
     })
     : t('modEditFacilityOrHPTopbar.archiveExplanationHealthcareProfessional', {
         id: selectedId.value,
-        healthcareProfessional: professionalName.value
+        healthcareProfessional: bilingualName(
+            formatHealthcareProfessionalName(healthcareProfessionalsStore.selectedHealthcareProfessionalData?.names, Locale.EnUs),
+            formatHealthcareProfessionalName(healthcareProfessionalsStore.selectedHealthcareProfessionalData?.names, Locale.JaJp)
+        )
     })))
 
 /** Archives the open record with the reason from the dialog. The record stays, hidden from the public. */
