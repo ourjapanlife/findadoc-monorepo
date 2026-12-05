@@ -24,7 +24,9 @@
         "purge:booking-uploads": "node --loader ts-node/esm utils/purgeExpiredBookingUploads.ts",
         "purge:booking-uploads:write": "node --loader ts-node/esm utils/purgeExpiredBookingUploads.ts --write",
         "lint": "eslint -c eslint.config.js .",
-        "typecheck": "tsc --noEmit && node --loader ts-node/esm scripts/seed/data.ts"
+        "typecheck": "tsc --noEmit && node --loader ts-node/esm scripts/seed/data.ts",
+        "backfill:primary-license": "node --loader ts-node/esm utils/backfillPrimaryLicense.ts",
+        "backfill:primary-license:write": "node --loader ts-node/esm utils/backfillPrimaryLicense.ts --write"
     },
     "repository": {
         "type": "git",

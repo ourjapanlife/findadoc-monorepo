@@ -132,6 +132,57 @@ describe('updateHealthcareProfessional', () => {
     })
 })
 
+describe('primary license', () => {
+    async function createWithDegrees(degrees: Degree[]) {
+        return request(gqlApiUrl).post('').send({
+            query: createHealthcareProfessionalMutation,
+            variables: { input: { ...generateCreateProfessionalInput({ facilityIds: sharedFacilityIds }), degrees } }
+        })
+    }
+
+    function errorsOf(response: { body?: { errors?: { extensions: { errors: Error[] } }[] } }): Error[] {
+        return response.body?.errors?.[0]?.extensions.errors ?? []
+    }
+
+    test('creates a professional with one clinical license as its primary license', async () => {
+        const created = await createWithDegrees([Degree.Dds, Degree.PhD])
+
+        expect(created.body?.errors).toBeUndefined()
+        expect(created.body.data.createHealthcareProfessional.primaryLicense).toBe(Degree.Dds)
+    })
+
+    test('refuses a professional with no clinical license', async () => {
+        const created = await createWithDegrees([Degree.PhD])
+
+        expect(errorsOf(created)).toEqual([
+            { field: 'degrees', errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED, httpStatus: 400 }
+        ])
+    })
+
+    test('refuses two clinical licenses until the moderator picks one', async () => {
+        const created = await createWithDegrees([Degree.Md, Degree.Do])
+
+        expect(errorsOf(created)[0]?.errorCode).toBe(ErrorCode.PRIMARY_LICENSE_REQUIRED)
+    })
+
+    test('refuses an edit that would leave the professional without a primary license', async () => {
+        const created = await createWithDegrees([Degree.Md])
+        const id = created.body.data.createHealthcareProfessional.id as string
+
+        const cleared = await request(gqlApiUrl).post('').send({
+            query: updateHealthcareProfessionalMutation,
+            variables: { id, input: { degrees: [Degree.Mph] } }
+        })
+        expect(errorsOf(cleared)[0]?.errorCode).toBe(ErrorCode.PRIMARY_LICENSE_REQUIRED)
+
+        const kept = await request(gqlApiUrl).post('').send({
+            query: updateHealthcareProfessionalMutation,
+            variables: { id, input: { degrees: [Degree.Md, Degree.Mph] } }
+        })
+        expect(kept.body?.errors).toBeUndefined()
+    })
+})
+
 describe('archiveHealthcareProfessional', () => {
     test('hides a professional from public reads, keeps the record, and unarchives it', async () => {
         const createRequest = {
@@ -405,6 +456,7 @@ export const createHealthcareProfessionalMutation = `mutation test_createHealthc
             locale
         }
         degrees
+        primaryLicense
         specialties
         facilityIds
         spokenLanguages

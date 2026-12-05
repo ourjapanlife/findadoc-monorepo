@@ -38,28 +38,16 @@ describe('professional license picker', () => {
             primaryLicense: null,
             additionalCredentials: [Degree.PhD],
             preservedClinicalLicenses: [Degree.Md, Degree.Do],
-            hiddenDegrees: [],
-            keepBoth: false
+            hiddenDegrees: []
         })).toEqual([Degree.Md, Degree.Do, Degree.PhD])
     })
 
-    it('keeps a confirmed dual and applies a chosen primary', () => {
-        const preserved = {
+    it('keeps only the chosen primary among the clinical licenses', () => {
+        expect(degreesFromForm({
             additionalCredentials: [Degree.Mph],
             preservedClinicalLicenses: [Degree.Dds, Degree.Dmd],
-            hiddenDegrees: [Degree.Dvm]
-        }
-
-        expect(degreesFromForm({
-            ...preserved,
-            primaryLicense: null,
-            keepBoth: true
-        })).toEqual([Degree.Dds, Degree.Dmd, Degree.Mph, Degree.Dvm])
-
-        expect(degreesFromForm({
-            ...preserved,
-            primaryLicense: Degree.Dds,
-            keepBoth: false
+            hiddenDegrees: [Degree.Dvm],
+            primaryLicense: Degree.Dds
         })).toEqual([Degree.Dds, Degree.Mph, Degree.Dvm])
     })
 

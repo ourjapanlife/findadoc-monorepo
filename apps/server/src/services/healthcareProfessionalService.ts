@@ -20,6 +20,15 @@ type StoredLicenseContext = {
     licenseReview: string | null
 }
 
+/** The refusal for a professional left without one primary clinical license. */
+export function primaryLicenseRequired(): Result<gqlTypes.HealthcareProfessional> {
+    return {
+        data: {} as gqlTypes.HealthcareProfessional,
+        hasErrors: true,
+        errors: [{ field: 'degrees', errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED, httpStatus: 400 }]
+    }
+}
+
 // Builds a partial update patch for Healthcare Professional rows.
 export function buildHpUpdatePatch(
     fields: Partial<gqlTypes.UpdateHealthcareProfessionalInput>,
@@ -412,6 +421,9 @@ export async function createHealthcareProfessional(
         if (validationResult.hasErrors) {
             return validationResult as Result<gqlTypes.HealthcareProfessional>
         }
+        if (licensed.primaryLicense === null) {
+            return primaryLicenseRequired()
+        }
 
         // Business rule - validate facility IDs
         // HP must be linked to EXACTLY ONE facility
@@ -576,6 +588,13 @@ export const updateHealthcareProfessional = async (
                 licenseReview: currentHp.license_review
             })
 
+            // Every saved professional keeps one primary license, so an edit cannot clear it, and an
+            // edit to a row that never had one must pick one.
+            const nextPrimary = 'primary_license' in updatePatch ? updatePatch.primary_license : currentHp.primary_license
+            if (nextPrimary === null || nextPrimary === undefined) {
+                throw new Error('PRIMARY_LICENSE_REQUIRED')
+            }
+
             // Update scalar fields (always touch updatedDate)
             const hasChanges = Object.keys(updatePatch).length > 1 // More than just updatedDate
 
@@ -676,6 +695,10 @@ export const updateHealthcareProfessional = async (
                     httpStatus: 404 
                 }]
             }
+        }
+
+        if (errorMessage === 'PRIMARY_LICENSE_REQUIRED') {
+            return primaryLicenseRequired()
         }
 
         // Handle INVALID_FACILITY_RELATIONSHIP error

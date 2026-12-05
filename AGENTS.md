@@ -192,6 +192,8 @@ A professional has one primary clinical license. PhD, MPH, and DSc are additiona
 
 The #1014 license backfill has run on production. `degrees` keeps the submitted list. MD+DO is `NEEDS_REVIEW` with recommendation `MD`. DDS+DMD is `NEEDS_REVIEW` with recommendation `one_dental_license`. A row with `license_review = CONFIRMED`, or one that already has `primary_license`, keeps it (`licenseColumnsForDegrees` in `apps/server/src/licenses/professionalLicense.ts`). A new professional is not given a license. The moderator chooses one.
 
+Every professional has a primary license. Create, update, and approval refuse a professional without one (`PRIMARY_LICENSE_REQUIRED`), and the edit form has no "keep both" choice. `apps/server/utils/backfillPrimaryLicense.ts` fills the existing rows: MD for MD+DO, else the clinical license listed first, else DDS when every specialty is dental and MD when every specialty is a physician's. It lists the rest by id for a moderator. A `CHECK` on `primary_license` follows once that backfill has run on production and the listed rows are fixed.
+
 ## Specialties
 
 `ENT_SPECIALIST` and `OTOLARYNGOLOGY` are the same department (耳鼻咽喉科). `OTOLARYNGOLOGY` stays, and `ENT_SPECIALIST` stays in the enum and is hidden from pickers (`HIDDEN_SPECIALTIES` in `packages/utils/src/specialties.ts`). The #277 backfill has run on production, and its script is deleted. No professional holds `ENT_SPECIALIST`. Do not store it again.
