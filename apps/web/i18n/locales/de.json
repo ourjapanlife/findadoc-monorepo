@@ -1735,5 +1735,36 @@
     "disclaimer": "Dieser Leitfaden ist eine allgemeine Information, keine medizinische oder rechtliche Beratung. Regeln ändern sich, also prüfe die unten verlinkten offiziellen Seiten und frag einen Arzt oder Apotheker zu deiner Situation.",
     "sourcesHeading": "Offizielle Quellen",
     "relatedHeading": "Klinik finden"
+  },
+  "modSearchBar": {
+    "searching": "Suche läuft…",
+    "searchFailed": "Die Suche ist fehlgeschlagen. Bitte erneut versuchen.",
+    "resultCount": "Keine Ergebnisse | {count} Ergebnis | {count} Ergebnisse"
+  },
+  "modTokenList": {
+    "noneSelected": "Nichts ausgewählt",
+    "remove": "{name} entfernen"
+  },
+  "degreeNames": {
+    "CNM": "Zertifizierte Pflegehebamme",
+    "DC": "Doktor der Chiropraktik",
+    "DDS": "Doktor der Zahnchirurgie",
+    "DMD": "Doktor der Zahnmedizin",
+    "DNP": "Doktor der Pflegepraxis",
+    "DO": "Doktor der osteopathischen Medizin",
+    "DPM": "Doktor der Podologie",
+    "DPT": "Doktor der Physiotherapie",
+    "DSW": "Doktor der Sozialarbeit",
+    "DSc": "Doktor der Naturwissenschaften",
+    "DVM": "Doktor der Veterinärmedizin",
+    "EdD": "Doktor der Erziehungswissenschaften",
+    "MD": "Doktor der Medizin",
+    "MPH": "Master in öffentlicher Gesundheit",
+    "NP": "Pflegefachperson mit erweiterter Praxis",
+    "OD": "Doktor der Optometrie",
+    "PA": "Arztassistent",
+    "PhD": "Doktor der Philosophie",
+    "PharmD": "Doktor der Pharmazie",
+    "PsyD": "Doktor der Psychologie"
   }
 }

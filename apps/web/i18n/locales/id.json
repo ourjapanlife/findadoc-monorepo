@@ -1735,5 +1735,36 @@
     "disclaimer": "Panduan ini adalah informasi umum, bukan nasihat medis atau hukum. Aturan bisa berubah, jadi periksa halaman resmi di bawah dan tanyakan kepada dokter atau apoteker tentang kondisi Anda.",
     "sourcesHeading": "Sumber resmi",
     "relatedHeading": "Cari klinik"
+  },
+  "modSearchBar": {
+    "searching": "Mencari…",
+    "searchFailed": "Pencarian gagal. Coba lagi.",
+    "resultCount": "Tidak ada hasil | {count} hasil | {count} hasil"
+  },
+  "modTokenList": {
+    "noneSelected": "Belum ada yang dipilih",
+    "remove": "Hapus {name}"
+  },
+  "degreeNames": {
+    "CNM": "Bidan perawat bersertifikat",
+    "DC": "Doktor kiropraktik",
+    "DDS": "Doktor bedah gigi",
+    "DMD": "Doktor kedokteran gigi",
+    "DNP": "Doktor praktik keperawatan",
+    "DO": "Doktor kedokteran osteopati",
+    "DPM": "Doktor kedokteran podiatri",
+    "DPT": "Doktor terapi fisik",
+    "DSW": "Doktor pekerjaan sosial",
+    "DSc": "Doktor sains",
+    "DVM": "Doktor kedokteran hewan",
+    "EdD": "Doktor pendidikan",
+    "MD": "Dokter medis",
+    "MPH": "Magister kesehatan masyarakat",
+    "NP": "Perawat praktisi",
+    "OD": "Doktor optometri",
+    "PA": "Asisten dokter",
+    "PhD": "Doktor filsafat",
+    "PharmD": "Doktor farmasi",
+    "PsyD": "Doktor psikologi"
   }
 }

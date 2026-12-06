@@ -66,10 +66,15 @@
                         :fields-to-display-callback="facilitiesFieldsToDisplayCallback"
                         :default-suggestions="facilitiesStore.facilityData"
                         :searching="applyFacilitySearch.pending.value"
+                        :search-failed="applyFacilitySearch.failed.value"
                         @search-input-blur="applyFacilitySearch.cancel"
                         @search-input-change="handleFacilitySearchInputChange"
                     />
-                    <ModTokenList :labels="linkedFacilityLabels" />
+                    <ModTokenList
+                        :labels="linkedFacilityLabels"
+                        removable
+                        @remove="removeLinkedFacility"
+                    />
                     <p
                         v-if="currentFacilityRelations.length"
                         class="mt-2 text-sm text-primary-text-muted"
@@ -106,10 +111,15 @@
                         :fields-to-display-callback="healthcareProfessionalsToDisplayCallback"
                         :default-suggestions="healthcareProfessionalsStore.healthcareProfessionalsData"
                         :searching="applyHealthcareProfessionalSearch.pending.value"
+                        :search-failed="applyHealthcareProfessionalSearch.failed.value"
                         @search-input-blur="applyHealthcareProfessionalSearch.cancel"
                         @search-input-change="handleHealthcareProfessionalsInputChange"
                     />
-                    <ModTokenList :labels="linkedHealthcareProfessionalLabels" />
+                    <ModTokenList
+                        :labels="linkedHealthcareProfessionalLabels"
+                        removable
+                        @remove="removeLinkedHealthcareProfessional"
+                    />
                 </div>
                 <div
                     v-show="!currentExistingHealthcareProfessionals.length"
@@ -152,7 +162,7 @@ import { guardWithErrorToastAndEffect } from '~/composables/useModerationGuardFe
 import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '~/utils/formErrorMessage'
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
-import { mapIdsToEntities } from '~/utils/moderationSearchUtils'
+import { mapIdsToEntities, withoutIndex } from '~/utils/moderationSearchUtils'
 import { fetchFacilityById, fetchHealthcareProfessionalsWithCount } from '~/utils/graphqlHelpers'
 import { useDirectoryPickerSearch } from '~/composables/useDirectoryPickerSearch'
 import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch'
@@ -249,6 +259,14 @@ const selectedHealthcareProfessionalsModel = computed({
         }
     }
 })
+
+function removeLinkedFacility(index: number) {
+    selectedFacilityRelationsModel.value = withoutIndex(currentFacilityRelations.value, index)
+}
+
+function removeLinkedHealthcareProfessional(index: number) {
+    selectedHealthcareProfessionalsModel.value = withoutIndex(currentExistingHealthcareProfessionals.value, index)
+}
 
 const { match: matchedFacility } = useExistingFacilityMatch(
     () => facilitiesStore.facilitySectionFields.googlemapsURL

@@ -1735,5 +1735,36 @@
     "disclaimer": "Ce guide est une information générale, pas un avis médical ou juridique. Les règles changent : vérifiez les pages officielles ci-dessous et demandez à un médecin ou à un pharmacien pour votre situation.",
     "sourcesHeading": "Sources officielles",
     "relatedHeading": "Trouver une clinique"
+  },
+  "modSearchBar": {
+    "searching": "Recherche en cours…",
+    "searchFailed": "La recherche a échoué. Réessayez.",
+    "resultCount": "Aucun résultat | {count} résultat | {count} résultats"
+  },
+  "modTokenList": {
+    "noneSelected": "Aucune sélection",
+    "remove": "Retirer {name}"
+  },
+  "degreeNames": {
+    "CNM": "Infirmière sage-femme certifiée",
+    "DC": "Docteur en chiropraxie",
+    "DDS": "Docteur en chirurgie dentaire",
+    "DMD": "Docteur en médecine dentaire",
+    "DNP": "Docteur en pratique infirmière",
+    "DO": "Docteur en médecine ostéopathique",
+    "DPM": "Docteur en médecine podiatrique",
+    "DPT": "Docteur en physiothérapie",
+    "DSW": "Docteur en travail social",
+    "DSc": "Docteur ès sciences",
+    "DVM": "Docteur en médecine vétérinaire",
+    "EdD": "Docteur en sciences de l'éducation",
+    "MD": "Docteur en médecine",
+    "MPH": "Master en santé publique",
+    "NP": "Infirmier praticien",
+    "OD": "Docteur en optométrie",
+    "PA": "Assistant médical",
+    "PhD": "Docteur en philosophie",
+    "PharmD": "Docteur en pharmacie",
+    "PsyD": "Docteur en psychologie"
   }
 }

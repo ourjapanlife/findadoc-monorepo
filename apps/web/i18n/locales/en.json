@@ -1735,5 +1735,36 @@
     "disclaimer": "This guide is general information, not medical or legal advice. Rules change, so check the official pages linked below, and ask a doctor or pharmacist about your own situation.",
     "sourcesHeading": "Official sources",
     "relatedHeading": "Find a clinic"
+  },
+  "modSearchBar": {
+    "searching": "Searching…",
+    "searchFailed": "Search failed. Try again.",
+    "resultCount": "No results | {count} result | {count} results"
+  },
+  "modTokenList": {
+    "noneSelected": "None selected",
+    "remove": "Remove {name}"
+  },
+  "degreeNames": {
+    "CNM": "Certified Nurse Midwife",
+    "DC": "Doctor of Chiropractic",
+    "DDS": "Doctor of Dental Surgery",
+    "DMD": "Doctor of Dental Medicine",
+    "DNP": "Doctor of Nursing Practice",
+    "DO": "Doctor of Osteopathic Medicine",
+    "DPM": "Doctor of Podiatric Medicine",
+    "DPT": "Doctor of Physical Therapy",
+    "DSW": "Doctor of Social Work",
+    "DSc": "Doctor of Science",
+    "DVM": "Doctor of Veterinary Medicine",
+    "EdD": "Doctor of Education",
+    "MD": "Doctor of Medicine",
+    "MPH": "Master of Public Health",
+    "NP": "Nurse Practitioner",
+    "OD": "Doctor of Optometry",
+    "PA": "Physician Assistant",
+    "PhD": "Doctor of Philosophy",
+    "PharmD": "Doctor of Pharmacy",
+    "PsyD": "Doctor of Psychology"
   }
 }
