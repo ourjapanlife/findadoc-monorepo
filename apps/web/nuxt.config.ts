@@ -21,6 +21,7 @@ import { CLINIC_HOST_BOOTSTRAP, CLINIC_LANDING_MODE, CLINIC_PREVIEW_SHELL_SLUGS 
 import { writeClinicPreviewShells } from './utils/nuxt/clinicPreviewShell'
 import { writeUmamiProxyRedirects } from './utils/nuxt/umamiProxy'
 import { writeSearchDirectorySnapshot } from './utils/nuxt/searchDirectorySnapshot'
+import { writeSlashRedirects } from './utils/nuxt/slashRedirects'
 import { isPrimaryPrerenderShard, prerenderShardFromEnv } from './utils/prerenderShard'
 import {
     applyEntityDirectoryToNitro,
@@ -326,16 +327,18 @@ export default defineNuxtConfig({
             // Generate is static, so the proxy destinations have to be baked into
             // the publish dir. Dev never has the env vars in the browser tag.
             nitro.hooks.hook('close', async () => {
-                if (!PRIMARY_PRERENDER_SHARD) {
-                    return
-                }
                 const publicDir = nitro.options.output.publicDir
-                await writeUmamiProxyRedirects(publicDir)
-                for (const slug of CLINIC_PREVIEW_SHELL_SLUGS) {
-                    await writeClinicPreviewShells(publicDir, slug)
+                if (PRIMARY_PRERENDER_SHARD) {
+                    await writeUmamiProxyRedirects(publicDir)
+                    for (const slug of CLINIC_PREVIEW_SHELL_SLUGS) {
+                        await writeClinicPreviewShells(publicDir, slug)
+                    }
+                    // The directory this build already fetched, for /search to show at once (#242).
+                    await writeSearchDirectorySnapshot(publicDir, (await entityDirectoryForGenerate())?.rows)
                 }
-                // The directory this build already fetched, for /search to show at once (#242).
-                await writeSearchDirectorySnapshot(publicDir, (await entityDirectoryForGenerate())?.rows)
+                // Every shard: `/tokyo/` redirects to `/tokyo`. Amplify cannot express that as a rule.
+                const redirects = await writeSlashRedirects(publicDir)
+                console.info(`[slash redirects] ${redirects} pages`)
             })
         }
     },

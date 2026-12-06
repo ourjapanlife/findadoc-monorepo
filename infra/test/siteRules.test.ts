@@ -15,13 +15,12 @@ function firstMatch(path: string) {
 }
 
 describe('siteRules', () => {
-    it('serves a slashed page URL from the slashless page file', () => {
-        assert.deepEqual(firstMatch('/tokyo/'), { source: '/<*>/', target: '/<*>.html', status: '200' })
-        assert.deepEqual(firstMatch('/ja-JP/tokyo/dentistry/'), {
-            source: '/<*>/',
-            target: '/<*>.html',
-            status: '200'
-        })
+    it('puts a wildcard only at the end of a source, the one place Amplify honours it', () => {
+        for (const rule of rules) {
+            const wildcards = rule.source.split('<*>').length - 1
+            assert.ok(wildcards <= 1, `${rule.source} has more than one <*>`)
+            assert.ok(wildcards === 0 || rule.source.endsWith('<*>'), `${rule.source} has text after <*>`)
+        }
     })
 
     it('never redirects a slashed URL, because Amplify 301s the slashless path back to it', () => {
@@ -31,13 +30,9 @@ describe('siteRules', () => {
         }
     })
 
-    it('leaves the homepage to its own file', () => {
-        assert.notEqual(firstMatch('/')?.source, '/<*>/')
-    })
-
-    it('keeps client-only routes ahead of the slash rule', () => {
-        assert.equal(firstMatch('/vi-VN/book/some-clinic/')?.target, '/200.html')
-        assert.equal(firstMatch('/u/someone/')?.target, '/200.html')
+    it('keeps client-only routes ahead of the not-found fallback', () => {
+        assert.equal(firstMatch('/vi-VN/book/some-clinic')?.target, '/200.html')
+        assert.equal(firstMatch('/u/someone')?.target, '/200.html')
     })
 
     it('ends with the not-found fallback', () => {

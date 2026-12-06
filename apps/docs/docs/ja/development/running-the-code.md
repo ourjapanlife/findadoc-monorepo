@@ -90,7 +90,9 @@ pnpm dev:seeded
 
 DNSゾーンは Route 53 のままにします。ネームサーバーは変えません。Amplify は本番ブランチで `*.findadoc.jp` を既に配信しているので、クリニックのホスト名はそのワイルドカードです。プルリクエストのプレビューは別の Amplify ホストです。`{slug}.findadoc.jp` ではありません。そのホストで `/clinic/multilingual-online-clinic?preview=1` を開きます。ビルドがそのパスにアプリのシェルを置き、クエリが30日間のCookieを保存し、ページは `https://api.findadoc.jp` からクリニックを読みます。ショーケースの行がそのデータベースにある必要があります。`*` は `findadoc.jp` そのものを含みません。`www`、`api`、`mcp`、`docs` に既にあるレコードは `*` より具体的なので、そのままです。クリニックのスラッグは変わりません。
 
-リダイレクトとリライトのルールは Amplify アプリのもので、`infra/lib/webStack.ts` の `siteRules()` にあります。プレビューは本番アプリのルールを使うので、ルールの変更は `Infra` ワークフローが `main` からデプロイして初めて本番に出ます。`pnpm --filter @findadoc/infra test` はルールの順番を確認します。デプロイのたびに、`Infra` ワークフローが www.findadoc.jp に対して `.github/scripts/check-site-rules.sh` を実行します。ステータスが違うか、リダイレクトがループすると失敗します。ページはスラッシュなしのファイル（`about.html`）です。Amplify はファイルのないスラッシュなしのパスをスラッシュ付きのパスへ301するので、スラッシュ付きのURLをスラッシュなしへリダイレクトするルールは作りません。`/about/` は `about.html` を200で返し、canonical は `/about` です。
+リダイレクトとリライトのルールは Amplify アプリのもので、`infra/lib/webStack.ts` の `siteRules()` にあります。プレビューは本番アプリのルールを使うので、ルールの変更は `Infra` ワークフローが `main` からデプロイして初めて本番に出ます。Amplify は `<*>` をソースの末尾でしか受け付けず、それ以外の位置にあるルールは無視します。`pnpm --filter @findadoc/infra test` はそれとルールの順番を確認します。
+
+ページはスラッシュなしのファイル（`about.html`）です。Amplify はファイルのないスラッシュなしのパスをスラッシュ付きのパスへ301するので、スラッシュ付きのURLをスラッシュなしへリダイレクトするルールはループになり、作れません。代わりに、generate がすべてのページに `about/index.html` を書き出します。これは `/about` へすぐ移動するページで、canonical は `/about` です（`apps/web/utils/nuxt/slashRedirects.ts`）。`.github/scripts/check-site-urls.sh` はページ、スラッシュ付きのページURL、存在しないパスを確認します。`Web` ワークフローはプルリクエストのプレビューごとと、デプロイ後の www.findadoc.jp に対して実行し、`Infra` ワークフローはインフラのデプロイ後に実行します。
 
 ### 新しいクリニックと医師のページ
 

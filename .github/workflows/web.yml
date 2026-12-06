@@ -17,6 +17,7 @@ on:
       - .github/scripts/amplify-hosting.sh
       - .github/scripts/run-lighthouse.sh
       - .github/scripts/preview-comment.mjs
+      - .github/scripts/check-site-urls.sh
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
@@ -30,6 +31,7 @@ on:
       - .github/scripts/amplify-hosting.sh
       - .github/scripts/run-lighthouse.sh
       - .github/scripts/preview-comment.mjs
+      - .github/scripts/check-site-urls.sh
 
 permissions:
   contents: read
@@ -213,6 +215,13 @@ jobs:
           else
             bash .github/scripts/amplify-hosting.sh deploy main
           fi
+
+      # Pages, slashed page URLs, and unknown paths, on the site just published: the preview on a pull
+      # request, www.findadoc.jp on main. Amplify can take a minute to serve a new deployment.
+      - name: Check the site URLs
+        env:
+          SITE_URL: ${{ github.event_name == 'pull_request' && steps.publish.outputs.url || 'https://www.findadoc.jp' }}
+        run: bash .github/scripts/check-site-urls.sh "$SITE_URL"
 
       - name: Measure the preview
         if: github.event_name == 'pull_request'

@@ -184,9 +184,8 @@ function siteBuildSpec(): string {
 /**
  * Amplify rules, first match wins. Exported for `test/siteRules.test.ts`.
  *
- * Pages are slashless files (`tokyo.html`), and Amplify answers a slashless path with no file by 301ing it to
- * the slashed path. So a slashed URL is served as a 200 rewrite, never redirected to the slashless one: that
- * redirect would loop with Amplify's own. The page's canonical is slashless.
+ * Amplify ignores a source with anything after `<*>`, so a rule cannot map `/tokyo/` to `tokyo.html`.
+ * Generate writes `tokyo/index.html` as a redirect to `/tokyo` instead (`apps/web/utils/nuxt/slashRedirects.ts`).
  */
 export function siteRules(): CfnApp.CustomRuleProperty[] {
     const rewrite = (locales: string[], paths: string[]) => ['', ...locales].flatMap(locale => {
@@ -203,7 +202,6 @@ export function siteRules(): CfnApp.CustomRuleProperty[] {
         { source: '/stats.js', target: 'https://cloud.umami.is/script.js', status: '200' },
         { source: '/api/send', target: 'https://gateway.umami.is/api/send', status: '200' },
         ...clientRules,
-        { source: '/<*>/', target: '/<*>.html', status: '200' },
         { source: '/<*>', target: '/<*>.html', status: '404-200' },
     ]
 }
