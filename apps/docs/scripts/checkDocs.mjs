@@ -25,19 +25,31 @@ function markdownFiles(directory) {
     })
 }
 
+// The `packages:` list in pnpm-workspace.yaml: `apps/*` style globs and plain directories such as `infra`.
+function workspaceDirectories() {
+    const workspace = fs.readFileSync(path.join(repoRoot, 'pnpm-workspace.yaml'), 'utf8')
+    const list = (workspace.split(/^packages:\n/m)[1] ?? '').split(/^\S/m)[0]
+    const entries = [...list.matchAll(/^ {2}- (\S+)$/gm)].map(match => match[1].replace(/^["']|["']$/g, ''))
+    return entries.flatMap(entry => {
+        if (!entry.endsWith('/*')) {
+            return [entry]
+        }
+        const group = entry.slice(0, -2)
+        return fs.readdirSync(path.join(repoRoot, group)).map(name => path.join(group, name))
+    })
+}
+
 function packageScripts() {
     const scriptsByPackage = new Map()
     const root = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
     scriptsByPackage.set('root', new Set(Object.keys(root.scripts ?? {})))
-    for (const group of ['apps', 'packages']) {
-        for (const name of fs.readdirSync(path.join(repoRoot, group))) {
-            const manifestPath = path.join(repoRoot, group, name, 'package.json')
-            if (!fs.existsSync(manifestPath)) {
-                continue
-            }
-            const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
-            scriptsByPackage.set(manifest.name, new Set(Object.keys(manifest.scripts ?? {})))
+    for (const directory of workspaceDirectories()) {
+        const manifestPath = path.join(repoRoot, directory, 'package.json')
+        if (!fs.existsSync(manifestPath)) {
+            continue
         }
+        const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+        scriptsByPackage.set(manifest.name, new Set(Object.keys(manifest.scripts ?? {})))
     }
     return { scriptsByPackage, packageManager: root.packageManager }
 }
