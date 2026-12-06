@@ -8,6 +8,7 @@ import {
     specialtyFacetSlug
 } from './facetPath'
 import { prefectureHubPath } from './hubPath'
+import { hubPlaceName } from './hubLabels'
 import { listPrefectureJapanEn, listPrefectureJapanJa } from './prefectureNames'
 import { specialtySearchParam } from './searchDirectory'
 import { DOCTOR_GENDERS, type DoctorGender } from './searchMoreFilters'
@@ -31,8 +32,8 @@ export interface PrefectureEntry {
 }
 
 /** The picker label: the name for the reader's language, with the count when it is known. */
-export function prefectureOptionLabel(entry: PrefectureEntry, japanese: boolean): string {
-    const name = japanese ? entry.nameJa : entry.name
+export function prefectureOptionLabel(entry: PrefectureEntry, uiLocale: string): string {
+    const name = hubPlaceName(entry.name, entry.nameJa, uiLocale)
     return entry.approximateFacilities === undefined ? name : `${name} (${entry.approximateFacilities})`
 }
 
@@ -136,6 +137,18 @@ export function homeAreaPrefectures(
 
     const rest = prefectures.filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
     return rest.length > 0 ? rest.slice(0, TOP_PREFECTURE_COUNT) : topPrefectures
+}
+
+/**
+ * Every prefecture hub this build generates, north to south, so each one has a link from the
+ * homepage and not only from its own clinics. It reads the full prefecture list, never the
+ * stats, which can miss a prefecture whose name is spelled another way. Empty outside generate.
+ */
+export function allPrefectureHubs(generatedPrefectureHubs: readonly string[] | null | undefined): PrefectureEntry[] {
+    if (!Array.isArray(generatedPrefectureHubs)) {
+        return []
+    }
+    return ALL_PREFECTURES.filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
 }
 
 /**

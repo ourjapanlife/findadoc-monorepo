@@ -70,7 +70,7 @@ import { bookingClinicPath } from '~/utils/booking/paths'
 import { useClinicPreviewAccess } from '~/composables/useClinicLanding'
 import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 import { facilityCrumbs, facilityFacetLinks, facilityHubPaths } from '~/utils/directoryLinks'
-import { loadFacetLinkCatalog } from '~/utils/hubDirectory'
+import { loadCityHubIndexable, loadFacetLinkCatalog } from '~/utils/hubDirectory'
 import { isJapaneseLocale } from '~/utils/activeLocale'
 import { formatPageTitle } from '~/utils/site'
 import { breadcrumbListJsonLd, facilityLanguageCodes, jsonLdScript, medicalClinicJsonLd } from '~/utils/structuredData'
@@ -112,6 +112,15 @@ const { data: facetLinks } = await useAsyncData(
     }
 )
 
+// A one-clinic city hub is noindex, so the breadcrumb skips it. Unknown keeps the city.
+const { data: cityHubIndexable } = await useAsyncData(
+    `clinic-city-hub:${facilityId}`,
+    async () => {
+        const cityPath = facilityHubPaths(data.value?.contact?.address, data.value?.online).cityPath
+        return cityPath ? (await loadCityHubIndexable(cityPath)) ?? true : false
+    }
+)
+
 if (!data.value) {
     throw createError({ statusCode: 404, statusMessage: 'Page not found' })
 }
@@ -150,7 +159,7 @@ const japanese = computed(() => isJapaneseLocale(locale.value))
 
 const displayName = computed(() => {
     const record = facility.value
-    return (japanese.value ? record.nameJa : record.nameEn) || record.nameEn
+    return ((japanese.value ? record.nameJa : record.nameEn) || record.nameEn).trim()
 })
 
 const alternateName = computed(() => {
@@ -174,6 +183,17 @@ const clinicSpecialties = computed(() => [...new Set(facility.value.healthcarePr
             .find(option => option.code === code)?.displayText ?? ''
     })))
 
+/** The clinic's city in the page's language; none for an online clinic. */
+const cityLabel = computed(() => {
+    if (isOnline.value) {
+        return ''
+    }
+    const address = facility.value.contact?.address
+    return japanese.value
+        ? (address?.cityJa || address?.cityEn || '')
+        : (address?.cityEn || address?.cityJa || '')
+})
+
 const metaDescription = computed(() => {
     if (isOnline.value) {
         return t('clinicPage.onlineMetaDescription', {
@@ -182,9 +202,7 @@ const metaDescription = computed(() => {
     }
 
     const address = facility.value.contact?.address
-    const city = japanese.value
-        ? (address?.cityJa || address?.cityEn || '')
-        : (address?.cityEn || address?.cityJa || '')
+    const city = cityLabel.value
     const prefecture = japanese.value
         ? (address?.prefectureJa || address?.prefectureEn || '')
         : (address?.prefectureEn || address?.prefectureJa || '')
@@ -196,7 +214,7 @@ const metaDescription = computed(() => {
     })
 })
 
-const documentTitle = computed(() => facilityDocumentTitle(displayName.value))
+const documentTitle = computed(() => facilityDocumentTitle(displayName.value, cityLabel.value, locale.value))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 
 const locationPrefecture = computed(() => {
@@ -220,7 +238,7 @@ const crumbs = computed(() => {
         prefectureLabel: locationPrefecture.value,
         prefecturePath: hubs.prefecturePath,
         cityLabel: locationCity.value,
-        cityPath: hubs.cityPath,
+        cityPath: cityHubIndexable.value === false ? undefined : hubs.cityPath,
         onlineLabel: isOnline.value ? t('clinicPage.onlineBreadcrumb') : undefined,
         facilityLabel: displayName.value
     })
