@@ -166,11 +166,11 @@ Once per workspace, before the first deploy of `FindadocAlerts`, a Slack workspa
 1. In the AWS console for account `677501681118`, open **Amazon Q Developer in chat applications**.
 2. Choose **Configure new client**, then **Slack**, and approve the findadoc workspace.
 3. In Slack, invite the app to the channel: `/invite @Amazon Q` in `#alerts`.
-4. Invite it to the submissions channel too (`SLACK_SUBMISSIONS_CHANNEL_ID`, `C068VQ0CA59`). Chatbot cannot post to a channel it is not in.
+4. Invite it to the submissions channel too (`#new-submission`, `SLACK_SUBMISSIONS_CHANNEL_ID`, `C0CNT8ULUDN`). Chatbot cannot post to a channel it is not in.
 
 ### New submissions in Slack
 
-The API publishes one message to `findadoc-submissions` for each new directory submission, and Chatbot posts it to the submissions channel (`apps/server/src/submissions/slackNotice.ts`). `FindadocApi` grants the function `sns:Publish` on that topic and sets `SUBMISSIONS_TOPIC_ARN`. The API reaches SNS through its dual-stack endpoint, because the VPC has no IPv4 NAT. That is also why it cannot call a Slack webhook: `hooks.slack.com` has no IPv6 address. The message holds a link to the submission in moderation and nothing the visitor typed. Local runs and CI leave `SUBMISSIONS_TOPIC_ARN` unset and send nothing. A failed publish is logged and does not fail the submission.
+The API publishes one message to `findadoc-submissions` for each new directory submission, and Chatbot posts it to the submissions channel (`apps/server/src/submissions/slackNotice.ts`). `FindadocApi` grants the function `sns:Publish` on that topic and sets `SUBMISSIONS_TOPIC_ARN`. The API reaches SNS through its dual-stack endpoint, because the VPC has no IPv4 NAT. That is also why it cannot call a Slack webhook: `hooks.slack.com` has no IPv6 address. The message holds the kind (new doctor or clinic correction), the time in JST, the listed clinic's directory name, a correction's reasons, and a link to the submission in moderation. It holds nothing the visitor typed: no doctor name, Maps link, or notes. Local runs and CI leave `SUBMISSIONS_TOPIC_ARN` unset and send nothing. A failed publish is logged and does not fail the submission.
 
 | Alarm | Fires when |
 | --- | --- |
