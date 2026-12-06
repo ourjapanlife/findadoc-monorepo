@@ -1,5 +1,8 @@
 <template>
-    <div class="mb-4 flex flex-col gap-3">
+    <div
+        ref="root"
+        class="mb-4 flex flex-col gap-3"
+    >
         <p
             class="text-sm text-primary-text-muted"
             data-testid="mod-form-required-legend"
@@ -37,10 +40,37 @@
 </template>
 
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from '#imports'
 import { focusModerationField, useModerationFormValidation } from '~/composables/useModerationFormValidation'
 
 /** The required-fields legend, and after a failed submit one list of every field to fix. */
 const { t } = useI18n()
 const form = useModerationFormValidation()
+const root = ref<HTMLElement>()
+
+// v-show and preview mode hide sections without touching the fields' values, so watch the form itself.
+let observer: MutationObserver | null = null
+onMounted(() => {
+    const formElement = root.value?.parentElement
+    if (!formElement) {
+        return
+    }
+    observer = new MutationObserver(records => {
+        // The summary's own list changing is not a layout change of the form.
+        const outsideSummary = records.some(record => !root.value?.contains(record.target))
+        if (form.attempted.value && outsideSummary) {
+            form.refreshLayout()
+        }
+    })
+    observer.observe(formElement, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['style', 'class', 'hidden', 'data-mod-mode']
+    })
+})
+onBeforeUnmount(() => {
+    observer?.disconnect()
+})
 </script>

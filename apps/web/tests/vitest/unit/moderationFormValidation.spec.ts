@@ -2,8 +2,10 @@ import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { createI18n } from 'vue-i18n'
+import { Degree } from '@findadoc/graphql'
 import ModInputField from '~/components/moderation-panel/ModInputField.vue'
 import ModFormErrorSummary from '~/components/moderation-panel/ModFormErrorSummary.vue'
+import ModProfessionalLicenseFields from '~/components/moderation-panel/ModProfessionalLicenseFields.vue'
 import {
     provideModerationFormValidation,
     type ModerationFieldValidateOn,
@@ -148,5 +150,23 @@ describe('moderation form fields', () => {
 
         expect(wrapper.find('[data-testid="mod-form-error-summary-link"]').exists()).toBe(false)
         expect(input(0).element.value).toBe('Sato')
+    })
+
+    it('asks for a primary license when the only degree is a credential such as PhD', async () => {
+        let form: ModerationFormContext | undefined
+        const Host = defineComponent({
+            setup() {
+                form = provideModerationFormValidation()
+                return () => h(ModProfessionalLicenseFields, { degrees: [Degree.PhD] })
+            }
+        })
+        const wrapper = mount(Host, { attachTo: document.body, global: { plugins: [i18n] } })
+
+        await form?.showErrors()
+        await nextTick()
+
+        const select = wrapper.get('select#primary-license')
+        expect(select.attributes('aria-invalid')).toBe('true')
+        expect(wrapper.find(`[id="${select.attributes('aria-describedby')}"]`).text()).toBe('modInputField.chooseOne')
     })
 })

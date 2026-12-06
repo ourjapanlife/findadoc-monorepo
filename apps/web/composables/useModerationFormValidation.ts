@@ -41,6 +41,8 @@ export type ModerationFormContext = {
     unregister: (id: string) => void
     /** Shows every error and focuses the first. False when no visible field is invalid. */
     showErrors: () => Promise<boolean>
+    /** Re-reads which fields are on screen, after a section was shown or hidden. */
+    refreshLayout: () => void
     reset: () => void
 }
 
@@ -48,6 +50,10 @@ const moderationFormContextKey: InjectionKey<ModerationFormContext> = Symbol('mo
 
 function isShown(element: HTMLElement): boolean {
     return element.getClientRects().length > 0
+}
+
+function isDisabled(element: HTMLElement | null): boolean {
+    return element !== null && 'disabled' in element && element.disabled === true
 }
 
 function byDocumentOrder(first: { id: string }, second: { id: string }): number {
@@ -88,11 +94,13 @@ function createModerationFormContext(): ModerationFormContext {
         await nextTick()
         await nextTick()
         layoutRevision.value += 1
-        const first = invalidFields.value[0]
-        if (!first) {
+        const invalid = invalidFields.value
+        if (!invalid.length) {
             return false
         }
-        focusModerationField(first.id)
+        // A disabled control (a city list still loading) cannot take focus, so the next field does.
+        const focusable = invalid.find(field => !isDisabled(document.getElementById(field.id)))
+        focusModerationField((focusable ?? invalid[0])?.id ?? '')
         return true
     }
 
@@ -104,6 +112,9 @@ function createModerationFormContext(): ModerationFormContext {
         register: (id, field) => fields.set(id, field),
         unregister: id => fields.delete(id),
         showErrors,
+        refreshLayout: () => {
+            layoutRevision.value += 1
+        },
         reset: () => {
             attempted.value = false
         }

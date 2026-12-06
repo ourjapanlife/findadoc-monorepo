@@ -658,6 +658,20 @@ async function blockOnInvalidFields(shouldBlock: boolean, translationKey: string
     return guardWithFieldErrors(true, moderationForm, toast, t, translationKey)
 }
 
+/** The first reason approval cannot go ahead, as a form error key, or null when the fields are complete. */
+function approvalBlockKey(): string | null {
+    if (!currentFacilityRelations.value.length && !validateFacilityFields()) {
+        return formErrorKey.facilityFieldsIncomplete
+    }
+    if (currentExistingHealthcareProfessionals.value.length) {
+        return null
+    }
+    if (!validateHealthcareProfessionalFields()) {
+        return formErrorKey.healthcareProfessionalFieldsIncomplete
+    }
+    return validateHealthcareProfessionalNames() ? null : formErrorKey.professionalNamesRequired
+}
+
 async function confirmAndApproveSubmission(e?: Event) {
     // stop the form submitting before we validate
     e?.preventDefault()
@@ -670,35 +684,9 @@ async function confirmAndApproveSubmission(e?: Event) {
         return
     }
 
-    const faciliyAlreadyExistsInOurDatabase = currentFacilityRelations.value.length
-    const healthcareProfessionalAlreadyExistsInOurDatabase = currentExistingHealthcareProfessionals.value.length
-
-    // This shows a toast and returns if the facility fields arent valid
-    if (!faciliyAlreadyExistsInOurDatabase) {
-        const isValidFacility = validateFacilityFields()
-        if (await blockOnInvalidFields(
-            !isValidFacility,
-            formErrorKey.facilityFieldsIncomplete
-        )) {
-            return
-        }
-    }
-
-    if (!healthcareProfessionalAlreadyExistsInOurDatabase) {
-        const isValidHealthcareProfessional = validateHealthcareProfessionalFields()
-        if (await blockOnInvalidFields(
-            !isValidHealthcareProfessional,
-            formErrorKey.healthcareProfessionalFieldsIncomplete
-        )) {
-            return
-        }
-        const hasBothNames = validateHealthcareProfessionalNames()
-        if (await blockOnInvalidFields(
-            !hasBothNames,
-            formErrorKey.professionalNamesRequired
-        )) {
-            return
-        }
+    const blockKey = approvalBlockKey()
+    if (await blockOnInvalidFields(blockKey !== null, blockKey ?? GENERIC_FORM_ERROR_KEY)) {
+        return
     }
 
     try {
@@ -779,7 +767,13 @@ watch(
         }
 
         switch (action.type) {
-            case ModerationSubmissionActionType.Approve:
+            case ModerationSubmissionActionType.Approve: {
+                // Checked before the dialog opens, so closing the dialog does not take focus back from the field.
+                const blockKey = approvalBlockKey()
+                if (blockKey !== null) {
+                    void guardWithFieldErrors(true, moderationForm, toast, t, blockKey)
+                    return
+                }
                 useNuxtApp().$withConfirmation(async () => {
                     // Awaited so the dialog keeps its spinner until the request finishes.
                     await runModerationSubmissionAction(action.type, confirmAndApproveSubmission)
@@ -790,6 +784,7 @@ watch(
                     textCancel: t('common.cancel')
                 })
                 return
+            }
             case ModerationSubmissionActionType.Reject:
                 useNuxtApp().$withConfirmation(async () => {
                     // Awaited so the dialog keeps its spinner until the request finishes.
