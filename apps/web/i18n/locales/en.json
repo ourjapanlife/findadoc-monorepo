@@ -1718,5 +1718,11 @@
   "filterChip": {
     "reset": "Reset",
     "selected": "{count} selected"
+  },
+  "guidePage": {
+    "reviewed": "Reviewed by {reviewer} ({role}) on {date}.",
+    "disclaimer": "This guide is general information, not medical or legal advice. Rules change, so check the official pages linked below, and ask a doctor or pharmacist about your own situation.",
+    "sourcesHeading": "Official sources",
+    "relatedHeading": "Find a clinic"
   }
 }

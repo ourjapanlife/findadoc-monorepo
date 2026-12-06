@@ -1718,5 +1718,11 @@
   "filterChip": {
     "reset": "Đặt lại",
     "selected": "Đã chọn {count}"
+  },
+  "guidePage": {
+    "reviewed": "Được {reviewer} ({role}) xem xét ngày {date}.",
+    "disclaimer": "Hướng dẫn này là thông tin chung, không phải lời khuyên y tế hay pháp lý. Quy định có thể thay đổi, hãy xem các trang chính thức bên dưới và hỏi bác sĩ hoặc dược sĩ về trường hợp của bạn.",
+    "sourcesHeading": "Nguồn chính thức",
+    "relatedHeading": "Tìm phòng khám"
   }
 }

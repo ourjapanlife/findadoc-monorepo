@@ -206,6 +206,8 @@ Japanese public health insurance is one fact on the facility (#18): `facilities.
 
 `/insurance` is an indexable marketing page in every locale: prerendered, in the sitemap with hreflang, linked from the footer and menu. `apps/web/public/insurance.md` is its plain-text twin, listed in `llms.txt` and served for `Accept: text/markdown`. An English edit to `insurancePage` changes `insurance.md` in the same change; `agentReadiness.spec.ts` fails otherwise. The page is general information, not medical or insurance advice, and not an advertisement for a clinic. Keep the disclaimer, write the text in our own words, and link the ministry pages instead of copying them. The copay shares and the December 1, 2025 card change go stale: check them against the linked ministry pages once a year.
 
+Guides (#373) are built the same way: `pages/guides/[slug].vue`, with the text in `apps/web/utils/guideContent.ts`. A guide ships only when it has a review (a named doctor or pharmacist and a `lastReviewed` date, shown on the page and in `MedicalWebPage` JSON-LD) and a body in every `HUB_PRERENDER_LOCALE_CODES` locale (`publishedGuides`). A draft is not generated, listed, or linked. A published guide gets `public/guides/{slug}.md`, a line in `llms.txt`, and the sitemap in the hub locales; `agentReadiness.spec.ts` fails if the twin or the `llms.txt` line is missing. Do not publish a guide whose reviewer is made up or left out.
+
 The #18 insurance backfill has run on production, and `20261108120000_drop_hps_accepted_insurance.sql` drops the old per-professional codes. Do not bring back a professional insurance column.
 
 ## Payment

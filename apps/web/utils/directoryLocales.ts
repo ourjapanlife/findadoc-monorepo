@@ -1,4 +1,5 @@
 import { isGeographyHubRoute } from './hubPath'
+import { isGuidePath } from './guides'
 import {
     DIRECTORY_PRERENDER_LOCALE_CODES,
     HUB_PRERENDER_LOCALE_CODES,
@@ -23,7 +24,8 @@ function isHubOrFacetPath(path: string): boolean {
  * Lives apart from `localePath.ts` because `hubPath.ts` imports that file.
  */
 export function directoryLocaleCodesForPath(path: string): readonly string[] {
-    return isHubOrFacetPath(path) ? HUB_PRERENDER_LOCALE_CODES : DIRECTORY_PRERENDER_LOCALE_CODES
+    // Guides are written in the hub locales too (#373).
+    return isHubOrFacetPath(path) || isGuidePath(path) ? HUB_PRERENDER_LOCALE_CODES : DIRECTORY_PRERENDER_LOCALE_CODES
 }
 
 /** True when `nuxi generate` writes this directory URL in the locale its prefix names. */

@@ -1718,5 +1718,11 @@
   "filterChip": {
     "reset": "Redefinir",
     "selected": "{count} selecionados"
+  },
+  "guidePage": {
+    "reviewed": "Revisado por {reviewer} ({role}) em {date}.",
+    "disclaimer": "Este guia é informação geral, não aconselhamento médico ou jurídico. As regras mudam, então confira as páginas oficiais abaixo e pergunte a um médico ou farmacêutico sobre a sua situação.",
+    "sourcesHeading": "Fontes oficiais",
+    "relatedHeading": "Encontrar uma clínica"
   }
 }

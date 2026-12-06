@@ -1718,5 +1718,11 @@
   "filterChip": {
     "reset": "重置",
     "selected": "已选 {count} 项"
+  },
+  "guidePage": {
+    "reviewed": "由{reviewer}（{role}）于{date}审核。",
+    "disclaimer": "本指南为一般信息，不构成医疗或法律建议。规定可能变化，请查看下方链接的官方页面，并就您自身的情况咨询医生或药剂师。",
+    "sourcesHeading": "官方信息",
+    "relatedHeading": "查找诊所"
   }
 }

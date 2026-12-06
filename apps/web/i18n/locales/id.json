@@ -1718,5 +1718,11 @@
   "filterChip": {
     "reset": "Atur ulang",
     "selected": "{count} dipilih"
+  },
+  "guidePage": {
+    "reviewed": "Ditinjau oleh {reviewer} ({role}) pada {date}.",
+    "disclaimer": "Panduan ini adalah informasi umum, bukan nasihat medis atau hukum. Aturan bisa berubah, jadi periksa halaman resmi di bawah dan tanyakan kepada dokter atau apoteker tentang kondisi Anda.",
+    "sourcesHeading": "Sumber resmi",
+    "relatedHeading": "Cari klinik"
   }
 }

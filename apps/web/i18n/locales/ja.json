@@ -1718,5 +1718,11 @@
   "filterChip": {
     "reset": "リセット",
     "selected": "{count}件を選択中"
+  },
+  "guidePage": {
+    "reviewed": "{date}に{reviewer}（{role}）が確認しました。",
+    "disclaimer": "このガイドは一般的な情報で、医療や法律の助言ではありません。制度は変わるため、下の公式ページで確認し、ご自身の状況は医師や薬剤師に相談してください。",
+    "sourcesHeading": "公式情報",
+    "relatedHeading": "クリニックを探す"
   }
 }

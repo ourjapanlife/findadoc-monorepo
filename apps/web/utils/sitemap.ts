@@ -1,3 +1,4 @@
+import { guidePath, publishedGuides, type Guide } from './guides'
 import { localizedPath } from './localePath'
 import { PAGE_META_TITLE_ROUTES } from './pageTitles'
 import { hreflangAlternates, indexableLocaleCodes, ROBOTS_DISALLOW_PATHS, type HreflangAlternate } from './seo'
@@ -48,7 +49,15 @@ export function indexableMarketingPaths(): string[] {
     return [...Object.values(PAGE_META_TITLE_ROUTES)]
 }
 
-/** Public indexable paths. The same exhaustive map as document titles, per locale. */
+/** Published guides in each hub locale, dated by their last review (#373). */
+export function guideSitemapUrls(guides: readonly Guide[] = publishedGuides()): SitemapLocaleEntry[] {
+    return withLocaleAlternates(guides.map(guide => ({
+        loc: guidePath(guide.slug),
+        ...(guide.review ? { lastmod: guide.review.lastReviewed } : {})
+    })))
+}
+
+/** Public indexable paths. The same exhaustive map as document titles, per locale, then guides. */
 export function publicSitemapUrls(): SitemapLocaleEntry[] {
-    return withLocaleAlternates(indexableMarketingPaths().map(loc => ({ loc })))
+    return [...withLocaleAlternates(indexableMarketingPaths().map(loc => ({ loc }))), ...guideSitemapUrls()]
 }

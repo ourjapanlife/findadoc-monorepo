@@ -8,6 +8,7 @@ import {
     prefersMarkdown,
     withAcceptVary
 } from '@/utils/markdownNegotiation'
+import { guideBodyFor, guideMarkdownPath, guidePath, publishedGuides } from '@/utils/guides'
 import { MCP_OPENAPI_URL, MCP_SERVER_URL, SITE_LOGO, SITE_ORIGIN } from '@/utils/site'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
@@ -107,6 +108,28 @@ describe('insurance markdown twin', () => {
 
         for (const [key, value] of Object.entries(en.insurancePage)) {
             expect(markdown, `insurancePage.${key}`).to.include(value)
+        }
+    })
+})
+
+describe('guide markdown twins (#373)', () => {
+    it('serves, lists and matches every published guide', () => {
+        const guide = readPublic('llms.txt')
+        for (const entry of publishedGuides()) {
+            const twinPath = guideMarkdownPath(entry.slug)
+            const markdown = readPublic(twinPath.slice(1))
+            const english = guideBodyFor(entry, 'en-US')
+            const paragraphs = english.sections.flatMap(section => [
+                section.heading,
+                ...section.paragraphs,
+                ...(section.items ?? [])
+            ])
+
+            expect(markdownPathFor(guidePath(entry.slug))).to.equal(twinPath)
+            expect(guide, entry.slug).to.include(`${SITE_ORIGIN}${twinPath}`)
+            for (const text of [english.title, ...paragraphs]) {
+                expect(markdown, `${entry.slug}: ${text}`).to.include(text)
+            }
         }
     })
 })

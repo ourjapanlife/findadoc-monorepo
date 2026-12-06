@@ -1718,5 +1718,11 @@
   "filterChip": {
     "reset": "I-reset",
     "selected": "{count} ang napili"
+  },
+  "guidePage": {
+    "reviewed": "Sinuri ni {reviewer} ({role}) noong {date}.",
+    "disclaimer": "Pangkalahatang impormasyon ang gabay na ito, hindi payong medikal o legal. Nagbabago ang mga patakaran, kaya tingnan ang mga opisyal na pahina sa ibaba at magtanong sa doktor o parmasyutiko tungkol sa iyong sitwasyon.",
+    "sourcesHeading": "Mga opisyal na pinagmulan",
+    "relatedHeading": "Maghanap ng klinika"
   }
 }

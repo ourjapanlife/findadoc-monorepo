@@ -1718,5 +1718,11 @@
   "filterChip": {
     "reset": "초기화",
     "selected": "{count}개 선택됨"
+  },
+  "guidePage": {
+    "reviewed": "{date}에 {reviewer}({role})이(가) 검토했습니다.",
+    "disclaimer": "이 안내는 일반적인 정보이며 의료나 법률 조언이 아닙니다. 제도는 바뀔 수 있으니 아래 공식 페이지를 확인하고, 본인 상황은 의사나 약사와 상담하세요.",
+    "sourcesHeading": "공식 정보",
+    "relatedHeading": "병원 찾기"
   }
 }

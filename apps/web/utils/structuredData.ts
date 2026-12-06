@@ -444,6 +444,33 @@ export function facilityItemListEntries(
     }))
 }
 
+export type MedicalWebPageInput = {
+    title: string
+    description: string
+    /** Unlocalized, such as `/guides/bringing-medicine`. */
+    path: string
+    localeCode: string
+    reviewer: string
+    reviewerRole: string
+    /** `YYYY-MM-DD`. */
+    lastReviewed: string
+}
+
+/** A reviewed guide (#373): who checked it and when, so readers and search engines can see it. */
+export function medicalWebPageJsonLd(input: MedicalWebPageInput): JsonLdNode {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'MedicalWebPage',
+        name: input.title,
+        description: input.description,
+        url: canonicalUrl(localizedPath(input.path, input.localeCode)),
+        inLanguage: input.localeCode,
+        lastReviewed: input.lastReviewed,
+        reviewedBy: { '@type': 'Person', name: input.reviewer, jobTitle: input.reviewerRole },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` }
+    }
+}
+
 export type FaqEntry = {
     question: string
     answer: string
