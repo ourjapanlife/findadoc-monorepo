@@ -51,7 +51,11 @@
             :id="specialtyField.errorId"
             :message="specialtyField.visibleError.value"
         />
-        <ModTokenList :labels="selectedLabels" />
+        <ModTokenList
+            :labels="selectedLabels"
+            removable
+            @remove="removeSpecialty"
+        />
     </div>
 </template>
 
@@ -71,6 +75,7 @@ import {
     specialtyMatchesQuery
 } from '~/utils/specialtyPicker'
 import { sortByDisplayText } from '~/utils/localeCollator'
+import { withoutIndex } from '~/utils/moderationSearchUtils'
 
 /*
  * Group first, then the specialty, so a moderator scans a handful of options, not 58 (#277). Typing
@@ -111,4 +116,8 @@ function filterSuggestions(filteredItems: Ref<Specialty[]>, inputValue: string) 
 const displayFields = (code: Specialty) => [bilingualSpecialtyLabel(code, labelOf(code))]
 
 const selectedLabels = computed(() => (selected.value ?? []).map(code => labelOf(code)))
+
+function removeSpecialty(index: number) {
+    selected.value = withoutIndex(selected.value ?? [], index)
+}
 </script>

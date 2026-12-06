@@ -1735,5 +1735,36 @@
     "disclaimer": "Hướng dẫn này là thông tin chung, không phải lời khuyên y tế hay pháp lý. Quy định có thể thay đổi, hãy xem các trang chính thức bên dưới và hỏi bác sĩ hoặc dược sĩ về trường hợp của bạn.",
     "sourcesHeading": "Nguồn chính thức",
     "relatedHeading": "Tìm phòng khám"
+  },
+  "modSearchBar": {
+    "searching": "Đang tìm…",
+    "searchFailed": "Không tìm được. Hãy thử lại.",
+    "resultCount": "Không có kết quả | {count} kết quả | {count} kết quả"
+  },
+  "modTokenList": {
+    "noneSelected": "Chưa chọn",
+    "remove": "Xóa {name}"
+  },
+  "degreeNames": {
+    "CNM": "Nữ hộ sinh điều dưỡng được chứng nhận",
+    "DC": "Tiến sĩ nắn chỉnh cột sống",
+    "DDS": "Tiến sĩ phẫu thuật nha khoa",
+    "DMD": "Tiến sĩ y khoa nha khoa",
+    "DNP": "Tiến sĩ thực hành điều dưỡng",
+    "DO": "Tiến sĩ y khoa nắn xương",
+    "DPM": "Tiến sĩ y khoa chân",
+    "DPT": "Tiến sĩ vật lý trị liệu",
+    "DSW": "Tiến sĩ công tác xã hội",
+    "DSc": "Tiến sĩ khoa học",
+    "DVM": "Tiến sĩ thú y",
+    "EdD": "Tiến sĩ giáo dục",
+    "MD": "Bác sĩ y khoa",
+    "MPH": "Thạc sĩ y tế công cộng",
+    "NP": "Điều dưỡng hành nghề",
+    "OD": "Tiến sĩ đo thị lực",
+    "PA": "Trợ lý bác sĩ",
+    "PhD": "Tiến sĩ triết học",
+    "PharmD": "Tiến sĩ dược",
+    "PsyD": "Tiến sĩ tâm lý học"
   }
 }

@@ -39,6 +39,11 @@ export async function fetchHealthcareProfessionalsWithCount(
             { retryAmount: 1, abortAfterMs: 15000 }
         )
 
+        // A failed request is not an empty directory: the caller shows an error, not "no match".
+        if (response.hasErrors) {
+            throw new Error('The healthcare professionals request failed.')
+        }
+
         // Extract the list of professionals and the total count from the response data.
         const filteredSearchResults = response.data?.healthcareProfessionals ?? []
         const totalCount = response.data?.healthcareProfessionalsTotalCount ?? 0
@@ -70,6 +75,10 @@ export async function fetchFacilitiesWithCount(
             },
             { retryAmount: 1, abortAfterMs: 15000 }
         )
+
+        if (response.hasErrors) {
+            throw new Error('The facilities request failed.')
+        }
 
         const filteredSearchResults = response.data?.facilities ?? []
         const totalCount = response.data?.facilitiesTotalCount ?? 0

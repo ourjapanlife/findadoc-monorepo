@@ -24,7 +24,7 @@
                 :key="license"
                 :value="license"
             >
-                {{ license }}
+                {{ labelOf(license) }}
             </option>
         </select>
         <ModFieldError
@@ -60,12 +60,17 @@
             :default-suggestions="[...PICKER_CREDENTIALS]"
             @search-input-change="onCredentialSearch"
         />
-        <ModTokenList :labels="additionalCredentials" />
+        <ModTokenList
+            :labels="credentialLabels"
+            removable
+            data-testid="mod-additional-credential-tokens"
+            @remove="removeCredential"
+        />
         <p
             v-if="hiddenDegrees.length"
             class="mt-2 text-sm text-primary-text-muted"
         >
-            {{ t('modHealthcareProfessionalSection.storedHiddenDegrees', { degrees: hiddenDegrees.join(', ') }) }}
+            {{ t('modHealthcareProfessionalSection.storedHiddenDegrees', { degrees: hiddenDegreeLabels }) }}
         </p>
         <p class="mt-2 text-sm text-primary-text-muted">
             {{ t('modHealthcareProfessionalSection.listingShowsSavedDegrees') }}
@@ -76,7 +81,8 @@
 <script setup lang="ts">
 import { computed, ref, watch, type Ref } from 'vue'
 import type { Degree, Maybe } from '@findadoc/graphql'
-import { filterByCaseInsensitiveIncludes } from '~/utils/moderationSearchUtils'
+import { withoutIndex } from '~/utils/moderationSearchUtils'
+import { DEGREE_NAME_KEYS, degreeLabel, degreeMatchesQuery } from '~/utils/degreeLabels'
 import {
     PICKER_CREDENTIALS,
     PICKER_PRIMARY_LICENSES,
@@ -121,12 +127,17 @@ const preservedClinicalLicenses = ref<Degree[]>([])
 const hiddenDegrees = ref<Degree[]>([])
 const recommendation = ref<LicenseRecommendation | null>(null)
 
+const labelOf = (degree: Degree) => degreeLabel(degree, t(DEGREE_NAME_KEYS[degree]))
+
 const primaryLicenseLabels = computed<string[]>(() => {
     if (primaryLicense.value) {
-        return [primaryLicense.value]
+        return [labelOf(primaryLicense.value)]
     }
-    return [...preservedClinicalLicenses.value]
+    return preservedClinicalLicenses.value.map(labelOf)
 })
+
+const credentialLabels = computed(() => additionalCredentials.value.map(labelOf))
+const hiddenDegreeLabels = computed(() => hiddenDegrees.value.map(labelOf).join(', '))
 
 const recommendationText = computed(() => {
     if (!recommendation.value || primaryLicense.value) {
@@ -181,11 +192,17 @@ const credentialsModel = computed({
     }
 })
 
+function removeCredential(index: number) {
+    credentialsModel.value = withoutIndex(additionalCredentials.value, index)
+}
+
+/** Typing "MPH" or "public health" both find the Master of Public Health. */
 function onCredentialSearch(filteredItems: Ref<Degree[]>, inputValue: string) {
-    filteredItems.value = filterByCaseInsensitiveIncludes([...PICKER_CREDENTIALS], inputValue)
+    filteredItems.value = PICKER_CREDENTIALS
+        .filter(credential => degreeMatchesQuery(credential, t(DEGREE_NAME_KEYS[credential]), inputValue))
 }
 
 function credentialLabel(credential: Degree) {
-    return [credential]
+    return [labelOf(credential)]
 }
 </script>

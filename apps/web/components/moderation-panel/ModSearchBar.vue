@@ -13,7 +13,7 @@
                 type="text"
                 role="combobox"
                 aria-autocomplete="list"
-                :aria-expanded="isInputFocused"
+                :aria-expanded="isListOpen"
                 :aria-controls="listId"
                 :aria-activedescendant="activeOptionId"
                 :aria-invalid="invalid ? 'true' : undefined"
@@ -25,16 +25,18 @@
                 class="min-w-0 grow bg-transparent text-primary-text placeholder-primary-text-muted
                     focus-visible:outline-none"
                 @blur="handleSearchInputBlur"
-                @keydown.esc="handleSearchInputBlur"
+                @keydown.esc="handleSearchInputEscape"
                 @keydown.down="handleSearchInputArrowDown"
                 @keydown.up="handleSearchInputArrowUp"
                 @keydown.enter="handleSearchInputEnter"
                 @input="handleSearchInputChange"
                 @focus="handleSearchInputFocus"
             >
+            <!-- The live region below says the count; this number is for sighted users. -->
             <span
-                v-if="isInputFocused && searchResultCount > 0"
+                v-if="isListOpen && searchResultCount > 0"
                 class="pl-2"
+                aria-hidden="true"
             >
                 {{ searchResultCount }}
             </span>
@@ -53,9 +55,16 @@
                 />
             </button>
         </div>
+        <!-- Always in the page, so a screen reader hears the count change. -->
+        <span
+            role="status"
+            aria-live="polite"
+            class="sr-only"
+            data-testid="mod-search-bar-status"
+        >{{ liveMessage }}</span>
         <Teleport to="body">
             <ul
-                v-if="isInputFocused"
+                v-if="isListOpen"
                 :id="listId"
                 ref="resultListElement"
                 role="listbox"
@@ -115,6 +124,15 @@
                 >
                     <ChikoLoader size="sm" />
                 </li>
+                <!-- The directory search errored: an empty list here is not "no match". -->
+                <li
+                    v-else-if="searchFailed && !filteredItems.length"
+                    role="presentation"
+                    data-testid="mod-search-bar-search-failed"
+                    class="m-3 cursor-default text-error"
+                >
+                    <span>{{ t('modSearchBar.searchFailed') }}</span>
+                </li>
                 <!-- Fallback for empty search results -->
                 <li
                     v-else-if="!filteredItems.length"
@@ -135,6 +153,7 @@
     Defining generic types using props
 */
 import { computed, nextTick, onUnmounted, ref, useId, watch, type Ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import ChikoLoader from '~/components/common/ChikoLoader.vue'
 import SVGCheckMark from '~/assets/icons/check-mark.svg'
 import SVGLookingGlass from '~/assets/icons/looking-glass.svg'
@@ -164,6 +183,8 @@ type Props = {
     defaultSuggestions: ArrayType<T>[]
     // True while an API search for the typed text is in flight
     searching?: boolean
+    // True when the last API search failed, so the menu says so instead of "no match"
+    searchFailed?: boolean
     // Id for the input, so a field label's `for` names it
     inputId?: string
     // Set by a required picker after a failed submit: the error state and the id of its message
@@ -180,6 +201,7 @@ const {
     fieldsToDisplayCallback,
     defaultSuggestions,
     searching = false,
+    searchFailed = false,
     inputId,
     invalid = false,
     describedBy
@@ -191,6 +213,7 @@ const showResultId = (item: { id?: unknown }) => {
     return !fieldsToDisplayCallback(item as ArrayType<T>).some(field => String(field) === id)
 }
 
+const { t } = useI18n()
 const isEditing = useModerationFormEditing()
 const listId = useId()
 const anchorElement = ref<HTMLElement>()
@@ -201,7 +224,8 @@ const searchInputValue = ref('')
 const filteredItems = ref<ArrayType<T>[]>([])
 const selectedItemIndex = ref(0)
 const searchResultCount = ref(0)
-const isInputFocused = ref(false)
+// Escape closes the list and leaves focus in the input; typing or ArrowDown opens it again.
+const isListOpen = ref(false)
 const searchInputId = computed(() => inputId ?? `${listId}-input`)
 
 /*
@@ -209,9 +233,17 @@ const searchInputId = computed(() => inputId ?? `${listId}-input`)
  * so Tab always moves to the next field. aria-activedescendant tells assistive tech and browser agents
  * which option is highlighted.
  */
-const activeOptionId = computed(() => (isInputFocused.value && filteredItems.value.length
+const activeOptionId = computed(() => (isListOpen.value && filteredItems.value.length
     ? `${listId}-item-${selectedItemIndex.value}`
     : undefined))
+
+/** What the polite live region says: the result count, or that the search is running or failed. */
+const liveMessage = computed(() => {
+    if (!isListOpen.value) return ''
+    if (searching && !filteredItems.value.length) return t('modSearchBar.searching')
+    if (searchFailed && !filteredItems.value.length) return t('modSearchBar.searchFailed')
+    return t('modSearchBar.resultCount', { count: searchResultCount.value }, searchResultCount.value)
+})
 
 const menuStyle = computed(() => {
     const box = menuBox.value
@@ -247,7 +279,7 @@ const onWindowScroll = (event: Event) => {
 }
 
 const trackMenu = () => {
-    if (!isInputFocused.value) return
+    if (!isListOpen.value) return
     stopTrackingMenu()
     placeMenu()
     window.addEventListener('resize', placeMenu)
@@ -278,7 +310,7 @@ const sameSelection = (selected: unknown, item: unknown) => {
 const isSelected = (item: unknown) => selectedItems.value.some(selected => sameSelection(selected, item))
 
 const handleListItem = () => {
-    if (!isEditing.value || filteredItems.value.length === 0) return
+    if (!isEditing.value || !isListOpen.value || filteredItems.value.length === 0) return
 
     const item = filteredItems.value[selectedItemIndex.value]
     if (item === undefined) return
@@ -305,7 +337,7 @@ const handleListItemMouseDown = (event: MouseEvent) => {
 }
 
 const handleSearchInputBlur = () => {
-    isInputFocused.value = false
+    isListOpen.value = false
 
     if (searchInputElement.value) {
         searchInputElement.value.value = ''
@@ -316,8 +348,29 @@ const handleSearchInputBlur = () => {
     emit('searchInputBlur')
 }
 
+/*
+ * Escape closes an open list and stops there, so a dialog around the picker stays open. The typed
+ * text stays, so ArrowDown or the next keystroke opens the same results again. With the list
+ * already closed, Escape is left to the page.
+ */
+const handleSearchInputEscape = (event: KeyboardEvent) => {
+    if (!isListOpen.value) return
+    event.preventDefault()
+    event.stopPropagation()
+    isListOpen.value = false
+    emit('searchInputBlur')
+}
+
+const openList = () => {
+    if (!isEditing.value || isListOpen.value) return
+    isListOpen.value = true
+    runSearch(searchInputValue.value)
+    nextTick(trackMenu)
+}
+
 const handleSearchInputArrowUp = (event: KeyboardEvent) => {
     event.preventDefault()
+    if (!isListOpen.value) return
     if (selectedItemIndex.value > 0) {
         --selectedItemIndex.value
         handleListScroll()
@@ -327,6 +380,10 @@ const handleSearchInputArrowUp = (event: KeyboardEvent) => {
 
 const handleSearchInputArrowDown = (event: KeyboardEvent) => {
     event.preventDefault()
+    if (!isListOpen.value) {
+        openList()
+        return
+    }
     if (selectedItemIndex.value < filteredItems.value.length - 1) {
         ++selectedItemIndex.value
         handleListScroll()
@@ -336,16 +393,14 @@ const handleSearchInputArrowDown = (event: KeyboardEvent) => {
 
 const handleSearchInputEnter = (event: KeyboardEvent) => {
     event.preventDefault()
+    // After Escape the list is closed: Enter must not toggle a row the moderator cannot see.
+    if (!isListOpen.value) return
     handleListItem()
     emit('searchInputEnter')
 }
 
-const handleSearchInputChange = (event: Event) => {
-    const eventTarget = event.target as HTMLInputElement
-
-    searchInputValue.value = eventTarget.value
-
-    const inputValue = eventTarget.value.toLowerCase()
+function runSearch(value: string) {
+    const inputValue = value.toLowerCase()
 
     selectedItemIndex.value = 0
 
@@ -364,15 +419,26 @@ const handleSearchInputChange = (event: Event) => {
     emit('searchInputChange', filteredItems as Ref<ArrayType<T>[]>, inputValue)
 }
 
-const handleSearchInputFocus = (event: Event) => {
-    if (!isEditing.value) return
-    isInputFocused.value = true
-    handleSearchInputChange(event)
-    nextTick(trackMenu)
+const handleSearchInputChange = (event: Event) => {
+    if (!(event.target instanceof HTMLInputElement)) return
+    searchInputValue.value = event.target.value
+    if (!isListOpen.value) {
+        openList()
+        return
+    }
+    runSearch(searchInputValue.value)
 }
 
-watch(isInputFocused, focused => {
-    if (focused) return
+const handleSearchInputFocus = (event: Event) => {
+    if (!isEditing.value) return
+    if (event.target instanceof HTMLInputElement) {
+        searchInputValue.value = event.target.value
+    }
+    openList()
+}
+
+watch(isListOpen, open => {
+    if (open) return
     stopTrackingMenu()
     menuBox.value = null
 })

@@ -43,14 +43,18 @@
                         :place-holder-text="t('modHealthcareProfessionalSection.placeholderTextLocales')"
                         :no-match-text="t('modHealthcareProfessionalSection.noLocalesWereFound')"
                         :fields-to-display-callback="localesToDisplayCallback"
-                        :default-suggestions="Object.values(Locale)"
+                        :default-suggestions="[...SPOKEN_LANGUAGE_CHOICES]"
                         @search-input-change="handleLocaleInputChange"
                     />
                     <ModFieldError
                         :id="languagesField.errorId"
                         :message="languagesField.visibleError.value"
                     />
-                    <ModTokenList :labels="spokenLanguageLabels" />
+                    <ModTokenList
+                        :labels="spokenLanguageLabels"
+                        removable
+                        @remove="removeSpokenLanguage"
+                    />
                 </div>
                 <NoteInputField
                     v-model="createHealthcareProfessionalSectionFields.additionalInfoForPatients!"
@@ -83,7 +87,9 @@ import { computed, type Ref } from 'vue'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import { useLocaleStore } from '~/stores/localeStore'
-import { Gender, Locale } from '@findadoc/graphql'
+import { Gender, type Locale } from '@findadoc/graphql'
+import { SPOKEN_LANGUAGE_CHOICES, spokenLanguageMatches } from '~/utils/spokenLanguagePicker'
+import { withoutIndex } from '~/utils/moderationSearchUtils'
 import { useI18n } from '#imports'
 import { useModerationFormField } from '~/composables/useModerationFormValidation'
 import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
@@ -121,15 +127,20 @@ const facilityRemoveLabel = (name: string) =>
     t('modHealthcareProfessionalSection.removeFacility', { name })
 
 const handleLocaleInputChange = (filteredItems: Ref<Locale[]>, inputValue: string) => {
-    const arrayOfLocales = Object.values(Locale) as Locale[]
-
     if (!inputValue) {
-        filteredItems.value = arrayOfLocales
+        filteredItems.value = [...SPOKEN_LANGUAGE_CHOICES]
         return
     }
 
-    filteredItems.value = localesStore.getLocaleByNameInput(inputValue)
+    filteredItems.value = spokenLanguageMatches(localesStore.getLocaleByNameInput(inputValue))
 }
 
 const localesToDisplayCallback = (locale: Locale) => [localesStore.formatLanguageCodeToSimpleText(locale)]
+
+function removeSpokenLanguage(index: number) {
+    createHealthcareProfessionalSectionFields.spokenLanguages = withoutIndex(
+        createHealthcareProfessionalSectionFields.spokenLanguages ?? [],
+        index
+    )
+}
 </script>

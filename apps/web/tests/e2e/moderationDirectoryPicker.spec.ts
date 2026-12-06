@@ -1,4 +1,5 @@
-import { expect, type Page, type Request } from '@playwright/test'
+import enUS from '../../i18n/locales/en.json' with { type: 'json' }
+import { expect, type Page, type Request, type Route } from '@playwright/test'
 import { test } from './fixtures'
 
 /**
@@ -37,7 +38,116 @@ test.describe('Moderation directory search pickers', () => {
         await expect(page.getByTestId('mod-facility-section-doctor-search')).toBeVisible()
         await expectDirectorySearch(page, 'mod-facility-section-doctor-search', name)
     })
+
+    test('says the search failed when the directory query errors', async ({ page }) => {
+        const query = 'zz-picker-search-fails'
+        await page.route(isApiRequest, async (route: Route) => {
+            if (directoryQuery(route.request(), query)) {
+                await route.abort('failed')
+                return
+            }
+            await route.continue()
+        })
+        await page.goto('/my-page/create-facility')
+        const input = page.getByTestId('mod-facility-section-doctor-search').locator('input')
+        await input.scrollIntoViewIfNeeded()
+        await input.fill(query)
+
+        await expect(page.getByTestId('mod-search-bar-search-failed')).toHaveText(enUS.modSearchBar.searchFailed)
+        await expect(page.getByTestId('mod-search-bar-search-no-match')).toHaveCount(0)
+    })
 })
+
+test.describe('Moderation picker keyboard and labels', () => {
+    test.describe.configure({ timeout: 120_000 })
+
+    test.beforeEach(async ({ page }) => {
+        await page.setViewportSize({ width: 1728, height: 1077 })
+        await page.goto('/my-page/create-healthcare-professional')
+        await page.waitForLoadState('domcontentloaded')
+        await expect(page.getByTestId(LANGUAGES_TEST_ID)).toBeVisible({ timeout: 30_000 })
+    })
+
+    test('Escape closes the list, Enter then does nothing, and ArrowDown or typing opens it', async ({ page }) => {
+        const picker = languagePicker(page)
+        const input = page.getByTestId(LANGUAGES_TEST_ID).locator('input')
+        const status = page.getByTestId(LANGUAGES_TEST_ID).getByTestId('mod-search-bar-status')
+        await input.scrollIntoViewIfNeeded()
+        await input.focus()
+
+        await expect(input).toHaveAttribute('aria-expanded', 'true')
+        await expect(page.getByRole('listbox')).toBeVisible()
+        await expect(status).toHaveText(/\d+ results/)
+
+        await input.press('Escape')
+        await expect(input).toHaveAttribute('aria-expanded', 'false')
+        await expect(page.getByRole('listbox')).toHaveCount(0)
+        await expect(input).toBeFocused()
+
+        await input.press('Enter')
+        await expect(picker.getByTestId('mod-token-list-empty')).toHaveText(enUS.modTokenList.noneSelected)
+
+        await input.press('ArrowDown')
+        await expect(input).toHaveAttribute('aria-expanded', 'true')
+
+        await input.press('Escape')
+        await input.pressSequentially('Fren')
+        await expect(input).toHaveAttribute('aria-expanded', 'true')
+        await expect(page.getByTestId('mod-search-bar-search-result').filter({ hasText: 'French' }).first())
+            .toBeVisible()
+    })
+
+    test('a chosen language has a × that removes it', async ({ page }) => {
+        const picker = languagePicker(page)
+        const input = page.getByTestId(LANGUAGES_TEST_ID).locator('input')
+        await input.scrollIntoViewIfNeeded()
+        await input.fill('French')
+        await expect(page.getByTestId('mod-search-bar-search-result').first()).toBeVisible()
+        await input.press('Enter')
+
+        await expect(picker.getByTestId('mod-token')).toHaveCount(1)
+        const remove = picker.getByTestId('mod-token-remove')
+        await expect(remove).toHaveAttribute('aria-label', /^Remove /)
+        await remove.click()
+
+        await expect(picker.getByTestId('mod-token')).toHaveCount(0)
+        await expect(picker.getByTestId('mod-token-list-empty')).toHaveText(enUS.modTokenList.noneSelected)
+    })
+
+    test('the spoken-language list does not offer "und"', async ({ page }) => {
+        const input = page.getByTestId(LANGUAGES_TEST_ID).locator('input')
+        await input.scrollIntoViewIfNeeded()
+        await input.focus()
+        const results = page.getByTestId('mod-search-bar-search-result')
+        await expect(results.first()).toBeVisible()
+        await expect(results.filter({ hasText: enUS.localeErrors.notFound })).toHaveCount(0)
+
+        await input.fill('und')
+        await expect(results.filter({ hasText: enUS.localeErrors.notFound })).toHaveCount(0)
+    })
+
+    test('license pickers show degree names, not bare codes', async ({ page }) => {
+        const primary = page.getByTestId('mod-healthcare-professional-primary-license')
+        await expect(primary.locator('option', { hasText: `${enUS.degreeNames.MD} (MD)` })).toHaveCount(1)
+
+        const credentials = page.getByTestId('mod-healthcare-professional-additional-credentials').locator('input')
+        await credentials.scrollIntoViewIfNeeded()
+        await credentials.fill('public health')
+        await expect(page.getByTestId('mod-search-bar-search-result'))
+            .toHaveText([`${enUS.degreeNames.MPH} (MPH)`])
+    })
+})
+
+const LANGUAGES_TEST_ID = 'mod-healthcare-professional-section-spoken-locales'
+
+function languagePicker(page: Page) {
+    return page.locator('.mod-picker').filter({ has: page.getByTestId(LANGUAGES_TEST_ID) })
+}
+
+function isApiRequest(url: URL): boolean {
+    return (url.hostname === '127.0.0.1' && url.port === '4000')
+      || (url.hostname === 'localhost' && url.port === '4000')
+}
 
 async function nameOnSecondPage(page: Page, navTestId: string, rowTestId: string): Promise<string> {
     await page.getByTestId(navTestId).click()
