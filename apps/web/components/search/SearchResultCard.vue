@@ -128,6 +128,7 @@ import { isJapaneseLocale, toGqlLocale } from '~/utils/activeLocale'
 import { facilityPath } from '~/utils/clinicPath'
 import { formatDistance } from '~/utils/nearMe'
 import { spokenLanguageNames } from '~/utils/languageName'
+import { listSeparator } from '~/utils/listJoin'
 import { cardAddressSummary } from '~/utils/hubLabels'
 import { professionalPath } from '~/utils/doctorPath'
 import { useUmami } from '~/composables/useUmamiTracking'
@@ -188,8 +189,8 @@ const professionals = computed(() => props.result.healthcareProfessionals.map(pr
     degrees: (professional.degrees ?? []).join(', '),
     specialties: (professional.specialties ?? [])
         .map(code => specialtiesStore.specialtyDisplayOptions.find(option => option.code === code)?.displayText)
-        .filter(Boolean)
-        .join(', ')
+        .filter((name): name is string => !!name)
+        .join(listSeparator(locale.value))
 })))
 
 /*

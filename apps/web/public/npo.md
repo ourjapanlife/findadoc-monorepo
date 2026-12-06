@@ -4,7 +4,7 @@ Find a Doc, Japan is a registered specified non-profit corporation in Japan. The
 
 - Registered name: NPO法人Find a Doc Japan
 - Corporate number (法人番号): 9011005010215
-- Certified as an NPO: 28 August 2023
+- Certified as an NPO: August 28, 2023
 - Representative: Russell James Miller, Representative Director
 - Contact: contact@findadoc.jp
 

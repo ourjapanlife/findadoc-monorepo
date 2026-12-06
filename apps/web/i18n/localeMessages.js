@@ -23,10 +23,20 @@ export function interpolationTokens(value) {
     return [...String(value).matchAll(NAMED_PLACEHOLDER)].map(match => match[0]).sort()
 }
 
+/** The same named tokens, each at least once. A plural form may repeat `{n}` in more choices than English has. */
 function sameTokens(english, translated) {
-    const expected = interpolationTokens(english)
-    const actual = interpolationTokens(translated)
+    const expected = [...new Set(interpolationTokens(english))]
+    const actual = [...new Set(interpolationTokens(translated))]
     return expected.length === actual.length && expected.every((token, index) => token === actual[index])
+}
+
+/** Lowercase, trimmed, single-spaced text, so English that differs only in case or spacing still counts as English. */
+function comparableText(value) {
+    return String(value).trim().replace(/\s+/g, ' ').toLowerCase()
+}
+
+function hasEdgeWhitespace(value) {
+    return typeof value === 'string' && value !== value.trim()
 }
 
 /**
@@ -52,8 +62,13 @@ export function localeMessageProblems(english, translated, allowSameAsEnglish) {
             problems.push(`${key}: placeholders must match English (${interpolationTokens(source).join(', ')})`)
         }
 
-        if (value === source && HAS_LETTER.test(String(source)) && !allowSameAsEnglish.has(key)) {
+        const stillEnglish = comparableText(value) === comparableText(source)
+        if (stillEnglish && HAS_LETTER.test(String(source)) && !allowSameAsEnglish.has(key)) {
             problems.push(`${key}: still the English sentence`)
+        }
+
+        if (hasEdgeWhitespace(value) && !hasEdgeWhitespace(source)) {
+            problems.push(`${key}: leading or trailing whitespace not in English`)
         }
     }
 
