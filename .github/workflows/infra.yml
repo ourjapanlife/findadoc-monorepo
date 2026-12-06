@@ -81,6 +81,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      # Starts the Web workflow after the deploy.
+      actions: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -120,4 +122,10 @@ jobs:
           SLASHED: '0'
           NOT_FOUND_PAGE: '1'
           APEX_URL: https://findadoc.jp
-          HEADERS: '1'
+
+      # Amplify applies new custom headers only when the site is next published. This Web run
+      # publishes main again after the deploy, then checks the headers on the live site.
+      - name: Publish the site and check the headers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run web.yml --ref main -f check_headers=true

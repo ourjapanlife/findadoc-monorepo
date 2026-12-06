@@ -96,7 +96,7 @@ DNSゾーンは Route 53 のままにします。ネームサーバーは変え�
 
 クライアント用ルートには、アプリのシェルである `/200.html` をステータス200で返します。対象は `/login`、`/my-page`、`/book`、`/dashboard`、`/clinic-dashboard` と、`/u`、`/login`、`/my-page`、`/book`、`/clinic-dashboard` の下のすべてのパスです。Amplify は順番にかかわらず、200のリライトを404-200のルールより先に適用します。そのため、これらのツリーのルールは `.md` を除く正規表現です。スラッシュのリダイレクトを書き出す手順は、`200.html` に `lang="en-US"` と `noindex` の robots タグも付けます。リダイレクト用の各ページには、そのページの `lang` とサイト名のタイトルが入ります。`robots.txt` はログインが必要なパスを禁止します。このファイルは `apps/web/utils/seo.ts` の `robotsTxt()` から作るので、そちらを変えてからファイルを書き出し直します。
 
-カスタムヘッダーも `webStack.ts` の `headerRules()` にあります。テキストファイルのコンテンツタイプ、`.md` の対になるファイルへの `X-Robots-Tag: noindex`（検索エンジンがコピーではなく HTML ページを登録するため）、`/_nuxt/*.js` と `/_nuxt/*.css` への1年間の `immutable` キャッシュ、すべてのパスへのセキュリティヘッダー（HSTS、`X-Content-Type-Options: nosniff`、`Referrer-Policy`、`X-Frame-Options: SAMEORIGIN`、`Content-Security-Policy: frame-ancestors 'self'`）を設定します。`/_nuxt/builds/latest.json` はデプロイのたびに変わるので、immutable としてキャッシュしません。`HEADERS=1` を付けると `check-site-urls.sh` がヘッダーも確認します。`Infra` ワークフローはこれを付けて実行します。
+カスタムヘッダーも `webStack.ts` の `headerRules()` にあります。テキストファイルのコンテンツタイプ、`.md` の対になるファイルへの `X-Robots-Tag: noindex`（検索エンジンがコピーではなく HTML ページを登録するため）、`/_nuxt/*.js` と `/_nuxt/*.css` への1年間の `immutable` キャッシュ、すべてのパスへのセキュリティヘッダー（HSTS、`X-Content-Type-Options: nosniff`、`Referrer-Policy`、`X-Frame-Options: SAMEORIGIN`、`Content-Security-Policy: frame-ancestors 'self'`）を設定します。`/_nuxt/builds/latest.json` はデプロイのたびに変わるので、immutable としてキャッシュしません。`HEADERS=1` を付けると `check-site-urls.sh` がヘッダーも確認します。Amplify は新しいカスタムヘッダーを次のサイト公開で初めて反映します。そのため `Infra` ワークフローはデプロイ後に main で `Web` ワークフローを `check_headers` 付きで起動し、その実行がサイトを公開してからヘッダーを確認します。
 
 ### 新しいクリニックと医師のページ
 
