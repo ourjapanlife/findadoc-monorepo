@@ -166,7 +166,7 @@ Once per workspace, before the first deploy of `FindadocAlerts`, a Slack workspa
 1. In the AWS console for account `677501681118`, open **Amazon Q Developer in chat applications**.
 2. Choose **Configure new client**, then **Slack**, and approve the findadoc workspace.
 3. In Slack, invite the app to the channel: `/invite @Amazon Q` in `#alerts`.
-4. Invite it to the submissions channel too (`SLACK_SUBMISSIONS_CHANNEL_ID`, `C068VQ0CA59`). Chatbot cannot post to a channel it is not in.
+4. Invite it to the submissions channel too (`#new-submission`, `SLACK_SUBMISSIONS_CHANNEL_ID`, `C0CNT8ULUDN`). Chatbot cannot post to a channel it is not in.
 
 ### New submissions in Slack
 
