@@ -93,10 +93,10 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { createError, useHead, useRoute } from '#imports'
-import { facilityDocumentTitle, slugifySegment } from '~/utils/clinicPath'
+import { slugifySegment } from '~/utils/clinicPath'
 import { breadcrumbListJsonLd, jsonLdScript, medicalWebPageJsonLd } from '~/utils/structuredData'
 import { findPublishedGuide, guideBodyFor, guidePath } from '~/utils/guides'
-import { formatPageTitle } from '~/utils/site'
+import { formatPageTitle, headingDocumentTitle } from '~/utils/site'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -135,7 +135,7 @@ const crumbs = computed(() => [
     { label: body.value.title }
 ])
 
-const documentTitle = computed(() => facilityDocumentTitle(body.value.title))
+const documentTitle = computed(() => headingDocumentTitle(body.value.title))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 
 useHead({

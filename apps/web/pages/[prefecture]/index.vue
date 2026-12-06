@@ -153,7 +153,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
-import { canonicalPathMatches, facilityDocumentTitle, slugifySegment } from '~/utils/clinicPath'
+import { canonicalPathMatches, slugifySegment } from '~/utils/clinicPath'
 import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 import { loadPrefectureFacets, loadPrefectureHub } from '~/utils/hubDirectory'
 import { combinationFacetLinks, prefectureHubCrumbs } from '~/utils/directoryLinks'
@@ -161,7 +161,7 @@ import { breadcrumbListJsonLd, facilityItemListEntries, itemListJsonLd, jsonLdSc
 import { isReservedHubSegment } from '~/utils/hubPath'
 import { hubFacetLabel, hubFacetLabelSource, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
 import { languageName } from '~/utils/languageName'
-import { formatPageTitle } from '~/utils/site'
+import { formatPageTitle, headingDocumentTitle } from '~/utils/site'
 import type { HubCity } from '~/utils/hubIndex'
 
 type FacetChip = { path: string } & HubFacetLabelSource
@@ -223,7 +223,7 @@ const crumbs = computed(() => prefectureHubCrumbs({
 }))
 const facilityCountText = computed(() => t('hubPage.facilityCount', prefecture.value.facilities.length))
 // The heading is translated, so the title is too (English stays "Healthcare in Tokyo").
-const documentTitle = computed(() => facilityDocumentTitle(heading.value))
+const documentTitle = computed(() => headingDocumentTitle(heading.value))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 const metaDescription = computed(() => t('hubPage.prefectureMeta', { prefecture: displayPrefecture.value }))
 

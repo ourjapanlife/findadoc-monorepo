@@ -96,7 +96,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
-import { canonicalPathMatches, facilityDocumentTitle, slugifySegment } from '~/utils/clinicPath'
+import { canonicalPathMatches, slugifySegment } from '~/utils/clinicPath'
 import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 import { cityHubCrumbs, facetCrumbs } from '~/utils/directoryLinks'
 import {
@@ -118,7 +118,7 @@ import {
     isReservedHubSegment,
     prefectureHubPathFromSlug
 } from '~/utils/hubPath'
-import { formatPageTitle } from '~/utils/site'
+import { formatPageTitle, headingDocumentTitle } from '~/utils/site'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -313,7 +313,7 @@ const nearbyItems = computed(() => (related.value?.nearbySame ?? []).map(item =>
     label: hubPlaceName(item.label, item.labelJa, locale.value)
 })))
 // The heading is translated, so the title is too. English titles are unchanged.
-const documentTitle = computed(() => facilityDocumentTitle(heading.value))
+const documentTitle = computed(() => headingDocumentTitle(heading.value))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 const metaDescription = computed(() => {
     if (facet.value?.kind === 'languageSpecialty') {

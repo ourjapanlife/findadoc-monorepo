@@ -73,6 +73,9 @@ export const SITE_SITEMAP_URL = `${SITE_ORIGIN}/sitemap.xml`
 
 const BRAND_SUFFIX = ` · ${SITE_TITLE}`
 
+/** Search results show about this many characters of a title. */
+export const PAGE_TITLE_MAX = 60
+
 /**
  * Builds a document title that always includes the brand, never doubles it, and
  * never produces a leading " · Brand" when a page has not set a title.
@@ -92,7 +95,22 @@ export function formatPageTitle(title?: string | null): string {
         return trimmed
     }
 
-    return `${trimmed}${BRAND_SUFFIX}`
+    // A long title keeps its own words and drops the brand, which the result already shows by its site name.
+    const branded = `${trimmed}${BRAND_SUFFIX}`
+    return branded.length <= PAGE_TITLE_MAX ? branded : trimmed
+}
+
+/**
+ * The title of a hub or facet page: its heading, whole, because the heading is the phrase people
+ * search for ("English-Speaking Doctors and Clinics in Tokyo", #364). The brand is added only when it
+ * fits. A heading past the limit is cut with an ellipsis.
+ */
+export function headingDocumentTitle(heading: string): string {
+    const trimmed = heading.trim()
+    if (trimmed.length <= PAGE_TITLE_MAX) {
+        return trimmed
+    }
+    return `${trimmed.slice(0, PAGE_TITLE_MAX - 1).trimEnd()}…`
 }
 
 /**
