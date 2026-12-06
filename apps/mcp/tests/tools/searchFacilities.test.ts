@@ -10,6 +10,7 @@ vi.mock('../../src/graphql.js', () => ({
 }))
 
 import { gqlClient } from '../../src/graphql.js'
+import { UPSTREAM_ERROR_MESSAGE } from '../../src/core/upstreamError.js'
 
 const mockRequest = vi.mocked(gqlClient.request)
 
@@ -105,12 +106,36 @@ describe('search_facilities', () => {
         expect(mockRequest).not.toHaveBeenCalled()
     })
 
+    it.each([
+        ['an over-long English name', { nameEn: 'a'.repeat(129) }],
+        ['an over-long Japanese name', { nameJa: 'あ'.repeat(129) }],
+        ['an over-long professional name', { healthcareProfessionalName: 'a'.repeat(129) }],
+        ['a fractional limit', { limit: 2.5 }],
+        ['a fractional offset', { offset: 1.5 }]
+    ])('rejects %s', async (label, args) => {
+        const result = await client.callTool({ name: 'search_facilities', arguments: args })
+
+        expect(result.isError, label).toBe(true)
+        expect(mockRequest).not.toHaveBeenCalled()
+    })
+
+    it('asks for verificationStatus and says what it means', async () => {
+        mockRequest.mockResolvedValueOnce({ facilities: [], facilitiesTotalCount: 0 })
+
+        await client.callTool({ name: 'search_facilities', arguments: {} })
+        const { tools } = await client.listTools()
+
+        expect(String(mockRequest.mock.calls[0][0])).toContain('verificationStatus')
+        expect(tools.find(tool => tool.name === 'search_facilities')?.description).toContain('UNVERIFIED')
+    })
+
     it('should return an error when the GraphQL request fails', async () => {
         mockRequest.mockRejectedValueOnce(new Error('Connection refused'))
 
         const result = await client.callTool({ name: 'search_facilities', arguments: {} })
 
         expect(result.isError).toBe(true)
-        expect((result.content as Array<{ text: string }>)[0].text).toContain('Connection refused')
+        expect((result.content as Array<{ text: string }>)[0].text)
+            .toBe(`Failed to search facilities: ${UPSTREAM_ERROR_MESSAGE}`)
     })
 })
