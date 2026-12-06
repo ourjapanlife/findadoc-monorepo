@@ -1,7 +1,12 @@
 import { Locale, SpecialtyCategory } from '@findadoc/graphql'
 import type { Specialty } from '@findadoc/graphql'
 import type { DirectoryStats } from './directoryStats'
-import { genderFacetPathFromSlugs, specialtyFacetPathFromSlugs, specialtyFacetSlug } from './facetPath'
+import {
+    genderFacetPathFromSlugs,
+    languageFacetPathFromSlugs,
+    specialtyFacetPathFromSlugs,
+    specialtyFacetSlug
+} from './facetPath'
 import { prefectureHubPath } from './hubPath'
 import { listPrefectureJapanEn, listPrefectureJapanJa } from './prefectureNames'
 import { specialtySearchParam } from './searchDirectory'
@@ -246,29 +251,50 @@ export const BROWSE_CATEGORIES: readonly SpecialtyCategory[] = [
 /** At most this many links in the homepage "Popular searches" row (#344). */
 export const HOME_POPULAR_LIMIT = 6
 
-export type HomePopularLink = { path: string, gender: DoctorGender, prefecture: PrefectureEntry }
+/** English-speaking pages lead the row, but leave room for the gender pages (#368). */
+export const HOME_POPULAR_LANGUAGE_LIMIT = 3
+
+/** The language page the row leads with: the biggest search demand (#368). */
+export const HOME_POPULAR_LANGUAGE = Locale.EnUs
+
+export type HomePopularLink = { path: string, prefecture: PrefectureEntry }
+  & ({ kind: 'language', locale: Locale } | { kind: 'gender', gender: DoctorGender })
+
+function languageLinksFor(prefecture: PrefectureEntry): HomePopularLink[] {
+    const hub = prefectureHubPath(prefecture.name)
+    const path = hub ? languageFacetPathFromSlugs(hub.slice(1), HOME_POPULAR_LANGUAGE) : undefined
+    return path ? [{ kind: 'language', path, locale: HOME_POPULAR_LANGUAGE, prefecture }] : []
+}
+
+function genderLinksFor(prefecture: PrefectureEntry): HomePopularLink[] {
+    return DOCTOR_GENDERS.flatMap(gender => {
+        const hub = prefectureHubPath(prefecture.name)
+        const path = hub ? genderFacetPathFromSlugs(hub.slice(1), gender) : undefined
+        return path ? [{ kind: 'gender' as const, path, gender, prefecture }] : []
+    })
+}
 
 /**
- * "Female doctors in Tokyo" and the like: the gender pages this build generated, in the order
- * of the homepage area chips, female first (#344). They are indexable pages, so the homepage
- * links them instead of a noindex filtered search. Outside generate (`nuxi dev`) the list is
- * not known, so the row offers Tokyo's two pages, as "Browse by need" offers Tokyo's specialties.
+ * The homepage "Popular searches" row: indexable facet pages this build generated, in the order
+ * of the homepage area chips. English-speaking pages come first (#368), up to
+ * `HOME_POPULAR_LANGUAGE_LIMIT`, then the gender pages, female first (#344). They are
+ * indexable pages, so the homepage links them instead of a noindex filtered search. Outside
+ * generate (`nuxi dev`) the list is not known, so the row offers Tokyo's pages, as
+ * "Browse by need" offers Tokyo's specialties.
  */
 export function homePopularLinks(
     generatedFacetPaths: readonly string[] | null | undefined,
     prefectures: readonly PrefectureEntry[]
 ): HomePopularLink[] {
-    const linksFor = (prefecture: PrefectureEntry) => DOCTOR_GENDERS.flatMap(gender => {
-        const hub = prefectureHubPath(prefecture.name)
-        const path = hub ? genderFacetPathFromSlugs(hub.slice(1), gender) : undefined
-        return path ? [{ path, gender, prefecture }] : []
-    })
     if (!Array.isArray(generatedFacetPaths)) {
         const busiest = ALL_PREFECTURES.find(entry => prefectureHubPath(entry.name) === `/${HOME_NEED_PREFECTURE_SLUG}`)
-        return busiest ? linksFor(busiest) : []
+        return busiest ? [...languageLinksFor(busiest), ...genderLinksFor(busiest)] : []
     }
-    return prefectures
-        .flatMap(linksFor)
-        .filter(link => generatedFacetPaths.includes(link.path))
-        .slice(0, HOME_POPULAR_LIMIT)
+    const generated = (link: HomePopularLink) => generatedFacetPaths.includes(link.path)
+    const language = prefectures
+        .flatMap(languageLinksFor)
+        .filter(generated)
+        .slice(0, HOME_POPULAR_LANGUAGE_LIMIT)
+    const gender = prefectures.flatMap(genderLinksFor).filter(generated)
+    return [...language, ...gender].slice(0, HOME_POPULAR_LIMIT)
 }

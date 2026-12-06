@@ -5,6 +5,8 @@ import {
     areaPrefectureLink,
     categorySpecialtyLink,
     homeAreaPrefectures,
+    HOME_POPULAR_LANGUAGE_LIMIT,
+    HOME_POPULAR_LIMIT,
     homePopularLinks,
     prefectureOptionLabel,
     SEARCHABLE_LANGUAGES,
@@ -137,7 +139,7 @@ describe('SEARCHABLE_LANGUAGES', () => {
     })
 })
 
-describe('homePopularLinks (#344)', () => {
+describe('homePopularLinks (#344, #368)', () => {
     it('links only the gender pages this build generated, in area order, female first', () => {
         const links = homePopularLinks(
             ['/osaka/male-doctors', '/tokyo/dentistry', '/tokyo/male-doctors', '/tokyo/female-doctors'],
@@ -151,12 +153,40 @@ describe('homePopularLinks (#344)', () => {
         ])
     })
 
-    it('shows nothing when generate built no gender page', () => {
+    it('leads with the English-speaking pages this build generated', () => {
+        const links = homePopularLinks(
+            ['/osaka/english-speaking', '/tokyo/female-doctors', '/tokyo/english-speaking', '/osaka/korean-speaking'],
+            [tokyo, osaka]
+        )
+
+        expect(links.map(link => link.path)).to.deep.equal([
+            '/tokyo/english-speaking',
+            '/osaka/english-speaking',
+            '/tokyo/female-doctors'
+        ])
+        expect(links.at(0)).to.include({ kind: 'language', locale: Locale.EnUs })
+    })
+
+    it('keeps room for gender pages and stays within the limit', () => {
+        const areas = homeAreaPrefectures(null)
+        const generated = areas.flatMap(area => {
+            const slug = area.name.toLowerCase()
+            return [`/${slug}/english-speaking`, `/${slug}/female-doctors`, `/${slug}/male-doctors`]
+        })
+        const links = homePopularLinks(generated, areas)
+
+        expect(links).to.have.length(HOME_POPULAR_LIMIT)
+        expect(links.filter(link => link.kind === 'language')).to.have.length(HOME_POPULAR_LANGUAGE_LIMIT)
+        expect(links.slice(HOME_POPULAR_LANGUAGE_LIMIT).every(link => link.kind === 'gender')).to.equal(true)
+    })
+
+    it('shows nothing when generate built no language or gender page', () => {
         expect(homePopularLinks([], [tokyo, osaka])).to.deep.equal([])
     })
 
     it('offers Tokyo outside generate, where the list is unknown', () => {
         expect(homePopularLinks(null, [osaka, tokyo]).map(link => link.path)).to.deep.equal([
+            '/tokyo/english-speaking',
             '/tokyo/female-doctors',
             '/tokyo/male-doctors'
         ])
