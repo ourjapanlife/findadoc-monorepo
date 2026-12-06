@@ -126,7 +126,7 @@
   "privacyPage": {
     "heading": "Datenschutzerklärung",
     "subheading": "Was wir erheben, warum, an wen wir es weitergeben und wie Sie uns zu Ihren Daten erreichen.",
-    "date": "Gültig ab: 27. November 2026",
+    "date": "Gültig ab: 6. Dezember 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Wer wir sind",
@@ -148,7 +148,7 @@
       "share": {
         "heading": "4. An wen wir sie weitergeben",
         "p1": "Die Praxis, bei der Sie einen Termin anfragen, erhält Ihre Anfrage, Ihre Antworten und Ihre Dateien und verarbeitet sie nach ihren eigenen Pflichten als medizinischer Leistungserbringer.",
-        "p2": "Dienstleister betreiben Teile des Dienstes für uns und dürfen die Daten nur dafür nutzen: Amazon Web Services (Hosting, Datenbank, Dateispeicher und E-Mail, in Tokio), Auth0 by Okta (Anmeldung), Sentry (Fehlerberichte, ohne Namen oder E-Mail-Adressen), Umami (Besuchszählung ohne Cookies), Google Maps (die Karte in den Suchergebnissen) sowie Google Ads und Google Analytics (nur nachdem Sie Cookies akzeptiert haben).",
+        "p2": "Dienstleister betreiben Teile des Dienstes für uns und dürfen die Daten nur dafür nutzen: Amazon Web Services (Hosting, Datenbank, Dateispeicher und E-Mail, in Tokio), Auth0 by Okta (Anmeldung), Sentry (Fehlerberichte, ohne Namen oder E-Mail-Adressen), Umami (Besuchszählung und welche Suchfilter genutzt werden, ohne Cookies und ohne personenbezogene Daten), Google Maps (die Karte in den Suchergebnissen) sowie Google Ads und Google Analytics (nur nachdem Sie Cookies akzeptiert haben).",
         "p3": "Google, Auth0 und Sentry verarbeiten Daten möglicherweise außerhalb Japans, vor allem in den USA. Wir wählen Anbieter, die personenbezogene Daten auf einem dem APPI gleichwertigen Niveau schützen. Fragen Sie uns nach Einzelheiten zu einem Anbieter und dem betroffenen Land.",
         "p4": "Wir geben personenbezogene Daten nur mit Ihrer Einwilligung oder aufgrund gesetzlicher Pflicht an andere weiter."
       },
@@ -156,7 +156,8 @@
         "heading": "5. Wie lange wir sie speichern",
         "p1": "Fotos von Versicherungskarten und anderen Ausweisdokumenten, die mit einer Terminanfrage hochgeladen werden, löschen wir 30 Tage nach dem Hochladen. Andere Dateien einer Terminanfrage löschen wir nach einem Jahr, Dateien einer nie abgesendeten Anfrage nach 24 Stunden.",
         "p2": "Ihre Antworten bei der Buchung, etwa Name, Kontaktdaten, Geburtsdatum und Grund des Besuchs, löschen wir 90 Tage nach dem Ende des Termins. Wird der Termin abgesagt oder lehnt die Praxis die Anfrage ab, löschen wir sie sofort. Antworten zu einer Anfrage ohne Terminzeit löschen wir 90 Tage nach dem Absenden, eine Notiz zu einer Absage oder Ablehnung 90 Tage nach der Absage oder Ablehnung, spätestens 90 Tage nach der Terminzeit. Danach behalten wir die Anfrage ohne diese Antworten: die Praxis, die Ärztin oder den Arzt und die Leistung, die gewünschten Sprachen, die Sprache der Website, die Sie genutzt haben, Zeit und Status des Termins sowie Datumsangaben (etwa wann Sie eingewilligt haben). Die Praxis führt ihre eigenen Patientenakten nach ihren eigenen gesetzlichen Pflichten. Kontodaten speichern wir, solange das Konto besteht. Sie können eine frühere Löschung verlangen (Abschnitt 8).",
-        "p3": "Notizen, die Sie beim Vorschlag einer Praxis oder eines Arztes angeben, löschen wir 180 Tage, nachdem eine Moderatorin oder ein Moderator den Vorschlag angenommen oder abgelehnt hat. Wird nicht entschieden, löschen wir sie ein Jahr nach dem Absenden. Der übrige Vorschlag, etwa die Angaben zur Praxis und zum Arzt, bleibt erhalten."
+        "p3": "Notizen, die Sie beim Vorschlag einer Praxis oder eines Arztes angeben, löschen wir 180 Tage, nachdem eine Moderatorin oder ein Moderator den Vorschlag angenommen oder abgelehnt hat. Wird nicht entschieden, löschen wir sie ein Jahr nach dem Absenden. Der übrige Vorschlag, etwa die Angaben zur Praxis und zum Arzt, bleibt erhalten.",
+        "p4": "Die Löschung läuft einmal täglich. Daten können deshalb nach Ablauf der Frist noch bis zu einen Tag länger gespeichert bleiben."
       },
       "cookies": {
         "heading": "6. Cookies und Werbemessung",

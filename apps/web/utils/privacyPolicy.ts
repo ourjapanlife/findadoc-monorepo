@@ -10,7 +10,7 @@ export const PRIVACY_SECTIONS: readonly PrivacySection[] = [
     { id: 'collect', paragraphs: 6 },
     { id: 'use', paragraphs: 1 },
     { id: 'share', paragraphs: 4 },
-    { id: 'retention', paragraphs: 3 },
+    { id: 'retention', paragraphs: 4 },
     { id: 'cookies', paragraphs: 3, anchor: 'cookies' },
     { id: 'security', paragraphs: 1 },
     { id: 'rights', paragraphs: 1 },

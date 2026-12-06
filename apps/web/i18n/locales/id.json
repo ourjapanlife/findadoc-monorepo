@@ -223,7 +223,7 @@
   "privacyPage": {
     "heading": "Kebijakan Privasi",
     "subheading": "Data apa yang kami kumpulkan, mengapa kami mengumpulkannya, dengan siapa kami membagikannya, dan cara menghubungi kami tentang informasi Anda.",
-    "date": "Tanggal berlaku: 27 November 2026",
+    "date": "Tanggal berlaku: 6 Desember 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Siapa kami",
@@ -245,7 +245,7 @@
       "share": {
         "heading": "4. Dengan siapa kami membagikannya",
         "p1": "Klinik tempat Anda membuat reservasi menerima permintaan, jawaban, dan file Anda, dan menanganinya sesuai kewajibannya sendiri sebagai penyedia layanan medis.",
-        "p2": "Penyedia layanan menjalankan sebagian layanan untuk kami dan hanya boleh menggunakan informasi untuk keperluan tersebut: Amazon Web Services (hosting, database, penyimpanan file, dan email, di Tokyo), Auth0 by Okta (proses masuk), Sentry (laporan kesalahan, tanpa nama atau alamat email), Umami (jumlah kunjungan tanpa cookie), Google Maps (peta pada hasil pencarian), serta Google Ads dan Google Analytics (hanya setelah Anda menerima cookie).",
+        "p2": "Penyedia layanan menjalankan sebagian layanan untuk kami dan hanya boleh menggunakan informasi untuk keperluan tersebut: Amazon Web Services (hosting, database, penyimpanan file, dan email, di Tokyo), Auth0 by Okta (proses masuk), Sentry (laporan kesalahan, tanpa nama atau alamat email), Umami (jumlah kunjungan dan filter pencarian yang dipakai, tanpa cookie dan tanpa data pribadi), Google Maps (peta pada hasil pencarian), serta Google Ads dan Google Analytics (hanya setelah Anda menerima cookie).",
         "p3": "Google, Auth0, dan Sentry dapat memproses informasi di luar Jepang, terutama di Amerika Serikat. Kami memilih penyedia yang melindungi informasi pribadi dengan standar yang setara dengan APPI. Hubungi kami untuk mengetahui detail tentang penyedia dan negara yang terkait.",
         "p4": "Kami hanya mengungkapkan informasi pribadi kepada pihak lain dengan persetujuan Anda, atau jika diwajibkan oleh hukum."
       },
@@ -253,7 +253,8 @@
         "heading": "5. Berapa lama kami menyimpannya",
         "p1": "Foto kartu asuransi dan dokumen identitas lain yang diunggah bersama reservasi dihapus 30 hari setelah diunggah. File reservasi lainnya dihapus setelah satu tahun, dan file dari reservasi yang tidak pernah dikirim dihapus setelah 24 jam.",
         "p2": "Jawaban reservasi Anda, seperti nama, kontak, tanggal lahir, dan alasan kunjungan, dihapus 90 hari setelah janji temu selesai. Jika janji temu dibatalkan atau klinik menolak permintaan, jawaban langsung dihapus. Jawaban untuk permintaan tanpa waktu janji temu dihapus 90 hari setelah dikirim, dan catatan yang diberikan saat pembatalan atau penolakan dihapus 90 hari setelah catatan itu diberikan, atau 90 hari setelah waktu janji temu jika itu lebih awal. Setelah itu, kami menyimpan permintaan tanpa jawaban tersebut: klinik, dokter dan layanan, bahasa yang Anda minta, bahasa situs yang Anda gunakan, waktu dan status janji temu, serta tanggal (misalnya kapan Anda memberi persetujuan). Klinik menyimpan rekam medisnya sendiri sesuai kewajiban hukumnya sendiri. Informasi akun disimpan selama akun masih aktif. Anda dapat meminta kami menghapus informasi Anda lebih awal (bagian 8).",
-        "p3": "Catatan yang Anda tambahkan saat mengusulkan klinik atau dokter dihapus 180 hari setelah moderator menyetujui atau menolak usulan tersebut. Jika tidak ada keputusan, catatan dihapus satu tahun setelah dikirim. Bagian lain dari usulan, seperti informasi klinik dan dokter, tetap disimpan."
+        "p3": "Catatan yang Anda tambahkan saat mengusulkan klinik atau dokter dihapus 180 hari setelah moderator menyetujui atau menolak usulan tersebut. Jika tidak ada keputusan, catatan dihapus satu tahun setelah dikirim. Bagian lain dari usulan, seperti informasi klinik dan dokter, tetap disimpan.",
+        "p4": "Penghapusan berjalan sekali sehari, sehingga informasi dapat tersimpan hingga satu hari lebih lama setelah jangka waktunya berakhir."
       },
       "cookies": {
         "heading": "6. Cookie dan pengukuran iklan",
