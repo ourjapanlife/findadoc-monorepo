@@ -8,4 +8,5 @@ Technical documentation for working on Find a Doc projects.
 - [Running the Code](running-the-code.md) — Get the site, API, MCP server, and docs running locally
 - [Architecture](architecture.md) — How the system is structured
 - [Production Database](production-database.md) — Inspect production and run backfills from your laptop
+- [Translating the Site](translation.md) — Draft missing locale keys with AI and the health glossary
 - [Troubleshooting](troubleshooting.md) — Common issues and solutions

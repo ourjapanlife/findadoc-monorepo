@@ -268,7 +268,7 @@ The web Auth0 client keeps its cache in memory on the production site. A reload 
 
 ## Locale files
 
-`apps/web/i18n/checkLocaleKeys.js` compares every file in `apps/web/i18n/locales` with `en.json`. Web typecheck runs it, and it does not write the locale files. A missing key, an extra key, or a `{token}` that does not match English fails the check. A value that is still the English sentence also fails, unless that key is listed in `apps/web/i18n/sameAsEnglish.json` because it is a brand name, a person's name, or a word that is the same in that language. Add the translation. Do not copy the English sentence in to make the check pass.
+`apps/web/i18n/checkLocaleKeys.js` compares every file in `apps/web/i18n/locales` with `en.json`. Web typecheck runs it, and it does not write the locale files. A missing key, an extra key, or a `{token}` that does not match English fails the check. A value that is still the English sentence also fails, unless that key is listed in `apps/web/i18n/sameAsEnglish.json` because it is a brand name, a person's name, or a word that is the same in that language. Add the translation. Do not copy the English sentence in to make the check pass. `pnpm --filter @findadoc/web i18n:translate --locale <file>` drafts missing keys with Claude (#372). It touches only keys that are missing or still English, uses `apps/web/i18n/healthGlossary.json` for health terms, sends only `en.json` text, and its output is reviewed in the pull request like any other change. The site never calls a model at runtime.
 
 ## Developer docs
 

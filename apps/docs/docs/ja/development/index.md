@@ -8,4 +8,5 @@ Find a Docプロジェクトの開発に関する技術ドキュメントです�
 - [コードの実行](running-the-code.md) — サイト、API、MCPサーバー、ドキュメントをローカルで実行する
 - [アーキテクチャ](architecture.md) — システム構成
 - [本番データベース](production-database.md) — 本番データの確認とバックフィルの実行をPCから行う
+- [サイトの翻訳](translation.md) — 足りない言語のキーをAIと医療用語集で下書きする
 - [トラブルシューティング](troubleshooting.md) — よくある問題と解決方法

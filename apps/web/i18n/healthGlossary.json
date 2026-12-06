@@ -1,0 +1,17 @@
+{
+  "note": "Terms the AI translation script (#372) must render the same way everywhere. Keep the Japanese term in brackets after the translation where a reader will meet it at the clinic.",
+  "terms": [
+    { "en": "Japanese public health insurance", "ja": "公的医療保険", "match": ["public health insurance", "national health insurance"], "note": "Japan's public scheme (National Health Insurance or employee insurance). Not private insurance." },
+    { "en": "health insurance card", "ja": "保険証", "match": ["insurance card"], "note": "Includes the My Number card used as a health insurance card (マイナ保険証)." },
+    { "en": "self-pay", "ja": "自費診療", "match": ["self-pay only", "out of pocket"], "note": "The patient pays the full cost; public insurance is not used." },
+    { "en": "prescription", "ja": "処方箋", "note": "A doctor's prescription taken to a pharmacy." },
+    { "en": "pharmacy", "ja": "薬局", "note": "A dispensing pharmacy (調剤薬局), not a drugstore (ドラッグストア)." },
+    { "en": "referral letter", "ja": "紹介状", "match": ["referral"], "note": "A letter from one doctor to another hospital or clinic." },
+    { "en": "first visit", "ja": "初診", "note": "A patient's first visit to a clinic." },
+    { "en": "appointment", "ja": "予約", "match": ["booking"], "note": "A booked time at a clinic." },
+    { "en": "specialty", "ja": "診療科", "match": ["specialties", "department"], "note": "A clinical department such as dentistry or psychiatry." },
+    { "en": "#7119", "ja": "救急安心センター", "note": "The emergency medical advice line. Keep #7119 as written." },
+    { "en": "119", "ja": "119番", "match": ["ambulance"], "note": "The ambulance and fire number. Keep 119 as written." },
+    { "en": "Find a Doc", "ja": "Find a Doc", "note": "The product name. Never translate it." }
+  ]
+}
