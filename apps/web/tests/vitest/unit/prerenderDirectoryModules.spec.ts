@@ -9,7 +9,10 @@ import { DIRECTORY_PRERENDER_LOCALE_CODES, HUB_PRERENDER_LOCALE_CODES } from '@/
 // Fake directory rows only.
 const built = {
     directory: { 'facility-1': { id: 'facility-1', nameEn: 'Test Clinic' } },
-    professionalDirectory: { 'doctor-1': { id: 'doctor-1' } },
+    professionalDirectory: {
+        'doctor-1': { id: 'doctor-1', names: [], facilities: [{ id: 'facility-1' }] },
+        'doctor-2': { id: 'doctor-2', names: [], facilities: [] }
+    },
     paths: Array.from({ length: 40 }, (_, i) => `/clinic/tokyo/minato/test-clinic-${i}--facility-${i}`),
     professionalPaths: ['/doctor/test-doctor--doctor-1'],
     hubPaths: ['/tokyo', '/tokyo/minato'],
@@ -63,6 +66,13 @@ describe('generate-time directory', () => {
         expect(nitroConfig.virtual?.['#prerender-cities']).to.include('"baked":true').and.include('港区')
         expect(nitroConfig.virtual?.['#generated-directory-paths']).to.include('/clinic/')
             .and.include('/doctor/')
+    })
+
+    it('leaves a doctor with no public clinic out of the sitemap paths', async () => {
+        const nitroConfig = await generateConfig()
+
+        expect(nitroConfig.virtual?.['#generated-directory-paths']).to.include('doctor-1')
+            .and.not.include('doctor-2')
     })
 
     it('gives Nitro an unbaked city list outside generate, so the sitemap route still resolves it', async () => {

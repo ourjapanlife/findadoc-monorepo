@@ -77,13 +77,18 @@ const { track } = useUmami()
 // Bound rather than static so the compiler leaves the public URL alone.
 const illustration = '/illustrations/characters-sachi-questioning.svg'
 
-// error.vue renders in place of app.vue, so app.vue's noindex, `lang`, and title never run on the
-// prerendered 404.html. They live here so that file carries them before JavaScript runs.
-// The robots key matches app.vue, so a direct /404 visit still has one robots tag.
+// error.vue renders in place of app.vue, so app.vue's noindex, `lang`, title, and description never
+// run on the prerendered 404.html. They live here so that file carries them before JavaScript runs.
+// The keys match app.vue, so each tag replaces the English default instead of adding a second one.
 useHead({
     htmlAttrs: { lang: () => String(locale.value) },
     title: () => formatPageTitle(t('errorPage.title')),
-    meta: [{ name: 'robots', content: 'noindex', key: 'robots' }]
+    meta: [
+        { name: 'robots', content: 'noindex', key: 'robots' },
+        { name: 'description', content: () => t('errorPage.description'), key: 'description' },
+        { property: 'og:description', content: () => t('errorPage.description'), key: 'og:description' },
+        { name: 'twitter:description', content: () => t('errorPage.description'), key: 'twitter:description' }
+    ]
 })
 
 onMounted(() => {

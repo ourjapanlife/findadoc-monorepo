@@ -129,6 +129,33 @@
                         </li>
                     </ul>
                 </div>
+
+                <!-- Every prefecture hub, so each is a link from the homepage. -->
+                <div
+                    v-if="allHubPrefectures.length"
+                    class="mt-6 flex flex-col gap-2"
+                >
+                    <h3 class="m-0 text-sm font-semibold text-primary-text-muted">
+                        {{ t('home.allPrefecturesHeading') }}
+                    </h3>
+                    <ul
+                        data-testid="home-all-prefectures"
+                        class="m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0 text-sm"
+                    >
+                        <li
+                            v-for="prefecture in allHubPrefectures"
+                            :key="prefecture.name"
+                        >
+                            <NuxtLink
+                                :to="linkRoute(areaLink(prefecture))"
+                                class="link"
+                                @click="track('Browse clicked', { kind: 'prefecture' })"
+                            >
+                                {{ prefectureLabel(prefecture) }}
+                            </NuxtLink>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -216,6 +243,7 @@ import { useSpecialtiesStore } from '~/stores/specialtiesStore'
 import { useUmami } from '~/composables/useUmamiTracking'
 import {
     BROWSE_CATEGORIES,
+    allPrefectureHubs,
     areaPrefectureLink,
     categorySpecialtyLink,
     directoryCounts,
@@ -230,12 +258,18 @@ import type { SpecialtyCategory } from '@findadoc/graphql'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import generatedFacetPaths from '#generated-facet-paths'
 import directoryStats from '#directory-stats'
+import { useHead } from '#imports'
+import { jsonLdScript, websiteJsonLd } from '~/utils/structuredData'
 
 const { linkTo, linkRoute } = useLocaleLink()
 
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
+
+useHead({
+    script: computed(() => [jsonLdScript('ld-website', websiteJsonLd(String(locale.value)))])
+})
 
 const heroIllustration = '/illustrations/characters-together-welcomescreen.svg'
 
@@ -247,13 +281,11 @@ const heroIllustration = '/illustrations/characters-together-welcomescreen.svg'
 const prefectures = homeAreaPrefectures(generatedPrefectureHubs, directoryPrefectures(directoryStats))
 
 /**
- * Compare against vue-i18n's active locale, not localeStore. localeStore.activeLocale
- * only updates when someone uses the language picker, so on a direct load carrying the
- * i18n_redirected cookie the page renders Japanese while the store still says en-US.
- * Note i18n uses "ja-JP" while the gql Locale enum uses "ja_JP".
+ * Kanji for Japanese and Chinese, romaji otherwise, as on the hubs. Read from vue-i18n's locale,
+ * not localeStore, which lags behind a cookie-driven locale on a direct load.
  */
 function prefectureLabel(prefecture: PrefectureEntry) {
-    return locale.value === 'ja-JP' ? prefecture.nameJa : prefecture.name
+    return hubPlaceName(prefecture.name, prefecture.nameJa, locale.value)
 }
 
 const categories = computed(() =>
@@ -275,6 +307,7 @@ function areaLink(prefecture: PrefectureEntry) {
 }
 
 const popularLinks = homePopularLinks(generatedFacetPaths, prefectures)
+const allHubPrefectures = allPrefectureHubs(generatedPrefectureHubs, directoryPrefectures(directoryStats))
 
 /** "English-Speaking Doctors and Clinics in Tokyo" or "Female Doctors in Tokyo", as the page it opens is titled. */
 function popularLabel(link: HomePopularLink): string {

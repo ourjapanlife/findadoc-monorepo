@@ -4,22 +4,32 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect } from 'chai'
 import { Locale, Specialty } from '@findadoc/graphql'
+import { chinesePlaceName, PLACE_NAME_FORM_COUNTS } from '@/utils/chinesePlaceName'
 import { hubFacetLabel, hubPlaceName, specialtyMessageKey } from '@/utils/hubLabels'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
-const en = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8')) as {
-    specialties: Record<string, string>
-}
+type SpecialtyMessages = { specialties: Record<string, string> }
+const readLocale = (file: string) =>
+    JSON.parse(readFileSync(join(rootDir, `i18n/locales/${file}.json`), 'utf8')) as SpecialtyMessages
+const en = readLocale('en')
 
 const fakeMessages: Record<string, string> = {
-    'specialties.dentistry': '牙医',
-    'specialties.obstetricsAndGynecology': '妇产科医生'
+    'specialties.dentistry': '牙科',
+    'specialties.obstetricsAndGynecology': '妇产科'
 }
 const t = (key: string) => fakeMessages[key] ?? key
 
 describe('hubPlaceName', () => {
-    it('uses the kanji name for Japanese and Chinese readers', () => {
+    it('uses the kanji name for Japanese readers', () => {
         expect(hubPlaceName('Tokyo', '東京都', 'ja-JP')).to.equal('東京都')
+        expect(hubPlaceName('Aichi', '愛知県', 'ja-JP')).to.equal('愛知県')
+    })
+
+    it('writes the kanji name in Simplified forms for Chinese readers', () => {
+        expect(hubPlaceName('Tokyo', '東京都', 'zh-CN')).to.equal('东京都')
+        expect(hubPlaceName('Aichi', '愛知県', 'zh-CN')).to.equal('爱知县')
+        expect(hubPlaceName('Kagoshima', '鹿児島県', 'zh-CN')).to.equal('鹿儿岛县')
+        expect(hubPlaceName('Okinawa', '沖縄県', 'zh-CN')).to.equal('冲绳县')
         expect(hubPlaceName('Minato', '港区', 'zh-CN')).to.equal('港区')
     })
 
@@ -27,6 +37,19 @@ describe('hubPlaceName', () => {
         expect(hubPlaceName('Tokyo', '東京都', 'ko-KR')).to.equal('Tokyo')
         expect(hubPlaceName('Tokyo', '東京都', 'en-US')).to.equal('Tokyo')
         expect(hubPlaceName('Tokyo', '', 'zh-CN')).to.equal('Tokyo')
+    })
+})
+
+describe('chinesePlaceName', () => {
+    it('pairs every Japanese form with one Simplified form', () => {
+        expect(PLACE_NAME_FORM_COUNTS.simplified).to.equal(PLACE_NAME_FORM_COUNTS.japanese)
+    })
+
+    it('writes cities and wards in Simplified forms and keeps kana and Japanese-only characters', () => {
+        expect(chinesePlaceName('広島県')).to.equal('广岛县')
+        expect(chinesePlaceName('横浜市')).to.equal('横滨市')
+        expect(chinesePlaceName('栃木県')).to.equal('栃木县')
+        expect(chinesePlaceName('いちき串木野市')).to.equal('いちき串木野市')
     })
 })
 
@@ -47,7 +70,7 @@ describe('hubFacetLabel', () => {
     })
 
     it('names a specialty from the locale messages elsewhere', () => {
-        expect(hubFacetLabel(dentistry, 'zh-CN', t)).to.equal('牙医')
+        expect(hubFacetLabel(dentistry, 'zh-CN', t)).to.equal('牙科')
     })
 
     it('names a language in the reader\'s language', () => {

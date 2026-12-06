@@ -1,6 +1,7 @@
 import type { NitroConfig } from 'nitropack'
 import {
     buildClinicPrerenderDirectory,
+    indexableProfessionalPaths,
     isNuxtGenerateCommand,
     skipDirectoryPrerender,
     writeClinicPrerenderCache
@@ -112,8 +113,8 @@ function generatedFacetPathsModuleSource(): string {
 }
 
 /**
- * Every unlocalized directory path this generate renders: clinics, doctors, hubs, and facets. The
- * sitemap lists only these, so it never names a page the build did not make. `null` outside generate.
+ * Every unlocalized directory path this generate renders and wants indexed: clinics, doctors with a
+ * public clinic, hubs, and facets. The sitemap lists only these. `null` outside generate.
  */
 function generatedDirectoryPathsModuleSource(): string {
     if (!isNuxtGenerateCommand() || !entityDirectoryBuild) {
@@ -121,7 +122,8 @@ function generatedDirectoryPathsModuleSource(): string {
     }
 
     const built = entityDirectoryBuild
-    const paths = [...built.paths, ...built.professionalPaths, ...built.hubPaths, ...built.facetPaths]
+    const professionalPaths = indexableProfessionalPaths(built.professionalDirectory)
+    const paths = [...built.paths, ...professionalPaths, ...built.hubPaths, ...built.facetPaths]
     return `export default ${JSON.stringify(paths)}`
 }
 

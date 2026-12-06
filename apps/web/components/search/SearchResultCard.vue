@@ -128,6 +128,7 @@ import { isJapaneseLocale, toGqlLocale } from '~/utils/activeLocale'
 import { facilityPath } from '~/utils/clinicPath'
 import { formatDistance } from '~/utils/nearMe'
 import { spokenLanguageNames } from '~/utils/languageName'
+import { kanjiPlaceName, usesKanjiPlaceNames } from '~/utils/hubLabels'
 import { professionalPath } from '~/utils/doctorPath'
 import { useUmami } from '~/composables/useUmamiTracking'
 import type { FacilitySearchResult } from '~/utils/searchDirectory'
@@ -158,9 +159,12 @@ const addressSummary = computed(() => {
     const address = props.result.contact?.address
     if (!address) return ''
 
-    return isJapanese.value
-        ? `${address.prefectureJa ?? ''}${address.cityJa ?? ''}`
-        : [address.cityEn, address.prefectureEn].filter(Boolean).join(', ')
+    // Kanji, prefecture first, for Japanese and Chinese readers when the kanji names are on record.
+    const kanji = `${address.prefectureJa ?? ''}${address.cityJa ?? ''}`
+    if (isJapanese.value || (usesKanjiPlaceNames(locale.value) && kanji)) {
+        return kanjiPlaceName(kanji, locale.value)
+    }
+    return [address.cityEn, address.prefectureEn].filter(Boolean).join(', ')
 })
 
 /**

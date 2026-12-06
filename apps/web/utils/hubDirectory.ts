@@ -3,7 +3,7 @@ import { graphqlEndpoint } from './graphqlEndpoint'
 import { buildFacetIndex, emptyFacetBucket, type FacetBucket, type FacetPage } from './facetIndex'
 import type { FacetIndexByPrefecture } from './directoryLinks'
 import { parseLanguageSpecialtySegments, parsePrefectureSecondSegment } from './facetPath'
-import { buildHubIndex, type HubCity, type HubPrefecture } from './hubIndex'
+import { buildHubIndex, isIndexableCityHubPath, type HubCity, type HubPrefecture } from './hubIndex'
 import { cityHubSlugToLoad } from './legacyCityHubs'
 import { fetchCities, type CityOption } from './cityOptions'
 import type { FacilitySearchResult } from './searchDirectory'
@@ -252,6 +252,12 @@ export async function loadPrefectureHub(prefectureSlug: string): Promise<HubPref
 export async function loadCityHub(prefectureSlug: string, citySlug: string): Promise<HubCity | null> {
     const prefecture = await loadPrefectureHub(prefectureSlug)
     return prefecture?.cities.find(city => city.citySlug === citySlug) ?? null
+}
+
+/** Whether the city hub at `path` is indexable, or undefined when the directory could not be loaded. */
+export async function loadCityHubIndexable(path: string): Promise<boolean | undefined> {
+    const indexes = await loadDirectoryIndexes()
+    return indexes ? isIndexableCityHubPath(indexes.hub.byPrefecture, path) : undefined
 }
 
 async function loadFacetIndex(): Promise<ReturnType<typeof buildFacetIndex> | null> {
