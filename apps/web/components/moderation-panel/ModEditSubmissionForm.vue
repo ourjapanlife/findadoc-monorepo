@@ -158,7 +158,7 @@ import { Gender } from '@findadoc/graphql'
 import { useI18n } from '#imports'
 import { stableStringify } from '~/utils/stableStringify'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
-import { guardWithErrorToastAndEffect } from '~/composables/useModerationGuardFeedback'
+import { guardWithFieldErrors } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '~/utils/formErrorMessage'
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
@@ -668,9 +668,26 @@ async function saveSubmissionDraft(
 }
 
 // A blocked approval closes its dialog, then marks the fields to fix and focuses the first one.
-async function showFieldErrors() {
+async function blockOnInvalidFields(shouldBlock: boolean, translationKey: string): Promise<boolean> {
+    if (!shouldBlock) {
+        return false
+    }
     await resetModalRefs()
-    await moderationForm.showErrors()
+    return guardWithFieldErrors(true, moderationForm, toast, t, translationKey)
+}
+
+/** The first reason approval cannot go ahead, as a form error key, or null when the fields are complete. */
+function approvalBlockKey(): string | null {
+    if (!currentFacilityRelations.value.length && !validateFacilityFields()) {
+        return formErrorKey.facilityFieldsIncomplete
+    }
+    if (currentExistingHealthcareProfessionals.value.length) {
+        return null
+    }
+    if (!validateHealthcareProfessionalFields()) {
+        return formErrorKey.healthcareProfessionalFieldsIncomplete
+    }
+    return validateHealthcareProfessionalNames() ? null : formErrorKey.professionalNamesRequired
 }
 
 async function confirmAndApproveSubmission(e?: Event) {
@@ -685,44 +702,9 @@ async function confirmAndApproveSubmission(e?: Event) {
         return
     }
 
-    const faciliyAlreadyExistsInOurDatabase = currentFacilityRelations.value.length
-    const healthcareProfessionalAlreadyExistsInOurDatabase = currentExistingHealthcareProfessionals.value.length
-
-    // This shows a toast and returns if the facility fields arent valid
-    if (!faciliyAlreadyExistsInOurDatabase) {
-        const isValidFacility = validateFacilityFields()
-        if (await guardWithErrorToastAndEffect(
-            !isValidFacility,
-            toast,
-            t,
-            formErrorKey.facilityFieldsIncomplete,
-            showFieldErrors
-        )) {
-            return
-        }
-    }
-
-    if (!healthcareProfessionalAlreadyExistsInOurDatabase) {
-        const isValidHealthcareProfessional = validateHealthcareProfessionalFields()
-        if (await guardWithErrorToastAndEffect(
-            !isValidHealthcareProfessional,
-            toast,
-            t,
-            formErrorKey.healthcareProfessionalFieldsIncomplete,
-            showFieldErrors
-        )) {
-            return
-        }
-        const hasBothNames = validateHealthcareProfessionalNames()
-        if (await guardWithErrorToastAndEffect(
-            !hasBothNames,
-            toast,
-            t,
-            formErrorKey.professionalNamesRequired,
-            showFieldErrors
-        )) {
-            return
-        }
+    const blockKey = approvalBlockKey()
+    if (await blockOnInvalidFields(blockKey !== null, blockKey ?? GENERIC_FORM_ERROR_KEY)) {
+        return
     }
 
     try {
@@ -803,7 +785,13 @@ watch(
         }
 
         switch (action.type) {
-            case ModerationSubmissionActionType.Approve:
+            case ModerationSubmissionActionType.Approve: {
+                // Checked before the dialog opens, so closing the dialog does not take focus back from the field.
+                const blockKey = approvalBlockKey()
+                if (blockKey !== null) {
+                    void guardWithFieldErrors(true, moderationForm, toast, t, blockKey)
+                    return
+                }
                 useNuxtApp().$withConfirmation(async () => {
                     // Awaited so the dialog keeps its spinner until the request finishes.
                     await runModerationSubmissionAction(action.type, confirmAndApproveSubmission)
@@ -814,6 +802,7 @@ watch(
                     textCancel: t('common.cancel')
                 })
                 return
+            }
             case ModerationSubmissionActionType.Reject:
                 useNuxtApp().$withConfirmation(async () => {
                     // Awaited so the dialog keeps its spinner until the request finishes.

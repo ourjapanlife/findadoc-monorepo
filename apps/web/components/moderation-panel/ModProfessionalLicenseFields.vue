@@ -112,13 +112,6 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()
-// A professional needs a clinical license, which is what puts the first degree in the list.
-const licenseField = useModerationFormField({
-    id: 'primary-license',
-    label: () => t('modHealthcareProfessionalSection.selectPrimaryLicense'),
-    required: true,
-    error: () => (props.degrees?.length ?? 0) > 0 ? undefined : t('modInputField.chooseOne')
-})
 
 const primaryLicense = ref<Degree | ''>('')
 const primaryPicked = ref(false)
@@ -128,6 +121,14 @@ const hiddenDegrees = ref<Degree[]>([])
 const recommendation = ref<LicenseRecommendation | null>(null)
 
 const labelOf = (degree: Degree) => degreeLabel(degree, t(DEGREE_NAME_KEYS[degree]))
+
+// Every professional needs a primary clinical license; a credential such as PhD alone is not one.
+const licenseField = useModerationFormField({
+    id: 'primary-license',
+    label: () => t('modHealthcareProfessionalSection.selectPrimaryLicense'),
+    required: true,
+    error: () => primaryLicense.value ? undefined : t('modInputField.chooseOne')
+})
 
 const primaryLicenseLabels = computed<string[]>(() => {
     if (primaryLicense.value) {
