@@ -21,6 +21,7 @@ test.describe('Facility pages', () => {
         let facility: {
             id: string
             nameEn: string
+            online?: boolean | null
             contact?: { address?: { cityEn?: string, prefectureEn?: string } }
         } | undefined
 
@@ -56,7 +57,8 @@ test.describe('Facility pages', () => {
 
         await expect(page.getByTestId('clinic-page')).toBeVisible()
         await expect(page.getByRole('heading', { level: 1, name: facility.nameEn })).toBeVisible()
-        const city = facility.contact?.address?.cityEn ?? ''
+        // An online clinic's title names no city, even when an address is on record.
+        const city = facility.online === true ? '' : facility.contact?.address?.cityEn ?? ''
         await expect(page).toHaveTitle(formatPageTitle(facilityDocumentTitle(facility.nameEn, city)))
         await expect(page.getByTestId('clinic-back-to-search')).toBeVisible()
         await expect(page.getByTestId('breadcrumbs')).toBeVisible()
