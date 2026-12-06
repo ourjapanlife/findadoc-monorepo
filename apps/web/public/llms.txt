@@ -17,7 +17,7 @@ Each page below has a plain markdown twin at its `.md` URL. Fetch that URL: the 
 - [NPO disclosures](https://www.findadoc.jp/npo.md): registration number, representative, filed documents
 - [Paying for care in Japan](https://www.findadoc.jp/insurance.md): public health insurance, what you pay, self-pay, and overseas insurance claims
 - [Sitemap](https://www.findadoc.jp/sitemap.xml): every public URL, including locale alternates
-- [Search](https://www.findadoc.jp/search): clinics and doctors, filtered in the browser
+- [Search](https://www.findadoc.jp/search): clinics and doctors, filtered in the browser. This page is HTML only and has no markdown twin.
 
 ## Data
 
