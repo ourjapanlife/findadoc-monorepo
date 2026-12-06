@@ -10,6 +10,7 @@ on:
       - packages/graphql/**
       - packages/utils/**
       - .github/workflows/infra.yml
+      - .github/scripts/check-site-urls.sh
       - pnpm-lock.yaml
   push:
     branches: [main]
@@ -21,6 +22,7 @@ on:
       - packages/graphql/**
       - packages/utils/**
       - .github/workflows/infra.yml
+      - .github/scripts/check-site-urls.sh
       - pnpm-lock.yaml
 
 permissions:
@@ -50,6 +52,9 @@ jobs:
 
       # No AWS credentials here. Lookups come from the committed cdk.context.json,
       # so a new lookup that is not in that file fails the check.
+      - name: Site rule tests
+        run: pnpm --filter @findadoc/infra test
+
       - name: Synth
         run: pnpm --filter @findadoc/infra synth --quiet
 
@@ -105,3 +110,11 @@ jobs:
 
       - name: Deploy
         run: pnpm --filter @findadoc/infra run deploy --all --require-approval never
+
+      # Amplify rules cannot be tested before deploy: previews use the production app's rules.
+      # Fails on a wrong status or a redirect loop on the live site. The slashed URLs come from the
+      # web build, which deploys on its own, so the Web workflow checks those.
+      - name: Check the live site rules
+        run: bash .github/scripts/check-site-urls.sh https://www.findadoc.jp
+        env:
+          SLASHED: '0'

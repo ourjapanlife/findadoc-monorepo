@@ -222,7 +222,7 @@ const crumbs = computed(() => prefectureHubCrumbs({
     prefectureLabel: displayPrefecture.value
 }))
 const facilityCountText = computed(() => t('hubPage.facilityCount', prefecture.value.facilities.length))
-// The heading is translated, so the title is too (English stays "Healthcare in Tokyo").
+// The heading is translated, so the title is too ("Doctors and Clinics in Tokyo").
 const documentTitle = computed(() => headingDocumentTitle(heading.value))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 const metaDescription = computed(() => t('hubPage.prefectureMeta', { prefecture: displayPrefecture.value }))

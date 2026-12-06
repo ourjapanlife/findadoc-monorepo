@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "Health services in Japan",
+    "homeTitle": "English-Speaking Doctors in Japan",
     "aboutTitle": "About us: healthcare in your language",
     "submitTitle": "Add a doctor",
     "termsTitle": "Terms of service",
@@ -1100,9 +1100,9 @@
     "guideLink": "How paying for care works in Japan"
   },
   "hubPage": {
-    "prefectureHeading": "Healthcare in {prefecture}",
-    "cityHeading": "Healthcare in {city}, {prefecture}",
-    "prefectureMeta": "Clinics and health services in {prefecture}, Japan. Browse cities and facilities.",
+    "prefectureHeading": "Doctors and Clinics in {prefecture}",
+    "cityHeading": "Doctors and Clinics in {city}, {prefecture}",
+    "prefectureMeta": "Find doctors and clinics in {prefecture}, Japan, and the languages spoken at each. Browse by city, specialty and language.",
     "cityMeta": "Clinics and health services in {city}, {prefecture}. Address, phone and the languages spoken by staff.",
     "citiesHeading": "Cities",
     "facilitiesHeading": "Clinics",

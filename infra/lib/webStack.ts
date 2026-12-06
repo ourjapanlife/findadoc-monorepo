@@ -181,7 +181,13 @@ function siteBuildSpec(): string {
     ].join('\n')
 }
 
-function siteRules(): CfnApp.CustomRuleProperty[] {
+/**
+ * Amplify rules, first match wins. Exported for `test/siteRules.test.ts`.
+ *
+ * Amplify ignores a source with anything after `<*>`, so a rule cannot map `/tokyo/` to `tokyo.html`.
+ * The Web workflow writes `tokyo/index.html` as a redirect to `/tokyo` instead (`writeSlashRedirects`).
+ */
+export function siteRules(): CfnApp.CustomRuleProperty[] {
     const rewrite = (locales: string[], paths: string[]) => ['', ...locales].flatMap(locale => {
         const root = locale === '' ? '' : `/${locale}`
         return paths.map(path => ({

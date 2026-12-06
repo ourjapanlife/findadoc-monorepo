@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "Servizi sanitari in Giappone",
+    "homeTitle": "Medici in Giappone, per lingua",
     "aboutTitle": "Chi siamo: cure nella tua lingua",
     "submitTitle": "Aggiungi un medico",
     "termsTitle": "Termini di servizio",
@@ -1090,9 +1090,9 @@
     "guideLink": "Come funziona il pagamento delle cure in Giappone"
   },
   "hubPage": {
-    "prefectureHeading": "Assistenza sanitaria a {prefecture}",
-    "cityHeading": "Assistenza sanitaria a {city}, {prefecture}",
-    "prefectureMeta": "Cliniche e servizi sanitari a {prefecture}, in Giappone. Sfoglia città e strutture.",
+    "prefectureHeading": "Medici e cliniche a {prefecture}",
+    "cityHeading": "Medici e cliniche a {city}, {prefecture}",
+    "prefectureMeta": "Trova medici e cliniche a {prefecture}, in Giappone, e le lingue parlate in ciascuna. Sfoglia per città, specialità e lingua.",
     "cityMeta": "Cliniche e servizi sanitari a {city}, {prefecture}. Indirizzo, telefono e lingue del personale.",
     "citiesHeading": "Città",
     "facilitiesHeading": "Cliniche",

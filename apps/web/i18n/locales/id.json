@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "Layanan kesehatan di Jepang",
+    "homeTitle": "Dokter di Jepang menurut bahasa",
     "aboutTitle": "Tentang kami: berobat dalam bahasa Anda",
     "submitTitle": "Tambahkan dokter",
     "termsTitle": "Ketentuan layanan",
@@ -1100,9 +1100,9 @@
     "guideLink": "Cara membayar biaya berobat di Jepang"
   },
   "hubPage": {
-    "prefectureHeading": "Layanan kesehatan di {prefecture}",
-    "cityHeading": "Layanan kesehatan di {city}, {prefecture}",
-    "prefectureMeta": "Klinik dan layanan kesehatan di {prefecture}, Jepang. Telusuri kota dan fasilitas.",
+    "prefectureHeading": "Dokter dan klinik di {prefecture}",
+    "cityHeading": "Dokter dan klinik di {city}, {prefecture}",
+    "prefectureMeta": "Temukan dokter dan klinik di {prefecture}, Jepang, beserta bahasa yang digunakan di sana. Telusuri menurut kota, spesialisasi, dan bahasa.",
     "cityMeta": "Klinik dan layanan kesehatan di {city}, {prefecture}. Alamat, telepon, dan bahasa yang digunakan oleh staf.",
     "citiesHeading": "Kota",
     "facilitiesHeading": "Klinik",

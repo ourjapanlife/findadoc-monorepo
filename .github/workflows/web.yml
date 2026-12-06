@@ -17,6 +17,7 @@ on:
       - .github/scripts/amplify-hosting.sh
       - .github/scripts/run-lighthouse.sh
       - .github/scripts/preview-comment.mjs
+      - .github/scripts/check-site-urls.sh
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
@@ -30,6 +31,7 @@ on:
       - .github/scripts/amplify-hosting.sh
       - .github/scripts/run-lighthouse.sh
       - .github/scripts/preview-comment.mjs
+      - .github/scripts/check-site-urls.sh
 
 permissions:
   contents: read
@@ -185,6 +187,11 @@ jobs:
             "$RUNNER_TEMP/unpacked/site-shard-0" $others
           echo "Site: $(find apps/web/.output/public -name '*.html' | wc -l) HTML files"
 
+      # `/about/` gets `about/index.html`, a redirect to `/about`. Only for Amplify: local `serve`
+      # would answer `/about` with that file, so generate does not write it.
+      - name: Write the slashed-URL redirects
+        run: pnpm --filter @findadoc/web prerender:slash-redirects "$GITHUB_WORKSPACE/apps/web/.output/public"
+
       # /search shows this file before the API answers (#242). Previews skip the directory, so
       # they have none. A production build without it still works, so this warns instead of failing.
       - name: Check the search snapshot
@@ -213,6 +220,13 @@ jobs:
           else
             bash .github/scripts/amplify-hosting.sh deploy main
           fi
+
+      # Pages, slashed page URLs, and unknown paths, on the site just published: the preview on a pull
+      # request, www.findadoc.jp on main. Amplify can take a minute to serve a new deployment.
+      - name: Check the site URLs
+        env:
+          SITE_URL: ${{ github.event_name == 'pull_request' && steps.publish.outputs.url || 'https://www.findadoc.jp' }}
+        run: bash .github/scripts/check-site-urls.sh "$SITE_URL"
 
       - name: Measure the preview
         if: github.event_name == 'pull_request'

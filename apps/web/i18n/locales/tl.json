@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "Serbisyong pangkalusugan sa Japan",
+    "homeTitle": "Mga doktor sa Japan ayon sa wika",
     "aboutTitle": "Tungkol sa amin: kalusugan sa iyong wika",
     "submitTitle": "Magdagdag ng doktor",
     "termsTitle": "Mga tuntunin",
@@ -1090,9 +1090,9 @@
     "guideLink": "Paano gumagana ang pagbabayad para sa pangangalagang medikal sa Japan"
   },
   "hubPage": {
-    "prefectureHeading": "Pangangalagang pangkalusugan sa {prefecture}",
-    "cityHeading": "Pangangalagang pangkalusugan sa {city}, {prefecture}",
-    "prefectureMeta": "Mga klinika at serbisyong pangkalusugan sa {prefecture}, Japan. Tingnan ang mga lungsod at pasilidad.",
+    "prefectureHeading": "Mga doktor at klinika sa {prefecture}",
+    "cityHeading": "Mga doktor at klinika sa {city}, {prefecture}",
+    "prefectureMeta": "Maghanap ng mga doktor at klinika sa {prefecture}, Japan, at ang mga wikang ginagamit sa bawat isa. Tingnan ayon sa lungsod, espesyalidad, at wika.",
     "cityMeta": "Mga klinika at serbisyo sa {city}, {prefecture}. Adres, telepono, at mga wika ng kawani.",
     "citiesHeading": "Mga lungsod",
     "facilitiesHeading": "Mga klinika",

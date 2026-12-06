@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "Gesundheitsdienste in Japan",
+    "homeTitle": "Ärzte in Japan nach Sprache",
     "aboutTitle": "Über uns: Gesundheit in deiner Sprache",
     "submitTitle": "Arzt hinzufügen",
     "termsTitle": "Nutzungsbedingungen",
@@ -1090,9 +1090,9 @@
     "guideLink": "So funktioniert die Bezahlung der Behandlung in Japan"
   },
   "hubPage": {
-    "prefectureHeading": "Gesundheitsversorgung in {prefecture}",
-    "cityHeading": "Gesundheitsversorgung in {city}, {prefecture}",
-    "prefectureMeta": "Kliniken und Gesundheitsdienste in {prefecture}, Japan. Städte und Einrichtungen durchsuchen.",
+    "prefectureHeading": "Ärzte und Kliniken in {prefecture}",
+    "cityHeading": "Ärzte und Kliniken in {city}, {prefecture}",
+    "prefectureMeta": "Finde Ärzte und Kliniken in {prefecture}, Japan, und die Sprachen, die dort gesprochen werden. Nach Stadt, Fachgebiet und Sprache durchsuchen.",
     "cityMeta": "Kliniken und Gesundheitsdienste in {city}, {prefecture}. Adresse, Telefon und Sprachen des Personals.",
     "citiesHeading": "Städte",
     "facilitiesHeading": "Kliniken",

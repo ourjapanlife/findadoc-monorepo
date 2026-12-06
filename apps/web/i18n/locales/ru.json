@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "Медицинские услуги в Японии",
+    "homeTitle": "Врачи в Японии по языкам",
     "aboutTitle": "О нас: медицинская помощь на вашем языке",
     "submitTitle": "Добавить врача",
     "termsTitle": "Условия использования",
@@ -1090,9 +1090,9 @@
     "guideLink": "Как работает оплата медицинской помощи в Японии"
   },
   "hubPage": {
-    "prefectureHeading": "Медицинская помощь в {prefecture}",
-    "cityHeading": "Медицинская помощь в {city}, {prefecture}",
-    "prefectureMeta": "Клиники и медицинские услуги в {prefecture}, Япония. Города и учреждения.",
+    "prefectureHeading": "Врачи и клиники в {prefecture}",
+    "cityHeading": "Врачи и клиники в {city}, {prefecture}",
+    "prefectureMeta": "Врачи и клиники в {prefecture}, Япония, и языки, на которых там говорят. Выбор по городу, специальности и языку.",
     "cityMeta": "Клиники и медицинские услуги в {city}, {prefecture}. Адрес, телефон и языки персонала.",
     "citiesHeading": "Города",
     "facilitiesHeading": "Клиники",

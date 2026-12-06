@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "日本の医療サービス",
+    "homeTitle": "外国語対応の医師・クリニック（日本）",
     "aboutTitle": "私たちについて：あなたの言語で受けられる医療",
     "submitTitle": "医師を追加",
     "termsTitle": "利用規約",
@@ -1096,9 +1096,9 @@
     "guideLink": "日本での医療費の支払いについて"
   },
   "hubPage": {
-    "prefectureHeading": "{prefecture}の医療",
-    "cityHeading": "{prefecture}{city}の医療",
-    "prefectureMeta": "{prefecture}のクリニックと医療サービス。市区町村と医療機関を探せます。",
+    "prefectureHeading": "{prefecture}の医師・クリニック",
+    "cityHeading": "{prefecture}{city}の医師・クリニック",
+    "prefectureMeta": "{prefecture}の医師とクリニック、それぞれの対応言語を探せます。市区町村、診療科、言語から選べます。",
     "cityMeta": "{prefecture}{city}のクリニックと医療サービス。住所、電話番号、スタッフが話す言語。",
     "citiesHeading": "市区町村",
     "facilitiesHeading": "クリニック",
