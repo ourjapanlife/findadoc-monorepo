@@ -1,5 +1,5 @@
 import * as gqlTypes from '@findadoc/graphql'
-import { validateGoogleMapsUrlInput } from '@findadoc/utils'
+import { FIELD_LIMITS, validateGoogleMapsUrlInput } from '@findadoc/utils'
 import { ErrorCode, Result } from '../result.js'
 import { licenseColumnsForDegrees } from '../licenses/professionalLicense.js'
 import { hasScriptTags, isInvalidName } from '../../utils/stringUtils.js'
@@ -11,6 +11,9 @@ import {
     validateSpecialties,
     validateSpokenLanguages
 } from './validationHealthcareProfessional.js'
+
+/** A moderator may write a longer note than the public form allows. */
+const MODERATOR_NOTES_MAX_LENGTH = 4096
 
 export function validateIdInput(id: string): Result<unknown> {
     const validationResults: Result<unknown> = {
@@ -410,8 +413,28 @@ export function validateCreateSubmissionInputs(input:gqlTypes.CreateSubmissionIn
     }
     validateSubmissionSpokenLanguage(input, validateSubmissionInputs)
     validateSubmissionFacilityChoice(input, validateSubmissionInputs)
+    validateSubmissionNotes(input.notes, FIELD_LIMITS.submissionNotes, validateSubmissionInputs)
 
     return validateSubmissionInputs
+}
+
+/** Refuses a note that is too long or carries a script tag. A missing note is fine. */
+function validateSubmissionNotes(
+    notes: string | null | undefined,
+    maxLength: number,
+    results: Result<unknown>
+): void {
+    if (notes === undefined || notes === null) {
+        return
+    }
+    if (notes.length > maxLength) {
+        results.hasErrors = true
+        results.errors?.push({ field: 'notes', errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG, httpStatus: 400 })
+    }
+    if (hasScriptTags(notes)) {
+        results.hasErrors = true
+        results.errors?.push({ field: 'notes', errorCode: ErrorCode.INVALID_INPUT, httpStatus: 400 })
+    }
 }
 
 export function isValidHpInput(hp: gqlTypes.CreateHealthcareProfessionalInput | null | undefined): boolean {
@@ -457,25 +480,7 @@ export function validateUpdateSubmissionInput(
         )
     }
 
-    if (input.notes !== undefined && input.notes !== null) {
-        if (input.notes.length > 4096) {
-            validationResults.hasErrors = true
-            validationResults.errors?.push({
-                field: 'notes',
-                errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG,
-                httpStatus: 400
-            })
-        }
-
-        if (hasScriptTags(input.notes)) {
-            validationResults.hasErrors = true
-            validationResults.errors?.push({
-                field: 'notes',
-                errorCode: ErrorCode.INVALID_INPUT,
-                httpStatus: 400
-            })
-        }
-    }
+    validateSubmissionNotes(input.notes, MODERATOR_NOTES_MAX_LENGTH, validationResults)
 
     if (input.facility) {
         if (input.facility.nameEn && input.facility.nameEn.length > 128) {

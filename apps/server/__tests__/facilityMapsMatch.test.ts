@@ -1,5 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { matchingFacilityId, type FacilityMapIdentity } from '../src/places/facilityMapsMatch.js'
+import { allowBookingCall } from '../src/booking/rateLimits.js'
+import { getFacilityMatchingMapsUrl } from '../src/services/facilityService.js'
 
 const aOne: FacilityMapIdentity = {
     id: 'a-one',
@@ -48,5 +50,35 @@ describe('matchingFacilityId', () => {
             { name: null, latitude: 0, longitude: 0 },
             [unset]
         )).toBeNull()
+    })
+})
+
+describe('getFacilityMatchingMapsUrl short-link budget', () => {
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    const shortLink = 'https://maps.app.goo.gl/FindadocBudgetTest'
+
+    it('leaves a short link unresolved, without opening it, once the address has used its budget', async () => {
+        const fetchSpy = vi.spyOn(globalThis, 'fetch')
+        const address = '203.0.113.91'
+        for (let call = 0; call < 20; call++) {
+            allowBookingCall('mapsLink', address)
+        }
+
+        const result = await getFacilityMatchingMapsUrl(shortLink, { shortLinkBudgetIp: address })
+
+        expect(result).toEqual({ data: null, hasErrors: false })
+        expect(fetchSpy).not.toHaveBeenCalled()
+    })
+
+    it('opens a short link for a caller with no budget, such as a moderator', async () => {
+        const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline in tests'))
+
+        const result = await getFacilityMatchingMapsUrl(shortLink)
+
+        expect(result.data).toBeNull()
+        expect(fetchSpy).toHaveBeenCalled()
     })
 })

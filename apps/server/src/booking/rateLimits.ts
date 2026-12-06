@@ -36,7 +36,11 @@ const BUDGETS = {
     token: budget(30, 10 * MINUTE_MS),
     // submitFacilityCorrection (#22). Not a booking call, but the same kind of signed-out
     // write, so it keeps its budget here. A visitor rarely reports more than one clinic an hour.
-    correction: budget(5, HOUR_MS)
+    correction: budget(5, HOUR_MS),
+    // createSubmission. Each one writes a row, posts to Slack, and may open a Maps short link.
+    submission: budget(5, HOUR_MS),
+    // facilityMatchingMapsUrl, when the link is a short link the server has to open.
+    mapsLink: budget(20, 10 * MINUTE_MS)
 } as const
 
 export type BookingBudget = keyof typeof BUDGETS

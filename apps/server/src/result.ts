@@ -100,5 +100,7 @@ export enum ErrorCode {
     /** A professional gender outside MALE, FEMALE, UNSPECIFIED, and UNKNOWN (#224). */
     INVALID_GENDER = 'INVALID_GENDER',
     /** The export file would pass what one API response can carry. Pick a shorter period or fewer columns (#207). */
-    EXPORT_TOO_LARGE = 'EXPORT_TOO_LARGE'
+    EXPORT_TOO_LARGE = 'EXPORT_TOO_LARGE',
+    /** The GraphQL operation asks for too many root fields, aliases, or nesting levels in one request. */
+    OPERATION_TOO_LARGE = 'OPERATION_TOO_LARGE'
 }

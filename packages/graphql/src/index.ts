@@ -1107,12 +1107,6 @@ export type CreatePaymentQrUploadUrlInput = {
   facilityId: Scalars['ID']['input'];
 };
 
-/** Input for creating a new reservation. */
-export type CreateReservationInput = {
-  /** ID of the user making the reservation. */
-  userId: Scalars['ID']['input'];
-};
-
 /** Input for creating a new community submission. */
 export type CreateSubmissionInput = {
   /** A facility from the directory where the professional works. */
@@ -1861,8 +1855,6 @@ export type Mutation = {
    * 1 MB; the server checks the stored file again on save.
    */
   createPaymentQrUploadUrl: PaymentQrUploadUrl;
-  /** Create a new reservation. */
-  createReservation: Reservation;
   /** Create a new community submission for a healthcare professional or facility. */
   createSubmission: Submission;
   /** Create a new user account. */
@@ -1921,8 +1913,6 @@ export type Mutation = {
   updateFacility: Facility;
   /** Update an existing healthcare professional by ID. */
   updateHealthcareProfessional: HealthcareProfessional;
-  /** Update an existing reservation. */
-  updateReservation: Reservation;
   /** Update an existing submission by ID. */
   updateSubmission: Submission;
   /** Update an existing user by ID. */
@@ -1986,11 +1976,6 @@ export type MutationCreateHealthcareProfessionalArgs = {
 
 export type MutationCreatePaymentQrUploadUrlArgs = {
   input: CreatePaymentQrUploadUrlInput;
-};
-
-
-export type MutationCreateReservationArgs = {
-  input: CreateReservationInput;
 };
 
 
@@ -2115,11 +2100,6 @@ export type MutationUpdateFacilityArgs = {
 export type MutationUpdateHealthcareProfessionalArgs = {
   id: Scalars['ID']['input'];
   input: UpdateHealthcareProfessionalInput;
-};
-
-
-export type MutationUpdateReservationArgs = {
-  input: UpdateReservationInput;
 };
 
 
@@ -2467,8 +2447,6 @@ export type Query = {
    * @deprecated Use languages, which returns the same codes with names.
    */
   publishedLanguages: Array<Locale>;
-  /** Look up a single reservation by its unique ID. Returns null if not found. */
-  reservation?: Maybe<Reservation>;
   /**
    * Every Specialty value with English and Japanese labels and its categories, in display order.
    * Use it instead of introspecting the enum.
@@ -2686,11 +2664,6 @@ export type QueryPatientBookingArgs = {
 };
 
 
-export type QueryReservationArgs = {
-  id: Scalars['ID']['input'];
-};
-
-
 export type QuerySubmissionArgs = {
   id: Scalars['ID']['input'];
 };
@@ -2742,31 +2715,6 @@ export enum RelationshipAction {
   Delete = 'DELETE',
   /** Update an existing relationship. */
   Update = 'UPDATE'
-}
-
-/** A reservation made by a user (e.g. for an appointment). */
-export type Reservation = {
-  __typename?: 'Reservation';
-  /** ISO 8601 timestamp of when this reservation was created. */
-  createdDate: Scalars['String']['output'];
-  /** Unique identifier for the reservation. */
-  id: Scalars['ID']['output'];
-  /** Current status of the reservation. */
-  status: ReservationStatus;
-  /** ISO 8601 timestamp of the last update to this reservation. */
-  updatedDate: Scalars['String']['output'];
-  /** ID of the user who made this reservation. */
-  userId: Scalars['ID']['output'];
-};
-
-/** The current status of a reservation. */
-export enum ReservationStatus {
-  /** The reservation is confirmed and active. */
-  Booked = 'BOOKED',
-  /** The reservation has been cancelled. */
-  Cancelled = 'CANCELLED',
-  /** The reservation has been fulfilled. */
-  Completed = 'COMPLETED'
 }
 
 export type SaveClinicInterpreterInput = {
@@ -3245,14 +3193,6 @@ export type UpdateHealthcareProfessionalInput = {
   spokenLanguages?: InputMaybe<Array<Locale>>;
 };
 
-/** Input for updating an existing reservation. */
-export type UpdateReservationInput = {
-  /** New status for the reservation. */
-  status: ReservationStatus;
-  /** ID of the user who owns the reservation. */
-  userId: Scalars['ID']['input'];
-};
-
 /** Input for updating an existing submission. Used during the moderation review process. */
 export type UpdateSubmissionInput = {
   /**
@@ -3457,7 +3397,6 @@ export type ResolversTypes = {
   CreateFacilityInput: CreateFacilityInput;
   CreateHealthcareProfessionalInput: CreateHealthcareProfessionalInput;
   CreatePaymentQrUploadUrlInput: CreatePaymentQrUploadUrlInput;
-  CreateReservationInput: CreateReservationInput;
   CreateSubmissionInput: CreateSubmissionInput;
   CreateUserInput: CreateUserInput;
   CurrentUserAccess: ResolverTypeWrapper<CurrentUserAccess>;
@@ -3513,8 +3452,6 @@ export type ResolversTypes = {
   Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
   Relationship: Relationship;
   RelationshipAction: RelationshipAction;
-  Reservation: ResolverTypeWrapper<Reservation>;
-  ReservationStatus: ReservationStatus;
   SaveClinicInterpreterInput: SaveClinicInterpreterInput;
   SchemaVersion: SchemaVersion;
   SetBookingInterpretationInput: SetBookingInterpretationInput;
@@ -3535,7 +3472,6 @@ export type ResolversTypes = {
   UpdateBookingSettingsInput: UpdateBookingSettingsInput;
   UpdateFacilityInput: UpdateFacilityInput;
   UpdateHealthcareProfessionalInput: UpdateHealthcareProfessionalInput;
-  UpdateReservationInput: UpdateReservationInput;
   UpdateSubmissionInput: UpdateSubmissionInput;
   UpdateUserInput: UpdateUserInput;
   User: ResolverTypeWrapper<User>;
@@ -3606,7 +3542,6 @@ export type ResolversParentTypes = {
   CreateFacilityInput: CreateFacilityInput;
   CreateHealthcareProfessionalInput: CreateHealthcareProfessionalInput;
   CreatePaymentQrUploadUrlInput: CreatePaymentQrUploadUrlInput;
-  CreateReservationInput: CreateReservationInput;
   CreateSubmissionInput: CreateSubmissionInput;
   CreateUserInput: CreateUserInput;
   CurrentUserAccess: CurrentUserAccess;
@@ -3646,7 +3581,6 @@ export type ResolversParentTypes = {
   Prefecture: Prefecture;
   Query: Record<PropertyKey, never>;
   Relationship: Relationship;
-  Reservation: Reservation;
   SaveClinicInterpreterInput: SaveClinicInterpreterInput;
   SetBookingInterpretationInput: SetBookingInterpretationInput;
   SetBookingSmsInput: SetBookingSmsInput;
@@ -3662,7 +3596,6 @@ export type ResolversParentTypes = {
   UpdateBookingSettingsInput: UpdateBookingSettingsInput;
   UpdateFacilityInput: UpdateFacilityInput;
   UpdateHealthcareProfessionalInput: UpdateHealthcareProfessionalInput;
-  UpdateReservationInput: UpdateReservationInput;
   UpdateSubmissionInput: UpdateSubmissionInput;
   UpdateUserInput: UpdateUserInput;
   User: User;
@@ -4313,7 +4246,6 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   createFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationCreateFacilityArgs, 'input'>>;
   createHealthcareProfessional?: Resolver<ResolversTypes['HealthcareProfessional'], ParentType, ContextType, RequireFields<MutationCreateHealthcareProfessionalArgs, 'input'>>;
   createPaymentQrUploadUrl?: Resolver<ResolversTypes['PaymentQrUploadUrl'], ParentType, ContextType, RequireFields<MutationCreatePaymentQrUploadUrlArgs, 'input'>>;
-  createReservation?: Resolver<ResolversTypes['Reservation'], ParentType, ContextType, RequireFields<MutationCreateReservationArgs, 'input'>>;
   createSubmission?: Resolver<ResolversTypes['Submission'], ParentType, ContextType, RequireFields<MutationCreateSubmissionArgs, 'input'>>;
   createUser?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationCreateUserArgs, 'input'>>;
   deleteClinicAvailabilityClosure?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicAvailabilityClosureArgs, 'id'>>;
@@ -4338,7 +4270,6 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   updateBookingSettings?: Resolver<ResolversTypes['BookingSettings'], ParentType, ContextType, RequireFields<MutationUpdateBookingSettingsArgs, 'input'>>;
   updateFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationUpdateFacilityArgs, 'id' | 'input'>>;
   updateHealthcareProfessional?: Resolver<ResolversTypes['HealthcareProfessional'], ParentType, ContextType, RequireFields<MutationUpdateHealthcareProfessionalArgs, 'id' | 'input'>>;
-  updateReservation?: Resolver<ResolversTypes['Reservation'], ParentType, ContextType, RequireFields<MutationUpdateReservationArgs, 'input'>>;
   updateSubmission?: Resolver<ResolversTypes['Submission'], ParentType, ContextType, RequireFields<MutationUpdateSubmissionArgs, 'id' | 'input'>>;
   updateUser?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationUpdateUserArgs, 'id' | 'input'>>;
 };
@@ -4441,7 +4372,6 @@ export type QueryResolvers<ContextType = any, ParentType extends ResolversParent
   patientBooking?: Resolver<Maybe<ResolversTypes['PatientBookingView']>, ParentType, ContextType, RequireFields<QueryPatientBookingArgs, 'token'>>;
   prefectures?: Resolver<Array<ResolversTypes['Prefecture']>, ParentType, ContextType>;
   publishedLanguages?: Resolver<Array<ResolversTypes['Locale']>, ParentType, ContextType>;
-  reservation?: Resolver<Maybe<ResolversTypes['Reservation']>, ParentType, ContextType, RequireFields<QueryReservationArgs, 'id'>>;
   specialties?: Resolver<Array<ResolversTypes['SpecialtyDefinition']>, ParentType, ContextType>;
   specialtyCategories?: Resolver<Array<ResolversTypes['SpecialtyCategoryDefinition']>, ParentType, ContextType>;
   submission?: Resolver<Maybe<ResolversTypes['Submission']>, ParentType, ContextType, RequireFields<QuerySubmissionArgs, 'id'>>;
@@ -4450,14 +4380,6 @@ export type QueryResolvers<ContextType = any, ParentType extends ResolversParent
   suggestCities?: Resolver<Array<ResolversTypes['CitySuggestion']>, ParentType, ContextType, RequireFields<QuerySuggestCitiesArgs, 'input'>>;
   suggestFacilityPlaces?: Resolver<Array<ResolversTypes['FacilityPlaceCandidate']>, ParentType, ContextType, Partial<QuerySuggestFacilityPlacesArgs>>;
   user?: Resolver<Maybe<ResolversTypes['User']>, ParentType, ContextType, RequireFields<QueryUserArgs, 'id'>>;
-};
-
-export type ReservationResolvers<ContextType = any, ParentType extends ResolversParentTypes['Reservation'] = ResolversParentTypes['Reservation']> = {
-  createdDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
-  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
-  status?: Resolver<ResolversTypes['ReservationStatus'], ParentType, ContextType>;
-  updatedDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
-  userId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
 };
 
 export type SpecialtyCategoryDefinitionResolvers<ContextType = any, ParentType extends ResolversParentTypes['SpecialtyCategoryDefinition'] = ResolversParentTypes['SpecialtyCategoryDefinition']> = {
@@ -4573,7 +4495,6 @@ export type Resolvers<ContextType = any> = {
   PhysicalAddress?: PhysicalAddressResolvers<ContextType>;
   Prefecture?: PrefectureResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;
-  Reservation?: ReservationResolvers<ContextType>;
   SpecialtyCategoryDefinition?: SpecialtyCategoryDefinitionResolvers<ContextType>;
   SpecialtyDefinition?: SpecialtyDefinitionResolvers<ContextType>;
   Submission?: SubmissionResolvers<ContextType>;

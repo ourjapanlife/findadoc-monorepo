@@ -646,44 +646,6 @@ input SubmissionSearchFilters {
   offset: Int
 }
 
-"""A reservation made by a user (e.g. for an appointment)."""
-type Reservation {
-  """Unique identifier for the reservation."""
-  id: ID!
-  """ID of the user who made this reservation."""
-  userId: ID!
-  """ISO 8601 timestamp of when this reservation was created."""
-  createdDate: String!
-  """ISO 8601 timestamp of the last update to this reservation."""
-  updatedDate: String!
-  """Current status of the reservation."""
-  status: ReservationStatus!
-}
-
-"""Input for creating a new reservation."""
-input CreateReservationInput {
-  """ID of the user making the reservation."""
-  userId: ID!
-}
-
-"""Input for updating an existing reservation."""
-input UpdateReservationInput {
-  """ID of the user who owns the reservation."""
-  userId: ID!
-  """New status for the reservation."""
-  status: ReservationStatus!
-}
-
-"""The current status of a reservation."""
-enum ReservationStatus {
-  """The reservation is confirmed and active."""
-  BOOKED
-  """The reservation has been cancelled."""
-  CANCELLED
-  """The reservation has been fulfilled."""
-  COMPLETED
-}
-
 """A registered user of the Find a Doc platform."""
 type User {
   """Unique identifier for the user."""
@@ -2559,9 +2521,6 @@ type Query {
   """Look up a single user by their unique ID. Returns null if not found."""
   user(id: ID!): User
 
-  """Look up a single reservation by its unique ID. Returns null if not found."""
-  reservation(id: ID!): Reservation
-
   """
   Languages a search facet may offer. This is the published allowlist, not every Locale value.
   """
@@ -2827,12 +2786,6 @@ type Mutation {
 
   """Store a city place id. Does not store a Places name, address, or coordinate."""
   recordCityPlaceId(cityId: ID!, placeId: String!): City!
-
-  """Create a new reservation."""
-  createReservation(input: CreateReservationInput!): Reservation!
-
-  """Update an existing reservation."""
-  updateReservation(input: UpdateReservationInput!): Reservation!
 
   """
   Create a short-lived upload URL for one booking file field.
