@@ -185,8 +185,14 @@ export const NPO_LEGAL_NAME = 'NPO法人Find a Doc Japan'
 /** The 13-digit corporate number (法人番号) from the National Tax Agency. Shown on /npo. */
 export const NPO_REGISTRATION_NUMBER = '9011005010215'
 
-/** Certified by the Tokyo Metropolitan Government. Shown on /npo as 28 August 2023. */
-export const NPO_FOUNDING_DATE = '2023-08-28'
+/**
+ * The year the project was founded, as /about says. It is the Organization `foundingDate`.
+ * NPO certification came later (28 August 2023, shown on /npo) and is not the founding.
+ */
+export const ORGANIZATION_FOUNDING_YEAR = '2020'
+
+/** The balance sheet linked from /npo and `npo.md`. Keep the two in step. */
+export const NPO_BALANCE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1pt-Jqt9FrMtaFnJy-ND00Q8xXhsgMQ3a/edit?rtpof=true&sd=true'
 
 /** Public profiles linked from the footer, menu, and about page. */
 export const GITHUB_ORGANIZATION_URL = 'https://github.com/ourjapanlife'
