@@ -1,6 +1,6 @@
 # Privacy policy
 
-This is a short guide for agents and readers. The policy people agree to is https://www.findadoc.jp/privacypolicy, and it wins where this summary is shorter. Effective date published there: November 27, 2026.
+This is a short guide for agents and readers. The policy people agree to is https://www.findadoc.jp/privacypolicy, and it wins where this summary is shorter. Effective date published there: December 6, 2026.
 
 ## Who we are
 
@@ -19,13 +19,14 @@ NPO法人Find a Doc, Japan, a specified non-profit corporation in Tokyo (corpora
 
 The information runs the directory, sends a booking request to the chosen clinic, emails the visitor about it, lets clinic staff manage their bookings, fixes errors and prevents abuse. Advertising is measured only after the visitor accepts cookies. We do not sell personal information or use it to personalise ads.
 
-The booked clinic receives the request, answers and files. Service providers run parts of the service: Amazon Web Services (hosting, database, files and email, in Tokyo), Auth0 (sign-in), Sentry (error reports without names or emails), Umami (visit counts without cookies), Google Maps, and Google Ads and Google Analytics after cookie consent. Some process data outside Japan, mainly in the United States. Otherwise we disclose personal information only with consent or when the law requires it.
+The booked clinic receives the request, answers and files. Service providers run parts of the service: Amazon Web Services (hosting, database, files and email, in Tokyo), Auth0 (sign-in), Sentry (error reports without names or emails), Umami (visit counts and which search filters are used, without cookies or personal data), Google Maps, and Google Ads and Google Analytics after cookie consent. Some process data outside Japan, mainly in the United States. Otherwise we disclose personal information only with consent or when the law requires it.
 
 ## How long it is kept
 
 - Insurance card and identity photos from a booking: deleted 30 days after upload. Other booking files: one year. Files from a booking that was never sent: 24 hours.
 - Booking answers: deleted 90 days after the appointment ends, at once if it is cancelled or declined, and 90 days after sending when there is no appointment time. The request is then kept without those answers.
 - Notes on a clinic or doctor suggestion: deleted 180 days after a moderator decides, or one year after sending if no decision is made.
+- Deletion runs once a day, so information can remain for up to one more day after its period ends.
 
 ## Cookies, security and rights
 
