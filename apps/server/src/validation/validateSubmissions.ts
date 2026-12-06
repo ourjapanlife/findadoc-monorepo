@@ -361,8 +361,24 @@ export function validateOpenCorrectionCountIds(facilityIds: readonly string[]): 
     return { data: undefined, hasErrors: false, errors: [] }
 }
 
-/** The most facilities one submitted professional may be linked to. */
+/** The most facilities one submitted professional, or professionals one submitted facility, may list. */
 const SUBMISSION_FACILITY_IDS_MAX = 100
+
+/** Refuses a linked-id list that is too long (MAX_LIMIT) or holds an id that is not a uuid (INVALID_ID). */
+function validateLinkedIds(
+    ids: readonly string[] | null | undefined,
+    field: string,
+    validationResults: Result<unknown>
+): void {
+    if ((ids?.length ?? 0) > SUBMISSION_FACILITY_IDS_MAX) {
+        validationResults.hasErrors = true
+        validationResults.errors?.push({ field, errorCode: ErrorCode.MAX_LIMIT, httpStatus: 400 })
+    }
+    if (ids?.some(id => !UUID_REGEX.test(id))) {
+        validationResults.hasErrors = true
+        validationResults.errors?.push({ field, errorCode: ErrorCode.INVALID_ID, httpStatus: 400 })
+    }
+}
 
 /**
  * A new doctor submission names its facility with one of ours, a Maps link, or both.
@@ -507,27 +523,22 @@ export function validateUpdateSubmissionInput(
 
         validateGooglePlaceId(input.facility.googlePlaceId, validationResults, 'facility.googlePlaceId')
         validatePaymentOptions(input.facility.paymentOptions, validationResults, 'facility.paymentOptions')
+        if (input.facility.cityId && !UUID_REGEX.test(input.facility.cityId)) {
+            validationResults.hasErrors = true
+            validationResults.errors?.push({ field: 'facility.cityId', errorCode: ErrorCode.INVALID_ID, httpStatus: 400 })
+        }
+        // Existing professionals the moderator chose. Approval links them instead of creating one.
+        validateLinkedIds(
+            input.facility.healthcareProfessionalIds,
+            'facility.healthcareProfessionalIds',
+            validationResults
+        )
     }
 
     if (input.healthcareProfessionals && input.healthcareProfessionals.length > 0) {
         input.healthcareProfessionals.forEach((hp, index) => {
             // The first linked facility becomes the facility approval links the professional to.
-            if ((hp.facilityIds?.length ?? 0) > SUBMISSION_FACILITY_IDS_MAX) {
-                validationResults.hasErrors = true
-                validationResults.errors?.push({
-                    field: `healthcareProfessionals[${index}].facilityIds`,
-                    errorCode: ErrorCode.MAX_LIMIT,
-                    httpStatus: 400
-                })
-            }
-            if (hp.facilityIds?.some(id => !UUID_REGEX.test(id))) {
-                validationResults.hasErrors = true
-                validationResults.errors?.push({
-                    field: `healthcareProfessionals[${index}].facilityIds`,
-                    errorCode: ErrorCode.INVALID_ID,
-                    httpStatus: 400
-                })
-            }
+            validateLinkedIds(hp.facilityIds, `healthcareProfessionals[${index}].facilityIds`, validationResults)
 
             if (hp.names) {
                 const namesValidation: Result<unknown> = {

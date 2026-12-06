@@ -147,12 +147,43 @@ describe('approveSubmission with a directory facility', () => {
         expect(professionalsAfter.length).toBe(professionalsBefore.length + 1)
     })
 
-    test('refuses to approve a new professional without a primary license when the facility lists others', async () => {
+    test('links the professional the moderator chose and creates no new one', async () => {
         const listed = await request(gqlApiUrl).post('')
             .send({ query: 'query { healthcareProfessionals(filters: { limit: 1 }) { id } }' })
         const [existing] = listed.body.data.healthcareProfessionals as { id: string }[]
         expect(existing).toBeDefined()
-        const facilityId = sharedFacilityIds[0]
+        const existingId = existing?.id ?? ''
+        const facilityId = sharedFacilityIds[0] ?? ''
+        const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
+        const submissionId = (created.body.data.createSubmission as Submission).id
+        const update = (input: Record<string, unknown>) => request(gqlApiUrl).post('')
+            .send({ query: updateSubmissionMutation, variables: { id: submissionId, input } })
+
+        const before = await request(gqlApiUrl).post('')
+            .send({ query: facilityProfessionalsQuery, variables: { id: facilityId } })
+        const professionalsBefore = before.body.data.facility.healthcareProfessionalIds as string[]
+
+        // The hidden draft has no primary license: approval would refuse it if it still created one.
+        const professional = generateRandomCreateHealthcareProfessionalInput()
+        const saved = await update({
+            facility: { ...generateRandomCreateFacilityInput(), healthcareProfessionalIds: [existingId] },
+            healthcareProfessionals: [{ ...professional, degrees: [Degree.PhD], facilityIds: [facilityId] }]
+        })
+        expect(saved.body.errors).toBeUndefined()
+
+        const approved = await update({ isApproved: true })
+
+        expect(approved.body.errors).toBeUndefined()
+        expect(approved.body.data.updateSubmission.facilityId).toBe(facilityId)
+        expect(approved.body.data.updateSubmission.healthcareProfessionalId).toBe(existingId)
+        const after = await request(gqlApiUrl).post('')
+            .send({ query: facilityProfessionalsQuery, variables: { id: facilityId } })
+        const professionalsAfter = after.body.data.facility.healthcareProfessionalIds as string[]
+        expect(new Set(professionalsAfter)).toEqual(new Set([...professionalsBefore, existingId]))
+    })
+
+    test('refuses to approve onto a chosen professional that is not in the directory', async () => {
+        const facilityId = sharedFacilityIds[0] ?? ''
         const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
         const submissionId = (created.body.data.createSubmission as Submission).id
         const update = (input: Record<string, unknown>) => request(gqlApiUrl).post('')
@@ -160,17 +191,33 @@ describe('approveSubmission with a directory facility', () => {
 
         const professional = generateRandomCreateHealthcareProfessionalInput()
         const saved = await update({
-            facility: { ...generateRandomCreateFacilityInput(), healthcareProfessionalIds: [existing?.id] },
-            healthcareProfessionals: [{ ...professional, degrees: [Degree.PhD], facilityIds: [facilityId] }]
+            facility: { ...generateRandomCreateFacilityInput(), healthcareProfessionalIds: [faker.string.uuid()] },
+            healthcareProfessionals: [{ ...professional, facilityIds: [facilityId] }]
         })
         expect(saved.body.errors).toBeUndefined()
 
         const approved = await update({ isApproved: true })
 
         expect(errorsOf(approved.body)).toContainEqual(expect.objectContaining({
-            field: 'healthcareProfessionals[0].degrees',
-            errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED
+            field: 'facility.healthcareProfessionalIds',
+            errorCode: ErrorCode.NOT_FOUND
         }))
+    })
+
+    test('keeps the city a moderator chose on the submission', async () => {
+        const created = await createSubmission(generateRandomCreateSubmissionInput())
+        const submissionId = (created.body.data.createSubmission as Submission).id
+        const cityId = faker.string.uuid()
+
+        const saved = await request(gqlApiUrl).post('').send({
+            query: `mutation test_submissionCity($id: ID!, $input: UpdateSubmissionInput!) {
+                updateSubmission(id: $id, input: $input) { facility { cityId } }
+            }`,
+            variables: { id: submissionId, input: { facility: { ...generateRandomCreateFacilityInput(), cityId } } }
+        })
+
+        expect(saved.body.errors).toBeUndefined()
+        expect(saved.body.data.updateSubmission.facility.cityId).toBe(cityId)
     })
 
     test('keeps an approved listing read-only: no edit, no reopen, no decline', async () => {
@@ -238,6 +285,28 @@ describe('validateCreateSubmissionInputs facility fields', () => {
             errorCode: ErrorCode.MAX_LIMIT
         }))
         expect(result.errors?.some(error => error.errorCode === ErrorCode.INVALID_ID)).toBe(false)
+    })
+
+    test('refuses a chosen professional id that is not a uuid', () => {
+        const result = validateUpdateSubmissionInput({
+            facility: { ...generateRandomCreateFacilityInput(), healthcareProfessionalIds: ['not-an-id'] }
+        })
+
+        expect(result.errors).toContainEqual(expect.objectContaining({
+            field: 'facility.healthcareProfessionalIds',
+            errorCode: ErrorCode.INVALID_ID
+        }))
+    })
+
+    test('refuses a facility city id that is not a uuid', () => {
+        const result = validateUpdateSubmissionInput({
+            facility: { ...generateRandomCreateFacilityInput(), cityId: 'minato' }
+        })
+
+        expect(result.errors).toContainEqual(expect.objectContaining({
+            field: 'facility.cityId',
+            errorCode: ErrorCode.INVALID_ID
+        }))
     })
 
     test('accepts an explicit null Maps link when a directory facility is picked', () => {

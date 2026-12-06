@@ -140,6 +140,7 @@ export const professionalSelection = selection<HealthcareProfessional>({
 })
 
 export const facilitySubmissionSelection = selection<FacilitySubmission>({
+    cityId: true,
     contact: block('contact', contactSelection),
     healthcareProfessionalIds: true,
     id: true,
