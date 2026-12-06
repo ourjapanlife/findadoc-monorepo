@@ -141,22 +141,14 @@ export function homeAreaPrefectures(
 
 /**
  * Every prefecture hub this build generates, north to south, so each one has a link from the
- * homepage and not only from its own clinics. Empty outside generate, where no hub list exists.
+ * homepage and not only from its own clinics. It reads the full prefecture list, never the
+ * stats, which can miss a prefecture whose name is spelled another way. Empty outside generate.
  */
-export function allPrefectureHubs(
-    generatedPrefectureHubs: readonly string[] | null | undefined,
-    prefectures: readonly PrefectureEntry[] = ALL_PREFECTURES
-): PrefectureEntry[] {
+export function allPrefectureHubs(generatedPrefectureHubs: readonly string[] | null | undefined): PrefectureEntry[] {
     if (!Array.isArray(generatedPrefectureHubs)) {
         return []
     }
-    const order = (entry: PrefectureEntry) => {
-        const index = listPrefectureJapanEn.indexOf(entry.name)
-        return index === -1 ? listPrefectureJapanEn.length : index
-    }
-    return prefectures
-        .filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
-        .sort((left, right) => order(left) - order(right))
+    return ALL_PREFECTURES.filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
 }
 
 /**

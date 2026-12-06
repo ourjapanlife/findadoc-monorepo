@@ -43,20 +43,18 @@ describe('ALL_PREFECTURES', () => {
 
 describe('allPrefectureHubs', () => {
     it('lists every generated prefecture hub north to south, whatever its size', () => {
-        const byVolume = [prefecture('Tokyo'), prefecture('Saga'), prefecture('Aomori'), prefecture('Iwate')]
-
-        const hubs = allPrefectureHubs(['/tokyo', '/aomori', '/iwate', '/saga'], byVolume)
+        const hubs = allPrefectureHubs(['/tokyo', '/saga', '/aomori', '/iwate'])
 
         expect(hubs.map(entry => entry.name)).to.deep.equal(['Aomori', 'Iwate', 'Tokyo', 'Saga'])
     })
 
     it('leaves out a prefecture this build has no hub for', () => {
-        expect(allPrefectureHubs(['/tokyo'], [prefecture('Tokyo'), prefecture('Saga')]).map(entry => entry.name))
+        expect(allPrefectureHubs(['/tokyo']).map(entry => entry.name))
             .to.deep.equal(['Tokyo'])
     })
 
     it('lists nothing outside generate', () => {
-        expect(allPrefectureHubs(null, [prefecture('Tokyo')])).to.deep.equal([])
+        expect(allPrefectureHubs(null)).to.deep.equal([])
     })
 
     it('starts from every prefecture, so a generated hub missing from the stats is still listed', () => {
