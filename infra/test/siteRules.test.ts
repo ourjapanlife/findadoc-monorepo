@@ -45,9 +45,15 @@ describe('siteRules', () => {
 
     it('serves the app shell for client-only pages in every locale', () => {
         for (const locale of ['', ...PREFIXED_LOCALES.map(code => `/${code}`)]) {
-            for (const path of ['/search', '/login', '/my-page/bookings', '/book/some-clinic', '/u/someone']) {
+            for (const path of ['/login', '/my-page/bookings', '/book/some-clinic', '/u/someone']) {
                 assert.equal(firstMatch(`${locale}${path}`)?.target, '/200.html', `${locale}${path}`)
             }
+        }
+    })
+
+    it('serves the generated search page in every locale instead of the app shell', () => {
+        for (const locale of ['', ...PREFIXED_LOCALES.map(code => `/${code}`)]) {
+            assert.equal(firstMatch(`${locale}/search`)?.target, '/<*>.html', `${locale}/search`)
         }
     })
 

@@ -21,8 +21,9 @@ export const PREFIXED_LOCALES = [
     'ja-JP', 'zh-CN', 'vi-VN', 'ko-KR', 'tl-PH', 'ne-NP', 'id-ID', 'pt-BR', 'fr-FR', 'ru-RU', 'de-DE', 'it-IT'
 ]
 // Client routes that `nuxi generate` does not write, in every locale. Same set as apps/web/public/_redirects.
+// `search` is not one: generate writes it in every locale, and a rewrite here would win over that file.
 const CLIENT_PATHS = [
-    'search', 'u/<*>', 'login', 'login/<*>', 'my-page', 'my-page/<*>',
+    'u/<*>', 'login', 'login/<*>', 'my-page', 'my-page/<*>',
     'book', 'book/<*>', 'dashboard', 'clinic-dashboard', 'clinic-dashboard/<*>'
 ]
 
