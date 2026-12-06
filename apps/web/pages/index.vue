@@ -307,7 +307,8 @@ function areaLink(prefecture: PrefectureEntry) {
 }
 
 const popularLinks = homePopularLinks(generatedFacetPaths, prefectures)
-const allHubPrefectures = allPrefectureHubs(generatedPrefectureHubs, directoryPrefectures(directoryStats))
+// Every generated hub from the full prefecture list, not only the prefectures the stats name.
+const allHubPrefectures = allPrefectureHubs(generatedPrefectureHubs)
 
 /** "English-Speaking Doctors and Clinics in Tokyo" or "Female Doctors in Tokyo", as the page it opens is titled. */
 function popularLabel(link: HomePopularLink): string {

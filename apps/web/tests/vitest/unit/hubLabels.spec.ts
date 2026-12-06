@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { expect } from 'chai'
 import { Locale, Specialty } from '@findadoc/graphql'
 import { chinesePlaceName, PLACE_NAME_FORM_COUNTS } from '@/utils/chinesePlaceName'
-import { hubFacetLabel, hubPlaceName, specialtyMessageKey } from '@/utils/hubLabels'
+import { cardAddressSummary, hubFacetLabel, hubPlaceName, specialtyMessageKey } from '@/utils/hubLabels'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 type SpecialtyMessages = { specialties: Record<string, string> }
@@ -40,6 +40,22 @@ describe('hubPlaceName', () => {
     })
 })
 
+describe('cardAddressSummary', () => {
+    const minato = { cityEn: 'Minato', cityJa: '港区', prefectureEn: 'Tokyo', prefectureJa: '東京都' }
+
+    it('writes the kanji, prefecture first, for Japanese and Simplified for Chinese', () => {
+        expect(cardAddressSummary(minato, 'ja-JP', true)).to.equal('東京都港区')
+        expect(cardAddressSummary(minato, 'zh-CN', false)).to.equal('东京都港区')
+        expect(cardAddressSummary(minato, 'en-US', false)).to.equal('Minato, Tokyo')
+    })
+
+    it('keeps the romaji line in Chinese when the city has no kanji name, so the city is not lost', () => {
+        const romajiCity = { ...minato, cityJa: '' }
+
+        expect(cardAddressSummary(romajiCity, 'zh-CN', false)).to.equal('Minato, Tokyo')
+    })
+})
+
 describe('chinesePlaceName', () => {
     it('pairs every Japanese form with one Simplified form', () => {
         expect(PLACE_NAME_FORM_COUNTS.simplified).to.equal(PLACE_NAME_FORM_COUNTS.japanese)
@@ -48,6 +64,7 @@ describe('chinesePlaceName', () => {
     it('writes cities and wards in Simplified forms and keeps kana and Japanese-only characters', () => {
         expect(chinesePlaceName('広島県')).to.equal('广岛县')
         expect(chinesePlaceName('横浜市')).to.equal('横滨市')
+        expect(chinesePlaceName('兵庫県')).to.equal('兵库县')
         expect(chinesePlaceName('栃木県')).to.equal('栃木县')
         expect(chinesePlaceName('いちき串木野市')).to.equal('いちき串木野市')
     })

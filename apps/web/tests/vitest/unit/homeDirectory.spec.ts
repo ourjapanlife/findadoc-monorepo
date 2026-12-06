@@ -58,6 +58,10 @@ describe('allPrefectureHubs', () => {
     it('lists nothing outside generate', () => {
         expect(allPrefectureHubs(null, [prefecture('Tokyo')])).to.deep.equal([])
     })
+
+    it('starts from every prefecture, so a generated hub missing from the stats is still listed', () => {
+        expect(allPrefectureHubs(['/tokyo', '/osaka']).map(entry => entry.name)).to.deep.equal(['Tokyo', 'Osaka'])
+    })
 })
 
 describe('prefectureOptionLabel', () => {

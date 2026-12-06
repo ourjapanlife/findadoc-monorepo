@@ -7,7 +7,7 @@ import { test } from './fixtures'
 import { jsonLdBlocks } from './jsonLd'
 import { assertLocalApiOk, requireLocalRows, skipIfLocalApiIsDown } from './localApi'
 
-type SeededProfessional = Pick<HealthcareProfessional, 'id' | 'names'>
+type SeededProfessional = Pick<HealthcareProfessional, 'id' | 'names' | 'facilityIds'>
 
 const UNKNOWN_DOCTOR_PATH
     = '/doctor/missing--00000000-0000-4000-8000-000000000001'
@@ -52,6 +52,25 @@ test.describe('Professional pages', () => {
             return
         }
 
+        // The title names the first clinic's city, so read that city from the clinic's own record.
+        let clinicCity = ''
+        const firstClinicId = professional.facilityIds[0]
+        if (firstClinicId !== undefined) {
+            const clinicResponse = await request.post('http://127.0.0.1:4000', {
+                data: {
+                    query: 'query ($id: ID!) { facility(id: $id) { contact { address { cityEn cityJa } } } }',
+                    variables: { id: firstClinicId }
+                }
+            })
+            const clinicJson = await clinicResponse.json() as {
+                data?: { facility?: { contact?: { address?: { cityEn?: string | null, cityJa?: string | null } } } }
+                errors?: unknown[]
+            }
+            assertLocalApiOk(clinicJson)
+            const address = clinicJson.data?.facility?.contact?.address
+            clinicCity = address?.cityEn || address?.cityJa || ''
+        }
+
         const path = professionalPath(professional)
 
         await page.goto(path)
@@ -62,9 +81,7 @@ test.describe('Professional pages', () => {
         const headingText = (await heading.innerText()).trim()
         // The title is the name, then the first clinic's city when there is room.
         await expect(page).toHaveTitle(new RegExp(`^${headingText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))
-        const title = await page.title()
-        const city = title.startsWith(`${headingText}, `) ? title.slice(headingText.length + 2).split(' · ')[0] ?? '' : ''
-        expect(title).toBe(formatPageTitle(professionalDocumentTitle(headingText, city)))
+        expect(await page.title()).toBe(formatPageTitle(professionalDocumentTitle(headingText, clinicCity)))
         await expect(page.getByTestId('doctor-back-to-search')).toBeVisible()
         await expect(page.getByTestId('breadcrumbs')).toBeVisible()
 

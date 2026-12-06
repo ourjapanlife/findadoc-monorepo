@@ -14,7 +14,8 @@ const built = {
         'doctor-2': { id: 'doctor-2', names: [], facilities: [] }
     },
     paths: Array.from({ length: 40 }, (_, i) => `/clinic/tokyo/minato/test-clinic-${i}--facility-${i}`),
-    professionalPaths: ['/doctor/test-doctor--doctor-1'],
+    // doctor-2 has no public clinic: its page is generated, but it stays out of the sitemap.
+    professionalPaths: ['/doctor/test-doctor--doctor-1', '/doctor/test-doctor--doctor-2'],
     hubPaths: ['/tokyo', '/tokyo/minato'],
     facetPaths: [],
     officialCities: [{ id: 'city-1', nameEn: 'Minato', nameJa: '港区', slug: 'minato', prefectureEn: 'Tokyo' }],
