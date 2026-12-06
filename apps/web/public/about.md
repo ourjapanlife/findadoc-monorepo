@@ -2,7 +2,7 @@
 
 Find a Doc, Japan connects people living in Japan with healthcare services in a language they speak. The directory is free. Clinics and doctors suggested by the public are checked by moderators before they are published. Some clinics were added from public lists of medical institutions; those stay unverified until a moderator or the clinic confirms the listing, so check their details with the clinic.
 
-The organisation is a registered specified non-profit, NPO法人Find a Doc Japan, certified by the Tokyo Metropolitan Government on 28 August 2023. The corporate number (法人番号) is 9011005010215. Filed documents, including the balance sheet, are on https://www.findadoc.jp/npo.
+The organisation is a registered specified non-profit, NPO法人Find a Doc Japan, certified by the Tokyo Metropolitan Government on August 28, 2023. The corporate number (法人番号) is 9011005010215. Filed documents, including the balance sheet, are on https://www.findadoc.jp/npo.
 
 Anyone can suggest a clinic or a doctor at https://www.findadoc.jp/submit. Corrections to a page that is already up go to contact@findadoc.jp. The project also runs a volunteer programmer community: https://github.com/ourjapanlife and https://docs.findadoc.jp.
 
