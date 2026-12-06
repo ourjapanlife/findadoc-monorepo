@@ -194,6 +194,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "Allgemeine Geschäftsbedingungen",
+    "subheading": "Wie Sie Find a Doc, Japan nutzen dürfen und was Sie von uns erwarten können.",
+    "privacyLink": "Datenschutzerklärung",
+    "sections": {
+      "acceptance": {
+        "heading": "1. Annahme der Bedingungen",
+        "p1": "Indem Sie Find a Doc, Japan aufrufen oder nutzen, erklären Sie sich damit einverstanden, diese Geschäftsbedingungen einzuhalten und an sie gebunden zu sein. Wenn Sie mit einem Teil dieser Bedingungen nicht einverstanden sind, sollten Sie die Website nicht nutzen."
+      },
+      "use": {
+        "heading": "2. Nutzung der Website",
+        "p1": "Sie können Find a Doc, Japan nutzen, um Gesundheitsdienstleister zu suchen und, wenn Sie möchten, Ergänzungen oder Korrekturen vorzuschlagen. Für diese Nutzung gelten die folgenden Bedingungen.",
+        "eligibility": {
+          "heading": "a. Berechtigung",
+          "p1": "Sie müssen mindestens 18 Jahre alt sein, um Find a Doc, Japan zu nutzen."
+        },
+        "accounts": {
+          "heading": "b. Benutzerkonten",
+          "p1": "Für bestimmte Funktionen der Website müssen Sie möglicherweise ein Benutzerkonto anlegen. Sie sind dafür verantwortlich, Ihre Kontodaten vertraulich zu behandeln, und für alle Aktivitäten, die unter Ihrem Konto stattfinden."
+        },
+        "accuracy": {
+          "heading": "c. Richtigkeit der Angaben",
+          "p1": "Nutzer sind für die Richtigkeit der von ihnen gemachten Angaben verantwortlich, auch wenn sie neue Krankenhäuser und Ärzte zur Website hinzufügen. Irreführende oder falsche Angaben können zur Sperrung Ihres Kontos führen."
+        }
+      },
+      "content": {
+        "heading": "3. Von Nutzern bereitgestellte Inhalte",
+        "directoryInformation": {
+          "heading": "a. Angaben zu Krankenhäusern und Ärzten",
+          "p1": "Nutzer können beitragen, indem sie neue Krankenhäuser und Ärzte zur Website hinzufügen. Mit dem Einreichen solcher Angaben sichern Sie zu, dass diese richtig und aktuell sind und allen geltenden Gesetzen entsprechen."
+        },
+        "license": {
+          "heading": "b. Rechte an von Nutzern bereitgestellten Inhalten",
+          "p1": "Mit dem Einreichen von Inhalten bei Find a Doc, Japan räumen Sie der Website eine nicht ausschließliche, unentgeltliche, weltweite Lizenz ein, die Inhalte zu nutzen, zu vervielfältigen, zu ändern, zu verbreiten und anzuzeigen."
+        }
+      },
+      "privacy": {
+        "heading": "4. Datenschutz",
+        "privacyPolicy": {
+          "heading": "a. Datenschutzerklärung",
+          "p1": "Für Ihre Nutzung von Find a Doc, Japan gilt außerdem unsere {privacyLink}. Bitte lesen Sie sie, um zu verstehen, wie wir mit Daten umgehen."
+        }
+      },
+      "liability": {
+        "heading": "5. Haftungsbeschränkung",
+        "disclaimer": {
+          "heading": "a. Haftungsausschluss",
+          "p1": "Find a Doc, Japan stellt Informationen über Krankenhäuser und Ärzte als Dienst für die Nutzer bereit. Wir empfehlen die Informationen auf der Website nicht und übernehmen keine Gewähr für ihre Richtigkeit. Nutzern wird empfohlen, die Informationen selbst zu überprüfen."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. Keine medizinische Beratung",
+          "p1": "Find a Doc, Japan bietet keine medizinische Beratung. Nutzern wird empfohlen, sich für medizinischen Rat und Hilfe an qualifiziertes medizinisches Fachpersonal zu wenden."
+        }
+      },
+      "termination": {
+        "heading": "6. Kündigung",
+        "p1": "Find a Doc, Japan behält sich das Recht vor, Ihr Konto und Ihren Zugang zur Website jederzeit ohne Ankündigung und aus beliebigem Grund zu beenden oder zu sperren, auch bei einem Verstoß gegen diese Bedingungen."
+      },
+      "changes": {
+        "heading": "7. Änderungen der Geschäftsbedingungen",
+        "p1": "Find a Doc, Japan behält sich das Recht vor, diese Geschäftsbedingungen jederzeit ohne vorherige Ankündigung zu aktualisieren oder zu ändern. Nutzern wird empfohlen, die Bedingungen regelmäßig zu lesen."
+      },
+      "law": {
+        "heading": "8. Anwendbares Recht",
+        "p1": "Diese Geschäftsbedingungen unterliegen japanischem Recht und werden nach diesem ausgelegt.",
+        "p2": "Wenn Sie Fragen oder Anliegen zu diesen Geschäftsbedingungen haben, schreiben Sie uns: {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "Vorname",
     "firstNameValidation": "Geben Sie einen Vornamen ein",

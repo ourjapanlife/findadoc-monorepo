@@ -6,7 +6,7 @@ import {
     localizedPath,
     unlocalizedPath
 } from '@/utils/localePath'
-import { ENGLISH_ONLY_PAGE_PATHS, hreflangAlternates, isNoindexRoute, ROBOTS_DISALLOW_PATHS } from '@/utils/seo'
+import { hreflangAlternates, isNoindexRoute, ROBOTS_DISALLOW_PATHS } from '@/utils/seo'
 import { indexableMarketingPaths, publicSitemapUrls, SITEMAP_EXCLUDE } from '@/utils/sitemap'
 import {
     collectPagedRows,
@@ -40,8 +40,7 @@ describe('publicSitemapUrls', () => {
         const locs = defaultLocaleEntries(urls).map(entry => entry.loc)
 
         expect(locs.sort()).to.deep.equal(indexableMarketingPaths().slice().sort())
-        const englishOnly = ENGLISH_ONLY_PAGE_PATHS.length
-        expect(urls).to.have.length((locs.length - englishOnly) * LOCALE_CODES.length + englishOnly)
+        expect(urls).to.have.length(locs.length * LOCALE_CODES.length)
         for (const loc of urls.map(entry => entry.loc)) {
             expect(isNoindexRoute(loc), loc).to.equal(false)
         }
@@ -51,12 +50,13 @@ describe('publicSitemapUrls', () => {
         expect(urls.map(entry => entry.loc)).to.include(localizedPath('/about', 'ja-JP'))
     })
 
-    it('lists the English-only terms page in English alone', () => {
+    it('lists the translated terms page in every locale', () => {
         const terms = publicSitemapUrls().filter(entry => unlocalizedPath(entry.loc) === '/terms')
-        expect(terms.map(entry => entry.loc)).to.deep.equal(['/terms'])
-        expect(terms[0]?.alternatives.map(alternate => alternate.hreflang)).to.deep.equal(['en-US', 'x-default'])
+        expect(terms.map(entry => entry.loc).sort())
+            .to.deep.equal(LOCALE_CODES.map(code => localizedPath('/terms', code)).sort())
+        expect(terms[0]?.alternatives).to.deep.equal(hreflangAlternates('/terms'))
         expect(isNoindexRoute('/terms')).to.equal(false)
-        expect(isNoindexRoute(localizedPath('/terms', 'de-DE'))).to.equal(true)
+        expect(isNoindexRoute(localizedPath('/terms', 'de-DE'))).to.equal(false)
     })
 })
 

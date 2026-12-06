@@ -194,6 +194,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "Conditions générales d’utilisation",
+    "subheading": "Comment vous pouvez utiliser Find a Doc, Japan, et ce que vous pouvez attendre de nous.",
+    "privacyLink": "Politique de confidentialité",
+    "sections": {
+      "acceptance": {
+        "heading": "1. Acceptation des conditions",
+        "p1": "En accédant à Find a Doc, Japan ou en l’utilisant, vous acceptez de respecter les présentes conditions générales et d’être lié par elles. Si vous n’acceptez pas une partie de ces conditions, vous ne devez pas utiliser le site."
+      },
+      "use": {
+        "heading": "2. Utilisation du site",
+        "p1": "Vous pouvez utiliser Find a Doc, Japan pour rechercher des professionnels et établissements de santé et, si vous le souhaitez, proposer des ajouts ou des corrections. Les conditions suivantes s’appliquent à cette utilisation.",
+        "eligibility": {
+          "heading": "a. Conditions d’accès",
+          "p1": "Vous devez avoir au moins 18 ans pour utiliser Find a Doc, Japan."
+        },
+        "accounts": {
+          "heading": "b. Comptes utilisateur",
+          "p1": "Pour accéder à certaines fonctionnalités du site, vous devrez peut-être créer un compte utilisateur. Vous êtes responsable de la confidentialité des informations de votre compte et de toutes les activités effectuées sous votre compte."
+        },
+        "accuracy": {
+          "heading": "c. Exactitude des informations",
+          "p1": "Les utilisateurs sont responsables de l’exactitude des informations qu’ils fournissent, y compris lorsqu’ils ajoutent de nouveaux hôpitaux et médecins au site. Des informations trompeuses ou fausses peuvent entraîner la suspension de votre compte."
+        }
+      },
+      "content": {
+        "heading": "3. Contenu fourni par les utilisateurs",
+        "directoryInformation": {
+          "heading": "a. Informations sur les hôpitaux et les médecins",
+          "p1": "Les utilisateurs peuvent contribuer en ajoutant de nouveaux hôpitaux et médecins au site. En soumettant ces informations, vous garantissez qu’elles sont exactes, à jour et conformes à toutes les lois applicables."
+        },
+        "license": {
+          "heading": "b. Droits sur le contenu fourni par les utilisateurs",
+          "p1": "En soumettant du contenu à Find a Doc, Japan, vous accordez au site une licence non exclusive, gratuite et mondiale pour utiliser, reproduire, modifier, distribuer et afficher ce contenu."
+        }
+      },
+      "privacy": {
+        "heading": "4. Confidentialité",
+        "privacyPolicy": {
+          "heading": "a. Politique de confidentialité",
+          "p1": "Votre utilisation de Find a Doc, Japan est également régie par notre {privacyLink}. Veuillez la consulter pour comprendre nos pratiques."
+        }
+      },
+      "liability": {
+        "heading": "5. Limitation de responsabilité",
+        "disclaimer": {
+          "heading": "a. Avertissement",
+          "p1": "Find a Doc, Japan fournit des informations sur des hôpitaux et des médecins à titre de service aux utilisateurs. Nous ne cautionnons pas les informations présentes sur le site et n’en garantissons pas l’exactitude. Nous encourageons les utilisateurs à vérifier les informations par eux-mêmes."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. Aucun avis médical",
+          "p1": "Find a Doc, Japan ne fournit pas d’avis médical. Nous conseillons aux utilisateurs de consulter des professionnels de santé qualifiés pour obtenir un avis et une aide médicale."
+        }
+      },
+      "termination": {
+        "heading": "6. Résiliation",
+        "p1": "Find a Doc, Japan se réserve le droit de résilier ou de suspendre votre compte et votre accès au site à tout moment, sans préavis et pour quelque raison que ce soit, y compris en cas de manquement aux présentes conditions."
+      },
+      "changes": {
+        "heading": "7. Modification des conditions générales",
+        "p1": "Find a Doc, Japan se réserve le droit de mettre à jour ou de modifier les présentes conditions générales à tout moment, sans préavis. Nous encourageons les utilisateurs à les consulter régulièrement."
+      },
+      "law": {
+        "heading": "8. Droit applicable",
+        "p1": "Les présentes conditions générales sont régies par le droit japonais et interprétées conformément à celui-ci.",
+        "p2": "Pour toute question ou préoccupation concernant les présentes conditions générales, écrivez-nous : {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "Prénom",
     "googleMaps": "URL de Google Maps",

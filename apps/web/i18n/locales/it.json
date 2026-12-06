@@ -241,6 +241,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "Termini e condizioni",
+    "subheading": "Come puoi usare Find a Doc, Japan e cosa puoi aspettarti da noi.",
+    "privacyLink": "Informativa sulla privacy",
+    "sections": {
+      "acceptance": {
+        "heading": "1. Accettazione dei termini",
+        "p1": "Accedendo a Find a Doc, Japan o utilizzandolo, accetti di rispettare questi termini e condizioni e di esserne vincolato. Se non accetti anche solo una parte di questi termini, non devi usare il sito."
+      },
+      "use": {
+        "heading": "2. Uso del sito",
+        "p1": "Puoi usare Find a Doc, Japan per cercare strutture e professionisti sanitari e, se vuoi, per suggerire aggiunte o correzioni. A questo uso si applicano le condizioni seguenti.",
+        "eligibility": {
+          "heading": "a. Requisiti",
+          "p1": "Per usare Find a Doc, Japan devi avere almeno 18 anni."
+        },
+        "accounts": {
+          "heading": "b. Account utente",
+          "p1": "Per accedere ad alcune funzioni del sito potrebbe essere necessario creare un account utente. Sei responsabile della riservatezza dei dati del tuo account e di tutte le attività svolte con il tuo account."
+        },
+        "accuracy": {
+          "heading": "c. Accuratezza delle informazioni",
+          "p1": "Gli utenti sono responsabili dell’accuratezza delle informazioni fornite, anche quando aggiungono nuovi ospedali e medici al sito. Informazioni fuorvianti o false possono comportare la sospensione del tuo account."
+        }
+      },
+      "content": {
+        "heading": "3. Contenuti forniti dagli utenti",
+        "directoryInformation": {
+          "heading": "a. Informazioni su ospedali e medici",
+          "p1": "Gli utenti possono contribuire aggiungendo nuovi ospedali e medici al sito. Inviando queste informazioni, garantisci che sono accurate, aggiornate e conformi a tutte le leggi applicabili."
+        },
+        "license": {
+          "heading": "b. Diritti sui contenuti forniti dagli utenti",
+          "p1": "Inviando contenuti a Find a Doc, Japan, concedi al sito una licenza non esclusiva, gratuita e valida in tutto il mondo per usare, riprodurre, modificare, distribuire e mostrare tali contenuti."
+        }
+      },
+      "privacy": {
+        "heading": "4. Riservatezza",
+        "privacyPolicy": {
+          "heading": "a. Informativa sulla privacy",
+          "p1": "L’uso di Find a Doc, Japan è disciplinato anche dalla nostra {privacyLink}. Ti invitiamo a leggerla per capire come trattiamo le informazioni."
+        }
+      },
+      "liability": {
+        "heading": "5. Limitazione di responsabilità",
+        "disclaimer": {
+          "heading": "a. Esclusione di responsabilità",
+          "p1": "Find a Doc, Japan fornisce informazioni su ospedali e medici come servizio agli utenti. Non avalliamo né garantiamo l’accuratezza delle informazioni presenti sul sito. Invitiamo gli utenti a verificare le informazioni in modo indipendente."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. Nessun consiglio medico",
+          "p1": "Find a Doc, Japan non fornisce consigli medici. Agli utenti si raccomanda di rivolgersi a professionisti sanitari qualificati per consigli e assistenza medica."
+        }
+      },
+      "termination": {
+        "heading": "6. Cessazione",
+        "p1": "Find a Doc, Japan si riserva il diritto di chiudere o sospendere il tuo account e il tuo accesso al sito in qualsiasi momento, senza preavviso e per qualsiasi motivo, compresa la violazione di questi termini."
+      },
+      "changes": {
+        "heading": "7. Modifiche ai termini e condizioni",
+        "p1": "Find a Doc, Japan si riserva il diritto di aggiornare o modificare questi termini e condizioni in qualsiasi momento senza preavviso. Invitiamo gli utenti a rileggere regolarmente i termini."
+      },
+      "law": {
+        "heading": "8. Legge applicabile",
+        "p1": "Questi termini e condizioni sono regolati e interpretati secondo le leggi del Giappone.",
+        "p2": "Per domande o dubbi su questi termini e condizioni, scrivici: {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "Nome",
     "firstNameValidation": "Inserisci un nome",

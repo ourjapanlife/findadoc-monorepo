@@ -194,6 +194,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "Mga Tuntunin at Kundisyon",
+    "subheading": "Paano mo magagamit ang Find a Doc, Japan, at ano ang maaasahan mo sa amin.",
+    "privacyLink": "Patakaran sa Privacy",
+    "sections": {
+      "acceptance": {
+        "heading": "1. Pagtanggap sa mga Tuntunin",
+        "p1": "Sa pag-access o paggamit ng Find a Doc, Japan, sumasang-ayon kang sumunod at matali sa mga tuntunin at kundisyong ito. Kung hindi ka sang-ayon sa anumang bahagi ng mga tuntuning ito, huwag mong gamitin ang website."
+      },
+      "use": {
+        "heading": "2. Paggamit ng Website",
+        "p1": "Maaari mong gamitin ang Find a Doc, Japan para maghanap ng mga healthcare provider at, kung gusto mo, magmungkahi ng mga dagdag o pagwawasto. Ang mga sumusunod na kundisyon ang umiiral sa paggamit na iyon.",
+        "eligibility": {
+          "heading": "a. Pagiging Karapat-dapat",
+          "p1": "Kailangang hindi bababa sa 18 taong gulang ka para magamit ang Find a Doc, Japan."
+        },
+        "accounts": {
+          "heading": "b. Mga Account ng User",
+          "p1": "Para magamit ang ilang feature ng website, maaaring kailanganin mong gumawa ng user account. Ikaw ang may pananagutan sa pagpapanatiling kumpidensyal ng impormasyon ng iyong account at sa lahat ng gawaing nangyayari sa ilalim ng iyong account."
+        },
+        "accuracy": {
+          "heading": "c. Katumpakan ng Impormasyon",
+          "p1": "Ang mga user ang may pananagutan sa katumpakan ng impormasyong ibinibigay nila, kasama ang pagdaragdag ng mga bagong ospital at doktor sa website. Ang nakalilinlang o maling impormasyon ay maaaring magresulta sa pagsuspinde ng iyong account."
+        }
+      },
+      "content": {
+        "heading": "3. Nilalamang Ibinigay ng User",
+        "directoryInformation": {
+          "heading": "a. Impormasyon tungkol sa Ospital at Doktor",
+          "p1": "Maaaring mag-ambag ang mga user sa pamamagitan ng pagdaragdag ng mga bagong ospital at doktor sa website. Sa pagsusumite ng ganitong impormasyon, ginagarantiya mo na ito ay tumpak, napapanahon, at sumusunod sa lahat ng naaangkop na batas."
+        },
+        "license": {
+          "heading": "b. Mga Karapatan sa Nilalamang Ibinigay ng User",
+          "p1": "Sa pagsusumite ng nilalaman sa Find a Doc, Japan, binibigyan mo ang website ng hindi eksklusibo, walang royalty, at pandaigdigang lisensya na gamitin, kopyahin, baguhin, ipamahagi, at ipakita ang nilalaman."
+        }
+      },
+      "privacy": {
+        "heading": "4. Pagkapribado",
+        "privacyPolicy": {
+          "heading": "a. Patakaran sa Pagkapribado",
+          "p1": "Ang paggamit mo ng Find a Doc, Japan ay saklaw din ng aming {privacyLink}. Pakibasa ito para maunawaan kung paano namin pinangangasiwaan ang impormasyon."
+        }
+      },
+      "liability": {
+        "heading": "5. Limitasyon ng Pananagutan",
+        "disclaimer": {
+          "heading": "a. Paalala",
+          "p1": "Nagbibigay ang Find a Doc, Japan ng impormasyon tungkol sa mga ospital at doktor bilang serbisyo sa mga user. Hindi namin ineendorso o ginagarantiya ang katumpakan ng impormasyong nasa website. Hinihikayat ang mga user na beripikahin mismo ang impormasyon."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. Hindi Payong Medikal",
+          "p1": "Hindi nagbibigay ng payong medikal ang Find a Doc, Japan. Pinapayuhan ang mga user na kumonsulta sa mga kwalipikadong healthcare professional para sa payong medikal at tulong."
+        }
+      },
+      "termination": {
+        "heading": "6. Pagwawakas",
+        "p1": "May karapatan ang Find a Doc, Japan na wakasan o suspindihin ang iyong account at access sa website anumang oras nang walang abiso, sa anumang dahilan, kabilang ang paglabag sa mga tuntuning ito."
+      },
+      "changes": {
+        "heading": "7. Mga Pagbabago sa mga Tuntunin at Kundisyon",
+        "p1": "May karapatan ang Find a Doc, Japan na i-update o baguhin ang mga tuntunin at kundisyong ito anumang oras nang walang paunang abiso. Hinihikayat ang mga user na regular na basahin ang mga tuntunin."
+      },
+      "law": {
+        "heading": "8. Batas na Namamahala",
+        "p1": "Ang mga tuntunin at kundisyong ito ay pinamamahalaan at ipinapaliwanag ayon sa mga batas ng Japan.",
+        "p2": "Kung may tanong o alalahanin ka tungkol sa mga tuntunin at kundisyong ito, makipag-ugnayan sa: {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "Pangalan",
     "firstNameValidation": "Ilagay ang Pangalan",
