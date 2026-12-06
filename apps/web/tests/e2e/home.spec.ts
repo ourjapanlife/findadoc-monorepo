@@ -10,7 +10,11 @@ import { test } from './fixtures'
  */
 async function gotoSettled(page: Page, path: string) {
     await page.goto(path)
-    await page.waitForFunction(() => document.querySelector('#__nuxt')?.hasAttribute('data-v-app') === true)
+    // Vue sets `__vue_app__` on the root element once it has hydrated.
+    await page.waitForFunction(() => {
+        const root = document.querySelector('#__nuxt')
+        return root !== null && '__vue_app__' in root
+    })
     await page.waitForLoadState('networkidle')
 }
 
