@@ -12,6 +12,7 @@ import {
     collectPagedRows,
     directoryKindsToFetch,
     DIRECTORY_SITEMAP_PATHS,
+    keepGeneratedDirectoryUrls,
     loadDirectorySitemapUrls,
     SITEMAP_DIRECTORY_PAGE_SIZE,
     sitemapUrlFromEntry
@@ -226,6 +227,46 @@ describe('loadDirectorySitemapUrls', () => {
             { loc: '/clinic/tokyo/shibuya/tokyo-family-clinic--f1', lastmod: '2026-08-01T00:00:00.000Z' },
             { loc: '/tokyo', lastmod: '2026-08-01T00:00:00.000Z' }
         ])
+    })
+
+    it('lists only the directory pages this generate rendered', async () => {
+        const urls = await loadDirectorySitemapUrls(
+            {
+                fetchFacilities: async () => ({
+                    rows: [
+                        {
+                            id: 'f1',
+                            nameEn: 'Tokyo Family Clinic',
+                            contact: { address: { cityEn: 'Shibuya', prefectureEn: 'Tokyo' } },
+                            updatedDate: '2026-08-01T00:00:00.000Z'
+                        },
+                        {
+                            id: 'f2',
+                            nameEn: 'Akita Clinic',
+                            contact: { address: { cityEn: 'Akita', prefectureEn: 'Akita' } },
+                            updatedDate: '2026-08-02T00:00:00.000Z'
+                        }
+                    ],
+                    totalCount: 2
+                }),
+                fetchProfessionals: async () => ({ rows: [], totalCount: 0 })
+            },
+            { facility: '/clinic', professional: undefined },
+            ['/clinic/tokyo/shibuya/tokyo-family-clinic--f1', '/tokyo']
+        )
+
+        expect(defaultLocaleEntries(urls).map(url => url.loc)).to.deep.equal([
+            '/clinic/tokyo/shibuya/tokyo-family-clinic--f1',
+            '/tokyo'
+        ])
+        expect(urls.map(url => url.loc)).to.not.include('/ja-JP/akita')
+    })
+
+    it('keeps every URL outside generate', () => {
+        const urls = [{ loc: '/tokyo' }, { loc: '/akita/female-doctors' }]
+
+        expect(keepGeneratedDirectoryUrls(urls, null)).to.deep.equal(urls)
+        expect(keepGeneratedDirectoryUrls(urls, ['/tokyo'])).to.deep.equal([{ loc: '/tokyo' }])
     })
 
     it('lists a city hub once that city has two facilities', async () => {

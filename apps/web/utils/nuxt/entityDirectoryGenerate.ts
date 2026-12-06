@@ -112,6 +112,20 @@ function generatedFacetPathsModuleSource(): string {
 }
 
 /**
+ * Every unlocalized directory path this generate renders: clinics, doctors, hubs, and facets. The
+ * sitemap lists only these, so it never names a page the build did not make. `null` outside generate.
+ */
+function generatedDirectoryPathsModuleSource(): string {
+    if (!isNuxtGenerateCommand() || !entityDirectoryBuild) {
+        return 'export default null'
+    }
+
+    const built = entityDirectoryBuild
+    const paths = [...built.paths, ...built.professionalPaths, ...built.hubPaths, ...built.facetPaths]
+    return `export default ${JSON.stringify(paths)}`
+}
+
+/**
  * Facility, professional, and language counts and the prefecture list for this generate, or
  * `null` outside generate. The homepage and about page read it instead of a hand-measured number.
  */
@@ -128,7 +142,8 @@ function directoryStatsModuleSource(): string {
 }
 
 function generatedDirectoryLinksVitePlugin(
-    moduleId: '#generated-prefecture-hubs' | '#generated-facet-paths' | '#directory-stats',
+    moduleId: '#generated-prefecture-hubs' | '#generated-facet-paths' | '#directory-stats'
+      | '#generated-directory-paths',
     sourceOf: () => string
 ) {
     const resolvedId = `\0${moduleId.slice(1)}`
@@ -184,7 +199,8 @@ export function entityDirectoryVitePlugins() {
         prerenderCitiesVitePlugin(),
         generatedDirectoryLinksVitePlugin('#generated-prefecture-hubs', generatedPrefectureHubsModuleSource),
         generatedDirectoryLinksVitePlugin('#generated-facet-paths', generatedFacetPathsModuleSource),
-        generatedDirectoryLinksVitePlugin('#directory-stats', directoryStatsModuleSource)
+        generatedDirectoryLinksVitePlugin('#directory-stats', directoryStatsModuleSource),
+        generatedDirectoryLinksVitePlugin('#generated-directory-paths', generatedDirectoryPathsModuleSource)
     ]
 }
 
@@ -207,7 +223,8 @@ export async function applyEntityDirectoryToNitro(nitroConfig: NitroConfig) {
         // city list. Outside generate it is the unbaked module, so the route fetches cities live.
         nitroConfig.virtual = {
             ...nitroConfig.virtual,
-            '#prerender-cities': 'export default { baked: false, cities: [] }'
+            '#prerender-cities': 'export default { baked: false, cities: [] }',
+            '#generated-directory-paths': 'export default null'
         }
         return
     }
@@ -222,7 +239,8 @@ export async function applyEntityDirectoryToNitro(nitroConfig: NitroConfig) {
             '#prerender-cities': prerenderCitiesModuleSource(),
             '#generated-prefecture-hubs': generatedPrefectureHubsModuleSource(),
             '#generated-facet-paths': generatedFacetPathsModuleSource(),
-            '#directory-stats': directoryStatsModuleSource()
+            '#directory-stats': directoryStatsModuleSource(),
+            '#generated-directory-paths': generatedDirectoryPathsModuleSource()
         }
         return
     }
@@ -234,7 +252,8 @@ export async function applyEntityDirectoryToNitro(nitroConfig: NitroConfig) {
         '#prerender-cities': prerenderCitiesModuleSource(),
         '#generated-prefecture-hubs': generatedPrefectureHubsModuleSource(),
         '#generated-facet-paths': generatedFacetPathsModuleSource(),
-        '#directory-stats': directoryStatsModuleSource()
+        '#directory-stats': directoryStatsModuleSource(),
+        '#generated-directory-paths': generatedDirectoryPathsModuleSource()
     }
     nitroConfig.prerender ??= {}
     const shard = prerenderShardFromEnv()

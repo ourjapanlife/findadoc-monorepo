@@ -61,6 +61,8 @@ describe('generate-time directory', () => {
         expect(nitroConfig.virtual?.['#clinic-directory']).to.include('facility-1')
         expect(nitroConfig.virtual?.['#doctor-directory']).to.include('doctor-1')
         expect(nitroConfig.virtual?.['#prerender-cities']).to.include('"baked":true').and.include('港区')
+        expect(nitroConfig.virtual?.['#generated-directory-paths']).to.include('/clinic/')
+            .and.include('/doctor/')
     })
 
     it('gives Nitro an unbaked city list outside generate, so the sitemap route still resolves it', async () => {
@@ -74,6 +76,7 @@ describe('generate-time directory', () => {
 
         for (const config of [devConfig, buildConfig]) {
             expect(config.virtual?.['#prerender-cities']).to.include('baked: false')
+            expect(config.virtual?.['#generated-directory-paths']).to.equal('export default null')
             expect(config.prerender?.routes).to.equal(undefined)
         }
         expect(fetchDirectory.mock.calls).to.have.length(0)

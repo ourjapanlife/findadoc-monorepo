@@ -23,14 +23,14 @@
     "whatHeading": "Wobei wir helfen können",
     "whatBody": "Nennen Sie eine Klinik oder einen Arzt, die aufgenommen werden sollten, eine Korrektur an einer bereits veröffentlichten Seite oder ein Problem mit der Website. Wir beantworten auch Fragen von Partnern, Journalisten und Behörden zur Organisation selbst. Wir geben keine medizinische Beratung, keine Diagnose und keine Termine. Für Behandlung finden Sie eine Klinik im Verzeichnis und kontaktieren diese direkt.",
     "npoHeading": "Die Organisation",
-    "npoBody": "Der eingetragene Name ist NPO法人Find a Doc Japan, Nummer 9011005010215, am 28. August 2023 in Tokio zertifiziert. Eingereichte Unterlagen, einschließlich der Bilanz, stehen auf der Seite zur NPO-Offenlegung. Der eingetragene Sitz ist ein virtuelles Büro, die Straße wird daher nicht abgedruckt und auf Anfrage mitgeteilt.",
+    "npoBody": "Der eingetragene Name ist NPO法人Find a Doc Japan, Unternehmensnummer (法人番号) 9011005010215, am 28. August 2023 in Tokio zertifiziert. Eingereichte Unterlagen, einschließlich der Bilanz, stehen auf der Seite zur NPO-Offenlegung. Der eingetragene Sitz ist ein virtuelles Büro, die Straße wird daher nicht abgedruckt und auf Anfrage mitgeteilt.",
     "addressNote": "Wir arbeiten ortsunabhängig in ganz Japan."
   },
   "npoPage": {
     "heading": "Offenlegung der gemeinnützigen Organisation",
     "intro": "Find a Doc, Japan ist eine in Japan eingetragene gemeinnützige Organisation. Die folgenden Dokumente werden hier veröffentlicht, wie es für eingetragene gemeinnützige Organisationen vorgeschrieben ist.",
     "entityLabel": "Eingetragener Name",
-    "numberLabel": "Registernummer",
+    "numberLabel": "Unternehmensnummer (法人番号)",
     "documentsHeading": "Eingereichte Dokumente",
     "balanceSheet": "Bilanz",
     "balanceSheetNote": "Jährlich veröffentlicht, wie für eingetragene gemeinnützige Organisationen vorgeschrieben.",
@@ -1796,5 +1796,8 @@
     "disclaimer": "Dieser Leitfaden ist eine allgemeine Information, keine medizinische oder rechtliche Beratung. Regeln ändern sich, also prüfe die unten verlinkten offiziellen Seiten und frag einen Arzt oder Apotheker zu deiner Situation.",
     "sourcesHeading": "Offizielle Quellen",
     "relatedHeading": "Klinik finden"
+  },
+  "legalPages": {
+    "japaneseGoverns": "Diese Seite gibt es zur besseren Verständlichkeit auch in anderen Sprachen. Weicht eine Übersetzung von der japanischen Fassung ab, gilt die japanische Fassung."
   }
 }

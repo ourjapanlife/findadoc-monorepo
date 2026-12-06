@@ -92,7 +92,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
@@ -110,6 +110,7 @@ import { facetFaqEntries } from '~/utils/facetFaq'
 import { facetIntroStats } from '~/utils/facetIntro'
 import { loadPrefectureLeaf } from '~/utils/hubDirectory'
 import { useDirectoryRelatedLinks } from '~/composables/useDirectoryLinks'
+import { usePageNoindex } from '~/composables/usePageNoindex'
 import { hubFacetLabel, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
 import { languageFacetPathFromSlugs } from '~/utils/facetPath'
 import { languageName } from '~/utils/languageName'
@@ -351,6 +352,15 @@ const robots = computed(() => {
         return undefined
     }
     return isIndexableCityHub(city.value.facilities.length) ? undefined : 'noindex'
+})
+// A noindex hub stays out of the hreflang cluster, so no indexed page names it as an alternate.
+const pageNoindex = usePageNoindex()
+pageNoindex.value = robots.value === 'noindex'
+watch(robots, value => {
+    pageNoindex.value = value === 'noindex'
+})
+onBeforeUnmount(() => {
+    pageNoindex.value = false
 })
 
 if (!canonicalPathMatches(route.path, canonicalPath.value)) {

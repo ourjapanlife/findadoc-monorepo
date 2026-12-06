@@ -41,6 +41,7 @@ import { initializeGqlClient } from './utils/graphql.js'
 import ClinicLanding from '~/components/clinic/ClinicLanding.vue'
 import RouteLoading from '~/components/common/RouteLoading.vue'
 import { useClinicLandingMode, useRequestHost } from '~/composables/useClinicLanding'
+import { usePageNoindex } from '~/composables/usePageNoindex'
 import {
     clinicLandingHostSlug,
     clinicLandingPath,
@@ -67,6 +68,7 @@ initializeGqlClient()
 const route = useRoute()
 const { t, locale } = useI18n()
 const clinicMode = useClinicLandingMode()
+const pageNoindex = usePageNoindex()
 const { host, hostname } = useRequestHost()
 
 // `{slug}.findadoc.jp/` and `/{locale}` on that host are the clinic. `/book` on
@@ -195,7 +197,7 @@ useHead(() => {
             // noindex directory URLs are not in the hreflang cluster. A one-way
             // alternate from /zh-CN/clinic/… to /clinic/… would point at a page
             // that does not link back.
-            ...(noindex || clinicPage ? [] : hreflangLinkTags(route.path))
+            ...(noindex || pageNoindex.value || clinicPage ? [] : hreflangLinkTags(route.path))
         ],
         meta,
         script: [jsonLdScript('ld-organization', organizationJsonLd())]

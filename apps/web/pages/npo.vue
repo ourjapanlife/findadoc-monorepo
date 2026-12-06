@@ -117,7 +117,7 @@ const { t } = useI18n()
  * URL should stay stable — previously these lived only in the mobile hamburger menu,
  * where desktop visitors could not reach them at all.
  *
- * The registration number is shown as plain text rather than linked: it is a fact about
+ * The corporate number (法人番号) is shown as plain text rather than linked: it is a fact about
  * the entity, and the directory that used to be linked is a third party, not a registry.
  *
  * The 団体概要 a bank or partner checks against the registry (東京都 NPO法人台帳). Keep the

@@ -397,7 +397,7 @@ describe('organizationJsonLd', () => {
         expect(node.foundingDate).to.equal('2023-08-28')
         expect(node.identifier).to.deep.equal({
             '@type': 'PropertyValue',
-            name: 'NPO registration number',
+            name: 'Corporate number (法人番号)',
             value: NPO_REGISTRATION_NUMBER
         })
         expect(node.sameAs).to.deep.equal([

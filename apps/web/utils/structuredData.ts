@@ -547,7 +547,7 @@ export function organizationJsonLd(): JsonLdNode {
         foundingDate: NPO_FOUNDING_DATE,
         identifier: {
             '@type': 'PropertyValue',
-            name: 'NPO registration number',
+            name: 'Corporate number (法人番号)',
             value: NPO_REGISTRATION_NUMBER
         },
         areaServed: {

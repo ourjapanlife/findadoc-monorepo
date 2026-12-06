@@ -23,14 +23,14 @@
     "whatHeading": "Việc chúng tôi có thể giúp",
     "whatBody": "Hãy cho chúng tôi biết phòng khám hoặc bác sĩ cần được liệt kê, chỗ cần sửa trên trang đã đăng, hoặc sự cố khi dùng trang web. Chúng tôi cũng trả lời câu hỏi của đối tác, nhà báo và cơ quan công về chính tổ chức. Chúng tôi không đưa ra lời khuyên y khoa, chẩn đoán hay đặt lịch hộ. Để được khám, hãy tìm phòng khám trong danh bạ và liên hệ trực tiếp phòng khám đó.",
     "npoHeading": "Tổ chức",
-    "npoBody": "Tên đăng ký là NPO法人Find a Doc Japan, số đăng ký 9011005010215, được Tokyo chứng nhận ngày 28 tháng 8 năm 2023. Hồ sơ đã nộp, kể cả bảng cân đối kế toán, được công bố trên trang công bố NPO. Văn phòng đăng ký là văn phòng ảo, nên địa chỉ đường phố không in ở đây mà cung cấp khi được yêu cầu.",
+    "npoBody": "Tên đăng ký là NPO法人Find a Doc Japan, mã số pháp nhân (法人番号) 9011005010215, được Tokyo chứng nhận ngày 28 tháng 8 năm 2023. Hồ sơ đã nộp, kể cả bảng cân đối kế toán, được công bố trên trang công bố NPO. Văn phòng đăng ký là văn phòng ảo, nên địa chỉ đường phố không in ở đây mà cung cấp khi được yêu cầu.",
     "addressNote": "Chúng tôi làm việc từ xa trên khắp Nhật Bản."
   },
   "npoPage": {
     "heading": "Công bố thông tin tổ chức phi lợi nhuận",
     "intro": "Find a Doc, Japan là tổ chức phi lợi nhuận đã đăng ký tại Nhật Bản. Các tài liệu dưới đây được công bố tại đây theo quy định đối với tổ chức phi lợi nhuận đã đăng ký.",
     "entityLabel": "Tên đăng ký",
-    "numberLabel": "Số đăng ký tổ chức",
+    "numberLabel": "Mã số pháp nhân (法人番号)",
     "documentsHeading": "Tài liệu đã nộp",
     "balanceSheet": "Bảng cân đối kế toán",
     "balanceSheetNote": "Được công bố hằng năm theo quy định đối với tổ chức phi lợi nhuận đã đăng ký.",
@@ -1796,5 +1796,8 @@
     "disclaimer": "Hướng dẫn này là thông tin chung, không phải lời khuyên y tế hay pháp lý. Quy định có thể thay đổi, hãy xem các trang chính thức bên dưới và hỏi bác sĩ hoặc dược sĩ về trường hợp của bạn.",
     "sourcesHeading": "Nguồn chính thức",
     "relatedHeading": "Tìm phòng khám"
+  },
+  "legalPages": {
+    "japaneseGoverns": "Trang này cũng có bằng các ngôn ngữ khác để tiện theo dõi. Nếu bản dịch khác với bản tiếng Nhật, bản tiếng Nhật được ưu tiên áp dụng."
   }
 }

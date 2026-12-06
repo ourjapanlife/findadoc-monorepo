@@ -137,7 +137,8 @@ describe('entityDirectoryVitePlugins', () => {
                 'prerender-cities',
                 'generated-prefecture-hubs',
                 'generated-facet-paths',
-                'directory-stats'
+                'directory-stats',
+                'generated-directory-paths'
             ])
     })
 })

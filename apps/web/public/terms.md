@@ -1,6 +1,6 @@
 # Terms and Conditions
 
-This is the plain-text copy of the terms for agents and readers. The terms people agree to are at https://www.findadoc.jp/terms, and that page wins if the two differ.
+This is the plain-text copy of the terms for agents and readers. The terms people agree to are at https://www.findadoc.jp/terms. The Japanese version, https://www.findadoc.jp/ja-JP/terms, governs if any version differs.
 
 How you may use Find a Doc, Japan, and what you can expect from us.
 

@@ -148,7 +148,7 @@ test.describe('Discovery and social meta', () => {
             expect(organization?.email).toBe(CONTACT_EMAIL)
             expect(organization?.identifier).toEqual({
                 '@type': 'PropertyValue',
-                name: 'NPO registration number',
+                name: 'Corporate number (法人番号)',
                 value: NPO_REGISTRATION_NUMBER
             })
         }

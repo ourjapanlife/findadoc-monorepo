@@ -23,14 +23,14 @@
     "whatHeading": "Per che cosa possiamo aiutare",
     "whatBody": "Segnalate una clinica o un medico da inserire, una correzione a una pagina già pubblicata, o un problema nell'uso del sito. Rispondiamo anche a partner, giornalisti ed enti pubblici sull'organizzazione. Non diamo consigli medici, diagnosi né appuntamenti. Per le cure, trovate una clinica nell'elenco e contattatela direttamente.",
     "npoHeading": "L'organizzazione",
-    "npoBody": "Il nome registrato è NPO法人Find a Doc Japan, numero 9011005010215, certificata a Tokyo il 28 agosto 2023. I documenti depositati, bilancio compreso, sono nella pagina di trasparenza. La sede registrata è un ufficio virtuale: l'indirizzo non è pubblicato qui e si ottiene su richiesta.",
+    "npoBody": "Il nome registrato è NPO法人Find a Doc Japan, numero aziendale (法人番号) 9011005010215, certificata a Tokyo il 28 agosto 2023. I documenti depositati, bilancio compreso, sono nella pagina di trasparenza. La sede registrata è un ufficio virtuale: l'indirizzo non è pubblicato qui e si ottiene su richiesta.",
     "addressNote": "Lavoriamo da remoto in tutto il Giappone."
   },
   "npoPage": {
     "heading": "Informazioni legali dell’ente",
     "intro": "Find a Doc, Japan è un ente non profit registrato in Giappone. I documenti seguenti sono pubblicati qui come richiesto agli enti non profit registrati.",
     "entityLabel": "Denominazione registrata",
-    "numberLabel": "Numero di registrazione",
+    "numberLabel": "Numero aziendale (法人番号)",
     "documentsHeading": "Documenti depositati",
     "balanceSheet": "Bilancio",
     "balanceSheetNote": "Pubblicato ogni anno, come richiesto agli enti non profit registrati.",
@@ -1796,5 +1796,8 @@
     "disclaimer": "Questa guida è un'informazione generale, non un parere medico o legale. Le regole cambiano: controlla le pagine ufficiali qui sotto e chiedi a un medico o a un farmacista per la tua situazione.",
     "sourcesHeading": "Fonti ufficiali",
     "relatedHeading": "Trova una clinica"
+  },
+  "legalPages": {
+    "japaneseGoverns": "Questa pagina è offerta anche in altre lingue per comodità. Se una traduzione differisce dalla versione giapponese, prevale la versione giapponese."
   }
 }
