@@ -118,3 +118,4 @@ jobs:
         run: bash .github/scripts/check-site-urls.sh https://www.findadoc.jp
         env:
           SLASHED: '0'
+          NOT_FOUND_PAGE: '1'

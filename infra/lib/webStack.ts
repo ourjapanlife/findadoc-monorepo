@@ -188,8 +188,9 @@ function siteBuildSpec(): string {
 /**
  * Amplify rules, first match wins. Exported for `test/siteRules.test.ts`.
  *
- * Amplify ignores a source with anything after `<*>`, so a rule cannot map `/tokyo/` to `tokyo.html`.
- * The Web workflow writes `tokyo/index.html` as a redirect to `/tokyo` instead (`writeSlashRedirects`).
+ * Amplify serves `/tokyo` from `tokyo.html` itself, before any rule, so pages need no rewrite. A path
+ * with no file gets a 301 to the slashed path, which the Web workflow fills with a redirect to `/tokyo`
+ * for every real page (`writeSlashRedirects`). A miss after that reaches the last rule.
  */
 export function siteRules(): CfnApp.CustomRuleProperty[] {
     const rewrite = (locales: string[], paths: string[]) => ['', ...locales].flatMap(locale => {
@@ -206,9 +207,10 @@ export function siteRules(): CfnApp.CustomRuleProperty[] {
         { source: '/stats.js', target: 'https://cloud.umami.is/script.js', status: '200' },
         { source: '/api/send', target: 'https://gateway.umami.is/api/send', status: '200' },
         ...clientRules,
-        { source: '/<*>', target: '/<*>.html', status: '404-200' },
-        // A path with no generated file gets the site's 404 page, not Amplify's empty 404.
-        { source: '/<*>', target: '/404.html', status: '404' },
+        // `404-200` serves the 404 page with status 404 at the requested URL. A plain `404` is a redirect.
+        // No rule may rewrite a miss to `/<*>.html` first: that target is missing too, and Amplify then
+        // answers with an empty 404 instead of trying the next rule.
+        { source: '/<*>', target: '/404.html', status: '404-200' },
     ]
 }
 
