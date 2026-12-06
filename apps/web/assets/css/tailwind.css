@@ -118,6 +118,8 @@
     @apply text-base leading-relaxed;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    /* A long URL, email, or unspaced address breaks instead of widening the page at 320px. */
+    overflow-wrap: break-word;
   }
 
   h1 {
@@ -154,6 +156,12 @@
     outline: 2px solid rgb(var(--theme-color-text-base));
     outline-offset: 2px;
     box-shadow: 0 0 0 2px rgb(var(--theme-color-bg-secondary));
+  }
+
+  /* <main> takes focus after a navigation only as a starting point; it is not a control. */
+  main[tabindex="-1"]:focus-visible {
+    outline: none;
+    box-shadow: none;
   }
 
   ::selection {
@@ -330,6 +338,40 @@
       }
     }
   }
+
+  /*
+   * Print: patients print a clinic page for a taxi driver or reception. Browsers drop
+   * backgrounds on paper, so dark-mode text would print pale on white; print always uses the
+   * light tokens. The header, footer, and cookie banner carry `print:hidden`.
+   */
+  @media print {
+    :root,
+    :root.theme-dark,
+    :root:not(.theme-light) {
+      color-scheme: light;
+      --theme-color-primary: 10 125 137;
+      --theme-color-primary-hover: 8 100 110;
+      --theme-color-accent: 30 64 175;
+      --theme-color-primary-inverted: 255 255 255;
+      --theme-color-text-base: 18 33 43;
+      --theme-color-text-muted: 79 99 107;
+      --theme-color-text-inverted: 255 255 255;
+      --theme-color-bg-primary: 247 250 251;
+      --theme-color-bg-secondary: 255 255 255;
+      --theme-color-bg-accent: 223 231 234;
+      --theme-color-border-strong: 118 138 145;
+      --theme-color-success: 11 129 90;
+      --theme-color-error: 226 19 19;
+      --theme-color-warning: 158 101 6;
+      --theme-color-info: 19 104 244;
+    }
+
+    /* A link that opens another site prints its address, since paper cannot be clicked. */
+    main a[target="_blank"][href^="https:"]::after {
+      content: " (" attr(href) ")";
+      overflow-wrap: anywhere;
+    }
+  }
 }
 
 /*
@@ -399,12 +441,14 @@
     @apply bg-error text-primary-text-inverted hover:opacity-90;
   }
 
+  /* Primary text on a primary tint falls under 4.5:1, so the hover tint darkens the label. */
   .btn-secondary {
-    @apply border border-accent-bg bg-secondary-bg text-primary hover:border-primary hover:bg-primary/5;
+    @apply border border-accent-bg bg-secondary-bg text-primary hover:border-primary hover:bg-primary/5
+      hover:text-primary-hover;
   }
 
   .btn-ghost {
-    @apply text-primary hover:bg-primary/10;
+    @apply text-primary hover:bg-primary/10 hover:text-primary-hover;
   }
 
   /*
@@ -428,8 +472,9 @@
       bg-secondary-bg px-3 text-sm font-medium text-primary-text;
   }
 
+  /* `primary-hover` text: plain primary on its own 10% tint is about 4.3:1. */
   .chip-primary {
-    @apply border-primary/30 bg-primary/10 text-primary;
+    @apply border-primary/30 bg-primary/10 text-primary-hover;
   }
 
   /* Forms */

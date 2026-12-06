@@ -8,8 +8,17 @@
             {{ t('search.pageHeading') }}
         </h1>
 
-        <!-- The filters and results come from the query string, so they render in the browser only. -->
+        <!--
+            The filters and results come from the query string, so they render in the browser only.
+            The fallback holds their room, so the footer does not jump when they appear.
+        -->
         <ClientOnly>
+            <template #fallback>
+                <div
+                    class="min-h-screen"
+                    aria-hidden="true"
+                />
+            </template>
             <SearchFilterBar v-model:show-map="showMap" />
 
             <div
@@ -23,7 +32,7 @@
                     @select="openDetails"
                     @deselect="closeDetails"
                 />
-                <SearchResultsList class="min-w-0 flex-1" />
+                <SearchResultsList class="min-h-screen min-w-0 flex-1" />
             </div>
 
             <SearchDetailsPanel

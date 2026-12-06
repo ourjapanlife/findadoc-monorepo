@@ -60,7 +60,7 @@
                         class="break-all text-primary underline"
                         target="_blank"
                         rel="noopener noreferrer"
-                    >{{ contact.website }}</a>
+                    >{{ contact.website }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
                 </dd>
             </div>
         </dl>

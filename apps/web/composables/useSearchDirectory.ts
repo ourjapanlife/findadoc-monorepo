@@ -1,10 +1,12 @@
 import { computed } from 'vue'
+import { useQueryClient } from '@tanstack/vue-query'
 import type { HealthcareProfessional } from '@findadoc/graphql'
 import { useNearMeStore } from '~/stores/nearMeStore'
 import { SEARCH_RESULTS_PER_PAGE, useSearchResultsStore } from '~/stores/searchResultsStore'
 import { NEAR_ME_SORT, sortByDistance } from '~/utils/nearMe'
 import { filterDirectory, type FacilitySearchResult } from '~/utils/searchDirectory'
 import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
+import { searchDirectorySnapshotPending, seedSearchDirectoryFromSnapshot } from '~/utils/searchDirectorySnapshot'
 
 /**
  * The /search directory and the results built from it (#242).
@@ -18,7 +20,9 @@ import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
 export function useSearchDirectory() {
     const store = useSearchResultsStore()
     const nearMe = useNearMeStore()
+    const queryClient = useQueryClient()
     const query = useSearchDirectoryQuery()
+    const snapshotPending = searchDirectorySnapshotPending(queryClient)
 
     const facilities = computed(() => query.data.value?.facilities ?? [])
     const professionals = computed(() => query.data.value?.professionals ?? [])
@@ -26,10 +30,16 @@ export function useSearchDirectory() {
 
     /*
      * A failed background refresh keeps the results on screen. Only a directory that never
-     * loaded shows the error. A retry after an error shows the skeleton again while it runs.
+     * loaded shows the error, and only once the snapshot has stopped downloading too. A retry
+     * after an error shows the skeleton again while it runs. Offline, vue-query pauses the read,
+     * so the page says it is offline instead of loading for ever.
      */
-    const isLoading = computed(() => !hasDirectory.value && (query.isPending.value || query.isFetching.value))
-    const hasLoadError = computed(() => !hasDirectory.value && query.isError.value && !query.isFetching.value)
+    const isOffline = computed(() => !hasDirectory.value && !snapshotPending.value
+      && query.fetchStatus.value === 'paused')
+    const isLoading = computed(() => !hasDirectory.value && !isOffline.value
+      && (query.isPending.value || query.isFetching.value || snapshotPending.value))
+    const hasLoadError = computed(() => !hasDirectory.value && query.isError.value && !query.isFetching.value
+      && !snapshotPending.value)
 
     const filteredResults = computed<FacilitySearchResult[]>(() =>
         filterDirectory(facilities.value, professionals.value, store.filters))
@@ -83,13 +93,15 @@ export function useSearchDirectory() {
         return { ...facility, healthcareProfessionals }
     })
 
-    /** Retry after a failed load. */
+    /** Retry after a failed load, from the snapshot as well when it did not download. */
     async function reloadDirectory(): Promise<void> {
+        void seedSearchDirectoryFromSnapshot(queryClient)
         await query.refetch()
     }
 
     return {
         isLoading,
+        isOffline,
         isReady: hasDirectory,
         hasLoadError,
         reloadDirectory,

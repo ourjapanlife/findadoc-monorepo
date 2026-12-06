@@ -75,11 +75,13 @@
   "common": {
     "menu": "メニュー",
     "siteName": "Find a Doc, Japan",
+    "skipToContent": "本文へスキップ",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
     "loading": "読み込み中",
     "close": "閉じる",
-    "cancel": "キャンセル"
+    "cancel": "キャンセル",
+    "opensInNewTab": "（新しいタブで開きます）"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -361,7 +363,6 @@
   "login": {
     "checkingauth": "認証の確認...",
     "redirectingtoauth0": "Auth0ログインページにリダイレクトします",
-    "unauthorizedline1": "このページにアクセスするために必要な権限がないようです. 10秒後にリダイレクトします...",
     "unauthorizedline2": "モデレーターになりたい場合やご質問がある場合は、お問い合わせください",
     "unauthorizedline3": "こちらからお問い合わせ"
   },
@@ -1014,6 +1015,7 @@
     "loading": "データを読み込んでいます…",
     "loadError": "データを読み込めませんでした。通信状況を確認して、もう一度お試しください。",
     "retry": "再試行",
+    "offline": "オフラインです。接続が戻ると検索結果を読み込みます。",
     "backToResults": "検索結果に戻る",
     "website": "ウェブサイト",
     "openInMaps": "Google マップで開く",
@@ -1032,7 +1034,7 @@
     "mapUnavailable": "地図を読み込めませんでした。",
     "mapUnavailableHint": "検索結果の表示には影響ありません。",
     "notOnMap": "すべての結果が地図に表示されています | 1件はまだ地図に表示されていません | {n}件はまだ地図に表示されていません",
-    "nearMe": "現在地の近く",
+    "nearMe": "現在地周辺",
     "nearMeLocating": "現在地を確認しています…位置情報はこの端末の中だけで使います。",
     "nearMeSorted": "直線距離の近い順に表示しています。位置情報はこの端末の中だけで使います。",
     "nearMeDenied": "このサイトの位置情報がオフになっています。ブラウザのサイト設定でオンにするか、エリアを選んでください。",
@@ -1040,6 +1042,7 @@
     "nearMeChooseArea": "エリアを選ぶ",
     "distanceAway": "現在地から{distance}",
     "youAreHere": "現在地",
+    "mapCluster": "このエリアのクリニック: {n}件",
     "payment": "支払い方法",
     "clinicLanguagesCaveat": "クリニックが対応可能としている言語です。すべての医師が話せるとは限らないため、連絡の際にご確認ください。",
     "onlineNotOnMap": "すべての結果が地図に表示されています | オンライン診療のみの1件は地図に表示されません | オンライン診療のみの{n}件は地図に表示されません",

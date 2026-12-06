@@ -13,15 +13,37 @@ const INDEX_QUERY = `query ClinicSites {
 
 const INDEX_TTL_MS = 30_000
 
+const INDEX_TIMEOUT_MS = 4000
+
 let indexCache: { at: number, endpoint: string, sites: HostedClinicRef[] } | undefined
 
+let indexLoad: { endpoint: string, sites: Promise<HostedClinicRef[]> } | undefined
+
+/**
+ * The browser asks with a GET, which the CDN can cache like the other public reads. A server
+ * (the prerender and the sitemap route) keeps POST, so it reads the API and not an edge copy.
+ */
+function indexRequest(endpoint: string): { url: string, init: RequestInit } {
+    const signal = AbortSignal.timeout(INDEX_TIMEOUT_MS)
+    if (import.meta.client) {
+        const url = new URL(endpoint)
+        url.searchParams.set('query', INDEX_QUERY.replace(/\s+/g, ' ').trim())
+        return { url: url.toString(), init: { method: 'GET', headers: { accept: 'application/json' }, signal } }
+    }
+    return {
+        url: endpoint,
+        init: {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ query: INDEX_QUERY }),
+            signal
+        }
+    }
+}
+
 async function fetchHostedClinicIndex(endpoint: string): Promise<HostedClinicRef[] | undefined> {
-    const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ query: INDEX_QUERY }),
-        signal: AbortSignal.timeout(4000)
-    })
+    const { url, init } = indexRequest(endpoint)
+    const response = await fetch(url, init)
     if (!response.ok) {
         return undefined
     }
@@ -44,22 +66,36 @@ async function refreshHostedClinicIndex(endpoint: string, at: number): Promise<H
         sites = undefined
     }
 
-    const previous = indexCache?.sites ?? []
+    const previous = indexCache?.endpoint === endpoint ? indexCache.sites : []
     indexCache = { at, endpoint, sites: sites ?? previous }
     return indexCache.sites
 }
 
 /**
  * Preview and published clinics. Drafts are already omitted by the API.
- * Cached for 30 seconds per endpoint.
+ * Cached for 30 seconds per endpoint, and one request at a time.
  */
 export async function hostedClinicIndex(endpoint = graphqlEndpoint()): Promise<HostedClinicRef[]> {
     const now = Date.now()
     if (indexCache !== undefined && indexCache.endpoint === endpoint && now - indexCache.at < INDEX_TTL_MS) {
         return indexCache.sites
     }
+    if (indexLoad?.endpoint === endpoint) {
+        return indexLoad.sites
+    }
 
-    return refreshHostedClinicIndex(endpoint, now)
+    const sites: Promise<HostedClinicRef[]> = refreshHostedClinicIndex(endpoint, now).finally(() => {
+        if (indexLoad?.sites === sites) {
+            indexLoad = undefined
+        }
+    })
+    indexLoad = { endpoint, sites }
+    return sites
+}
+
+/** The last list this page loaded for the endpoint, however old, or undefined before the first answer. */
+export function cachedHostedClinicIndex(endpoint = graphqlEndpoint()): HostedClinicRef[] | undefined {
+    return indexCache?.endpoint === endpoint ? indexCache.sites : undefined
 }
 
 /** Published clinic pages with the site locales each one exists in. */

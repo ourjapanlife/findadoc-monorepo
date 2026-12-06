@@ -116,10 +116,12 @@
     "loading": "Loading",
     "menu": "Menu",
     "siteName": "Find a Doc, Japan",
+    "skipToContent": "Skip to main content",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
     "close": "Close",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "opensInNewTab": "(opens in a new tab)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -458,7 +460,6 @@
   "login": {
     "checkingauth": "Checking Authentication...",
     "redirectingtoauth0": "Redirecting you to Auth0 for authentication",
-    "unauthorizedline1": "It looks like you don't have the necessary permissions to access this page. Redirecting in 10 seconds...",
     "unauthorizedline2": "If you want to become a moderator or have any questions, please contact us ",
     "unauthorizedline3": "here"
   },
@@ -1014,6 +1015,7 @@
     "loading": "Loading the directory…",
     "loadError": "We could not load the directory. Check your connection and try again.",
     "retry": "Try again",
+    "offline": "You are offline. Results will load when you reconnect.",
     "backToResults": "Back to results",
     "website": "Website",
     "openInMaps": "Open in Google Maps",
@@ -1040,6 +1042,7 @@
     "nearMeChooseArea": "Choose an area",
     "distanceAway": "{distance} away",
     "youAreHere": "You are here",
+    "mapCluster": "Clinics in this area: {n}",
     "payment": "Payment",
     "clinicLanguagesCaveat": "These are languages the clinic says it supports. Not every doctor may speak them, so ask when you contact the clinic.",
     "onlineNotOnMap": "Every result is on the map | 1 online-only result is not on the map | {n} online-only results are not on the map",

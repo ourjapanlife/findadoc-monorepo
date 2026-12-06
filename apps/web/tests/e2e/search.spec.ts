@@ -417,6 +417,21 @@ test.describe('Search page', () => {
             await expect(filters).toBeHidden()
         })
 
+        test('keeps Tab inside the bar and the open sheet, off the results under it', async ({ page }) => {
+            await page.goto('/search')
+            await page.getByTestId('search-filters-toggle').focus()
+            await page.keyboard.press('Enter')
+            await expect(page.getByTestId('search-filters')).toBeVisible()
+
+            await page.getByTestId('search-filters-done').focus()
+            await page.keyboard.press('Tab')
+
+            const inBarOrSheet = await page.evaluate(() => document.querySelector('[data-testid="search-filter-bar"]')
+                ?.contains(document.activeElement) ?? false)
+            expect(inBarOrSheet).toBe(true)
+            await expect(page.getByTestId('search-filters')).toBeVisible()
+        })
+
         test('names the region in the summary when no prefecture is picked', async ({ page }) => {
             await page.goto('/search?language=en&region=kanto')
 

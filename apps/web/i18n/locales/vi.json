@@ -75,11 +75,13 @@
   "common": {
     "menu": "Menu",
     "siteName": "Find a Doc, Japan",
+    "skipToContent": "Chuyển đến nội dung chính",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
     "loading": "Đang tải",
     "close": "Đóng",
-    "cancel": "Hủy"
+    "cancel": "Hủy",
+    "opensInNewTab": "(mở trong thẻ mới)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -361,7 +363,6 @@
   "login": {
     "checkingauth": "Đang kiểm tra xác thực...",
     "redirectingtoauth0": "Đang chuyển hướng bạn đến Auth0 để xác thực.",
-    "unauthorizedline1": "Có vẻ như bạn không có quyền truy cập trang này. Đang chuyển hướng trong 10 giây...",
     "unauthorizedline2": "Nếu bạn muốn trở thành quản trị viên hoặc có bất kỳ câu hỏi nào, vui lòng liên hệ với chúng tôi.",
     "unauthorizedline3": "Ở đây"
   },
@@ -1008,6 +1009,7 @@
     "loading": "Đang tải danh bạ…",
     "loadError": "Không tải được danh bạ. Kiểm tra kết nối và thử lại.",
     "retry": "Thử lại",
+    "offline": "Bạn đang ngoại tuyến. Kết quả sẽ tải khi bạn kết nối lại.",
     "backToResults": "Về kết quả",
     "website": "Trang web",
     "openInMaps": "Mở trong Google Maps",
@@ -1034,6 +1036,7 @@
     "nearMeChooseArea": "Chọn khu vực",
     "distanceAway": "Cách {distance}",
     "youAreHere": "Bạn ở đây",
+    "mapCluster": "Phòng khám trong khu vực này: {n}",
     "payment": "Thanh toán",
     "clinicLanguagesCaveat": "Đây là các ngôn ngữ phòng khám cho biết có thể hỗ trợ. Không phải bác sĩ nào cũng nói được, vì vậy hãy hỏi khi liên hệ phòng khám.",
     "onlineNotOnMap": "Tất cả kết quả đều có trên bản đồ | 1 kết quả chỉ trực tuyến không có trên bản đồ | {n} kết quả chỉ trực tuyến không có trên bản đồ",

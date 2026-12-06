@@ -316,7 +316,7 @@
                             </div>
                         </div>
                         <div class="card overflow-hidden">
-                            <p class="bg-primary/10 px-5 py-3 text-xs font-semibold tracking-wide text-primary uppercase">
+                            <p class="bg-primary/10 px-5 py-3 text-xs font-semibold tracking-wide text-primary-hover uppercase">
                                 {{ copy.includedLabel }}
                             </p>
                             <ul class="m-0 list-none p-0">
@@ -392,7 +392,7 @@
                             {{ copy.bookLead }}
                         </p>
                     </header>
-                    <p class="rounded-xl bg-primary/10 p-4 text-sm text-primary">
+                    <p class="rounded-xl bg-primary/10 p-4 text-sm text-primary-hover">
                         {{ copy.bookNote }}
                     </p>
                     <div class="rounded-2xl bg-primary px-6 py-10 text-center text-primary-text-inverted">

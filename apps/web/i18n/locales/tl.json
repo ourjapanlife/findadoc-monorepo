@@ -75,11 +75,13 @@
   "common": {
     "menu": "Menu",
     "siteName": "Find a Doc, Japan",
+    "skipToContent": "Lumaktaw sa pangunahing nilalaman",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
     "loading": "Naglo-load",
     "close": "Isara",
-    "cancel": "Kanselahin"
+    "cancel": "Kanselahin",
+    "opensInNewTab": "(magbubukas sa bagong tab)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -361,7 +363,6 @@
   "login": {
     "checkingauth": "Sinusuri ang Authentication...",
     "redirectingtoauth0": "Iri-redirect ka sa Auth0 para sa authentication",
-    "unauthorizedline1": "Walang sapat na permiso upang ma-access ang pahinang ito. Iri-redirect ka sa loob ng 10 segundo...",
     "unauthorizedline2": "Kung nais mong maging isang tagapamagitan o may mga katanungan, mangyaring makipag-ugnayan sa amin.",
     "unauthorizedline3": "dito"
   },
@@ -1008,6 +1009,7 @@
     "loading": "Ikinakarga ang direktoryo…",
     "loadError": "Hindi ma-load ang direktoryo. Suriin ang koneksyon at subukan ulit.",
     "retry": "Subukan ulit",
+    "offline": "Offline ka. Maglo-load ang mga resulta kapag nakakonekta ka ulit.",
     "backToResults": "Bumalik sa mga resulta",
     "website": "Websayt",
     "openInMaps": "Buksan sa Google Maps",
@@ -1034,6 +1036,7 @@
     "nearMeChooseArea": "Pumili ng lugar",
     "distanceAway": "{distance} ang layo",
     "youAreHere": "Nandito ka",
+    "mapCluster": "Mga klinika sa lugar na ito: {n}",
     "payment": "Bayad",
     "clinicLanguagesCaveat": "Ito ang mga wikang sinasabi ng klinika na kaya nilang suportahan. Maaaring hindi lahat ng doktor ay nagsasalita nito, kaya magtanong kapag kinontak mo ang klinika.",
     "onlineNotOnMap": "Nasa mapa ang lahat ng resulta | 1 online-only na resulta ang wala sa mapa | {n} online-only na resulta ang wala sa mapa",

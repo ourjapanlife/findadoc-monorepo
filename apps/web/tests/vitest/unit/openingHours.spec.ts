@@ -48,11 +48,13 @@ describe('openingHoursRows', () => {
             day: OpeningDay.Monday,
             label: 'openingHours.days.monday',
             times: '09:00–12:30, 15:00–18:00',
+            ranges: ['09:00–12:30', '15:00–18:00'],
             closed: false
         })
         expect(rows.at(-1)).toMatchObject({
             label: 'openingHours.days.publicHoliday',
             times: 'openingHours.closed',
+            ranges: [],
             closed: true
         })
     })

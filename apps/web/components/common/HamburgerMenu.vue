@@ -115,7 +115,7 @@
 
                         <!-- Account -->
                         <div class="border-t border-accent-bg px-2 py-3">
-                            <template v-if="authStore.isLoggedIn">
+                            <template v-if="hasMounted && authStore.isLoggedIn">
                                 <div class="flex items-center gap-2 px-3 py-2 text-primary-text">
                                     <img
                                         v-if="authStore.userProfileImage"
@@ -158,7 +158,7 @@
                                 </button>
                             </template>
                             <NuxtLink
-                                v-else-if="!authStore.isLoadingAuth"
+                                v-else-if="hasMounted && !authStore.isLoadingAuth"
                                 :to="loginRoute"
                                 :class="menuLinkClass('/login')"
                                 @click="closeMenu"
@@ -204,7 +204,7 @@
                                 :to="GITHUB_ORGANIZATION_URL"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="GitHub"
+                                :aria-label="`GitHub ${t('common.opensInNewTab')}`"
                                 class="inline-flex min-h-11 min-w-11 items-center justify-center
                                        text-primary-text-muted transition-colors hover:text-primary"
                             >
@@ -235,6 +235,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useAppToast } from '~/composables/useAppToast'
+import { useHasMounted } from '~/composables/useHasMounted'
 import { useScrollLock } from '~/composables/useScrollLock'
 import { useFocusTrap } from '~/composables/useFocusTrap'
 import SVGHamburgerMenuIcon from '~/assets/icons/hamburger-menu.svg'
@@ -259,6 +260,8 @@ const route = useRoute()
 const { linkTo } = useLocaleLink()
 
 const authStore = useAuthStore()
+// Auth state exists only in the browser; the prerendered HTML has neither the menu nor Login.
+const hasMounted = useHasMounted()
 const moderationScreenStore = useModerationScreenStore()
 const moderationSubmissionUnsavedStore = useModerationSubmissionUnsavedStore()
 const modalStore = useModalStore()
@@ -295,7 +298,7 @@ function menuLinkClass(path: string): string {
     const base = 'flex min-h-11 items-center rounded-lg px-3 font-medium transition-colors'
 
     return isActive(path)
-        ? `${base} bg-primary/10 text-primary`
+        ? `${base} bg-primary/10 text-primary-hover`
         : `${base} text-primary-text hover:bg-accent-bg/60`
 }
 

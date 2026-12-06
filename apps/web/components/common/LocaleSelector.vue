@@ -9,18 +9,22 @@
         >{{ t('hamburgerMenu.languageDropdownTitle') }}</label>
         <select
             :id="selectId"
-            v-model="selectedLocale"
+            :value="selectedLocale"
             class="h-10 appearance-none rounded-lg border bg-secondary-bg pr-8 pl-3
                    text-sm font-medium transition-colors"
             :class="onPrimary
                 ? 'border-transparent text-primary-text hover:bg-primary-bg'
                 : 'border-border-strong text-primary-text hover:border-primary'"
+            @keydown="onKeydown"
+            @change="onChange"
+            @blur="onBlur"
         >
             <option
                 v-for="localeOption in localeOptions"
                 :key="localeOption.code"
                 :data-testid="`locale-option-${localeOption.code}`"
                 :value="localeOption.code"
+                :lang="toI18nCode(localeOption.code)"
             >
                 {{ localeOption.simpleText }}
             </option>
@@ -50,6 +54,7 @@ import type { Locale as GqlLocale } from '@findadoc/graphql'
 import { useLocaleStore } from '~/stores/localeStore'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { siteLanguage } from '~/utils/analyticsEvents'
+import { isSelectBrowseKey } from '~/utils/selectKeyboard'
 
 const props = defineProps<{
     onPrimary?: boolean
@@ -78,8 +83,6 @@ function toI18nCode(code: string): string {
     return code.replace('_', '-')
 }
 
-// The URL is the locale. setLocale navigates to the prefixed path and writes
-// i18n_redirected, so a later visit to `/` still lands on the chosen language.
 const selectedLocale = ref(toGqlCode(locale.value))
 localeStore.setLocale(selectedLocale.value as GqlLocale)
 
@@ -90,7 +93,11 @@ watch(locale, value => {
     }
 })
 
-watch(selectedLocale, newLocale => {
+/**
+ * The URL is the locale. setLocale navigates to the prefixed path and writes i18n_redirected,
+ * so a later visit to `/` still lands on the chosen language.
+ */
+function applyLocale(newLocale: string) {
     const i18nCode = toI18nCode(newLocale)
     if (i18nCode === locale.value) {
         return
@@ -99,5 +106,51 @@ watch(selectedLocale, newLocale => {
     void setLocale(i18nCode as Locale)
     const to = siteLanguage(newLocale)
     if (to) track('Language switched', { to })
-})
+}
+
+// On Windows and Linux an arrow key on a closed select changes its value at once. Switching the
+// page language then would move a keyboard user who is only reading the options (WCAG 3.2.2), so a
+// keyboard change waits for Enter, and leaving the select puts the current language back.
+let browsingWithKeys = false
+const keyboardChoicePending = ref(false)
+
+function onKeydown(event: KeyboardEvent) {
+    if (event.key === 'Enter') {
+        if (keyboardChoicePending.value) {
+            event.preventDefault()
+            keyboardChoicePending.value = false
+            applyLocale(selectedLocale.value)
+        }
+        return
+    }
+    if (isSelectBrowseKey(event)) {
+        // The change from this key, if any, fires before the timer runs.
+        browsingWithKeys = true
+        setTimeout(() => {
+            browsingWithKeys = false
+        }, 0)
+    }
+}
+
+function onChange(event: Event) {
+    if (!(event.target instanceof HTMLSelectElement)) {
+        return
+    }
+    const value = event.target.value
+    selectedLocale.value = value
+    if (browsingWithKeys) {
+        keyboardChoicePending.value = true
+        return
+    }
+    keyboardChoicePending.value = false
+    applyLocale(value)
+}
+
+function onBlur() {
+    if (!keyboardChoicePending.value) {
+        return
+    }
+    keyboardChoicePending.value = false
+    selectedLocale.value = toGqlCode(String(locale.value))
+}
 </script>

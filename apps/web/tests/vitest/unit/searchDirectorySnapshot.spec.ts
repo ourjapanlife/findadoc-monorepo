@@ -19,6 +19,7 @@ const {
     SEARCH_DIRECTORY_SNAPSHOT_PATH,
     SEARCH_DIRECTORY_SNAPSHOT_VERSION,
     parseSearchDirectorySnapshot,
+    searchDirectorySnapshotPending,
     seedSearchDirectoryFromSnapshot
 } = await import('~/utils/searchDirectorySnapshot')
 const { writeSearchDirectorySnapshot } = await import('~/utils/nuxt/searchDirectorySnapshot')
@@ -112,6 +113,33 @@ describe('seedSearchDirectoryFromSnapshot (#242)', () => {
 
         expect(fetchSnapshot).toHaveBeenCalledTimes(1)
     })
+
+    it('tries again after a download that did not finish, such as offline', async () => {
+        const queryClient = createAppQueryClient()
+        const fetchSnapshot = vi.fn()
+            .mockResolvedValueOnce(undefined)
+            .mockResolvedValueOnce(snapshot)
+
+        await seedSearchDirectoryFromSnapshot(queryClient, fetchSnapshot)
+        expect(queryClient.getQueryData(queryKeys.searchDirectory())).toBeUndefined()
+
+        await seedSearchDirectoryFromSnapshot(queryClient, fetchSnapshot)
+        expect(fetchSnapshot).toHaveBeenCalledTimes(2)
+        expect(queryClient.getQueryData(queryKeys.searchDirectory())).toEqual(snapshot.directory)
+    })
+
+    it('says it is downloading until the snapshot settles', async () => {
+        const queryClient = createAppQueryClient()
+        let finish: (value: null) => void = () => undefined
+        const download = seedSearchDirectoryFromSnapshot(queryClient, () => new Promise(resolve => {
+            finish = resolve
+        }))
+
+        expect(searchDirectorySnapshotPending(queryClient).value).toBe(true)
+        finish(null)
+        await download
+        expect(searchDirectorySnapshotPending(queryClient).value).toBe(false)
+    })
 })
 
 describe('the search page with a snapshot (#242)', () => {
@@ -164,6 +192,45 @@ describe('the search page with a snapshot (#242)', () => {
         await vi.waitFor(() => expect(directory.totalResults.value).toBe(1))
         await vi.waitFor(() => expect(graphQLClientRequestWithRetry).toHaveBeenCalled())
         expect(directory.hasLoadError.value).toBe(false)
+    })
+
+    it('keeps loading, not failing, while the snapshot still downloads after the API gave up', async () => {
+        let deliver: (response: Response) => void = () => undefined
+        vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(resolve => {
+            deliver = resolve
+        })))
+        graphQLClientRequestWithRetry.mockResolvedValue({
+            data: {},
+            errors: [{ message: 'timed out', code: 'BAD_REQUEST' }],
+            hasErrors: true
+        })
+
+        const directory = mount()
+        await vi.waitFor(() => expect(graphQLClientRequestWithRetry).toHaveBeenCalled())
+        await new Promise(resolve => setTimeout(resolve, 20))
+
+        expect(directory.hasLoadError.value).toBe(false)
+        expect(directory.isLoading.value).toBe(true)
+
+        deliver(new Response(JSON.stringify(snapshotFile), { status: 200 }))
+        await vi.waitFor(() => expect(directory.totalResults.value).toBe(1))
+        expect(directory.hasLoadError.value).toBe(false)
+    })
+
+    it('says it is offline instead of loading for ever', async () => {
+        const { onlineManager } = await import('@tanstack/vue-query')
+        onlineManager.setOnline(false)
+        vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new TypeError('Failed to fetch'))))
+
+        try {
+            const directory = mount()
+            await vi.waitFor(() => expect(directory.isOffline.value).toBe(true))
+            expect(directory.isLoading.value).toBe(false)
+            expect(directory.hasLoadError.value).toBe(false)
+            expect(graphQLClientRequestWithRetry).not.toHaveBeenCalled()
+        } finally {
+            onlineManager.setOnline(true)
+        }
     })
 
     it('falls back to the API alone when there is no snapshot', async () => {

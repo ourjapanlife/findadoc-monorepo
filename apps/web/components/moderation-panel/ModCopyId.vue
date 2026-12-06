@@ -22,7 +22,7 @@
             class="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-bold transition-colors"
             :class="copied
                 ? 'bg-success/15 text-success'
-                : 'bg-primary/10 text-primary group-hover:bg-primary/20'"
+                : 'bg-primary/10 text-primary-hover group-hover:bg-primary/20'"
         >
             <SVGCheckMark
                 v-if="copied"

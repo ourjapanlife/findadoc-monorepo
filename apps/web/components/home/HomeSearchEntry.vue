@@ -119,7 +119,7 @@
         >
             <summary
                 class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3
-                    text-sm font-semibold text-primary hover:bg-primary/5 focus-visible:outline-2
+                    text-sm font-semibold text-primary hover:bg-primary/5 hover:text-primary-hover focus-visible:outline-2
                     focus-visible:outline-primary [&::-webkit-details-marker]:hidden"
             >
                 {{ t('home.moreOptions') }}

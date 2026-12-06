@@ -93,6 +93,11 @@ export function directoryCounts(
     }
 }
 
+/** A directory count with the reader's digit grouping ("1,627" in English, "1.627" in German). */
+export function formatDirectoryCount(value: number, localeCode: string): string {
+    return new Intl.NumberFormat(localeCode).format(value)
+}
+
 /** Prefectures with facilities in this build's directory, or the fallback list. */
 export function directoryPrefectures(generated: DirectoryStats | null | undefined): readonly PrefectureEntry[] {
     return generated && generated.prefectures.length > 0 ? generated.prefectures : ALL_PREFECTURES

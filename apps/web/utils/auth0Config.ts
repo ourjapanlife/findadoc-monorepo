@@ -25,11 +25,40 @@ export function auth0CacheLocation(origin: string): 'memory' | 'localstorage' {
 const LOGIN_PATH = '/login'
 export const AUTH_RETURN_TO_QUERY = 'returnTo'
 
-export function getAuth0AuthorizationParams(redirectUri?: string) {
+/**
+ * Site locale to the Universal Login language Auth0 names it by. Auth0 has no Nepali, so
+ * ne-NP is left out and Auth0 shows its default. Each language must also be enabled in the
+ * tenant settings, or Auth0 ignores it.
+ */
+const AUTH0_UI_LOCALES: Readonly<Record<string, string>> = {
+    'en-US': 'en',
+    'ja-JP': 'ja',
+    'zh-CN': 'zh-CN',
+    'ko-KR': 'ko',
+    'vi-VN': 'vi',
+    'tl-PH': 'tl',
+    'id-ID': 'id',
+    'pt-BR': 'pt-BR',
+    'fr-FR': 'fr',
+    'ru-RU': 'ru',
+    'de-DE': 'de',
+    'it-IT': 'it'
+}
+
+/** The Auth0 `ui_locales` value for a site locale, or undefined when Auth0 has no such language. */
+export function auth0UiLocale(localeCode: string): string | undefined {
+    return AUTH0_UI_LOCALES[localeCode]
+}
+
+/** Authorization params for Auth0. With `localeCode`, the login page opens in that language. */
+export function getAuth0AuthorizationParams(redirectUri?: string, localeCode?: string) {
+    const uiLocale = localeCode === undefined ? undefined : auth0UiLocale(localeCode)
     return {
         audience: AUTH0_API_AUDIENCE,
         // eslint-disable-next-line camelcase
-        redirect_uri: redirectUri ?? (import.meta.client ? window.location.origin : '')
+        redirect_uri: redirectUri ?? (import.meta.client ? window.location.origin : ''),
+        // eslint-disable-next-line camelcase
+        ...(uiLocale === undefined ? {} : { ui_locales: uiLocale })
     }
 }
 

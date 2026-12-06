@@ -75,11 +75,13 @@
   "common": {
     "menu": "Menu",
     "siteName": "Find a Doc, Japan",
+    "skipToContent": "Aller au contenu principal",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
     "loading": "Chargement",
     "close": "Fermer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "opensInNewTab": "(s’ouvre dans un nouvel onglet)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -477,7 +479,6 @@
   "login": {
     "checkingauth": "Vérification de l’authentification…",
     "redirectingtoauth0": "Redirection vers Auth0 pour l’authentification",
-    "unauthorizedline1": "Vous n’avez pas les droits nécessaires pour cette page. Redirection dans 10 secondes…",
     "unauthorizedline2": "Pour devenir modérateur ou pour toute question, contactez-nous ",
     "unauthorizedline3": "ici"
   },
@@ -1008,6 +1009,7 @@
     "loading": "Chargement de l’annuaire…",
     "loadError": "Impossible de charger l’annuaire. Vérifiez votre connexion et réessayez.",
     "retry": "Réessayer",
+    "offline": "Vous êtes hors ligne. Les résultats s’afficheront dès que vous serez reconnecté.",
     "backToResults": "Retour aux résultats",
     "website": "Site web",
     "openInMaps": "Ouvrir dans Google Maps",
@@ -1034,6 +1036,7 @@
     "nearMeChooseArea": "Choisir une zone",
     "distanceAway": "à {distance}",
     "youAreHere": "Vous êtes ici",
+    "mapCluster": "Cliniques dans cette zone : {n}",
     "payment": "Paiement",
     "clinicLanguagesCaveat": "La clinique indique pouvoir vous accueillir dans ces langues. Tous les médecins ne les parlent pas forcément : demandez-le en contactant la clinique.",
     "onlineNotOnMap": "Tous les résultats sont sur la carte | 1 résultat uniquement en ligne n’est pas sur la carte | {n} résultats uniquement en ligne ne sont pas sur la carte",

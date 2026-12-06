@@ -2,7 +2,9 @@ import { describe, it } from 'vitest'
 import { expect } from 'chai'
 import {
     AUTH0_API_AUDIENCE,
+    auth0UiLocale,
     buildLoginRoute,
+    getAuth0AuthorizationParams,
     getAuth0ClientOptions,
     isAuth0ConsentRequiredError,
     resolveAuthReturnPath,
@@ -75,5 +77,26 @@ describe('isAuth0ConsentRequiredError', () => {
     it('returns false for unrelated errors', () => {
         expect(isAuth0ConsentRequiredError({ error: 'login_required' })).to.be.false
         expect(isAuth0ConsentRequiredError(null)).to.be.false
+    })
+})
+
+describe('Auth0 login language', () => {
+    it('opens the login page in the language of the page the visitor came from', () => {
+        expect(getAuth0AuthorizationParams('https://www.findadoc.jp', 'ja-JP')).to.deep.equal({
+            audience: AUTH0_API_AUDIENCE,
+            // eslint-disable-next-line camelcase -- Auth0 parameter name
+            redirect_uri: 'https://www.findadoc.jp',
+            // eslint-disable-next-line camelcase -- Auth0 parameter name
+            ui_locales: 'ja'
+        })
+        expect(auth0UiLocale('zh-CN')).to.equal('zh-CN')
+        expect(auth0UiLocale('pt-BR')).to.equal('pt-BR')
+        expect(auth0UiLocale('en-US')).to.equal('en')
+    })
+
+    it('leaves ui_locales out when Auth0 has no such language or no locale is given', () => {
+        expect(auth0UiLocale('ne-NP')).to.equal(undefined)
+        expect(getAuth0AuthorizationParams('https://www.findadoc.jp', 'ne-NP')).to.not.have.property('ui_locales')
+        expect(getAuth0AuthorizationParams('https://www.findadoc.jp')).to.not.have.property('ui_locales')
     })
 })
