@@ -273,13 +273,24 @@ describe('graphQLClientRequestWithRetry: which query failures are retried', () =
         expect(counter.calls).toBe(1)
     })
 
-    it.each([400, 401, 403, 404, 429, 500])('does not retry HTTP %i', async status => {
+    it.each([400, 401, 403, 404, 500])('does not retry HTTP %i', async status => {
         const { counter, request } = countingFailure(clientError(status))
 
         const result = await graphQLClientRequestWithRetry(request, QUERY, {}, retryOnce)
 
         expect(counter.calls).toBe(1)
         expect(result.errors?.[0]?.code).toBe('NETWORK')
+    })
+
+    it('reads an HTTP 429 with no GraphQL body as the rate limit, and does not retry it', async () => {
+        const { counter, request } = countingFailure(clientError(429))
+
+        const query = await graphQLClientRequestWithRetry(request, QUERY, {}, retryOnce)
+        const mutation = await graphQLClientRequestWithRetry(request, MUTATION, {}, retryOnce)
+
+        expect(counter.calls).toBe(2)
+        expect(query.errors?.[0]?.code).toBe('TOO_MANY_REQUESTS')
+        expect(mutation.errors?.[0]?.code).toBe('TOO_MANY_REQUESTS')
     })
 
     it.each([502, 503, 504])('retries HTTP %i', async status => {

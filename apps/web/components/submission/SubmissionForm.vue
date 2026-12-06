@@ -14,6 +14,7 @@
         </p>
 
         <form
+            ref="formElement"
             novalidate
             data-testid="submit-form"
             :data-hydrated="formReady || undefined"
@@ -44,7 +45,7 @@
                             type="url"
                             class="field"
                             autocomplete="off"
-                            :placeholder="t('submitPage.location')"
+                            :placeholder="MAPS_LINK_PLACEHOLDER"
                             :aria-invalid="hasVisibleError('googleMapsUrl') ? 'true' : undefined"
                             :aria-describedby="hasVisibleError('googleMapsUrl') ? 'submit-googlemaps-error' : undefined"
                             @blur="initialValidationCheck(location, 'googleMaps')"
@@ -52,6 +53,7 @@
                         <p
                             v-if="hasVisibleError('googleMapsUrl')"
                             id="submit-googlemaps-error"
+                            role="alert"
                             class="field-error"
                         >
                             {{ t('submitPage.googleMapsValidation') }}
@@ -92,6 +94,7 @@
                                 <p
                                     v-if="hasVisibleError('lastName')"
                                     id="submit-lastname-error"
+                                    role="alert"
                                     class="field-error"
                                 >
                                     {{ t('submitPage.lastNameValidation') }}
@@ -117,6 +120,7 @@
                                 <p
                                     v-if="hasVisibleError('firstName')"
                                     id="submit-firstname-error"
+                                    role="alert"
                                     class="field-error"
                                 >
                                     {{ t('submitPage.firstNameValidation') }}
@@ -182,7 +186,7 @@
                                 :key="languageOption.code"
                                 :value="languageOption.code"
                             >
-                                {{ languageOption.displayText }}
+                                {{ languageOption.label }}
                             </option>
                         </select>
                         <p
@@ -359,7 +363,8 @@ import { useAppToast } from '~/composables/useAppToast'
 import * as validations from '~/utils/formValidations'
 import { useSubmissionStore } from '~/stores/submissionStore'
 import { Locale, type MutationCreateSubmissionArgs } from '@findadoc/graphql'
-import { spokenLanguageSortKey, useLocaleStore } from '~/stores/localeStore'
+import { useLocaleStore } from '~/stores/localeStore'
+import { spokenLanguageLabel } from '~/utils/languageName'
 import { handleServerErrorMessaging } from '~/composables/handleServerErrorMessaging'
 import { isJapaneseLocale } from '~/utils/activeLocale'
 import { fetchFacilityMatchingMapsUrl, type ExistingFacilityMatch } from '~/utils/existingFacility'
@@ -384,14 +389,18 @@ const otherNotes = ref('')
 const isSubmitting = ref(false)
 const formReady = ref(false)
 
+/** A Maps share link, so the field does not read as a street address. Not translated: it is a URL. */
+const MAPS_LINK_PLACEHOLDER = 'https://maps.app.goo.gl/…'
+const formElement = ref<HTMLFormElement | null>(null)
+
 const japaneseLabel = computed(() => languageLabel(Locale.JaJp))
-const languagesAvailableToAdd = computed(() =>
-    localeStore.localeDisplayOptions
-        .filter(locale =>
-            locale.code !== Locale.JaJp && !extraLanguages.value.includes(locale.code as Locale))
-        .sort((left, right) => spokenLanguageSortKey(left).localeCompare(
-            spokenLanguageSortKey(right), 'en', { sensitivity: 'base' }
-        )))
+const languagesAvailableToAdd = computed(() => {
+    const collator = new Intl.Collator(String(locale.value), { sensitivity: 'base' })
+    return localeStore.localeDisplayOptions
+        .filter(option => option.code !== Locale.JaJp && !extraLanguages.value.includes(option.code as Locale))
+        .map(option => ({ code: option.code, label: languageLabel(option.code) }))
+        .sort((left, right) => collator.compare(left.label, right.label))
+})
 const mapsLinkIsValid = computed(() =>
     !selectedFacility.value && validations.validateGoogleMapsUrlInput(location.value))
 const submittedFacilityLabel = computed(() => {
@@ -418,12 +427,14 @@ const existingFacility = ref<ExistingFacilityMatch | null>(null)
 let existingFacilityRequest = 0
 /** True while a Maps link waits for its existing-clinic check, so a listed clinic cannot be submitted as new. */
 const existingFacilityPending = ref(false)
-const submittedName = computed(() => [firstName.value, lastName.value].map(part => part.trim()).filter(Boolean).join(' '))
+const submittedName = computed(() =>
+    validations.submittedProfessionalName(firstName.value, lastName.value, isJapaneseLocale(locale.value)))
 const submittedLanguageLabels = computed(() =>
     [Locale.JaJp, ...extraLanguages.value].map(code => languageLabel(code)).join(', '))
 
+/** The language's name in the page's language, not the English table in the locale store. */
 function languageLabel(code: string): string {
-    return localeStore.localeDisplayOptions.find(locale => locale.code === code)?.displayText ?? code
+    return spokenLanguageLabel(code, String(locale.value))
 }
 
 function addLanguage() {
@@ -506,6 +517,7 @@ async function submitNewSubmission() {
     const isValid = validateFields()
     if (!isValid) {
         track('Submit rejected', { reason: 'validation' })
+        await focusFirstInvalidField()
         return
     }
 
@@ -517,7 +529,7 @@ async function submitNewSubmission() {
         = { input: {
             ...(mapsUrl ? { googleMapsUrl: mapsUrl } : {}),
             ...(facility ? { facilityId: facility.id } : {}),
-            healthcareProfessionalName: `${firstName.value} ${lastName.value}`,
+            healthcareProfessionalName: submittedName.value,
             spokenLanguages: spokenLanguages,
             notes: otherNotes.value
         } }
@@ -538,6 +550,12 @@ async function submitNewSubmission() {
     } finally {
         isSubmitting.value = false
     }
+}
+
+/** After a refused submit, move focus to the first field that needs fixing, so its error is read out. */
+async function focusFirstInvalidField() {
+    await nextTick()
+    formElement.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
 }
 
 function resetForm() {
@@ -670,39 +688,12 @@ function scheduleMapsPlace(value: string) {
 async function loadMapsPlace(url: string, parsed: validations.MapsPlacePreview, request: number) {
     const lookupKey = placeLookupKey(url)
     try {
-        let place = parsed
-        let lookupUrl = url
-        if (validations.isResolvableShortMapsUrl(url)) {
-            try {
-                const preview = await $fetch<{
-                    name: string | null
-                    latitude: number | null
-                    longitude: number | null
-                    placeId: string | null
-                    resolvedUrl: string
-                }>('/api/maps-preview', { query: { url } })
-                if (request !== mapsPlaceRequest) return
-                place = {
-                    name: preview.name,
-                    latitude: preview.latitude,
-                    longitude: preview.longitude,
-                    placeId: preview.placeId,
-                    address: null,
-                    category: null
-                }
-                lookupUrl = preview.resolvedUrl || url
-                mapsPlace.value = place
-            } catch (error) {
-                if (request !== mapsPlaceRequest) return
-                console.error('Opening a Maps share link failed', error)
-                lookupUrl = url
-            }
-        }
-
+        const place = parsed
         if (mapsPlaceLookups >= PLACE_LOOKUP_LIMIT) return
         mapsPlaceLookups += 1
+        // The site is static, so a short share link is opened by the API's mapsPlacePreview, not here.
         const details = await fetchMapsPlaceDetails(
-            lookupUrl,
+            url,
             isJapaneseLocale(locale.value) ? 'ja' : 'en'
         )
         if (request !== mapsPlaceRequest) return

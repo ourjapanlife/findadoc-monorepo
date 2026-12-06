@@ -31,7 +31,10 @@ const sakuraClinic = {
     id: '00000000-0000-4000-8000-000000000001',
     nameEn: 'Sakura Clinic',
     nameJa: 'さくらクリニック',
-    contact: { googleMapsUrl: '', address: { prefectureEn: 'Tokyo', cityEn: 'Minato' } },
+    contact: {
+        googleMapsUrl: '',
+        address: { prefectureEn: 'Tokyo', cityEn: 'Minato', prefectureJa: '東京都', cityJa: '港区' }
+    },
     mapLatitude: 35.66,
     mapLongitude: 139.73,
     googlePlaceId: 'ChIJFakeSakura',
@@ -44,6 +47,8 @@ const sakuraMatch: ExistingFacilityMatch = {
     nameJa: 'さくらクリニック',
     prefectureEn: 'Tokyo',
     cityEn: 'Minato',
+    prefectureJa: '東京都',
+    cityJa: '港区',
     googleMapsUrl: '',
     mapLatitude: 35.66,
     mapLongitude: 139.73,
@@ -159,5 +164,45 @@ describe('SubmissionFacilityPicker', () => {
         await wrapper.get('[data-testid="submit-facility-clear"]').trigger('click')
 
         expect(wrapper.emitted('update:selected')?.[0]).toEqual([null])
+    })
+
+    it('names the place in romaji on an English page and in kanji on a Japanese one', async () => {
+        const english = mountPicker()
+        await typeSearch(english, 'Sakura')
+        expect(english.get(`[data-testid="submit-facility-option-${sakuraClinic.id}"]`).text()).toContain('Minato, Tokyo')
+
+        i18n.global.locale.value = 'ja-JP'
+        try {
+            const japanese = mountPicker()
+            await typeSearch(japanese, 'さくら')
+            const option = japanese.get(`[data-testid="submit-facility-option-${sakuraClinic.id}"]`).text()
+            expect(option).toContain('東京都港区')
+            expect(option).not.toContain('Minato')
+        } finally {
+            i18n.global.locale.value = 'en-US'
+        }
+    })
+
+    it('moves focus to the Change button after a pick, and back to the search after Change', async () => {
+        const wrapper = mount(SubmissionFacilityPicker, {
+            props: {
+                selected: null,
+                'onUpdate:selected': (value: ExistingFacilityMatch | null) => wrapper.setProps({ selected: value })
+            },
+            global: { plugins: [i18n] },
+            attachTo: document.body
+        })
+        try {
+            await typeSearch(wrapper, 'Sakura')
+            await wrapper.get(`[data-testid="submit-facility-option-${sakuraClinic.id}"]`).trigger('click')
+            await vi.runAllTimersAsync()
+            expect(document.activeElement).toBe(wrapper.get('[data-testid="submit-facility-clear"]').element)
+
+            await wrapper.get('[data-testid="submit-facility-clear"]').trigger('click')
+            await vi.runAllTimersAsync()
+            expect(document.activeElement).toBe(wrapper.get('[data-testid="submit-input-facility"]').element)
+        } finally {
+            wrapper.unmount()
+        }
     })
 })

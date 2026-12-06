@@ -9,16 +9,40 @@
         <p
             v-if="loading"
             class="text-primary-text-muted"
+            role="status"
+            data-testid="patient-booking-loading"
         >
             {{ t('clinicDashboard.loading') }}
         </p>
+        <div
+            v-else-if="booking === null && (unavailable || rateLimited)"
+            class="flex flex-col items-start gap-3"
+        >
+            <p
+                class="field-error"
+                role="alert"
+                data-testid="patient-booking-unavailable"
+            >
+                {{ rateLimited
+                    ? t('patientBooking.tooManyRequests')
+                    : t('patientBooking.unavailable', { site: t('common.siteName') }) }}
+            </p>
+            <button
+                type="button"
+                class="btn btn-secondary"
+                data-testid="patient-booking-retry"
+                @click="retry"
+            >
+                {{ t('patientBooking.retry') }}
+            </button>
+        </div>
         <p
             v-else-if="booking === null"
             class="field-error"
             role="alert"
             data-testid="patient-booking-not-found"
         >
-            {{ rateLimited ? t('patientBooking.tooManyRequests') : t('patientBooking.notFound') }}
+            {{ t('patientBooking.notFound') }}
         </p>
         <template v-else>
             <dl class="grid gap-3 rounded-lg border border-accent-bg bg-secondary-bg p-4 sm:grid-cols-2">
@@ -172,8 +196,10 @@ const reason = ref('')
 const confirmingCancel = ref(false)
 const cancelling = ref(false)
 const cancelError = ref(false)
-// The API refused the last call because this address made too many (#160).
+// The API refused the last call because this address made too many.
 const rateLimited = ref(false)
+// The API could not be reached or failed on its side, so the booking may well exist.
+const unavailable = ref(false)
 const clinicBranding = useClinicBranding()
 let token = ''
 
@@ -199,8 +225,21 @@ function showBranding(view: PatientBookingView | null): void {
 async function loadBooking(): Promise<void> {
     const loaded = token === '' ? null : await fetchPatientBooking(token)
     rateLimited.value = loaded === 'rateLimited'
+    unavailable.value = loaded === 'unavailable'
+    // Only the API's answer that no booking has this token is "not found". A booking already
+    // on screen stays there when a reload after a cancel fails to get through.
+    if (isBookingRefusal(loaded) && booking.value !== null && (rateLimited.value || unavailable.value)) {
+        return
+    }
     booking.value = isBookingRefusal(loaded) ? null : loaded
     showBranding(booking.value)
+}
+
+/** Ask again with the token kept in memory. The address bar no longer holds it. */
+async function retry(): Promise<void> {
+    loading.value = true
+    await loadBooking()
+    loading.value = false
 }
 
 async function cancel(): Promise<void> {

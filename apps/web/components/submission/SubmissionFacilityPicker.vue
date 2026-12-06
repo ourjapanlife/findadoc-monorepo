@@ -26,6 +26,7 @@
                 >{{ facilityPlace(selected) }}</span>
             </div>
             <button
+                ref="changeButton"
                 type="button"
                 class="btn btn-secondary btn-sm"
                 data-testid="submit-facility-clear"
@@ -42,6 +43,7 @@
             >{{ t('submitPage.facilityName') }}</label>
             <input
                 id="submit-facility-search"
+                ref="searchInput"
                 v-model="searchText"
                 data-testid="submit-input-facility"
                 type="search"
@@ -117,9 +119,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isJapaneseLocale } from '~/utils/activeLocale'
+import { usesKanjiPlaceNames } from '~/utils/hubLabels'
 import { existingFacilityFromDirectory, type ExistingFacilityMatch } from '~/utils/existingFacility'
 import {
     DIRECTORY_FACILITY_SEARCH_MIN_LENGTH,
@@ -145,6 +148,8 @@ defineProps<{
 const selected = defineModel<ExistingFacilityMatch | null>('selected', { required: true })
 
 const { t, locale } = useI18n()
+const searchInput = ref<HTMLInputElement | null>(null)
+const changeButton = ref<HTMLButtonElement | null>(null)
 // Loaded on the first search, not on every visit to the form.
 const wantsDirectory = ref(false)
 const directory = useSearchDirectoryQuery({ enabled: wantsDirectory })
@@ -189,16 +194,25 @@ function facilityLabel(facility: ExistingFacilityMatch): string {
     return (japanese ? facility.nameJa : facility.nameEn) || facility.nameEn || facility.nameJa
 }
 
+/** 東京都港区 on Japanese and Chinese pages, "Minato, Tokyo" elsewhere or when a kanji name is missing. */
 function facilityPlace(facility: ExistingFacilityMatch): string {
+    if (usesKanjiPlaceNames(String(locale.value)) && facility.prefectureJa && facility.cityJa) {
+        return `${facility.prefectureJa}${facility.cityJa}`
+    }
     return [facility.cityEn, facility.prefectureEn].filter(Boolean).join(', ')
 }
 
-function choose(facility: ExistingFacilityMatch) {
+// Picking or clearing swaps the search for the chosen facility, so focus moves with it instead of dropping to the page.
+async function choose(facility: ExistingFacilityMatch) {
     selected.value = facility
     searchText.value = ''
+    await nextTick()
+    changeButton.value?.focus()
 }
 
-function clearSelection() {
+async function clearSelection() {
     selected.value = null
+    await nextTick()
+    searchInput.value?.focus()
 }
 </script>
