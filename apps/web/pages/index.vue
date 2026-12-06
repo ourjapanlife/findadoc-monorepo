@@ -54,7 +54,7 @@
                         :key="category.code"
                     >
                         <NuxtLink
-                            :to="linkTo(categoryLink(category.code))"
+                            :to="linkRoute(categoryLink(category.code))"
                             :data-testid="`home-category-${category.code}`"
                             class="flex h-full min-h-16 items-center rounded-xl border border-accent-bg bg-primary-bg
                                    px-4 py-3 font-semibold text-primary-text transition-colors
@@ -83,7 +83,7 @@
                         :key="prefecture.name"
                     >
                         <NuxtLink
-                            :to="linkTo(areaLink(prefecture))"
+                            :to="linkRoute(areaLink(prefecture))"
                             :data-testid="`home-prefecture-${prefecture.name}`"
                             class="chip h-11 px-4 transition-colors hover:border-primary hover:bg-primary/5"
                             @click="track('Browse clicked', { kind: 'prefecture' })"
@@ -93,7 +93,7 @@
                     </li>
                     <li>
                         <NuxtLink
-                            to="/search"
+                            :to="linkTo('/search')"
                             class="link inline-flex h-11 items-center px-2"
                             @click="track('Browse clicked', { kind: 'all' })"
                         >
@@ -179,7 +179,7 @@
                     {{ t('about.storyParagraph2') }}
                 </p>
                 <NuxtLink
-                    to="/about"
+                    :to="linkTo('/about')"
                     class="link w-fit"
                 >
                     {{ t('home.missionLink') }}
@@ -197,7 +197,7 @@
                     {{ t('home.contributeBody') }}
                 </p>
                 <NuxtLink
-                    to="/submit"
+                    :to="linkTo('/submit')"
                     data-testid="home-contribute-cta"
                     class="btn btn-on-primary mt-2 text-lg"
                 >
@@ -231,7 +231,7 @@ import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import generatedFacetPaths from '#generated-facet-paths'
 import directoryStats from '#directory-stats'
 
-const linkTo = useLocaleLink()
+const { linkTo, linkRoute } = useLocaleLink()
 
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()

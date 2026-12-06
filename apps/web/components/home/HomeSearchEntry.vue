@@ -170,6 +170,7 @@ import { navigateTo } from '#imports'
 import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
 import FilterSegments from '~/components/search/FilterSegments.vue'
 import { genderOptions, insuranceOptions, professionalTypeOptions } from '~/utils/searchMoreFilterLabels'
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { searchSubmittedProps } from '~/utils/analyticsEvents'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
@@ -192,6 +193,7 @@ import {
 
 // The template compares vue-i18n's locale, not localeStore: the store only updates when someone
 // uses the language picker, so a direct Japanese load would still read en-US. i18n says "ja-JP".
+const { linkRoute } = useLocaleLink()
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
@@ -290,6 +292,6 @@ function submitSearch(event: Event) {
         prefecture: Boolean(query.prefecture),
         moreOptions: Boolean(query.type || query.gender || query.insurance)
     }))
-    void navigateTo({ path: '/search', query })
+    void navigateTo(linkRoute({ path: '/search', query }))
 }
 </script>

@@ -172,7 +172,7 @@ import { useLocaleLink } from '~/composables/useLocaleLink'
 const { t } = useI18n()
 
 const { openSettings } = useConsent()
-const linkTo = useLocaleLink()
+const { linkTo } = useLocaleLink()
 
 const currentYear = new Date().getUTCFullYear()
 

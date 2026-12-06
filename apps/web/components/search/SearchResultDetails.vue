@@ -243,7 +243,7 @@
                     {{ t('search.noProfessionalsNote') }}
                 </p>
                 <NuxtLink
-                    to="/submit"
+                    :to="linkTo('/submit')"
                     data-testid="search-details-add-professional"
                     class="self-start font-medium text-primary hover:underline"
                 >
@@ -450,7 +450,7 @@ import {
     type ProfessionalType
 } from '~/utils/searchMoreFilters'
 
-const linkTo = useLocaleLink()
+const { linkTo } = useLocaleLink()
 
 const props = withDefaults(defineProps<{
     facility: FacilitySearchResult

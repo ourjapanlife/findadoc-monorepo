@@ -47,7 +47,7 @@ defineProps<{
 
 const { t } = useI18n()
 const { track } = useUmami()
-const linkTo = useLocaleLink()
+const { linkTo } = useLocaleLink()
 
 function onCrumb(to: string) {
     const level = breadcrumbLevel(to)

@@ -184,7 +184,7 @@ const { t } = useI18n()
 const toast = useAppToast()
 const router = useRouter()
 const route = useRoute()
-const linkTo = useLocaleLink()
+const { linkTo } = useLocaleLink()
 
 const authStore = useAuthStore()
 const moderationScreenStore = useModerationScreenStore()

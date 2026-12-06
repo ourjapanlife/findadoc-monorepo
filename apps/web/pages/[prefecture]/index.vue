@@ -172,7 +172,7 @@ function facetLink(facet: FacetChip): FacetChip {
 }
 
 const route = useRoute()
-const linkTo = useLocaleLink()
+const { linkTo } = useLocaleLink()
 const { t, locale } = useI18n()
 
 const prefectureSlug = slugifySegment(String(route.params.prefecture ?? ''))

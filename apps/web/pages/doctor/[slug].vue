@@ -4,7 +4,7 @@
         class="page-container flex flex-col gap-6 px-4 py-8"
     >
         <NuxtLink
-            to="/search"
+            :to="linkTo('/search')"
             class="btn btn-ghost btn-sm -ml-1 self-start"
             data-testid="doctor-back-to-search"
             @click="track('Back to search', { from: 'doctor' })"
@@ -33,6 +33,7 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
@@ -56,6 +57,7 @@ import { useLiveFacility } from '~/composables/useLiveFacility'
 import { withLiveFacility } from '~/utils/liveFacility'
 
 const route = useRoute()
+const { linkTo } = useLocaleLink()
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()

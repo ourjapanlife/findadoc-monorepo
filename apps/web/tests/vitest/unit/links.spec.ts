@@ -30,3 +30,17 @@ describe('links that open a new tab', () => {
         expect(missing).to.deep.equal([])
     })
 })
+
+describe('internal links', () => {
+    it('go through useLocaleLink, so a translated page links pages in its own language', () => {
+        // Moderation is English-only and private, so its links stay fixed. The 404 page is one shared,
+        // noindex file for every locale: a link chosen from the URL would not match its prerendered HTML.
+        const fixed = SOURCE_DIRS.flatMap(dir => vueFiles(join(webRoot, dir)))
+            .filter(file => !file.includes('moderation-panel'))
+            .flatMap(file => [...readFileSync(file, 'utf8').matchAll(/\sto="(\/[^"]*)"/g)]
+                .map(match => `${relative(webRoot, file)}: ${match[1]}`))
+            .filter(entry => !entry.startsWith('layouts/errorLayout.vue'))
+
+        expect(fixed).to.deep.equal([])
+    })
+})

@@ -132,7 +132,7 @@ import { professionalPath } from '~/utils/doctorPath'
 import { useUmami } from '~/composables/useUmamiTracking'
 import type { FacilitySearchResult } from '~/utils/searchDirectory'
 
-const linkTo = useLocaleLink()
+const { linkTo } = useLocaleLink()
 
 const props = defineProps<{
     result: FacilitySearchResult

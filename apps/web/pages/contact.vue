@@ -43,7 +43,7 @@
                     {{ t('contactPage.addressNote') }}
                 </p>
                 <NuxtLink
-                    to="/npo"
+                    :to="linkTo('/npo')"
                     class="link w-fit"
                 >
                     {{ t('npoPage.heading') }}
@@ -54,8 +54,11 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { useI18n } from 'vue-i18n'
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '~/utils/site'
+
+const { linkTo } = useLocaleLink()
 
 const { t } = useI18n()
 </script>
