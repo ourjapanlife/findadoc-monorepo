@@ -577,7 +577,12 @@
     "openOtherReport": "Segnalazione del {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Non ci sono richieste in attesa"
+    "emptyNew": "Nessun nuovo invio. La coda è vuota.",
+    "emptyForReview": "Nessun invio in attesa di verifica.",
+    "emptyApproved": "Ancora nessun invio approvato.",
+    "emptyRejected": "Nessun invio rifiutato.",
+    "emptyUserFeedback": "Nessun feedback utente aperto.",
+    "emptyQueues": "Nessun invio nelle code scelte."
   },
   "modHealthcareProfessionalSection": {
     "errorMessageHealthcareProfessionalId": "ID professionista sanitario non trovato",
@@ -900,7 +905,19 @@
     "sortBy": "Ordina per {column}",
     "dragColumn": "Trascina per spostare {column}",
     "page": "Pagina {page}",
-    "working": "Aggiornamento delle righe selezionate"
+    "working": "Aggiornamento delle righe selezionate",
+    "city": "Città",
+    "unverifiedCity": "Città non verificata",
+    "specialty": "Specialità",
+    "licenseReview": "Verifica abilitazione",
+    "licenseNeedsReview": "Da verificare",
+    "licenseConfirmed": "Confermato",
+    "retry": "Riprova",
+    "clearSearch": "Cancella ricerca",
+    "noResults": "Nessun risultato per '{q}'",
+    "loading": "Caricamento dell'elenco",
+    "emptyFacilities": "Nessuna struttura da mostrare.",
+    "emptyProfessionals": "Nessun professionista sanitario da mostrare."
   },
   "errorPage": {
     "title": "404 - Diagnosi: Pagina non trovata",

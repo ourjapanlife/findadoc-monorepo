@@ -10,6 +10,7 @@ import {
     Facility,
     HealthcareProfessional,
     Locale,
+    OrderDirection,
     RelationshipAction,
     Specialty,
     UpdateFacilityInput
@@ -233,6 +234,27 @@ describe('searchHealthcareProfessionals: name query', () => {
 
     test('needs every word to match', async () => {
         expect(await foundIds('Quillon Zzyzxwq')).toEqual([])
+    })
+
+    test('sorts by the romaji family name, then the given name', async () => {
+        const sortedIds = async (orderDirection: OrderDirection) => {
+            const result = await request(gqlApiUrl).post('').send({
+                query: searchHealthcareProfessionalsWithCount,
+                variables: {
+                    filters: {
+                        facilityIds: [facility.id],
+                        limit: 20,
+                        orderBy: [{ fieldToOrder: 'name', orderDirection }]
+                    }
+                }
+            } as gqlRequest)
+
+            expect(result.body.errors).toBeUndefined()
+            return (result.body.data.healthcareProfessionals as HealthcareProfessional[]).map(p => p.id)
+        }
+
+        expect(await sortedIds(OrderDirection.Asc)).toEqual([nearby.id, exact.id])
+        expect(await sortedIds(OrderDirection.Desc)).toEqual([exact.id, nearby.id])
     })
 })
 

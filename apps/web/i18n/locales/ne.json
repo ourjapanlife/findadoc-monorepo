@@ -722,7 +722,12 @@
     "openOtherReport": "{date} को रिपोर्ट"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "बाँकी रहेका कुनै विवरण छैनन्"
+    "emptyNew": "कुनै नयाँ पेशी छैन। लाइन खाली छ।",
+    "emptyForReview": "समीक्षाको पर्खाइमा कुनै पेशी छैन।",
+    "emptyApproved": "अहिलेसम्म कुनै स्वीकृत पेशी छैन।",
+    "emptyRejected": "कुनै अस्वीकृत पेशी छैन।",
+    "emptyUserFeedback": "कुनै खुला प्रयोगकर्ता प्रतिक्रिया छैन।",
+    "emptyQueues": "छानिएका लाइनहरूमा कुनै पेशी छैन।"
   },
   "modHealthcareProfessionalSection": {
     "errorMessageHealthcareProfessionalId": "स्वास्थ्यकर्मीको ID भेटिएन",
@@ -974,7 +979,19 @@
     "sortBy": "{column} अनुसार क्रम मिलाउनुहोस्",
     "dragColumn": "{column} सार्न तान्नुहोस्",
     "page": "पेज {page}",
-    "working": "छानिएका पङ्क्तिहरू अद्यावधिक हुँदैछन्"
+    "working": "छानिएका पङ्क्तिहरू अद्यावधिक हुँदैछन्",
+    "city": "शहर",
+    "unverifiedCity": "शहर प्रमाणित छैन",
+    "specialty": "विशेषज्ञता",
+    "licenseReview": "इजाजतपत्र समीक्षा",
+    "licenseNeedsReview": "समीक्षा चाहिन्छ",
+    "licenseConfirmed": "पुष्टि भयो",
+    "retry": "फेरि प्रयास गर्नुहोस्",
+    "clearSearch": "खोज हटाउनुहोस्",
+    "noResults": "'{q}' का लागि कुनै नतिजा छैन",
+    "loading": "सूची लोड हुँदैछ",
+    "emptyFacilities": "देखाउन कुनै सुविधा छैन।",
+    "emptyProfessionals": "देखाउन कुनै स्वास्थ्यकर्मी छैनन्।"
   },
   "settingsPage": {
     "heading": "सेटिङ",

@@ -452,7 +452,12 @@
     "openOtherReport": "{date}の報告"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "確認待ちの投稿はありません"
+    "emptyNew": "新しい投稿はありません。キューは空です。",
+    "emptyForReview": "確認待ちの投稿はありません。",
+    "emptyApproved": "承認済みの投稿はまだありません。",
+    "emptyRejected": "却下された投稿はありません。",
+    "emptyUserFeedback": "未対応のユーザーフィードバックはありません。",
+    "emptyQueues": "選んだキューに投稿はありません。"
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "医療従事者の詳細",
@@ -906,7 +911,19 @@
     "sortBy": "{column}で並べ替え",
     "dragColumn": "{column}をドラッグして列を移動",
     "page": "{page}ページ",
-    "working": "選択した行を更新しています"
+    "working": "選択した行を更新しています",
+    "city": "市区町村",
+    "unverifiedCity": "市区町村未確認",
+    "specialty": "診療科",
+    "licenseReview": "免許の確認",
+    "licenseNeedsReview": "要確認",
+    "licenseConfirmed": "確認済み",
+    "retry": "再試行",
+    "clearSearch": "検索をクリア",
+    "noResults": "「{q}」の結果はありません",
+    "loading": "一覧を読み込んでいます",
+    "emptyFacilities": "表示する施設はありません。",
+    "emptyProfessionals": "表示する医療従事者はいません。"
   },
   "errorPage": {
     "title": "404 - 診断：ページが見つかりません",

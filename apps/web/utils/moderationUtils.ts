@@ -69,8 +69,8 @@ export function clearModerationNavigationBlockers() {
 }
 
 /**
- * Leave an edit/create form and return to the my-page dashboard.
- * Sets screen + list tab first, clears unsaved blockers, then updates the URL.
+ * Leave an edit/create form and return to the my-page dashboard, on the page, search, and sort
+ * the list had. Sets screen + list tab first, clears unsaved blockers, then updates the URL.
  */
 export async function leaveToModerationDashboard(
     router: Router,
@@ -88,9 +88,12 @@ export async function leaveToModerationDashboard(
     moderationScreenStore.setActiveScreen(ModerationScreen.Dashboard)
     modalStore?.hideModal()
 
-    const navigationResult = await router.push(
-        localizedPath(`/my-page?view=${targetView}`, localeCodeFromPath(router.currentRoute.value.path))
-    )
+    // The page, search, and sort the list had when the form was opened.
+    const listQuery = useModerationSubmissionsStore().dashboardListQueries[targetView] ?? {}
+    const navigationResult = await router.push({
+        path: localizedPath('/my-page', localeCodeFromPath(router.currentRoute.value.path)),
+        query: { view: targetView, ...listQuery }
+    })
     if (isNavigationFailure(navigationResult)
       && !isNavigationFailure(navigationResult, NavigationFailureType.duplicated)) {
         return

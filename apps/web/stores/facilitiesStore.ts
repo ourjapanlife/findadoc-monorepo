@@ -29,12 +29,14 @@ import { toastModerationLoadError } from '~/utils/moderationListToast'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
 import {
     DEFAULT_MODERATION_PAGE_SIZE,
+    LIST_SEARCH_DEBOUNCE_MS,
     loadPageInRange,
     MODERATION_PAGE_SIZES,
     nextListOrder,
     orderByInput,
     type ListOrder
 } from '~/utils/moderationTable'
+import type { ModerationListState } from '~/utils/moderationListQuery'
 import {
     japaneseInsuranceChoice,
     japaneseInsuranceInput,
@@ -279,7 +281,8 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     // Used for store the total number of facility found by the current search query.
     const totalFacilitiesCount: Ref<number> = ref(0)
     // Used for store the starting index (offset) for the current page of results.
-    const currentOffset = usePersistentFilters('facilities', 'offset', 0)
+    // The page lives in the URL (?page=), not in storage. The dashboard restores it from there.
+    const currentOffset: Ref<number> = ref(0)
     const itemsPerPage = usePersistentFilters(
         'facilities',
         'pageSize',
@@ -294,8 +297,10 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     const filteredFacilityData = computed(() => facilityList.value)
     let facilitySearchTimer: ReturnType<typeof setTimeout> | undefined
     let facilityListRequest = 0
-    /** True while the latest list request is in flight, so the table shows Chiko instead of "no results". */
+    /** True while the latest list request is in flight, so the table shows skeleton rows instead of "no results". */
     const isListLoading: Ref<boolean> = ref(false)
+    /** True when the latest list request failed. The table shows an error with Retry. */
+    const listError: Ref<boolean> = ref(false)
     const hasNextPage = computed(() => currentOffset.value + itemsPerPage.value < totalFacilitiesCount.value)
     const hasPrevPage = computed(() => currentOffset.value > 0)
     // This reactive object is used to share data changes of the updated facility or submission across the components
@@ -517,6 +522,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     async function loadFacilityList() {
         const request = ++facilityListRequest
         isListLoading.value = true
+        listError.value = false
         const query = listSearchQuery.value.trim()
         const orderBy = orderByInput(listOrder.value)
         try {
@@ -531,7 +537,10 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
                         ...(query ? { query } : {}),
                         ...(orderBy === null ? {} : { orderBy })
                     }
-                    const { filteredSearchResults, totalCount } = await fetchFacilitiesWithCount(filters)
+                    const { filteredSearchResults, totalCount, failed } = await fetchFacilitiesWithCount(filters)
+                    if (failed) {
+                        throw new Error('The facility list request failed.')
+                    }
                     return { rows: filteredSearchResults, totalCount }
                 }
             )
@@ -540,7 +549,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         } catch (error) {
             if (request !== facilityListRequest) return
             console.error(`Error fetching facilities: ${JSON.stringify(error)}`)
-            toastModerationLoadError('moderationListErrors.facilities')
+            listError.value = true
             facilityList.value = []
             totalFacilitiesCount.value = 0
         } finally {
@@ -819,8 +828,21 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         currentOffset.value = 0
         if (facilitySearchTimer) clearTimeout(facilitySearchTimer)
         facilitySearchTimer = setTimeout(() => {
+            facilitySearchTimer = undefined
             loadFacilityList()
-        }, 300)
+        }, LIST_SEARCH_DEBOUNCE_MS)
+    }
+
+    /** Takes the list state from the URL without loading. A pending search is dropped. */
+    function restoreListState(state: ModerationListState) {
+        if (facilitySearchTimer) {
+            clearTimeout(facilitySearchTimer)
+            facilitySearchTimer = undefined
+        }
+        itemsPerPage.value = state.pageSize
+        currentOffset.value = state.offset
+        listSearchQuery.value = state.search
+        listOrder.value = state.order
     }
 
     return {
@@ -828,6 +850,8 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         searchFacilities,
         loadFacilityList,
         isListLoading,
+        listError,
+        restoreListState,
         createFacility,
         createFacilityFields,
         facilityData,

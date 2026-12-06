@@ -445,7 +445,12 @@
     "openOtherReport": "Relato de {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Não existem novos envios"
+    "emptyNew": "Nenhum envio novo. A fila está vazia.",
+    "emptyForReview": "Nenhum envio aguardando revisão.",
+    "emptyApproved": "Ainda não há envios aprovados.",
+    "emptyRejected": "Nenhum envio rejeitado.",
+    "emptyUserFeedback": "Nenhum feedback de usuário em aberto.",
+    "emptyQueues": "Nenhum envio nas filas escolhidas."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Dados do profissional de saúde",
@@ -900,7 +905,19 @@
     "sortBy": "Ordenar por {column}",
     "dragColumn": "Arrastar para mover {column}",
     "page": "Página {page}",
-    "working": "A atualizar as linhas selecionadas"
+    "working": "A atualizar as linhas selecionadas",
+    "city": "Cidade",
+    "unverifiedCity": "Cidade não verificada",
+    "specialty": "Especialidade",
+    "licenseReview": "Revisão de licença",
+    "licenseNeedsReview": "Precisa de revisão",
+    "licenseConfirmed": "Confirmado",
+    "retry": "Tentar novamente",
+    "clearSearch": "Limpar pesquisa",
+    "noResults": "Nenhum resultado para '{q}'",
+    "loading": "Carregando a lista",
+    "emptyFacilities": "Nenhuma instituição para mostrar.",
+    "emptyProfessionals": "Nenhum profissional de saúde para mostrar."
   },
   "errorPage": {
     "title": "404 - Diagnóstico: Página não encontrada",

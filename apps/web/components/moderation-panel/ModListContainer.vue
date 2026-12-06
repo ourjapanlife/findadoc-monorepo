@@ -1,38 +1,56 @@
 <template>
     <ModerationDataTable
-        :column-storage-key="columnStorageKey"
+        :column-storage-key="viewKey"
         :columns="columns"
         :rows="rows"
         :empty-label="emptyLabel"
         :loading="listLoading"
-        :search="listSearchQuery"
-        :offset="offset"
-        :total-items="totalItems"
-        :page-size="pageSize"
-        :sort="sort"
+        :error="listErrorMessage"
+        :search="activeList.state().search"
+        :offset="activeList.state().offset"
+        :total-items="activeList.total()"
+        :page-size="activeList.state().pageSize"
+        :sort="activeList.state().order"
         :selectable="bulkSelectable"
         :selected-ids="selectedIds"
         :selected-names="selectedNames"
         :page-selection="pageSelection"
         :pending="bulkPending"
         :results="bulkResultLines"
-        @update:search="listSearchQuery = $event"
-        @update:offset="onOffset"
-        @update:page-size="onPageSize"
-        @sort="onSort"
+        @update:search="activeList.setSearch($event)"
+        @update:offset="activeList.setOffset($event)"
+        @update:page-size="activeList.setPageSize($event)"
+        @sort="activeList.sort($event)"
         @toggle-row="toggleRow"
         @toggle-page="togglePage"
-        @open="openRow"
+        @open="row => activeList.open(row.id)"
         @reject="confirmBulkReject"
+        @retry="loadActiveList(true)"
+        @clear-search="activeList.setSearch('')"
     />
 </template>
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import type { HealthcareProfessional, Submission } from '@findadoc/graphql'
-import { SelectedModerationListView, useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
+import { useRoute, useRouter } from 'vue-router'
+import {
+    FacilityVerificationStatus,
+    LicenseReviewStatus,
+    Locale,
+    SubmissionQueue,
+    type Facility,
+    type HealthcareProfessional,
+    type Submission
+} from '@findadoc/graphql'
+import {
+    DEFAULT_SUBMISSION_QUEUES,
+    SelectedModerationListView,
+    useModerationSubmissionsStore
+} from '~/stores/moderationSubmissionsStore'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
+import { useCurrentUserAccessStore } from '~/stores/currentUserAccessStore'
+import { useLocaleStore } from '~/stores/localeStore'
 import { formatToReadableDate } from '~/utils/dateUtils'
 import {
     bulkSelectableRows,
@@ -41,6 +59,15 @@ import {
     type ModerationTableColumn,
     type ModerationTableRow
 } from '~/utils/moderationTable'
+import {
+    moderationListQuery,
+    moderationListQueryMatches,
+    readModerationListQuery,
+    withModerationListQuery,
+    type ModerationListState
+} from '~/utils/moderationListQuery'
+import { specialtyMessageKey } from '~/utils/hubLabels'
+import { isMyPageFormRoute } from '~/utils/moderationUtils'
 import {
     isCorrection,
     MODERATION_PILL_LABEL_KEYS,
@@ -54,9 +81,110 @@ import { isArchived, isHidden } from '~/utils/archive'
 
 const { t } = useI18n()
 
+const route = useRoute()
+const router = useRouter()
 const modSubmissionsStore = useModerationSubmissionsStore()
 const healthcareProfessionalsStore = useHealthcareProfessionalsStore()
 const facilitiesStore = useFacilitiesStore()
+const accessStore = useCurrentUserAccessStore()
+const localeStore = useLocaleStore()
+
+type ListView = 'submissions' | 'facilities' | 'healthcare-professionals'
+
+/** One list's state and actions, so the table talks to whichever list is shown. */
+interface ModerationList {
+    state: () => ModerationListState
+    total: () => number
+    loading: () => boolean
+    failed: () => boolean
+    errorKey: string
+    setSearch: (query: string) => void
+    setOffset: (offset: number) => void
+    setPageSize: (size: number) => void
+    sort: (field: string) => void
+    restore: (state: ModerationListState) => void
+    load: (withCounts: boolean) => Promise<unknown>
+    open: (id: string) => void
+}
+
+const LISTS: Record<ListView, ModerationList> = {
+    submissions: {
+        state: () => ({
+            offset: modSubmissionsStore.currentOffset,
+            pageSize: modSubmissionsStore.itemsPerPage,
+            search: modSubmissionsStore.submissionSearchQuery,
+            order: modSubmissionsStore.listOrder,
+            queues: modSubmissionsStore.selectedSubmissionQueues
+        }),
+        total: () => modSubmissionsStore.totalSubmissionsCount,
+        loading: () => modSubmissionsStore.isListLoading,
+        failed: () => modSubmissionsStore.listError,
+        errorKey: 'moderationListErrors.submissions',
+        setSearch: query => modSubmissionsStore.setSubmissionSearchQuery(query),
+        setOffset: offset => modSubmissionsStore.setOffset(offset),
+        setPageSize: size => {
+            modSubmissionsStore.setItemsPerPage(size)
+            modSubmissionsStore.setOffset(0)
+        },
+        sort: field => modSubmissionsStore.setListOrder(field),
+        restore: state => modSubmissionsStore.restoreListState(state),
+        load: withCounts => Promise.all([
+            modSubmissionsStore.getSubmissions(),
+            withCounts ? modSubmissionsStore.fetchStatusCounts() : Promise.resolve()
+        ]),
+        open: id => {
+            modSubmissionsStore.selectedSubmissionId = id
+        }
+    },
+    facilities: {
+        state: () => ({
+            offset: facilitiesStore.currentOffset,
+            pageSize: facilitiesStore.itemsPerPage,
+            search: facilitiesStore.listSearchQuery,
+            order: facilitiesStore.listOrder
+        }),
+        total: () => facilitiesStore.totalFacilitiesCount,
+        loading: () => facilitiesStore.isListLoading,
+        failed: () => facilitiesStore.listError,
+        errorKey: 'moderationListErrors.facilities',
+        setSearch: query => facilitiesStore.setListSearchQuery(query),
+        setOffset: offset => facilitiesStore.setOffset(offset),
+        setPageSize: size => {
+            facilitiesStore.setItemsPerPage(size)
+            facilitiesStore.setOffset(0)
+        },
+        sort: field => facilitiesStore.setListOrder(field),
+        restore: state => facilitiesStore.restoreListState(state),
+        load: () => facilitiesStore.loadFacilityList(),
+        open: id => {
+            facilitiesStore.selectedFacilityId = id
+        }
+    },
+    'healthcare-professionals': {
+        state: () => ({
+            offset: healthcareProfessionalsStore.currentOffset,
+            pageSize: healthcareProfessionalsStore.itemsPerPage,
+            search: healthcareProfessionalsStore.listSearchQuery,
+            order: healthcareProfessionalsStore.listOrder
+        }),
+        total: () => healthcareProfessionalsStore.totalHealthcareProfessionalsCount,
+        loading: () => healthcareProfessionalsStore.isListLoading,
+        failed: () => healthcareProfessionalsStore.listError,
+        errorKey: 'moderationListErrors.professionals',
+        setSearch: query => healthcareProfessionalsStore.setListSearchQuery(query),
+        setOffset: offset => healthcareProfessionalsStore.setOffset(offset),
+        setPageSize: size => {
+            healthcareProfessionalsStore.setItemsPerPage(size)
+            healthcareProfessionalsStore.setOffset(0)
+        },
+        sort: field => healthcareProfessionalsStore.setListOrder(field),
+        restore: state => healthcareProfessionalsStore.restoreListState(state),
+        load: () => healthcareProfessionalsStore.loadHealthcareProfessionalList(),
+        open: id => {
+            healthcareProfessionalsStore.selectedHealthcareProfessionalId = id
+        }
+    }
+}
 
 const selectedSubmissions = ref<Record<string, string>>({})
 const bulkPending = ref(false)
@@ -76,7 +204,8 @@ const submissionsModerationListViewChosen = computed(() => modSubmissionsStore.s
 const bulkSelectable = computed(() => submissionsModerationListViewChosen.value
   && bulkSelectableRows(rows.value).length > 0)
 
-const columnStorageKey = computed(() => {
+/** The shown list. It is also the `view` URL value and the column-order storage key. */
+const viewKey = computed((): ListView => {
     if (facilitiesModerationListViewChosen.value) {
         return 'facilities'
     }
@@ -86,19 +215,42 @@ const columnStorageKey = computed(() => {
     return 'submissions'
 })
 
+const activeList = computed(() => LISTS[viewKey.value])
+
+/**
+ * False while an edit or create form's URL is open and the list is still mounted. That URL has no
+ * list query, and reading it would reset the page the form returns to.
+ */
+const routeShowsList = computed(() => !isMyPageFormRoute(route.path))
+
+/** The list the URL names. ModMainContent switches the shown list to it a tick later. */
+const routeView = computed((): ListView => {
+    const view = route.query.view
+    if (view === 'facilities' || view === 'healthcare-professionals') {
+        return view
+    }
+    return 'submissions'
+})
+
+// A single queue says every row's status, so the Status column would repeat it on each row.
+const showsStatusColumn = computed(() => modSubmissionsStore.selectedSubmissionQueues.length !== 1)
+
 const columns = computed((): ModerationTableColumn[] => {
     if (facilitiesModerationListViewChosen.value) {
         return [
             { id: 'englishName', label: t('moderationTable.englishName'), sortField: 'nameEn' },
             { id: 'japaneseName', label: t('moderationTable.japaneseName'), sortField: 'nameJa' },
+            { id: 'city', label: t('moderationTable.city') },
             { id: 'created', label: t('modListContainerItem.createdDate'), sortField: 'createdDate' },
             { id: 'updated', label: t('modListContainerItem.updatedDate'), sortField: 'updatedDate' }
         ]
     }
     if (healthcareProfessionalsModerationListViewChosen.value) {
         return [
-            { id: 'name', label: t('moderationTable.name') },
+            { id: 'name', label: t('moderationTable.name'), sortField: 'name' },
             { id: 'facility', label: t('moderationTable.facility') },
+            { id: 'specialty', label: t('moderationTable.specialty') },
+            { id: 'licenseReview', label: t('moderationTable.licenseReview') },
             { id: 'created', label: t('modListContainerItem.createdDate'), sortField: 'createdDate' },
             { id: 'updated', label: t('modListContainerItem.updatedDate'), sortField: 'updatedDate' }
         ]
@@ -106,7 +258,7 @@ const columns = computed((): ModerationTableColumn[] => {
     return [
         { id: 'name', label: t('moderationTable.name'), sortField: 'healthcareProfessionalName' },
         { id: 'facility', label: t('moderationTable.facility') },
-        { id: 'status', label: t('moderationTable.status') },
+        ...showsStatusColumn.value ? [{ id: 'status', label: t('moderationTable.status') }] : [],
         { id: 'created', label: t('modListContainerItem.createdDate'), sortField: 'createdDate' },
         { id: 'updated', label: t('modListContainerItem.updatedDate'), sortField: 'updatedDate' }
     ]
@@ -120,9 +272,14 @@ const rows = computed((): ModerationTableRow[] => {
             testId: `mod-facility-list-item-${index + 1}`,
             linkColumn: 'englishName',
             badges: [...archivedBadges(facility), ...hiddenBadges(facility)],
+            cellBadges: {
+                englishName: [...archivedBadges(facility), ...hiddenBadges(facility)],
+                city: unverifiedCityBadges(facility)
+            },
             cells: {
                 englishName: facility.nameEn ?? '',
                 japaneseName: facility.nameJa ?? '',
+                city: cityCell(facility),
                 created: formatToReadableDate(facility.createdDate),
                 updated: formatToReadableDate(facility.updatedDate)
             }
@@ -135,9 +292,12 @@ const rows = computed((): ModerationTableRow[] => {
             testId: `mod-healthcare-professional-list-item-${index + 1}`,
             linkColumn: 'name',
             badges: archivedBadges(professional),
+            cellBadges: { name: archivedBadges(professional) },
             cells: {
                 name: professionalLabel(professional),
                 facility: linkedFacilitiesCell(professional),
+                specialty: specialtiesCell(professional),
+                licenseReview: licenseReviewCell(professional.licenseReview),
                 created: formatToReadableDate(professional.createdDate),
                 updated: formatToReadableDate(professional.updatedDate)
             }
@@ -149,6 +309,7 @@ const rows = computed((): ModerationTableRow[] => {
         testId: `mod-submission-list-item-${index + 1}`,
         linkColumn: 'name',
         badges: submissionBadges(submission),
+        cellBadges: submissionCellBadges(submission),
         selectable: isBulkRejectable({ ...submission, isCorrection: isCorrection(submission) }),
         cells: {
             name: submissionTitle(submission),
@@ -160,90 +321,86 @@ const rows = computed((): ModerationTableRow[] => {
     }))
 })
 
-// Until onMounted asks for the lists, an empty table means "not asked yet", not "no results".
+// Until the shown list is asked for, an empty table means "not asked yet", not "no results".
 const listsRequested = ref(false)
 
-const listLoading = computed(() => {
-    if (!listsRequested.value) {
-        return true
-    }
-    if (facilitiesModerationListViewChosen.value) {
-        return facilitiesStore.isListLoading
-    }
-    if (healthcareProfessionalsModerationListViewChosen.value) {
-        return healthcareProfessionalsStore.isListLoading
-    }
-    return modSubmissionsStore.isListLoading
-})
+const listLoading = computed(() => !listsRequested.value || activeList.value.loading())
+
+const listErrorMessage = computed(() => activeList.value.failed() ? t(activeList.value.errorKey) : '')
+
+const QUEUE_EMPTY_KEYS: Record<SubmissionQueue, string> = {
+    [SubmissionQueue.New]: 'modPanelSubmissionList.emptyNew',
+    [SubmissionQueue.ForReview]: 'modPanelSubmissionList.emptyForReview',
+    [SubmissionQueue.Approved]: 'modPanelSubmissionList.emptyApproved',
+    [SubmissionQueue.Rejected]: 'modPanelSubmissionList.emptyRejected',
+    [SubmissionQueue.UserFeedback]: 'modPanelSubmissionList.emptyUserFeedback'
+}
 
 const emptyLabel = computed(() => {
-    if (submissionsModerationListViewChosen.value) {
-        return t('modPanelSubmissionList.noSubmissions')
-    }
-    return t('searchResultsList.noResults')
-})
-
-const offset = computed(() => {
     if (facilitiesModerationListViewChosen.value) {
-        return facilitiesStore.currentOffset
+        return t('moderationTable.emptyFacilities')
     }
     if (healthcareProfessionalsModerationListViewChosen.value) {
-        return healthcareProfessionalsStore.currentOffset
+        return t('moderationTable.emptyProfessionals')
     }
-    return modSubmissionsStore.currentOffset
+    const [onlyQueue, ...others] = modSubmissionsStore.selectedSubmissionQueues
+    return onlyQueue !== undefined && others.length === 0
+        ? t(QUEUE_EMPTY_KEYS[onlyQueue])
+        : t('modPanelSubmissionList.emptyQueues')
 })
 
-const totalItems = computed(() => {
-    if (facilitiesModerationListViewChosen.value) {
-        return facilitiesStore.totalFacilitiesCount
-    }
-    if (healthcareProfessionalsModerationListViewChosen.value) {
-        return healthcareProfessionalsStore.totalHealthcareProfessionalsCount
-    }
-    return modSubmissionsStore.totalSubmissionsCount
-})
+/** The URL query for the shown list's page, search, sort, and queues. */
+const listQuery = computed(() => moderationListQuery(activeList.value.state(), DEFAULT_SUBMISSION_QUEUES))
 
-const pageSize = computed(() => {
-    if (facilitiesModerationListViewChosen.value) {
-        return facilitiesStore.itemsPerPage
+function canReadList(view: ListView): boolean {
+    // The API refuses a list without its scope. Until access is known, the list is asked for.
+    if (view !== 'submissions' || !accessStore.isLoaded) {
+        return true
     }
-    if (healthcareProfessionalsModerationListViewChosen.value) {
-        return healthcareProfessionalsStore.itemsPerPage
-    }
-    return modSubmissionsStore.itemsPerPage
-})
+    return accessStore.hasScope('read:submissions')
+}
 
-const sort = computed(() => {
-    if (facilitiesModerationListViewChosen.value) {
-        return facilitiesStore.listOrder
+/** Loads only the shown list. Counts load with it when the submission list is opened. */
+async function loadActiveList(withCounts: boolean) {
+    const view = viewKey.value
+    if (!canReadList(view)) {
+        listsRequested.value = true
+        return
     }
-    if (healthcareProfessionalsModerationListViewChosen.value) {
-        return healthcareProfessionalsStore.listOrder
-    }
-    return modSubmissionsStore.listOrder
-})
+    const load = LISTS[view].load(withCounts)
+    listsRequested.value = true
+    await load
+}
 
-const listSearchQuery = computed({
-    get() {
-        if (facilitiesModerationListViewChosen.value) {
-            return facilitiesStore.listSearchQuery
-        }
-        if (healthcareProfessionalsModerationListViewChosen.value) {
-            return healthcareProfessionalsStore.listSearchQuery
-        }
-        return modSubmissionsStore.submissionSearchQuery
-    },
-    set(newValue: string) {
-        if (facilitiesModerationListViewChosen.value) {
-            facilitiesStore.setListSearchQuery(newValue)
-            return
-        }
-        if (healthcareProfessionalsModerationListViewChosen.value) {
-            healthcareProfessionalsStore.setListSearchQuery(newValue)
-            return
-        }
-        modSubmissionsStore.setSubmissionSearchQuery(newValue)
+/** Takes the shown list's state from the URL and loads it, unless the URL already shows it. */
+function syncListFromRoute(viewChanged: boolean) {
+    if (!routeShowsList.value || routeView.value !== viewKey.value) {
+        return
     }
+    const list = activeList.value
+    if (!viewChanged && listsRequested.value && moderationListQueryMatches(route.query, listQuery.value)) {
+        return
+    }
+    list.restore(readModerationListQuery(route.query, list.state().pageSize))
+    loadActiveList(viewChanged || !listsRequested.value)
+}
+
+// The URL leads: a reload, the back button, or a shared link sets the list.
+watch(
+    () => [viewKey.value, routeView.value, route.query, routeShowsList.value] as const,
+    ([view], previous) => syncListFromRoute(previous === undefined || previous[0] !== view)
+)
+
+// The list follows the moderator's changes into the URL, without a history entry for each one.
+watch(listQuery, query => {
+    if (!listsRequested.value || !routeShowsList.value || routeView.value !== viewKey.value) {
+        return
+    }
+    modSubmissionsStore.rememberDashboardListQuery(viewKey.value, query)
+    if (moderationListQueryMatches(route.query, query)) {
+        return
+    }
+    router.replace({ query: withModerationListQuery(route.query, query) })
 })
 
 const selectedIds = computed(() => Object.keys(selectedSubmissions.value))
@@ -264,21 +421,46 @@ watch(
     }
 )
 
-onMounted(async () => {
-    // Each list sets its own loading flag before its first await, so every view shows Chiko until its rows land.
-    const loads = Promise.all([
-        modSubmissionsStore.getSubmissions(),
-        modSubmissionsStore.fetchStatusCounts(),
-        facilitiesStore.loadFacilityList(),
-        healthcareProfessionalsStore.loadHealthcareProfessionalList()
-    ])
-    listsRequested.value = true
-    await loads
+onMounted(() => {
+    syncListFromRoute(true)
 })
 
 function professionalLabel(professional: HealthcareProfessional): string {
     const name = healthcareProfessionalsStore.displayChosenLocaleForHealthcareProfessional(professional)
     return [name.lastName, name.firstName, name.middleName].filter(part => part).join(' ')
+}
+
+/** The city in the page's language. An online clinic has none. */
+function cityCell(facility: Facility): string {
+    const city = facility.city
+    if (city === null || city === undefined) {
+        return ''
+    }
+    return localeStore.activeLocale.code === Locale.JaJp ? city.nameJa : city.nameEn
+}
+
+/** A clinic the city backfill could not place on one municipality waits for a moderator. */
+function unverifiedCityBadges(facility: Facility): ModerationTableBadge[] {
+    return facility.verificationStatus === FacilityVerificationStatus.UnverifiedLocation
+        ? [{
+            label: t('moderationTable.unverifiedCity'),
+            className: 'bg-warning/80',
+            testId: `mod-unverified-city-${facility.id}`
+        }]
+        : []
+}
+
+function specialtiesCell(professional: HealthcareProfessional): string {
+    return (professional.specialties ?? [])
+        .map(specialty => t(`specialties.${specialtyMessageKey(specialty)}`))
+        .join(', ')
+}
+
+function licenseReviewCell(status: LicenseReviewStatus | null | undefined): string {
+    if (status === LicenseReviewStatus.NeedsReview) {
+        return t('moderationTable.licenseNeedsReview')
+    }
+    return status === LicenseReviewStatus.Confirmed ? t('moderationTable.licenseConfirmed') : ''
 }
 
 /** The clinics a professional works at, by English name, or the Japanese name when there is none. */
@@ -320,6 +502,11 @@ function submissionBadges(submission: Submission): ModerationTableBadge[] {
         : pills
 }
 
+/** Without the Status column, the notes that are not a status follow the name. */
+function submissionCellBadges(submission: Submission): Record<string, ModerationTableBadge[]> {
+    return showsStatusColumn.value ? {} : { name: submissionBadges(submission).filter(badge => !badge.pill) }
+}
+
 /** A listing names the professional. A correction names what the visitor says is wrong (#22). */
 function submissionTitle(submission: Submission): string {
     if (!isCorrection(submission)) {
@@ -335,45 +522,6 @@ function submissionTitle(submission: Submission): string {
 function facilityCell(submission: Submission): string {
     const facility = modSubmissionsStore.submissionFacilityName(submission)
     return facility?.nameEn || facility?.nameJa || ''
-}
-
-function onOffset(nextOffset: number) {
-    if (facilitiesModerationListViewChosen.value) {
-        facilitiesStore.setOffset(nextOffset)
-        return
-    }
-    if (healthcareProfessionalsModerationListViewChosen.value) {
-        healthcareProfessionalsStore.setOffset(nextOffset)
-        return
-    }
-    modSubmissionsStore.setOffset(nextOffset)
-}
-
-function onPageSize(nextPageSize: number) {
-    if (facilitiesModerationListViewChosen.value) {
-        facilitiesStore.setItemsPerPage(nextPageSize)
-        facilitiesStore.setOffset(0)
-        return
-    }
-    if (healthcareProfessionalsModerationListViewChosen.value) {
-        healthcareProfessionalsStore.setItemsPerPage(nextPageSize)
-        healthcareProfessionalsStore.setOffset(0)
-        return
-    }
-    modSubmissionsStore.setItemsPerPage(nextPageSize)
-    modSubmissionsStore.setOffset(0)
-}
-
-function onSort(field: string) {
-    if (facilitiesModerationListViewChosen.value) {
-        facilitiesStore.setListOrder(field)
-        return
-    }
-    if (healthcareProfessionalsModerationListViewChosen.value) {
-        healthcareProfessionalsStore.setListOrder(field)
-        return
-    }
-    modSubmissionsStore.setListOrder(field)
 }
 
 function omitSelected(ids: ReadonlySet<string>): Record<string, string> {
@@ -414,18 +562,6 @@ function togglePage() {
         selectedSubmissions.value = next
     }
     bulkResultLines.value = []
-}
-
-function openRow(row: ModerationTableRow) {
-    if (facilitiesModerationListViewChosen.value) {
-        facilitiesStore.selectedFacilityId = row.id
-        return
-    }
-    if (healthcareProfessionalsModerationListViewChosen.value) {
-        healthcareProfessionalsStore.selectedHealthcareProfessionalId = row.id
-        return
-    }
-    modSubmissionsStore.selectedSubmissionId = row.id
 }
 
 /** Asks first, with the count, because a declined submission leaves the work queue. */

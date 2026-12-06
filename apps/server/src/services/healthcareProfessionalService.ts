@@ -12,7 +12,11 @@ import type { Database } from '../typeDefs/kyselyTypes.js'
 import type { ProfessionalParent } from '../typeDefs/resolverParents.js'
 import { listQueryValue } from '../search/listQuery.js'
 import { nameQueryWords, professionalNameExact, professionalNameMatches } from '../search/nameSearch.js'
-import { databaseOrderColumn, PROFESSIONAL_ORDER_COLUMNS } from '../search/orderColumn.js'
+import {
+    databaseOrderColumn,
+    PROFESSIONAL_NAME_ORDER_FIELD,
+    PROFESSIONAL_ORDER_COLUMNS
+} from '../search/orderColumn.js'
 import { licenseColumnsForDegrees } from '../licenses/professionalLicense.js'
 import { professionalFromRow, professionalWithFacilityIds } from '../services/mappersEntityService.js'
 type StoredLicenseContext = {
@@ -278,6 +282,14 @@ export async function getHealthcareProfessionalById(
     }
 }
 
+/** The romaji family name, then the given name, lower-cased. Every professional has a romaji name. */
+const ROMAJI_NAME_ORDER = sql<string>`(
+    select lower(coalesce(name->>'lastName', '') || ' ' || coalesce(name->>'firstName', ''))
+    from jsonb_array_elements(hps.names) as name
+    where name->>'locale' = 'en_US'
+    limit 1
+)`
+
 /**
  * Searches for a paginated list of HealthcareProfessionals based on various criteria.
  * - Facility filtering is an EXISTS on hps_facilities, so it stays in the main query.
@@ -321,11 +333,11 @@ export async function searchProfessionals(
         const orderBy = filters.orderBy?.[0]
         const orderColumn = databaseOrderColumn(orderBy?.fieldToOrder, PROFESSIONAL_ORDER_COLUMNS)
 
-        if (orderColumn !== null) {
-            hpSelect = hpSelect.orderBy(
-                sql.ref(`hps.${orderColumn}`),
-                orderBy?.orderDirection === 'desc' ? 'desc' : 'asc'
-            )
+        const direction = orderBy?.orderDirection === 'desc' ? 'desc' : 'asc'
+        if (orderBy?.fieldToOrder === PROFESSIONAL_NAME_ORDER_FIELD) {
+            hpSelect = hpSelect.orderBy(ROMAJI_NAME_ORDER, direction)
+        } else if (orderColumn !== null) {
+            hpSelect = hpSelect.orderBy(sql.ref(`hps.${orderColumn}`), direction)
         } else {
             // A typed name lists the exact matches before the near ones.
             const nameWords = nameQueryWords(listQueryValue(filters.query) ?? '')
