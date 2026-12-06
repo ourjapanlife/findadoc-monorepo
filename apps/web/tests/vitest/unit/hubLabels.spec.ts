@@ -73,6 +73,17 @@ describe('hubFacetLabel', () => {
         expect(hubFacetLabel(dentistry, 'zh-CN', t)).to.equal('牙科')
     })
 
+    it('names the department, not the practitioner, in the Chinese, Vietnamese, and Korean hubs', () => {
+        const practitionerWords = { cn: /医生|医师|牙医/, vi: /Bác sĩ|Nha sĩ/, ko: /전문의|의사/ }
+        for (const [file, practitioner] of Object.entries(practitionerWords)) {
+            const { specialties } = readLocale(file)
+            for (const specialty of [Specialty.Dermatology, Specialty.Dentistry, Specialty.Pediatrics, Specialty.Surgery]) {
+                const label = specialties[specialtyMessageKey(specialty)]
+                expect(label, `${file} ${specialty}`).to.be.a('string').and.not.match(practitioner)
+            }
+        }
+    })
+
     it('names a language in the reader\'s language', () => {
         const english = { kind: 'language' as const, label: 'English', locale: Locale.EnUs }
 
