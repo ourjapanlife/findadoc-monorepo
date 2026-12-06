@@ -1,6 +1,6 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import LocaleSelector from '~/components/common/LocaleSelector.vue'
 import { useLocaleStore } from '~/stores/localeStore'
 import { isSelectBrowseKey } from '~/utils/selectKeyboard'
@@ -29,6 +29,14 @@ describe('LocaleSelector', () => {
     // The selector records a chosen language in the store before it navigates.
     function chosenLocale(): string {
         return useLocaleStore().activeLocale.code
+    }
+
+    // A switch navigates to the new locale's path. Let that finish inside the test,
+    // so it does not run after the test environment is gone.
+    async function switchedTo(prefix: string) {
+        const router = useRouter()
+        await vi.waitFor(() => expect(router.currentRoute.value.path.startsWith(prefix)).toBe(true))
+        await router.push('/')
     }
 
     afterEach(() => {
@@ -71,6 +79,7 @@ describe('LocaleSelector', () => {
         await flushPromises()
 
         expect(chosenLocale()).toBe('ja_JP')
+        await switchedTo('/ja-JP')
     })
 
     it('switches the language at once when an option is picked from the list', async () => {
@@ -82,6 +91,7 @@ describe('LocaleSelector', () => {
         await flushPromises()
 
         expect(chosenLocale()).toBe('ja_JP')
+        await switchedTo('/ja-JP')
     })
 
     it('marks each language name with its own language, so a screen reader reads it right', async () => {
