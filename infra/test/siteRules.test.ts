@@ -53,15 +53,18 @@ describe('siteRules', () => {
 
     it('serves the generated search page in every locale instead of the app shell', () => {
         for (const locale of ['', ...PREFIXED_LOCALES.map(code => `/${code}`)]) {
-            assert.equal(firstMatch(`${locale}/search`)?.target, '/<*>.html', `${locale}/search`)
+            assert.equal(firstMatch(`${locale}/search`)?.status, '404-200', `${locale}/search`)
         }
     })
 
-    it('tries the generated page, then ends with the 404 page', () => {
-        assert.deepEqual(rules.slice(-2), [
-            { source: '/<*>', target: '/<*>.html', status: '404-200' },
-            { source: '/<*>', target: '/404.html', status: '404' },
-        ])
+    it('ends with the 404 page, served with status 404 at the requested URL', () => {
+        assert.deepEqual(rules.at(-1), { source: '/<*>', target: '/404.html', status: '404-200' })
+    })
+
+    it('never rewrites a miss to a page file, which Amplify answers with an empty 404', () => {
+        for (const rule of rules) {
+            assert.ok(!rule.target.includes('<*>.html'), `${rule.source} -> ${rule.target}`)
+        }
     })
 })
 

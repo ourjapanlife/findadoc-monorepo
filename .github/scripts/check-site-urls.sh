@@ -5,12 +5,15 @@
 #
 # Usage: check-site-urls.sh https://www.findadoc.jp
 # SLASHED=0 skips the slashed URLs, which come from the web build, for a check after an infra deploy alone.
+# NOT_FOUND_PAGE=1 also checks that a miss serves the site's 404 page. Previews use the production
+# app's rules, so only the check after an infra deploy sets it until those rules are live everywhere.
 set -euo pipefail
 
 BASE_URL="${1:?base URL}"
 ATTEMPTS="${ATTEMPTS:-6}"
 WAIT_SECONDS="${WAIT_SECONDS:-30}"
 SLASHED="${SLASHED:-1}"
+NOT_FOUND_PAGE="${NOT_FOUND_PAGE:-0}"
 CANONICAL_ORIGIN='https://www.findadoc.jp'
 
 # Status of the first response, without following redirects.
@@ -54,10 +57,21 @@ check_slashed() {
     fi
 }
 
+# A miss ends on the site's 404 page, not an empty body.
+check_not_found_page() {
+    local body
+    if body=$(curl -s -L --max-redirs 5 "${BASE_URL}$1") && grep -qF 'Page not Found' <<< "$body"; then
+        echo "ok   $1 shows the 404 page"
+    else
+        echo "FAIL $1 does not show the 404 page"
+        return 1
+    fi
+}
+
 check() {
     local failed=0 page path
     # Pages answer at their slashless URL, with no redirect to the slashed one.
-    for page in / /about /terms /ja-JP /ja-JP/about; do
+    for page in / /about /terms /search /ja-JP /ja-JP/about /ja-JP/search; do
         report "$page" 200 "$(direct_status "$page")" || failed=1
     done
     if [ "$SLASHED" = 1 ]; then
@@ -69,6 +83,9 @@ check() {
     for path in /not-a-page /not-a-page/ /clinic /clinic/; do
         report "$path" 404 "$(final_status "$path")" || failed=1
     done
+    if [ "$NOT_FOUND_PAGE" = 1 ]; then
+        check_not_found_page /not-a-page || failed=1
+    fi
     return "$failed"
 }
 
