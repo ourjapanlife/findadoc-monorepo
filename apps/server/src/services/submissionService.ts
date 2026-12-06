@@ -780,7 +780,16 @@ export const updateSubmission = async (
                 .executeTakeFirst()
 
             if (updatedSubmission === undefined) {
-                refuseUpdate('status', ErrorCode.SUBMISSION_STATUS_CHANGED, 409)
+                // Read again to tell an approval apart from any other change: an approval makes the
+                // submission read-only, and the form leaves for the dashboard on that code (#138).
+                const latest = await transaction
+                    .selectFrom('submissions')
+                    .select('status')
+                    .where('id', '=', submissionId)
+                    .executeTakeFirst()
+                refuseUpdate('status', latest?.status === SUBMISSION_STATUS.APPROVED
+                    ? ErrorCode.SUBMISSION_ALREADY_APPROVED
+                    : ErrorCode.SUBMISSION_STATUS_CHANGED, 409)
             }
 
             // Map to GraphQL for audit log
