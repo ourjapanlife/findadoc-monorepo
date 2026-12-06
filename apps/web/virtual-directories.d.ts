@@ -39,3 +39,9 @@ declare module '#directory-stats' {
     const stats: DirectoryStats | null
     export default stats
 }
+
+declare module '#generated-directory-paths' {
+    /** Unlocalized clinic, doctor, hub, and facet paths this generate renders, or `null` outside generate. */
+    const paths: string[] | null
+    export default paths
+}

@@ -73,5 +73,46 @@ test.describe('Geography hub pages', () => {
         const cityBlocks = await jsonLdBlocks(page)
         expect(cityBlocks.some(block => block['@type'] === 'BreadcrumbList')).toBe(true)
         await expect(page.getByTestId('search-result-card').filter({ hasText: facility.nameEn })).toBeVisible()
+        await expect(page.locator('link[rel="alternate"][hreflang]').first()).toBeAttached()
+    })
+
+    test('a city hub with one clinic is noindex and has no hreflang alternates', async ({ page, request }) => {
+        let cityPath: string | undefined
+
+        try {
+            const response = await request.post('http://127.0.0.1:4000', {
+                data: {
+                    query: `query {
+                        facilities(filters: { limit: 100 }) {
+                            ${facilitySelection}
+                        }
+                    }`
+                }
+            })
+            const json = await response.json() as {
+                data?: { facilities?: Array<{ contact?: { address?: { cityEn?: string, prefectureEn?: string } } }> }
+                errors?: unknown[]
+            }
+            assertLocalApiOk(json)
+            const facilities = requireLocalRows(json.data?.facilities, 'local API returned no facilities')
+            const paths = facilities.flatMap(row => {
+                const path = cityHubPath(row.contact?.address?.prefectureEn, row.contact?.address?.cityEn)
+                return path ? [path] : []
+            })
+            cityPath = paths.find(path => paths.filter(other => other === path).length === 1)
+        } catch (error) {
+            skipIfLocalApiIsDown(error)
+            return
+        }
+
+        if (!cityPath) {
+            requireLocalRows([], 'local API returned no city with exactly one located facility')
+            return
+        }
+
+        await page.goto(cityPath)
+        await expect(page.getByTestId('hub-city-page')).toBeVisible()
+        await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(1)
+        await expect(page.locator('link[rel="alternate"][hreflang]')).toHaveCount(0)
     })
 })

@@ -120,7 +120,7 @@ pnpm --filter @findadoc/web build
 
 This prerenders the site into `apps/web/.output/public`.
 
-Production splits the prerender. The `Web` workflow fetches the directory once into a file, prerenders five shares of the clinic, doctor, hub, and facet pages in parallel jobs from that same file, then merges them and publishes. Shard 0 also renders the pages every build has (home, about, sitemap) and writes the search snapshot. You can run the same steps locally:
+Production splits the prerender. The `Web` workflow fetches the directory once into a file, prerenders five shares of the clinic, doctor, hub, and facet pages in parallel jobs from that same file, then merges them and publishes. Shard 0 also renders the pages every build has (home, about, sitemap) and writes the search snapshot. The sitemap lists only the clinic, doctor, hub, and facet pages built from that file, so it never names a page the build did not make. You can run the same steps locally:
 
 ```bash
 pnpm --filter @findadoc/web prerender:directory /tmp/prerender-directory.json
