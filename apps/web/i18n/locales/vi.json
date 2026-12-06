@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "Dịch vụ y tế tại Nhật Bản",
+    "homeTitle": "Bác sĩ tại Nhật Bản theo ngôn ngữ",
     "aboutTitle": "Giới thiệu: y tế bằng ngôn ngữ của bạn",
     "submitTitle": "Thêm bác sĩ",
     "termsTitle": "Điều khoản dịch vụ",
@@ -1089,9 +1089,9 @@
     "guideLink": "Cách chi trả chi phí khám chữa bệnh tại Nhật Bản"
   },
   "hubPage": {
-    "prefectureHeading": "Dịch vụ y tế tại {prefecture}",
-    "cityHeading": "Dịch vụ y tế tại {city}, {prefecture}",
-    "prefectureMeta": "Phòng khám và dịch vụ y tế tại {prefecture}, Nhật Bản. Xem thành phố và cơ sở.",
+    "prefectureHeading": "Bác sĩ và phòng khám tại {prefecture}",
+    "cityHeading": "Bác sĩ và phòng khám tại {city}, {prefecture}",
+    "prefectureMeta": "Tìm bác sĩ và phòng khám tại {prefecture}, Nhật Bản, cùng ngôn ngữ được sử dụng ở mỗi nơi. Xem theo thành phố, chuyên khoa và ngôn ngữ.",
     "cityMeta": "Phòng khám và dịch vụ y tế tại {city}, {prefecture}. Địa chỉ, điện thoại và ngôn ngữ của nhân viên.",
     "citiesHeading": "Thành phố",
     "facilitiesHeading": "Phòng khám",

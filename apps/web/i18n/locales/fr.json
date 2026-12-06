@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "Services de santé au Japon",
+    "homeTitle": "Médecins au Japon, par langue",
     "aboutTitle": "À propos : des soins dans votre langue",
     "submitTitle": "Ajouter un médecin",
     "termsTitle": "Conditions d'utilisation",
@@ -1089,9 +1089,9 @@
     "guideLink": "Comment payer ses soins au Japon"
   },
   "hubPage": {
-    "prefectureHeading": "Soins à {prefecture}",
-    "cityHeading": "Soins à {city}, {prefecture}",
-    "prefectureMeta": "Cliniques et services de santé à {prefecture}, au Japon. Parcourir les villes et les établissements.",
+    "prefectureHeading": "Médecins et cliniques à {prefecture}",
+    "cityHeading": "Médecins et cliniques à {city}, {prefecture}",
+    "prefectureMeta": "Trouvez des médecins et des cliniques à {prefecture}, au Japon, et les langues qu'on y parle. Parcourir par ville, spécialité et langue.",
     "cityMeta": "Cliniques et services de santé à {city}, {prefecture}. Adresse, téléphone et langues du personnel.",
     "citiesHeading": "Villes",
     "facilitiesHeading": "Cliniques",

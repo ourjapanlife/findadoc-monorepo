@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "日本的医疗服务",
+    "homeTitle": "日本的多语种医生和诊所",
     "aboutTitle": "关于我们：用您的语言获得医疗服务",
     "submitTitle": "添加医师",
     "termsTitle": "服务条款",
@@ -1089,9 +1089,9 @@
     "guideLink": "在日本就医如何付费"
   },
   "hubPage": {
-    "prefectureHeading": "{prefecture}的医疗服务",
-    "cityHeading": "{prefecture}{city}的医疗服务",
-    "prefectureMeta": "日本{prefecture}的诊所和医疗服务。可按城市和机构浏览。",
+    "prefectureHeading": "{prefecture}的医生和诊所",
+    "cityHeading": "{prefecture}{city}的医生和诊所",
+    "prefectureMeta": "查找日本{prefecture}的医生和诊所，以及各家可使用的语言。可按城市、科室和语言浏览。",
     "cityMeta": "{prefecture}{city}的诊所和医疗服务。地址、电话，以及工作人员使用的语言。",
     "citiesHeading": "城市",
     "facilitiesHeading": "诊所",

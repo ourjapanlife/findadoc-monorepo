@@ -1,6 +1,6 @@
 {
   "pageMeta": {
-    "homeTitle": "일본의 의료 서비스",
+    "homeTitle": "일본의 외국어 진료 가능 의사·병원",
     "aboutTitle": "소개: 당신의 언어로 받는 의료 서비스",
     "submitTitle": "의사 추가",
     "termsTitle": "이용약관",
@@ -1093,9 +1093,9 @@
     "guideLink": "일본에서 진료비를 내는 방법"
   },
   "hubPage": {
-    "prefectureHeading": "{prefecture}의 의료 서비스",
-    "cityHeading": "{prefecture} {city}의 의료 서비스",
-    "prefectureMeta": "일본 {prefecture}의 병원과 의료 서비스. 시·구와 의료기관을 둘러보세요.",
+    "prefectureHeading": "{prefecture}의 의사·병원",
+    "cityHeading": "{prefecture} {city}의 의사·병원",
+    "prefectureMeta": "일본 {prefecture}의 의사와 병원, 각 병원의 사용 언어를 찾아보세요. 시·구, 진료과, 언어별로 둘러볼 수 있습니다.",
     "cityMeta": "{prefecture} {city}의 병원과 의료 서비스. 주소, 전화, 직원이 구사하는 언어.",
     "citiesHeading": "시·구",
     "facilitiesHeading": "병원",
