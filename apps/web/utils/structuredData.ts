@@ -7,9 +7,9 @@ import { canonicalUrl } from './seo'
 import type { FacilitySearchResult } from './searchDirectory'
 import {
     CONTACT_EMAIL,
-    NPO_FOUNDING_DATE,
     NPO_LEGAL_NAME,
     NPO_REGISTRATION_NUMBER,
+    ORGANIZATION_FOUNDING_YEAR,
     ORGANIZATION_PROFILE_URLS,
     SITE_LOGO,
     SITE_LOGO_SIZE,
@@ -544,7 +544,7 @@ export function organizationJsonLd(): JsonLdNode {
             caption: SITE_TITLE
         },
         email: CONTACT_EMAIL,
-        foundingDate: NPO_FOUNDING_DATE,
+        foundingDate: ORGANIZATION_FOUNDING_YEAR,
         identifier: {
             '@type': 'PropertyValue',
             name: 'Corporate number (法人番号)',

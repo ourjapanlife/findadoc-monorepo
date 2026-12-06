@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { expect } from 'chai'
 import { OpeningDay, Specialty, type Facility } from '@findadoc/graphql'
 import { facilityPhone, facilityWebsiteUrl } from '@/utils/searchDirectory'
@@ -385,6 +388,16 @@ describe('facilityItemListEntries', () => {
     })
 })
 
+/** The raw English about story: the i18n module compiles an imported locale into message functions. */
+function aboutStory(): string {
+    const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
+    const en = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8')) as {
+        about: { storyParagraph1: string }
+    }
+
+    return en.about.storyParagraph1
+}
+
 describe('organizationJsonLd', () => {
     it('identifies the NPO with the details published on the site', () => {
         const node = organizationJsonLd()
@@ -394,7 +407,9 @@ describe('organizationJsonLd', () => {
         expect(node.name).to.equal(SITE_TITLE)
         expect(node.legalName).to.equal(NPO_LEGAL_NAME)
         expect(node.email).to.equal(CONTACT_EMAIL)
-        expect(node.foundingDate).to.equal('2023-08-28')
+        // The founding the about page states, not the later NPO certification date.
+        expect(node.foundingDate).to.equal('2020')
+        expect(aboutStory()).to.include(`Founded in ${String(node.foundingDate)}`)
         expect(node.identifier).to.deep.equal({
             '@type': 'PropertyValue',
             name: 'Corporate number (法人番号)',
