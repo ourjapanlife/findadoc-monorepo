@@ -26,7 +26,10 @@ const client = new pg.Client(database)
 type CreatedListing = { submissionId: string | undefined, clinicName: string, doctorName: string }
 
 async function createListing(): Promise<CreatedListing> {
-    const tag = randomUUID().slice(0, 8)
+    // Letters only: a name with digits is refused (CONTAINS_INVALID_CHARACTER).
+    const tag = [...randomUUID().replaceAll('-', '').slice(0, 8)]
+        .map(hex => String.fromCharCode(97 + parseInt(hex, 16)))
+        .join('')
     const clinicName = `Review Check ${tag} Clinic`
     const lastName = `Reviewcheck${tag}`
     // A unique Tokyo number, so the duplicate check does not match another fixture.

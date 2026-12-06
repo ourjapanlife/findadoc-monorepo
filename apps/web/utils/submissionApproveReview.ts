@@ -1,5 +1,6 @@
 import type { Facility, HealthcareProfessional, LocalizedNameInput } from '@findadoc/graphql'
 import { Locale } from '@findadoc/graphql'
+import { hasJapaneseCharacters, hasLatinCharacters, isInvalidName } from '@findadoc/utils'
 import {
     invalidFacilityFields,
     type FacilityCheckedField,
@@ -104,12 +105,25 @@ type ProfessionalReviewFields = {
 const isCompleteName = (name: LocalizedNameInput | undefined) =>
     Boolean(name?.firstName.trim() && name.lastName.trim())
 
+/**
+ * The API's name rule: a first and a last name, no digit or symbol, no Japanese script in the
+ * romaji name, and no Latin letters in the Japanese name.
+ */
+export function isApprovableName(name: LocalizedNameInput | undefined): boolean {
+    if (!name || !isCompleteName(name)) {
+        return false
+    }
+    const parts = [name.firstName, name.lastName, name.middleName ?? ''].filter(part => part !== '')
+    const wrongScript = name.locale === Locale.JaJp ? hasLatinCharacters : hasJapaneseCharacters
+    return parts.every(part => !isInvalidName(part) && !wrongScript(part))
+}
+
 function professionalProblems(fields: ProfessionalReviewFields): ApproveProblem[] {
     const problems: ApproveProblem[] = []
-    if (!isCompleteName(professionalNameFor(fields.names, Locale.EnUs))) {
+    if (!isApprovableName(professionalNameFor(fields.names, Locale.EnUs))) {
         problems.push(PROFESSIONAL_PROBLEMS.romajiName)
     }
-    if (!isCompleteName(professionalNameFor(fields.names, Locale.JaJp))) {
+    if (!isApprovableName(professionalNameFor(fields.names, Locale.JaJp))) {
         problems.push(PROFESSIONAL_PROBLEMS.japaneseName)
     }
     if ((fields.degrees?.length ?? 0) === 0) {
