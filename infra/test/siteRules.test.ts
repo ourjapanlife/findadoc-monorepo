@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
-import { PREFIXED_LOCALES, siteRules } from '../lib/webStack.js'
+import { PREFIXED_LOCALES, siteHeaders, siteRules } from '../lib/webStack.js'
 
 const rules = siteRules()
 
@@ -57,7 +57,19 @@ describe('siteRules', () => {
         }
     })
 
-    it('ends with the not-found fallback', () => {
-        assert.deepEqual(rules.at(-1), { source: '/<*>', target: '/<*>.html', status: '404-200' })
+    it('tries the generated page, then ends with the 404 page', () => {
+        assert.deepEqual(rules.slice(-2), [
+            { source: '/<*>', target: '/<*>.html', status: '404-200' },
+            { source: '/<*>', target: '/404.html', status: '404' },
+        ])
+    })
+})
+
+describe('siteHeaders', () => {
+    it('serves markdown twins, llms.txt and robots.txt as UTF-8', () => {
+        const headers = siteHeaders()
+        assert.match(headers, /- pattern: '\*\*\/\*\.md'\n {4}headers:\n {6}- key: 'Content-Type'\n {8}value: 'text\/markdown; charset=utf-8'/)
+        assert.match(headers, /- pattern: '\/llms\.txt'\n {4}headers:\n {6}- key: 'Content-Type'\n {8}value: 'text\/plain; charset=utf-8'/)
+        assert.match(headers, /- pattern: '\/robots\.txt'/)
     })
 })

@@ -48,6 +48,7 @@ export class WebStack extends Stack {
             description: 'findadoc.jp site',
             buildSpec: siteBuildSpec(),
             customRules: siteRules(),
+            customHeaders: siteHeaders(),
         })
 
         const branch = new CfnBranch(this, 'ProductionBranch', {
@@ -206,5 +207,27 @@ export function siteRules(): CfnApp.CustomRuleProperty[] {
         { source: '/api/send', target: 'https://gateway.umami.is/api/send', status: '200' },
         ...clientRules,
         { source: '/<*>', target: '/<*>.html', status: '404-200' },
+        // A path with no generated file gets the site's 404 page, not Amplify's empty 404.
+        { source: '/<*>', target: '/404.html', status: '404' },
     ]
+}
+
+// Text files that agents read. Without a charset, a client may not read the Japanese in them as UTF-8.
+const TEXT_FILE_TYPES = [
+    { pattern: '**/*.md', contentType: 'text/markdown; charset=utf-8' },
+    { pattern: '/llms.txt', contentType: 'text/plain; charset=utf-8' },
+    { pattern: '/robots.txt', contentType: 'text/plain; charset=utf-8' },
+]
+
+/** Amplify custom headers, as customHttp.yml. Exported for `test/siteRules.test.ts`. */
+export function siteHeaders(): string {
+    return [
+        'customHeaders:',
+        ...TEXT_FILE_TYPES.flatMap(({ pattern, contentType }) => [
+            `  - pattern: '${pattern}'`,
+            '    headers:',
+            "      - key: 'Content-Type'",
+            `        value: '${contentType}'`,
+        ]),
+    ].join('\n')
 }
