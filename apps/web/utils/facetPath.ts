@@ -113,11 +113,15 @@ export function languageFacetDisplayName(locale: Locale): string {
     return englishLanguageName(languageTag)
 }
 
+/** Words a title keeps lower-case unless they come first ("Allergy and Immunology"). */
+const TITLE_MINOR_WORDS = new Set(['and', 'of', 'or', 'the'])
+
 export function specialtyFacetDisplayName(specialty: Specialty): string {
     return specialty
-        .replaceAll('_', ' ')
         .toLowerCase()
-        .replace(/\b\w/g, letter => letter.toUpperCase())
+        .split('_')
+        .map((word, index) => (index > 0 && TITLE_MINOR_WORDS.has(word) ? word : `${word.charAt(0).toUpperCase()}${word.slice(1)}`))
+        .join(' ')
 }
 
 export function isFacetSecondSegment(slug: string): boolean {

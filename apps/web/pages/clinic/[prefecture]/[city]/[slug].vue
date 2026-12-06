@@ -72,7 +72,7 @@ import { facilityCrumbs, facilityFacetLinks, facilityHubPaths } from '~/utils/di
 import { loadFacetLinkCatalog } from '~/utils/hubDirectory'
 import { isJapaneseLocale } from '~/utils/activeLocale'
 import { formatPageTitle } from '~/utils/site'
-import { breadcrumbListJsonLd, displayedLanguageCodes, jsonLdScript, medicalClinicJsonLd } from '~/utils/structuredData'
+import { breadcrumbListJsonLd, facilityLanguageCodes, jsonLdScript, medicalClinicJsonLd } from '~/utils/structuredData'
 import { localeDisplayOptions } from '~/stores/localeStore'
 import {
     facilityEmail,
@@ -160,10 +160,7 @@ const alternateName = computed(() => {
 
 const knownLanguageCodes = localeDisplayOptions.map(option => option.code)
 
-const availableLanguage = computed(() => displayedLanguageCodes(
-    facility.value.healthcareProfessionals.flatMap(professional => professional.spokenLanguages ?? []),
-    knownLanguageCodes
-))
+const availableLanguage = computed(() => facilityLanguageCodes(facility.value, knownLanguageCodes))
 
 const isOnline = computed(() => facility.value.online === true)
 

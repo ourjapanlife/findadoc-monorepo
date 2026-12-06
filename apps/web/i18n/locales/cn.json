@@ -1093,7 +1093,7 @@
     "prefectureHeading": "{prefecture}的医生和诊所",
     "cityHeading": "{prefecture}{city}的医生和诊所",
     "prefectureMeta": "查找日本{prefecture}的医生和诊所，以及各家可使用的语言。可按城市、科室和语言浏览。",
-    "cityMeta": "{prefecture}{city}的诊所和医疗服务。地址、电话，以及工作人员使用的语言。",
+    "cityMeta": "查找{prefecture}{city}的医生和诊所，以及各家可使用的语言。每家诊所均附有地址和电话。",
     "citiesHeading": "城市",
     "facilitiesHeading": "诊所",
     "facilityCount": "暂无诊所 | 1 家诊所 | {n} 家诊所",

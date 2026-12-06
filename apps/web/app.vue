@@ -109,13 +109,13 @@ useHead(() => {
     const noindex = isNoindexRoute(seoPath, route.query, clinicMode)
     const meta: Array<
       | {
-          property: 'og:url' | 'og:locale' | 'og:locale:alternate' | 'og:description' | 'og:image'
+          property: 'og:url' | 'og:title' | 'og:locale' | 'og:locale:alternate' | 'og:description' | 'og:image'
             | 'og:image:secure_url' | 'og:image:alt' | 'og:image:type' | 'og:image:width' | 'og:image:height'
           content: string
           key: string
       }
       | {
-          name: 'robots' | 'description' | 'twitter:description' | 'twitter:image' | 'twitter:image:alt'
+          name: 'robots' | 'description' | 'twitter:title' | 'twitter:description' | 'twitter:image' | 'twitter:image:alt'
           content: string
           key: string
       }
@@ -167,6 +167,14 @@ useHead(() => {
     if (slug === undefined && !isEntityRoute(route.path) && !isClinicLandingPath(route.path)) {
         const key = pageTitleKeyForPath(route.path)
         title = key ? t(pageMetaI18nKey(key)) : ''
+        if (title) {
+            // The same title the tab shows, so a shared link names the page, not only the brand.
+            const sharedTitle = formatPageTitle(title)
+            meta.push(
+                { property: 'og:title', content: sharedTitle, key: 'og:title' },
+                { name: 'twitter:title', content: sharedTitle, key: 'twitter:title' }
+            )
+        }
         const descriptionKey = pageDescriptionKeyForPath(route.path)
         if (descriptionKey) {
             const description = t(descriptionKey)

@@ -219,13 +219,13 @@ const crumbs = computed(() => {
         prefecturePath: prefecturePath.value
     }
     if (facet.value) {
+        // A language facet has one crumb name, on its own page and as the parent of a language x specialty page.
+        const languageCrumb = t('hubPage.languageChip', { language: facetLanguage.value })
         return facetCrumbs({
             ...shared,
-            parentFacetLabel: languageFacetPath.value
-                ? t('hubPage.languageChip', { language: facetLanguage.value })
-                : undefined,
+            parentFacetLabel: languageFacetPath.value ? languageCrumb : undefined,
             parentFacetPath: languageFacetPath.value,
-            facetLabel: facetLabel.value
+            facetLabel: facet.value.kind === 'language' ? languageCrumb : facetLabel.value
         })
     }
     return cityHubCrumbs({

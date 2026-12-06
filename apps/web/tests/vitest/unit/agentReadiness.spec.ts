@@ -99,6 +99,17 @@ describe('prefersMarkdown', () => {
     })
 })
 
+describe('privacy policy markdown twin', () => {
+    it('names the effective date the page shows', () => {
+        const en = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8')) as {
+            privacyPage: { date: string }
+        }
+        const effectiveDate = en.privacyPage.date.replace(/^Effective date:\s*/, '')
+
+        expect(readPublic('privacypolicy.md')).to.include(`Effective date published there: ${effectiveDate}.`)
+    })
+})
+
 describe('insurance markdown twin', () => {
     it('carries every English paragraph of the insurance page', () => {
         const en = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8')) as {

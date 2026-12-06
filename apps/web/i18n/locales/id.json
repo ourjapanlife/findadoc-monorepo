@@ -1103,7 +1103,7 @@
     "prefectureHeading": "Dokter dan klinik di {prefecture}",
     "cityHeading": "Dokter dan klinik di {city}, {prefecture}",
     "prefectureMeta": "Temukan dokter dan klinik di {prefecture}, Jepang, beserta bahasa yang digunakan di sana. Telusuri menurut kota, spesialisasi, dan bahasa.",
-    "cityMeta": "Klinik dan layanan kesehatan di {city}, {prefecture}. Alamat, telepon, dan bahasa yang digunakan oleh staf.",
+    "cityMeta": "Temukan dokter dan klinik di {city}, {prefecture}, beserta bahasa yang digunakan di sana. Alamat dan telepon setiap klinik.",
     "citiesHeading": "Kota",
     "facilitiesHeading": "Klinik",
     "facilityCount": "Tidak ada klinik | 1 klinik | {n} klinik",

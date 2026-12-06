@@ -1093,7 +1093,7 @@
     "prefectureHeading": "Mga doktor at klinika sa {prefecture}",
     "cityHeading": "Mga doktor at klinika sa {city}, {prefecture}",
     "prefectureMeta": "Maghanap ng mga doktor at klinika sa {prefecture}, Japan, at ang mga wikang ginagamit sa bawat isa. Tingnan ayon sa lungsod, espesyalidad, at wika.",
-    "cityMeta": "Mga klinika at serbisyo sa {city}, {prefecture}. Adres, telepono, at mga wika ng kawani.",
+    "cityMeta": "Maghanap ng mga doktor at klinika sa {city}, {prefecture}, at ang mga wikang ginagamit sa bawat isa. May adres at telepono ng bawat klinika.",
     "citiesHeading": "Mga lungsod",
     "facilitiesHeading": "Mga klinika",
     "facilityCount": "Walang klinika | 1 klinika | {n} klinika",
