@@ -4,22 +4,32 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect } from 'chai'
 import { Locale, Specialty } from '@findadoc/graphql'
-import { hubFacetLabel, hubPlaceName, specialtyMessageKey } from '@/utils/hubLabels'
+import { chinesePlaceName, PLACE_NAME_FORM_COUNTS } from '@/utils/chinesePlaceName'
+import { cardAddressSummary, hubFacetLabel, hubPlaceName, specialtyMessageKey } from '@/utils/hubLabels'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
-const en = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8')) as {
-    specialties: Record<string, string>
-}
+type SpecialtyMessages = { specialties: Record<string, string> }
+const readLocale = (file: string) =>
+    JSON.parse(readFileSync(join(rootDir, `i18n/locales/${file}.json`), 'utf8')) as SpecialtyMessages
+const en = readLocale('en')
 
 const fakeMessages: Record<string, string> = {
-    'specialties.dentistry': '牙医',
-    'specialties.obstetricsAndGynecology': '妇产科医生'
+    'specialties.dentistry': '牙科',
+    'specialties.obstetricsAndGynecology': '妇产科'
 }
 const t = (key: string) => fakeMessages[key] ?? key
 
 describe('hubPlaceName', () => {
-    it('uses the kanji name for Japanese and Chinese readers', () => {
+    it('uses the kanji name for Japanese readers', () => {
         expect(hubPlaceName('Tokyo', '東京都', 'ja-JP')).to.equal('東京都')
+        expect(hubPlaceName('Aichi', '愛知県', 'ja-JP')).to.equal('愛知県')
+    })
+
+    it('writes the kanji name in Simplified forms for Chinese readers', () => {
+        expect(hubPlaceName('Tokyo', '東京都', 'zh-CN')).to.equal('东京都')
+        expect(hubPlaceName('Aichi', '愛知県', 'zh-CN')).to.equal('爱知县')
+        expect(hubPlaceName('Kagoshima', '鹿児島県', 'zh-CN')).to.equal('鹿儿岛县')
+        expect(hubPlaceName('Okinawa', '沖縄県', 'zh-CN')).to.equal('冲绳县')
         expect(hubPlaceName('Minato', '港区', 'zh-CN')).to.equal('港区')
     })
 
@@ -27,6 +37,36 @@ describe('hubPlaceName', () => {
         expect(hubPlaceName('Tokyo', '東京都', 'ko-KR')).to.equal('Tokyo')
         expect(hubPlaceName('Tokyo', '東京都', 'en-US')).to.equal('Tokyo')
         expect(hubPlaceName('Tokyo', '', 'zh-CN')).to.equal('Tokyo')
+    })
+})
+
+describe('cardAddressSummary', () => {
+    const minato = { cityEn: 'Minato', cityJa: '港区', prefectureEn: 'Tokyo', prefectureJa: '東京都' }
+
+    it('writes the kanji, prefecture first, for Japanese and Simplified for Chinese', () => {
+        expect(cardAddressSummary(minato, 'ja-JP', true)).to.equal('東京都港区')
+        expect(cardAddressSummary(minato, 'zh-CN', false)).to.equal('东京都港区')
+        expect(cardAddressSummary(minato, 'en-US', false)).to.equal('Minato, Tokyo')
+    })
+
+    it('keeps the romaji line in Chinese when the city has no kanji name, so the city is not lost', () => {
+        const romajiCity = { ...minato, cityJa: '' }
+
+        expect(cardAddressSummary(romajiCity, 'zh-CN', false)).to.equal('Minato, Tokyo')
+    })
+})
+
+describe('chinesePlaceName', () => {
+    it('pairs every Japanese form with one Simplified form', () => {
+        expect(PLACE_NAME_FORM_COUNTS.simplified).to.equal(PLACE_NAME_FORM_COUNTS.japanese)
+    })
+
+    it('writes cities and wards in Simplified forms and keeps kana and Japanese-only characters', () => {
+        expect(chinesePlaceName('広島県')).to.equal('广岛县')
+        expect(chinesePlaceName('横浜市')).to.equal('横滨市')
+        expect(chinesePlaceName('兵庫県')).to.equal('兵库县')
+        expect(chinesePlaceName('栃木県')).to.equal('栃木县')
+        expect(chinesePlaceName('いちき串木野市')).to.equal('いちき串木野市')
     })
 })
 
@@ -47,7 +87,18 @@ describe('hubFacetLabel', () => {
     })
 
     it('names a specialty from the locale messages elsewhere', () => {
-        expect(hubFacetLabel(dentistry, 'zh-CN', t)).to.equal('牙医')
+        expect(hubFacetLabel(dentistry, 'zh-CN', t)).to.equal('牙科')
+    })
+
+    it('names the department, not the practitioner, in the Chinese, Vietnamese, and Korean hubs', () => {
+        const practitionerWords = { cn: /医生|医师|牙医/, vi: /Bác sĩ|Nha sĩ/, ko: /전문의|의사/ }
+        for (const [file, practitioner] of Object.entries(practitionerWords)) {
+            const { specialties } = readLocale(file)
+            for (const specialty of [Specialty.Dermatology, Specialty.Dentistry, Specialty.Pediatrics, Specialty.Surgery]) {
+                const label = specialties[specialtyMessageKey(specialty)]
+                expect(label, `${file} ${specialty}`).to.be.a('string').and.not.match(practitioner)
+            }
+        }
     })
 
     it('names a language in the reader\'s language', () => {

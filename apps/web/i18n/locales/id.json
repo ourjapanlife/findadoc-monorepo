@@ -12,9 +12,15 @@
   },
   "pageMetaDescription": {
     "about": "Organisasi nirlaba di Tokyo yang membantu Anda menemukan dokter yang berbahasa sama. Kenali kisah dan tim kami.",
-    "insurance": "Cara kerja asuransi kesehatan Jepang di klinik, arti bayar sendiri, dan apa yang dilakukan dengan asuransi perjalanan.",
+    "insurance": "Cara kerja asuransi kesehatan Jepang di klinik, arti bayar mandiri, dan apa yang dilakukan dengan asuransi perjalanan.",
     "npo": "Find a Doc, Japan adalah organisasi nirlaba terdaftar di Jepang. Dokumen wajib kami diterbitkan di sini.",
     "search": "Cari dokter dan klinik di seluruh Jepang berdasarkan bahasa yang mereka gunakan. Saring menurut spesialisasi, kota, asuransi, dan pembayaran."
+  },
+  "socialImage": {
+    "siteAlt": "{site}: temukan dokter di Jepang yang berbicara dalam bahasa Anda",
+    "aboutAlt": "{site}: layanan kesehatan di Jepang dalam bahasa Anda",
+    "insuranceAlt": "{site}: membayar dokter di Jepang? Baca panduannya",
+    "submitAlt": "{site}: kenal dokter yang berbicara dalam bahasa Anda? Tambahkan dokter"
   },
   "contactPage": {
     "heading": "Kontak",
@@ -93,6 +99,7 @@
     "browseAreaHeading": "Telusuri berdasarkan wilayah",
     "browseAreaLead": "Wilayah dengan daftar terbanyak saat ini.",
     "browseAreaAll": "Lihat semua wilayah",
+    "allPrefecturesHeading": "Semua prefektur",
     "howHeading": "Cara kerjanya",
     "howStep1Title": "Beri tahu kami apa yang Anda butuhkan",
     "howStep1Body": "Pilih jenis perawatan, bahasa, atau wilayah. Satu pilihan saja sudah cukup untuk mulai.",
@@ -1155,6 +1162,7 @@
   "doctorPage": {
     "backToSearch": "Kembali ke pencarian",
     "metaDescription": "{name} — {specialties}. Bahasa yang digunakan: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} di {clinic}, {city}. Bahasa yang digunakan: {languages}.",
     "specialtiesFallback": "tenaga kesehatan",
     "languagesFallback": "bahasa yang tercantum di profil",
     "specialties": "Spesialisasi",
@@ -1211,6 +1219,7 @@
     "introWeekend": "Belum ada klinik yang mencantumkan jam buka akhir pekan. | 1 klinik buka pada hari Sabtu atau Minggu. | {n} klinik buka pada hari Sabtu atau Minggu.",
     "introClosing": "Setiap klinik di bawah menampilkan wilayahnya, jam buka hari ini, dan bahasa yang digunakan di sana. Buka halaman klinik untuk alamat dan teleponnya. Jam buka dan asuransi bisa berubah, jadi tanyakan ke klinik sebelum datang.",
     "languageSpecialtyHeading": "{specialty} di {prefecture} dengan dokter berbahasa {language}",
+    "languageSpecialtyShortTitle": "{specialty} di {prefecture} ({language})",
     "languageSpecialtyMeta": "Temukan klinik {specialty} di {prefecture}, Jepang, dengan dokter yang berbahasa {language}. Alamat, telepon, jam buka, dan bahasa setiap dokter.",
     "introLanguageSpecialty": "Find a Doc mencantumkan {professionals} bidang {specialty} yang berbahasa {language}, di {clinics} di {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Spesialisasi lain dengan dokter berbahasa {language}",
@@ -1221,7 +1230,7 @@
     "languageSpecialtyChip": "{specialty} (berbahasa {language})",
     "faqHeading": "Pertanyaan tentang daftar ini",
     "faqInsuranceQuestion": "Apakah klinik ini menerima asuransi kesehatan publik Jepang?",
-    "faqInsuranceAnswer": "Menerima asuransi kesehatan publik Jepang: {accepted}. Hanya bayar sendiri: {selfPay}. Belum diketahui: {unknown}. Tanyakan ke klinik sebelum datang.",
+    "faqInsuranceAnswer": "Menerima asuransi kesehatan publik Jepang: {accepted}. Hanya bayar mandiri: {selfPay}. Belum diketahui: {unknown}. Tanyakan ke klinik sebelum datang.",
     "faqLanguagesQuestion": "Bahasa apa lagi yang digunakan dokter di daftar ini?",
     "faqLanguagesAnswer": "Sebagian dokter dalam daftar ini juga berbahasa {languages}. Setiap klinik di bawah mencantumkan bahasa yang digunakan di sana.",
     "faqCardQuestion": "Apakah bisa membayar dengan kartu kredit?",

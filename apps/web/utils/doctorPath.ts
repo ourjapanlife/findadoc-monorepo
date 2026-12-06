@@ -1,6 +1,6 @@
 import type { HealthcareProfessional, LocalizedName } from '@findadoc/graphql'
 import { FACILITY_ID_SEPARATOR, facilityIdFromSlugParam, slugifySegment } from './clinicPath'
-import { SITE_TITLE } from './site'
+import { directoryDocumentTitle } from './site'
 
 /**
  * Same `--` join as clinic URLs: professional IDs are UUIDs, so a single hyphen
@@ -38,21 +38,7 @@ export function professionalPath(professional: Pick<HealthcareProfessional, 'id'
     return `/doctor/${slug}${DOCTOR_ID_SEPARATOR}${professional.id}`
 }
 
-/**
- * Document title *before* `formatPageTitle` adds the brand suffix, so the
- * branded result stays within 60 characters.
- */
-export function professionalDocumentTitle(name: string): string {
-    const maxName = 60 - ` · ${SITE_TITLE}`.length
-    const trimmed = name.trim()
-
-    if (trimmed.length <= maxName) {
-        return trimmed
-    }
-
-    if (maxName <= 1) {
-        return '…'
-    }
-
-    return `${trimmed.slice(0, maxName - 1).trimEnd()}…`
+/** The title of a doctor page before `formatPageTitle` adds the brand: see `directoryDocumentTitle`. */
+export function professionalDocumentTitle(name: string, city = '', localeCode = 'en-US'): string {
+    return directoryDocumentTitle(name, city, localeCode)
 }

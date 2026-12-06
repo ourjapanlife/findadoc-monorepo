@@ -45,11 +45,13 @@
 // https://i18n.nuxtjs.org/docs/v8/api/vue-i18n
 
 import { computed, ref, useId, watch } from 'vue'
+import { useRoute } from 'vue-router'
 import type { Locale } from '#i18n'
 import type { Locale as GqlLocale } from '@findadoc/graphql'
 import { useLocaleStore } from '~/stores/localeStore'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { siteLanguage } from '~/utils/analyticsEvents'
+import { switchableLocaleCodes } from '~/utils/directoryLocales'
 
 const props = defineProps<{
     onPrimary?: boolean
@@ -59,15 +61,17 @@ const props = defineProps<{
 
 const { t, locale, setLocale } = useI18n()
 const localeStore = useLocaleStore()
+const route = useRoute()
 const { track } = useUmami()
 const selectId = useId()
 
 const localeOptions = computed(() => {
-    const codes = props.localeCodes
-    if (codes === undefined) {
-        return localeStore.mvpLocaleDisplayOptions
-    }
-    return localeStore.mvpLocaleDisplayOptions.filter(option => codes.includes(toI18nCode(option.code)))
+    const allowed = switchableLocaleCodes(
+        props.localeCodes ?? localeStore.mvpLocaleDisplayOptions.map(option => toI18nCode(option.code)),
+        route.path,
+        String(locale.value)
+    )
+    return localeStore.mvpLocaleDisplayOptions.filter(option => allowed.includes(toI18nCode(option.code)))
 })
 
 function toGqlCode(code: string): string {
