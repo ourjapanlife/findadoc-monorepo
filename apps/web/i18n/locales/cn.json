@@ -194,6 +194,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "条款与条件",
+    "subheading": "您可以如何使用 Find a Doc, Japan，以及您可以对我们有哪些期待。",
+    "privacyLink": "隐私政策",
+    "sections": {
+      "acceptance": {
+        "heading": "1. 接受条款",
+        "p1": "访问或使用 Find a Doc, Japan，即表示您同意遵守本条款与条件并受其约束。如果您不同意本条款的任何部分，请不要使用本网站。"
+      },
+      "use": {
+        "heading": "2. 网站的使用",
+        "p1": "您可以使用 Find a Doc, Japan 查找医疗机构，也可以根据自己的意愿建议补充或更正信息。这些使用须遵守以下条件。",
+        "eligibility": {
+          "heading": "a. 使用资格",
+          "p1": "您必须年满 18 岁才能使用 Find a Doc, Japan。"
+        },
+        "accounts": {
+          "heading": "b. 用户账户",
+          "p1": "为使用网站的某些功能，您可能需要创建用户账户。您有责任对账户信息保密，并对在您账户下发生的一切活动负责。"
+        },
+        "accuracy": {
+          "heading": "c. 信息的准确性",
+          "p1": "用户须对所提供信息的准确性负责，包括向网站添加新的医院和医生。提供误导性或虚假的信息可能导致您的账户被暂停。"
+        }
+      },
+      "content": {
+        "heading": "3. 用户提供的内容",
+        "directoryInformation": {
+          "heading": "a. 医院和医生信息",
+          "p1": "用户可以通过向网站添加新的医院和医生来作出贡献。提交此类信息，即表示您保证该信息准确、最新，并符合所有适用的法律。"
+        },
+        "license": {
+          "heading": "b. 用户提供内容的权利",
+          "p1": "向 Find a Doc, Japan 提交内容，即表示您授予本网站非独占、免版税、全球范围的许可，以使用、复制、修改、分发和展示该内容。"
+        }
+      },
+      "privacy": {
+        "heading": "4. 隐私",
+        "privacyPolicy": {
+          "heading": "a. 隐私政策",
+          "p1": "您对 Find a Doc, Japan 的使用还受我们的{privacyLink}约束。请阅读该政策，了解我们的做法。"
+        }
+      },
+      "liability": {
+        "heading": "5. 责任限制",
+        "disclaimer": {
+          "heading": "a. 免责声明",
+          "p1": "Find a Doc, Japan 作为一项面向用户的服务提供有关医院和医生的信息。我们不为网站上提供的信息背书，也不保证其准确性。建议用户自行核实信息。"
+        },
+        "noMedicalAdvice": {
+          "heading": "b. 不提供医疗建议",
+          "p1": "Find a Doc, Japan 不提供医疗建议。如需医疗建议和帮助，请咨询有资质的医疗专业人员。"
+        }
+      },
+      "termination": {
+        "heading": "6. 终止",
+        "p1": "Find a Doc, Japan 保留在任何时候、出于任何理由（包括违反本条款）且无需通知即终止或暂停您的账户及您对网站的访问的权利。"
+      },
+      "changes": {
+        "heading": "7. 条款与条件的变更",
+        "p1": "Find a Doc, Japan 保留在任何时候无需事先通知即更新或修改本条款与条件的权利。建议用户定期查看本条款。"
+      },
+      "law": {
+        "heading": "8. 适用法律",
+        "p1": "本条款与条件受日本法律管辖，并依照日本法律解释。",
+        "p2": "如果您对本条款与条件有任何疑问或顾虑，请联系我们：{email}。"
+      }
+    }
+  },
   "submitPage": {
     "firstName": "名",
     "firstNameValidation": "请输入名字（不含姓）",

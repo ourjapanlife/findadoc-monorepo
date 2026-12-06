@@ -194,6 +194,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "Termos e Condições",
+    "subheading": "Como você pode usar a Find a Doc, Japan e o que pode esperar de nós.",
+    "privacyLink": "Política de Privacidade",
+    "sections": {
+      "acceptance": {
+        "heading": "1. Aceitação dos Termos",
+        "p1": "Ao acessar ou usar a Find a Doc, Japan, você concorda em cumprir e ficar vinculado a estes termos e condições. Se não concordar com qualquer parte destes termos, não use o site."
+      },
+      "use": {
+        "heading": "2. Uso do Site",
+        "p1": "Você pode usar a Find a Doc, Japan para procurar prestadores de serviços de saúde e, se quiser, sugerir inclusões ou correções. As condições a seguir se aplicam a esse uso.",
+        "eligibility": {
+          "heading": "a. Elegibilidade",
+          "p1": "Você precisa ter pelo menos 18 anos para usar a Find a Doc, Japan."
+        },
+        "accounts": {
+          "heading": "b. Contas de Usuário",
+          "p1": "Para acessar determinados recursos do site, pode ser necessário criar uma conta de usuário. Você é responsável por manter a confidencialidade das informações da sua conta e por todas as atividades realizadas nela."
+        },
+        "accuracy": {
+          "heading": "c. Exatidão das Informações",
+          "p1": "Os usuários são responsáveis pela exatidão das informações fornecidas, inclusive ao adicionar novos hospitais e médicos ao site. Informações enganosas ou falsas podem levar à suspensão da sua conta."
+        }
+      },
+      "content": {
+        "heading": "3. Conteúdo Fornecido pelo Usuário",
+        "directoryInformation": {
+          "heading": "a. Informações sobre Hospitais e Médicos",
+          "p1": "Os usuários podem contribuir adicionando novos hospitais e médicos ao site. Ao enviar essas informações, você garante que elas são exatas, atualizadas e estão de acordo com todas as leis aplicáveis."
+        },
+        "license": {
+          "heading": "b. Direitos sobre o Conteúdo Fornecido pelo Usuário",
+          "p1": "Ao enviar conteúdo à Find a Doc, Japan, você concede ao site uma licença não exclusiva, isenta de royalties e de alcance mundial para usar, reproduzir, modificar, distribuir e exibir esse conteúdo."
+        }
+      },
+      "privacy": {
+        "heading": "4. Privacidade",
+        "privacyPolicy": {
+          "heading": "a. Política de Privacidade",
+          "p1": "O seu uso da Find a Doc, Japan também é regido pela nossa {privacyLink}. Leia-a para entender como tratamos as informações."
+        }
+      },
+      "liability": {
+        "heading": "5. Limitação de Responsabilidade",
+        "disclaimer": {
+          "heading": "a. Isenção de Responsabilidade",
+          "p1": "A Find a Doc, Japan fornece informações sobre hospitais e médicos como um serviço aos usuários. Não endossamos nem garantimos a exatidão das informações disponíveis no site. Recomendamos que os usuários verifiquem as informações por conta própria."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. Não É Aconselhamento Médico",
+          "p1": "A Find a Doc, Japan não oferece aconselhamento médico. Recomendamos que os usuários consultem profissionais de saúde qualificados para obter aconselhamento e assistência médica."
+        }
+      },
+      "termination": {
+        "heading": "6. Encerramento",
+        "p1": "A Find a Doc, Japan se reserva o direito de encerrar ou suspender a sua conta e o seu acesso ao site a qualquer momento, sem aviso, por qualquer motivo, inclusive a violação destes termos."
+      },
+      "changes": {
+        "heading": "7. Alterações nos Termos e Condições",
+        "p1": "A Find a Doc, Japan se reserva o direito de atualizar ou modificar estes termos e condições a qualquer momento, sem aviso prévio. Recomendamos que os usuários revisem os termos regularmente."
+      },
+      "law": {
+        "heading": "8. Lei Aplicável",
+        "p1": "Estes termos e condições são regidos e interpretados de acordo com as leis do Japão.",
+        "p2": "Se tiver dúvidas ou preocupações sobre estes termos e condições, entre em contato: {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "Nome",
     "firstNameValidation": "Informe um nome",

@@ -194,6 +194,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "Điều khoản và điều kiện",
+    "subheading": "Bạn có thể sử dụng Find a Doc, Japan như thế nào và bạn có thể mong đợi gì từ chúng tôi.",
+    "privacyLink": "Chính sách quyền riêng tư",
+    "sections": {
+      "acceptance": {
+        "heading": "1. Chấp nhận điều khoản",
+        "p1": "Khi truy cập hoặc sử dụng Find a Doc, Japan, bạn đồng ý tuân thủ và chịu ràng buộc bởi các điều khoản và điều kiện này. Nếu bạn không đồng ý với bất kỳ phần nào của các điều khoản này, bạn không nên sử dụng trang web."
+      },
+      "use": {
+        "heading": "2. Sử dụng trang web",
+        "p1": "Bạn có thể dùng Find a Doc, Japan để tìm cơ sở y tế và, nếu muốn, đề xuất bổ sung hoặc chỉnh sửa thông tin. Việc sử dụng đó tuân theo các điều kiện dưới đây.",
+        "eligibility": {
+          "heading": "a. Điều kiện sử dụng",
+          "p1": "Bạn phải từ 18 tuổi trở lên để sử dụng Find a Doc, Japan."
+        },
+        "accounts": {
+          "heading": "b. Tài khoản người dùng",
+          "p1": "Để sử dụng một số tính năng của trang web, bạn có thể cần tạo tài khoản người dùng. Bạn chịu trách nhiệm giữ bí mật thông tin tài khoản và chịu trách nhiệm về mọi hoạt động diễn ra trong tài khoản của mình."
+        },
+        "accuracy": {
+          "heading": "c. Tính chính xác của thông tin",
+          "p1": "Người dùng chịu trách nhiệm về tính chính xác của thông tin đã cung cấp, kể cả khi thêm bệnh viện và bác sĩ mới vào trang web. Thông tin gây hiểu lầm hoặc sai sự thật có thể dẫn đến việc tài khoản của bạn bị tạm ngưng."
+        }
+      },
+      "content": {
+        "heading": "3. Nội dung do người dùng cung cấp",
+        "directoryInformation": {
+          "heading": "a. Thông tin bệnh viện và bác sĩ",
+          "p1": "Người dùng có thể đóng góp bằng cách thêm bệnh viện và bác sĩ mới vào trang web. Khi gửi những thông tin này, bạn bảo đảm rằng thông tin đó chính xác, cập nhật và tuân thủ mọi luật hiện hành."
+        },
+        "license": {
+          "heading": "b. Quyền đối với nội dung do người dùng cung cấp",
+          "p1": "Khi gửi nội dung cho Find a Doc, Japan, bạn cấp cho trang web một giấy phép không độc quyền, miễn phí bản quyền, có hiệu lực trên toàn thế giới để sử dụng, sao chép, sửa đổi, phân phối và hiển thị nội dung đó."
+        }
+      },
+      "privacy": {
+        "heading": "4. Quyền riêng tư",
+        "privacyPolicy": {
+          "heading": "a. Chính sách quyền riêng tư",
+          "p1": "Việc bạn sử dụng Find a Doc, Japan cũng chịu sự điều chỉnh của {privacyLink} của chúng tôi. Vui lòng đọc chính sách này để hiểu cách chúng tôi xử lý thông tin."
+        }
+      },
+      "liability": {
+        "heading": "5. Giới hạn trách nhiệm",
+        "disclaimer": {
+          "heading": "a. Tuyên bố miễn trừ",
+          "p1": "Find a Doc, Japan cung cấp thông tin về bệnh viện và bác sĩ như một dịch vụ dành cho người dùng. Chúng tôi không xác nhận hay bảo đảm tính chính xác của thông tin trên trang web. Người dùng nên tự kiểm chứng thông tin."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. Không phải lời khuyên y tế",
+          "p1": "Find a Doc, Japan không đưa ra lời khuyên y tế. Người dùng nên tham khảo ý kiến của chuyên gia y tế có chuyên môn để được tư vấn và hỗ trợ y tế."
+        }
+      },
+      "termination": {
+        "heading": "6. Chấm dứt",
+        "p1": "Find a Doc, Japan có quyền chấm dứt hoặc tạm ngưng tài khoản và quyền truy cập trang web của bạn vào bất kỳ lúc nào mà không cần thông báo, vì bất kỳ lý do gì, kể cả khi bạn vi phạm các điều khoản này."
+      },
+      "changes": {
+        "heading": "7. Thay đổi điều khoản và điều kiện",
+        "p1": "Find a Doc, Japan có quyền cập nhật hoặc sửa đổi các điều khoản và điều kiện này vào bất kỳ lúc nào mà không cần thông báo trước. Người dùng nên thường xuyên xem lại các điều khoản."
+      },
+      "law": {
+        "heading": "8. Luật áp dụng",
+        "p1": "Các điều khoản và điều kiện này được điều chỉnh và giải thích theo pháp luật Nhật Bản.",
+        "p2": "Nếu bạn có câu hỏi hoặc thắc mắc về các điều khoản và điều kiện này, hãy liên hệ: {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "Tên",
     "firstNameValidation": "Nhập tên của bạn",

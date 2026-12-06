@@ -291,6 +291,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "Syarat dan Ketentuan",
+    "subheading": "Cara Anda dapat menggunakan Find a Doc, Japan, dan apa yang dapat Anda harapkan dari kami.",
+    "privacyLink": "Kebijakan Privasi",
+    "sections": {
+      "acceptance": {
+        "heading": "1. Penerimaan Ketentuan",
+        "p1": "Dengan mengakses atau menggunakan Find a Doc, Japan, Anda setuju untuk mematuhi dan terikat oleh syarat dan ketentuan ini. Jika Anda tidak setuju dengan bagian mana pun dari ketentuan ini, Anda sebaiknya tidak menggunakan situs web ini."
+      },
+      "use": {
+        "heading": "2. Penggunaan Situs Web",
+        "p1": "Anda dapat menggunakan Find a Doc, Japan untuk mencari penyedia layanan kesehatan dan, jika Anda mau, menyarankan penambahan atau koreksi. Ketentuan berikut berlaku untuk penggunaan tersebut.",
+        "eligibility": {
+          "heading": "a. Kelayakan",
+          "p1": "Anda harus berusia minimal 18 tahun untuk menggunakan Find a Doc, Japan."
+        },
+        "accounts": {
+          "heading": "b. Akun Pengguna",
+          "p1": "Untuk mengakses fitur tertentu di situs web, Anda mungkin perlu membuat akun pengguna. Anda bertanggung jawab menjaga kerahasiaan informasi akun Anda dan atas semua aktivitas yang terjadi di akun Anda."
+        },
+        "accuracy": {
+          "heading": "c. Keakuratan Informasi",
+          "p1": "Pengguna bertanggung jawab atas keakuratan informasi yang diberikan, termasuk saat menambahkan rumah sakit dan dokter baru ke situs web. Informasi yang menyesatkan atau palsu dapat mengakibatkan akun Anda ditangguhkan."
+        }
+      },
+      "content": {
+        "heading": "3. Konten dari Pengguna",
+        "directoryInformation": {
+          "heading": "a. Informasi Rumah Sakit dan Dokter",
+          "p1": "Pengguna dapat berkontribusi dengan menambahkan rumah sakit dan dokter baru ke situs web. Dengan mengirimkan informasi tersebut, Anda menjamin bahwa informasi itu akurat, terkini, dan sesuai dengan semua hukum yang berlaku."
+        },
+        "license": {
+          "heading": "b. Hak atas Konten dari Pengguna",
+          "p1": "Dengan mengirimkan konten ke Find a Doc, Japan, Anda memberikan kepada situs web lisensi noneksklusif, bebas royalti, dan berlaku di seluruh dunia untuk menggunakan, memperbanyak, mengubah, mendistribusikan, dan menampilkan konten tersebut."
+        }
+      },
+      "privacy": {
+        "heading": "4. Privasi",
+        "privacyPolicy": {
+          "heading": "a. Kebijakan Privasi",
+          "p1": "Penggunaan Find a Doc, Japan oleh Anda juga diatur oleh {privacyLink} kami. Silakan baca kebijakan tersebut untuk memahami cara kami menangani informasi."
+        }
+      },
+      "liability": {
+        "heading": "5. Batasan Tanggung Jawab",
+        "disclaimer": {
+          "heading": "a. Penafian",
+          "p1": "Find a Doc, Japan menyediakan informasi tentang rumah sakit dan dokter sebagai layanan bagi pengguna. Kami tidak mendukung atau menjamin keakuratan informasi yang tersedia di situs web. Pengguna dianjurkan untuk memverifikasi informasi secara mandiri."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. Bukan Nasihat Medis",
+          "p1": "Find a Doc, Japan tidak memberikan nasihat medis. Pengguna disarankan untuk berkonsultasi dengan tenaga kesehatan yang berkualifikasi untuk mendapatkan nasihat dan bantuan medis."
+        }
+      },
+      "termination": {
+        "heading": "6. Pengakhiran",
+        "p1": "Find a Doc, Japan berhak mengakhiri atau menangguhkan akun Anda dan akses Anda ke situs web kapan saja tanpa pemberitahuan, dengan alasan apa pun, termasuk pelanggaran terhadap ketentuan ini."
+      },
+      "changes": {
+        "heading": "7. Perubahan Syarat dan Ketentuan",
+        "p1": "Find a Doc, Japan berhak memperbarui atau mengubah syarat dan ketentuan ini kapan saja tanpa pemberitahuan sebelumnya. Pengguna dianjurkan untuk meninjau ketentuan ini secara berkala."
+      },
+      "law": {
+        "heading": "8. Hukum yang Berlaku",
+        "p1": "Syarat dan ketentuan ini diatur oleh dan ditafsirkan sesuai dengan hukum Jepang.",
+        "p2": "Jika Anda memiliki pertanyaan atau keluhan tentang syarat dan ketentuan ini, hubungi kami: {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "Nama depan",
     "firstNameValidation": "Masukkan nama depan",

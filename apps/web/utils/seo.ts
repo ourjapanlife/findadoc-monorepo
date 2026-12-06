@@ -1,7 +1,6 @@
 import {
     DEFAULT_LOCALE_CODE,
     LOCALE_CODES,
-    localeCodeFromPath,
     localizedPath,
     unlocalizedPath
 } from './localePath'
@@ -20,17 +19,6 @@ import { PAGE_SOCIAL_IMAGES, SITE_ORIGIN, SITE_SITEMAP_URL, SITE_SOCIAL_IMAGE, S
 export const ROBOTS_DISALLOW_PATHS = ['/moderation', '/my-page', '/login', '/book'] as const
 
 export const DEFAULT_OG_LOCALE = 'en_US'
-
-/**
- * Marketing pages whose body is still English only. They render in every locale, so a
- * translated header and footer keep their links, but only the English URL is indexed.
- */
-export const ENGLISH_ONLY_PAGE_PATHS = ['/terms'] as const
-
-function isEnglishOnlyPage(path: string): boolean {
-    const bare = unlocalizedPath(normalisePagePath(path))
-    return ENGLISH_ONLY_PAGE_PATHS.some(page => page === bare)
-}
 
 function normalisePagePath(path: string): string {
     const withoutQuery = path.split('?')[0]?.split('#')[0] ?? ''
@@ -87,9 +75,6 @@ export type HreflangAlternate = {
 export function indexableLocaleCodes(path: string): readonly string[] {
     if (isClinicLandingPath(path)) {
         return LOCALE_CODES
-    }
-    if (isEnglishOnlyPage(path)) {
-        return [DEFAULT_LOCALE_CODE]
     }
     return isEntityRoute(path) ? directoryLocaleCodesForPath(path) : LOCALE_CODES
 }
@@ -229,10 +214,6 @@ export function isNoindexRoute(
     }
 
     if (normalised === '/404') {
-        return true
-    }
-
-    if (isEnglishOnlyPage(normalised) && localeCodeFromPath(path) !== DEFAULT_LOCALE_CODE) {
         return true
     }
 
