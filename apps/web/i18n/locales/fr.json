@@ -1117,7 +1117,17 @@
     "genderHeading": "{doctors} à {prefecture}",
     "genderMeta": "Cliniques avec des {doctors} à {prefecture}, au Japon. Adresse, téléphone et langues du personnel.",
     "relatedGendersHeading": "Aussi dans cette préfecture",
-    "nearbyGenderHeading": "{doctors} dans d’autres préfectures"
+    "nearbyGenderHeading": "{doctors} dans d’autres préfectures",
+    "introSpecialty": "Find a Doc répertorie {professionals} en {specialty} dans {clinics} à {prefecture}.",
+    "introLanguage": "Find a Doc répertorie {professionals} parlant {language} dans {clinics} à {prefecture}.",
+    "introGender": "Cette page répertorie {professionals} dans {clinics} à {prefecture}.",
+    "introOneCity": "Tous se trouvent à {city}.",
+    "introCities": "La plupart se trouvent à {cities}, sur {count} villes et arrondissements de cette liste.",
+    "introLanguages": "Autres langues parlées : {languages}.",
+    "introInsurance": "Aucune clinique ne nous a indiqué accepter l'assurance maladie publique japonaise. | 1 clinique indique accepter l'assurance maladie publique japonaise. | {n} cliniques indiquent accepter l'assurance maladie publique japonaise.",
+    "introFemale": "Aucun professionnel de cette liste n'est enregistré comme femme. | 1 professionnelle de cette liste est une femme. | {n} professionnelles de cette liste sont des femmes.",
+    "introWeekend": "Aucune clinique n'indique d'horaires le week-end. | 1 clinique ouvre le samedi ou le dimanche. | {n} cliniques ouvrent le samedi ou le dimanche.",
+    "introClosing": "Chaque clinique ci-dessous indique son adresse, son téléphone et les langues de ses médecins. Les horaires et l'assurance peuvent changer : vérifiez auprès de la clinique avant de vous déplacer."
   },
   "breadcrumbs": {
     "navLabel": "Fil d’Ariane",

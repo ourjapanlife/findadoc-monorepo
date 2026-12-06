@@ -1127,7 +1127,17 @@
     "genderHeading": "{prefecture} मा {doctors}",
     "genderMeta": "जापानको {prefecture} मा {doctors} भएका क्लिनिक। ठेगाना, फोन र कर्मचारीले बोल्ने भाषाहरू।",
     "relatedGendersHeading": "यस प्रिफेक्चरमा पनि",
-    "nearbyGenderHeading": "अन्य प्रिफेक्चरमा {doctors}"
+    "nearbyGenderHeading": "अन्य प्रिफेक्चरमा {doctors}",
+    "introSpecialty": "Find a Doc मा {prefecture} का {clinics} मा {specialty} का {professionals} सूचीबद्ध छन्।",
+    "introLanguage": "Find a Doc मा {prefecture} का {clinics} मा {language} बोल्ने {professionals} सूचीबद्ध छन्।",
+    "introGender": "यस पृष्ठमा {prefecture} का {clinics} मा {professionals} सूचीबद्ध छन्।",
+    "introOneCity": "सबै {city} मा छन्।",
+    "introCities": "यस सूचीका {count} शहर र वडामध्ये धेरैजसो {cities} मा छन्।",
+    "introLanguages": "यहाँ बोलिने अन्य भाषाहरू: {languages}।",
+    "introInsurance": "जापानको सार्वजनिक स्वास्थ्य बीमा लिन्छौं भनेर कुनै क्लिनिकले बताएको छैन। | 1 क्लिनिकले जापानको सार्वजनिक स्वास्थ्य बीमा लिन्छ भनेको छ। | {n} क्लिनिकले जापानको सार्वजनिक स्वास्थ्य बीमा लिन्छौं भनेका छन्।",
+    "introFemale": "यहाँ कुनै स्वास्थ्यकर्मी महिलाको रूपमा दर्ता छैनन्। | यहाँ 1 जना महिला स्वास्थ्यकर्मी छन्। | यहाँ {n} जना महिला स्वास्थ्यकर्मी छन्।",
+    "introWeekend": "कुनै क्लिनिकले सप्ताहन्तको समय दिएको छैन। | 1 क्लिनिक शनिबार वा आइतबार खुल्छ। | {n} क्लिनिक शनिबार वा आइतबार खुल्छन्।",
+    "introClosing": "तलका प्रत्येक क्लिनिकमा ठेगाना, फोन र डाक्टरले बोल्ने भाषाहरू छन्। समय र बीमा परिवर्तन हुन सक्छ, त्यसैले जानुअघि क्लिनिकसँग सोध्नुहोस्।"
   },
   "toast": {
     "successTitle": "सम्पन्न",

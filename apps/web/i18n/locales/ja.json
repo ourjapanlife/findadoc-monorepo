@@ -1123,7 +1123,17 @@
     "genderHeading": "{prefecture}の{doctors}",
     "genderMeta": "{prefecture}で{doctors}がいるクリニック。住所、電話番号、スタッフが話す言語。",
     "relatedGendersHeading": "この都道府県のほかの医師",
-    "nearbyGenderHeading": "ほかの都道府県の{doctors}"
+    "nearbyGenderHeading": "ほかの都道府県の{doctors}",
+    "introSpecialty": "{prefecture}で{specialty}の医療従事者{professionals}、クリニック{clinics}を掲載しています。",
+    "introLanguage": "{prefecture}で{language}を話す医療従事者{professionals}、クリニック{clinics}を掲載しています。",
+    "introGender": "このページでは{prefecture}の医療従事者{professionals}、クリニック{clinics}を掲載しています。",
+    "introOneCity": "すべて{city}にあります。",
+    "introCities": "{count}の市区町村のうち、特に多いのは{cities}です。",
+    "introLanguages": "ほかに話せる言語：{languages}。",
+    "introInsurance": "日本の公的医療保険が使えると回答したクリニックはまだありません。 | 日本の公的医療保険が使えると回答したクリニックは1件です。 | 日本の公的医療保険が使えると回答したクリニックは{n}件です。",
+    "introFemale": "女性として登録された医療従事者はいません。 | 女性の医療従事者は1人です。 | 女性の医療従事者は{n}人です。",
+    "introWeekend": "週末の診療時間を掲載しているクリニックはありません。 | 土曜または日曜に診療するクリニックは1件です。 | 土曜または日曜に診療するクリニックは{n}件です。",
+    "introClosing": "各クリニックの住所、電話番号、医師が話す言語を下に掲載しています。診療時間や保険の扱いは変わることがあるため、受診前にクリニックへご確認ください。"
   },
   "breadcrumbs": {
     "navLabel": "パンくず",

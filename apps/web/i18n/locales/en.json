@@ -1127,7 +1127,17 @@
     "genderHeading": "{doctors} in {prefecture}",
     "genderMeta": "{doctors} at clinics in {prefecture}, Japan. Address, phone and the languages spoken by staff.",
     "relatedGendersHeading": "Also in this prefecture",
-    "nearbyGenderHeading": "{doctors} in other prefectures"
+    "nearbyGenderHeading": "{doctors} in other prefectures",
+    "introSpecialty": "Find a Doc lists {professionals} practising {specialty} at {clinics} in {prefecture}.",
+    "introLanguage": "Find a Doc lists {professionals} who speak {language} at {clinics} in {prefecture}.",
+    "introGender": "Find a Doc lists {professionals} on this page, at {clinics} in {prefecture}.",
+    "introOneCity": "All of them are in {city}.",
+    "introCities": "Most are in {cities}, out of {count} cities and wards on this list.",
+    "introLanguages": "Other languages spoken here include {languages}.",
+    "introInsurance": "No clinic here has told us it takes Japanese public health insurance. | 1 clinic here says it takes Japanese public health insurance. | {n} clinics here say they take Japanese public health insurance.",
+    "introFemale": "No professional listed here is recorded as a woman. | 1 professional listed here is a woman. | {n} professionals listed here are women.",
+    "introWeekend": "No clinic here lists weekend hours. | 1 clinic here opens on Saturday or Sunday. | {n} clinics here open on Saturday or Sunday.",
+    "introClosing": "Each clinic below shows its address, phone and the languages its doctors speak. Hours and insurance can change, so check with the clinic before you go."
   },
   "toast": {
     "successTitle": "Done",

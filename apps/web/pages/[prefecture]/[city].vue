@@ -58,6 +58,12 @@
             </p>
         </header>
 
+        <HubFacetIntro
+            :facet="facet"
+            :facet-label="facetLabel"
+            :prefecture="displayPrefecture"
+        />
+
         <HubRelatedFacets
             :heading="samePlaceHeading"
             :items="samePlaceItems"

@@ -1117,7 +1117,17 @@
     "genderHeading": "{doctors} tại {prefecture}",
     "genderMeta": "Phòng khám có {doctors} tại {prefecture}, Nhật Bản. Địa chỉ, điện thoại và ngôn ngữ của nhân viên.",
     "relatedGendersHeading": "Cũng trong tỉnh này",
-    "nearbyGenderHeading": "{doctors} ở tỉnh khác"
+    "nearbyGenderHeading": "{doctors} ở tỉnh khác",
+    "introSpecialty": "Find a Doc có {professionals} chuyên khoa {specialty} tại {clinics} ở {prefecture}.",
+    "introLanguage": "Find a Doc có {professionals} nói {language} tại {clinics} ở {prefecture}.",
+    "introGender": "Trang này có {professionals} tại {clinics} ở {prefecture}.",
+    "introOneCity": "Tất cả đều ở {city}.",
+    "introCities": "Nhiều nhất là ở {cities}, trong tổng số {count} thành phố và quận trong danh sách.",
+    "introLanguages": "Các ngôn ngữ khác được sử dụng ở đây gồm {languages}.",
+    "introInsurance": "Chưa có phòng khám nào cho biết nhận bảo hiểm y tế công của Nhật Bản. | 1 phòng khám cho biết nhận bảo hiểm y tế công của Nhật Bản. | {n} phòng khám cho biết nhận bảo hiểm y tế công của Nhật Bản.",
+    "introFemale": "Không có nhân viên y tế nào được ghi nhận là nữ. | Có 1 nhân viên y tế là nữ. | Có {n} nhân viên y tế là nữ.",
+    "introWeekend": "Chưa có phòng khám nào ghi giờ làm việc cuối tuần. | 1 phòng khám mở cửa vào thứ Bảy hoặc Chủ nhật. | {n} phòng khám mở cửa vào thứ Bảy hoặc Chủ nhật.",
+    "introClosing": "Mỗi phòng khám bên dưới có địa chỉ, điện thoại và ngôn ngữ bác sĩ sử dụng. Giờ làm việc và bảo hiểm có thể thay đổi, hãy hỏi phòng khám trước khi đến."
   },
   "breadcrumbs": {
     "navLabel": "Đường dẫn",

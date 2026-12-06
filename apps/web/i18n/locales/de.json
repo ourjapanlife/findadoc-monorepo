@@ -1117,7 +1117,17 @@
     "genderHeading": "{doctors}, Präfektur {prefecture}",
     "genderMeta": "Kliniken mit {doctors} in {prefecture}, Japan. Adresse, Telefon und Sprachen des Personals.",
     "relatedGendersHeading": "Ebenfalls in dieser Präfektur",
-    "nearbyGenderHeading": "{doctors} in anderen Präfekturen"
+    "nearbyGenderHeading": "{doctors} in anderen Präfekturen",
+    "introSpecialty": "Find a Doc listet {professionals} für {specialty} in {clinics} in {prefecture}.",
+    "introLanguage": "Find a Doc listet {professionals}, die {language} sprechen, in {clinics} in {prefecture}.",
+    "introGender": "Diese Seite listet {professionals} in {clinics} in {prefecture}.",
+    "introOneCity": "Alle befinden sich in {city}.",
+    "introCities": "Die meisten sind in {cities}, von {count} Städten und Bezirken auf dieser Liste.",
+    "introLanguages": "Weitere gesprochene Sprachen: {languages}.",
+    "introInsurance": "Noch keine Klinik hat angegeben, die japanische gesetzliche Krankenversicherung anzunehmen. | 1 Klinik gibt an, die japanische gesetzliche Krankenversicherung anzunehmen. | {n} Kliniken geben an, die japanische gesetzliche Krankenversicherung anzunehmen.",
+    "introFemale": "Keine Fachkraft ist hier als Frau eingetragen. | 1 Fachkraft auf dieser Liste ist eine Frau. | {n} Fachkräfte auf dieser Liste sind Frauen.",
+    "introWeekend": "Keine Klinik gibt Wochenendzeiten an. | 1 Klinik hat am Samstag oder Sonntag geöffnet. | {n} Kliniken haben am Samstag oder Sonntag geöffnet.",
+    "introClosing": "Jede Klinik unten zeigt Adresse, Telefon und die Sprachen ihrer Ärzte. Öffnungszeiten und Versicherung können sich ändern, frag also vor dem Besuch bei der Klinik nach."
   },
   "breadcrumbs": {
     "navLabel": "Brotkrumen",

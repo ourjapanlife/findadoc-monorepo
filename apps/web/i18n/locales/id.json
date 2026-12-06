@@ -1127,7 +1127,17 @@
     "genderHeading": "{doctors} di {prefecture}",
     "genderMeta": "Klinik dengan {doctors} di {prefecture}, Jepang. Alamat, telepon, dan bahasa yang digunakan oleh staf.",
     "relatedGendersHeading": "Juga di prefektur ini",
-    "nearbyGenderHeading": "{doctors} di prefektur lain"
+    "nearbyGenderHeading": "{doctors} di prefektur lain",
+    "introSpecialty": "Find a Doc mencantumkan {professionals} bidang {specialty} di {clinics} di {prefecture}.",
+    "introLanguage": "Find a Doc mencantumkan {professionals} yang berbahasa {language} di {clinics} di {prefecture}.",
+    "introGender": "Halaman ini mencantumkan {professionals} di {clinics} di {prefecture}.",
+    "introOneCity": "Semuanya berada di {city}.",
+    "introCities": "Paling banyak di {cities}, dari {count} kota dan distrik dalam daftar ini.",
+    "introLanguages": "Bahasa lain yang digunakan: {languages}.",
+    "introInsurance": "Belum ada klinik yang menyatakan menerima asuransi kesehatan publik Jepang. | 1 klinik menyatakan menerima asuransi kesehatan publik Jepang. | {n} klinik menyatakan menerima asuransi kesehatan publik Jepang.",
+    "introFemale": "Tidak ada tenaga kesehatan yang tercatat sebagai perempuan. | 1 tenaga kesehatan di daftar ini adalah perempuan. | {n} tenaga kesehatan di daftar ini adalah perempuan.",
+    "introWeekend": "Belum ada klinik yang mencantumkan jam buka akhir pekan. | 1 klinik buka pada hari Sabtu atau Minggu. | {n} klinik buka pada hari Sabtu atau Minggu.",
+    "introClosing": "Setiap klinik di bawah menampilkan alamat, telepon, dan bahasa dokternya. Jam buka dan asuransi bisa berubah, jadi tanyakan ke klinik sebelum datang."
   },
   "toast": {
     "successTitle": "Selesai",

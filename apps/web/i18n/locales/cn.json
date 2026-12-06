@@ -1117,7 +1117,17 @@
     "genderHeading": "{prefecture}的{doctors}",
     "genderMeta": "日本{prefecture}有{doctors}的诊所。地址、电话，以及工作人员使用的语言。",
     "relatedGendersHeading": "本都道府县的其他医生",
-    "nearbyGenderHeading": "其他都道府县的{doctors}"
+    "nearbyGenderHeading": "其他都道府县的{doctors}",
+    "introSpecialty": "Find a Doc 收录了{prefecture}{clinics}中从事{specialty}的{professionals}医疗人员。",
+    "introLanguage": "Find a Doc 收录了{prefecture}{clinics}中会说{language}的{professionals}医疗人员。",
+    "introGender": "本页收录了{prefecture}{clinics}中的{professionals}医疗人员。",
+    "introOneCity": "全部位于{city}。",
+    "introCities": "本列表涵盖{count}个市区，最多的是{cities}。",
+    "introLanguages": "这里还可使用的语言包括：{languages}。",
+    "introInsurance": "尚无诊所告知我们可使用日本公共医疗保险。 | 有1家诊所表示可使用日本公共医疗保险。 | 有{n}家诊所表示可使用日本公共医疗保险。",
+    "introFemale": "这里没有登记为女性的医疗人员。 | 这里有1位女性医疗人员。 | 这里有{n}位女性医疗人员。",
+    "introWeekend": "这里没有诊所登记周末营业时间。 | 有1家诊所周六或周日营业。 | 有{n}家诊所周六或周日营业。",
+    "introClosing": "下方每家诊所都列出了地址、电话以及医生使用的语言。营业时间和保险政策可能变化，就诊前请向诊所确认。"
   },
   "breadcrumbs": {
     "navLabel": "面包屑导航",

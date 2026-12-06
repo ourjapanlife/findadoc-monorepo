@@ -1117,7 +1117,17 @@
     "genderHeading": "{doctors} sa {prefecture}",
     "genderMeta": "Mga klinika na may {doctors} sa {prefecture}, Japan. Adres, telepono, at mga wika ng kawani.",
     "relatedGendersHeading": "Nasa prefecture din na ito",
-    "nearbyGenderHeading": "{doctors} sa ibang prepektura"
+    "nearbyGenderHeading": "{doctors} sa ibang prepektura",
+    "introSpecialty": "Nakalista sa Find a Doc ang {professionals} sa {specialty} sa {clinics} sa {prefecture}.",
+    "introLanguage": "Nakalista sa Find a Doc ang {professionals} na nagsasalita ng {language} sa {clinics} sa {prefecture}.",
+    "introGender": "Nakalista sa pahinang ito ang {professionals} sa {clinics} sa {prefecture}.",
+    "introOneCity": "Lahat sila ay nasa {city}.",
+    "introCities": "Karamihan ay nasa {cities}, mula sa {count} lungsod at ward sa listahang ito.",
+    "introLanguages": "Iba pang wikang ginagamit dito: {languages}.",
+    "introInsurance": "Wala pang klinikang nagsabing tumatanggap sila ng pampublikong health insurance ng Japan. | 1 klinika ang nagsasabing tumatanggap ito ng pampublikong health insurance ng Japan. | {n} klinika ang nagsasabing tumatanggap sila ng pampublikong health insurance ng Japan.",
+    "introFemale": "Walang propesyonal dito na nakatalang babae. | 1 propesyonal dito ang babae. | {n} propesyonal dito ang babae.",
+    "introWeekend": "Walang klinikang naglista ng oras tuwing weekend. | 1 klinika ang bukas tuwing Sabado o Linggo. | {n} klinika ang bukas tuwing Sabado o Linggo.",
+    "introClosing": "Makikita sa bawat klinika sa ibaba ang adres, telepono, at mga wika ng mga doktor nito. Maaaring magbago ang oras at insurance, kaya magtanong muna sa klinika bago pumunta."
   },
   "breadcrumbs": {
     "navLabel": "Landas ng pahina",

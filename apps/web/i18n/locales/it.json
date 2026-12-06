@@ -1117,7 +1117,17 @@
     "genderHeading": "{doctors} a {prefecture}",
     "genderMeta": "Cliniche con {doctors} a {prefecture}, in Giappone. Indirizzo, telefono e lingue del personale.",
     "relatedGendersHeading": "Anche in questa prefettura",
-    "nearbyGenderHeading": "{doctors} in altre prefetture"
+    "nearbyGenderHeading": "{doctors} in altre prefetture",
+    "introSpecialty": "Find a Doc elenca {professionals} di {specialty} in {clinics} a {prefecture}.",
+    "introLanguage": "Find a Doc elenca {professionals} che parlano {language} in {clinics} a {prefecture}.",
+    "introGender": "Questa pagina elenca {professionals} in {clinics} a {prefecture}.",
+    "introOneCity": "Si trovano tutti a {city}.",
+    "introCities": "La maggior parte si trova a {cities}, su {count} città e quartieri in questo elenco.",
+    "introLanguages": "Altre lingue parlate: {languages}.",
+    "introInsurance": "Nessuna clinica ci ha detto di accettare l'assicurazione sanitaria pubblica giapponese. | 1 clinica dichiara di accettare l'assicurazione sanitaria pubblica giapponese. | {n} cliniche dichiarano di accettare l'assicurazione sanitaria pubblica giapponese.",
+    "introFemale": "Nessun professionista in elenco risulta donna. | 1 professionista in elenco è una donna. | {n} professioniste in elenco sono donne.",
+    "introWeekend": "Nessuna clinica indica orari nel fine settimana. | 1 clinica è aperta il sabato o la domenica. | {n} cliniche sono aperte il sabato o la domenica.",
+    "introClosing": "Ogni clinica qui sotto mostra indirizzo, telefono e le lingue dei suoi medici. Orari e assicurazione possono cambiare: verifica con la clinica prima di andare."
   },
   "breadcrumbs": {
     "navLabel": "Percorso di navigazione",
