@@ -276,7 +276,7 @@ function areaLink(prefecture: PrefectureEntry) {
 
 const popularLinks = homePopularLinks(generatedFacetPaths, prefectures)
 
-/** "English-Speaking Doctors and Clinics in Tokyo" or "Female doctors in Tokyo", as the page it opens is titled. */
+/** "English-Speaking Doctors and Clinics in Tokyo" or "Female Doctors in Tokyo", as the page it opens is titled. */
 function popularLabel(link: HomePopularLink): string {
     if (link.kind === 'language') {
         return t('hubPage.languageHeading', {

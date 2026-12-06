@@ -13,7 +13,8 @@
   "pageMetaDescription": {
     "about": "당신의 언어를 쓰는 의사를 찾도록 돕는 도쿄의 비영리 단체입니다. 우리의 이야기와 팀, 참여 방법을 소개합니다.",
     "insurance": "병원에서 일본 공적 의료보험이 적용되는 방식, 자비 진료의 의미, 해외·여행자 보험 이용 방법을 안내합니다.",
-    "npo": "Find a Doc, Japan은 일본에 등록된 비영리 법인입니다. 법으로 정해진 공개 서류를 여기에 게시합니다."
+    "npo": "Find a Doc, Japan은 일본에 등록된 비영리 법인입니다. 법으로 정해진 공개 서류를 여기에 게시합니다.",
+    "search": "일본 전역의 의사와 병원을 사용하는 언어로 검색하세요. 진료과, 도시, 보험, 결제 수단으로 좁힐 수 있습니다."
   },
   "contactPage": {
     "heading": "문의",
@@ -227,7 +228,7 @@
     "sections": {
       "whoWeAre": {
         "heading": "1. 저희에 대해",
-        "p1": "Find a Doc, Japan(도쿄의 특정비영리활동법인 \"NPO法人Find a Doc, Japan\", 법인번호 9011005010215)은 findadoc.jp와 그 서브도메인의 병원 페이지를 운영합니다. 저희는 일본의 개인정보 보호에 관한 법률(APPI)에 따라 개인정보를 처리합니다."
+        "p1": "Find a Doc, Japan(도쿄의 특정비영리활동법인 \"NPO法人Find a Doc Japan\", 법인번호 9011005010215)은 findadoc.jp와 그 서브도메인의 병원 페이지를 운영합니다. 저희는 일본의 개인정보 보호에 관한 법률(APPI)에 따라 개인정보를 처리합니다."
       },
       "collect": {
         "heading": "2. 수집하는 정보",
@@ -286,7 +287,7 @@
       },
       "contact": {
         "heading": "12. 문의",
-        "p1": "NPO法人Find a Doc, Japan · contact{'@'}findadoc.jp"
+        "p1": "NPO法人Find a Doc Japan · contact{'@'}findadoc.jp"
       }
     }
   },

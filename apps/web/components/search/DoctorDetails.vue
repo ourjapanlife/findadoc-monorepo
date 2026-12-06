@@ -152,6 +152,7 @@ import { useI18n } from 'vue-i18n'
 import { isListedLanguage, languageName } from '~/utils/languageName'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
 import { useUmami } from '~/composables/useUmamiTracking'
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { formatHealthcareProfessionalName } from '~/utils/nameUtils'
 import { isJapaneseLocale, toGqlLocale } from '~/utils/activeLocale'
 import { facilityPath } from '~/utils/clinicPath'
@@ -168,6 +169,7 @@ const props = defineProps<{
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
+const { linkTo } = useLocaleLink()
 
 const isJapanese = computed(() => isJapaneseLocale(locale.value))
 const gqlLocale = computed(() => toGqlLocale(locale.value))
@@ -220,11 +222,13 @@ const languageItems = computed(() => {
 })
 
 function facetPathForSpecialty(code: Specialty): string | undefined {
-    return (props.facetLinks ?? []).find(link => link.specialty === code)?.path
+    const path = (props.facetLinks ?? []).find(link => link.specialty === code)?.path
+    return path === undefined ? undefined : linkTo(path)
 }
 
 function facetPathForLocale(code: Locale): string | undefined {
-    return (props.facetLinks ?? []).find(link => link.locale === code)?.path
+    const path = (props.facetLinks ?? []).find(link => link.locale === code)?.path
+    return path === undefined ? undefined : linkTo(path)
 }
 
 const additionalInfo = computed(() => props.professional.additionalInfoForPatients?.trim() ?? '')
@@ -237,7 +241,7 @@ const facilities = computed(() => props.professional.facilities.map(facility => 
 
     return {
         id: facility.id,
-        path: facilityPath(facility),
+        path: linkTo(facilityPath(facility)),
         name: (isJapanese.value ? facility.nameJa : facility.nameEn) || facility.nameEn,
         address: addressText,
         japaneseInsurance: facility.japaneseInsurance,

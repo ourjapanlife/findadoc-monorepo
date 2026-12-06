@@ -35,10 +35,14 @@ test.describe('Geography hub pages', () => {
             }
             assertLocalApiOk(json)
             const facilities = requireLocalRows(json.data?.facilities, 'local API returned no facilities')
-            facility = facilities.find(row => (
+            const located = facilities.filter(row => (
                 Boolean(row?.contact?.address?.prefectureEn)
                 && Boolean(row?.contact?.address?.cityEn)
             ))
+            const cityKey = (row: typeof facility) => `${row?.contact?.address?.prefectureEn}/${row?.contact?.address?.cityEn}`
+            // The prefecture page lists only cities with enough clinics to be indexed.
+            facility = located.find(row => located.filter(other => cityKey(other) === cityKey(row)).length >= 2)
+              ?? located[0]
         } catch (error) {
             skipIfLocalApiIsDown(error)
             return

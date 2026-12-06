@@ -15,7 +15,7 @@
         </header>
 
         <section
-            v-if="prefecture.cities.length"
+            v-if="listedCities.length"
             class="flex flex-col gap-3"
         >
             <h2 class="text-lg font-semibold text-primary-text">
@@ -26,7 +26,7 @@
                 data-testid="hub-city-list"
             >
                 <li
-                    v-for="city in prefecture.cities"
+                    v-for="city in listedCities"
                     :key="city.path"
                 >
                     <NuxtLink
@@ -159,7 +159,7 @@ import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 import { loadPrefectureFacets, loadPrefectureHub } from '~/utils/hubDirectory'
 import { combinationFacetLinks, prefectureHubCrumbs } from '~/utils/directoryLinks'
 import { breadcrumbListJsonLd, facilityItemListEntries, itemListJsonLd, jsonLdScript } from '~/utils/structuredData'
-import { isReservedHubSegment } from '~/utils/hubPath'
+import { isIndexableCityHub, isReservedHubSegment } from '~/utils/hubPath'
 import { hubFacetLabel, hubFacetLabelSource, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
 import { languageName } from '~/utils/languageName'
 import { formatPageTitle, headingDocumentTitle } from '~/utils/site'
@@ -211,6 +211,8 @@ if (!data.value) {
 }
 
 const prefecture = computed(() => data.value!)
+// The same rule as the sitemap and sibling-city links: a city hub with too few clinics is noindex.
+const listedCities = computed(() => prefecture.value.cities.filter(city => isIndexableCityHub(city.facilities.length)))
 const facets = computed(() => facetData.value ?? { specialties: [], languages: [], genders: [], combinations: [] })
 const displayPrefecture = computed(() => hubPlaceName(
     prefecture.value.prefectureEn,

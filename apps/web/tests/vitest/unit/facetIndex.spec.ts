@@ -215,7 +215,7 @@ describe('buildFacetIndex', () => {
             const genderPaths = facets.filter(facet => facet.kind === 'gender').map(facet => facet.path)
             expect(genderPaths).to.deep.equal(['/tokyo/female-doctors'])
             expect(byPrefecture.tokyo?.genders.map(facet => facet.professionalCount)).to.deep.equal([3])
-            expect(byPrefecture.tokyo?.genders[0]?.label).to.equal('Female doctors')
+            expect(byPrefecture.tokyo?.genders[0]?.label).to.equal('Female Doctors')
             // Each clinic on the page carries only its doctors who match.
             expect(byPrefecture.tokyo?.genders[0]?.facilities.map(row => row.healthcareProfessionals.length))
                 .to.deep.equal([2, 1])

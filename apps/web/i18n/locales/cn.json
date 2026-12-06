@@ -13,7 +13,8 @@
   "pageMetaDescription": {
     "about": "东京的非营利组织，帮助人们找到会说自己语言的医生。了解我们的故事，认识团队，一起参与。",
     "insurance": "日本公共医疗保险在诊所如何使用、什么是自费，以及海外或旅行保险该怎么办。",
-    "npo": "Find a Doc, Japan 是日本注册的非营利法人。我们在此公开法律要求的信息披露文件。"
+    "npo": "Find a Doc, Japan 是日本注册的非营利法人。我们在此公开法律要求的信息披露文件。",
+    "search": "按医生使用的语言搜索日本各地的医生和诊所。可按专科、城市、保险和付款方式筛选。"
   },
   "contactPage": {
     "heading": "联系我们",
@@ -130,7 +131,7 @@
     "sections": {
       "whoWeAre": {
         "heading": "1. 关于我们",
-        "p1": "Find a Doc, Japan（NPO法人Find a Doc, Japan，东京的特定非营利活动法人，法人编号 9011005010215）运营 findadoc.jp 及其子域名上的诊所页面。我们依照日本《个人信息保护法》（APPI）处理个人信息。"
+        "p1": "Find a Doc, Japan（NPO法人Find a Doc Japan，东京的特定非营利活动法人，法人编号 9011005010215）运营 findadoc.jp 及其子域名上的诊所页面。我们依照日本《个人信息保护法》（APPI）处理个人信息。"
       },
       "collect": {
         "heading": "2. 我们收集的信息",
@@ -189,7 +190,7 @@
       },
       "contact": {
         "heading": "12. 联系我们",
-        "p1": "NPO法人Find a Doc, Japan · contact{'@'}findadoc.jp"
+        "p1": "NPO法人Find a Doc Japan · contact{'@'}findadoc.jp"
       }
     }
   },

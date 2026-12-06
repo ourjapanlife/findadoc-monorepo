@@ -35,16 +35,17 @@ export const PAGE_META_TITLE_ROUTES = {
 /**
  * Translated blurbs that already exist for pages whose body is localised. A page whose
  * body intro is longer than a social preview shows (~125 characters) gets its own
- * `pageMetaDescription` key instead. Terms and privacy stay on the English site
- * description: that copy is still hardcoded English.
+ * `pageMetaDescription` key instead. Terms stays on the English site description:
+ * its copy is still hardcoded English.
  */
 const PAGE_META_DESCRIPTION_KEYS = {
     homeTitle: 'home.heroLead',
     aboutTitle: 'pageMetaDescription.about',
     submitTitle: 'home.contributeBody',
+    privacyTitle: 'privacyPage.subheading',
     npoTitle: 'pageMetaDescription.npo',
     insuranceTitle: 'pageMetaDescription.insurance',
-    searchTitle: 'home.heroLead',
+    searchTitle: 'pageMetaDescription.search',
     contactTitle: 'contactPage.intro'
 } as const satisfies Partial<Record<PageMetaTitleKey, string>>
 

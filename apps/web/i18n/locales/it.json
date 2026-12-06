@@ -13,7 +13,8 @@
   "pageMetaDescription": {
     "about": "Non profit di Tokyo che ti aiuta a trovare medici che parlano la tua lingua. Scopri la nostra storia e il nostro team.",
     "insurance": "Come funziona l'assicurazione sanitaria giapponese in clinica, cosa vuol dire pagare in proprio e l'assicurazione di viaggio.",
-    "npo": "Find a Doc, Japan è un ente non profit registrato in Giappone. Qui pubblichiamo i documenti richiesti dalla legge."
+    "npo": "Find a Doc, Japan è un ente non profit registrato in Giappone. Qui pubblichiamo i documenti richiesti dalla legge.",
+    "search": "Cerca medici e cliniche in tutto il Giappone in base alle lingue parlate. Filtra per specialità, città, assicurazione e pagamento."
   },
   "contactPage": {
     "heading": "Contatti",
@@ -177,7 +178,7 @@
     "sections": {
       "whoWeAre": {
         "heading": "1. Chi siamo",
-        "p1": "Find a Doc, Japan (NPO法人Find a Doc, Japan, ente senza scopo di lucro specificato con sede a Tokyo, numero aziendale 9011005010215) gestisce findadoc.jp e le pagine delle cliniche sui suoi sottodomini. Trattiamo le informazioni personali secondo la legge giapponese sulla protezione delle informazioni personali (APPI)."
+        "p1": "Find a Doc, Japan (NPO法人Find a Doc Japan, ente senza scopo di lucro specificato con sede a Tokyo, numero aziendale 9011005010215) gestisce findadoc.jp e le pagine delle cliniche sui suoi sottodomini. Trattiamo le informazioni personali secondo la legge giapponese sulla protezione delle informazioni personali (APPI)."
       },
       "collect": {
         "heading": "2. Informazioni che raccogliamo",
@@ -236,7 +237,7 @@
       },
       "contact": {
         "heading": "12. Contatti",
-        "p1": "NPO法人Find a Doc, Japan · contact{'@'}findadoc.jp"
+        "p1": "NPO法人Find a Doc Japan · contact{'@'}findadoc.jp"
       }
     }
   },

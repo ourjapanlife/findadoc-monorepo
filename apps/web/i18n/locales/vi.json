@@ -13,7 +13,8 @@
   "pageMetaDescription": {
     "about": "Tổ chức phi lợi nhuận tại Tokyo giúp bạn tìm bác sĩ nói ngôn ngữ của bạn. Đọc câu chuyện và gặp gỡ đội ngũ của chúng tôi.",
     "insurance": "Cách bảo hiểm y tế công của Nhật áp dụng tại phòng khám, tự chi trả là gì và cách dùng bảo hiểm du lịch hoặc nước ngoài.",
-    "npo": "Find a Doc, Japan là tổ chức phi lợi nhuận đã đăng ký tại Nhật Bản. Các tài liệu công khai theo luật được đăng tại đây."
+    "npo": "Find a Doc, Japan là tổ chức phi lợi nhuận đã đăng ký tại Nhật Bản. Các tài liệu công khai theo luật được đăng tại đây.",
+    "search": "Tìm bác sĩ và phòng khám trên khắp Nhật Bản theo ngôn ngữ họ nói. Lọc theo chuyên khoa, thành phố, bảo hiểm và cách thanh toán."
   },
   "contactPage": {
     "heading": "Liên hệ",
@@ -130,7 +131,7 @@
     "sections": {
       "whoWeAre": {
         "heading": "1. Chúng tôi là ai",
-        "p1": "Find a Doc, Japan (NPO法人Find a Doc, Japan, một pháp nhân phi lợi nhuận đặc định tại Tokyo, mã số pháp nhân 9011005010215) vận hành findadoc.jp và các trang phòng khám trên tên miền phụ của nó. Chúng tôi xử lý thông tin cá nhân theo Luật Bảo vệ Thông tin Cá nhân của Nhật Bản (APPI)."
+        "p1": "Find a Doc, Japan (NPO法人Find a Doc Japan, một pháp nhân phi lợi nhuận đặc định tại Tokyo, mã số pháp nhân 9011005010215) vận hành findadoc.jp và các trang phòng khám trên tên miền phụ của nó. Chúng tôi xử lý thông tin cá nhân theo Luật Bảo vệ Thông tin Cá nhân của Nhật Bản (APPI)."
       },
       "collect": {
         "heading": "2. Thông tin chúng tôi thu thập",
@@ -189,7 +190,7 @@
       },
       "contact": {
         "heading": "12. Liên hệ",
-        "p1": "NPO法人Find a Doc, Japan · contact{'@'}findadoc.jp"
+        "p1": "NPO法人Find a Doc Japan · contact{'@'}findadoc.jp"
       }
     }
   },

@@ -13,7 +13,8 @@
   "pageMetaDescription": {
     "about": "Association de Tokyo qui aide à trouver des médecins parlant votre langue. Découvrez notre histoire et notre équipe.",
     "insurance": "Comment l'assurance maladie japonaise fonctionne en clinique, ce que signifie payer soi-même, et l'assurance voyage.",
-    "npo": "Find a Doc, Japan est une association enregistrée au Japon. Nos documents publiés par obligation légale sont ici."
+    "npo": "Find a Doc, Japan est une association enregistrée au Japon. Nos documents publiés par obligation légale sont ici.",
+    "search": "Cherchez des médecins et des cliniques dans tout le Japon selon les langues parlées. Filtrez par spécialité, ville, assurance et paiement."
   },
   "contactPage": {
     "heading": "Contact",
@@ -130,7 +131,7 @@
     "sections": {
       "whoWeAre": {
         "heading": "1. Qui nous sommes",
-        "p1": "Find a Doc, Japan (NPO法人Find a Doc, Japan, personne morale à but non lucratif spécifiée de Tokyo, numéro d'entreprise 9011005010215) gère findadoc.jp et les pages de cliniques sur ses sous-domaines. Nous traitons les informations personnelles conformément à la loi japonaise sur la protection des informations personnelles (APPI)."
+        "p1": "Find a Doc, Japan (NPO法人Find a Doc Japan, personne morale à but non lucratif spécifiée de Tokyo, numéro d'entreprise 9011005010215) gère findadoc.jp et les pages de cliniques sur ses sous-domaines. Nous traitons les informations personnelles conformément à la loi japonaise sur la protection des informations personnelles (APPI)."
       },
       "collect": {
         "heading": "2. Informations que nous collectons",
@@ -189,7 +190,7 @@
       },
       "contact": {
         "heading": "12. Nous contacter",
-        "p1": "NPO法人Find a Doc, Japan · contact{'@'}findadoc.jp"
+        "p1": "NPO法人Find a Doc Japan · contact{'@'}findadoc.jp"
       }
     }
   },
