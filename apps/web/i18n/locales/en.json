@@ -223,7 +223,7 @@
   "privacyPage": {
     "heading": "Privacy Policy",
     "subheading": "What we collect, why we collect it, who we share it with, and how to reach us about your information.",
-    "date": "Effective date: November 27, 2026",
+    "date": "Effective date: December 6, 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Who we are",
@@ -245,7 +245,7 @@
       "share": {
         "heading": "4. Who we share it with",
         "p1": "The clinic you book with receives your request, your answers, and your files, and handles them under its own obligations as a medical provider.",
-        "p2": "Service providers run parts of the service for us and may use the information only to do so: Amazon Web Services (hosting, database, file storage, and email, in Tokyo), Auth0 by Okta (sign-in), Sentry (error reports, without names or email addresses), Umami (visit counts without cookies), Google Maps (the map on search results), and Google Ads and Google Analytics (only after you accept cookies).",
+        "p2": "Service providers run parts of the service for us and may use the information only to do so: Amazon Web Services (hosting, database, file storage, and email, in Tokyo), Auth0 by Okta (sign-in), Sentry (error reports, without names or email addresses), Umami (visit counts and which search filters are used, without cookies or personal data), Google Maps (the map on search results), and Google Ads and Google Analytics (only after you accept cookies).",
         "p3": "Google, Auth0, and Sentry may process information outside Japan, mainly in the United States. We choose providers that protect personal information to a standard equivalent to the APPI. Contact us for details about a provider and the country involved.",
         "p4": "We disclose personal information to others only with your consent, or when the law requires it."
       },
@@ -253,7 +253,8 @@
         "heading": "5. How long we keep it",
         "p1": "Photos of insurance cards and other identity documents uploaded with a booking are deleted 30 days after upload. Other booking files are deleted after one year, and files from a booking that was never sent are deleted after 24 hours.",
         "p2": "Your booking answers, such as your name, contact details, date of birth, and the reason for your visit, are deleted 90 days after the appointment ends. If the appointment is cancelled or the clinic declines the request, they are deleted at once. Answers to a request with no appointment time are deleted 90 days after it was sent, and a note given with a cancellation or a decline is deleted 90 days after it was given, or 90 days after the appointment time if that is sooner. After that we keep the request without those answers: the clinic, the doctor and the service, the languages you asked for, the site language you used, the appointment time and status, and dates (such as when you gave consent). The clinic keeps its own medical records under its own legal duties. Account information is kept while the account is active. You can ask us to delete your information sooner (section 8).",
-        "p3": "Notes you add when you suggest a clinic or doctor are deleted 180 days after a moderator approves or declines the suggestion. If no decision is made, they are deleted one year after you send them. The rest of the suggestion, such as the clinic and doctor details, is kept."
+        "p3": "Notes you add when you suggest a clinic or doctor are deleted 180 days after a moderator approves or declines the suggestion. If no decision is made, they are deleted one year after you send them. The rest of the suggestion, such as the clinic and doctor details, is kept.",
+        "p4": "Deletion runs once a day, so information can remain for up to one more day after its period ends."
       },
       "cookies": {
         "heading": "6. Cookies and advertising measurement",
