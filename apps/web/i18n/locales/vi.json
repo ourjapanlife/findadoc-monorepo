@@ -408,13 +408,16 @@
     "copy": "Sao chép",
     "copied": "Đã sao chép",
     "copyFailed": "Không thể sao chép mã. Hãy chọn và sao chép thủ công.",
-    "copyLabel": "Sao chép {label} {id}"
+    "copyLabel": "Sao chép {label} {id}",
+    "submissionId": "Mã bài gửi"
   },
   "modEditSubmissionTopNav": {
     "updateAndExit": "Lưu và thoát.",
     "approve": "Phê duyệt",
     "reject": "Từ chối",
-    "update": "Lưu"
+    "update": "Lưu",
+    "approveAndNext": "Phê duyệt và tiếp",
+    "rejectAndNext": "Từ chối và tiếp"
   },
   "modCorrectionReview": {
     "reportedOn": "Báo cáo ngày {date}",
@@ -634,8 +637,6 @@
     "labelHealthcareProfessionalLastName": "Họ",
     "labelHealthcareProfessionalMiddleName": "Tên đệm",
     "placeholderTextHealthcareProfessionalSearchbar": "Tìm kiếm theo tên hoặc ID để thêm bác sĩ.",
-    "submissionConfirmationAcceptanceButton": "Vâng, gửi đi",
-    "submissionConfirmationMessage": "Bạn có chắc chắn muốn gửi mẫu đơn này không?",
     "submissionRejected": "Đã từ chối nội dung gửi",
     "rejectSubmissionConfirmationMessage": "Từ chối nội dung gửi này?",
     "rejectSubmissionConfirmationButton": "Có, từ chối",
@@ -652,7 +653,34 @@
     "approvedReadOnly": "Bài gửi này đã được duyệt và không thể chỉnh sửa.",
     "approvedEditPublished": "Để thay đổi nội dung đã đăng, hãy chỉnh sửa phòng khám hoặc bác sĩ.",
     "openApprovedFacility": "Chỉnh sửa phòng khám",
-    "openApprovedProfessional": "Chỉnh sửa bác sĩ"
+    "openApprovedProfessional": "Chỉnh sửa bác sĩ",
+    "approveConfirmButton": "Phê duyệt",
+    "approveOutcome": {
+      "createBoth": "Tạo cơ sở {clinic} và bác sĩ {doctor}, liên kết với nhau.",
+      "newDoctorExistingClinic": "Tạo bác sĩ {doctor} và liên kết với cơ sở đã có {clinic}.",
+      "newClinicExistingDoctor": "Tạo cơ sở {clinic} và liên kết bác sĩ đã có {doctor} với cơ sở đó.",
+      "linkExisting": "Liên kết bác sĩ đã có {doctor} với cơ sở đã có {clinic}. Không tạo mục mới nào."
+    },
+    "submittedOn": "Gửi lúc {date}",
+    "approveProblemsHeading": "Cần những mục sau để phê duyệt. Sửa rồi phê duyệt lại:",
+    "approveProblemInsuranceSource": "Ghi chú nguồn (tự chi trả)",
+    "approveProblemSpecialties": "Chuyên khoa",
+    "approveWarningMapsMatch": "Kiểm tra trước: liên kết Maps trùng với cơ sở đã có trong danh sách {clinic}.",
+    "approveWarningClinicDuplicates": "Kiểm tra trước: cơ sở trong danh sách có cùng tên hoặc số điện thoại: {clinics}.",
+    "approveWarningDoctorDuplicates": "Kiểm tra trước: bác sĩ trong danh sách có cùng tên: {doctors}.",
+    "queueEmpty": "Đó là bài gửi cuối cùng trong hàng đợi này.",
+    "submittedName": "Tên đã gửi",
+    "submittedNameReadAsRomaji": "Đã điền làm tên romaji: {name}",
+    "submittedNameReadAsJapanese": "Đã điền làm tên tiếng Nhật: {name}",
+    "submittedNameNotSplit": "Không tự tách được. Hãy nhập cả hai tên bên dưới.",
+    "submittedNameFamily": "họ {name}",
+    "submittedNameGiven": "tên {name}",
+    "submittedNameMiddle": "tên đệm {name}",
+    "possibleDuplicateClinics": "Cơ sở trong danh sách có thể là cùng một nơi",
+    "possibleDuplicateDoctors": "Bác sĩ trong danh sách có cùng tên",
+    "useExistingDoctor": "Dùng bác sĩ này",
+    "duplicateReasonName": "cùng tên",
+    "duplicateReasonPhone": "cùng điện thoại"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Không thể hoàn tất. Vui lòng thử lại.",

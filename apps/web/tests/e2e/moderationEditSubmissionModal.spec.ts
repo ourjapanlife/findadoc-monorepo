@@ -31,7 +31,8 @@ test.describe('Moderation edit submission topbar modals', () => {
 
         await page.getByRole('button', { name: new RegExp(enUS.modEditSubmissionTopNav.approve, 'i') }).click()
         await expect(page.getByRole('dialog')).toBeVisible()
-        await expect(page.getByText(enUS.modSubmissionForm.submissionConfirmationMessage)).toBeVisible()
+        // The seed listing is complete, so the dialog opens and says what Approve writes.
+        await expect(page.getByRole('dialog')).toContainText(enUS.modSubmissionForm.approveOutcome.createBoth.split('{')[0] ?? '')
     })
 
     test('opens reject confirmation modal from topbar action', async ({ page }) => {

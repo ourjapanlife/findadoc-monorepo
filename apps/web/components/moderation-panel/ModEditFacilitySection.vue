@@ -287,12 +287,22 @@
                     @apply="applyMapsFill"
                 />
                 <ExistingFacilityNotice
-                    v-if="matchedFacility"
+                    v-if="shownFacilityMatch"
                     class="mod-span-2"
-                    :facility="matchedFacility"
+                    :facility="shownFacilityMatch"
                     test-id="mod-facility-existing-place"
                     possible
-                />
+                >
+                    <button
+                        v-if="existingFacility !== undefined"
+                        type="button"
+                        class="btn btn-secondary btn-sm w-fit"
+                        data-testid="mod-use-existing-facility"
+                        @click="emit('useExistingFacility')"
+                    >
+                        {{ t('modSubmissionForm.useExistingFacility') }}
+                    </button>
+                </ExistingFacilityNotice>
                 <ModInputField
                     v-model="facilityStore.facilitySectionFields.mapLatitude"
                     data-testid="mod-facility-section-mapLatitude"
@@ -401,6 +411,16 @@ import { provideModerationFormEditing, useModerationFormEditing } from '~/compos
 import type { FacilityMapsFillTarget } from '~/utils/mapsAutofill'
 import { formErrorKey } from '~/utils/formErrorMessage'
 import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch'
+import type { ExistingFacilityMatch } from '~/utils/existingFacility'
+
+const props = defineProps<{
+    /** Set by the submission form, which owns the lookup. Undefined means this section looks it up. */
+    existingFacility?: ExistingFacilityMatch | null
+}>()
+
+const emit = defineEmits<{
+    useExistingFacility: []
+}>()
 
 const toast = useAppToast()
 const route = useRoute()
@@ -428,6 +448,10 @@ const { match: matchedFacility } = useExistingFacilityMatch(
     facilityMatchUrl,
     () => facilityStore.selectedFacilityId
 )
+// The submission form looks the link up itself and passes the match in, with a way to use it.
+const shownFacilityMatch = computed(() => (props.existingFacility === undefined
+    ? matchedFacility.value
+    : props.existingFacility))
 const mapsFillCurrent = computed<FacilityMapsFillTarget>(() => ({
     nameEn: facilitySectionFields.value.nameEn,
     nameJa: facilitySectionFields.value.nameJa,

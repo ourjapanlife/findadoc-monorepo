@@ -600,13 +600,16 @@
     "copy": "प्रतिलिपि",
     "copied": "प्रतिलिपि गरियो",
     "copyFailed": "ID प्रतिलिपि गर्न सकिएन। छानेर आफैं प्रतिलिपि गर्नुहोस्।",
-    "copyLabel": "{label} {id} प्रतिलिपि गर्नुहोस्"
+    "copyLabel": "{label} {id} प्रतिलिपि गर्नुहोस्",
+    "submissionId": "पेस गरिएको ID"
   },
   "modEditSubmissionTopNav": {
     "update": "अद्यावधिक गर्नुहोस्",
     "updateAndExit": "अद्यावधिक गरेर बाहिर निस्कनुहोस्",
     "approve": "स्वीकृत गर्नुहोस्",
-    "reject": "अस्वीकार गर्नुहोस्"
+    "reject": "अस्वीकार गर्नुहोस्",
+    "approveAndNext": "स्वीकृत गरेर अर्को",
+    "rejectAndNext": "अस्वीकार गरेर अर्को"
   },
   "modCorrectionReview": {
     "reportedOn": "{date} मा रिपोर्ट गरिएको",
@@ -831,8 +834,6 @@
     "searchExistingFacilities": "भइरहेको संस्था खोज्नुहोस्",
     "useExistingFacility": "यो क्लिनिक प्रयोग गर्नुहोस्",
     "searchExistingHealthcareProfessionals": "भइरहेका स्वास्थ्यकर्मी खोज्नुहोस्",
-    "submissionConfirmationAcceptanceButton": "हो, पेस गर्नुहोस्",
-    "submissionConfirmationMessage": "के तपाईं यो फारम पेस गर्न निश्चित हुनुहुन्छ?",
     "rejectSubmissionConfirmationMessage": "के तपाईं यो विवरण अस्वीकार गर्न निश्चित हुनुहुन्छ?",
     "rejectSubmissionConfirmationButton": "हो, विवरण अस्वीकार गर्नुहोस्",
     "successMessageUpdated": "विवरण सफलतापूर्वक अद्यावधिक गरियो",
@@ -844,7 +845,34 @@
     "approvedReadOnly": "यो सबमिसन स्वीकृत भइसकेको छ र सम्पादन गर्न मिल्दैन।",
     "approvedEditPublished": "प्रकाशित विवरण बदल्न क्लिनिक वा डाक्टर सम्पादन गर्नुहोस्।",
     "openApprovedFacility": "क्लिनिक सम्पादन गर्नुहोस्",
-    "openApprovedProfessional": "डाक्टर सम्पादन गर्नुहोस्"
+    "openApprovedProfessional": "डाक्टर सम्पादन गर्नुहोस्",
+    "approveConfirmButton": "स्वीकृत गर्नुहोस्",
+    "approveOutcome": {
+      "createBoth": "क्लिनिक {clinic} र डाक्टर {doctor} बनाउँछ, र दुवैलाई जोड्छ।",
+      "newDoctorExistingClinic": "डाक्टर {doctor} बनाउँछ र पहिले नै भएको क्लिनिक {clinic} सँग जोड्छ।",
+      "newClinicExistingDoctor": "क्लिनिक {clinic} बनाउँछ र पहिले नै भएका डाक्टर {doctor} लाई त्यससँग जोड्छ।",
+      "linkExisting": "पहिले नै भएका डाक्टर {doctor} लाई पहिले नै भएको क्लिनिक {clinic} सँग जोड्छ। केही नयाँ बनाइँदैन।"
+    },
+    "submittedOn": "{date} मा पेस गरिएको",
+    "approveProblemsHeading": "स्वीकृत गर्न यी चाहिन्छन्। सच्याएर फेरि स्वीकृत गर्नुहोस्:",
+    "approveProblemInsuranceSource": "आफैँ भुक्तानीको स्रोत टिप्पणी",
+    "approveProblemSpecialties": "विशेषज्ञता",
+    "approveWarningMapsMatch": "पहिले जाँच्नुहोस्: नक्सा लिङ्क सूचीमा भएको क्लिनिक {clinic} सँग मिल्छ।",
+    "approveWarningClinicDuplicates": "पहिले जाँच्नुहोस्: उही नाम वा फोन भएका सूचीमा रहेका क्लिनिक: {clinics}।",
+    "approveWarningDoctorDuplicates": "पहिले जाँच्नुहोस्: उही नाम भएका सूचीमा रहेका डाक्टर: {doctors}।",
+    "queueEmpty": "यो लाइनको अन्तिम पेस गरिएको थियो।",
+    "submittedName": "पेस गरिएको नाम",
+    "submittedNameReadAsRomaji": "रोमाजी नामको रूपमा भरियो: {name}",
+    "submittedNameReadAsJapanese": "जापानी नामको रूपमा भरियो: {name}",
+    "submittedNameNotSplit": "आफैँ छुट्याउन सकिएन। तल दुवै नाम लेख्नुहोस्।",
+    "submittedNameFamily": "थर {name}",
+    "submittedNameGiven": "नाम {name}",
+    "submittedNameMiddle": "बीचको नाम {name}",
+    "possibleDuplicateClinics": "उही हुन सक्ने सूचीमा रहेका क्लिनिक",
+    "possibleDuplicateDoctors": "उही नाम भएका सूचीमा रहेका डाक्टर",
+    "useExistingDoctor": "यो डाक्टर प्रयोग गर्नुहोस्",
+    "duplicateReasonName": "उही नाम",
+    "duplicateReasonPhone": "उही फोन"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "बोल्ने भाषाहरू",

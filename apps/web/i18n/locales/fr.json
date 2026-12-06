@@ -329,7 +329,9 @@
     "updateAndExit": "Enregistrer et quitter",
     "approve": "Approuver",
     "reject": "Refuser",
-    "update": "Mettre à jour"
+    "update": "Mettre à jour",
+    "approveAndNext": "Approuver et suivante",
+    "rejectAndNext": "Refuser et suivante"
   },
   "modCorrectionReview": {
     "reportedOn": "Signalé le {date}",
@@ -385,8 +387,6 @@
     "labelHealthcareProfessionalFirstName": "Prénom",
     "labelHealthcareProfessionalLastName": "Nom",
     "labelHealthcareProfessionalMiddleName": "Deuxième prénom",
-    "submissionConfirmationAcceptanceButton": "Oui, envoyer",
-    "submissionConfirmationMessage": "Envoyer ce formulaire ?",
     "submissionRejected": "Soumission rejetée",
     "rejectSubmissionConfirmationMessage": "Rejeter cette soumission ?",
     "rejectSubmissionConfirmationButton": "Oui, rejeter",
@@ -403,7 +403,34 @@
     "approvedReadOnly": "Cette soumission a été approuvée et ne peut plus être modifiée.",
     "approvedEditPublished": "Pour changer ce qui a été publié, modifiez la clinique ou le médecin.",
     "openApprovedFacility": "Modifier la clinique",
-    "openApprovedProfessional": "Modifier le médecin"
+    "openApprovedProfessional": "Modifier le médecin",
+    "approveConfirmButton": "Approuver",
+    "approveOutcome": {
+      "createBoth": "Crée la clinique {clinic} et le médecin {doctor}, liés entre eux.",
+      "newDoctorExistingClinic": "Crée le médecin {doctor} et le lie à la clinique existante {clinic}.",
+      "newClinicExistingDoctor": "Crée la clinique {clinic} et y lie le médecin existant {doctor}.",
+      "linkExisting": "Lie le médecin existant {doctor} à la clinique existante {clinic}. Rien de nouveau n’est créé."
+    },
+    "submittedOn": "Soumise le {date}",
+    "approveProblemsHeading": "Pour approuver, il manque ceci. Corrigez puis approuvez à nouveau :",
+    "approveProblemInsuranceSource": "Note sur la source (sans assurance)",
+    "approveProblemSpecialties": "Spécialités",
+    "approveWarningMapsMatch": "À vérifier d’abord : le lien Maps correspond à la clinique répertoriée {clinic}.",
+    "approveWarningClinicDuplicates": "À vérifier d’abord : cliniques répertoriées avec le même nom ou le même téléphone : {clinics}.",
+    "approveWarningDoctorDuplicates": "À vérifier d’abord : médecins répertoriés avec le même nom : {doctors}.",
+    "queueEmpty": "C’était la dernière soumission de cette file.",
+    "submittedName": "Nom soumis",
+    "submittedNameReadAsRomaji": "Saisi comme nom en romaji : {name}",
+    "submittedNameReadAsJapanese": "Saisi comme nom japonais : {name}",
+    "submittedNameNotSplit": "Non séparé automatiquement. Saisissez les deux noms ci-dessous.",
+    "submittedNameFamily": "nom de famille {name}",
+    "submittedNameGiven": "prénom {name}",
+    "submittedNameMiddle": "deuxième prénom {name}",
+    "possibleDuplicateClinics": "Cliniques répertoriées qui pourraient être la même",
+    "possibleDuplicateDoctors": "Médecins répertoriés avec le même nom",
+    "useExistingDoctor": "Utiliser ce médecin",
+    "duplicateReasonName": "même nom",
+    "duplicateReasonPhone": "même téléphone"
   },
   "login": {
     "checkingauth": "Vérification de l’authentification…",
@@ -695,7 +722,8 @@
     "copy": "Copier",
     "copied": "Copié",
     "copyFailed": "Impossible de copier l’ID. Sélectionnez-le et copiez-le à la main.",
-    "copyLabel": "Copier {label} {id}"
+    "copyLabel": "Copier {label} {id}",
+    "submissionId": "ID de la soumission"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Cela n’a pas fonctionné. Veuillez réessayer.",

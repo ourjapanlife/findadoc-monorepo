@@ -431,7 +431,9 @@
     "updateAndExit": "Sichern & Beenden",
     "approve": "Genehmigen",
     "reject": "Ablehnen",
-    "update": "Aktualisieren"
+    "update": "Aktualisieren",
+    "approveAndNext": "Genehmigen & weiter",
+    "rejectAndNext": "Ablehnen & weiter"
   },
   "modCorrectionReview": {
     "reportedOn": "Gemeldet am {date}",
@@ -538,8 +540,6 @@
     "labelHealthcareProfessionalFirstName": "Vorname",
     "labelHealthcareProfessionalLastName": "Nachname",
     "labelHealthcareProfessionalMiddleName": "Zweiter Vorname",
-    "submissionConfirmationAcceptanceButton": "Ja, senden",
-    "submissionConfirmationMessage": "Dieses Formular wirklich senden?",
     "errorMessageFacilityId": "Zum Aktualisieren der Einrichtung ist die ID erforderlich",
     "submissionRejected": "Einreichung abgelehnt",
     "rejectSubmissionConfirmationMessage": "Diese Einreichung wirklich ablehnen?",
@@ -557,7 +557,34 @@
     "approvedReadOnly": "Diese Einreichung wurde genehmigt und kann nicht mehr bearbeitet werden.",
     "approvedEditPublished": "Um Veröffentlichtes zu ändern, bearbeiten Sie die Klinik oder die Ärztin bzw. den Arzt.",
     "openApprovedFacility": "Klinik bearbeiten",
-    "openApprovedProfessional": "Ärztin/Arzt bearbeiten"
+    "openApprovedProfessional": "Ärztin/Arzt bearbeiten",
+    "approveConfirmButton": "Genehmigen",
+    "approveOutcome": {
+      "createBoth": "Legt die Klinik {clinic} und die Ärztin bzw. den Arzt {doctor} an und verknüpft beide.",
+      "newDoctorExistingClinic": "Legt {doctor} an und verknüpft die Person mit der bestehenden Klinik {clinic}.",
+      "newClinicExistingDoctor": "Legt die Klinik {clinic} an und verknüpft die bestehende Person {doctor} damit.",
+      "linkExisting": "Verknüpft die bestehende Person {doctor} mit der bestehenden Klinik {clinic}. Es wird nichts neu angelegt."
+    },
+    "submittedOn": "Eingereicht am {date}",
+    "approveProblemsHeading": "Zum Genehmigen fehlt noch Folgendes. Korrigieren Sie es und genehmigen Sie erneut:",
+    "approveProblemInsuranceSource": "Quellnotiz zur Selbstzahlung",
+    "approveProblemSpecialties": "Fachrichtungen",
+    "approveWarningMapsMatch": "Erst prüfen: Der Maps-Link passt zur eingetragenen Klinik {clinic}.",
+    "approveWarningClinicDuplicates": "Erst prüfen: eingetragene Kliniken mit gleichem Namen oder gleicher Telefonnummer: {clinics}.",
+    "approveWarningDoctorDuplicates": "Erst prüfen: eingetragene Ärztinnen und Ärzte mit gleichem Namen: {doctors}.",
+    "queueEmpty": "Das war die letzte Einreichung in dieser Liste.",
+    "submittedName": "Eingereichter Name",
+    "submittedNameReadAsRomaji": "Als Name in Romaji eingetragen: {name}",
+    "submittedNameReadAsJapanese": "Als japanischer Name eingetragen: {name}",
+    "submittedNameNotSplit": "Nicht automatisch getrennt. Tragen Sie unten beide Namen ein.",
+    "submittedNameFamily": "Nachname {name}",
+    "submittedNameGiven": "Vorname {name}",
+    "submittedNameMiddle": "zweiter Vorname {name}",
+    "possibleDuplicateClinics": "Eingetragene Kliniken, die dieselbe sein könnten",
+    "possibleDuplicateDoctors": "Eingetragene Ärztinnen und Ärzte mit gleichem Namen",
+    "useExistingDoctor": "Diese Person verwenden",
+    "duplicateReasonName": "gleicher Name",
+    "duplicateReasonPhone": "gleiche Telefonnummer"
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "Name der Einrichtung unbekannt",
@@ -747,7 +774,8 @@
     "copy": "Kopieren",
     "copied": "Kopiert",
     "copyFailed": "Die ID konnte nicht kopiert werden. Markieren und kopieren Sie sie von Hand.",
-    "copyLabel": "{label} {id} kopieren"
+    "copyLabel": "{label} {id} kopieren",
+    "submissionId": "Einreichungs-ID"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Das hat nicht funktioniert. Bitte versuchen Sie es erneut.",
