@@ -80,8 +80,10 @@ describe('pageMeta titles', () => {
         pageMeta: Record<string, string>
     }
 
+    // A page title too long for the brand would lose it in formatPageTitle; these pages keep the brand.
     it('keeps English titles under 60 characters once branded', () => {
         for (const [key, title] of Object.entries(en.pageMeta)) {
+            expect(formatPageTitle(title), key).to.equal(`${title} · ${SITE_TITLE}`)
             expect(formatPageTitle(title).length, key).to.be.at.most(60)
         }
     })
@@ -93,6 +95,7 @@ describe('pageMeta titles', () => {
             }
 
             for (const [key, title] of Object.entries(locale.pageMeta)) {
+                expect(formatPageTitle(title), `${fileName} ${key}`).to.equal(`${title} · ${SITE_TITLE}`)
                 expect(
                     formatPageTitle(title).length,
                     `${fileName} ${key}: ${formatPageTitle(title)}`
