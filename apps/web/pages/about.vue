@@ -143,7 +143,7 @@
                             :linked-in-url="member.linkedInUrl"
                             :name="member.name"
                             :data-test-id="index"
-                            :title="member.title"
+                            :title="memberRoleTitle(member.title, t)"
                         />
                     </li>
                 </ul>
@@ -174,7 +174,7 @@
                             :linked-in-url="member.linkedInUrl"
                             :name="member.name"
                             :data-test-id="index"
-                            :title="member.title"
+                            :title="memberRoleTitle(member.title, t)"
                         />
                     </li>
                 </ul>
@@ -205,7 +205,7 @@
                             :linked-in-url="member.linkedInUrl"
                             :name="member.name"
                             :data-test-id="index"
-                            :title="member.title"
+                            :title="memberRoleTitle(member.title, t)"
                         />
                     </li>
                 </ul>
@@ -287,6 +287,7 @@ import { useState } from '#imports'
 import data from '../member_directory/members.json'
 import MemberComponent from '~/components/about/MemberComponent.vue'
 import { shuffleArray } from '~/utils/arrayUtils'
+import { memberRoleTitle } from '~/utils/memberRoles'
 import { directoryCounts } from '~/utils/homeDirectory'
 import directoryStats from '#directory-stats'
 import { CONTACT_MAILTO, LINKEDIN_ORGANIZATION_URL } from '~/utils/site'

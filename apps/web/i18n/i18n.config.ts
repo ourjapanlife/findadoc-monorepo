@@ -1,4 +1,5 @@
 import { defineI18nConfig } from '#imports'
+import { PLURAL_RULES } from '~/utils/pluralRules'
 
 /**
  * Message-level fallback.
@@ -11,5 +12,7 @@ import { defineI18nConfig } from '#imports'
 export default defineI18nConfig(() => ({
     fallbackLocale: 'en-US',
     // Fallback quietly. A missing key is a translation task, not a console error.
-    silentFallbackWarn: true
+    silentFallbackWarn: true,
+    // Russian counts need four forms (zero | one | few | many), not English's three.
+    pluralRules: PLURAL_RULES
 }))
