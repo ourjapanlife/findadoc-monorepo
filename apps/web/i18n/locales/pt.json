@@ -329,7 +329,9 @@
     "approve": "Aprovar",
     "reject": "Recusar",
     "update": "Salvar",
-    "updateAndExit": "Atualizar e sair"
+    "updateAndExit": "Atualizar e sair",
+    "approveAndNext": "Aprovar e próximo",
+    "rejectAndNext": "Recusar e próximo"
   },
   "modCorrectionReview": {
     "reportedOn": "Relatado em {date}",
@@ -436,8 +438,6 @@
     "labelHealthcareProfessionalFirstName": "Nome",
     "labelHealthcareProfessionalLastName": "Sobrenome",
     "labelHealthcareProfessionalMiddleName": "Nome do meio",
-    "submissionConfirmationAcceptanceButton": "Sim, enviar",
-    "submissionConfirmationMessage": "Enviar este formulário?",
     "errorMessageFacilityId": "O ID é necessário para atualizar a unidade",
     "submissionRejected": "Envio rejeitado",
     "rejectSubmissionConfirmationMessage": "Rejeitar este envio?",
@@ -455,7 +455,34 @@
     "approvedReadOnly": "Este envio foi aprovado e não pode mais ser editado.",
     "approvedEditPublished": "Para mudar o que foi publicado, edite a clínica ou o médico.",
     "openApprovedFacility": "Editar a clínica",
-    "openApprovedProfessional": "Editar o médico"
+    "openApprovedProfessional": "Editar o médico",
+    "approveConfirmButton": "Aprovar",
+    "approveOutcome": {
+      "createBoth": "Cria a clínica {clinic} e o médico {doctor}, ligados entre si.",
+      "newDoctorExistingClinic": "Cria o médico {doctor} e o liga à clínica existente {clinic}.",
+      "newClinicExistingDoctor": "Cria a clínica {clinic} e liga a ela o médico existente {doctor}.",
+      "linkExisting": "Liga o médico existente {doctor} à clínica existente {clinic}. Nada novo é criado."
+    },
+    "submittedOn": "Enviado em {date}",
+    "approveProblemsHeading": "Para aprovar, falta o seguinte. Corrija e aprove de novo:",
+    "approveProblemInsuranceSource": "Nota da fonte (só particular)",
+    "approveProblemSpecialties": "Especialidades",
+    "approveWarningMapsMatch": "Confira antes: o link do Maps corresponde à clínica listada {clinic}.",
+    "approveWarningClinicDuplicates": "Confira antes: clínicas listadas com o mesmo nome ou telefone: {clinics}.",
+    "approveWarningDoctorDuplicates": "Confira antes: médicos listados com o mesmo nome: {doctors}.",
+    "queueEmpty": "Esse era o último envio desta fila.",
+    "submittedName": "Nome enviado",
+    "submittedNameReadAsRomaji": "Preenchido como nome em romaji: {name}",
+    "submittedNameReadAsJapanese": "Preenchido como nome japonês: {name}",
+    "submittedNameNotSplit": "Não foi separado automaticamente. Preencha os dois nomes abaixo.",
+    "submittedNameFamily": "sobrenome {name}",
+    "submittedNameGiven": "nome {name}",
+    "submittedNameMiddle": "nome do meio {name}",
+    "possibleDuplicateClinics": "Clínicas listadas que podem ser a mesma",
+    "possibleDuplicateDoctors": "Médicos listados com o mesmo nome",
+    "useExistingDoctor": "Usar este médico",
+    "duplicateReasonName": "mesmo nome",
+    "duplicateReasonPhone": "mesmo telefone"
   },
   "login": {
     "checkingauth": "Verificando a autenticação…",
@@ -652,7 +679,8 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "copyFailed": "Não foi possível copiar o ID. Selecione e copie manualmente.",
-    "copyLabel": "Copiar {label} {id}"
+    "copyLabel": "Copiar {label} {id}",
+    "submissionId": "ID do envio"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Não foi possível concluir. Tente novamente.",

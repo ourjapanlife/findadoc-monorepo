@@ -408,13 +408,16 @@
     "copy": "Kopyahin",
     "copied": "Nakopya",
     "copyFailed": "Hindi makopya ang ID. Piliin ito at kopyahin nang mano-mano.",
-    "copyLabel": "Kopyahin ang {label} {id}"
+    "copyLabel": "Kopyahin ang {label} {id}",
+    "submissionId": "ID ng isinumite"
   },
   "modEditSubmissionTopNav": {
     "updateAndExit": "I-Update at I-Exit",
     "approve": "Aprubado",
     "reject": "Tanggihan",
-    "update": "I-update"
+    "update": "I-update",
+    "approveAndNext": "Aprubahan at susunod",
+    "rejectAndNext": "Tanggihan at susunod"
   },
   "modCorrectionReview": {
     "reportedOn": "Iniulat noong {date}",
@@ -582,8 +585,6 @@
     "labelHealthcareProfessionalLastName": "Apelyido",
     "labelHealthcareProfessionalMiddleName": "Pangalawang pangalan",
     "placeholderTextHealthcareProfessionalSearchbar": "Hanapin ayon sa pangalan o ID upang magdagdag ng doktor",
-    "submissionConfirmationAcceptanceButton": "Oo, Isumite",
-    "submissionConfirmationMessage": "Nais mo bang isumite ang form na ito?",
     "submissionRejected": "Tinanggihan ang pagsusumite",
     "rejectSubmissionConfirmationMessage": "Tanggihan ang pagsusumiteng ito?",
     "rejectSubmissionConfirmationButton": "Oo, tanggihan",
@@ -600,7 +601,34 @@
     "approvedReadOnly": "Naaprubahan na ang submission na ito at hindi na ito mae-edit.",
     "approvedEditPublished": "Para baguhin ang nailathala, i-edit ang klinika o ang doktor.",
     "openApprovedFacility": "I-edit ang klinika",
-    "openApprovedProfessional": "I-edit ang doktor"
+    "openApprovedProfessional": "I-edit ang doktor",
+    "approveConfirmButton": "Aprubado",
+    "approveOutcome": {
+      "createBoth": "Gagawa ng klinikang {clinic} at doktor na {doctor}, at pag-uugnayin sila.",
+      "newDoctorExistingClinic": "Gagawa ng doktor na {doctor} at iuugnay siya sa kasalukuyang klinikang {clinic}.",
+      "newClinicExistingDoctor": "Gagawa ng klinikang {clinic} at iuugnay dito ang kasalukuyang doktor na {doctor}.",
+      "linkExisting": "Iuugnay ang kasalukuyang doktor na {doctor} sa kasalukuyang klinikang {clinic}. Walang bagong gagawin."
+    },
+    "submittedOn": "Isinumite noong {date}",
+    "approveProblemsHeading": "Kailangan ito bago maaprubahan. Ayusin, saka aprubahan ulit:",
+    "approveProblemInsuranceSource": "Tala ng pinagmulan (sariling bayad)",
+    "approveProblemSpecialties": "Mga espesyalidad",
+    "approveWarningMapsMatch": "Suriin muna: tugma ang link ng Maps sa nakalistang klinikang {clinic}.",
+    "approveWarningClinicDuplicates": "Suriin muna: mga nakalistang klinikang may parehong pangalan o telepono: {clinics}.",
+    "approveWarningDoctorDuplicates": "Suriin muna: mga nakalistang doktor na may parehong pangalan: {doctors}.",
+    "queueEmpty": "Iyon na ang huling isinumite sa pila na ito.",
+    "submittedName": "Isinumiteng pangalan",
+    "submittedNameReadAsRomaji": "Inilagay bilang pangalan sa romaji: {name}",
+    "submittedNameReadAsJapanese": "Inilagay bilang pangalang Hapon: {name}",
+    "submittedNameNotSplit": "Hindi awtomatikong nahati. Ilagay ang dalawang pangalan sa ibaba.",
+    "submittedNameFamily": "apelyido {name}",
+    "submittedNameGiven": "pangalan {name}",
+    "submittedNameMiddle": "gitnang pangalan {name}",
+    "possibleDuplicateClinics": "Mga nakalistang klinikang maaaring pareho",
+    "possibleDuplicateDoctors": "Mga nakalistang doktor na may parehong pangalan",
+    "useExistingDoctor": "Gamitin ang doktor na ito",
+    "duplicateReasonName": "parehong pangalan",
+    "duplicateReasonPhone": "parehong telepono"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Hindi ito natuloy. Pakisubukan muli.",

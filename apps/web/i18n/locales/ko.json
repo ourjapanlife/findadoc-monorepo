@@ -600,13 +600,16 @@
     "copy": "복사",
     "copied": "복사됨",
     "copyFailed": "ID를 복사할 수 없습니다. 선택해서 직접 복사하세요.",
-    "copyLabel": "{label} {id} 복사"
+    "copyLabel": "{label} {id} 복사",
+    "submissionId": "제출 ID"
   },
   "modEditSubmissionTopNav": {
     "update": "업데이트",
     "updateAndExit": "업데이트 후 나가기",
     "approve": "승인",
-    "reject": "거절"
+    "reject": "거절",
+    "approveAndNext": "승인 후 다음",
+    "rejectAndNext": "거절 후 다음"
   },
   "modCorrectionReview": {
     "reportedOn": "{date}에 신고됨",
@@ -831,8 +834,6 @@
     "placeholderTextNoteInput": "예: 병원 회신 대기 중",
     "searchExistingFacilities": "기존 의료기관 검색",
     "searchExistingHealthcareProfessionals": "기존 의료인 검색",
-    "submissionConfirmationAcceptanceButton": "예, 제출합니다",
-    "submissionConfirmationMessage": "이 양식을 제출하시겠습니까?",
     "rejectSubmissionConfirmationMessage": "이 제보를 거절하시겠습니까?",
     "rejectSubmissionConfirmationButton": "예, 제보를 거절합니다",
     "successMessageUpdated": "제보가 업데이트되었습니다",
@@ -844,7 +845,34 @@
     "approvedReadOnly": "이 제출은 승인되어 수정할 수 없습니다.",
     "approvedEditPublished": "게시된 내용을 바꾸려면 클리닉이나 의사를 수정하세요.",
     "openApprovedFacility": "클리닉 수정",
-    "openApprovedProfessional": "의사 수정"
+    "openApprovedProfessional": "의사 수정",
+    "approveConfirmButton": "승인",
+    "approveOutcome": {
+      "createBoth": "의료기관 {clinic}과(와) 의사 {doctor}을(를) 새로 만들고 서로 연결합니다.",
+      "newDoctorExistingClinic": "의사 {doctor}을(를) 새로 만들고 기존 의료기관 {clinic}에 연결합니다.",
+      "newClinicExistingDoctor": "의료기관 {clinic}을(를) 새로 만들고 기존 의사 {doctor}을(를) 연결합니다.",
+      "linkExisting": "기존 의사 {doctor}을(를) 기존 의료기관 {clinic}에 연결합니다. 새로 만드는 항목은 없습니다."
+    },
+    "submittedOn": "{date}에 제출됨",
+    "approveProblemsHeading": "승인하려면 다음이 필요합니다. 수정한 뒤 다시 승인하세요:",
+    "approveProblemInsuranceSource": "자비 진료 출처 메모",
+    "approveProblemSpecialties": "진료과",
+    "approveWarningMapsMatch": "먼저 확인: 지도 링크가 등록된 의료기관 {clinic}과(와) 일치합니다.",
+    "approveWarningClinicDuplicates": "먼저 확인: 이름이나 전화번호가 같은 등록된 의료기관: {clinics}.",
+    "approveWarningDoctorDuplicates": "먼저 확인: 이름이 같은 등록된 의사: {doctors}.",
+    "queueEmpty": "이 대기열의 마지막 제출이었습니다.",
+    "submittedName": "제출된 이름",
+    "submittedNameReadAsRomaji": "로마자 이름으로 입력함: {name}",
+    "submittedNameReadAsJapanese": "일본어 이름으로 입력함: {name}",
+    "submittedNameNotSplit": "자동으로 나누지 못했습니다. 아래에 두 이름을 모두 입력하세요.",
+    "submittedNameFamily": "성 {name}",
+    "submittedNameGiven": "이름 {name}",
+    "submittedNameMiddle": "중간 이름 {name}",
+    "possibleDuplicateClinics": "같은 곳일 수 있는 등록된 의료기관",
+    "possibleDuplicateDoctors": "이름이 같은 등록된 의사",
+    "useExistingDoctor": "이 의사 사용",
+    "duplicateReasonName": "같은 이름",
+    "duplicateReasonPhone": "같은 전화번호"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "구사 언어",

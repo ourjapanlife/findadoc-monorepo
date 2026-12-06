@@ -600,13 +600,16 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyFailed": "The ID could not be copied. Select it and copy it by hand.",
-    "copyLabel": "Copy {label} {id}"
+    "copyLabel": "Copy {label} {id}",
+    "submissionId": "Submission ID"
   },
   "modEditSubmissionTopNav": {
     "update": "Update",
     "updateAndExit": "Update & Exit",
     "approve": "Approve",
-    "reject": "Reject"
+    "reject": "Reject",
+    "approveAndNext": "Approve & next",
+    "rejectAndNext": "Reject & next"
   },
   "modCorrectionReview": {
     "reportedOn": "Reported on {date}",
@@ -832,8 +835,6 @@
     "searchExistingFacilities": "Search for existing Facility",
     "useExistingFacility": "Use this clinic",
     "searchExistingHealthcareProfessionals": "Search for existing Healthcare Professionals",
-    "submissionConfirmationAcceptanceButton": "Yes, submit",
-    "submissionConfirmationMessage": "Are you sure you want to submit this form?",
     "rejectSubmissionConfirmationMessage": "Are you sure you want to reject this submission?",
     "rejectSubmissionConfirmationButton": "Yes, reject the submission",
     "successMessageUpdated": "Submission updated successfully",
@@ -844,7 +845,34 @@
     "approvedReadOnly": "This submission was approved and is read-only.",
     "approvedEditPublished": "To change what was published, edit the clinic or the doctor.",
     "openApprovedFacility": "Edit the clinic",
-    "openApprovedProfessional": "Edit the doctor"
+    "openApprovedProfessional": "Edit the doctor",
+    "approveConfirmButton": "Approve",
+    "approveOutcome": {
+      "createBoth": "Creates the clinic {clinic} and the doctor {doctor}, linked together.",
+      "newDoctorExistingClinic": "Creates the doctor {doctor} and links them to the existing clinic {clinic}.",
+      "newClinicExistingDoctor": "Creates the clinic {clinic} and links the existing doctor {doctor} to it.",
+      "linkExisting": "Links the existing doctor {doctor} to the existing clinic {clinic}. Nothing new is created."
+    },
+    "submittedOn": "Submitted {date}",
+    "approveProblemsHeading": "Approve needs these. Fix them, then approve again:",
+    "approveProblemInsuranceSource": "Self-pay source note",
+    "approveProblemSpecialties": "Specialties",
+    "approveWarningMapsMatch": "Check first: the Maps link matches the listed clinic {clinic}.",
+    "approveWarningClinicDuplicates": "Check first: listed clinics with the same name or phone: {clinics}.",
+    "approveWarningDoctorDuplicates": "Check first: listed doctors with the same name: {doctors}.",
+    "queueEmpty": "That was the last submission in this queue.",
+    "submittedName": "Submitted name",
+    "submittedNameReadAsRomaji": "Filled in as the romaji name: {name}",
+    "submittedNameReadAsJapanese": "Filled in as the Japanese name: {name}",
+    "submittedNameNotSplit": "Not split automatically. Enter both names below.",
+    "submittedNameFamily": "family name {name}",
+    "submittedNameGiven": "given name {name}",
+    "submittedNameMiddle": "middle name {name}",
+    "possibleDuplicateClinics": "Listed clinics that may be the same one",
+    "possibleDuplicateDoctors": "Listed doctors with the same name",
+    "useExistingDoctor": "Use this doctor",
+    "duplicateReasonName": "same name",
+    "duplicateReasonPhone": "same phone"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Spoken languages",

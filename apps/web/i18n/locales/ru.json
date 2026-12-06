@@ -329,7 +329,9 @@
     "updateAndExit": "Сохранить и выцйи",
     "approve": "Одобрить",
     "reject": "Отклонить",
-    "update": "Обновить"
+    "update": "Обновить",
+    "approveAndNext": "Одобрить и далее",
+    "rejectAndNext": "Отклонить и далее"
   },
   "modCorrectionReview": {
     "reportedOn": "Сообщено {date}",
@@ -436,8 +438,6 @@
     "labelHealthcareProfessionalFirstName": "Имя",
     "labelHealthcareProfessionalLastName": "Фамилия",
     "labelHealthcareProfessionalMiddleName": "Отчество или второе имя",
-    "submissionConfirmationAcceptanceButton": "Да, отправить",
-    "submissionConfirmationMessage": "Отправить эту форму?",
     "errorMessageFacilityId": "Для обновления учреждения нужен ID",
     "submissionRejected": "Заявка отклонена",
     "rejectSubmissionConfirmationMessage": "Отклонить эту заявку?",
@@ -455,7 +455,34 @@
     "approvedReadOnly": "Эта заявка одобрена, и изменить её нельзя.",
     "approvedEditPublished": "Чтобы изменить опубликованное, отредактируйте клинику или врача.",
     "openApprovedFacility": "Изменить клинику",
-    "openApprovedProfessional": "Изменить врача"
+    "openApprovedProfessional": "Изменить врача",
+    "approveConfirmButton": "Одобрить",
+    "approveOutcome": {
+      "createBoth": "Создаёт клинику {clinic} и врача {doctor} и связывает их.",
+      "newDoctorExistingClinic": "Создаёт врача {doctor} и связывает его с существующей клиникой {clinic}.",
+      "newClinicExistingDoctor": "Создаёт клинику {clinic} и связывает с ней существующего врача {doctor}.",
+      "linkExisting": "Связывает существующего врача {doctor} с существующей клиникой {clinic}. Ничего нового не создаётся."
+    },
+    "submittedOn": "Отправлено {date}",
+    "approveProblemsHeading": "Для одобрения не хватает этого. Исправьте и одобрите снова:",
+    "approveProblemInsuranceSource": "Заметка об источнике (только платно)",
+    "approveProblemSpecialties": "Специальности",
+    "approveWarningMapsMatch": "Сначала проверьте: ссылка на Карты совпадает с клиникой из каталога {clinic}.",
+    "approveWarningClinicDuplicates": "Сначала проверьте: клиники из каталога с тем же названием или телефоном: {clinics}.",
+    "approveWarningDoctorDuplicates": "Сначала проверьте: врачи из каталога с тем же именем: {doctors}.",
+    "queueEmpty": "Это была последняя заявка в этой очереди.",
+    "submittedName": "Указанное имя",
+    "submittedNameReadAsRomaji": "Вписано как имя ромадзи: {name}",
+    "submittedNameReadAsJapanese": "Вписано как японское имя: {name}",
+    "submittedNameNotSplit": "Не удалось разделить автоматически. Введите оба имени ниже.",
+    "submittedNameFamily": "фамилия {name}",
+    "submittedNameGiven": "имя {name}",
+    "submittedNameMiddle": "второе имя {name}",
+    "possibleDuplicateClinics": "Клиники из каталога, которые могут быть той же",
+    "possibleDuplicateDoctors": "Врачи из каталога с тем же именем",
+    "useExistingDoctor": "Выбрать этого врача",
+    "duplicateReasonName": "то же название",
+    "duplicateReasonPhone": "тот же телефон"
   },
   "login": {
     "checkingauth": "Проверка входа…",
@@ -652,7 +679,8 @@
     "copy": "Копировать",
     "copied": "Скопировано",
     "copyFailed": "Не удалось скопировать ID. Выделите и скопируйте его вручную.",
-    "copyLabel": "Копировать {label} {id}"
+    "copyLabel": "Копировать {label} {id}",
+    "submissionId": "ID заявки"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Не удалось выполнить действие. Попробуйте ещё раз.",

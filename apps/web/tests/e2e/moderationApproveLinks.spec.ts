@@ -49,7 +49,9 @@ test.describe('Moderation approve links the chosen records', () => {
 
         await expect(page.getByTestId('mod-edit-submission-approve-button')).toBeVisible({ timeout: 30_000 })
         await page.getByTestId('mod-edit-submission-approve-button').click()
-        await expect(page.getByText(enUS.modSubmissionForm.submissionConfirmationMessage)).toBeVisible()
+        // Both records exist, so the confirmation says nothing new is created.
+        await expect(page.getByRole('dialog'))
+            .toContainText(enUS.modSubmissionForm.approveOutcome.linkExisting.split('{')[0] ?? '')
         await page.getByTestId('confirmation-modal-confirm').click()
 
         await expect(page.getByText(enUS.modSubmissionForm.successMessageApproved)).toBeVisible({ timeout: 30_000 })

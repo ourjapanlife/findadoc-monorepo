@@ -17,7 +17,7 @@ import { checkPrefectureNameMatch } from '~/utils/facilitiesUtils'
 import { triggerFormValidationErrorMessages } from '~/utils/triggerFormValidationErrorMessages'
 import { isValidJapaneseInsuranceSource, type JapaneseInsuranceChoice } from '~/utils/japaneseInsurance'
 
-type FacilityValidationFields = {
+export type FacilityValidationFields = {
     nameEn: string
     nameJa: string
     mapLatitude: string
@@ -131,49 +131,64 @@ function normalizeFacilityValidationFields(
     }
 }
 
-function getFacilityValidationResults(fields: NormalizedFacilityValidationFields): boolean[] {
-    const contactResults = [
-        validateNameEn(fields.nameEn),
-        validateNameJa(fields.nameJa),
-        validatePhoneNumber(fields.phone),
-        !fields.email || validateEmail(fields.email),
-        !fields.website || validateWebsite(fields.website)
-    ]
-    if (fields.online) {
-        return contactResults
-    }
+/** The facility fields the moderation form checks, in the order the form shows them. */
+export const FACILITY_CHECKED_FIELDS = [
+    'nameEn', 'nameJa', 'phone', 'email', 'website',
+    'addressLine1En', 'addressLine1Ja', 'addressLine2En', 'addressLine2Ja',
+    'cityEn', 'cityJa', 'postalCode', 'mapLatitude', 'mapLongitude', 'googleMapsUrl', 'prefecture',
+    'japaneseInsuranceSource'
+] as const
 
-    const prefecturesPresent
-        = fields.prefectureEn.length > 0
-          && fields.prefectureJa.length > 0
+/** A facility field the moderation form checks before saving or approving. */
+export type FacilityCheckedField = typeof FACILITY_CHECKED_FIELDS[number]
+
+type FieldCheck = readonly [FacilityCheckedField, boolean]
+
+function contactChecks(fields: NormalizedFacilityValidationFields): FieldCheck[] {
+    return [
+        ['nameEn', validateNameEn(fields.nameEn)],
+        ['nameJa', validateNameJa(fields.nameJa)],
+        ['phone', validatePhoneNumber(fields.phone)],
+        ['email', !fields.email || validateEmail(fields.email)],
+        ['website', !fields.website || validateWebsite(fields.website)]
+    ]
+}
+
+function addressChecks(fields: NormalizedFacilityValidationFields): FieldCheck[] {
+    const prefecturesPresent = fields.prefectureEn.length > 0 && fields.prefectureJa.length > 0
     const prefecturesConsistent = checkPrefectureNameMatch({
         prefectureEn: fields.prefectureEn,
         prefectureJa: fields.prefectureJa
     })
-
     return [
-        ...contactResults,
-        validateAddressLineEn(fields.addressLine1En),
-        validateAddressLineJa(fields.addressLine1Ja),
-        validateCityEn(fields.cityEn),
-        validateCityJa(fields.cityJa),
-        validatePostalCode(fields.postalCode),
-        validateFloat(fields.mapLatitude),
-        validateFloat(fields.mapLongitude),
-        validateGoogleMapsUrlInput(fields.googleMapsUrl),
-        prefecturesPresent && prefecturesConsistent,
-        !fields.addressLine2En || validateAddressLineEn(fields.addressLine2En),
-        !fields.addressLine2Ja || validateAddressLineJa(fields.addressLine2Ja)
+        ['postalCode', validatePostalCode(fields.postalCode)],
+        ['prefecture', prefecturesPresent && prefecturesConsistent],
+        ['cityEn', validateCityEn(fields.cityEn)],
+        ['cityJa', validateCityJa(fields.cityJa)],
+        ['addressLine1En', validateAddressLineEn(fields.addressLine1En)],
+        ['addressLine1Ja', validateAddressLineJa(fields.addressLine1Ja)],
+        ['addressLine2En', !fields.addressLine2En || validateAddressLineEn(fields.addressLine2En)],
+        ['addressLine2Ja', !fields.addressLine2Ja || validateAddressLineJa(fields.addressLine2Ja)],
+        ['googleMapsUrl', validateGoogleMapsUrlInput(fields.googleMapsUrl)],
+        ['mapLatitude', validateFloat(fields.mapLatitude)],
+        ['mapLongitude', validateFloat(fields.mapLongitude)]
     ]
+}
+
+/** Every facility field that is missing or invalid, in the order the form shows them. */
+export function invalidFacilityFields(fields: FacilityValidationFields): FacilityCheckedField[] {
+    const normalized = normalizeFacilityValidationFields(fields)
+    const checks: FieldCheck[] = [
+        ...contactChecks(normalized),
+        ...(normalized.online ? [] : addressChecks(normalized)),
+        ['japaneseInsuranceSource', isValidJapaneseInsuranceSource(fields.japaneseInsuranceSource)]
+    ]
+    return checks.filter(([, valid]) => !valid).map(([field]) => field)
 }
 
 export function validateModerationFacilityFields(fields: FacilityValidationFields): boolean {
     triggerFormValidationErrorMessages('mod-input-field')
-
-    const normalizedFields = normalizeFacilityValidationFields(fields)
-    const validationResults = getFacilityValidationResults(normalizedFields)
-    const insuranceSourceValid = isValidJapaneseInsuranceSource(fields.japaneseInsuranceSource)
-    return validationResults.every(Boolean) && insuranceSourceValid
+    return invalidFacilityFields(fields).length === 0
 }
 
 export function hasRequiredHealthcareProfessionalSelections(

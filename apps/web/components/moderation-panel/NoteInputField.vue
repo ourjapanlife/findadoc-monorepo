@@ -20,7 +20,6 @@
             class="field field-textarea"
             :placeholder="placeholder"
             :readonly="!isEditing"
-            :tabindex="isEditing ? undefined : -1"
         />
     </div>
 </template>

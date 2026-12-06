@@ -19,7 +19,6 @@
             :placeholder="placeholder"
             :required="required"
             :readonly="!isEditing"
-            :tabindex="isEditing ? undefined : -1"
             class="field mod-input-field"
             @blur="initialValidationCheck"
         >

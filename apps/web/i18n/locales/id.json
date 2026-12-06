@@ -600,13 +600,16 @@
     "copy": "Salin",
     "copied": "Disalin",
     "copyFailed": "ID tidak dapat disalin. Pilih lalu salin secara manual.",
-    "copyLabel": "Salin {label} {id}"
+    "copyLabel": "Salin {label} {id}",
+    "submissionId": "ID kiriman"
   },
   "modEditSubmissionTopNav": {
     "update": "Perbarui",
     "updateAndExit": "Perbarui & Keluar",
     "approve": "Setujui",
-    "reject": "Tolak"
+    "reject": "Tolak",
+    "approveAndNext": "Setujui & berikutnya",
+    "rejectAndNext": "Tolak & berikutnya"
   },
   "modCorrectionReview": {
     "reportedOn": "Dilaporkan pada {date}",
@@ -831,8 +834,6 @@
     "searchExistingFacilities": "Cari Fasilitas yang sudah ada",
     "useExistingFacility": "Gunakan klinik ini",
     "searchExistingHealthcareProfessionals": "Cari Tenaga Kesehatan yang sudah ada",
-    "submissionConfirmationAcceptanceButton": "Ya, kirim",
-    "submissionConfirmationMessage": "Apakah Anda yakin ingin mengirim formulir ini?",
     "rejectSubmissionConfirmationMessage": "Apakah Anda yakin ingin menolak pengajuan ini?",
     "rejectSubmissionConfirmationButton": "Ya, tolak pengajuan ini",
     "successMessageUpdated": "Pengajuan berhasil diperbarui",
@@ -844,7 +845,34 @@
     "approvedReadOnly": "Kiriman ini sudah disetujui dan tidak bisa diubah.",
     "approvedEditPublished": "Untuk mengubah yang sudah diterbitkan, edit klinik atau dokternya.",
     "openApprovedFacility": "Edit klinik",
-    "openApprovedProfessional": "Edit dokter"
+    "openApprovedProfessional": "Edit dokter",
+    "approveConfirmButton": "Setujui",
+    "approveOutcome": {
+      "createBoth": "Membuat klinik {clinic} dan dokter {doctor}, saling ditautkan.",
+      "newDoctorExistingClinic": "Membuat dokter {doctor} dan menautkannya ke klinik yang sudah ada {clinic}.",
+      "newClinicExistingDoctor": "Membuat klinik {clinic} dan menautkan dokter yang sudah ada {doctor} ke klinik itu.",
+      "linkExisting": "Menautkan dokter yang sudah ada {doctor} ke klinik yang sudah ada {clinic}. Tidak ada data baru yang dibuat."
+    },
+    "submittedOn": "Dikirim {date}",
+    "approveProblemsHeading": "Persetujuan memerlukan hal berikut. Perbaiki, lalu setujui lagi:",
+    "approveProblemInsuranceSource": "Catatan sumber bayar sendiri",
+    "approveProblemSpecialties": "Spesialisasi",
+    "approveWarningMapsMatch": "Periksa dulu: tautan Maps cocok dengan klinik terdaftar {clinic}.",
+    "approveWarningClinicDuplicates": "Periksa dulu: klinik terdaftar dengan nama atau telepon yang sama: {clinics}.",
+    "approveWarningDoctorDuplicates": "Periksa dulu: dokter terdaftar dengan nama yang sama: {doctors}.",
+    "queueEmpty": "Itu kiriman terakhir di antrean ini.",
+    "submittedName": "Nama yang dikirim",
+    "submittedNameReadAsRomaji": "Diisi sebagai nama romaji: {name}",
+    "submittedNameReadAsJapanese": "Diisi sebagai nama Jepang: {name}",
+    "submittedNameNotSplit": "Tidak dipisah otomatis. Isi kedua nama di bawah.",
+    "submittedNameFamily": "nama keluarga {name}",
+    "submittedNameGiven": "nama depan {name}",
+    "submittedNameMiddle": "nama tengah {name}",
+    "possibleDuplicateClinics": "Klinik terdaftar yang mungkin sama",
+    "possibleDuplicateDoctors": "Dokter terdaftar dengan nama yang sama",
+    "useExistingDoctor": "Gunakan dokter ini",
+    "duplicateReasonName": "nama sama",
+    "duplicateReasonPhone": "telepon sama"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Bahasa yang digunakan",

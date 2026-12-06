@@ -336,7 +336,9 @@
     "updateAndExit": "更新して終了",
     "approve": "承認",
     "reject": "見送る",
-    "update": "更新"
+    "update": "更新",
+    "approveAndNext": "承認して次へ",
+    "rejectAndNext": "見送って次へ"
   },
   "modCorrectionReview": {
     "reportedOn": "{date}に報告",
@@ -443,8 +445,6 @@
     "labelHealthcareProfessionalFirstName": "名",
     "labelHealthcareProfessionalLastName": "姓",
     "labelHealthcareProfessionalMiddleName": "ミドルネーム",
-    "submissionConfirmationAcceptanceButton": "送信する",
-    "submissionConfirmationMessage": "このフォームを送信しますか？",
     "errorMessageFacilityId": "医療機関を更新するには ID が必要です",
     "submissionRejected": "申請を却下しました",
     "rejectSubmissionConfirmationMessage": "この投稿を却下しますか？",
@@ -462,7 +462,34 @@
     "approvedReadOnly": "この申請は承認済みのため、編集できません。",
     "approvedEditPublished": "公開した内容を変えるには、医療機関または医師を編集してください。",
     "openApprovedFacility": "医療機関を編集",
-    "openApprovedProfessional": "医師を編集"
+    "openApprovedProfessional": "医師を編集",
+    "approveConfirmButton": "承認",
+    "approveOutcome": {
+      "createBoth": "医療機関「{clinic}」と医師「{doctor}」を新しく作成し、互いにリンクします。",
+      "newDoctorExistingClinic": "医師「{doctor}」を新しく作成し、登録済みの医療機関「{clinic}」にリンクします。",
+      "newClinicExistingDoctor": "医療機関「{clinic}」を新しく作成し、登録済みの医師「{doctor}」をリンクします。",
+      "linkExisting": "登録済みの医師「{doctor}」を登録済みの医療機関「{clinic}」にリンクします。新しい登録は作成しません。"
+    },
+    "submittedOn": "{date}に投稿",
+    "approveProblemsHeading": "承認するには次の項目が必要です。直してから、もう一度承認してください:",
+    "approveProblemInsuranceSource": "自費診療の情報源メモ",
+    "approveProblemSpecialties": "診療科",
+    "approveWarningMapsMatch": "先に確認: マップのリンクが登録済みの医療機関「{clinic}」と一致します。",
+    "approveWarningClinicDuplicates": "先に確認: 名前または電話番号が同じ登録済みの医療機関: {clinics}",
+    "approveWarningDoctorDuplicates": "先に確認: 名前が同じ登録済みの医師: {doctors}",
+    "queueEmpty": "このキューの最後の投稿でした。",
+    "submittedName": "投稿された名前",
+    "submittedNameReadAsRomaji": "ローマ字の名前として入力しました: {name}",
+    "submittedNameReadAsJapanese": "日本語の名前として入力しました: {name}",
+    "submittedNameNotSplit": "自動では分けられませんでした。下に両方の名前を入力してください。",
+    "submittedNameFamily": "姓 {name}",
+    "submittedNameGiven": "名 {name}",
+    "submittedNameMiddle": "ミドルネーム {name}",
+    "possibleDuplicateClinics": "同じ医療機関かもしれない登録済みの医療機関",
+    "possibleDuplicateDoctors": "名前が同じ登録済みの医師",
+    "useExistingDoctor": "この医師を使う",
+    "duplicateReasonName": "名前が同じ",
+    "duplicateReasonPhone": "電話番号が同じ"
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "医療機関名が不明",
@@ -652,7 +679,8 @@
     "copy": "コピー",
     "copied": "コピーしました",
     "copyFailed": "IDをコピーできませんでした。選択して手動でコピーしてください。",
-    "copyLabel": "{label} {id} をコピー"
+    "copyLabel": "{label} {id} をコピー",
+    "submissionId": "投稿ID"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "うまくいきませんでした。もう一度お試しください。",

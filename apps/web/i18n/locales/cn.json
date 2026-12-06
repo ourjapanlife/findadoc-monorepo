@@ -336,7 +336,9 @@
     "updateAndExit": "保存并退出",
     "approve": "批准",
     "reject": "驳回",
-    "update": "更新"
+    "update": "更新",
+    "approveAndNext": "批准并下一条",
+    "rejectAndNext": "驳回并下一条"
   },
   "modCorrectionReview": {
     "reportedOn": "报告于 {date}",
@@ -443,8 +445,6 @@
     "labelHealthcareProfessionalFirstName": "名",
     "labelHealthcareProfessionalLastName": "姓",
     "labelHealthcareProfessionalMiddleName": "中间名",
-    "submissionConfirmationAcceptanceButton": "确认提交",
-    "submissionConfirmationMessage": "确定提交此表单吗？",
     "errorMessageFacilityId": "更新医疗机构需要 ID",
     "submissionRejected": "提交已拒绝",
     "rejectSubmissionConfirmationMessage": "确定拒绝此提交吗？",
@@ -462,7 +462,34 @@
     "approvedReadOnly": "此申请已获批准，无法编辑。",
     "approvedEditPublished": "如需修改已发布的内容，请编辑诊所或医生。",
     "openApprovedFacility": "编辑诊所",
-    "openApprovedProfessional": "编辑医生"
+    "openApprovedProfessional": "编辑医生",
+    "approveConfirmButton": "批准",
+    "approveOutcome": {
+      "createBoth": "新建医疗机构 {clinic} 和医生 {doctor}，并将两者关联。",
+      "newDoctorExistingClinic": "新建医生 {doctor}，并关联到已有的医疗机构 {clinic}。",
+      "newClinicExistingDoctor": "新建医疗机构 {clinic}，并将已有的医生 {doctor} 关联到该机构。",
+      "linkExisting": "将已有的医生 {doctor} 关联到已有的医疗机构 {clinic}。不会新建任何记录。"
+    },
+    "submittedOn": "提交于 {date}",
+    "approveProblemsHeading": "批准前需要以下内容。请修改后再次批准：",
+    "approveProblemInsuranceSource": "自费来源备注",
+    "approveProblemSpecialties": "专科",
+    "approveWarningMapsMatch": "请先确认：地图链接与已收录的医疗机构 {clinic} 一致。",
+    "approveWarningClinicDuplicates": "请先确认：名称或电话相同的已收录医疗机构：{clinics}。",
+    "approveWarningDoctorDuplicates": "请先确认：姓名相同的已收录医生：{doctors}。",
+    "queueEmpty": "这是此队列中的最后一条提交。",
+    "submittedName": "提交的姓名",
+    "submittedNameReadAsRomaji": "已填为罗马字姓名：{name}",
+    "submittedNameReadAsJapanese": "已填为日文姓名：{name}",
+    "submittedNameNotSplit": "无法自动拆分。请在下方填写两种姓名。",
+    "submittedNameFamily": "姓 {name}",
+    "submittedNameGiven": "名 {name}",
+    "submittedNameMiddle": "中间名 {name}",
+    "possibleDuplicateClinics": "可能是同一家的已收录医疗机构",
+    "possibleDuplicateDoctors": "姓名相同的已收录医生",
+    "useExistingDoctor": "使用此医生",
+    "duplicateReasonName": "名称相同",
+    "duplicateReasonPhone": "电话相同"
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "医疗机构名称未知",
@@ -652,7 +679,8 @@
     "copy": "复制",
     "copied": "已复制",
     "copyFailed": "无法复制 ID。请选中后手动复制。",
-    "copyLabel": "复制{label} {id}"
+    "copyLabel": "复制{label} {id}",
+    "submissionId": "提交 ID"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "操作未成功，请重试。",
