@@ -65,16 +65,20 @@ function publicationOf(facility: {
 
 /**
  * Reads publication inside the caller's transaction. FOR SHARE holds the row, so a moderator
- * cannot unpublish the facility between this check and the caller's write.
+ * cannot unpublish the facility between this check and the caller's write. The directory name
+ * goes to the moderators' Slack notice.
  */
-async function lockedPublication(transaction: Transaction<Database>, facilityId: string): Promise<Publication> {
+async function lockedPublication(
+    transaction: Transaction<Database>,
+    facilityId: string
+): Promise<{ publication: Publication, facilityName: string | null }> {
     const facility = await transaction.selectFrom('facilities')
-        .select(['city_id', 'verification_status', 'archived_at', 'hidden_at'])
+        .select(['city_id', 'verification_status', 'archived_at', 'hidden_at', 'name_en'])
         .where('id', '=', facilityId)
         .forShare()
         .executeTakeFirst()
 
-    return publicationOf(facility)
+    return { publication: publicationOf(facility), facilityName: facility?.name_en ?? null }
 }
 
 /**
@@ -94,9 +98,9 @@ export async function submitFacilityCorrection(
     try {
         const now = new Date().toISOString()
         const outcome = await db.transaction().execute(async transaction => {
-            const publication = await lockedPublication(transaction, input.facilityId)
+            const { publication, facilityName } = await lockedPublication(transaction, input.facilityId)
             if (publication !== 'published') {
-                return { publication, submissionId: null }
+                return { publication, submissionId: null, facilityName }
             }
 
             const inserted = await transaction
@@ -131,7 +135,7 @@ export async function submitFacilityCorrection(
                 newValue: submissionAuditValue(submissionFromRow(inserted))
             })
 
-            return { publication, submissionId: inserted.id }
+            return { publication, submissionId: inserted.id, facilityName }
         })
 
         if (outcome.publication === 'missing') {
@@ -144,7 +148,13 @@ export async function submitFacilityCorrection(
         const submissionId = outcome.submissionId
         logger.info(`DB-CREATE: correction ${submissionId} created`)
         // Awaited so Lambda does not freeze before the post. It never throws and times out after 3 s.
-        await notifySlackOfSubmission(submissionId, SUBMISSION_KIND.CORRECTION)
+        await notifySlackOfSubmission({
+            id: submissionId,
+            kind: SUBMISSION_KIND.CORRECTION,
+            createdDate: now,
+            facilityName: outcome.facilityName,
+            correctionReasons: input.reasons
+        })
         return { data: { isSuccessful: true }, hasErrors: false }
     } catch (error) {
         logger.error('submitFacilityCorrection failed', errorLogFields(error))

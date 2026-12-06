@@ -1,9 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PublishCommand, SNSClient } from '@aws-sdk/client-sns'
+import { FacilityCorrectionReason } from '@findadoc/graphql'
 import {
     notifySlackOfSubmission,
     submissionChatbotMessage,
-    submissionsTopic
+    submissionNoticeTime,
+    submissionsTopic,
+    type SubmissionNotice
 } from '../src/submissions/slackNotice.js'
 import { SUBMISSION_KIND } from '../src/typeDefs/kyselyTypes.js'
 
@@ -11,6 +14,21 @@ const TOPIC_ARN = 'arn:aws:sns:ap-northeast-1:123456789012:findadoc-submissions'
 type Message = { content: Record<string, string> }
 
 const SUBMISSION_ID = '5f0c2f4e-0000-4000-8000-000000000001'
+// 13:37 UTC is 22:37 in Japan.
+const CREATED = '2026-12-06T13:37:00.000Z'
+
+const LISTING: SubmissionNotice = { id: SUBMISSION_ID, kind: SUBMISSION_KIND.LISTING, createdDate: CREATED }
+const CORRECTION: SubmissionNotice = {
+    id: SUBMISSION_ID,
+    kind: SUBMISSION_KIND.CORRECTION,
+    createdDate: CREATED,
+    facilityName: 'Fake Minato Clinic',
+    correctionReasons: [FacilityCorrectionReason.WrongLanguages, FacilityCorrectionReason.WrongPayment]
+}
+
+function description(notice: SubmissionNotice): string {
+    return (JSON.parse(submissionChatbotMessage(notice)) as Message).content.description ?? ''
+}
 
 function stubSns(result: 'ok' | 'fail' = 'ok') {
     return vi.spyOn(SNSClient.prototype, 'send').mockImplementation(async () => {
@@ -32,7 +50,7 @@ describe('new submission Slack notice', () => {
         vi.stubEnv('TEST_ENABLED', 'false')
         const send = stubSns()
 
-        await expect(notifySlackOfSubmission(SUBMISSION_ID, SUBMISSION_KIND.LISTING)).resolves.toBe(true)
+        await expect(notifySlackOfSubmission(LISTING)).resolves.toBe(true)
 
         expect(send).toHaveBeenCalledTimes(1)
         const command = send.mock.calls[0]?.[0]
@@ -43,14 +61,14 @@ describe('new submission Slack notice', () => {
     })
 
     it('names a clinic correction apart from a new listing', () => {
-        const listing = JSON.parse(submissionChatbotMessage(SUBMISSION_ID, SUBMISSION_KIND.LISTING)) as Message
-        const correction = JSON.parse(submissionChatbotMessage(SUBMISSION_ID, SUBMISSION_KIND.CORRECTION)) as Message
-        expect(listing.content.title).toContain('New submission')
+        const listing = JSON.parse(submissionChatbotMessage(LISTING)) as Message
+        const correction = JSON.parse(submissionChatbotMessage(CORRECTION)) as Message
+        expect(listing.content.title).toContain('New doctor submission')
         expect(correction.content.title).toContain('Clinic correction')
     })
 
-    it('sends an AWS Chatbot custom notification with only the link', () => {
-        const message = JSON.parse(submissionChatbotMessage(SUBMISSION_ID, SUBMISSION_KIND.LISTING)) as {
+    it('sends an AWS Chatbot custom notification with a link to the submission', () => {
+        const message = JSON.parse(submissionChatbotMessage(LISTING)) as {
             version: string
             source: string
             content: Record<string, string>
@@ -58,7 +76,31 @@ describe('new submission Slack notice', () => {
         expect(message.version).toBe('1.0')
         expect(message.source).toBe('custom')
         expect(Object.keys(message.content).sort()).toEqual(['description', 'textType', 'title'])
-        expect(message.content.description).toMatch(/^Waiting for moderation: <https?:\/\/[^|]+\|open submission>$/)
+        expect(message.content.description).toMatch(
+            /<https?:\/\/[^|]+\/my-page\/edit-submission\/[\w-]+\|Open submission in moderation →>/
+        )
+    })
+
+    it('shows the submission time in Japan time', () => {
+        expect(submissionNoticeTime(CREATED)).toBe('6 Dec 2026, 22:37 JST')
+        expect(description(LISTING)).toContain('*Submitted:* 6 Dec 2026, 22:37 JST')
+        expect(submissionNoticeTime('not a date')).toBeUndefined()
+    })
+
+    it('names the listed clinic, or says the doctor came with a Maps link', () => {
+        expect(description({ ...LISTING, facilityName: 'Fake Minato Clinic' })).toContain('*Clinic:* Fake Minato Clinic')
+        expect(description(LISTING)).toContain('*Clinic:* not listed yet (Maps link)')
+    })
+
+    it('lists the reasons for a correction', () => {
+        expect(description(CORRECTION)).toContain('*Reported:* Wrong languages, Wrong payment or insurance')
+        expect(description(LISTING)).not.toContain('Reported')
+    })
+
+    it('escapes Slack markup in a clinic name', () => {
+        const text = description({ ...LISTING, facilityName: 'A & B <https://evil.example|click>' })
+        expect(text).toContain('*Clinic:* A &amp; B &lt;https://evil.example|click&gt;')
+        expect(text).not.toContain('<https://evil.example')
     })
 
     it('sends nothing when the topic is unset or not an SNS topic ARN', async () => {
@@ -66,11 +108,11 @@ describe('new submission Slack notice', () => {
         const send = stubSns()
 
         vi.stubEnv('SUBMISSIONS_TOPIC_ARN', '')
-        await expect(notifySlackOfSubmission(SUBMISSION_ID, SUBMISSION_KIND.LISTING)).resolves.toBe(false)
+        await expect(notifySlackOfSubmission(LISTING)).resolves.toBe(false)
 
         vi.stubEnv('SUBMISSIONS_TOPIC_ARN', 'https://hooks.slack.com/services/T000/B000/fake')
         expect(submissionsTopic()).toBeUndefined()
-        await expect(notifySlackOfSubmission(SUBMISSION_ID, SUBMISSION_KIND.LISTING)).resolves.toBe(false)
+        await expect(notifySlackOfSubmission(LISTING)).resolves.toBe(false)
 
         expect(send).not.toHaveBeenCalled()
     })
@@ -80,7 +122,7 @@ describe('new submission Slack notice', () => {
         vi.stubEnv('TEST_ENABLED', 'true')
         const send = stubSns()
 
-        await expect(notifySlackOfSubmission(SUBMISSION_ID, SUBMISSION_KIND.LISTING)).resolves.toBe(false)
+        await expect(notifySlackOfSubmission(LISTING)).resolves.toBe(false)
         expect(send).not.toHaveBeenCalled()
     })
 
@@ -89,6 +131,6 @@ describe('new submission Slack notice', () => {
         vi.stubEnv('TEST_ENABLED', 'false')
         stubSns('fail')
 
-        await expect(notifySlackOfSubmission(SUBMISSION_ID, SUBMISSION_KIND.LISTING)).resolves.toBe(false)
+        await expect(notifySlackOfSubmission(LISTING)).resolves.toBe(false)
     })
 })
