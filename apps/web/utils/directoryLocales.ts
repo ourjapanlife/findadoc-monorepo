@@ -1,9 +1,11 @@
 import { isGeographyHubRoute } from './hubPath'
 import { isGuidePath } from './guides'
 import {
+    DEFAULT_LOCALE_CODE,
     DIRECTORY_PRERENDER_LOCALE_CODES,
     HUB_PRERENDER_LOCALE_CODES,
     localeCodeFromPath,
+    localizedPath,
     unlocalizedPath,
     withLocales
 } from './localePath'
@@ -36,4 +38,20 @@ export function isPrerenderedDirectoryPath(path: string): boolean {
 /** Each directory path in every locale `nuxi generate` writes for it, default locale first. */
 export function withDirectoryLocaleVariants(paths: readonly string[]): string[] {
     return paths.flatMap(path => withLocales([path], directoryLocaleCodesForPath(path)))
+}
+
+/**
+ * An internal link from a page in `localeCode`: the target in the same language when the site has
+ * that page, else the English one. Clinic and doctor pages exist in English and Japanese, hubs and
+ * guides in the hub locales, and every other page in every locale. External links stay as they are.
+ */
+export function linkPathInLocale(path: string, localeCode: string): string {
+    if (!path.startsWith('/') || path.startsWith('//')) {
+        return path
+    }
+    const bare = unlocalizedPath(path)
+    const first = bare.split('/')[1] ?? ''
+    const directory = first === 'clinic' || first === 'doctor' || isHubOrFacetPath(bare) || isGuidePath(bare)
+    const code = !directory || directoryLocaleCodesForPath(bare).includes(localeCode) ? localeCode : DEFAULT_LOCALE_CODE
+    return localizedPath(path, code)
 }

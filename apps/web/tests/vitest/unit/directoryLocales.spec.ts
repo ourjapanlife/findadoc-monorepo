@@ -3,6 +3,7 @@ import { expect } from 'chai'
 import {
     directoryLocaleCodesForPath,
     isPrerenderedDirectoryPath,
+    linkPathInLocale,
     withDirectoryLocaleVariants
 } from '@/utils/directoryLocales'
 import { DIRECTORY_PRERENDER_LOCALE_CODES, HUB_PRERENDER_LOCALE_CODES, LOCALE_CODES } from '@/utils/localePath'
@@ -49,5 +50,31 @@ describe('withDirectoryLocaleVariants', () => {
             '/vi-VN/tokyo',
             '/ko-KR/tokyo'
         ])
+    })
+})
+
+describe('linkPathInLocale', () => {
+    it('keeps a Japanese page on Japanese pages', () => {
+        expect(linkPathInLocale('/tokyo/minato', 'ja-JP')).to.equal('/ja-JP/tokyo/minato')
+        expect(linkPathInLocale('/clinic/tokyo/minato/example--abc', 'ja-JP'))
+            .to.equal('/ja-JP/clinic/tokyo/minato/example--abc')
+        expect(linkPathInLocale('/about', 'ja-JP')).to.equal('/ja-JP/about')
+        expect(linkPathInLocale('/', 'ja-JP')).to.equal('/ja-JP')
+    })
+
+    it('links a hub in a hub locale, and a clinic or doctor page in English there', () => {
+        expect(linkPathInLocale('/tokyo/dentistry', 'zh-CN')).to.equal('/zh-CN/tokyo/dentistry')
+        expect(linkPathInLocale('/doctor/example--abc', 'zh-CN')).to.equal('/doctor/example--abc')
+    })
+
+    it('links a hub in English from a locale that has no hub pages', () => {
+        expect(linkPathInLocale('/tokyo', 'de-DE')).to.equal('/tokyo')
+        expect(linkPathInLocale('/terms', 'de-DE')).to.equal('/de-DE/terms')
+    })
+
+    it('leaves English links and external links alone', () => {
+        expect(linkPathInLocale('/tokyo', 'en-US')).to.equal('/tokyo')
+        expect(linkPathInLocale('https://docs.findadoc.jp', 'ja-JP')).to.equal('https://docs.findadoc.jp')
+        expect(linkPathInLocale('/search?type=doctor', 'vi-VN')).to.equal('/vi-VN/search?type=doctor')
     })
 })

@@ -66,7 +66,7 @@
                 <p>
                     Your use of Find a Doc, Japan is also governed by our Privacy Policy, which can be found
                     <NuxtLink
-                        to="/privacypolicy"
+                        :to="linkTo('/privacypolicy')"
                         data-testid="terms-privacy-link"
                     >here</NuxtLink>. Please review the Privacy Policy to understand our practices.
                 </p>
@@ -111,5 +111,8 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { CONTACT_EMAIL, CONTACT_MAILTO } from '~/utils/site'
+
+const { linkTo } = useLocaleLink()
 </script>

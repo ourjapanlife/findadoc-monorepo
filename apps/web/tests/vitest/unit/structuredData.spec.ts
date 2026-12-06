@@ -12,6 +12,7 @@ import {
     breadcrumbListJsonLd,
     displayedLanguageCodes,
     facilityItemListEntries,
+    facilityLanguageCodes,
     itemListJsonLd,
     medicalClinicJsonLd,
     medicalSpecialtyValues,
@@ -32,7 +33,34 @@ describe('displayedLanguageCodes', () => {
     })
 })
 
+describe('facilityLanguageCodes', () => {
+    it('names the clinic\'s own languages when no doctor is listed', () => {
+        expect(facilityLanguageCodes(
+            { supportedLanguages: ['fr_FR'], healthcareProfessionals: [] },
+            knownLanguages
+        )).to.deep.equal(['fr-FR'])
+    })
+
+    it('adds the doctors\' languages after the clinic\'s, once each', () => {
+        expect(facilityLanguageCodes(
+            {
+                supportedLanguages: ['ja_JP'],
+                healthcareProfessionals: [{ spokenLanguages: ['en_US', 'ja_JP'] }, { spokenLanguages: null }]
+            },
+            knownLanguages
+        )).to.deep.equal(['ja-JP', 'en-US'])
+    })
+})
+
 describe('medicalSpecialtyValues', () => {
+    it('uses the same schema.org value in every page language', () => {
+        const english = medicalSpecialtyValues([{ code: Specialty.Gastroenterology, label: 'Gastroenterologist' }])
+        const japanese = medicalSpecialtyValues([{ code: Specialty.Gastroenterology, label: '消化器内科' }])
+
+        expect(english).to.deep.equal(['https://schema.org/Gastroenterologic'])
+        expect(japanese).to.deep.equal(english)
+    })
+
     it('uses a schema.org MedicalSpecialty when one corresponds', () => {
         expect(medicalSpecialtyValues([
             { code: Specialty.Dentistry, label: 'Dentist' }
@@ -195,11 +223,11 @@ describe('medicalClinicJsonLd hours and specialties', () => {
             openingHours: [{ day: OpeningDay.Saturday, opens: '09:00', closes: '13:00' }],
             specialties: [
                 { code: Specialty.Dentistry, label: 'Dentistry' },
-                { code: Specialty.PediatricDentistry, label: 'Pediatric dentistry' }
+                { code: Specialty.KampoMedicine, label: 'Kampo medicine' }
             ]
         })
 
-        expect(node.medicalSpecialty).to.deep.equal(['https://schema.org/Dentistry', 'Pediatric dentistry'])
+        expect(node.medicalSpecialty).to.deep.equal(['https://schema.org/Dentistry', 'Kampo medicine'])
         expect(node.openingHoursSpecification).to.deep.equal([{
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: 'https://schema.org/Saturday',

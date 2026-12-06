@@ -24,13 +24,13 @@
                     </p>
                     <div class="flex flex-wrap gap-3">
                         <NuxtLink
-                            to="/search"
+                            :to="linkTo('/search')"
                             class="btn btn-primary"
                         >
                             {{ t('about.heroGetStarted') }}
                         </NuxtLink>
                         <NuxtLink
-                            to="/submit"
+                            :to="linkTo('/submit')"
                             class="btn btn-secondary"
                         >
                             {{ t('about.involveAdd') }}
@@ -280,6 +280,7 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useState } from '#imports'
@@ -293,6 +294,8 @@ import SvgNotes from '~/assets/icons/note-stack-add.svg'
 import SvgLinkedin from '~/assets/icons/social-linkedin.svg'
 import SvgFeedback from '~/assets/icons/feedback-icon.svg'
 import SvgAdd from '~/assets/icons/add-square-icon.svg'
+
+const { linkTo } = useLocaleLink()
 
 interface Member {
     avatarImg: string
@@ -362,7 +365,7 @@ const mascots = computed(() => [
 const involveLinks = computed(() => [
     {
         label: t('about.involveAdd'),
-        to: '/submit',
+        to: linkTo('/submit'),
         icon: SvgAdd,
         iconClass: '**:fill-primary',
         external: false

@@ -72,6 +72,20 @@ describe('headingDocumentTitle', () => {
         expect(title).to.have.length(PAGE_TITLE_MAX)
         expect(title.endsWith('…')).to.equal(true)
     })
+
+    it('cuts a long heading at a word, never inside one', () => {
+        const heading = 'Physical Medicine and Rehabilitation in Fukuoka with English-Speaking Doctors'
+        const title = headingDocumentTitle(heading)
+
+        expect(title.length).to.be.at.most(PAGE_TITLE_MAX)
+        expect(title).to.equal('Physical Medicine and Rehabilitation in Fukuoka with…')
+    })
+
+    it('cuts text with no spaces where the limit falls', () => {
+        const title = headingDocumentTitle('東'.repeat(PAGE_TITLE_MAX + 5))
+
+        expect(title).to.have.length(PAGE_TITLE_MAX)
+    })
 })
 
 describe('pageMeta titles', () => {

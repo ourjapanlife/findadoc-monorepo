@@ -1,6 +1,7 @@
 import { OpeningDay, Specialty, type OpeningHours } from '@findadoc/graphql'
 import { DEFAULT_LOCALE_CODE, isDirectoryPrerenderLocale, LOCALE_CODES, localizedPath } from './localePath'
 import { facilityPath } from './clinicPath'
+import { linkPathInLocale } from './directoryLocales'
 import { isJapaneseLocale } from './activeLocale'
 import { canonicalUrl } from './seo'
 import type { FacilitySearchResult } from './searchDirectory'
@@ -96,15 +97,24 @@ export type BreadcrumbInput = {
 const SCHEMA_MEDICAL_SPECIALTY: Partial<Record<Specialty, readonly string[]>> = {
     [Specialty.Anesthesiology]: ['https://schema.org/Anesthesia'],
     [Specialty.Cardiology]: ['https://schema.org/Cardiovascular'],
+    [Specialty.ChildPsychiatry]: ['https://schema.org/Psychiatric'],
     [Specialty.CosmeticSurgery]: ['https://schema.org/PlasticSurgery'],
     [Specialty.Dentistry]: ['https://schema.org/Dentistry'],
     [Specialty.Dermatology]: ['https://schema.org/Dermatology'],
+    [Specialty.DiagnosticRadiology]: ['https://schema.org/Radiography'],
     [Specialty.EmergencyMedicine]: ['https://schema.org/Emergency'],
+    [Specialty.EndocrinologyAndDiabetes]: ['https://schema.org/Endocrine'],
     [Specialty.EntSpecialist]: ['https://schema.org/Otolaryngologic'],
     [Specialty.FamilyMedicine]: ['https://schema.org/PrimaryCare'],
+    [Specialty.Gastroenterology]: ['https://schema.org/Gastroenterologic'],
     [Specialty.GeneralMedicine]: ['https://schema.org/PrimaryCare'],
+    [Specialty.Geriatrics]: ['https://schema.org/Geriatric'],
+    [Specialty.Hematology]: ['https://schema.org/Hematologic'],
+    [Specialty.Hepatology]: ['https://schema.org/Gastroenterologic'],
     [Specialty.InfectiousDiseases]: ['https://schema.org/Infectious'],
     [Specialty.MedicalGenetics]: ['https://schema.org/Genetic'],
+    [Specialty.MedicalOncology]: ['https://schema.org/Oncologic'],
+    [Specialty.Nephrology]: ['https://schema.org/Renal'],
     [Specialty.Neurology]: ['https://schema.org/Neurologic'],
     [Specialty.ObstetricsAndGynecology]: [
         'https://schema.org/Gynecologic',
@@ -112,15 +122,20 @@ const SCHEMA_MEDICAL_SPECIALTY: Partial<Record<Specialty, readonly string[]>> = 
     ],
     [Specialty.Ophthalmology]: ['https://schema.org/Ophthalmology'],
     [Specialty.Optometry]: ['https://schema.org/Optometric'],
+    [Specialty.OralSurgery]: ['https://schema.org/Dentistry'],
+    [Specialty.Orthodontics]: ['https://schema.org/Dentistry'],
     [Specialty.OrthopedicSurgery]: ['https://schema.org/Musculoskeletal'],
     [Specialty.Otolaryngology]: ['https://schema.org/Otolaryngologic'],
     [Specialty.Pathology]: ['https://schema.org/Pathology'],
+    [Specialty.PediatricDentistry]: ['https://schema.org/Dentistry', 'https://schema.org/Pediatric'],
     [Specialty.Pediatrics]: ['https://schema.org/Pediatric'],
     [Specialty.Pharmacy]: ['https://schema.org/PharmacySpecialty'],
     [Specialty.Physiotherapy]: ['https://schema.org/Physiotherapy'],
     [Specialty.PlasticSurgery]: ['https://schema.org/PlasticSurgery'],
     [Specialty.Psychiatry]: ['https://schema.org/Psychiatric'],
+    [Specialty.Pulmonology]: ['https://schema.org/Pulmonary'],
     [Specialty.RadiationOncology]: ['https://schema.org/Oncologic'],
+    [Specialty.Rheumatology]: ['https://schema.org/Rheumatologic'],
     [Specialty.Surgery]: ['https://schema.org/Surgical'],
     [Specialty.Urology]: ['https://schema.org/Urologic']
 }
@@ -316,6 +331,23 @@ export function displayedLanguageCodes(
     return result
 }
 
+/**
+ * The languages a clinic page shows: the clinic's own list, then its doctors'. A clinic with no
+ * listed doctor still names the languages it supports.
+ */
+export function facilityLanguageCodes(
+    facility: {
+        supportedLanguages?: readonly (string | null)[] | null
+        healthcareProfessionals: readonly { spokenLanguages?: readonly (string | null)[] | null }[]
+    },
+    knownCodes: readonly string[]
+): string[] {
+    return displayedLanguageCodes([
+        ...(facility.supportedLanguages ?? []),
+        ...facility.healthcareProfessionals.flatMap(professional => professional.spokenLanguages ?? [])
+    ], knownCodes)
+}
+
 export function medicalClinicJsonLd(input: MedicalClinicInput): JsonLdNode {
     const pageUrl = input.pagePath.startsWith('http://') || input.pagePath.startsWith('https://')
         ? input.pagePath
@@ -390,7 +422,8 @@ export function breadcrumbListJsonLd(
     localeCode: string = DEFAULT_LOCALE_CODE
 ): JsonLdNode {
     const crumbs = items.filter(item => item.label.trim().length > 0)
-    const pathOf = (path: string) => localizedPath(path, localeCode)
+    // The same targets as the visible breadcrumb links.
+    const pathOf = (path: string) => linkPathInLocale(path, localeCode)
 
     return {
         '@context': 'https://schema.org',

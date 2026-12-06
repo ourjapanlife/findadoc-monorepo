@@ -1093,7 +1093,7 @@
     "prefectureHeading": "Médicos e clínicas em {prefecture}",
     "cityHeading": "Médicos e clínicas em {city}, {prefecture}",
     "prefectureMeta": "Encontre médicos e clínicas em {prefecture}, Japão, e os idiomas falados em cada uma. Veja por cidade, especialidade e idioma.",
-    "cityMeta": "Clínicas e serviços de saúde em {city}, {prefecture}. Endereço, telefone e idiomas da equipe.",
+    "cityMeta": "Encontre médicos e clínicas em {city}, {prefecture}, e os idiomas falados em cada uma. Endereço e telefone de cada clínica.",
     "citiesHeading": "Cidades",
     "facilitiesHeading": "Clínicas",
     "facilityCount": "Nenhuma clínica | 1 clínica | {n} clínicas",

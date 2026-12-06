@@ -105,7 +105,7 @@
                             <NuxtLink
                                 v-for="item in navItems"
                                 :key="item.to"
-                                :to="item.href ?? item.to"
+                                :to="linkTo(item.to)"
                                 :class="menuLinkClass(item.to)"
                                 @click="item.to === '/' ? handleHomeClick($event) : closeMenu()"
                             >
@@ -131,7 +131,7 @@
                                     <span class="truncate font-semibold">{{ authStore.userId }}</span>
                                 </div>
                                 <NuxtLink
-                                    to="/my-page"
+                                    :to="linkTo('/my-page')"
                                     :class="menuLinkClass('/my-page')"
                                     @click="closeMenu"
                                 >
@@ -180,21 +180,21 @@
                             class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"
                         >
                             <NuxtLink
-                                to="/terms"
+                                :to="linkTo('/terms')"
                                 data-testid="hamburger-menu-footer-legal-terms"
                                 class="inline-flex min-h-11 items-center text-primary-text-muted
                                        transition-colors hover:text-primary"
                                 @click="closeMenu"
                             >{{ t('footer.terms') }}</NuxtLink>
                             <NuxtLink
-                                to="/privacypolicy"
+                                :to="linkTo('/privacypolicy')"
                                 data-testid="hamburger-menu-footer-legal-privacy"
                                 class="inline-flex min-h-11 items-center text-primary-text-muted
                                        transition-colors hover:text-primary"
                                 @click="closeMenu"
                             >{{ t('footer.privacy') }}</NuxtLink>
                             <NuxtLink
-                                to="/npo"
+                                :to="linkTo('/npo')"
                                 data-testid="hamburger-menu-footer-legal-npo"
                                 class="inline-flex min-h-11 items-center text-primary-text-muted
                                        transition-colors hover:text-primary"
@@ -203,7 +203,7 @@
                             <NuxtLink
                                 :to="GITHUB_ORGANIZATION_URL"
                                 target="_blank"
-                                rel="noopener"
+                                rel="noopener noreferrer"
                                 aria-label="GitHub"
                                 class="inline-flex min-h-11 min-w-11 items-center justify-center
                                        text-primary-text-muted transition-colors hover:text-primary"
@@ -256,6 +256,7 @@ const { t } = useI18n()
 const toast = useAppToast()
 const router = useRouter()
 const route = useRoute()
+const { linkTo } = useLocaleLink()
 
 const authStore = useAuthStore()
 const moderationScreenStore = useModerationScreenStore()
@@ -280,7 +281,6 @@ const navItems = computed(() => [
     { to: '/submit', label: t('topNav.submit') },
     {
         to: INSURANCE_GUIDE_PATH,
-        href: localizedPath(INSURANCE_GUIDE_PATH, localeCodeFromPath(route.path)),
         label: t('pageMeta.insuranceTitle')
     },
     { to: '/contact', label: t('footer.contact') }

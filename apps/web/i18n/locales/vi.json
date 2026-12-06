@@ -1093,7 +1093,7 @@
     "prefectureHeading": "Bác sĩ và phòng khám tại {prefecture}",
     "cityHeading": "Bác sĩ và phòng khám tại {city}, {prefecture}",
     "prefectureMeta": "Tìm bác sĩ và phòng khám tại {prefecture}, Nhật Bản, cùng ngôn ngữ được sử dụng ở mỗi nơi. Xem theo thành phố, chuyên khoa và ngôn ngữ.",
-    "cityMeta": "Phòng khám và dịch vụ y tế tại {city}, {prefecture}. Địa chỉ, điện thoại và ngôn ngữ của nhân viên.",
+    "cityMeta": "Tìm bác sĩ và phòng khám tại {city}, {prefecture}, cùng ngôn ngữ được sử dụng ở mỗi nơi. Có địa chỉ và số điện thoại của từng phòng khám.",
     "citiesHeading": "Thành phố",
     "facilitiesHeading": "Phòng khám",
     "facilityCount": "Không có phòng khám | 1 phòng khám | {n} phòng khám",

@@ -1099,7 +1099,7 @@
     "prefectureHeading": "{prefecture}の医師・クリニック",
     "cityHeading": "{prefecture}{city}の医師・クリニック",
     "prefectureMeta": "{prefecture}の医師とクリニック、それぞれの対応言語を探せます。市区町村、診療科、言語から選べます。",
-    "cityMeta": "{prefecture}{city}のクリニックと医療サービス。住所、電話番号、スタッフが話す言語。",
+    "cityMeta": "{prefecture}{city}の医師とクリニック、それぞれの対応言語を探せます。各クリニックの住所と電話番号も掲載しています。",
     "citiesHeading": "市区町村",
     "facilitiesHeading": "クリニック",
     "facilityCount": "クリニックなし | 1件 | {n}件",

@@ -1093,7 +1093,7 @@
     "prefectureHeading": "Врачи и клиники в {prefecture}",
     "cityHeading": "Врачи и клиники в {city}, {prefecture}",
     "prefectureMeta": "Врачи и клиники в {prefecture}, Япония, и языки, на которых там говорят. Выбор по городу, специальности и языку.",
-    "cityMeta": "Клиники и медицинские услуги в {city}, {prefecture}. Адрес, телефон и языки персонала.",
+    "cityMeta": "Врачи и клиники в {city}, {prefecture}, и языки, на которых там говорят. Адрес и телефон каждой клиники.",
     "citiesHeading": "Города",
     "facilitiesHeading": "Клиники",
     "facilityCount": "Нет клиник | 1 клиника | {n} клиник",

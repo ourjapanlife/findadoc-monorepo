@@ -4,9 +4,9 @@
 
 The site lists clinics and doctors so a person in Japan can find care in a language they speak. It does not give medical advice, diagnoses, or appointments. To get care, open a clinic or doctor page and contact that clinic directly.
 
-English pages have no locale prefix. Other languages use the locale code: `/ja-JP/about`, `/zh-CN/about`, and the same pattern for vi-VN, ko-KR, tl-PH, ne-NP, id-ID, pt-BR, fr-FR, ru-RU, de-DE, and it-IT. Clinic and doctor slugs stay romanised in every language. The id is the suffix after `--`.
+English pages have no locale prefix. Other languages use the locale code: `/ja-JP/about`, `/zh-CN/about`, and the same pattern for vi-VN, ko-KR, tl-PH, ne-NP, id-ID, pt-BR, fr-FR, ru-RU, de-DE, and it-IT. Not every page is in every language: clinic and doctor pages are in English and Japanese, area and specialty pages are also in zh-CN, vi-VN and ko-KR, and the other pages are in every language. The sitemap and each page's hreflang list only the languages a page is published in. Clinic and doctor slugs stay romanised in every language. The id is the suffix after `--`.
 
-Pages that have a markdown twin answer `Accept: text/markdown` on the production site. The same text is always available at the `.md` URL below, with no content negotiation.
+Each page below has a plain markdown twin at its `.md` URL. Fetch that URL: the production site serves static files and does not vary a page on `Accept: text/markdown`.
 
 ## Start here
 
@@ -17,7 +17,7 @@ Pages that have a markdown twin answer `Accept: text/markdown` on the production
 - [NPO disclosures](https://www.findadoc.jp/npo.md): registration number, representative, filed documents
 - [Paying for care in Japan](https://www.findadoc.jp/insurance.md): public health insurance, what you pay, self-pay, and overseas insurance claims
 - [Sitemap](https://www.findadoc.jp/sitemap.xml): every public URL, including locale alternates
-- [Search](https://www.findadoc.jp/search): clinics and doctors, filtered in the browser
+- [Search](https://www.findadoc.jp/search): clinics and doctors, filtered in the browser. This page is HTML only and has no markdown twin.
 
 ## Data
 

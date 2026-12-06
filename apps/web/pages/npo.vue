@@ -80,7 +80,7 @@
                         <NuxtLink
                             :to="document.url"
                             target="_blank"
-                            rel="noopener"
+                            rel="noopener noreferrer"
                             :data-testid="`npo-document-${document.key}`"
                             class="link inline-flex min-h-11 w-fit items-center"
                         >

@@ -22,7 +22,7 @@
                 {{ t('thankYouPage.submitAnotherDoctor') }}
             </button>
             <NuxtLink
-                to="/"
+                :to="linkTo('/')"
                 class="btn btn-secondary"
             >
                 {{ t('thankYouPage.home') }}
@@ -34,9 +34,11 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import SvgHeartIcon from '~/assets/icons/heart-icon.svg'
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { useSubmissionStore } from '~/stores/submissionStore'
 
 const { t } = useI18n()
+const { linkTo } = useLocaleLink()
 const submissionStore = useSubmissionStore()
 
 const resetFormCompleted = () => {

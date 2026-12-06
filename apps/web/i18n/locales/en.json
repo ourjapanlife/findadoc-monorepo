@@ -1103,7 +1103,7 @@
     "prefectureHeading": "Doctors and Clinics in {prefecture}",
     "cityHeading": "Doctors and Clinics in {city}, {prefecture}",
     "prefectureMeta": "Find doctors and clinics in {prefecture}, Japan, and the languages spoken at each. Browse by city, specialty and language.",
-    "cityMeta": "Clinics and health services in {city}, {prefecture}. Address, phone and the languages spoken by staff.",
+    "cityMeta": "Find doctors and clinics in {city}, {prefecture}, and the languages spoken at each. Address and phone for every clinic.",
     "citiesHeading": "Cities",
     "facilitiesHeading": "Clinics",
     "facilityCount": "No clinics | 1 clinic | {n} clinics",

@@ -4,7 +4,7 @@
         class="page-container flex flex-col gap-6 px-4 py-8"
     >
         <NuxtLink
-            to="/search"
+            :to="linkTo('/search')"
             class="btn btn-ghost btn-sm -ml-1 self-start"
             data-testid="clinic-back-to-search"
             @click="track('Back to search', { from: 'clinic' })"
@@ -60,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
@@ -72,7 +73,7 @@ import { facilityCrumbs, facilityFacetLinks, facilityHubPaths } from '~/utils/di
 import { loadFacetLinkCatalog } from '~/utils/hubDirectory'
 import { isJapaneseLocale } from '~/utils/activeLocale'
 import { formatPageTitle } from '~/utils/site'
-import { breadcrumbListJsonLd, displayedLanguageCodes, jsonLdScript, medicalClinicJsonLd } from '~/utils/structuredData'
+import { breadcrumbListJsonLd, facilityLanguageCodes, jsonLdScript, medicalClinicJsonLd } from '~/utils/structuredData'
 import { localeDisplayOptions } from '~/stores/localeStore'
 import {
     facilityEmail,
@@ -87,6 +88,7 @@ import { useLiveFacility } from '~/composables/useLiveFacility'
 import { withLiveFacility } from '~/utils/liveFacility'
 
 const route = useRoute()
+const { linkTo } = useLocaleLink()
 const { t, locale } = useI18n()
 const { track } = useUmami()
 const specialtiesStore = useSpecialtiesStore()
@@ -160,10 +162,7 @@ const alternateName = computed(() => {
 
 const knownLanguageCodes = localeDisplayOptions.map(option => option.code)
 
-const availableLanguage = computed(() => displayedLanguageCodes(
-    facility.value.healthcareProfessionals.flatMap(professional => professional.spokenLanguages ?? []),
-    knownLanguageCodes
-))
+const availableLanguage = computed(() => facilityLanguageCodes(facility.value, knownLanguageCodes))
 
 const isOnline = computed(() => facility.value.online === true)
 

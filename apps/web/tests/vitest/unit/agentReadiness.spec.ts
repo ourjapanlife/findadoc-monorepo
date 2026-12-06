@@ -30,6 +30,17 @@ describe('agent discovery files', () => {
         expect(guide.length).to.be.at.least(500)
     })
 
+    it('says which listed site pages have no markdown twin', () => {
+        const start = readPublic('llms.txt').split('## Start here')[1]?.split('\n## ')[0] ?? ''
+        const entries = start.split('\n').filter(line => line.startsWith('- ['))
+        expect(entries.length).to.be.greaterThan(0)
+        for (const line of entries) {
+            const url = /\]\(([^)]+)\)/.exec(line)?.[1] ?? ''
+            const twin = /\.(?:md|xml)$/.test(url)
+            expect(twin || line.includes('no markdown twin'), line).to.equal(true)
+        }
+    })
+
     it('publishes MCP discovery and a GraphQL description', () => {
         const manifest = JSON.parse(readPublic('.well-known/mcp.json')) as { endpoint: string }
         const card = JSON.parse(readPublic('.well-known/mcp/server-card.json')) as {
@@ -96,6 +107,17 @@ describe('prefersMarkdown', () => {
         expect(canNegotiateMarkdown('/findadoc-social.jpg')).to.equal(false)
         expect(withAcceptVary('Accept-Encoding')).to.equal('Accept-Encoding, Accept')
         expect(withAcceptVary('accept')).to.equal('accept')
+    })
+})
+
+describe('privacy policy markdown twin', () => {
+    it('names the effective date the page shows', () => {
+        const en = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8')) as {
+            privacyPage: { date: string }
+        }
+        const effectiveDate = en.privacyPage.date.replace(/^Effective date:\s*/, '')
+
+        expect(readPublic('privacypolicy.md')).to.include(`Effective date published there: ${effectiveDate}.`)
     })
 })
 

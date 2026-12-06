@@ -11,6 +11,7 @@ import {
     languageSpecialtyFacetPathFromSlugs,
     parseLanguageSpecialtySegments,
     parsePrefectureSecondSegment,
+    specialtyFacetDisplayName,
     specialtyFacetPathFromSlugs,
     specialtyFacetSlug,
     specialtyFromFacetSlug
@@ -83,5 +84,14 @@ describe('facet slugs', () => {
             .to.deep.equal({ locale: Locale.EnUs, specialty: Specialty.Dentistry })
         expect(parseLanguageSpecialtySegments('dentistry', 'english-speaking')).to.equal(undefined)
         expect(parseLanguageSpecialtySegments('japanese-speaking', 'dentistry')).to.equal(undefined)
+    })
+})
+
+describe('specialtyFacetDisplayName', () => {
+    it('writes a specialty as a title, with joining words in lower case', () => {
+        expect(specialtyFacetDisplayName(Specialty.Dentistry)).to.equal('Dentistry')
+        expect(specialtyFacetDisplayName(Specialty.AllergyAndImmunology)).to.equal('Allergy and Immunology')
+        expect(specialtyFacetDisplayName(Specialty.PhysicalMedicineAndRehabilitation))
+            .to.equal('Physical Medicine and Rehabilitation')
     })
 })

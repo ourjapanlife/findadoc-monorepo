@@ -16,13 +16,15 @@ export interface WebStackProps extends StackProps {
     previewRoleName: string
 }
 
-// Client routes that `nuxi generate` does not write. Same set as apps/web/public/_redirects.
-// ja-JP is generated, so it is not listed here.
-const CLIENT_LOCALES = ['zh-CN', 'vi-VN', 'ko-KR', 'tl-PH', 'pt-BR', 'fr-FR', 'ru-RU', 'de-DE', 'it-IT']
-const CLIENT_PATHS = ['search', 'u/<*>', 'login', 'login/<*>', 'my-page', 'my-page/<*>']
-// Booking and the clinic dashboard are client-only in every locale, ja-JP included.
-const BOOKING_LOCALES = ['ja-JP', ...CLIENT_LOCALES]
-const BOOKING_PATHS = ['book', 'book/<*>', 'dashboard', 'clinic-dashboard', 'clinic-dashboard/<*>']
+// Every site locale but the default, as in apps/web/i18n/index.ts. `test/siteRules.test.ts` checks the two match.
+export const PREFIXED_LOCALES = [
+    'ja-JP', 'zh-CN', 'vi-VN', 'ko-KR', 'tl-PH', 'ne-NP', 'id-ID', 'pt-BR', 'fr-FR', 'ru-RU', 'de-DE', 'it-IT'
+]
+// Client routes that `nuxi generate` does not write, in every locale. Same set as apps/web/public/_redirects.
+const CLIENT_PATHS = [
+    'search', 'u/<*>', 'login', 'login/<*>', 'my-page', 'my-page/<*>',
+    'book', 'book/<*>', 'dashboard', 'clinic-dashboard', 'clinic-dashboard/<*>'
+]
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -196,7 +198,7 @@ export function siteRules(): CfnApp.CustomRuleProperty[] {
             status: '200',
         }))
     })
-    const clientRules = [...rewrite(CLIENT_LOCALES, CLIENT_PATHS), ...rewrite(BOOKING_LOCALES, BOOKING_PATHS)]
+    const clientRules = rewrite(PREFIXED_LOCALES, CLIENT_PATHS)
 
     return [
         { source: '/stats.js', target: 'https://cloud.umami.is/script.js', status: '200' },
