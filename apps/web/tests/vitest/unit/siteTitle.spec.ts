@@ -81,6 +81,12 @@ describe('headingDocumentTitle', () => {
         expect(title).to.equal('Physical Medicine and Rehabilitation in Fukuoka with…')
     })
 
+    it('keeps the clause before the colon when the whole heading is too long', () => {
+        const heading = 'Physical Medicine and Rehabilitation in Tokyo: Clinics with Multilingual Doctors'
+
+        expect(headingDocumentTitle(heading)).to.equal('Physical Medicine and Rehabilitation in Tokyo')
+    })
+
     it('cuts text with no spaces where the limit falls', () => {
         const title = headingDocumentTitle('東'.repeat(PAGE_TITLE_MAX + 5))
 

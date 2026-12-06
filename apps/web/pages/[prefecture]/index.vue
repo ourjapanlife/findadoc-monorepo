@@ -159,11 +159,11 @@ import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 import { loadPrefectureFacets, loadPrefectureHub } from '~/utils/hubDirectory'
 import { combinationFacetLinks, prefectureHubCrumbs } from '~/utils/directoryLinks'
 import { breadcrumbListJsonLd, facilityItemListEntries, itemListJsonLd, jsonLdScript } from '~/utils/structuredData'
-import { isIndexableCityHub, isReservedHubSegment } from '~/utils/hubPath'
+import { isReservedHubSegment } from '~/utils/hubPath'
 import { hubFacetLabel, hubFacetLabelSource, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
 import { languageName } from '~/utils/languageName'
 import { formatPageTitle, headingDocumentTitle } from '~/utils/site'
-import type { HubCity } from '~/utils/hubIndex'
+import { listedHubCities, type HubCity } from '~/utils/hubIndex'
 
 type FacetChip = { path: string } & HubFacetLabelSource
 
@@ -211,8 +211,7 @@ if (!data.value) {
 }
 
 const prefecture = computed(() => data.value!)
-// The same rule as the sitemap and sibling-city links: a city hub with too few clinics is noindex.
-const listedCities = computed(() => prefecture.value.cities.filter(city => isIndexableCityHub(city.facilities.length)))
+const listedCities = computed(() => listedHubCities(prefecture.value.cities))
 const facets = computed(() => facetData.value ?? { specialties: [], languages: [], genders: [], combinations: [] })
 const displayPrefecture = computed(() => hubPlaceName(
     prefecture.value.prefectureEn,
