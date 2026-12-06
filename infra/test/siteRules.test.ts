@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
-import { siteRules } from '../lib/webStack.js'
+import { PREFIXED_LOCALES, siteRules } from '../lib/webStack.js'
 
 const rules = siteRules()
 
@@ -33,6 +34,21 @@ describe('siteRules', () => {
     it('keeps client-only routes ahead of the not-found fallback', () => {
         assert.equal(firstMatch('/vi-VN/book/some-clinic')?.target, '/200.html')
         assert.equal(firstMatch('/u/someone')?.target, '/200.html')
+    })
+
+    it('lists every site locale but the default', () => {
+        const i18n = readFileSync(new URL('../../apps/web/i18n/index.ts', import.meta.url), 'utf8')
+        const siteLocales = [...i18n.matchAll(/^\s+\w+: '([a-z]{2}-[A-Z]{2})',?$/gm)].map(match => match[1])
+        assert.ok(siteLocales.length > 1, 'no locales read from apps/web/i18n/index.ts')
+        assert.deepEqual([...PREFIXED_LOCALES].sort(), siteLocales.filter(code => code !== 'en-US').sort())
+    })
+
+    it('serves the app shell for client-only pages in every locale', () => {
+        for (const locale of ['', ...PREFIXED_LOCALES.map(code => `/${code}`)]) {
+            for (const path of ['/search', '/login', '/my-page/bookings', '/book/some-clinic', '/u/someone']) {
+                assert.equal(firstMatch(`${locale}${path}`)?.target, '/200.html', `${locale}${path}`)
+            }
+        }
     })
 
     it('ends with the not-found fallback', () => {
