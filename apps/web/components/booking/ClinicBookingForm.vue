@@ -337,6 +337,7 @@
                                     :to="privacyPolicyPath"
                                     class="text-primary underline"
                                     target="_blank"
+                                    rel="noopener noreferrer"
                                 >{{ t('bookingPage.privacyPolicyLink') }}</NuxtLink>
                             </span>
                         </label>

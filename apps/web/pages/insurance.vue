@@ -62,7 +62,7 @@
                         <a
                             :href="source.url"
                             target="_blank"
-                            rel="noopener"
+                            rel="noopener noreferrer"
                             class="link inline-flex min-h-11 items-center"
                         >{{ source.label }}</a>
                     </li>
