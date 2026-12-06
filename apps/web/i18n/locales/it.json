@@ -141,6 +141,7 @@
     "professionalNamesRequired": "Il professionista sanitario ha bisogno di un nome in romaji e di un nome in giapponese.",
     "professionalNameLocaleNotAllowed": "Un professionista sanitario ha solo un nome in romaji e un nome in giapponese.",
     "japaneseMiddleNameNotAllowed": "Il nome giapponese non ha un secondo nome.",
+    "nameIsATitle": "Inserisci il nome della persona, non un titolo come Sensei o 先生.",
     "invalidOpeningHours": "Controlla gli orari: ogni fascia deve chiudere dopo l'apertura e le fasce dello stesso giorno non possono sovrapporsi.",
     "additionalInfoBothLanguages": "Scrivi la nota per i visitatori in inglese e in giapponese, oppure lascia vuoti entrambi i campi.",
     "alreadyArchived": "Questa scheda è già archiviata. Ricarica la pagina per vederla.",

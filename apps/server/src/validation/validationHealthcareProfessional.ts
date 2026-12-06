@@ -8,6 +8,20 @@ import { LIST_QUERY_MAX } from '../search/listQuery.js'
 export const PROFESSIONAL_NAME_LOCALES = [gqlTypes.Locale.EnUs, gqlTypes.Locale.JaJp] as const
 
 /** True for `en_US` and `ja_JP`, the only locales a professional name may use (#282). */
+/**
+ * Titles that are not a person's name. A source that writes "Takahashi Sensei" or 高橋先生
+ * leaves the title where a given name belongs, so a stored name never holds one.
+ */
+const TITLES_NOT_NAMES = new Set([
+    '先生', '医師', '院長', '副院長', 'ドクター', '歯科医師',
+    'sensei', 'doctor', 'dr', 'dr.', 'incho'
+])
+
+/** True when a name part is only a title, such as 先生 or Sensei. */
+export function isTitleNotName(namePart: string | null | undefined): boolean {
+    return TITLES_NOT_NAMES.has(namePart?.trim().toLowerCase() ?? '')
+}
+
 export function isProfessionalNameLocale(locale: string): locale is typeof PROFESSIONAL_NAME_LOCALES[number] {
     return PROFESSIONAL_NAME_LOCALES.some(allowed => allowed === locale)
 }
@@ -171,6 +185,7 @@ export function validateNames(
     })
 
     if (options.requireBoth) {
+        validateNamesAreNotTitles(names, validationResults)
         PROFESSIONAL_NAME_LOCALES
             .filter(locale => !names.some(name => name.locale === locale))
             .forEach(locale => {
@@ -182,6 +197,25 @@ export function validateNames(
                 })
             })
     }
+}
+
+// A draft may still hold the submitter's free text. A stored or approved professional may not.
+function validateNamesAreNotTitles(names: gqlTypes.LocalizedNameInput[], validationResults: Result<unknown>): void {
+    names.forEach((nameObject, index) => {
+        const parts = [
+            ['firstName', nameObject.firstName],
+            ['middleName', nameObject.middleName],
+            ['lastName', nameObject.lastName]
+        ] as const
+        parts.filter(([, value]) => isTitleNotName(value)).forEach(([field]) => {
+            validationResults.hasErrors = true
+            validationResults.errors?.push({
+                field: `names[${index}].${field}`,
+                errorCode: ErrorCode.NAME_IS_A_TITLE,
+                httpStatus: 400
+            })
+        })
+    })
 }
 
 function validateNameLocaleCharacters(

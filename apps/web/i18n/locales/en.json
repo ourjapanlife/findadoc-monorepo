@@ -185,6 +185,7 @@
     "professionalNamesRequired": "The healthcare professional needs a romaji name and a Japanese name.",
     "professionalNameLocaleNotAllowed": "A healthcare professional only has a romaji name and a Japanese name.",
     "japaneseMiddleNameNotAllowed": "The Japanese name has no middle name.",
+    "nameIsATitle": "Enter the person's name, not a title such as Sensei or 先生.",
     "invalidOpeningHours": "Check the opening hours: each block needs a closing time after its opening time, and blocks on one day cannot overlap.",
     "additionalInfoBothLanguages": "Write the visitor note in both English and Japanese, or leave both empty.",
     "alreadyArchived": "This record is already archived. Reload the page to see it.",

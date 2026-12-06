@@ -10,7 +10,8 @@ There are no other locales. A name in another language can be machine-translated
 ## Where the rule is checked
 
 - `validateNames` in `src/validation/validationHealthcareProfessional.ts`. Creating or updating a professional needs both names. A submission draft may hold one of the two, because the submitter types one free-text name and a moderator adds the other. Approving the submission needs both.
-- Error codes: `NAME_LOCALE_REQUIRED`, `NAME_LOCALE_NOT_ALLOWED`, `MIDDLE_NAME_NOT_ALLOWED`.
+- Error codes: `NAME_LOCALE_REQUIRED`, `NAME_LOCALE_NOT_ALLOWED`, `MIDDLE_NAME_NOT_ALLOWED`, `NAME_IS_A_TITLE`.
+- A name part is never only a title: 先生, 医師, 院長, Sensei, Doctor, Dr and the others in `TITLES_NOT_NAMES`. A source that writes 高橋先生 leaves the title where the given name belongs. Creating, updating and approving refuse it (`NAME_IS_A_TITLE`). A draft may still hold the submitter's text. When the given name is unknown, the moderator finds it in the MHLW license search or on the clinic's site; nobody guesses one.
 - The moderation editor (`ModProfessionalNamesEditor.vue`) shows two fixed rows and offers no other locale.
 - The database: `hps_names_two_locales` (`20261117100000_hps_names_two_locales.sql`) refuses a row that does not hold exactly one `en_US` and one `ja_JP` name, each with a first and a last name, and no Japanese middle name. Submissions are a separate table, so a draft with one name is not affected.
 

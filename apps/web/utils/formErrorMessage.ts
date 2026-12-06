@@ -56,6 +56,7 @@ const SENTENCE_BY_CODE: Readonly<Record<string, string>> = {
     NAME_LOCALE_REQUIRED: 'serverErrorMessages.professionalNamesRequired',
     NAME_LOCALE_NOT_ALLOWED: 'serverErrorMessages.professionalNameLocaleNotAllowed',
     MIDDLE_NAME_NOT_ALLOWED: 'serverErrorMessages.japaneseMiddleNameNotAllowed',
+    NAME_IS_A_TITLE: 'serverErrorMessages.nameIsATitle',
     INVALID_LANGUAGE_INPUT: 'serverErrorMessages.invalidLanguage',
     INVALID_LENGTH_NAME_TOO_LONG: 'serverErrorMessages.fieldTooLong',
     MAX_LIMIT: 'serverErrorMessages.fieldTooLong',

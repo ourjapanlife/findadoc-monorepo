@@ -40,6 +40,8 @@ export enum ErrorCode {
     NAME_LOCALE_NOT_ALLOWED = 'NAME_LOCALE_NOT_ALLOWED',
     /** Only the romaji name has a middle name (#282). */
     MIDDLE_NAME_NOT_ALLOWED = 'MIDDLE_NAME_NOT_ALLOWED',
+    /** A name part is a title such as 先生 or Sensei, not the person's name. */
+    NAME_IS_A_TITLE = 'NAME_IS_A_TITLE',
     ORDERBY_OPTION_INVALID = 'ORDERBY_OPTION_INVALID',
     ORDERBY_OPTION_NOT_FOUND = 'ORDERBY_OPTION_NOT_FOUND',
     ORDERBY_OPTION_MAX_LIMIT = 'ORDERBY_OPTION_MAX_LIMIT',

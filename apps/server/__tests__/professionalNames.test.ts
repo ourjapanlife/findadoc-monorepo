@@ -59,4 +59,26 @@ describe('professional name validation (#282)', () => {
 
         expect(codes(result)).toEqual([['names[1].middleName', ErrorCode.MIDDLE_NAME_NOT_ALLOWED]])
     })
+
+    it('refuses a title stored as a name, in either language', () => {
+        const romaji: LocalizedName = { firstName: 'Sensei', lastName: 'Takahashi', locale: Locale.EnUs }
+        const japanese: LocalizedName = { firstName: '先生', lastName: '高橋', locale: Locale.JaJp }
+
+        expect(codes(validate([romaji, japanese]))).toEqual([
+            ['names[0].firstName', ErrorCode.NAME_IS_A_TITLE],
+            ['names[1].firstName', ErrorCode.NAME_IS_A_TITLE]
+        ])
+    })
+
+    it('lets a draft keep the submitter\'s text until approval', () => {
+        const japanese: LocalizedName = { firstName: '先生', lastName: '高橋', locale: Locale.JaJp }
+
+        expect(validate([japanese], false).hasErrors).toBe(false)
+    })
+
+    it('accepts a real name that only contains a title word', () => {
+        const romaji: LocalizedName = { firstName: 'Senseiko', lastName: 'Doctorow', locale: Locale.EnUs }
+
+        expect(validate([romaji, JAPANESE]).hasErrors).toBe(false)
+    })
 })

@@ -759,6 +759,7 @@
     "professionalNamesRequired": "O profissional de saúde precisa de um nome em romaji e de um nome em japonês.",
     "professionalNameLocaleNotAllowed": "Um profissional de saúde só tem um nome em romaji e um nome em japonês.",
     "japaneseMiddleNameNotAllowed": "O nome em japonês não tem nome do meio.",
+    "nameIsATitle": "Digite o nome da pessoa, não um título como Sensei ou 先生.",
     "invalidOpeningHours": "Verifique o horário: cada faixa precisa fechar depois de abrir, e faixas no mesmo dia não podem se sobrepor.",
     "additionalInfoBothLanguages": "Escreva a nota para visitantes em inglês e em japonês, ou deixe as duas em branco.",
     "alreadyArchived": "Este registro já está arquivado. Recarregue a página para vê-lo.",

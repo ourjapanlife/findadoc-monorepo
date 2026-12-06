@@ -707,6 +707,7 @@
     "professionalNamesRequired": "Kailangan ng propesyonal sa kalusugan ang pangalan sa romaji at pangalan sa wikang Hapon.",
     "professionalNameLocaleNotAllowed": "Pangalan sa romaji at pangalan sa wikang Hapon lang ang mayroon ang propesyonal sa kalusugan.",
     "japaneseMiddleNameNotAllowed": "Walang gitnang pangalan ang pangalan sa wikang Hapon.",
+    "nameIsATitle": "Ilagay ang pangalan ng tao, hindi titulo tulad ng Sensei o 先生.",
     "invalidOpeningHours": "Suriin ang oras ng bukas: dapat magsara ang bawat oras pagkatapos itong magbukas, at hindi puwedeng magpatong ang mga oras sa iisang araw.",
     "additionalInfoBothLanguages": "Isulat ang paalala para sa bisita sa Ingles at Hapon, o iwanang blangko ang dalawa.",
     "alreadyArchived": "Naka-archive na ang record na ito. I-reload ang pahina para makita ito.",

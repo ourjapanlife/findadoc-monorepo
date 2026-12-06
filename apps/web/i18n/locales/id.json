@@ -185,6 +185,7 @@
     "professionalNamesRequired": "Tenaga kesehatan perlu nama dalam romaji dan nama dalam bahasa Jepang.",
     "professionalNameLocaleNotAllowed": "Tenaga kesehatan hanya punya nama dalam romaji dan nama dalam bahasa Jepang.",
     "japaneseMiddleNameNotAllowed": "Nama dalam bahasa Jepang tidak punya nama tengah.",
+    "nameIsATitle": "Masukkan nama orangnya, bukan gelar seperti Sensei atau 先生.",
     "invalidOpeningHours": "Periksa jam buka: setiap rentang harus tutup setelah buka, dan rentang pada hari yang sama tidak boleh tumpang tindih.",
     "additionalInfoBothLanguages": "Tulis catatan untuk pengunjung dalam bahasa Inggris dan Jepang, atau kosongkan keduanya.",
     "alreadyArchived": "Data ini sudah diarsipkan. Muat ulang halaman untuk melihatnya.",

@@ -759,6 +759,7 @@
     "professionalNamesRequired": "医疗人员需要罗马字姓名和日文姓名。",
     "professionalNameLocaleNotAllowed": "医疗人员只有罗马字姓名和日文姓名。",
     "japaneseMiddleNameNotAllowed": "日文姓名没有中间名。",
+    "nameIsATitle": "请输入本人的姓名，不要填写 Sensei 或「先生」等称呼。",
     "invalidOpeningHours": "请检查营业时间：每个时段的结束时间必须晚于开始时间，同一天的时段不能重叠。",
     "additionalInfoBothLanguages": "请用英语和日语填写访客说明，或两者都留空。",
     "alreadyArchived": "此记录已归档。请重新加载页面查看。",

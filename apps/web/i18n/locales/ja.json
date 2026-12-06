@@ -759,6 +759,7 @@
     "professionalNamesRequired": "医療従事者にはローマ字の名前と日本語の名前が必要です。",
     "professionalNameLocaleNotAllowed": "医療従事者の名前はローマ字と日本語の2つだけです。",
     "japaneseMiddleNameNotAllowed": "日本語の名前にはミドルネームを入れません。",
+    "nameIsATitle": "「先生」や Sensei などの敬称ではなく、本人の名前を入力してください。",
     "invalidOpeningHours": "診療時間を確認してください。終了時刻は開始時刻より後にし、同じ曜日の時間帯は重ならないようにしてください。",
     "additionalInfoBothLanguages": "来院者向けのご案内は英語と日本語の両方で書くか、両方とも空欄にしてください。",
     "alreadyArchived": "この記録はすでにアーカイブされています。ページを再読み込みしてください。",

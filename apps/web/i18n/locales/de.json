@@ -854,6 +854,7 @@
     "professionalNamesRequired": "Die medizinische Fachkraft braucht einen Namen in Romaji und einen auf Japanisch.",
     "professionalNameLocaleNotAllowed": "Eine medizinische Fachkraft hat nur einen Namen in Romaji und einen auf Japanisch.",
     "japaneseMiddleNameNotAllowed": "Der japanische Name hat keinen zweiten Vornamen.",
+    "nameIsATitle": "Gib den Namen der Person ein, keinen Titel wie Sensei oder 先生.",
     "invalidOpeningHours": "Prüfen Sie die Öffnungszeiten: Jeder Zeitraum muss nach seinem Beginn enden, und Zeiträume an einem Tag dürfen sich nicht überschneiden.",
     "additionalInfoBothLanguages": "Schreiben Sie den Hinweis für Besucher auf Englisch und Japanisch, oder lassen Sie beide Felder leer.",
     "alreadyArchived": "Dieser Eintrag ist bereits archiviert. Lade die Seite neu, um ihn zu sehen.",
