@@ -594,23 +594,33 @@ export async function countSubmissions(
 }
 
 /**
- * True when the facility exists and is not archived. Locks the row for the rest of the transaction.
+ * The facility when it exists and is not archived, else undefined. Locks the row for the rest of the transaction.
  * `allowHidden` is for moderators: a hidden facility is left out of the public directory, so a
  * visitor's submission cannot name one, but approval may still link a doctor to it.
  */
+async function activeFacility(
+    transaction: Transaction<Database>,
+    facilityId: string,
+    options: { allowHidden: boolean }
+): Promise<{ name_en: string } | undefined> {
+    const facility = await transaction.selectFrom('facilities')
+        .select(['id', 'name_en', 'archived_at', 'hidden_at'])
+        .where('id', '=', facilityId)
+        .forShare()
+        .executeTakeFirst()
+
+    const isActive = facility !== undefined && facility.archived_at === null
+        && (options.allowHidden || facility.hidden_at === null)
+    return isActive ? facility : undefined
+}
+
+/** True when the facility exists and is not archived. See activeFacility. */
 async function isActiveFacility(
     transaction: Transaction<Database>,
     facilityId: string,
     options: { allowHidden: boolean }
 ): Promise<boolean> {
-    const facility = await transaction.selectFrom('facilities')
-        .select(['id', 'archived_at', 'hidden_at'])
-        .where('id', '=', facilityId)
-        .forShare()
-        .executeTakeFirst()
-
-    return facility !== undefined && facility.archived_at === null
-        && (options.allowHidden || facility.hidden_at === null)
+    return await activeFacility(transaction, facilityId, options) !== undefined
 }
 
 export const createSubmission = async (
@@ -634,9 +644,13 @@ export const createSubmission = async (
         const mapsUrl = await canonicalMapsFields(submissionInput.googleMapsUrl)
         const facilityId = submissionInput.facilityId ?? null
 
-        const gqlSubmission = await db.transaction().execute(async transaction => {
+        const created = await db.transaction().execute(async transaction => {
             // A picked facility must still be in the directory. FOR SHARE keeps it from being archived meanwhile.
-            if (facilityId !== null && !await isActiveFacility(transaction, facilityId, { allowHidden: false })) {
+            const facility = facilityId === null
+                ? undefined
+                : await activeFacility(transaction, facilityId, { allowHidden: false })
+
+            if (facilityId !== null && facility === undefined) {
                 return null
             }
 
@@ -671,10 +685,10 @@ export const createSubmission = async (
                 newValue: submissionAuditValue(plainGqlSubmission)
             })
 
-            return plainGqlSubmission
+            return { submission: plainGqlSubmission, createdDate, facilityName: facility?.name_en ?? null }
         })
 
-        if (gqlSubmission === null) {
+        if (created === null) {
             return {
                 data: {} as gqlTypes.Submission,
                 hasErrors: true,
@@ -682,9 +696,15 @@ export const createSubmission = async (
             }
         }
 
+        const gqlSubmission = created.submission
         logger.info(`DB-CREATE: submission ${gqlSubmission.id} created`)
         // Awaited so Lambda does not freeze before the post. It never throws and times out after 3 s.
-        await notifySlackOfSubmission(gqlSubmission.id, SUBMISSION_KIND.LISTING)
+        await notifySlackOfSubmission({
+            id: gqlSubmission.id,
+            kind: SUBMISSION_KIND.LISTING,
+            createdDate: created.createdDate,
+            facilityName: created.facilityName
+        })
         return { data: gqlSubmission, hasErrors: false }
     } catch (error) {
         logger.error('ERROR: Error creating submission', errorLogFields(error))
