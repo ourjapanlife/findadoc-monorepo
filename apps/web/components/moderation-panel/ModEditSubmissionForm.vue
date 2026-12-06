@@ -148,7 +148,7 @@ import { Gender } from '@findadoc/graphql'
 import { useI18n } from '#imports'
 import { stableStringify } from '~/utils/stableStringify'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
-import { guardWithErrorToastAndEffect } from '~/composables/useModerationGuardFeedback'
+import { guardWithFieldErrors } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '~/utils/formErrorMessage'
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
@@ -650,9 +650,12 @@ async function saveSubmissionDraft(
 }
 
 // A blocked approval closes its dialog, then marks the fields to fix and focuses the first one.
-async function showFieldErrors() {
+async function blockOnInvalidFields(shouldBlock: boolean, translationKey: string): Promise<boolean> {
+    if (!shouldBlock) {
+        return false
+    }
     await resetModalRefs()
-    await moderationForm.showErrors()
+    return guardWithFieldErrors(true, moderationForm, toast, t, translationKey)
 }
 
 async function confirmAndApproveSubmission(e?: Event) {
@@ -673,12 +676,9 @@ async function confirmAndApproveSubmission(e?: Event) {
     // This shows a toast and returns if the facility fields arent valid
     if (!faciliyAlreadyExistsInOurDatabase) {
         const isValidFacility = validateFacilityFields()
-        if (await guardWithErrorToastAndEffect(
+        if (await blockOnInvalidFields(
             !isValidFacility,
-            toast,
-            t,
-            formErrorKey.facilityFieldsIncomplete,
-            showFieldErrors
+            formErrorKey.facilityFieldsIncomplete
         )) {
             return
         }
@@ -686,22 +686,16 @@ async function confirmAndApproveSubmission(e?: Event) {
 
     if (!healthcareProfessionalAlreadyExistsInOurDatabase) {
         const isValidHealthcareProfessional = validateHealthcareProfessionalFields()
-        if (await guardWithErrorToastAndEffect(
+        if (await blockOnInvalidFields(
             !isValidHealthcareProfessional,
-            toast,
-            t,
-            formErrorKey.healthcareProfessionalFieldsIncomplete,
-            showFieldErrors
+            formErrorKey.healthcareProfessionalFieldsIncomplete
         )) {
             return
         }
         const hasBothNames = validateHealthcareProfessionalNames()
-        if (await guardWithErrorToastAndEffect(
+        if (await blockOnInvalidFields(
             !hasBothNames,
-            toast,
-            t,
-            formErrorKey.professionalNamesRequired,
-            showFieldErrors
+            formErrorKey.professionalNamesRequired
         )) {
             return
         }

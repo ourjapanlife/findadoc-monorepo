@@ -75,7 +75,7 @@ function fieldError(): string | undefined {
     const value = model.value ?? ''
     const message = props.invalidInputErrorMessage ?? t('modInputField.invalid')
     if (value.trim() === '') {
-        return props.required ? props.invalidInputErrorMessage ?? t('modInputField.required') : undefined
+        return props.required ? t('modInputField.required') : undefined
     }
     if (props.inputValidationCheck && !props.inputValidationCheck(value)) {
         return message

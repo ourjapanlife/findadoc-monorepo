@@ -128,9 +128,13 @@ test.describe('Moderation facility and healthcare professional happy paths', () 
         await page.getByTestId('mod-professional-name-japanese-firstName').locator('input').fill('')
         await page.getByTestId('mod-edit-facility-hp-topbar-update').click()
 
-        // The toast's live region repeats the message inside a longer hidden span, so match the exact text.
+        // The empty name fields are listed and the first is focused, so no toast repeats them.
+        const section = enUS.modHealthcareProfessionalSection
+        await expect(page.getByTestId('mod-form-error-summary'))
+            .toContainText(`${section.japaneseName}: ${section.labelHealthcareProfessionalLastName}`)
+        await expect(page.getByTestId('mod-professional-name-japanese-lastName').locator('input')).toBeFocused()
         await expect(page.getByText(enUS.serverErrorMessages.professionalNamesRequired, { exact: true }))
-            .toBeVisible()
+            .toHaveCount(0)
     })
 
     test('healthcare professional edit: update-and-exit returns to moderation dashboard', async ({ page }) => {

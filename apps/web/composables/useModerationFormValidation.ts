@@ -39,7 +39,8 @@ export type ModerationFormContext = {
     invalidFields: ComputedRef<ModerationFormInvalidField[]>
     register: (id: string, field: RegisteredField) => void
     unregister: (id: string) => void
-    showErrors: () => Promise<void>
+    /** Shows every error and focuses the first. False when no visible field is invalid. */
+    showErrors: () => Promise<boolean>
     reset: () => void
 }
 
@@ -88,9 +89,11 @@ function createModerationFormContext(): ModerationFormContext {
         await nextTick()
         layoutRevision.value += 1
         const first = invalidFields.value[0]
-        if (first) {
-            focusModerationField(first.id)
+        if (!first) {
+            return false
         }
+        focusModerationField(first.id)
+        return true
     }
 
     return {

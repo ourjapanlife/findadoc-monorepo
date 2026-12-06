@@ -38,7 +38,7 @@ import { useModerationScreenStore } from '~/stores/moderationScreenStore'
 import { useModalStore } from '~/stores/modalStore'
 import { handleModerationResponseErrors, toastUnexpectedModerationError } from '~/composables/useModerationResponseHandling'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
-import { guardWithErrorToast } from '~/composables/useModerationGuardFeedback'
+import { guardWithFieldErrors } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey } from '~/utils/formErrorMessage'
 import { hasBothProfessionalNames } from '~/utils/professionalNames'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
@@ -94,23 +94,23 @@ const createFacilityOrHealthcareProfessionalUnchecked = async () => {
 
         const hasAllRequiredFields = validateHealthcareProfessionalFields()
 
-        if (guardWithErrorToast(
+        if (await guardWithFieldErrors(
             !hasBothNames,
+            moderationForm,
             toast,
             t,
             formErrorKey.professionalNamesRequired
         )) {
-            await moderationForm.showErrors()
             return
         }
 
-        if (guardWithErrorToast(
+        if (await guardWithFieldErrors(
             !hasAllRequiredFields,
+            moderationForm,
             toast,
             t,
             formErrorKey.healthcareProfessionalFieldsIncomplete
         )) {
-            await moderationForm.showErrors()
             return
         }
 
@@ -133,13 +133,13 @@ const createFacilityOrHealthcareProfessionalUnchecked = async () => {
 
     if (moderationScreenStore.createFacilityScreenIsActive()) {
         const validateCreateFacilityFields = validateFacilityFields()
-        if (guardWithErrorToast(
+        if (await guardWithFieldErrors(
             !validateCreateFacilityFields,
+            moderationForm,
             toast,
             t,
             formErrorKey.facilityFieldsIncomplete
         )) {
-            await moderationForm.showErrors()
             return
         }
         const response = await facilitiesStore.createFacility()
