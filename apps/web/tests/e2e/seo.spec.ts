@@ -1,3 +1,4 @@
+import jaJP from '../../i18n/locales/ja.json' with { type: 'json' }
 import { expect } from '@playwright/test'
 import { test } from './fixtures'
 import { indexableMarketingPaths } from '../../utils/sitemap'
@@ -7,6 +8,7 @@ import { hubSitemapUrls } from '../../utils/hubIndex'
 import { unlocalizedPath } from '../../utils/localePath'
 import { canonicalUrl, socialImageForPath } from '../../utils/seo'
 import {
+    formatPageTitle,
     CONTACT_EMAIL,
     NPO_LEGAL_NAME,
     NPO_REGISTRATION_NUMBER,
@@ -150,5 +152,20 @@ test.describe('Discovery and social meta', () => {
                 value: NPO_REGISTRATION_NUMBER
             })
         }
+    })
+
+    test('the search page is static HTML in its own language before any script runs', async ({ request }) => {
+        const response = await request.get('/ja-JP/search')
+        expect(response.status()).toBe(200)
+
+        const html = await response.text()
+        expect(html).toMatch(/<html[^>]*\blang="ja-JP"/)
+        expect(html).toContain(`<title>${formatPageTitle(jaJP.pageMeta.searchTitle)}</title>`)
+        const links = html.match(/<link\b[^>]*>/g) ?? []
+        const link = (...attributes: string[]) => links.filter(tag => attributes.every(attribute => tag.includes(attribute)))
+        expect(link('rel="canonical"')).toEqual(link('rel="canonical"', `href="${canonicalUrl('/ja-JP/search')}"`))
+        expect(link('rel="canonical"')).toHaveLength(1)
+        expect(link('hreflang="en-US"', `href="${canonicalUrl('/search')}"`)).toHaveLength(1)
+        expect(html).toContain(jaJP.search.pageHeading)
     })
 })

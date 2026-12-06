@@ -73,7 +73,7 @@ export default defineNuxtConfig({
         head: {
             // Descriptive titles come from PAGE_META_TITLE_ROUTES via app.vue, which also
             // wraps them with the brand. Untitled routes fall back to the brand alone.
-            // This default is what the SPA shell (/search, /login, /book) shows a crawler.
+            // This default is what the SPA shell (/login, /book) shows a crawler.
             title: SITE_DEFAULT_TITLE,
             // `lang` is set per locale in app.vue. A hardcoded `en` here wins over
             // that and marks Japanese pages as English.
@@ -229,24 +229,23 @@ export default defineNuxtConfig({
         '/insurance': { prerender: true },
         '/contact': { prerender: true },
         /*
-         * /search reads its filters from the query string and loads the directory from the
-         * API in the browser, so there is nothing to prerender: a static shell would ship an
-         * empty result list under a real heading, which is worse for crawlers than no page.
+         * /search is prerendered in every locale for its head: the title, description, lang,
+         * canonical, and hreflang of that language. The filters and results render in the
+         * browser only (`<ClientOnly>` in pages/search.vue), because they come from the query
+         * string, so the static HTML never shows an empty result list.
          * Clinic URLs (`/clinic/…`, #1789), doctor URLs (`/doctor/…`, #1790),
          * geography hubs (`/tokyo`, #1791), and specialty/language facets
          * (`/tokyo/dentistry`, `/tokyo/english-speaking`, #1792) are the
          * indexable directory pages; they are listed for generate in the
          * nitro:config hook, not here, so unknown IDs and locations stay a real 404.
          */
-        '/search': { ssr: false },
         '/login': { ssr: false },
         '/my-page': { ssr: false },
         '/my-page/**': { ssr: false },
         // Booking loads the form from the API for a clinic id/host. No static HTML.
         '/book': { ssr: false },
         '/book/**': { ssr: false },
-        // prefix_except_default: the same SPA surfaces under /ja-JP/search and so on.
-        '/:locale/search': { ssr: false },
+        // prefix_except_default: the same SPA surfaces under /ja-JP/login and so on.
         '/:locale/login': { ssr: false },
         '/:locale/my-page': { ssr: false },
         '/:locale/my-page/**': { ssr: false },
@@ -283,7 +282,9 @@ export default defineNuxtConfig({
             // directory cache, not live facility(id)/healthcareProfessional(id) calls.
             concurrency: 8,
             routes: [
-                ...withLocaleVariants(['/', '/about', '/terms', '/privacypolicy', '/submit', '/npo', '/insurance', '/contact']),
+                ...withLocaleVariants([
+                    '/', '/about', '/terms', '/privacypolicy', '/submit', '/npo', '/insurance', '/contact', '/search'
+                ]),
                 // Published guides only, in the hub locales (#373).
                 ...withDirectoryLocaleVariants(publishedGuides().map(guide => guidePath(guide.slug))),
                 '/sitemap.xml'
