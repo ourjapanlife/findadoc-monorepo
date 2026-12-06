@@ -55,6 +55,24 @@ describe('site UI locales', () => {
         )).to.deep.equal(['greet: still the English sentence'])
 
         expect(localeMessageProblems(
+            { search: 'Search for existing Facility' },
+            { search: 'Search for  existing facility' },
+            new Set()
+        )).to.deep.equal(['search: still the English sentence'])
+
+        expect(localeMessageProblems(
+            { clinics: 'No clinics | 1 clinic | {n} clinics' },
+            { clinics: 'Нет клиник | {n} клиника | {n} клиники | {n} клиник' },
+            new Set()
+        )).to.deep.equal([])
+
+        expect(localeMessageProblems(
+            { optional: 'Optional' },
+            { optional: ' Необязательно ' },
+            new Set()
+        )).to.deep.equal(['optional: leading or trailing whitespace not in English'])
+
+        expect(localeMessageProblems(
             { brand: 'Find a Doc', empty: '—' },
             { brand: 'Find a Doc', empty: '—' },
             new Set(['brand'])

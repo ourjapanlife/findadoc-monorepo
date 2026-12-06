@@ -51,6 +51,7 @@ import { useUmami } from '~/composables/useUmamiTracking'
 import { doctorViewedProps } from '~/utils/analyticsEvents'
 import { localeDisplayOptions } from '~/stores/localeStore'
 import { spokenLanguageNames } from '~/utils/languageName'
+import { joinListForLocale } from '~/utils/listJoin'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
 import { Locale } from '@findadoc/graphql'
 import { useLiveFacility } from '~/composables/useLiveFacility'
@@ -153,13 +154,12 @@ const metaDescription = computed(() => {
     const specialties = (professional.value.specialties ?? [])
         .map(code => specialtiesStore.specialtyDisplayOptions.find(option => option.code === code)?.displayText)
         .filter((name): name is string => !!name)
-        .join(', ')
-    const languages = spokenLanguageNames(professional.value.spokenLanguages ?? [], locale.value).join(', ')
+    const languages = spokenLanguageNames(professional.value.spokenLanguages ?? [], locale.value)
 
     return t('doctorPage.metaDescription', {
         name: displayName.value,
-        specialties: specialties || t('doctorPage.specialtiesFallback'),
-        languages: languages || t('doctorPage.languagesFallback')
+        specialties: joinListForLocale(specialties, locale.value) || t('doctorPage.specialtiesFallback'),
+        languages: joinListForLocale(languages, locale.value) || t('doctorPage.languagesFallback')
     })
 })
 
