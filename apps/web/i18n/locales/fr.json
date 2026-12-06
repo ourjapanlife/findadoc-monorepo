@@ -1127,7 +1127,14 @@
     "introInsurance": "Aucune clinique ne nous a indiqué accepter l'assurance maladie publique japonaise. | 1 clinique indique accepter l'assurance maladie publique japonaise. | {n} cliniques indiquent accepter l'assurance maladie publique japonaise.",
     "introFemale": "Aucun professionnel de cette liste n'est enregistré comme femme. | 1 professionnelle de cette liste est une femme. | {n} professionnelles de cette liste sont des femmes.",
     "introWeekend": "Aucune clinique n'indique d'horaires le week-end. | 1 clinique ouvre le samedi ou le dimanche. | {n} cliniques ouvrent le samedi ou le dimanche.",
-    "introClosing": "Chaque clinique ci-dessous indique son adresse, son téléphone et les langues de ses médecins. Les horaires et l'assurance peuvent changer : vérifiez auprès de la clinique avant de vous déplacer."
+    "introClosing": "Chaque clinique ci-dessous indique son adresse, son téléphone et les langues de ses médecins. Les horaires et l'assurance peuvent changer : vérifiez auprès de la clinique avant de vous déplacer.",
+    "languageSpecialtyHeading": "{specialty} à {prefecture} avec des médecins parlant {language}",
+    "languageSpecialtyMeta": "Trouvez des cliniques de {specialty} à {prefecture}, au Japon, où un médecin parle {language}. Adresse, téléphone, horaires et langues de chaque médecin.",
+    "introLanguageSpecialty": "Find a Doc répertorie {professionals} en {specialty} parlant {language}, dans {clinics} à {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Autres spécialités avec des médecins parlant {language}",
+    "nearbyLanguageSpecialtyHeading": "{specialty} en {language} dans d’autres préfectures",
+    "languageSpecialtiesHeading": "Médecins parlant {language} par spécialité",
+    "specialtyLanguagesHeading": "{specialty} par langue"
   },
   "breadcrumbs": {
     "navLabel": "Fil d’Ariane",

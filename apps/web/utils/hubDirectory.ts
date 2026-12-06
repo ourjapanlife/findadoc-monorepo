@@ -1,8 +1,8 @@
 import prerenderCities from '#prerender-cities'
 import { graphqlEndpoint } from './graphqlEndpoint'
-import { buildFacetIndex, type FacetBucket, type FacetPage } from './facetIndex'
+import { buildFacetIndex, emptyFacetBucket, type FacetBucket, type FacetPage } from './facetIndex'
 import type { FacetIndexByPrefecture } from './directoryLinks'
-import { parsePrefectureSecondSegment } from './facetPath'
+import { parseLanguageSpecialtySegments, parsePrefectureSecondSegment } from './facetPath'
 import { buildHubIndex, type HubCity, type HubPrefecture } from './hubIndex'
 import { cityHubSlugToLoad } from './legacyCityHubs'
 import { fetchCities, type CityOption } from './cityOptions'
@@ -301,7 +301,8 @@ export async function loadFacetLinkCatalog(): Promise<FacetIndexByPrefecture | n
                 byPrefecture[slug] = {
                     specialties: bucket.specialties.map(withoutFacilities),
                     languages: bucket.languages.map(withoutFacilities),
-                    genders: bucket.genders.map(withoutFacilities)
+                    genders: bucket.genders.map(withoutFacilities),
+                    combinations: bucket.combinations.map(withoutFacilities)
                 }
             }
             cachedLinkCatalog = byPrefecture
@@ -320,13 +321,33 @@ export async function loadPrefectureFacets(
     prefectureSlug: string
 ): Promise<FacetBucket> {
     const index = await loadFacetIndex()
-    return index?.byPrefecture[prefectureSlug] ?? { specialties: [], languages: [], genders: [] }
+    return index?.byPrefecture[prefectureSlug] ?? emptyFacetBucket()
+}
+
+/** `/tokyo/english-speaking/dentistry` (#366): the published combination, or null. */
+async function loadLanguageSpecialtyFacet(
+    prefectureSlug: string,
+    languageSlug: string,
+    specialtySlug: string
+): Promise<{ type: 'facet', facet: FacetPage } | null> {
+    if (!parseLanguageSpecialtySegments(languageSlug, specialtySlug)) {
+        return null
+    }
+    const facets = await loadPrefectureFacets(prefectureSlug)
+    const slug = `${languageSlug}/${specialtySlug}`
+    const facet = facets.combinations.find(entry => entry.slug === slug)
+    return facet ? { type: 'facet', facet } : null
 }
 
 export async function loadPrefectureLeaf(
     prefectureSlug: string,
-    secondSlug: string
+    secondSlug: string,
+    thirdSlug?: string
 ): Promise<{ type: 'city', city: HubCity } | { type: 'facet', facet: FacetPage } | null> {
+    if (thirdSlug) {
+        return loadLanguageSpecialtyFacet(prefectureSlug, secondSlug, thirdSlug)
+    }
+
     const parsed = parsePrefectureSecondSegment(secondSlug)
     if (!parsed) {
         return null

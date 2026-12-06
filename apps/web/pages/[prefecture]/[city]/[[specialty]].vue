@@ -91,6 +91,8 @@ import { breadcrumbListJsonLd, facilityItemListEntries, itemListJsonLd, jsonLdSc
 import { loadPrefectureLeaf } from '~/utils/hubDirectory'
 import { useDirectoryRelatedLinks } from '~/composables/useDirectoryLinks'
 import { hubFacetLabel, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
+import { languageFacetPathFromSlugs } from '~/utils/facetPath'
+import { languageName } from '~/utils/languageName'
 import {
     isIndexableCityHub,
     isReservedHubSegment,
@@ -103,6 +105,8 @@ const { t, locale } = useI18n()
 
 const prefectureSlug = slugifySegment(String(route.params.prefecture ?? ''))
 const secondSlug = slugifySegment(String(route.params.city ?? ''))
+// Only a language × specialty facet has a third segment (`/tokyo/english-speaking/dentistry`, #366).
+const thirdSlug = slugifySegment(String(route.params.specialty ?? '')) || undefined
 
 if (!prefectureSlug || !secondSlug || isReservedHubSegment(prefectureSlug)) {
     throw createError({ statusCode: 404, statusMessage: 'Page not found' })
@@ -117,8 +121,8 @@ if (
 }
 
 const { data } = await useAsyncData(
-    `hub-leaf:${prefectureSlug}:${secondSlug}`,
-    () => loadPrefectureLeaf(prefectureSlug, secondSlug)
+    `hub-leaf:${prefectureSlug}:${secondSlug}:${thirdSlug ?? ''}`,
+    () => loadPrefectureLeaf(prefectureSlug, secondSlug, thirdSlug)
 )
 
 if (!data.value) {
@@ -149,8 +153,22 @@ function translatedFacetLabel(item: { label: string, facet?: HubFacetLabelSource
 
 // The facet in the reader's language ("英語", "牙医"). English keeps the indexed label.
 const facetLabel = computed(() => (facet.value ? hubFacetLabel(facet.value, locale.value, t) : ''))
+// A combined facet also names its language ("English", "英語").
+const facetLanguage = computed(() => (facet.value?.locale ? languageName(facet.value.locale, locale.value) : ''))
+const languageFacetPath = computed(() => (
+    facet.value?.kind === 'languageSpecialty' && facet.value.locale
+        ? languageFacetPathFromSlugs(facet.value.prefectureSlug, facet.value.locale)
+        : undefined
+))
 
 const heading = computed(() => {
+    if (facet.value?.kind === 'languageSpecialty') {
+        return t('hubPage.languageSpecialtyHeading', {
+            specialty: facetLabel.value,
+            language: facetLanguage.value,
+            prefecture: displayPrefecture.value
+        })
+    }
     if (facet.value?.kind === 'specialty') {
         return t('hubPage.specialtyHeading', {
             specialty: facetLabel.value,
@@ -183,6 +201,10 @@ const crumbs = computed(() => {
     if (facet.value) {
         return facetCrumbs({
             ...shared,
+            parentFacetLabel: languageFacetPath.value
+                ? t('hubPage.languageChip', { language: facetLanguage.value })
+                : undefined,
+            parentFacetPath: languageFacetPath.value,
             facetLabel: facetLabel.value
         })
     }
@@ -208,10 +230,20 @@ const siblingCityItems = computed(() => (related.value?.siblingCities ?? []).map
 const SAME_PLACE_HEADING_KEYS = {
     specialty: 'hubPage.relatedSpecialtiesHeading',
     language: 'hubPage.relatedLanguagesHeading',
-    gender: 'hubPage.relatedGendersHeading'
+    gender: 'hubPage.relatedGendersHeading',
+    languageSpecialty: 'hubPage.relatedLanguageSpecialtiesHeading'
 } as const
-const samePlaceHeading = computed(() => t(SAME_PLACE_HEADING_KEYS[facet.value?.kind ?? 'specialty']))
+const samePlaceHeading = computed(() => t(
+    SAME_PLACE_HEADING_KEYS[facet.value?.kind ?? 'specialty'],
+    { language: facetLanguage.value }
+))
 const nearbyHeading = computed(() => {
+    if (facet.value?.kind === 'languageSpecialty') {
+        return t('hubPage.nearbyLanguageSpecialtyHeading', {
+            specialty: facetLabel.value,
+            language: facetLanguage.value
+        })
+    }
     if (facet.value?.kind === 'language') {
         return t('hubPage.nearbyLanguageHeading', { language: facetLabel.value })
     }
@@ -234,6 +266,13 @@ const nearbyItems = computed(() => (related.value?.nearbySame ?? []).map(item =>
 const documentTitle = computed(() => facilityDocumentTitle(heading.value))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 const metaDescription = computed(() => {
+    if (facet.value?.kind === 'languageSpecialty') {
+        return t('hubPage.languageSpecialtyMeta', {
+            specialty: facetLabel.value,
+            language: facetLanguage.value,
+            prefecture: displayPrefecture.value
+        })
+    }
     if (facet.value?.kind === 'specialty') {
         return t('hubPage.specialtyMeta', {
             specialty: facetLabel.value,

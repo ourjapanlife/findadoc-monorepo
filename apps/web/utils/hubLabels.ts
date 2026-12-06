@@ -23,7 +23,8 @@ export function specialtyMessageKey(specialty: Specialty): string {
 }
 
 export type HubFacetLabelSource = {
-    kind: 'specialty' | 'language' | 'gender'
+    /** A language × specialty facet (#366) is named by its specialty; the page adds the language. */
+    kind: 'specialty' | 'language' | 'gender' | 'languageSpecialty'
     /** English facet label, as indexed today ("Dentistry", "English", "Female doctors"). */
     label: string
     specialty?: Specialty

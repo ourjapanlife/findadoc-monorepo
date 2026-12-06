@@ -127,8 +127,44 @@ describe('buildFacetIndex', () => {
 
         expect(buildFacetIndex(attached).facets.map(facet => facet.path)).to.deep.equal([
             '/tokyo/dentistry',
+            '/tokyo/english-speaking/dentistry',
             '/tokyo/english-speaking'
         ])
+    })
+
+    describe('language × specialty (#366)', () => {
+        it('needs three professionals who each speak the language and practise the specialty', () => {
+            const { byPrefecture } = buildFacetIndex([
+                facility('f1', 'Tokyo', 'Minato', [
+                    professional('p1', [Specialty.Dentistry], [Locale.EnUs, Locale.JaJp]),
+                    professional('p2', [Specialty.Dentistry], [Locale.EnUs, Locale.JaJp])
+                ]),
+                facility('f2', 'Tokyo', 'Shibuya', [
+                    professional('p3', [Specialty.Dentistry], [Locale.EnUs, Locale.JaJp]),
+                    // English and dentistry, but not the same professional: no match.
+                    professional('p4', [Specialty.Dentistry], [Locale.JaJp]),
+                    professional('p5', [Specialty.Psychiatry], [Locale.EnUs])
+                ])
+            ])
+
+            const combinations = byPrefecture.tokyo?.combinations ?? []
+            expect(combinations.map(facet => facet.path)).to.deep.equal(['/tokyo/english-speaking/dentistry'])
+            expect(combinations[0]?.slug).to.equal('english-speaking/dentistry')
+            expect(combinations[0]?.professionalCount).to.equal(3)
+            expect(combinations[0]?.facilities.map(row => row.healthcareProfessionals.length)).to.deep.equal([2, 1])
+        })
+
+        it('makes no Japanese-language combination', () => {
+            const { facets } = buildFacetIndex([
+                facility('f1', 'Osaka', 'Kita', [
+                    professional('p1', [Specialty.Dentistry], [Locale.JaJp]),
+                    professional('p2', [Specialty.Dentistry], [Locale.JaJp]),
+                    professional('p3', [Specialty.Dentistry], [Locale.JaJp])
+                ])
+            ])
+
+            expect(facets.filter(facet => facet.kind === 'languageSpecialty')).to.deep.equal([])
+        })
     })
 
     describe('doctors by gender (#344)', () => {

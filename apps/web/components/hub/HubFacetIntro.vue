@@ -52,6 +52,13 @@ const leadSentence = computed(() => {
     if (props.facet.kind === 'language') {
         return t('hubPage.introLanguage', { ...shared, language: props.facetLabel })
     }
+    if (props.facet.kind === 'languageSpecialty') {
+        return t('hubPage.introLanguageSpecialty', {
+            ...shared,
+            specialty: props.facetLabel,
+            language: props.facet.locale ? languageName(props.facet.locale, locale.value) : ''
+        })
+    }
     return t('hubPage.introGender', shared)
 })
 

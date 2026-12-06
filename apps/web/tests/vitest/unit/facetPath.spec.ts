@@ -8,6 +8,8 @@ import {
     languageFacetPathFromSlugs,
     languageFacetSlug,
     languageFromFacetSlug,
+    languageSpecialtyFacetPathFromSlugs,
+    parseLanguageSpecialtySegments,
     parsePrefectureSecondSegment,
     specialtyFacetPathFromSlugs,
     specialtyFacetSlug,
@@ -70,5 +72,16 @@ describe('facet slugs', () => {
         expect(languageFacetPathFromSlugs('tokyo', Locale.EnUs)).to.equal('/tokyo/english-speaking')
         expect(specialtyFacetPathFromSlugs('search', Specialty.Dentistry)).to.equal(undefined)
         expect(INDEXABLE_FACET_MIN_RESULTS).to.equal(3)
+    })
+
+    it('nests a specialty under a language, except Japanese (#366)', () => {
+        expect(languageSpecialtyFacetPathFromSlugs('tokyo', Locale.EnUs, Specialty.Dentistry))
+            .to.equal('/tokyo/english-speaking/dentistry')
+        expect(languageSpecialtyFacetPathFromSlugs('tokyo', Locale.JaJp, Specialty.Dentistry)).to.equal(undefined)
+        expect(languageSpecialtyFacetPathFromSlugs('search', Locale.EnUs, Specialty.Dentistry)).to.equal(undefined)
+        expect(parseLanguageSpecialtySegments('english-speaking', 'dentistry'))
+            .to.deep.equal({ locale: Locale.EnUs, specialty: Specialty.Dentistry })
+        expect(parseLanguageSpecialtySegments('dentistry', 'english-speaking')).to.equal(undefined)
+        expect(parseLanguageSpecialtySegments('japanese-speaking', 'dentistry')).to.equal(undefined)
     })
 })

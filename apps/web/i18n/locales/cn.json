@@ -1127,7 +1127,14 @@
     "introInsurance": "尚无诊所告知我们可使用日本公共医疗保险。 | 有1家诊所表示可使用日本公共医疗保险。 | 有{n}家诊所表示可使用日本公共医疗保险。",
     "introFemale": "这里没有登记为女性的医疗人员。 | 这里有1位女性医疗人员。 | 这里有{n}位女性医疗人员。",
     "introWeekend": "这里没有诊所登记周末营业时间。 | 有1家诊所周六或周日营业。 | 有{n}家诊所周六或周日营业。",
-    "introClosing": "下方每家诊所都列出了地址、电话以及医生使用的语言。营业时间和保险政策可能变化，就诊前请向诊所确认。"
+    "introClosing": "下方每家诊所都列出了地址、电话以及医生使用的语言。营业时间和保险政策可能变化，就诊前请向诊所确认。",
+    "languageSpecialtyHeading": "{prefecture}可用{language}就诊的{specialty}",
+    "languageSpecialtyMeta": "查找{prefecture}有医生会说{language}的{specialty}诊所。提供地址、电话、营业时间以及每位医生使用的语言。",
+    "introLanguageSpecialty": "Find a Doc 收录了{prefecture}{clinics}中从事{specialty}且会说{language}的{professionals}医疗人员。",
+    "relatedLanguageSpecialtiesHeading": "可用{language}就诊的其他科室",
+    "nearbyLanguageSpecialtyHeading": "其他都道府县可用{language}就诊的{specialty}",
+    "languageSpecialtiesHeading": "按科室查找会说{language}的医生",
+    "specialtyLanguagesHeading": "按语言查找{specialty}"
   },
   "breadcrumbs": {
     "navLabel": "面包屑导航",

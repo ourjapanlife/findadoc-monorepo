@@ -1137,7 +1137,14 @@
     "introInsurance": "Belum ada klinik yang menyatakan menerima asuransi kesehatan publik Jepang. | 1 klinik menyatakan menerima asuransi kesehatan publik Jepang. | {n} klinik menyatakan menerima asuransi kesehatan publik Jepang.",
     "introFemale": "Tidak ada tenaga kesehatan yang tercatat sebagai perempuan. | 1 tenaga kesehatan di daftar ini adalah perempuan. | {n} tenaga kesehatan di daftar ini adalah perempuan.",
     "introWeekend": "Belum ada klinik yang mencantumkan jam buka akhir pekan. | 1 klinik buka pada hari Sabtu atau Minggu. | {n} klinik buka pada hari Sabtu atau Minggu.",
-    "introClosing": "Setiap klinik di bawah menampilkan alamat, telepon, dan bahasa dokternya. Jam buka dan asuransi bisa berubah, jadi tanyakan ke klinik sebelum datang."
+    "introClosing": "Setiap klinik di bawah menampilkan alamat, telepon, dan bahasa dokternya. Jam buka dan asuransi bisa berubah, jadi tanyakan ke klinik sebelum datang.",
+    "languageSpecialtyHeading": "{specialty} di {prefecture} dengan dokter berbahasa {language}",
+    "languageSpecialtyMeta": "Temukan klinik {specialty} di {prefecture}, Jepang, dengan dokter yang berbahasa {language}. Alamat, telepon, jam buka, dan bahasa setiap dokter.",
+    "introLanguageSpecialty": "Find a Doc mencantumkan {professionals} bidang {specialty} yang berbahasa {language}, di {clinics} di {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Spesialisasi lain dengan dokter berbahasa {language}",
+    "nearbyLanguageSpecialtyHeading": "{specialty} berbahasa {language} di prefektur lain",
+    "languageSpecialtiesHeading": "Dokter berbahasa {language} menurut spesialisasi",
+    "specialtyLanguagesHeading": "{specialty} menurut bahasa"
   },
   "toast": {
     "successTitle": "Selesai",

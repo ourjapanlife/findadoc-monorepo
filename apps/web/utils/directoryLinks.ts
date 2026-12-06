@@ -43,6 +43,8 @@ export type FacetIndexByPrefecture = Record<string, {
     languages: readonly FacetLinkEntry[]
     /** Doctors by gender (#344). Older catalogs may not carry it. */
     genders?: readonly FacetLinkEntry[]
+    /** Language × specialty (#366). Older catalogs may not carry it. */
+    combinations?: readonly FacetLinkEntry[]
 }>
 
 function facetsOfKind(
@@ -51,6 +53,7 @@ function facetsOfKind(
 ): readonly FacetLinkEntry[] {
     if (kind === 'specialty') return entry?.specialties ?? []
     if (kind === 'language') return entry?.languages ?? []
+    if (kind === 'languageSpecialty') return entry?.combinations ?? []
     return entry?.genders ?? []
 }
 
@@ -61,6 +64,9 @@ function isSameFacet(
 ): boolean {
     if (current.kind === 'specialty') return facet.specialty === current.specialty
     if (current.kind === 'language') return facet.locale === current.locale
+    if (current.kind === 'languageSpecialty') {
+        return facet.locale === current.locale && facet.specialty === current.specialty
+    }
     return facet.gender === current.gender
 }
 
@@ -127,18 +133,25 @@ export function cityHubCrumbs(input: {
     return crumbs
 }
 
+/** Home › prefecture › facet. A combined facet adds its language page in between (#366). */
 export function facetCrumbs(input: {
     homeLabel: string
     prefectureLabel: string
     prefecturePath?: string
+    parentFacetLabel?: string
+    parentFacetPath?: string
     facetLabel: string
 }): BreadcrumbItem[] {
-    return cityHubCrumbs({
+    const crumbs = cityHubCrumbs({
         homeLabel: input.homeLabel,
         prefectureLabel: input.prefectureLabel,
         prefecturePath: input.prefecturePath,
         cityLabel: input.facetLabel
     })
+    if (input.parentFacetLabel && input.parentFacetPath) {
+        crumbs.splice(crumbs.length - 1, 0, { label: input.parentFacetLabel, to: input.parentFacetPath })
+    }
+    return crumbs
 }
 
 export function professionalCrumbs(input: {
@@ -188,8 +201,10 @@ export function relatedFacetLinks(
 ): { samePlace: RelatedFacetLink[], nearbySame: RelatedFacetLink[] } {
     const sameKindHere = facetsOfKind(byPrefecture[current.prefectureSlug], current.kind)
 
+    // A combined facet's siblings share its language: other specialties in English (#366).
     const samePlace = sameKindHere
         .filter(facet => facet.path !== current.path)
+        .filter(facet => current.kind !== 'languageSpecialty' || facet.locale === current.locale)
         .slice()
         .sort((left, right) => compareLabel(left.label, right.label))
         .slice(0, limit)

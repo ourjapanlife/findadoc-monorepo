@@ -1127,7 +1127,14 @@
     "introInsurance": "Noch keine Klinik hat angegeben, die japanische gesetzliche Krankenversicherung anzunehmen. | 1 Klinik gibt an, die japanische gesetzliche Krankenversicherung anzunehmen. | {n} Kliniken geben an, die japanische gesetzliche Krankenversicherung anzunehmen.",
     "introFemale": "Keine Fachkraft ist hier als Frau eingetragen. | 1 Fachkraft auf dieser Liste ist eine Frau. | {n} Fachkräfte auf dieser Liste sind Frauen.",
     "introWeekend": "Keine Klinik gibt Wochenendzeiten an. | 1 Klinik hat am Samstag oder Sonntag geöffnet. | {n} Kliniken haben am Samstag oder Sonntag geöffnet.",
-    "introClosing": "Jede Klinik unten zeigt Adresse, Telefon und die Sprachen ihrer Ärzte. Öffnungszeiten und Versicherung können sich ändern, frag also vor dem Besuch bei der Klinik nach."
+    "introClosing": "Jede Klinik unten zeigt Adresse, Telefon und die Sprachen ihrer Ärzte. Öffnungszeiten und Versicherung können sich ändern, frag also vor dem Besuch bei der Klinik nach.",
+    "languageSpecialtyHeading": "{specialty} in {prefecture} mit Ärzten, die {language} sprechen",
+    "languageSpecialtyMeta": "Finde Kliniken für {specialty} in {prefecture}, Japan, in denen ein Arzt {language} spricht. Adresse, Telefon, Öffnungszeiten und die Sprachen jedes Arztes.",
+    "introLanguageSpecialty": "Find a Doc listet {professionals} für {specialty}, die {language} sprechen, in {clinics} in {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Weitere Fachgebiete mit Ärzten, die {language} sprechen",
+    "nearbyLanguageSpecialtyHeading": "{specialty} auf {language} in anderen Präfekturen",
+    "languageSpecialtiesHeading": "Ärzte, die {language} sprechen, nach Fachgebiet",
+    "specialtyLanguagesHeading": "{specialty} nach Sprache"
   },
   "breadcrumbs": {
     "navLabel": "Brotkrumen",

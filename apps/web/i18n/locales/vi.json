@@ -1127,7 +1127,14 @@
     "introInsurance": "Chưa có phòng khám nào cho biết nhận bảo hiểm y tế công của Nhật Bản. | 1 phòng khám cho biết nhận bảo hiểm y tế công của Nhật Bản. | {n} phòng khám cho biết nhận bảo hiểm y tế công của Nhật Bản.",
     "introFemale": "Không có nhân viên y tế nào được ghi nhận là nữ. | Có 1 nhân viên y tế là nữ. | Có {n} nhân viên y tế là nữ.",
     "introWeekend": "Chưa có phòng khám nào ghi giờ làm việc cuối tuần. | 1 phòng khám mở cửa vào thứ Bảy hoặc Chủ nhật. | {n} phòng khám mở cửa vào thứ Bảy hoặc Chủ nhật.",
-    "introClosing": "Mỗi phòng khám bên dưới có địa chỉ, điện thoại và ngôn ngữ bác sĩ sử dụng. Giờ làm việc và bảo hiểm có thể thay đổi, hãy hỏi phòng khám trước khi đến."
+    "introClosing": "Mỗi phòng khám bên dưới có địa chỉ, điện thoại và ngôn ngữ bác sĩ sử dụng. Giờ làm việc và bảo hiểm có thể thay đổi, hãy hỏi phòng khám trước khi đến.",
+    "languageSpecialtyHeading": "{specialty} tại {prefecture} có bác sĩ nói {language}",
+    "languageSpecialtyMeta": "Tìm phòng khám {specialty} tại {prefecture}, Nhật Bản, có bác sĩ nói {language}. Địa chỉ, điện thoại, giờ mở cửa và ngôn ngữ của từng bác sĩ.",
+    "introLanguageSpecialty": "Find a Doc có {professionals} làm {specialty} và nói {language}, tại {clinics} ở {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Chuyên khoa khác có bác sĩ nói {language}",
+    "nearbyLanguageSpecialtyHeading": "{specialty} có bác sĩ nói {language} ở tỉnh khác",
+    "languageSpecialtiesHeading": "Bác sĩ nói {language} theo chuyên khoa",
+    "specialtyLanguagesHeading": "{specialty} theo ngôn ngữ"
   },
   "breadcrumbs": {
     "navLabel": "Đường dẫn",

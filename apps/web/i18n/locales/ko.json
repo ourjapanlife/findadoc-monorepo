@@ -1131,7 +1131,14 @@
     "introInsurance": "일본 공적 의료보험을 받는다고 알려준 병원은 아직 없습니다. | 1곳의 병원이 일본 공적 의료보험을 받는다고 밝혔습니다. | {n}곳의 병원이 일본 공적 의료보험을 받는다고 밝혔습니다.",
     "introFemale": "여성으로 등록된 의료인은 없습니다. | 여성 의료인은 1명입니다. | 여성 의료인은 {n}명입니다.",
     "introWeekend": "주말 진료 시간을 등록한 병원은 없습니다. | 토요일 또는 일요일에 진료하는 병원은 1곳입니다. | 토요일 또는 일요일에 진료하는 병원은 {n}곳입니다.",
-    "introClosing": "아래 각 병원의 주소, 전화번호, 의사가 구사하는 언어를 확인하세요. 진료 시간과 보험 적용은 바뀔 수 있으니 방문 전에 병원에 확인하세요."
+    "introClosing": "아래 각 병원의 주소, 전화번호, 의사가 구사하는 언어를 확인하세요. 진료 시간과 보험 적용은 바뀔 수 있으니 방문 전에 병원에 확인하세요.",
+    "languageSpecialtyHeading": "{prefecture}의 {language} 진료 가능 {specialty}",
+    "languageSpecialtyMeta": "{prefecture}에서 {language}를 구사하는 의사가 있는 {specialty} 병원을 찾아보세요. 주소, 전화번호, 진료 시간과 의사별 사용 언어를 안내합니다.",
+    "introLanguageSpecialty": "Find a Doc에는 {prefecture}의 {clinics}에서 {specialty} 진료를 하며 {language}를 구사하는 {professionals}이 등록되어 있습니다.",
+    "relatedLanguageSpecialtiesHeading": "{language} 진료 가능한 다른 진료과",
+    "nearbyLanguageSpecialtyHeading": "다른 도도부현의 {language} 진료 가능 {specialty}",
+    "languageSpecialtiesHeading": "진료과별 {language} 진료 의사",
+    "specialtyLanguagesHeading": "언어별 {specialty}"
   },
   "modForm": {
     "edit": "편집",

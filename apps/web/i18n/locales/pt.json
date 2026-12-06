@@ -1127,7 +1127,14 @@
     "introInsurance": "Nenhuma clínica nos informou que aceita o seguro de saúde público japonês. | 1 clínica informa que aceita o seguro de saúde público japonês. | {n} clínicas informam que aceitam o seguro de saúde público japonês.",
     "introFemale": "Nenhum profissional desta lista está registrado como mulher. | 1 profissional desta lista é mulher. | {n} profissionais desta lista são mulheres.",
     "introWeekend": "Nenhuma clínica informa horário no fim de semana. | 1 clínica abre aos sábados ou domingos. | {n} clínicas abrem aos sábados ou domingos.",
-    "introClosing": "Cada clínica abaixo mostra endereço, telefone e os idiomas dos médicos. Horários e seguro podem mudar, então confirme com a clínica antes de ir."
+    "introClosing": "Cada clínica abaixo mostra endereço, telefone e os idiomas dos médicos. Horários e seguro podem mudar, então confirme com a clínica antes de ir.",
+    "languageSpecialtyHeading": "{specialty} em {prefecture} com médicos que falam {language}",
+    "languageSpecialtyMeta": "Encontre clínicas de {specialty} em {prefecture}, Japão, onde um médico fala {language}. Endereço, telefone, horário e os idiomas de cada médico.",
+    "introLanguageSpecialty": "O Find a Doc lista {professionals} de {specialty} que falam {language}, em {clinics} em {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Outras especialidades com médicos que falam {language}",
+    "nearbyLanguageSpecialtyHeading": "{specialty} em {language} em outras prefeituras",
+    "languageSpecialtiesHeading": "Médicos que falam {language} por especialidade",
+    "specialtyLanguagesHeading": "{specialty} por idioma"
   },
   "breadcrumbs": {
     "navLabel": "Trilha",

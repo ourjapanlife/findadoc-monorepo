@@ -1133,7 +1133,14 @@
     "introInsurance": "日本の公的医療保険が使えると回答したクリニックはまだありません。 | 日本の公的医療保険が使えると回答したクリニックは1件です。 | 日本の公的医療保険が使えると回答したクリニックは{n}件です。",
     "introFemale": "女性として登録された医療従事者はいません。 | 女性の医療従事者は1人です。 | 女性の医療従事者は{n}人です。",
     "introWeekend": "週末の診療時間を掲載しているクリニックはありません。 | 土曜または日曜に診療するクリニックは1件です。 | 土曜または日曜に診療するクリニックは{n}件です。",
-    "introClosing": "各クリニックの住所、電話番号、医師が話す言語を下に掲載しています。診療時間や保険の扱いは変わることがあるため、受診前にクリニックへご確認ください。"
+    "introClosing": "各クリニックの住所、電話番号、医師が話す言語を下に掲載しています。診療時間や保険の扱いは変わることがあるため、受診前にクリニックへご確認ください。",
+    "languageSpecialtyHeading": "{prefecture}の{language}対応の{specialty}",
+    "languageSpecialtyMeta": "{prefecture}で{language}を話す医師がいる{specialty}のクリニックを探せます。住所、電話番号、診療時間、医師ごとの対応言語を掲載しています。",
+    "introLanguageSpecialty": "{prefecture}で{specialty}を担当し、{language}を話す医療従事者{professionals}、クリニック{clinics}を掲載しています。",
+    "relatedLanguageSpecialtiesHeading": "{language}対応のほかの診療科",
+    "nearbyLanguageSpecialtyHeading": "ほかの都道府県の{language}対応の{specialty}",
+    "languageSpecialtiesHeading": "{language}対応の診療科",
+    "specialtyLanguagesHeading": "言語別の{specialty}"
   },
   "breadcrumbs": {
     "navLabel": "パンくず",

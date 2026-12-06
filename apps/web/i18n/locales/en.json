@@ -1137,7 +1137,14 @@
     "introInsurance": "No clinic here has told us it takes Japanese public health insurance. | 1 clinic here says it takes Japanese public health insurance. | {n} clinics here say they take Japanese public health insurance.",
     "introFemale": "No professional listed here is recorded as a woman. | 1 professional listed here is a woman. | {n} professionals listed here are women.",
     "introWeekend": "No clinic here lists weekend hours. | 1 clinic here opens on Saturday or Sunday. | {n} clinics here open on Saturday or Sunday.",
-    "introClosing": "Each clinic below shows its address, phone and the languages its doctors speak. Hours and insurance can change, so check with the clinic before you go."
+    "introClosing": "Each clinic below shows its address, phone and the languages its doctors speak. Hours and insurance can change, so check with the clinic before you go.",
+    "languageSpecialtyHeading": "{specialty} in {prefecture} with {language}-Speaking Doctors",
+    "languageSpecialtyMeta": "Find {specialty} clinics in {prefecture}, Japan, where a doctor speaks {language}. Address, phone, opening hours and the languages each doctor speaks.",
+    "introLanguageSpecialty": "Find a Doc lists {professionals} who practise {specialty} and speak {language}, at {clinics} in {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Other specialties with {language}-speaking doctors",
+    "nearbyLanguageSpecialtyHeading": "{specialty} with {language}-speaking doctors in other prefectures",
+    "languageSpecialtiesHeading": "{language}-speaking doctors by specialty",
+    "specialtyLanguagesHeading": "{specialty} by language"
   },
   "toast": {
     "successTitle": "Done",

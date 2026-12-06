@@ -1127,7 +1127,14 @@
     "introInsurance": "Wala pang klinikang nagsabing tumatanggap sila ng pampublikong health insurance ng Japan. | 1 klinika ang nagsasabing tumatanggap ito ng pampublikong health insurance ng Japan. | {n} klinika ang nagsasabing tumatanggap sila ng pampublikong health insurance ng Japan.",
     "introFemale": "Walang propesyonal dito na nakatalang babae. | 1 propesyonal dito ang babae. | {n} propesyonal dito ang babae.",
     "introWeekend": "Walang klinikang naglista ng oras tuwing weekend. | 1 klinika ang bukas tuwing Sabado o Linggo. | {n} klinika ang bukas tuwing Sabado o Linggo.",
-    "introClosing": "Makikita sa bawat klinika sa ibaba ang adres, telepono, at mga wika ng mga doktor nito. Maaaring magbago ang oras at insurance, kaya magtanong muna sa klinika bago pumunta."
+    "introClosing": "Makikita sa bawat klinika sa ibaba ang adres, telepono, at mga wika ng mga doktor nito. Maaaring magbago ang oras at insurance, kaya magtanong muna sa klinika bago pumunta.",
+    "languageSpecialtyHeading": "{specialty} sa {prefecture} na may doktor na nagsasalita ng {language}",
+    "languageSpecialtyMeta": "Maghanap ng klinika ng {specialty} sa {prefecture}, Japan, na may doktor na nagsasalita ng {language}. Address, telepono, oras ng bukas at mga wika ng bawat doktor.",
+    "introLanguageSpecialty": "Nakalista sa Find a Doc ang {professionals} sa {specialty} na nagsasalita ng {language}, sa {clinics} sa {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Iba pang espesyalidad na may doktor na nagsasalita ng {language}",
+    "nearbyLanguageSpecialtyHeading": "{specialty} sa {language} sa ibang prepektura",
+    "languageSpecialtiesHeading": "Mga doktor na nagsasalita ng {language} ayon sa espesyalidad",
+    "specialtyLanguagesHeading": "{specialty} ayon sa wika"
   },
   "breadcrumbs": {
     "navLabel": "Landas ng pahina",

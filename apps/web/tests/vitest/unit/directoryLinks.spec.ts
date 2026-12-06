@@ -117,6 +117,19 @@ describe('directory breadcrumb trails', () => {
             { label: 'Tokyo', to: '/tokyo' },
             { label: 'Dentistry' }
         ])
+        expect(facetCrumbs({
+            homeLabel: 'Home',
+            prefectureLabel: 'Tokyo',
+            prefecturePath: '/tokyo',
+            parentFacetLabel: 'English-speaking',
+            parentFacetPath: '/tokyo/english-speaking',
+            facetLabel: 'Dentistry'
+        })).to.deep.equal([
+            { label: 'Home', to: '/' },
+            { label: 'Tokyo', to: '/tokyo' },
+            { label: 'English-speaking', to: '/tokyo/english-speaking' },
+            { label: 'Dentistry' }
+        ])
         expect(professionalCrumbs({
             homeLabel: 'Home',
             prefectureLabel: 'Tokyo',
@@ -225,6 +238,22 @@ describe('relatedFacetLinks', () => {
                 .sort()
         )
         expect(related.nearbySame.map(link => link.path)).to.include('/osaka/english-speaking')
+    })
+
+    it('links the same language with another specialty here and the same pair elsewhere (#366)', () => {
+        const { byPrefecture: combos } = buildFacetIndex([
+            facility('t1', 'Tokyo', 'Minato', [
+                ...threeOf('ten', [Specialty.Dentistry], [Locale.EnUs]),
+                ...threeOf('tps', [Specialty.Psychiatry], [Locale.EnUs]),
+                ...threeOf('tzh', [Specialty.Psychiatry], [Locale.ZhCn])
+            ]),
+            facility('o1', 'Osaka', 'Kita', threeOf('oen', [Specialty.Dentistry], [Locale.EnUs]))
+        ])
+        const current = combos.tokyo!.combinations.find(facet => facet.path === '/tokyo/english-speaking/dentistry')!
+        const related = relatedFacetLinks(current, combos)
+
+        expect(related.samePlace.map(link => link.path)).to.deep.equal(['/tokyo/english-speaking/psychiatry'])
+        expect(related.nearbySame.map(link => link.path)).to.deep.equal(['/osaka/english-speaking/dentistry'])
     })
 
     it('links the other gender here and the same gender elsewhere (#344)', () => {
