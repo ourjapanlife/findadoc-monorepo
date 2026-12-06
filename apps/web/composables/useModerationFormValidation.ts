@@ -100,7 +100,7 @@ function createModerationFormContext(): ModerationFormContext {
         }
         // A disabled control (a city list still loading) cannot take focus, so the next field does.
         const focusable = invalid.find(field => !isDisabled(document.getElementById(field.id)))
-        focusModerationField((focusable ?? invalid[0])?.id ?? '')
+        focusModerationField(focusable?.id ?? MODERATION_FORM_SUMMARY_ID)
         return true
     }
 
@@ -121,9 +121,13 @@ function createModerationFormContext(): ModerationFormContext {
     }
 }
 
-/** Opens a collapsed section if needed and moves focus to one field. */
+/** The error summary's id. Focus goes there when the field to fix cannot take focus yet. */
+export const MODERATION_FORM_SUMMARY_ID = 'mod-form-error-summary-box'
+
+/** Opens a collapsed section if needed and moves focus to one field, or to the summary if it is disabled. */
 export function focusModerationField(id: string) {
-    const element = document.getElementById(id)
+    const target = document.getElementById(id)
+    const element = isDisabled(target) ? document.getElementById(MODERATION_FORM_SUMMARY_ID) : target
     if (!element) {
         return
     }
