@@ -66,6 +66,11 @@ export enum ErrorCode {
     /** A hidden facility is not archived. The moderator unhides it first. */
     FACILITY_HIDDEN = 'FACILITY_HIDDEN',
     INTERPRETER_HAS_BOOKINGS = 'INTERPRETER_HAS_BOOKINGS',
+    /**
+     * A professional needs exactly one primary clinical license among their degrees. Two or more
+     * clinical licenses need the moderator to pick one; no clinical license needs one added.
+     */
+    PRIMARY_LICENSE_REQUIRED = 'PRIMARY_LICENSE_REQUIRED',
     /** A facility that is not online needs a Google place id (#228). */
     PLACE_ID_REQUIRED = 'PLACE_ID_REQUIRED',
     /** A PayPay QR that is not a PNG, JPEG, or WebP up to 1 MB, or not this clinic's upload (online consult v2 §3.3). */

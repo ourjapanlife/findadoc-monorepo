@@ -171,18 +171,18 @@ import { isArchived, isHidden } from '~/utils/archive'
 import { useRouter } from 'vue-router'
 import { useI18n } from '#imports'
 import { useFacilitiesStore, getChangedFacilityFieldsForUpdate } from '~/stores/facilitiesStore'
-import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
+import { healthcareProfessionalHasChanges, useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useModerationScreenStore, ModerationScreen } from '~/stores/moderationScreenStore'
 import { useModalStore } from '~/stores/modalStore'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
 import { guardWithErrorToast } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey } from '~/utils/formErrorMessage'
 import { handleModerationResponseErrors, toastUnexpectedModerationError } from '~/composables/useModerationResponseHandling'
-import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
+import { Locale, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
 import { ErrorCode } from '~/typedefs/serverResponse'
 import { arraysAreEqual } from '~/utils/arrayUtils'
 import { hasBothProfessionalNames } from '~/utils/professionalNames'
-import { formatHealthcareProfessionalName } from '~/utils/nameUtils'
+import { bilingualName, formatHealthcareProfessionalName } from '~/utils/nameUtils'
 import { toGqlLocale } from '~/utils/activeLocale'
 import { hasServerErrors, leaveToModerationDashboard, getModerationDashboardViewForScreen } from '~/utils/moderationUtils'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
@@ -292,40 +292,10 @@ const hasFacilityFormChanges = (): boolean => {
 const hasHealthcareProfessionalFormChanges = () => {
     if (!originalHealthcareProfessionalData.value) return false // No match found, no changes to compare.
 
-    const originalHealthcareProfessional = originalHealthcareProfessionalData.value
-
-    const healthcareProfessionalSections = healthcareProfessionalsStore.healthcareProfessionalSectionFields
-
-    // Compare each field in the `healthcareProfessionalSectionFields` object with the original data.
-    const areThereUnsavedHealthcareProfessionalChanges
-        = !arraysAreEqual(
-            healthcareProfessionalSections.names,
-            originalHealthcareProfessional.names
-        )
-        || healthcareProfessionalSections.additionalInfoForPatients !== originalHealthcareProfessional.additionalInfoForPatients
-        || healthcareProfessionalSections.createdDate
-        !== originalHealthcareProfessional.createdDate
-        || !arraysAreEqual(
-            healthcareProfessionalSections.degrees,
-            originalHealthcareProfessional.degrees
-        )
-        || healthcareProfessionalSections.id
-        !== originalHealthcareProfessional.id
-        || !arraysAreEqual(
-            healthcareProfessionalSections.specialties,
-            originalHealthcareProfessional.specialties
-        )
-        || !arraysAreEqual(
-            healthcareProfessionalSections.spokenLanguages,
-            originalHealthcareProfessional.spokenLanguages
-        )
-        || !arraysAreEqual(
-            healthcareProfessionalSections.facilityIds,
-            originalHealthcareProfessional.facilityIds
-        )
-        || healthcareProfessionalSections.updatedDate
-        !== originalHealthcareProfessional.updatedDate
-    return areThereUnsavedHealthcareProfessionalChanges
+    return healthcareProfessionalHasChanges(
+        originalHealthcareProfessionalData.value,
+        healthcareProfessionalsStore.healthcareProfessionalSectionFields
+    )
 }
 
 const hasPendingFormChanges = () => {
@@ -463,11 +433,14 @@ const archiveDialogTitle = computed(() => (moderationScreenStore.editFacilityScr
 const archiveDialogMessage = computed(() => (moderationScreenStore.editFacilityScreenIsActive()
     ? t('modEditFacilityOrHPTopbar.archiveExplanationFacility', {
         id: selectedId.value,
-        facility: facilitiesStore.selectedFacilityData?.nameEn ?? ''
+        facility: bilingualName(facilitiesStore.selectedFacilityData?.nameEn, facilitiesStore.selectedFacilityData?.nameJa)
     })
     : t('modEditFacilityOrHPTopbar.archiveExplanationHealthcareProfessional', {
         id: selectedId.value,
-        healthcareProfessional: professionalName.value
+        healthcareProfessional: bilingualName(
+            formatHealthcareProfessionalName(healthcareProfessionalsStore.selectedHealthcareProfessionalData?.names, Locale.EnUs),
+            formatHealthcareProfessionalName(healthcareProfessionalsStore.selectedHealthcareProfessionalData?.names, Locale.JaJp)
+        )
     })))
 
 /** Archives the open record with the reason from the dialog. The record stays, hidden from the public. */

@@ -28,3 +28,10 @@ export const formatHealthcareProfessionalName = (
         ? `${name.lastName} ${name.firstName}`.trim()
         : `${name.firstName} ${name.lastName}`.trim()
 }
+
+/**
+ * Both names a record holds, so a moderator confirming an action can tell two similar records
+ * apart: "Fake Clinic / フェイククリニック". A missing or repeated name is left out.
+ */
+export const bilingualName = (romaji: string | null | undefined, japanese: string | null | undefined): string =>
+    [...new Set([romaji?.trim() ?? '', japanese?.trim() ?? ''])].filter(Boolean).join(' / ')

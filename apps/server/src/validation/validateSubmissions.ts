@@ -1,6 +1,7 @@
 import * as gqlTypes from '@findadoc/graphql'
 import { validateGoogleMapsUrlInput } from '@findadoc/utils'
 import { ErrorCode, Result } from '../result.js'
+import { licenseColumnsForDegrees } from '../licenses/professionalLicense.js'
 import { hasScriptTags, isInvalidName } from '../../utils/stringUtils.js'
 import { UUID_REGEX, validateContactInput, validateGooglePlaceId, validatePaymentOptions } from './validateFacility.js'
 import {
@@ -686,6 +687,16 @@ export function validateApprovalProfessionalFields(input: {
         })
 
         const namesValidation: Result<unknown> = { data: undefined, hasErrors: false, errors: [] }
+        const degrees = (professional.degrees ?? []).filter((degree): degree is string => typeof degree === 'string')
+        if (degrees.length > 0 && licenseColumnsForDegrees(degrees).primaryLicense === null) {
+            validationResults.hasErrors = true
+            validationResults.errors?.push({
+                field: `healthcareProfessionals[${index}].degrees`,
+                errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED,
+                httpStatus: 400
+            })
+        }
+
         validateNames(professional.names ? [...professional.names] : null, namesValidation)
         if (namesValidation.hasErrors) {
             validationResults.hasErrors = true

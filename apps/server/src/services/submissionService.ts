@@ -77,7 +77,6 @@ const SUBMISSION_EQ_QUERY_FILTERS = [
     { flag: 'updatedDate' as const, column: 'updated_date' }
 ] as const
 
-/** Scalar fields copied directly onto a submission update patch. */
 /**
  * Resolves at most one DB status from GraphQL boolean status flags.
  * Single-pass: O(n) with no intermediate arrays.
@@ -747,6 +746,12 @@ export const updateSubmission = async (
                 throw new Error('NOT_FOUND')
             }
 
+            // An approved submission is the record of what approval published, so it is read-only.
+            // A later change is made on the facility or professional it created.
+            if (currentSubmission.status === SUBMISSION_STATUS.APPROVED) {
+                refuseUpdate('status', ErrorCode.SUBMISSION_ALREADY_APPROVED, 409)
+            }
+
             // Map boolean flags to status via SUBMISSION_STATUS_FILTERS
             const patch = {
                 ...buildSubmissionUpdatePatch(currentSubmission, fields),
@@ -754,8 +759,8 @@ export const updateSubmission = async (
             }
 
             // Compare-and-set on the status and hps_id read above, so two moderators cannot both
-            // decide, and an approve-and-reopen in between (which sets hps_id) refuses a stale save
-            // instead of letting it move the facility away from the professional approval created.
+            // decide, and an approval in between (which sets hps_id) refuses a stale save instead of
+            // letting it change a submission that is now read-only.
             const updatedSubmission = await transaction
                 .updateTable('submissions')
                 .set(patch)
@@ -768,7 +773,16 @@ export const updateSubmission = async (
                 .executeTakeFirst()
 
             if (updatedSubmission === undefined) {
-                refuseUpdate('status', ErrorCode.SUBMISSION_STATUS_CHANGED, 409)
+                // Read again to tell an approval apart from any other change: an approval makes the
+                // submission read-only, and the form leaves for the dashboard on that code (#138).
+                const latest = await transaction
+                    .selectFrom('submissions')
+                    .select('status')
+                    .where('id', '=', submissionId)
+                    .executeTakeFirst()
+                refuseUpdate('status', latest?.status === SUBMISSION_STATUS.APPROVED
+                    ? ErrorCode.SUBMISSION_ALREADY_APPROVED
+                    : ErrorCode.SUBMISSION_STATUS_CHANGED, 409)
             }
 
             // Map to GraphQL for audit log
@@ -878,6 +892,15 @@ async function tryCreateHealthcareProfessionalForSubmissionInTransaction(
     }
 
     const licensed = licenseColumnsForDegrees(hpInput!.degrees)
+    // Checked here as well as in validateApprovalProfessionalFields: that check is skipped when the
+    // submitted facility lists existing professionals, and this professional is still created.
+    if (licensed.primaryLicense === null) {
+        throw new SubmissionApprovalValidationError([{
+            field: 'healthcareProfessionals[0].degrees',
+            errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED,
+            httpStatus: 400
+        }])
+    }
     // Create HP inline in transaction (NO Supabase calls!)
     const insertedHp = await transaction
         .insertInto('hps')

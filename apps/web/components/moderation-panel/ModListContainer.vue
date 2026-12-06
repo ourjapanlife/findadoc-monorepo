@@ -23,8 +23,7 @@
         @toggle-row="toggleRow"
         @toggle-page="togglePage"
         @open="openRow"
-        @approve="runBulk('approve')"
-        @reject="runBulk('reject')"
+        @reject="confirmBulkReject"
     />
 </template>
 
@@ -49,7 +48,8 @@ import {
     otherOpenReportsOnClinic
 } from '~/utils/moderationSubmissionStatus'
 import { CORRECTION_REASON_OPTIONS } from '~/utils/facilityCorrection'
-import { runBulkSubmissionAction } from '~/utils/moderationTable'
+import { isBulkRejectable, runBulkSubmissionAction } from '~/utils/moderationTable'
+import { sentenceKeyForServerCode, translatedFormError } from '~/utils/formErrorMessage'
 import { isArchived, isHidden } from '~/utils/archive'
 
 const { t } = useI18n()
@@ -71,8 +71,8 @@ const facilitiesModerationListViewChosen = computed(() => modSubmissionsStore.se
 const submissionsModerationListViewChosen = computed(() => modSubmissionsStore.selectedModerationListViewChosen
   === SelectedModerationListView.Submissions)
 
-// A correction is checked on its own, from its review screen, never in bulk. A page of
-// corrections only, such as User feedback, has no selection column at all.
+// Bulk selection is for declining spam and test submissions. Only open listings can be ticked,
+// so a page with none of them, such as User feedback or Declined, has no selection column.
 const bulkSelectable = computed(() => submissionsModerationListViewChosen.value
   && bulkSelectableRows(rows.value).length > 0)
 
@@ -149,7 +149,7 @@ const rows = computed((): ModerationTableRow[] => {
         testId: `mod-submission-list-item-${index + 1}`,
         linkColumn: 'name',
         badges: submissionBadges(submission),
-        selectable: !isCorrection(submission),
+        selectable: isBulkRejectable({ ...submission, isCorrection: isCorrection(submission) }),
         cells: {
             name: submissionTitle(submission),
             facility: facilityCell(submission),
@@ -428,27 +428,40 @@ function openRow(row: ModerationTableRow) {
     modSubmissionsStore.selectedSubmissionId = row.id
 }
 
-async function runBulk(action: 'approve' | 'reject') {
+/** Asks first, with the count, because a declined submission leaves the work queue. */
+function confirmBulkReject() {
+    const count = Object.keys(selectedSubmissions.value).length
+    if (count === 0 || bulkPending.value) {
+        return
+    }
+    useNuxtApp().$withConfirmation(async () => {
+        // Awaited so the dialog keeps its spinner until every row is done.
+        await runBulkReject()
+    }, {
+        title: t('moderationTable.rejectSelected'),
+        message: t('moderationTable.rejectConfirm', count),
+        textConfirm: t('moderationTable.rejectSelected'),
+        textCancel: t('common.cancel'),
+        destructive: true
+    })
+}
+
+async function runBulkReject() {
     const targets = Object.entries(selectedSubmissions.value).map(([id, label]) => ({ id, label }))
     if (targets.length === 0 || bulkPending.value) {
         return
     }
     bulkPending.value = true
     try {
-        const results = await runBulkSubmissionAction(targets, id => modSubmissionsStore.updateSubmissionStatus(
-            id,
-            action === 'approve'
-                ? { isApproved: true }
-                : { isRejected: true, isUnderReview: false }
-        ))
+        const results = await runBulkSubmissionAction(targets, id => modSubmissionsStore.rejectSubmissionById(id))
         bulkResultLines.value = results.map(result => ({
             id: result.id,
-            text: t(
-                result.succeeded
-                    ? (action === 'approve' ? 'moderationTable.rowApproved' : 'moderationTable.rowRejected')
-                    : 'moderationTable.rowFailed',
-                { name: result.label }
-            )
+            text: result.succeeded
+                ? t('moderationTable.rowRejected', { name: result.label })
+                : t('moderationTable.rowFailed', {
+                    name: result.label,
+                    reason: translatedFormError(t, sentenceKeyForServerCode(result.errorCode))
+                })
         }))
         selectedSubmissions.value = omitSelected(new Set(
             results.filter(result => result.succeeded).map(result => result.id)

@@ -397,6 +397,8 @@ type Submission {
   On a CORRECTION this is the reported facility.
   """
   facilityId: ID
+  """The healthcare professional approval created from this listing. Null until then."""
+  healthcareProfessionalId: ID
   """LISTING for a new clinic or professional. CORRECTION for a visitor's report from a clinic page."""
   kind: SubmissionKind!
   """The visitor's report. Null unless kind is CORRECTION."""
@@ -2563,7 +2565,7 @@ type Query {
   """
   Languages a search facet may offer. This is the published allowlist, not every Locale value.
   """
-  publishedLanguages: [Locale!]!
+  publishedLanguages: [Locale!]! @deprecated(reason: "Use languages, which returns the same codes with names.")
 
   """
   Every Specialty value with English and Japanese labels and its categories, in display order.
@@ -2575,8 +2577,8 @@ type Query {
   specialtyCategories: [SpecialtyCategoryDefinition!]!
 
   """
-  Spoken-language codes with labels. By default only the search facets (publishedLanguages), in that
-  order. With publishedOnly false, every Locale value, the facets first.
+  Spoken-language codes with labels. By default only the search facets, the published allowlist, in
+  that order. With publishedOnly false, every Locale value, the facets first.
   """
   languages(publishedOnly: Boolean = true): [LanguageDefinition!]!
 
@@ -2651,7 +2653,7 @@ type LanguageDefinition {
   nameJa: String!
   """The language's own name, for example 日本語 or Español."""
   nameNative: String!
-  """True when the code is a search facet (publishedLanguages). Only these are useful as search filters."""
+  """True when the code is a search facet. Only these are useful as search filters."""
   published: Boolean!
 }
 

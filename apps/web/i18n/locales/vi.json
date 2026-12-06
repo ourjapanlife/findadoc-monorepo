@@ -497,10 +497,9 @@
     "selectAdditionalCredentials": "Chứng chỉ khác",
     "placeholderPrimaryLicense": "Chọn giấy phép chính",
     "placeholderAdditionalCredentials": "Tìm chứng chỉ như PhD hoặc MPH",
-    "keepBothLicenses": "Giữ cả hai giấy phép",
     "licenseRecommendationMd": "Giấy phép chính được gợi ý: MD. Người bệnh vẫn thấy các học vị đã lưu cho đến khi bạn chọn.",
     "licenseRecommendationDental": "Gợi ý: một giấy phép nha khoa. Người bệnh vẫn thấy các học vị đã lưu cho đến khi bạn chọn.",
-    "licenseRecommendationConfirm": "Đang lưu nhiều hơn một giấy phép lâm sàng. Hãy chọn giấy phép chính hoặc giữ cả hai.",
+    "licenseRecommendationConfirm": "Đang lưu nhiều hơn một giấy phép lâm sàng. Hãy chọn một giấy phép chính.",
     "storedHiddenDegrees": "Cũng được lưu và vẫn hiện trên trang công khai: {degrees}",
     "listingShowsSavedDegrees": "Trang công khai hiển thị mọi học vị được lưu ở đây.",
     "romajiName": "Tên bằng romaji",
@@ -647,7 +646,11 @@
     "useExistingFacility": "Dùng cơ sở này",
     "linkedRecordsFailed": "Không thể tải cơ sở hoặc chuyên gia được liên kết. Nếu duyệt bây giờ, mục này sẽ được thêm như mới. Hãy thử lại.",
     "retryLinkedRecords": "Thử lại",
-    "linkedFacilityReplacesNew": "Bác sĩ sẽ được thêm vào cơ sở này. Không tạo cơ sở mới và thông tin cơ sở mới sẽ không được lưu."
+    "linkedFacilityReplacesNew": "Bác sĩ sẽ được thêm vào cơ sở này. Không tạo cơ sở mới và thông tin cơ sở mới sẽ không được lưu.",
+    "approvedReadOnly": "Bài gửi này đã được duyệt và không thể chỉnh sửa.",
+    "approvedEditPublished": "Để thay đổi nội dung đã đăng, hãy chỉnh sửa phòng khám hoặc bác sĩ.",
+    "openApprovedFacility": "Chỉnh sửa phòng khám",
+    "openApprovedProfessional": "Chỉnh sửa bác sĩ"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Không thể hoàn tất. Vui lòng thử lại.",
@@ -662,6 +665,7 @@
     "invalidInformation": "Một phần thông tin không hợp lệ. Hãy kiểm tra biểu mẫu và thử lại.",
     "submissionCannotBeApproved": "Không thể phê duyệt hồ sơ này cho đến khi đủ thông tin bắt buộc về cơ sở và nhân viên y tế.",
     "placeIdRequired": "Phòng khám này cần có địa điểm trên Google. Hãy dán liên kết đến trang Google Maps của chính phòng khám, hoặc đánh dấu Cơ sở trực tuyến nếu không có địa chỉ.",
+    "primaryLicenseRequired": "Hãy chọn một giấy phép chính cho chuyên gia y tế này, ví dụ MD hoặc DDS.",
     "submissionAlreadyApproved": "Hồ sơ này đã được phê duyệt.",
     "clinicRequired": "Hãy chọn cơ sở y tế cho nhân viên y tế này.",
     "japaneseInEnglishField": "Một mục tiếng Anh có ký tự tiếng Nhật.",
@@ -799,9 +803,6 @@
     "shikoku": "Shikoku",
     "kyushu": "Kyushu và Okinawa"
   },
-  "noteInputField": {
-    "optional": "(không bắt buộc)"
-  },
   "modInputField": {
     "optional": "Không bắt buộc"
   },
@@ -821,11 +822,10 @@
     "selectRow": "Chọn {name}",
     "selectPage": "Chọn mọi dòng trên trang này",
     "selectedRows": "Đã chọn {count}: {names}",
-    "approveSelected": "Duyệt các mục đã chọn",
     "rejectSelected": "Từ chối các mục đã chọn",
-    "rowApproved": "Đã duyệt {name}",
+    "rejectConfirm": "Chưa chọn mục nào | Từ chối 1 mục đã chọn? Mục này sẽ chuyển sang Đã từ chối và rời hàng đợi công việc. | Từ chối {n} mục đã chọn? Các mục này sẽ chuyển sang Đã từ chối và rời hàng đợi công việc.",
     "rowRejected": "Đã từ chối {name}",
-    "rowFailed": "{name} thất bại",
+    "rowFailed": "Không thể từ chối {name}: {reason}",
     "sortBy": "Sắp xếp theo {column}",
     "dragColumn": "Kéo để đổi chỗ cột {column}",
     "page": "Trang {page}",

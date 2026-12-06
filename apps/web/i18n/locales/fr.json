@@ -397,7 +397,11 @@
     "useExistingFacility": "Utiliser cette clinique",
     "linkedRecordsFailed": "L’établissement ou le professionnel lié n’a pas pu être chargé. L’approuver maintenant le créerait comme nouveau. Réessayez.",
     "retryLinkedRecords": "Réessayer",
-    "linkedFacilityReplacesNew": "Le médecin sera ajouté à cet établissement. Aucun nouvel établissement n'est créé et les informations du nouvel établissement ne sont pas enregistrées."
+    "linkedFacilityReplacesNew": "Le médecin sera ajouté à cet établissement. Aucun nouvel établissement n'est créé et les informations du nouvel établissement ne sont pas enregistrées.",
+    "approvedReadOnly": "Cette soumission a été approuvée et ne peut plus être modifiée.",
+    "approvedEditPublished": "Pour changer ce qui a été publié, modifiez la clinique ou le médecin.",
+    "openApprovedFacility": "Modifier la clinique",
+    "openApprovedProfessional": "Modifier le médecin"
   },
   "login": {
     "checkingauth": "Vérification de l’authentification…",
@@ -704,6 +708,7 @@
     "invalidInformation": "Une partie de ces informations n’est pas valide. Vérifiez le formulaire et réessayez.",
     "submissionCannotBeApproved": "Cette soumission ne peut pas être approuvée tant que les informations obligatoires de l’établissement et du professionnel ne sont pas complètes.",
     "placeIdRequired": "Cette clinique a besoin de son lieu Google. Collez le lien vers la page Google Maps de la clinique, ou cochez « Établissement en ligne » si elle n’a pas d’adresse.",
+    "primaryLicenseRequired": "Choisissez une licence principale pour ce professionnel, par exemple MD ou DDS.",
     "submissionAlreadyApproved": "Cette soumission a déjà été approuvée.",
     "clinicRequired": "Choisissez un établissement pour ce professionnel de santé.",
     "japaneseInEnglishField": "Un champ en anglais contient des caractères japonais.",
@@ -773,10 +778,9 @@
     "selectAdditionalCredentials": "Autres titres",
     "placeholderPrimaryLicense": "Choisir la licence principale",
     "placeholderAdditionalCredentials": "Rechercher un titre comme PhD ou MPH",
-    "keepBothLicenses": "Conserver les deux licences",
     "licenseRecommendationMd": "Licence principale suggérée : MD. Les diplômes enregistrés restent visibles tant que vous n’avez pas choisi.",
     "licenseRecommendationDental": "Suggestion : une seule licence dentaire. Les diplômes enregistrés restent visibles tant que vous n’avez pas choisi.",
-    "licenseRecommendationConfirm": "Plusieurs licences cliniques sont enregistrées. Choisissez la principale, ou conservez les deux.",
+    "licenseRecommendationConfirm": "Plusieurs licences cliniques sont enregistrées. Choisissez la licence principale.",
     "storedHiddenDegrees": "Également enregistrés et encore visibles publiquement : {degrees}",
     "listingShowsSavedDegrees": "La fiche publique affiche tous les diplômes enregistrés ici.",
     "romajiName": "Nom en romaji",
@@ -799,9 +803,6 @@
     "editName": "Modifier ce nom",
     "closeEditName": "Arrêter de modifier ce nom"
   },
-  "noteInputField": {
-    "optional": "(facultatif)"
-  },
   "modInputField": {
     "optional": "Facultatif"
   },
@@ -821,11 +822,10 @@
     "selectRow": "Sélectionner {name}",
     "selectPage": "Sélectionner chaque ligne de cette page",
     "selectedRows": "{count} sélectionnés : {names}",
-    "approveSelected": "Approuver la sélection",
     "rejectSelected": "Rejeter la sélection",
-    "rowApproved": "{name} approuvé",
+    "rejectConfirm": "Aucune soumission sélectionnée | Rejeter la soumission sélectionnée ? Elle passe dans Rejetées et quitte la file de travail. | Rejeter les {n} soumissions sélectionnées ? Elles passent dans Rejetées et quittent la file de travail.",
     "rowRejected": "{name} rejeté",
-    "rowFailed": "{name} a échoué",
+    "rowFailed": "{name} n’a pas été rejeté : {reason}",
     "sortBy": "Trier par {column}",
     "dragColumn": "Glisser pour déplacer {column}",
     "page": "Page n° {page}",

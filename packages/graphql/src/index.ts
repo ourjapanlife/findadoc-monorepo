@@ -1643,7 +1643,7 @@ export type LanguageDefinition = {
   nameJa: Scalars['String']['output'];
   /** The language's own name, for example 日本語 or Español. */
   nameNative: Scalars['String']['output'];
-  /** True when the code is a search facet (publishedLanguages). Only these are useful as search filters. */
+  /** True when the code is a search facet. Only these are useful as search filters. */
   published: Scalars['Boolean']['output'];
 };
 
@@ -2442,8 +2442,8 @@ export type Query = {
   /** Get the total count of healthcare professionals matching the given filters. Useful for pagination. */
   healthcareProfessionalsTotalCount: Scalars['Int']['output'];
   /**
-   * Spoken-language codes with labels. By default only the search facets (publishedLanguages), in that
-   * order. With publishedOnly false, every Locale value, the facets first.
+   * Spoken-language codes with labels. By default only the search facets, the published allowlist, in
+   * that order. With publishedOnly false, every Locale value, the facets first.
    */
   languages: Array<LanguageDefinition>;
   /**
@@ -2462,7 +2462,10 @@ export type Query = {
   patientBooking?: Maybe<PatientBookingView>;
   /** Prefectures this server owns. One row per prefecture in the frozen key list. */
   prefectures: Array<Prefecture>;
-  /** Languages a search facet may offer. This is the published allowlist, not every Locale value. */
+  /**
+   * Languages a search facet may offer. This is the published allowlist, not every Locale value.
+   * @deprecated Use languages, which returns the same codes with names.
+   */
   publishedLanguages: Array<Locale>;
   /** Look up a single reservation by its unique ID. Returns null if not found. */
   reservation?: Maybe<Reservation>;
@@ -3009,6 +3012,8 @@ export type Submission = {
   facilityId?: Maybe<Scalars['ID']['output']>;
   /** Google Maps URL for the facility associated with this submission. */
   googleMapsUrl: Scalars['String']['output'];
+  /** The healthcare professional approval created from this listing. Null until then. */
+  healthcareProfessionalId?: Maybe<Scalars['ID']['output']>;
   /** Name of the healthcare professional being submitted. */
   healthcareProfessionalName: Scalars['String']['output'];
   /** Healthcare professional data included in this submission. */
@@ -4475,6 +4480,7 @@ export type SubmissionResolvers<ContextType = any, ParentType extends ResolversP
   facility?: Resolver<Maybe<ResolversTypes['FacilitySubmission']>, ParentType, ContextType>;
   facilityId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
   googleMapsUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  healthcareProfessionalId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
   healthcareProfessionalName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   healthcareProfessionals?: Resolver<Maybe<Array<ResolversTypes['HealthcareProfessionalSubmission']>>, ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;

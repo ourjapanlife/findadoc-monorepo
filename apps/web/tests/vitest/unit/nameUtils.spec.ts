@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { Locale, type LocalizedName } from '@findadoc/graphql'
-import { formatHealthcareProfessionalName } from '~/utils/nameUtils'
+import { bilingualName, formatHealthcareProfessionalName } from '~/utils/nameUtils'
 
 const romaji: LocalizedName = { firstName: 'Hanako', middleName: 'Rose', lastName: 'Tanaka', locale: Locale.EnUs }
 const japanese: LocalizedName = { firstName: '花子', lastName: '田中', locale: Locale.JaJp }
@@ -23,5 +23,17 @@ describe('formatHealthcareProfessionalName (#282)', () => {
         expect(formatHealthcareProfessionalName([romaji], Locale.JaJp)).toBe('')
         expect(formatHealthcareProfessionalName([japanese], Locale.EnUs)).toBe('')
         expect(formatHealthcareProfessionalName(undefined, Locale.EnUs)).toBe('')
+    })
+})
+
+describe('bilingualName', () => {
+    it('shows both names so a moderator can tell records apart', () => {
+        expect(bilingualName('Fake Clinic', 'フェイククリニック')).toBe('Fake Clinic / フェイククリニック')
+    })
+
+    it('leaves out a missing or repeated name', () => {
+        expect(bilingualName('Fake Clinic', '')).toBe('Fake Clinic')
+        expect(bilingualName(undefined, 'フェイククリニック')).toBe('フェイククリニック')
+        expect(bilingualName('Fake Clinic', 'Fake Clinic')).toBe('Fake Clinic')
     })
 })

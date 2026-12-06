@@ -412,10 +412,9 @@
     "selectAdditionalCredentials": "Outras credenciais",
     "placeholderPrimaryLicense": "Escolha a licença principal",
     "placeholderAdditionalCredentials": "Pesquisar credenciais como PhD ou MPH",
-    "keepBothLicenses": "Manter as duas licenças",
     "licenseRecommendationMd": "Licença principal sugerida: MD. Os títulos salvos continuam visíveis até você escolher.",
     "licenseRecommendationDental": "Sugestão: uma licença odontológica. Os títulos salvos continuam visíveis até você escolher.",
-    "licenseRecommendationConfirm": "Há mais de uma licença clínica salva. Escolha a principal ou mantenha as duas.",
+    "licenseRecommendationConfirm": "Há mais de uma licença clínica salva. Escolha a licença principal.",
     "storedHiddenDegrees": "Também salvos e ainda exibidos publicamente: {degrees}",
     "listingShowsSavedDegrees": "A ficha pública mostra todos os títulos salvos aqui.",
     "romajiName": "Nome em romaji",
@@ -450,7 +449,11 @@
     "useExistingFacility": "Usar esta clínica",
     "linkedRecordsFailed": "Não foi possível carregar a instituição ou o profissional vinculado. Aprovar agora o adicionaria como novo. Tente novamente.",
     "retryLinkedRecords": "Tentar novamente",
-    "linkedFacilityReplacesNew": "O médico será adicionado a este estabelecimento. Nenhum novo estabelecimento é criado e os dados do novo estabelecimento não são salvos."
+    "linkedFacilityReplacesNew": "O médico será adicionado a este estabelecimento. Nenhum novo estabelecimento é criado e os dados do novo estabelecimento não são salvos.",
+    "approvedReadOnly": "Este envio foi aprovado e não pode mais ser editado.",
+    "approvedEditPublished": "Para mudar o que foi publicado, edite a clínica ou o médico.",
+    "openApprovedFacility": "Editar a clínica",
+    "openApprovedProfessional": "Editar o médico"
   },
   "login": {
     "checkingauth": "Verificando a autenticação…",
@@ -662,6 +665,7 @@
     "invalidInformation": "Parte destas informações não é válida. Confira o formulário e tente novamente.",
     "submissionCannotBeApproved": "Este envio não pode ser aprovado até que os dados obrigatórios da clínica e do profissional estejam completos.",
     "placeIdRequired": "Esta clínica precisa do seu local no Google. Cole o link da página da clínica no Google Maps ou marque Estabelecimento online se ela não tiver endereço.",
+    "primaryLicenseRequired": "Escolha uma licença principal para este profissional, como MD ou DDS.",
     "submissionAlreadyApproved": "Este envio já foi aprovado.",
     "clinicRequired": "Escolha uma clínica para este profissional de saúde.",
     "japaneseInEnglishField": "Um campo em inglês contém caracteres japoneses.",
@@ -799,9 +803,6 @@
     "shikoku": "Shikoku",
     "kyushu": "Kyushu e Okinawa"
   },
-  "noteInputField": {
-    "optional": "(opcional)"
-  },
   "modInputField": {
     "optional": "Opcional"
   },
@@ -821,11 +822,10 @@
     "selectRow": "Selecionar {name}",
     "selectPage": "Selecionar cada linha desta página",
     "selectedRows": "{count} selecionados: {names}",
-    "approveSelected": "Aprovar os selecionados",
     "rejectSelected": "Rejeitar os selecionados",
-    "rowApproved": "{name} aprovado",
+    "rejectConfirm": "Nenhum envio selecionado | Rejeitar 1 envio selecionado? Ele vai para Rejeitados e sai da fila de trabalho. | Rejeitar {n} envios selecionados? Eles vão para Rejeitados e saem da fila de trabalho.",
     "rowRejected": "{name} rejeitado",
-    "rowFailed": "{name} falhou",
+    "rowFailed": "{name} não foi rejeitado: {reason}",
     "sortBy": "Ordenar por {column}",
     "dragColumn": "Arrastar para mover {column}",
     "page": "Página {page}",

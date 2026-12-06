@@ -160,12 +160,17 @@ export interface SubmissionsTable {
     healthcare_professional_name: string | null
     spoken_languages: ColumnType<gqlTypes.Locale[] | null, gqlTypes.Locale[] | null, gqlTypes.Locale[] | null>
     notes: string | null
-    /** The facility input a moderator saved (facilityPartialForStorage). Mapped to FacilitySubmission on read. */
-    facility_partial: ColumnType<gqlTypes.CreateFacilityInput | null, gqlTypes.CreateFacilityInput
-        | null, gqlTypes.CreateFacilityInput | null>
-    /** The professional inputs a moderator saved. Mapped to HealthcareProfessionalSubmission on read. */
-    healthcare_professionals_partial: ColumnType<gqlTypes.CreateHealthcareProfessionalInput[] | null,
-        gqlTypes.CreateHealthcareProfessionalInput[] | null, gqlTypes.CreateHealthcareProfessionalInput[] | null>
+    /** The moderator's input shapes. The mapper turns them into the submission shapes on read. */
+    facility_partial: ColumnType<
+        gqlTypes.CreateFacilityInput | null,
+        gqlTypes.CreateFacilityInput | null,
+        gqlTypes.CreateFacilityInput | null
+    >
+    healthcare_professionals_partial: ColumnType<
+        gqlTypes.CreateHealthcareProfessionalInput[] | null,
+        gqlTypes.CreateHealthcareProfessionalInput[] | null,
+        gqlTypes.CreateHealthcareProfessionalInput[] | null
+    >
     firestore_id: string | null
     /** When the daily purge clears notes (#236): 365 days after submit, 180 after a decision. */
     retain_until: ColumnType<string | null, string | null | undefined, string | null>

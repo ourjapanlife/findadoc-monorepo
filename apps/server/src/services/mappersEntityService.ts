@@ -275,6 +275,7 @@ export function submissionFromRow(row: Selectable<SubmissionsTable>): gqlTypes.S
         updatedDate: row.updated_date,
         notes: row.notes ?? undefined,
         facilityId: row.facilities_id,
+        healthcareProfessionalId: row.hps_id,
         kind: isCorrection ? gqlTypes.SubmissionKind.Correction : gqlTypes.SubmissionKind.Listing,
         // The database requires facilities_id on a correction. The check keeps the type honest.
         correction: isCorrection && row.facilities_id !== null

@@ -74,6 +74,15 @@ function healthcareProfessionalUpdatePatch(
 }
 
 /**
+ * Whether the edit form holds a change Update would save. It asks the same patch Update sends,
+ * so no field can change without enabling Update.
+ */
+export function healthcareProfessionalHasChanges(current: HealthcareProfessional, next: HealthcareProfessional): boolean {
+    return Object.keys(healthcareProfessionalUpdatePatch(current, next, [])).length > 0
+      || !arraysAreEqual(next.facilityIds ?? [], current.facilityIds ?? [])
+}
+
+/**
  * Languages a new professional starts with. A doctor practising in Japan speaks Japanese,
  * so the create form preselects it; the moderator can still remove it.
  */
@@ -139,6 +148,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             licenseReview: null,
             nameReview: null,
             names: [],
+            primaryLicense: null,
             specialties: [],
             spokenLanguages: [],
             updatedDate: ''
@@ -216,6 +226,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             healthcareProfessionalSectionFields.degrees = healthcareProfessional.degrees
             healthcareProfessionalSectionFields.additionalCredentials = healthcareProfessional.additionalCredentials ?? []
             healthcareProfessionalSectionFields.licenseReview = healthcareProfessional.licenseReview ?? null
+            healthcareProfessionalSectionFields.primaryLicense = healthcareProfessional.primaryLicense ?? null
             healthcareProfessionalSectionFields.nameReview = healthcareProfessional.nameReview ?? null
             healthcareProfessionalSectionFields.facilityIds = healthcareProfessional.facilityIds
             healthcareProfessionalSectionFields.gender = healthcareProfessional.gender
@@ -234,6 +245,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             healthcareProfessionalSectionFields.degrees = []
             healthcareProfessionalSectionFields.additionalCredentials = []
             healthcareProfessionalSectionFields.licenseReview = null
+            healthcareProfessionalSectionFields.primaryLicense = null
             healthcareProfessionalSectionFields.nameReview = null
             healthcareProfessionalSectionFields.facilityIds = []
             healthcareProfessionalSectionFields.gender = Gender.Unknown

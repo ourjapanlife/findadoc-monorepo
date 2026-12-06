@@ -100,6 +100,60 @@ export function addressInputFromStored(
     }
 }
 
+type JsonRecord = Record<string, unknown>
+
+function jsonRecord(value: unknown): JsonRecord | null {
+    return typeof value === 'object' && value !== null && !Array.isArray(value)
+        ? Object.fromEntries(Object.entries(value))
+        : null
+}
+
+function storedText(record: JsonRecord, key: string): string {
+    const value = record[key]
+    return typeof value === 'string' ? value : ''
+}
+
+function storedAddressInput(address: JsonRecord): gqlTypes.PhysicalAddressInput {
+    return {
+        postalCode: storedText(address, 'postalCode'),
+        prefectureEn: storedText(address, 'prefectureEn'),
+        cityEn: storedText(address, 'cityEn'),
+        addressLine1En: storedText(address, 'addressLine1En'),
+        addressLine2En: storedText(address, 'addressLine2En'),
+        prefectureJa: storedText(address, 'prefectureJa'),
+        cityJa: storedText(address, 'cityJa'),
+        addressLine1Ja: storedText(address, 'addressLine1Ja'),
+        addressLine2Ja: storedText(address, 'addressLine2Ja')
+    }
+}
+
+/**
+ * Reads the `facilities.contact` JSON with a check instead of a cast. A text field that is
+ * missing or not a string reads as ''. A missing address stays undefined and a null address
+ * stays null, as `contactForStorage` expects. Anything that is not an object reads as null.
+ */
+export function storedContactInput(contact: unknown): gqlTypes.ContactInput | null {
+    const record = jsonRecord(contact)
+    if (record === null) {
+        return null
+    }
+    const addressRecord = jsonRecord(record.address)
+    let address: gqlTypes.PhysicalAddressInput | null | undefined
+    if (addressRecord !== null) {
+        address = storedAddressInput(addressRecord)
+    } else if (record.address === null) {
+        address = null
+    }
+
+    return {
+        phone: storedText(record, 'phone'),
+        email: storedText(record, 'email'),
+        website: storedText(record, 'website'),
+        googleMapsUrl: storedText(record, 'googleMapsUrl'),
+        address
+    }
+}
+
 /**
  * Normal facilities store a full address. An online facility keeps phone and
  * stores address as null; Maps URL becomes empty.
@@ -1008,8 +1062,7 @@ function assertPhoneAcceptedOnLockedRow(phone: string | null | undefined, stored
     if (!phone) {
         return
     }
-    const stored = (storedContact as { phone?: unknown } | null)?.phone
-    if (!isAcceptedUpdatePhone(phone, typeof stored === 'string' ? stored : null)) {
+    if (!isAcceptedUpdatePhone(phone, storedContactInput(storedContact)?.phone)) {
         throw new FacilityUpdateRejected(invalidPhone())
     }
 }
@@ -1047,24 +1100,6 @@ export function assertInPersonPinOnLockedRow(
 }
 
 /**
- * Reads the address and Maps URL of facilities.contact. The column is jsonb, so its shape is
- * checked here instead of cast: an address that is not an object reads as missing, and a Maps
- * URL that is not a string reads as ''.
- */
-function storedContactLocation(contact: unknown): { hasAddress: boolean, googleMapsUrl: string } {
-    if (typeof contact !== 'object' || contact === null || Array.isArray(contact)) {
-        return { hasAddress: false, googleMapsUrl: '' }
-    }
-    const record: Record<string, unknown> = Object.fromEntries(Object.entries(contact))
-    const address = record.address
-
-    return {
-        hasAddress: typeof address === 'object' && address !== null,
-        googleMapsUrl: typeof record.googleMapsUrl === 'string' ? record.googleMapsUrl : ''
-    }
-}
-
-/**
  * A facility going offline needs an address, a Maps link, and a usable pin, from this update or
  * the locked row. Throws `FacilityUpdateRejected` with every missing field.
  */
@@ -1072,13 +1107,13 @@ function assertOfflineLocationComplete(
     fields: Partial<gqlTypes.UpdateFacilityInput>,
     row: { contact: unknown, map_latitude: number | null, map_longitude: number | null }
 ): void {
-    const stored = storedContactLocation(row.contact)
-    const hasAddress = fields.contact?.address !== undefined
-        ? fields.contact.address !== null
-        : stored.hasAddress
+    const existingContact = storedContactInput(row.contact)
+    const mergedAddress = fields.contact?.address !== undefined
+        ? fields.contact.address
+        : existingContact?.address
     const mergedMapsUrl = fields.contact?.googleMapsUrl !== undefined
         ? fields.contact.googleMapsUrl
-        : stored.googleMapsUrl
+        : (existingContact?.googleMapsUrl ?? '')
     const mergedLat = fields.mapLatitude !== undefined
         ? fields.mapLatitude
         : row.map_latitude
@@ -1086,7 +1121,7 @@ function assertOfflineLocationComplete(
         ? fields.mapLongitude
         : row.map_longitude
     const offlineLocationErrors: NonNullable<Result<FacilityParent>['errors']> = []
-    if (!hasAddress) {
+    if (!mergedAddress) {
         offlineLocationErrors.push({
             field: 'contact.address',
             errorCode: ErrorCode.REQUIRED,
@@ -1211,7 +1246,7 @@ export async function updateFacilityInTransaction(
     const updatePayload: Record<string, unknown> = {
         ...buildFacilityUpdatePatch(
             fields,
-            originalFacility.contact as gqlTypes.ContactInput
+            storedContactInput(originalFacility.contact) ?? undefined
         ),
         ...publicationPatch
     }

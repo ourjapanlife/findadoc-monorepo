@@ -31,7 +31,7 @@
             <div class="mod-form-grid">
                 <ModProfessionalLicenseFields
                     v-model:degrees="hpStore.healthcareProfessionalSectionFields.degrees"
-                    v-model:license-review="hpStore.healthcareProfessionalSectionFields.licenseReview"
+                    :stored-primary-license="hpStore.healthcareProfessionalSectionFields.primaryLicense"
                 />
                 <ModSpecialtyPicker
                     v-model="hpStore.healthcareProfessionalSectionFields.specialties"

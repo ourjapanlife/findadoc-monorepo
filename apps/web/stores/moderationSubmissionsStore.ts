@@ -24,6 +24,7 @@ import {
     MODERATION_PAGE_SIZES,
     nextListOrder,
     orderByInput,
+    type BulkRowOutcome,
     type ListOrder
 } from '~/utils/moderationTable'
 
@@ -371,20 +372,19 @@ export const useModerationSubmissionsStore = defineStore(
             return getSubmissions()
         }
 
-        async function updateSubmissionStatus(
-            id: string,
-            input: { isApproved?: boolean, isRejected?: boolean, isUnderReview?: boolean }
-        ): Promise<boolean> {
+        /** Declines one submission from the list. A failure carries the server's first error code. */
+        async function rejectSubmissionById(id: string): Promise<BulkRowOutcome> {
             const serverResponse = await graphQLClientRequestWithRetry<Mutation>(
                 gqlClient.request.bind(gqlClient),
                 updateFacilitySubmissionGqlMutation,
-                { id, input },
+                { id, input: { isRejected: true, isUnderReview: false } },
                 { abortAfterMs: 15000 }
             )
             const updatedSubmission = serverResponse.data?.updateSubmission
-            return !hasServerErrors(serverResponse)
-              && updatedSubmission !== undefined
-              && updatedSubmission !== null
+            if (hasServerErrors(serverResponse) || updatedSubmission === undefined || updatedSubmission === null) {
+                return { succeeded: false, errorCode: serverResponse.errors?.[0]?.code }
+            }
+            return { succeeded: true }
         }
 
         return {
@@ -417,7 +417,7 @@ export const useModerationSubmissionsStore = defineStore(
             itemsPerPage,
             listOrder,
             setListOrder,
-            updateSubmissionStatus,
+            rejectSubmissionById,
             setOffset,
             hasNextPage,
             hasPrevPage,
