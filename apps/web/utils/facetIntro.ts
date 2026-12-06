@@ -26,7 +26,11 @@ export type FacetIntroStats = {
     otherLanguages: Locale[]
     insuranceAcceptedCount: number
     insuranceNotAcceptedCount: number
+    /** Clinics with any payment option on record; an empty list is unknown (#20). */
+    paymentKnownCount: number
     creditCardCount: number
+    /** Clinics with any opening hours on record; an empty list is unknown (#294). */
+    hoursKnownCount: number
     weekendCount: number
     /** Undefined on a gender facet, where it would only repeat the page's own filter. */
     femaleCount?: number
@@ -117,10 +121,12 @@ export function facetIntroStats(facet: FacetPage): FacetIntroStats {
             facilities,
             facility => facility.japaneseInsurance === JapaneseInsurance.NotAccepted
         ),
+        paymentKnownCount: countFacilities(facilities, facility => (facility.paymentOptions ?? []).length > 0),
         creditCardCount: countFacilities(
             facilities,
             facility => (facility.paymentOptions ?? []).some(option => option.paymentType === PaymentType.CreditCard)
         ),
+        hoursKnownCount: countFacilities(facilities, facility => (facility.openingHours ?? []).length > 0),
         weekendCount: countFacilities(
             facilities,
             facility => (facility.openingHours ?? []).some(block => WEEKEND_DAYS.has(block.day))

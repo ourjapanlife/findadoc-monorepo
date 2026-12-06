@@ -69,6 +69,8 @@
             :prefecture="displayPrefecture"
         />
 
+        <HubFacetFaq :entries="faqEntries" />
+
         <HubRelatedFacets
             :heading="combinationHeading"
             :items="combinationItems"
@@ -97,7 +99,15 @@ import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#impor
 import { canonicalPathMatches, facilityDocumentTitle, slugifySegment } from '~/utils/clinicPath'
 import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 import { cityHubCrumbs, facetCrumbs } from '~/utils/directoryLinks'
-import { breadcrumbListJsonLd, facilityItemListEntries, itemListJsonLd, jsonLdScript } from '~/utils/structuredData'
+import {
+    breadcrumbListJsonLd,
+    facilityItemListEntries,
+    faqPageJsonLd,
+    itemListJsonLd,
+    jsonLdScript
+} from '~/utils/structuredData'
+import { facetFaqEntries } from '~/utils/facetFaq'
+import { facetIntroStats } from '~/utils/facetIntro'
 import { loadPrefectureLeaf } from '~/utils/hubDirectory'
 import { useDirectoryRelatedLinks } from '~/composables/useDirectoryLinks'
 import { hubFacetLabel, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
@@ -237,6 +247,17 @@ const siblingCityItems = computed(() => (related.value?.siblingCities ?? []).map
     path: item.path,
     label: hubPlaceName(item.label, item.labelJa, locale.value)
 })))
+const faqEntries = computed(() => {
+    if (!facet.value) {
+        return []
+    }
+    const stats = facetIntroStats(facet.value)
+    const names = stats.otherLanguages.map(code => languageName(code, locale.value))
+    const languages = names.length
+        ? new Intl.ListFormat(locale.value, { style: 'long', type: 'conjunction' }).format(names)
+        : ''
+    return facetFaqEntries(stats, t, languages)
+})
 // Chips name what the heading does not: the specialty on a language page, the language on a
 // specialty page, and both on a city page (#367).
 const combinationHeading = computed(() => {
@@ -356,7 +377,8 @@ if (!canonicalPathMatches(route.path, canonicalPath.value)) {
                 : [jsonLdScript('ld-item-list', itemListJsonLd(
                     facilityItemListEntries(city.value?.facilities ?? facet.value?.facilities ?? [], locale.value),
                     locale.value
-                ))])
+                ))]),
+            ...(faqEntries.value.length ? [jsonLdScript('ld-faq', faqPageJsonLd(faqEntries.value))] : [])
         ])
     })
 }

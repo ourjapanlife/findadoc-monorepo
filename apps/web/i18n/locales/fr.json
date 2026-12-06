@@ -1136,7 +1136,16 @@
     "languageSpecialtiesHeading": "Médecins parlant {language} par spécialité",
     "specialtyLanguagesHeading": "{specialty} par langue",
     "combinationsHeading": "Par langue et spécialité",
-    "languageSpecialtyChip": "{specialty} (en {language})"
+    "languageSpecialtyChip": "{specialty} (en {language})",
+    "faqHeading": "Questions sur cette liste",
+    "faqInsuranceQuestion": "Ces cliniques acceptent-elles l’assurance maladie publique japonaise ?",
+    "faqInsuranceAnswer": "Acceptent l’assurance maladie publique japonaise : {accepted}. Paiement intégral uniquement : {selfPay}. Pas encore connu : {unknown}. Vérifiez auprès de la clinique avant d’y aller.",
+    "faqLanguagesQuestion": "Quelles autres langues parlent les médecins de cette liste ?",
+    "faqLanguagesAnswer": "Ils parlent aussi {languages}. Chaque clinique ci-dessous indique les langues de ses médecins.",
+    "faqCardQuestion": "Puis-je payer par carte de crédit ?",
+    "faqCardAnswer": "Acceptent la carte de crédit : {card}. Ne l’acceptent pas : {noCard}. Pas encore connu : {unknown}. Vérifiez auprès de la clinique avant d’y aller.",
+    "faqWeekendQuestion": "Des cliniques sont-elles ouvertes le week-end ?",
+    "faqWeekendAnswer": "Ouvertes le samedi ou le dimanche : {weekend}. Fermées le week-end : {weekday}. Horaires pas encore connus : {unknown}."
   },
   "breadcrumbs": {
     "navLabel": "Fil d’Ariane",

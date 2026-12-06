@@ -444,6 +444,24 @@ export function facilityItemListEntries(
     }))
 }
 
+export type FaqEntry = {
+    question: string
+    answer: string
+}
+
+/** Questions a facet page answers from its own list (#371). Rendered on the page as well. */
+export function faqPageJsonLd(entries: readonly FaqEntry[]): JsonLdNode {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: entries.map(entry => ({
+            '@type': 'Question',
+            name: entry.question,
+            acceptedAnswer: { '@type': 'Answer', text: entry.answer }
+        }))
+    }
+}
+
 export function organizationJsonLd(): JsonLdNode {
     return {
         '@context': 'https://schema.org',

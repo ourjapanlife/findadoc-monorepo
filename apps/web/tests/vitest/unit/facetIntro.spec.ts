@@ -62,7 +62,9 @@ describe('facetIntroStats', () => {
         expect(stats.professionalCount).to.equal(4)
         expect(stats.insuranceAcceptedCount).to.equal(1)
         expect(stats.insuranceNotAcceptedCount).to.equal(1)
+        expect(stats.paymentKnownCount).to.equal(1)
         expect(stats.creditCardCount).to.equal(1)
+        expect(stats.hoursKnownCount).to.equal(2)
         expect(stats.weekendCount).to.equal(1)
     })
 

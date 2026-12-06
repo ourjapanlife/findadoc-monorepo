@@ -1136,7 +1136,16 @@
     "languageSpecialtiesHeading": "Mga doktor na nagsasalita ng {language} ayon sa espesyalidad",
     "specialtyLanguagesHeading": "{specialty} ayon sa wika",
     "combinationsHeading": "Ayon sa wika at espesyalidad",
-    "languageSpecialtyChip": "{specialty} (sa {language})"
+    "languageSpecialtyChip": "{specialty} (sa {language})",
+    "faqHeading": "Mga tanong tungkol sa listahang ito",
+    "faqInsuranceQuestion": "Tumatanggap ba ang mga klinikang ito ng pampublikong health insurance ng Japan?",
+    "faqInsuranceAnswer": "Tumatanggap ng pampublikong health insurance ng Japan: {accepted}. Sariling bayad lamang: {selfPay}. Hindi pa alam: {unknown}. Magtanong muna sa klinika bago pumunta.",
+    "faqLanguagesQuestion": "Ano pang mga wika ang sinasalita ng mga doktor sa listahang ito?",
+    "faqLanguagesAnswer": "Nagsasalita rin sila ng {languages}. Nakalista sa bawat klinika sa ibaba ang mga wika ng mga doktor nito.",
+    "faqCardQuestion": "Puwede bang magbayad gamit ang credit card?",
+    "faqCardAnswer": "Tumatanggap ng credit card: {card}. Hindi tumatanggap: {noCard}. Hindi pa alam: {unknown}. Magtanong muna sa klinika bago pumunta.",
+    "faqWeekendQuestion": "May klinika bang bukas tuwing Sabado o Linggo?",
+    "faqWeekendAnswer": "Bukas tuwing Sabado o Linggo: {weekend}. Sarado tuwing weekend: {weekday}. Hindi pa alam ang oras: {unknown}."
   },
   "breadcrumbs": {
     "navLabel": "Landas ng pahina",

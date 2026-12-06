@@ -1142,7 +1142,16 @@
     "languageSpecialtiesHeading": "{language}対応の診療科",
     "specialtyLanguagesHeading": "言語別の{specialty}",
     "combinationsHeading": "言語・診療科から探す",
-    "languageSpecialtyChip": "{specialty}（{language}対応）"
+    "languageSpecialtyChip": "{specialty}（{language}対応）",
+    "faqHeading": "この一覧についてのよくある質問",
+    "faqInsuranceQuestion": "日本の公的医療保険は使えますか？",
+    "faqInsuranceAnswer": "保険診療に対応：{accepted}件。自費診療のみ：{selfPay}件。未確認：{unknown}件。受診前にクリニックへご確認ください。",
+    "faqLanguagesQuestion": "この一覧の医師はほかに何語を話しますか？",
+    "faqLanguagesAnswer": "{languages}も話します。各クリニックの欄に、そのクリニックの医師が話す言語を載せています。",
+    "faqCardQuestion": "クレジットカードは使えますか？",
+    "faqCardAnswer": "クレジットカード対応：{card}件。非対応：{noCard}件。未確認：{unknown}件。受診前にクリニックへご確認ください。",
+    "faqWeekendQuestion": "土日に診療しているクリニックはありますか？",
+    "faqWeekendAnswer": "土曜または日曜に診療：{weekend}件。土日休診：{weekday}件。診療時間が未確認：{unknown}件。"
   },
   "breadcrumbs": {
     "navLabel": "パンくず",

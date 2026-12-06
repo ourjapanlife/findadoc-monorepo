@@ -1136,7 +1136,16 @@
     "languageSpecialtiesHeading": "Bác sĩ nói {language} theo chuyên khoa",
     "specialtyLanguagesHeading": "{specialty} theo ngôn ngữ",
     "combinationsHeading": "Theo ngôn ngữ và chuyên khoa",
-    "languageSpecialtyChip": "{specialty} (nói {language})"
+    "languageSpecialtyChip": "{specialty} (nói {language})",
+    "faqHeading": "Câu hỏi về danh sách này",
+    "faqInsuranceQuestion": "Các phòng khám này có nhận bảo hiểm y tế công của Nhật không?",
+    "faqInsuranceAnswer": "Nhận bảo hiểm y tế công của Nhật: {accepted}. Chỉ tự chi trả: {selfPay}. Chưa rõ: {unknown}. Hãy hỏi phòng khám trước khi đến.",
+    "faqLanguagesQuestion": "Các bác sĩ trong danh sách còn nói những ngôn ngữ nào?",
+    "faqLanguagesAnswer": "Họ còn nói {languages}. Mỗi phòng khám bên dưới ghi ngôn ngữ của các bác sĩ tại đó.",
+    "faqCardQuestion": "Tôi có thể trả bằng thẻ tín dụng không?",
+    "faqCardAnswer": "Nhận thẻ tín dụng: {card}. Không nhận: {noCard}. Chưa rõ: {unknown}. Hãy hỏi phòng khám trước khi đến.",
+    "faqWeekendQuestion": "Có phòng khám nào mở cửa cuối tuần không?",
+    "faqWeekendAnswer": "Mở thứ Bảy hoặc Chủ nhật: {weekend}. Nghỉ cuối tuần: {weekday}. Chưa rõ giờ mở cửa: {unknown}."
   },
   "breadcrumbs": {
     "navLabel": "Đường dẫn",

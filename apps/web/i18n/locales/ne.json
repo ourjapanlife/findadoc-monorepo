@@ -1146,7 +1146,16 @@
     "languageSpecialtiesHeading": "विशेषज्ञता अनुसार {language} बोल्ने डाक्टर",
     "specialtyLanguagesHeading": "भाषा अनुसार {specialty}",
     "combinationsHeading": "भाषा र विशेषज्ञता अनुसार",
-    "languageSpecialtyChip": "{specialty} ({language} बोल्ने)"
+    "languageSpecialtyChip": "{specialty} ({language} बोल्ने)",
+    "faqHeading": "यो सूचीबारे प्रश्नहरू",
+    "faqInsuranceQuestion": "के यी क्लिनिकहरूले जापानी सार्वजनिक स्वास्थ्य बीमा लिन्छन्?",
+    "faqInsuranceAnswer": "जापानी सार्वजनिक स्वास्थ्य बीमा लिने: {accepted}। आफैं भुक्तानी मात्र: {selfPay}। अझै थाहा नभएको: {unknown}। जानुअघि क्लिनिकसँग सोध्नुहोस्।",
+    "faqLanguagesQuestion": "यो सूचीका डाक्टरहरू अरू कुन भाषा बोल्छन्?",
+    "faqLanguagesAnswer": "उनीहरू {languages} पनि बोल्छन्। तलका प्रत्येक क्लिनिकमा त्यहाँका डाक्टरले बोल्ने भाषा देखाइएको छ।",
+    "faqCardQuestion": "के क्रेडिट कार्डबाट तिर्न सकिन्छ?",
+    "faqCardAnswer": "क्रेडिट कार्ड लिने: {card}। नलिने: {noCard}। अझै थाहा नभएको: {unknown}। जानुअघि क्लिनिकसँग सोध्नुहोस्।",
+    "faqWeekendQuestion": "के कुनै क्लिनिक सप्ताहन्तमा खुल्छ?",
+    "faqWeekendAnswer": "शनिबार वा आइतबार खुल्ने: {weekend}। सप्ताहन्तमा बन्द: {weekday}। खुल्ने समय अझै थाहा नभएको: {unknown}।"
   },
   "toast": {
     "successTitle": "सम्पन्न",

@@ -1136,7 +1136,16 @@
     "languageSpecialtiesHeading": "Medici che parlano {language} per specialità",
     "specialtyLanguagesHeading": "{specialty} per lingua",
     "combinationsHeading": "Per lingua e specialità",
-    "languageSpecialtyChip": "{specialty} (in {language})"
+    "languageSpecialtyChip": "{specialty} (in {language})",
+    "faqHeading": "Domande su questo elenco",
+    "faqInsuranceQuestion": "Queste cliniche accettano l’assicurazione sanitaria pubblica giapponese?",
+    "faqInsuranceAnswer": "Accettano l’assicurazione sanitaria pubblica giapponese: {accepted}. Solo a pagamento: {selfPay}. Non ancora noto: {unknown}. Verifica con la clinica prima di andare.",
+    "faqLanguagesQuestion": "Quali altre lingue parlano i medici di questo elenco?",
+    "faqLanguagesAnswer": "Parlano anche {languages}. Ogni clinica qui sotto indica le lingue dei suoi medici.",
+    "faqCardQuestion": "Posso pagare con carta di credito?",
+    "faqCardAnswer": "Accettano carta di credito: {card}. Non la accettano: {noCard}. Non ancora noto: {unknown}. Verifica con la clinica prima di andare.",
+    "faqWeekendQuestion": "Ci sono cliniche aperte nel fine settimana?",
+    "faqWeekendAnswer": "Aperte sabato o domenica: {weekend}. Chiuse nel fine settimana: {weekday}. Orari non ancora noti: {unknown}."
   },
   "breadcrumbs": {
     "navLabel": "Percorso di navigazione",

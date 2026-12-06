@@ -1136,7 +1136,16 @@
     "languageSpecialtiesHeading": "Ärzte, die {language} sprechen, nach Fachgebiet",
     "specialtyLanguagesHeading": "{specialty} nach Sprache",
     "combinationsHeading": "Nach Sprache und Fachgebiet",
-    "languageSpecialtyChip": "{specialty} (auf {language})"
+    "languageSpecialtyChip": "{specialty} (auf {language})",
+    "faqHeading": "Fragen zu dieser Liste",
+    "faqInsuranceQuestion": "Nehmen diese Kliniken die japanische gesetzliche Krankenversicherung an?",
+    "faqInsuranceAnswer": "Mit japanischer gesetzlicher Krankenversicherung: {accepted}. Nur Selbstzahler: {selfPay}. Noch unbekannt: {unknown}. Frag vor dem Besuch bei der Klinik nach.",
+    "faqLanguagesQuestion": "Welche Sprachen sprechen die Ärzte auf dieser Liste noch?",
+    "faqLanguagesAnswer": "Sie sprechen auch {languages}. Bei jeder Klinik unten stehen die Sprachen ihrer Ärzte.",
+    "faqCardQuestion": "Kann ich mit Kreditkarte zahlen?",
+    "faqCardAnswer": "Kreditkarte möglich: {card}. Nicht möglich: {noCard}. Noch unbekannt: {unknown}. Frag vor dem Besuch bei der Klinik nach.",
+    "faqWeekendQuestion": "Haben Kliniken hier am Wochenende geöffnet?",
+    "faqWeekendAnswer": "Samstag oder Sonntag geöffnet: {weekend}. Am Wochenende geschlossen: {weekday}. Öffnungszeiten noch unbekannt: {unknown}."
   },
   "breadcrumbs": {
     "navLabel": "Brotkrumen",

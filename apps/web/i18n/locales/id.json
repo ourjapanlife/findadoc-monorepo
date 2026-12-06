@@ -1146,7 +1146,16 @@
     "languageSpecialtiesHeading": "Dokter berbahasa {language} menurut spesialisasi",
     "specialtyLanguagesHeading": "{specialty} menurut bahasa",
     "combinationsHeading": "Menurut bahasa dan spesialisasi",
-    "languageSpecialtyChip": "{specialty} (berbahasa {language})"
+    "languageSpecialtyChip": "{specialty} (berbahasa {language})",
+    "faqHeading": "Pertanyaan tentang daftar ini",
+    "faqInsuranceQuestion": "Apakah klinik ini menerima asuransi kesehatan publik Jepang?",
+    "faqInsuranceAnswer": "Menerima asuransi kesehatan publik Jepang: {accepted}. Hanya bayar sendiri: {selfPay}. Belum diketahui: {unknown}. Tanyakan ke klinik sebelum datang.",
+    "faqLanguagesQuestion": "Bahasa apa lagi yang digunakan dokter di daftar ini?",
+    "faqLanguagesAnswer": "Mereka juga berbahasa {languages}. Setiap klinik di bawah mencantumkan bahasa dokternya.",
+    "faqCardQuestion": "Apakah bisa membayar dengan kartu kredit?",
+    "faqCardAnswer": "Menerima kartu kredit: {card}. Tidak menerima: {noCard}. Belum diketahui: {unknown}. Tanyakan ke klinik sebelum datang.",
+    "faqWeekendQuestion": "Apakah ada klinik yang buka di akhir pekan?",
+    "faqWeekendAnswer": "Buka hari Sabtu atau Minggu: {weekend}. Tutup di akhir pekan: {weekday}. Jam buka belum diketahui: {unknown}."
   },
   "toast": {
     "successTitle": "Selesai",
