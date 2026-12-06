@@ -117,7 +117,7 @@ test.describe('Moderation work queue', () => {
         await submissionStatusChip(page).click()
         await expect(page.getByTestId('mod-submission-status-filter-option-NEW')).toBeChecked()
         await page.keyboard.press('Escape')
-        // One queue says every row's status, so the column is left out.
+        // Every New row is a new listing, so the column is left out.
         await expect(page.locator('thead th', { hasText: enUS.moderationTable.status })).toHaveCount(0)
         await expect(page).not.toHaveURL(/[?&](page|queues)=/)
     })

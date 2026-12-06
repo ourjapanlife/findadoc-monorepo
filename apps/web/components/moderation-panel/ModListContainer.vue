@@ -232,8 +232,17 @@ const routeView = computed((): ListView => {
     return 'submissions'
 })
 
-// A single queue says every row's status, so the Status column would repeat it on each row.
-const showsStatusColumn = computed(() => modSubmissionsStore.selectedSubmissionQueues.length !== 1)
+/**
+ * Queues whose rows all have one status and one kind. Approved and Rejected hold listings and
+ * corrections, and User feedback holds new and under-review reports, so they keep the column.
+ */
+const SINGLE_STATUS_QUEUES: readonly SubmissionQueue[] = [SubmissionQueue.New, SubmissionQueue.ForReview]
+
+// On a single-status queue the Status column would repeat the same pill on every row.
+const showsStatusColumn = computed(() => {
+    const [onlyQueue, ...others] = modSubmissionsStore.selectedSubmissionQueues
+    return onlyQueue === undefined || others.length > 0 || !SINGLE_STATUS_QUEUES.includes(onlyQueue)
+})
 
 const columns = computed((): ModerationTableColumn[] => {
     if (facilitiesModerationListViewChosen.value) {
@@ -372,23 +381,30 @@ async function loadActiveList(withCounts: boolean) {
     await load
 }
 
+// The list this mount last loaded. The shown list and the URL change a tick apart, in either order,
+// so a view counts as new until it has been loaded with the URL that names it.
+let loadedView: ListView | null = null
+
 /** Takes the shown list's state from the URL and loads it, unless the URL already shows it. */
-function syncListFromRoute(viewChanged: boolean) {
+function syncListFromRoute() {
     if (!routeShowsList.value || routeView.value !== viewKey.value) {
         return
     }
-    const list = activeList.value
-    if (!viewChanged && listsRequested.value && moderationListQueryMatches(route.query, listQuery.value)) {
+    const view = viewKey.value
+    const list = LISTS[view]
+    const viewChanged = loadedView !== view
+    if (!viewChanged && moderationListQueryMatches(route.query, listQuery.value)) {
         return
     }
+    loadedView = view
     list.restore(readModerationListQuery(route.query, list.state().pageSize))
-    loadActiveList(viewChanged || !listsRequested.value)
+    loadActiveList(viewChanged)
 }
 
 // The URL leads: a reload, the back button, or a shared link sets the list.
 watch(
     () => [viewKey.value, routeView.value, route.query, routeShowsList.value] as const,
-    ([view], previous) => syncListFromRoute(previous === undefined || previous[0] !== view)
+    syncListFromRoute
 )
 
 // The list follows the moderator's changes into the URL, without a history entry for each one.
@@ -421,9 +437,7 @@ watch(
     }
 )
 
-onMounted(() => {
-    syncListFromRoute(true)
-})
+onMounted(syncListFromRoute)
 
 function professionalLabel(professional: HealthcareProfessional): string {
     const name = healthcareProfessionalsStore.displayChosenLocaleForHealthcareProfessional(professional)
