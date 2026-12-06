@@ -185,7 +185,7 @@ import { healthcareProfessionalHasChanges, useHealthcareProfessionalsStore } fro
 import { useModerationScreenStore, ModerationScreen } from '~/stores/moderationScreenStore'
 import { useModalStore } from '~/stores/modalStore'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
-import { guardWithErrorToast } from '~/composables/useModerationGuardFeedback'
+import { guardWithFieldErrors } from '~/composables/useModerationGuardFeedback'
 import { useModerationFormValidation } from '~/composables/useModerationFormValidation'
 import { formErrorKey } from '~/utils/formErrorMessage'
 import { handleModerationResponseErrors, toastUnexpectedModerationError } from '~/composables/useModerationResponseHandling'
@@ -368,13 +368,13 @@ const saveChanges = async () => {
             const hasBothNames = hasBothProfessionalNames(
                 healthcareProfessionalsStore.healthcareProfessionalSectionFields.names
             )
-            if (guardWithErrorToast(
+            if (await guardWithFieldErrors(
                 !hasBothNames,
+                moderationForm,
                 toast,
                 t,
                 formErrorKey.professionalNamesRequired
             )) {
-                await moderationForm.showErrors()
                 return
             }
         }

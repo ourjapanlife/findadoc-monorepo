@@ -40,7 +40,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, type PropType } from 'vue'
+import { computed, nextTick, type PropType } from 'vue'
 import { useI18n } from '#imports'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { useModerationFormField, type ModerationFieldValidateOn } from '~/composables/useModerationFormValidation'
@@ -75,7 +75,7 @@ function fieldError(): string | undefined {
     const value = model.value ?? ''
     const message = props.invalidInputErrorMessage ?? t('modInputField.invalid')
     if (value.trim() === '') {
-        return props.required ? props.invalidInputErrorMessage ?? t('modInputField.required') : undefined
+        return props.required ? t('modInputField.required') : undefined
     }
     if (props.inputValidationCheck && !props.inputValidationCheck(value)) {
         return message
@@ -94,9 +94,11 @@ const field = useModerationFormField({
     error: fieldError
 })
 
-function onBlur() {
+async function onBlur() {
     if (props.normalizeOnBlur && isEditing.value && typeof model.value === 'string') {
         model.value = props.normalizeOnBlur(model.value)
+        // The parent passes the normalized value back on the next render; check that one.
+        await nextTick()
     }
     field.touch()
 }

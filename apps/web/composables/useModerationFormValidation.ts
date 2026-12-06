@@ -39,7 +39,10 @@ export type ModerationFormContext = {
     invalidFields: ComputedRef<ModerationFormInvalidField[]>
     register: (id: string, field: RegisteredField) => void
     unregister: (id: string) => void
-    showErrors: () => Promise<void>
+    /** Shows every error and focuses the first. False when no visible field is invalid. */
+    showErrors: () => Promise<boolean>
+    /** Re-reads which fields are on screen, after a section was shown or hidden. */
+    refreshLayout: () => void
     reset: () => void
 }
 
@@ -47,6 +50,10 @@ const moderationFormContextKey: InjectionKey<ModerationFormContext> = Symbol('mo
 
 function isShown(element: HTMLElement): boolean {
     return element.getClientRects().length > 0
+}
+
+function isDisabled(element: HTMLElement | null): boolean {
+    return element !== null && 'disabled' in element && element.disabled === true
 }
 
 function byDocumentOrder(first: { id: string }, second: { id: string }): number {
@@ -87,10 +94,14 @@ function createModerationFormContext(): ModerationFormContext {
         await nextTick()
         await nextTick()
         layoutRevision.value += 1
-        const first = invalidFields.value[0]
-        if (first) {
-            focusModerationField(first.id)
+        const invalid = invalidFields.value
+        if (!invalid.length) {
+            return false
         }
+        // A disabled control (a city list still loading) cannot take focus, so the next field does.
+        const focusable = invalid.find(field => !isDisabled(document.getElementById(field.id)))
+        focusModerationField(focusable?.id ?? MODERATION_FORM_SUMMARY_ID)
+        return true
     }
 
     return {
@@ -101,15 +112,22 @@ function createModerationFormContext(): ModerationFormContext {
         register: (id, field) => fields.set(id, field),
         unregister: id => fields.delete(id),
         showErrors,
+        refreshLayout: () => {
+            layoutRevision.value += 1
+        },
         reset: () => {
             attempted.value = false
         }
     }
 }
 
-/** Opens a collapsed section if needed and moves focus to one field. */
+/** The error summary's id. Focus goes there when the field to fix cannot take focus yet. */
+export const MODERATION_FORM_SUMMARY_ID = 'mod-form-error-summary-box'
+
+/** Opens a collapsed section if needed and moves focus to one field, or to the summary if it is disabled. */
 export function focusModerationField(id: string) {
-    const element = document.getElementById(id)
+    const target = document.getElementById(id)
+    const element = isDisabled(target) ? document.getElementById(MODERATION_FORM_SUMMARY_ID) : target
     if (!element) {
         return
     }
