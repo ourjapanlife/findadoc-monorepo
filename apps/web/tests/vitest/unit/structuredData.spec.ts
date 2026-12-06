@@ -1,5 +1,5 @@
 import { expect } from 'chai'
-import { Specialty, type Facility } from '@findadoc/graphql'
+import { OpeningDay, Specialty, type Facility } from '@findadoc/graphql'
 import { facilityPhone, facilityWebsiteUrl } from '@/utils/searchDirectory'
 import {
     CONTACT_EMAIL,
@@ -13,6 +13,7 @@ import {
     displayedLanguageCodes,
     medicalClinicJsonLd,
     medicalSpecialtyValues,
+    openingHoursSpecification,
     organizationJsonLd,
     physicianJsonLd,
     serializeJsonLd
@@ -149,6 +150,66 @@ describe('medicalClinicJsonLd', () => {
         expect(node).to.not.have.property('availableLanguage')
         expect(node).to.not.have.property('alternateName')
         expect(node.url).to.equal(`${SITE_ORIGIN}/clinic/tokyo/shibuya/example--abc`)
+    })
+})
+
+describe('openingHoursSpecification', () => {
+    it('writes one specification per block, with public holidays and midnight closing', () => {
+        const specs = openingHoursSpecification([
+            { day: OpeningDay.Monday, opens: '09:00', closes: '12:30' },
+            { day: OpeningDay.Monday, opens: '14:00', closes: '18:00' },
+            { day: OpeningDay.PublicHoliday, opens: '10:00', closes: '24:00' }
+        ])
+
+        expect(specs).to.deep.equal([
+            { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Monday', opens: '09:00', closes: '12:30' },
+            { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Monday', opens: '14:00', closes: '18:00' },
+            {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: 'https://schema.org/PublicHolidays',
+                opens: '10:00',
+                closes: '23:59'
+            }
+        ])
+    })
+
+    it('returns nothing when the hours are unknown', () => {
+        expect(openingHoursSpecification([])).to.deep.equal([])
+        expect(openingHoursSpecification(null)).to.deep.equal([])
+    })
+})
+
+describe('medicalClinicJsonLd hours and specialties', () => {
+    it('adds the clinic specialties and published hours', () => {
+        const node = medicalClinicJsonLd({
+            name: 'Example Dental',
+            pagePath: '/clinic/tokyo/shibuya/example--abc',
+            openingHours: [{ day: OpeningDay.Saturday, opens: '09:00', closes: '13:00' }],
+            specialties: [
+                { code: Specialty.Dentistry, label: 'Dentistry' },
+                { code: Specialty.PediatricDentistry, label: 'Pediatric dentistry' }
+            ]
+        })
+
+        expect(node.medicalSpecialty).to.deep.equal(['https://schema.org/Dentistry', 'Pediatric dentistry'])
+        expect(node.openingHoursSpecification).to.deep.equal([{
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: 'https://schema.org/Saturday',
+            opens: '09:00',
+            closes: '13:00'
+        }])
+    })
+
+    it('leaves hours and specialties off when the page has none', () => {
+        const node = medicalClinicJsonLd({
+            name: 'Example Dental',
+            pagePath: '/clinic/tokyo/shibuya/example--abc',
+            openingHours: [],
+            specialties: []
+        })
+
+        expect(node).to.not.have.property('openingHoursSpecification')
+        expect(node).to.not.have.property('medicalSpecialty')
     })
 })
 

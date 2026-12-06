@@ -1,4 +1,4 @@
-import { Specialty } from '@findadoc/graphql'
+import { OpeningDay, Specialty, type OpeningHours } from '@findadoc/graphql'
 import { DEFAULT_LOCALE_CODE, LOCALE_CODES, localizedPath } from './localePath'
 import { canonicalUrl } from './seo'
 import {
@@ -49,6 +49,10 @@ export type MedicalClinicInput = {
     longitude?: number | null
     /** BCP 47 codes for languages the clinic page lists. */
     availableLanguage?: readonly string[]
+    /** Published opening hours in Japan time (#294). Empty means unknown and stays off the graph. */
+    openingHours?: readonly Pick<OpeningHours, 'day' | 'opens' | 'closes'>[] | null
+    /** Specialties of the clinic's listed professionals, as the clinic page names them. */
+    specialties?: readonly PhysicianSpecialtyInput[]
 }
 
 export type PhysicianSpecialtyInput = {
@@ -116,6 +120,37 @@ const SCHEMA_MEDICAL_SPECIALTY: Partial<Record<Specialty, readonly string[]>> = 
     [Specialty.RadiationOncology]: ['https://schema.org/Oncologic'],
     [Specialty.Surgery]: ['https://schema.org/Surgical'],
     [Specialty.Urology]: ['https://schema.org/Urologic']
+}
+
+const SCHEMA_DAY_OF_WEEK: Readonly<Record<OpeningDay, string>> = {
+    [OpeningDay.Monday]: 'https://schema.org/Monday',
+    [OpeningDay.Tuesday]: 'https://schema.org/Tuesday',
+    [OpeningDay.Wednesday]: 'https://schema.org/Wednesday',
+    [OpeningDay.Thursday]: 'https://schema.org/Thursday',
+    [OpeningDay.Friday]: 'https://schema.org/Friday',
+    [OpeningDay.Saturday]: 'https://schema.org/Saturday',
+    [OpeningDay.Sunday]: 'https://schema.org/Sunday',
+    [OpeningDay.PublicHoliday]: 'https://schema.org/PublicHolidays'
+}
+
+/** schema.org Time has no 24:00. A block that runs to midnight closes at 23:59, as Google documents. */
+function schemaTime(value: string): string {
+    return value === '24:00' ? '23:59' : value
+}
+
+/**
+ * One `OpeningHoursSpecification` per published block. A day with no block is closed once any block
+ * is known, which is what schema.org assumes for a day that is not listed.
+ */
+export function openingHoursSpecification(
+    blocks: readonly Pick<OpeningHours, 'day' | 'opens' | 'closes'>[] | null | undefined
+): JsonLdNode[] {
+    return (blocks ?? []).map(block => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: SCHEMA_DAY_OF_WEEK[block.day],
+        opens: schemaTime(block.opens),
+        closes: schemaTime(block.closes)
+    }))
 }
 
 function omitEmpty(node: JsonLdNode): JsonLdNode {
@@ -279,6 +314,7 @@ export function medicalClinicJsonLd(input: MedicalClinicInput): JsonLdNode {
         ? input.pagePath
         : canonicalUrl(input.pagePath)
     const languages = input.availableLanguage ?? []
+    const specialties = medicalSpecialtyValues(input.specialties ?? [])
 
     return {
         '@context': 'https://schema.org',
@@ -294,7 +330,9 @@ export function medicalClinicJsonLd(input: MedicalClinicInput): JsonLdNode {
             hasMap: input.mapsUrl?.trim(),
             address: addressFromBilingual(input.address, input.japanese === true),
             geo: geoCoordinates(input.latitude, input.longitude),
-            availableLanguage: languages.length > 0 ? [...languages] : undefined
+            availableLanguage: languages.length > 0 ? [...languages] : undefined,
+            medicalSpecialty: specialties.length > 0 ? specialties : undefined,
+            openingHoursSpecification: openingHoursSpecification(input.openingHours)
         })
     }
 }
