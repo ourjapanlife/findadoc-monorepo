@@ -1103,10 +1103,10 @@
     "specialtiesHeading": "Mga espesyalidad",
     "languagesHeading": "Mga wika",
     "languageChip": "{language}",
-    "specialtyHeading": "{specialty} sa {prefecture}",
-    "languageHeading": "Pangangalaga sa {language} sa {prefecture}",
-    "specialtyMeta": "Mga klinika at {specialty} sa {prefecture}, Japan. Adres, telepono, at mga wika ng kawani.",
-    "languageMeta": "Mga klinikang {language} at serbisyong pangkalusugan sa {prefecture}, Japan.",
+    "specialtyHeading": "{specialty} sa {prefecture}: mga klinikang may doktor na maraming wika",
+    "languageHeading": "Mga doktor at klinikang nagsasalita ng {language} sa {prefecture}",
+    "specialtyMeta": "Maghanap ng klinika para sa {specialty} sa {prefecture}, Japan, na may doktor na nagsasalita ng iyong wika. Adres, telepono, oras, at mga wika ng doktor.",
+    "languageMeta": "Maghanap ng doktor, dentista, at klinikang nagsasalita ng {language} sa {prefecture}, Japan. Adres, telepono, oras, at mga wika ng doktor.",
     "relatedSpecialtiesHeading": "Iba pang specialty sa prefecture na ito",
     "relatedLanguagesHeading": "Iba pang wika sa prefecture na ito",
     "nearbySpecialtyHeading": "{specialty} sa ibang prepektura",
@@ -1118,7 +1118,35 @@
     "genderHeading": "{doctors} sa {prefecture}",
     "genderMeta": "Mga klinika na may {doctors} sa {prefecture}, Japan. Adres, telepono, at mga wika ng kawani.",
     "relatedGendersHeading": "Nasa prefecture din na ito",
-    "nearbyGenderHeading": "{doctors} sa ibang prepektura"
+    "nearbyGenderHeading": "{doctors} sa ibang prepektura",
+    "introSpecialty": "Nakalista sa Find a Doc ang {professionals} sa {specialty} sa {clinics} sa {prefecture}.",
+    "introLanguage": "Nakalista sa Find a Doc ang {professionals} na nagsasalita ng {language} sa {clinics} sa {prefecture}.",
+    "introGender": "Nakalista sa pahinang ito ang {professionals} sa {clinics} sa {prefecture}.",
+    "introOneCity": "Lahat sila ay nasa {city}.",
+    "introCities": "Nasa {count} lungsod at ward ang mga klinikang ito, kasama ang {cities}.",
+    "introLanguages": "Iba pang wikang ginagamit dito: {languages}.",
+    "introInsurance": "Wala pang klinikang nagsabing tumatanggap sila ng pampublikong health insurance ng Japan. | 1 klinika ang nagsasabing tumatanggap ito ng pampublikong health insurance ng Japan. | {n} klinika ang nagsasabing tumatanggap sila ng pampublikong health insurance ng Japan.",
+    "introFemale": "Walang propesyonal dito na nakatalang babae. | 1 propesyonal dito ang babae. | {n} propesyonal dito ang babae.",
+    "introWeekend": "Walang klinikang naglista ng oras tuwing weekend. | 1 klinika ang bukas tuwing Sabado o Linggo. | {n} klinika ang bukas tuwing Sabado o Linggo.",
+    "introClosing": "Makikita sa bawat klinika sa ibaba ang lugar nito, ang oras ngayong araw, at ang mga wikang ginagamit doon. Buksan ang pahina ng klinika para sa adres at telepono. Maaaring magbago ang oras at insurance, kaya magtanong muna sa klinika bago pumunta.",
+    "languageSpecialtyHeading": "{specialty} sa {prefecture} na may doktor na nagsasalita ng {language}",
+    "languageSpecialtyMeta": "Maghanap ng klinika ng {specialty} sa {prefecture}, Japan, na may doktor na nagsasalita ng {language}. Address, telepono, oras ng bukas at mga wika ng bawat doktor.",
+    "introLanguageSpecialty": "Nakalista sa Find a Doc ang {professionals} sa {specialty} na nagsasalita ng {language}, sa {clinics} sa {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Iba pang espesyalidad na may doktor na nagsasalita ng {language}",
+    "nearbyLanguageSpecialtyHeading": "{specialty} sa {language} sa ibang prepektura",
+    "languageSpecialtiesHeading": "Mga doktor na nagsasalita ng {language} ayon sa espesyalidad",
+    "specialtyLanguagesHeading": "{specialty} ayon sa wika",
+    "combinationsHeading": "Ayon sa wika at espesyalidad",
+    "languageSpecialtyChip": "{specialty} (sa {language})",
+    "faqHeading": "Mga tanong tungkol sa listahang ito",
+    "faqInsuranceQuestion": "Tumatanggap ba ang mga klinikang ito ng pampublikong health insurance ng Japan?",
+    "faqInsuranceAnswer": "Tumatanggap ng pampublikong health insurance ng Japan: {accepted}. Sariling bayad lamang: {selfPay}. Hindi pa alam: {unknown}. Magtanong muna sa klinika bago pumunta.",
+    "faqLanguagesQuestion": "Ano pang mga wika ang sinasalita ng mga doktor sa listahang ito?",
+    "faqLanguagesAnswer": "May ilang doktor sa listahang ito na nagsasalita rin ng {languages}. Nakalista sa bawat klinika sa ibaba ang mga wikang ginagamit doon.",
+    "faqCardQuestion": "Puwede bang magbayad gamit ang credit card?",
+    "faqCardAnswer": "Tumatanggap ng credit card: {card}. May ibang paraan ng bayad na nakatala, walang nakalistang credit card: {noCard}. Hindi pa alam ang bayad: {unknown}. Magtanong muna sa klinika bago pumunta.",
+    "faqWeekendQuestion": "May klinika bang bukas tuwing Sabado o Linggo?",
+    "faqWeekendAnswer": "Bukas tuwing Sabado o Linggo: {weekend}. Walang nakalistang oras sa weekend: {weekday}. Hindi pa alam ang oras: {unknown}."
   },
   "breadcrumbs": {
     "navLabel": "Landas ng pahina",
@@ -1691,5 +1719,11 @@
   "filterChip": {
     "reset": "I-reset",
     "selected": "{count} ang napili"
+  },
+  "guidePage": {
+    "reviewed": "Sinuri ni {reviewer} ({role}) noong {date}.",
+    "disclaimer": "Pangkalahatang impormasyon ang gabay na ito, hindi payong medikal o legal. Nagbabago ang mga patakaran, kaya tingnan ang mga opisyal na pahina sa ibaba at magtanong sa doktor o parmasyutiko tungkol sa iyong sitwasyon.",
+    "sourcesHeading": "Mga opisyal na pinagmulan",
+    "relatedHeading": "Maghanap ng klinika"
   }
 }

@@ -81,6 +81,7 @@ import {
     facilityWebsiteUrl
 } from '~/utils/searchDirectory'
 import { useUmami } from '~/composables/useUmamiTracking'
+import { useSpecialtiesStore } from '~/stores/specialtiesStore'
 import { clinicViewedProps } from '~/utils/analyticsEvents'
 import { useLiveFacility } from '~/composables/useLiveFacility'
 import { withLiveFacility } from '~/utils/liveFacility'
@@ -88,6 +89,7 @@ import { withLiveFacility } from '~/utils/liveFacility'
 const route = useRoute()
 const { t, locale } = useI18n()
 const { track } = useUmami()
+const specialtiesStore = useSpecialtiesStore()
 
 const facilityId = facilityIdFromSlugParam(String(route.params.slug ?? ''))
 
@@ -165,6 +167,14 @@ const availableLanguage = computed(() => displayedLanguageCodes(
 
 const isOnline = computed(() => facility.value.online === true)
 
+const clinicSpecialties = computed(() => [...new Set(facility.value.healthcareProfessionals
+    .flatMap(professional => professional.specialties ?? []))]
+    .map(code => ({
+        code,
+        label: specialtiesStore.specialtyDisplayOptions
+            .find(option => option.code === code)?.displayText ?? ''
+    })))
+
 const metaDescription = computed(() => {
     if (isOnline.value) {
         return t('clinicPage.onlineMetaDescription', {
@@ -241,7 +251,9 @@ useHead({
                 japanese: japanese.value,
                 latitude: record.mapLatitude,
                 longitude: record.mapLongitude,
-                availableLanguage: availableLanguage.value
+                availableLanguage: availableLanguage.value,
+                openingHours: record.openingHours,
+                specialties: clinicSpecialties.value
             })),
             jsonLdScript('ld-breadcrumb', breadcrumbListJsonLd(crumbs.value, canonicalPath, locale.value))
         ]

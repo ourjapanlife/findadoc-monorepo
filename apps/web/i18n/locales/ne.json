@@ -1113,10 +1113,10 @@
     "specialtiesHeading": "विशेषज्ञताहरू",
     "languagesHeading": "भाषाहरू",
     "languageChip": "{language} बोल्ने",
-    "specialtyHeading": "{prefecture} मा {specialty}",
-    "languageHeading": "{prefecture} मा {language} भाषामा उपचार",
-    "specialtyMeta": "जापानको {prefecture} मा क्लिनिक र {specialty}। ठेगाना, फोन र कर्मचारीले बोल्ने भाषाहरू।",
-    "languageMeta": "जापानको {prefecture} मा {language} बोल्ने क्लिनिक र स्वास्थ्य सेवाहरू।",
+    "specialtyHeading": "{prefecture} मा {specialty}: बहुभाषी डाक्टर भएका क्लिनिकहरू",
+    "languageHeading": "{prefecture} मा {language} बोल्ने डाक्टर र क्लिनिकहरू",
+    "specialtyMeta": "जापानको {prefecture} मा तपाईंको भाषा बोल्ने डाक्टर भएका {specialty} क्लिनिकहरू खोज्नुहोस्। ठेगाना, फोन, खुल्ने समय र डाक्टरले बोल्ने भाषाहरू।",
+    "languageMeta": "जापानको {prefecture} मा {language} बोल्ने डाक्टर, दन्त चिकित्सक र क्लिनिकहरू खोज्नुहोस्। ठेगाना, फोन, खुल्ने समय र डाक्टरले बोल्ने भाषाहरू।",
     "relatedSpecialtiesHeading": "यस प्रिफेक्चरका अन्य विशेषज्ञताहरू",
     "relatedLanguagesHeading": "यस प्रिफेक्चरका अन्य भाषाहरू",
     "nearbySpecialtyHeading": "अन्य प्रिफेक्चरमा {specialty}",
@@ -1128,7 +1128,35 @@
     "genderHeading": "{prefecture} मा {doctors}",
     "genderMeta": "जापानको {prefecture} मा {doctors} भएका क्लिनिक। ठेगाना, फोन र कर्मचारीले बोल्ने भाषाहरू।",
     "relatedGendersHeading": "यस प्रिफेक्चरमा पनि",
-    "nearbyGenderHeading": "अन्य प्रिफेक्चरमा {doctors}"
+    "nearbyGenderHeading": "अन्य प्रिफेक्चरमा {doctors}",
+    "introSpecialty": "Find a Doc मा {prefecture} का {clinics} मा {specialty} का {professionals} सूचीबद्ध छन्।",
+    "introLanguage": "Find a Doc मा {prefecture} का {clinics} मा {language} बोल्ने {professionals} सूचीबद्ध छन्।",
+    "introGender": "यस पृष्ठमा {prefecture} का {clinics} मा {professionals} सूचीबद्ध छन्।",
+    "introOneCity": "सबै {city} मा छन्।",
+    "introCities": "यी क्लिनिकहरू {count} शहर र वडामा छन्, जसमा {cities} पर्छन्।",
+    "introLanguages": "यहाँ बोलिने अन्य भाषाहरू: {languages}।",
+    "introInsurance": "जापानको सार्वजनिक स्वास्थ्य बीमा लिन्छौं भनेर कुनै क्लिनिकले बताएको छैन। | 1 क्लिनिकले जापानको सार्वजनिक स्वास्थ्य बीमा लिन्छ भनेको छ। | {n} क्लिनिकले जापानको सार्वजनिक स्वास्थ्य बीमा लिन्छौं भनेका छन्।",
+    "introFemale": "यहाँ कुनै स्वास्थ्यकर्मी महिलाको रूपमा दर्ता छैनन्। | यहाँ 1 जना महिला स्वास्थ्यकर्मी छन्। | यहाँ {n} जना महिला स्वास्थ्यकर्मी छन्।",
+    "introWeekend": "कुनै क्लिनिकले सप्ताहन्तको समय दिएको छैन। | 1 क्लिनिक शनिबार वा आइतबार खुल्छ। | {n} क्लिनिक शनिबार वा आइतबार खुल्छन्।",
+    "introClosing": "तलका प्रत्येक क्लिनिकमा क्षेत्र, आजको खुल्ने समय र त्यहाँ बोलिने भाषाहरू छन्। ठेगाना र फोनका लागि क्लिनिकको पेज खोल्नुहोस्। समय र बीमा परिवर्तन हुन सक्छ, त्यसैले जानुअघि क्लिनिकसँग सोध्नुहोस्।",
+    "languageSpecialtyHeading": "{prefecture} मा {language} बोल्ने डाक्टरसहित {specialty}",
+    "languageSpecialtyMeta": "{prefecture}, जापानमा {language} बोल्ने डाक्टर भएका {specialty} क्लिनिकहरू खोज्नुहोस्। ठेगाना, फोन, खुल्ने समय र प्रत्येक डाक्टरले बोल्ने भाषा।",
+    "introLanguageSpecialty": "Find a Doc मा {prefecture} का {clinics} मा {specialty} गर्ने र {language} बोल्ने {professionals} सूचीबद्ध छन्।",
+    "relatedLanguageSpecialtiesHeading": "{language} बोल्ने डाक्टर भएका अन्य विशेषज्ञता",
+    "nearbyLanguageSpecialtyHeading": "अन्य प्रिफेक्चरमा {language} बोल्ने डाक्टरसहित {specialty}",
+    "languageSpecialtiesHeading": "विशेषज्ञता अनुसार {language} बोल्ने डाक्टर",
+    "specialtyLanguagesHeading": "भाषा अनुसार {specialty}",
+    "combinationsHeading": "भाषा र विशेषज्ञता अनुसार",
+    "languageSpecialtyChip": "{specialty} ({language} बोल्ने)",
+    "faqHeading": "यो सूचीबारे प्रश्नहरू",
+    "faqInsuranceQuestion": "के यी क्लिनिकहरूले जापानी सार्वजनिक स्वास्थ्य बीमा लिन्छन्?",
+    "faqInsuranceAnswer": "जापानी सार्वजनिक स्वास्थ्य बीमा लिने: {accepted}। आफैं भुक्तानी मात्र: {selfPay}। अझै थाहा नभएको: {unknown}। जानुअघि क्लिनिकसँग सोध्नुहोस्।",
+    "faqLanguagesQuestion": "यो सूचीका डाक्टरहरू अरू कुन भाषा बोल्छन्?",
+    "faqLanguagesAnswer": "यस सूचीका केही डाक्टरहरू {languages} पनि बोल्छन्। तलका प्रत्येक क्लिनिकमा त्यहाँ बोलिने भाषा देखाइएको छ।",
+    "faqCardQuestion": "के क्रेडिट कार्डबाट तिर्न सकिन्छ?",
+    "faqCardAnswer": "क्रेडिट कार्ड लिने: {card}। अरू भुक्तानी विधि रेकर्डमा, क्रेडिट कार्ड उल्लेख नभएको: {noCard}। भुक्तानी अझै थाहा नभएको: {unknown}। जानुअघि क्लिनिकसँग सोध्नुहोस्।",
+    "faqWeekendQuestion": "के कुनै क्लिनिक सप्ताहन्तमा खुल्छ?",
+    "faqWeekendAnswer": "शनिबार वा आइतबार खुल्ने: {weekend}। सप्ताहन्तको समय उल्लेख नभएको: {weekday}। खुल्ने समय अझै थाहा नभएको: {unknown}।"
   },
   "toast": {
     "successTitle": "सम्पन्न",
@@ -1691,5 +1719,11 @@
   "filterChip": {
     "reset": "रिसेट गर्नुहोस्",
     "selected": "{count} छानिएको"
+  },
+  "guidePage": {
+    "reviewed": "{date} मा {reviewer} ({role}) ले समीक्षा गर्नुभयो।",
+    "disclaimer": "यो गाइड सामान्य जानकारी हो, चिकित्सा वा कानुनी सल्लाह होइन। नियम बदलिन सक्छन्, त्यसैले तलका आधिकारिक पृष्ठ हेर्नुहोस् र आफ्नो अवस्थाबारे डाक्टर वा फार्मासिस्टसँग सोध्नुहोस्।",
+    "sourcesHeading": "आधिकारिक स्रोतहरू",
+    "relatedHeading": "क्लिनिक खोज्नुहोस्"
   }
 }

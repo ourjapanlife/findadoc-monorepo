@@ -273,8 +273,14 @@ function areaLink(prefecture: PrefectureEntry) {
 
 const popularLinks = homePopularLinks(generatedFacetPaths, prefectures)
 
-/** "Female doctors in Tokyo", in the reader's language, as the page it opens is titled. */
+/** "English-Speaking Doctors and Clinics in Tokyo" or "Female doctors in Tokyo", as the page it opens is titled. */
 function popularLabel(link: HomePopularLink): string {
+    if (link.kind === 'language') {
+        return t('hubPage.languageHeading', {
+            language: hubFacetLabel({ kind: 'language', label: '', locale: link.locale }, locale.value, t),
+            prefecture: hubPlaceName(link.prefecture.name, link.prefecture.nameJa, locale.value)
+        })
+    }
     return t('hubPage.genderHeading', {
         doctors: hubFacetLabel({ kind: 'gender', label: '', gender: link.gender }, locale.value, t),
         prefecture: hubPlaceName(link.prefecture.name, link.prefecture.nameJa, locale.value)

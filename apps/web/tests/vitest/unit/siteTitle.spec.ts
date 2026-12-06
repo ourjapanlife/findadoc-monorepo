@@ -10,7 +10,7 @@ import {
     pageMetaI18nKey,
     pageTitleKeyForPath
 } from '@/utils/pageTitles'
-import { formatPageTitle, SITE_TITLE } from '@/utils/site'
+import { formatPageTitle, headingDocumentTitle, PAGE_TITLE_MAX, SITE_TITLE } from '@/utils/site'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 const localesDir = join(rootDir, 'i18n/locales')
@@ -50,6 +50,28 @@ describe('formatPageTitle', () => {
     it('wraps a page title with the brand', () => {
         expect(formatPageTitle('About us')).to.equal(`About us · ${SITE_TITLE}`)
     })
+
+    it('drops the brand rather than push a long title past the limit', () => {
+        const heading = 'English-Speaking Doctors and Clinics in Tokyo'
+
+        expect(formatPageTitle(heading)).to.equal(heading)
+    })
+})
+
+describe('headingDocumentTitle', () => {
+    it('keeps a search-phrased facet heading whole', () => {
+        const heading = 'Dentistry in Tokyo: Clinics with Multilingual Doctors'
+
+        expect(headingDocumentTitle(heading)).to.equal(heading)
+        expect(formatPageTitle(headingDocumentTitle(heading))).to.equal(heading)
+    })
+
+    it('cuts a heading past the limit with an ellipsis', () => {
+        const title = headingDocumentTitle('a'.repeat(PAGE_TITLE_MAX + 5))
+
+        expect(title).to.have.length(PAGE_TITLE_MAX)
+        expect(title.endsWith('…')).to.equal(true)
+    })
 })
 
 describe('pageMeta titles', () => {
@@ -58,8 +80,10 @@ describe('pageMeta titles', () => {
         pageMeta: Record<string, string>
     }
 
+    // A page title too long for the brand would lose it in formatPageTitle; these pages keep the brand.
     it('keeps English titles under 60 characters once branded', () => {
         for (const [key, title] of Object.entries(en.pageMeta)) {
+            expect(formatPageTitle(title), key).to.equal(`${title} · ${SITE_TITLE}`)
             expect(formatPageTitle(title).length, key).to.be.at.most(60)
         }
     })
@@ -71,6 +95,7 @@ describe('pageMeta titles', () => {
             }
 
             for (const [key, title] of Object.entries(locale.pageMeta)) {
+                expect(formatPageTitle(title), `${fileName} ${key}`).to.equal(`${title} · ${SITE_TITLE}`)
                 expect(
                     formatPageTitle(title).length,
                     `${fileName} ${key}: ${formatPageTitle(title)}`

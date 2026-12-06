@@ -32,6 +32,7 @@ describe('isGeographyHubRoute', () => {
         expect(isGeographyHubRoute('/tokyo/shibuya/')).to.equal(true)
         expect(isGeographyHubRoute('/[prefecture]')).to.equal(true)
         expect(isGeographyHubRoute('/[prefecture]/[city]')).to.equal(true)
+        expect(isGeographyHubRoute('/[prefecture]/[city]/[[specialty]]')).to.equal(true)
     })
 
     it('leaves titled, entity, and untitled trees alone', () => {
@@ -42,6 +43,9 @@ describe('isGeographyHubRoute', () => {
         expect(isGeographyHubRoute('/doctor/aiko-tanaka--p1')).to.equal(false)
         expect(isGeographyHubRoute('/my-page')).to.equal(false)
         expect(isGeographyHubRoute('/404')).to.equal(false)
+        // Three segments are only a language × specialty facet (#366).
+        expect(isGeographyHubRoute('/tokyo/english-speaking/dentistry')).to.equal(true)
+        expect(isGeographyHubRoute('/tokyo/shibuya/dentistry')).to.equal(false)
     })
 })
 

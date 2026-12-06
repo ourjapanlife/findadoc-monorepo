@@ -1109,10 +1109,10 @@
     "specialtiesHeading": "専門",
     "languagesHeading": "言語",
     "languageChip": "{language}対応",
-    "specialtyHeading": "{prefecture}の{specialty}",
-    "languageHeading": "{prefecture}の{language}対応",
-    "specialtyMeta": "{prefecture}のクリニックと{specialty}。住所、電話番号、スタッフが話す言語。",
-    "languageMeta": "{prefecture}の{language}対応クリニックと医療サービス。",
+    "specialtyHeading": "{prefecture}の{specialty}｜外国語対応のクリニック",
+    "languageHeading": "{prefecture}の{language}対応の病院・クリニック",
+    "specialtyMeta": "{prefecture}で外国語に対応する{specialty}のクリニックを探せます。住所、電話番号、診療時間、医師が話す言語を掲載しています。",
+    "languageMeta": "{prefecture}で{language}に対応する医師、歯科、クリニックを探せます。住所、電話番号、診療時間、医師が話す言語を掲載しています。",
     "relatedSpecialtiesHeading": "この都道府県の他の専門分野",
     "relatedLanguagesHeading": "この都道府県の他の言語",
     "nearbySpecialtyHeading": "ほかの都道府県の{specialty}",
@@ -1124,7 +1124,35 @@
     "genderHeading": "{prefecture}の{doctors}",
     "genderMeta": "{prefecture}で{doctors}がいるクリニック。住所、電話番号、スタッフが話す言語。",
     "relatedGendersHeading": "この都道府県のほかの医師",
-    "nearbyGenderHeading": "ほかの都道府県の{doctors}"
+    "nearbyGenderHeading": "ほかの都道府県の{doctors}",
+    "introSpecialty": "{prefecture}で{specialty}の医療従事者{professionals}、クリニック{clinics}を掲載しています。",
+    "introLanguage": "{prefecture}で{language}を話す医療従事者{professionals}、クリニック{clinics}を掲載しています。",
+    "introGender": "このページでは{prefecture}の医療従事者{professionals}、クリニック{clinics}を掲載しています。",
+    "introOneCity": "すべて{city}にあります。",
+    "introCities": "{count}の市区町村にあり、{cities}などに所在しています。",
+    "introLanguages": "ほかに話せる言語：{languages}。",
+    "introInsurance": "日本の公的医療保険が使えると回答したクリニックはまだありません。 | 日本の公的医療保険が使えると回答したクリニックは1件です。 | 日本の公的医療保険が使えると回答したクリニックは{n}件です。",
+    "introFemale": "女性として登録された医療従事者はいません。 | 女性の医療従事者は1人です。 | 女性の医療従事者は{n}人です。",
+    "introWeekend": "週末の診療時間を掲載しているクリニックはありません。 | 土曜または日曜に診療するクリニックは1件です。 | 土曜または日曜に診療するクリニックは{n}件です。",
+    "introClosing": "各クリニックの地域、本日の診療時間、対応言語を下に掲載しています。住所と電話番号はクリニックのページでご覧ください。診療時間や保険の扱いは変わることがあるため、受診前にクリニックへご確認ください。",
+    "languageSpecialtyHeading": "{prefecture}の{language}対応の{specialty}",
+    "languageSpecialtyMeta": "{prefecture}で{language}を話す医師がいる{specialty}のクリニックを探せます。住所、電話番号、診療時間、医師ごとの対応言語を掲載しています。",
+    "introLanguageSpecialty": "{prefecture}で{specialty}を担当し、{language}を話す医療従事者{professionals}、クリニック{clinics}を掲載しています。",
+    "relatedLanguageSpecialtiesHeading": "{language}対応のほかの診療科",
+    "nearbyLanguageSpecialtyHeading": "ほかの都道府県の{language}対応の{specialty}",
+    "languageSpecialtiesHeading": "{language}対応の診療科",
+    "specialtyLanguagesHeading": "言語別の{specialty}",
+    "combinationsHeading": "言語・診療科から探す",
+    "languageSpecialtyChip": "{specialty}（{language}対応）",
+    "faqHeading": "この一覧についてのよくある質問",
+    "faqInsuranceQuestion": "日本の公的医療保険は使えますか？",
+    "faqInsuranceAnswer": "保険診療に対応：{accepted}件。自費診療のみ：{selfPay}件。未確認：{unknown}件。受診前にクリニックへご確認ください。",
+    "faqLanguagesQuestion": "この一覧の医師はほかに何語を話しますか？",
+    "faqLanguagesAnswer": "この一覧の医師の中には{languages}を話す人もいます。各クリニックの欄に対応言語を載せています。",
+    "faqCardQuestion": "クレジットカードは使えますか？",
+    "faqCardAnswer": "クレジットカード対応：{card}件。ほかの支払方法は掲載済みでクレジットカードの記載なし：{noCard}件。支払方法が未確認：{unknown}件。受診前にクリニックへご確認ください。",
+    "faqWeekendQuestion": "土日に診療しているクリニックはありますか？",
+    "faqWeekendAnswer": "土曜または日曜に診療：{weekend}件。土日の診療時間の記載なし：{weekday}件。診療時間が未確認：{unknown}件。"
   },
   "breadcrumbs": {
     "navLabel": "パンくず",
@@ -1691,5 +1719,11 @@
   "filterChip": {
     "reset": "リセット",
     "selected": "{count}件を選択中"
+  },
+  "guidePage": {
+    "reviewed": "{date}に{reviewer}（{role}）が確認しました。",
+    "disclaimer": "このガイドは一般的な情報で、医療や法律の助言ではありません。制度は変わるため、下の公式ページで確認し、ご自身の状況は医師や薬剤師に相談してください。",
+    "sourcesHeading": "公式情報",
+    "relatedHeading": "クリニックを探す"
   }
 }

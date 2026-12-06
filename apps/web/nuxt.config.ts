@@ -3,6 +3,8 @@ import i18nLocales from './i18n'
 import tailwindcss from '@tailwindcss/vite'
 import { VIEWPORT_BREAKPOINTS, VIEWPORT_FALLBACK_BREAKPOINT } from './utils/viewport'
 import { withLocaleVariants } from './utils/localePath'
+import { withDirectoryLocaleVariants } from './utils/directoryLocales'
+import { guidePath, publishedGuides } from './utils/guides'
 import { applyPublishedClinicSites } from './utils/nuxt/clinicSitePrerender'
 import { publicSitemapUrls, SITEMAP_EXCLUDE } from './utils/sitemap'
 import {
@@ -282,6 +284,8 @@ export default defineNuxtConfig({
             concurrency: 8,
             routes: [
                 ...withLocaleVariants(['/', '/about', '/terms', '/privacypolicy', '/submit', '/npo', '/insurance', '/contact']),
+                // Published guides only, in the hub locales (#373).
+                ...withDirectoryLocaleVariants(publishedGuides().map(guide => guidePath(guide.slug))),
                 '/sitemap.xml'
             ],
             /*

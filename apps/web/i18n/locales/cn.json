@@ -1103,10 +1103,10 @@
     "specialtiesHeading": "专科",
     "languagesHeading": "语言",
     "languageChip": "{language}服务",
-    "specialtyHeading": "{prefecture}的{specialty}",
-    "languageHeading": "{prefecture}的{language}诊疗",
-    "specialtyMeta": "日本{prefecture}的诊所和{specialty}。地址、电话，以及工作人员使用的语言。",
-    "languageMeta": "日本{prefecture}提供{language}服务的诊所和医疗服务。",
+    "specialtyHeading": "{prefecture}的{specialty}｜提供外语服务的诊所",
+    "languageHeading": "{prefecture}可用{language}就诊的医生和诊所",
+    "specialtyMeta": "查找日本{prefecture}提供外语服务的{specialty}诊所。地址、电话、营业时间以及医生使用的语言。",
+    "languageMeta": "查找日本{prefecture}可用{language}就诊的医生、牙医和诊所。地址、电话、营业时间以及医生使用的语言。",
     "relatedSpecialtiesHeading": "本都道府县的其他专科",
     "relatedLanguagesHeading": "本都道府县的其他语言",
     "nearbySpecialtyHeading": "其他都道府县的{specialty}",
@@ -1118,7 +1118,35 @@
     "genderHeading": "{prefecture}的{doctors}",
     "genderMeta": "日本{prefecture}有{doctors}的诊所。地址、电话，以及工作人员使用的语言。",
     "relatedGendersHeading": "本都道府县的其他医生",
-    "nearbyGenderHeading": "其他都道府县的{doctors}"
+    "nearbyGenderHeading": "其他都道府县的{doctors}",
+    "introSpecialty": "Find a Doc 收录了{prefecture}{clinics}中从事{specialty}的{professionals}医疗人员。",
+    "introLanguage": "Find a Doc 收录了{prefecture}{clinics}中会说{language}的{professionals}医疗人员。",
+    "introGender": "本页收录了{prefecture}{clinics}中的{professionals}医疗人员。",
+    "introOneCity": "全部位于{city}。",
+    "introCities": "这些诊所分布在{count}个市区，包括{cities}。",
+    "introLanguages": "这里还可使用的语言包括：{languages}。",
+    "introInsurance": "尚无诊所告知我们可使用日本公共医疗保险。 | 有1家诊所表示可使用日本公共医疗保险。 | 有{n}家诊所表示可使用日本公共医疗保险。",
+    "introFemale": "这里没有登记为女性的医疗人员。 | 这里有1位女性医疗人员。 | 这里有{n}位女性医疗人员。",
+    "introWeekend": "这里没有诊所登记周末营业时间。 | 有1家诊所周六或周日营业。 | 有{n}家诊所周六或周日营业。",
+    "introClosing": "下方每家诊所都列出了所在地区、当天营业时间和可使用的语言。打开诊所页面可查看地址和电话。营业时间和保险政策可能变化，就诊前请向诊所确认。",
+    "languageSpecialtyHeading": "{prefecture}可用{language}就诊的{specialty}",
+    "languageSpecialtyMeta": "查找{prefecture}有医生会说{language}的{specialty}诊所。提供地址、电话、营业时间以及每位医生使用的语言。",
+    "introLanguageSpecialty": "Find a Doc 收录了{prefecture}{clinics}中从事{specialty}且会说{language}的{professionals}医疗人员。",
+    "relatedLanguageSpecialtiesHeading": "可用{language}就诊的其他科室",
+    "nearbyLanguageSpecialtyHeading": "其他都道府县可用{language}就诊的{specialty}",
+    "languageSpecialtiesHeading": "按科室查找会说{language}的医生",
+    "specialtyLanguagesHeading": "按语言查找{specialty}",
+    "combinationsHeading": "按语言和科室查找",
+    "languageSpecialtyChip": "{specialty}（{language}）",
+    "faqHeading": "关于此列表的常见问题",
+    "faqInsuranceQuestion": "这些诊所可以使用日本公共医疗保险吗？",
+    "faqInsuranceAnswer": "可使用日本公共医疗保险：{accepted}家。仅限自费：{selfPay}家。尚不清楚：{unknown}家。就诊前请向诊所确认。",
+    "faqLanguagesQuestion": "列表中的医生还会说哪些语言？",
+    "faqLanguagesAnswer": "本列表中的部分医生还会说{languages}。下方每家诊所都列出了可使用的语言。",
+    "faqCardQuestion": "可以用信用卡付款吗？",
+    "faqCardAnswer": "可用信用卡：{card}家。有其他支付方式记录、未列出信用卡：{noCard}家。支付方式尚不清楚：{unknown}家。就诊前请向诊所确认。",
+    "faqWeekendQuestion": "有周末营业的诊所吗？",
+    "faqWeekendAnswer": "周六或周日营业：{weekend}家。未列出周末营业时间：{weekday}家。营业时间尚不清楚：{unknown}家。"
   },
   "breadcrumbs": {
     "navLabel": "面包屑导航",
@@ -1691,5 +1719,11 @@
   "filterChip": {
     "reset": "重置",
     "selected": "已选 {count} 项"
+  },
+  "guidePage": {
+    "reviewed": "由{reviewer}（{role}）于{date}审核。",
+    "disclaimer": "本指南为一般信息，不构成医疗或法律建议。规定可能变化，请查看下方链接的官方页面，并就您自身的情况咨询医生或药剂师。",
+    "sourcesHeading": "官方信息",
+    "relatedHeading": "查找诊所"
   }
 }

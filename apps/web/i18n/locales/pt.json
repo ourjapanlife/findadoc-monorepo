@@ -1103,10 +1103,10 @@
     "specialtiesHeading": "Especialidades",
     "languagesHeading": "Idiomas",
     "languageChip": "{language}",
-    "specialtyHeading": "{specialty} em {prefecture}",
-    "languageHeading": "Atendimento em {language} em {prefecture}",
-    "specialtyMeta": "Clínicas e {specialty} em {prefecture}, Japão. Endereço, telefone e idiomas da equipe.",
-    "languageMeta": "Clínicas e serviços de saúde em {language} em {prefecture}, Japão.",
+    "specialtyHeading": "{specialty} em {prefecture}: clínicas com médicos multilíngues",
+    "languageHeading": "Médicos e clínicas que falam {language} em {prefecture}",
+    "specialtyMeta": "Encontre clínicas de {specialty} em {prefecture}, Japão, com médicos que falam o seu idioma. Endereço, telefone, horários e idiomas dos médicos.",
+    "languageMeta": "Encontre médicos, dentistas e clínicas que falam {language} em {prefecture}, Japão. Endereço, telefone, horários e idiomas dos médicos.",
     "relatedSpecialtiesHeading": "Outras especialidades nesta prefeitura",
     "relatedLanguagesHeading": "Outros idiomas nesta prefeitura",
     "nearbySpecialtyHeading": "{specialty} em outras prefeituras",
@@ -1118,7 +1118,35 @@
     "genderHeading": "{doctors} em {prefecture}",
     "genderMeta": "Clínicas com {doctors} em {prefecture}, Japão. Endereço, telefone e idiomas da equipe.",
     "relatedGendersHeading": "Também nesta prefeitura",
-    "nearbyGenderHeading": "{doctors} em outras prefeituras"
+    "nearbyGenderHeading": "{doctors} em outras prefeituras",
+    "introSpecialty": "O Find a Doc lista {professionals} de {specialty} em {clinics} em {prefecture}.",
+    "introLanguage": "O Find a Doc lista {professionals} que falam {language} em {clinics} em {prefecture}.",
+    "introGender": "Esta página lista {professionals} em {clinics} em {prefecture}.",
+    "introOneCity": "Todos ficam em {city}.",
+    "introCities": "Estas clínicas ficam em {count} cidades e distritos, incluindo {cities}.",
+    "introLanguages": "Outros idiomas falados: {languages}.",
+    "introInsurance": "Nenhuma clínica nos informou que aceita o seguro de saúde público japonês. | 1 clínica informa que aceita o seguro de saúde público japonês. | {n} clínicas informam que aceitam o seguro de saúde público japonês.",
+    "introFemale": "Nenhum profissional desta lista está registrado como mulher. | 1 profissional desta lista é mulher. | {n} profissionais desta lista são mulheres.",
+    "introWeekend": "Nenhuma clínica informa horário no fim de semana. | 1 clínica abre aos sábados ou domingos. | {n} clínicas abrem aos sábados ou domingos.",
+    "introClosing": "Cada clínica abaixo mostra a região, o horário de hoje e os idiomas falados lá. Abra a página da clínica para ver endereço e telefone. Horários e seguro podem mudar, então confirme com a clínica antes de ir.",
+    "languageSpecialtyHeading": "{specialty} em {prefecture} com médicos que falam {language}",
+    "languageSpecialtyMeta": "Encontre clínicas de {specialty} em {prefecture}, Japão, onde um médico fala {language}. Endereço, telefone, horário e os idiomas de cada médico.",
+    "introLanguageSpecialty": "O Find a Doc lista {professionals} de {specialty} que falam {language}, em {clinics} em {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Outras especialidades com médicos que falam {language}",
+    "nearbyLanguageSpecialtyHeading": "{specialty} em {language} em outras prefeituras",
+    "languageSpecialtiesHeading": "Médicos que falam {language} por especialidade",
+    "specialtyLanguagesHeading": "{specialty} por idioma",
+    "combinationsHeading": "Por idioma e especialidade",
+    "languageSpecialtyChip": "{specialty} (em {language})",
+    "faqHeading": "Perguntas sobre esta lista",
+    "faqInsuranceQuestion": "Estas clínicas aceitam o seguro de saúde público japonês?",
+    "faqInsuranceAnswer": "Aceitam o seguro de saúde público japonês: {accepted}. Somente particular: {selfPay}. Ainda não sabemos: {unknown}. Confirme com a clínica antes de ir.",
+    "faqLanguagesQuestion": "Que outros idiomas os médicos desta lista falam?",
+    "faqLanguagesAnswer": "Alguns médicos desta lista também falam {languages}. Cada clínica abaixo mostra os idiomas falados lá.",
+    "faqCardQuestion": "Posso pagar com cartão de crédito?",
+    "faqCardAnswer": "Aceitam cartão de crédito: {card}. Outras formas de pagamento registradas, sem cartão de crédito indicado: {noCard}. Pagamento ainda desconhecido: {unknown}. Confirme com a clínica antes de ir.",
+    "faqWeekendQuestion": "Alguma clínica abre no fim de semana?",
+    "faqWeekendAnswer": "Abrem sábado ou domingo: {weekend}. Sem horário de fim de semana indicado: {weekday}. Horário ainda desconhecido: {unknown}."
   },
   "breadcrumbs": {
     "navLabel": "Trilha",
@@ -1691,5 +1719,11 @@
   "filterChip": {
     "reset": "Redefinir",
     "selected": "{count} selecionados"
+  },
+  "guidePage": {
+    "reviewed": "Revisado por {reviewer} ({role}) em {date}.",
+    "disclaimer": "Este guia é informação geral, não aconselhamento médico ou jurídico. As regras mudam, então confira as páginas oficiais abaixo e pergunte a um médico ou farmacêutico sobre a sua situação.",
+    "sourcesHeading": "Fontes oficiais",
+    "relatedHeading": "Encontrar uma clínica"
   }
 }

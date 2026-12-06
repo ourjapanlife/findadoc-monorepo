@@ -1113,10 +1113,10 @@
     "specialtiesHeading": "Spesialisasi",
     "languagesHeading": "Bahasa",
     "languageChip": "Berbahasa {language}",
-    "specialtyHeading": "{specialty} di {prefecture}",
-    "languageHeading": "Layanan berbahasa {language} di {prefecture}",
-    "specialtyMeta": "Klinik dan {specialty} di {prefecture}, Jepang. Alamat, telepon, dan bahasa yang digunakan oleh staf.",
-    "languageMeta": "Klinik dan layanan kesehatan berbahasa {language} di {prefecture}, Jepang.",
+    "specialtyHeading": "{specialty} di {prefecture}: klinik dengan dokter multibahasa",
+    "languageHeading": "Dokter dan klinik berbahasa {language} di {prefecture}",
+    "specialtyMeta": "Temukan klinik {specialty} di {prefecture}, Jepang, dengan dokter yang berbicara dalam bahasa Anda. Alamat, telepon, jam buka, dan bahasa dokter.",
+    "languageMeta": "Temukan dokter, dokter gigi, dan klinik berbahasa {language} di {prefecture}, Jepang. Alamat, telepon, jam buka, dan bahasa dokter.",
     "relatedSpecialtiesHeading": "Spesialisasi lain di prefektur ini",
     "relatedLanguagesHeading": "Bahasa lain di prefektur ini",
     "nearbySpecialtyHeading": "{specialty} di prefektur lain",
@@ -1128,7 +1128,35 @@
     "genderHeading": "{doctors} di {prefecture}",
     "genderMeta": "Klinik dengan {doctors} di {prefecture}, Jepang. Alamat, telepon, dan bahasa yang digunakan oleh staf.",
     "relatedGendersHeading": "Juga di prefektur ini",
-    "nearbyGenderHeading": "{doctors} di prefektur lain"
+    "nearbyGenderHeading": "{doctors} di prefektur lain",
+    "introSpecialty": "Find a Doc mencantumkan {professionals} bidang {specialty} di {clinics} di {prefecture}.",
+    "introLanguage": "Find a Doc mencantumkan {professionals} yang berbahasa {language} di {clinics} di {prefecture}.",
+    "introGender": "Halaman ini mencantumkan {professionals} di {clinics} di {prefecture}.",
+    "introOneCity": "Semuanya berada di {city}.",
+    "introCities": "Klinik-klinik ini ada di {count} kota dan distrik, termasuk {cities}.",
+    "introLanguages": "Bahasa lain yang digunakan: {languages}.",
+    "introInsurance": "Belum ada klinik yang menyatakan menerima asuransi kesehatan publik Jepang. | 1 klinik menyatakan menerima asuransi kesehatan publik Jepang. | {n} klinik menyatakan menerima asuransi kesehatan publik Jepang.",
+    "introFemale": "Tidak ada tenaga kesehatan yang tercatat sebagai perempuan. | 1 tenaga kesehatan di daftar ini adalah perempuan. | {n} tenaga kesehatan di daftar ini adalah perempuan.",
+    "introWeekend": "Belum ada klinik yang mencantumkan jam buka akhir pekan. | 1 klinik buka pada hari Sabtu atau Minggu. | {n} klinik buka pada hari Sabtu atau Minggu.",
+    "introClosing": "Setiap klinik di bawah menampilkan wilayahnya, jam buka hari ini, dan bahasa yang digunakan di sana. Buka halaman klinik untuk alamat dan teleponnya. Jam buka dan asuransi bisa berubah, jadi tanyakan ke klinik sebelum datang.",
+    "languageSpecialtyHeading": "{specialty} di {prefecture} dengan dokter berbahasa {language}",
+    "languageSpecialtyMeta": "Temukan klinik {specialty} di {prefecture}, Jepang, dengan dokter yang berbahasa {language}. Alamat, telepon, jam buka, dan bahasa setiap dokter.",
+    "introLanguageSpecialty": "Find a Doc mencantumkan {professionals} bidang {specialty} yang berbahasa {language}, di {clinics} di {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Spesialisasi lain dengan dokter berbahasa {language}",
+    "nearbyLanguageSpecialtyHeading": "{specialty} berbahasa {language} di prefektur lain",
+    "languageSpecialtiesHeading": "Dokter berbahasa {language} menurut spesialisasi",
+    "specialtyLanguagesHeading": "{specialty} menurut bahasa",
+    "combinationsHeading": "Menurut bahasa dan spesialisasi",
+    "languageSpecialtyChip": "{specialty} (berbahasa {language})",
+    "faqHeading": "Pertanyaan tentang daftar ini",
+    "faqInsuranceQuestion": "Apakah klinik ini menerima asuransi kesehatan publik Jepang?",
+    "faqInsuranceAnswer": "Menerima asuransi kesehatan publik Jepang: {accepted}. Hanya bayar sendiri: {selfPay}. Belum diketahui: {unknown}. Tanyakan ke klinik sebelum datang.",
+    "faqLanguagesQuestion": "Bahasa apa lagi yang digunakan dokter di daftar ini?",
+    "faqLanguagesAnswer": "Sebagian dokter dalam daftar ini juga berbahasa {languages}. Setiap klinik di bawah mencantumkan bahasa yang digunakan di sana.",
+    "faqCardQuestion": "Apakah bisa membayar dengan kartu kredit?",
+    "faqCardAnswer": "Menerima kartu kredit: {card}. Ada cara bayar lain tercatat, kartu kredit tidak tercantum: {noCard}. Cara bayar belum diketahui: {unknown}. Tanyakan ke klinik sebelum datang.",
+    "faqWeekendQuestion": "Apakah ada klinik yang buka di akhir pekan?",
+    "faqWeekendAnswer": "Buka hari Sabtu atau Minggu: {weekend}. Tidak ada jam akhir pekan yang tercantum: {weekday}. Jam buka belum diketahui: {unknown}."
   },
   "toast": {
     "successTitle": "Selesai",
@@ -1691,5 +1719,11 @@
   "filterChip": {
     "reset": "Atur ulang",
     "selected": "{count} dipilih"
+  },
+  "guidePage": {
+    "reviewed": "Ditinjau oleh {reviewer} ({role}) pada {date}.",
+    "disclaimer": "Panduan ini adalah informasi umum, bukan nasihat medis atau hukum. Aturan bisa berubah, jadi periksa halaman resmi di bawah dan tanyakan kepada dokter atau apoteker tentang kondisi Anda.",
+    "sourcesHeading": "Sumber resmi",
+    "relatedHeading": "Cari klinik"
   }
 }

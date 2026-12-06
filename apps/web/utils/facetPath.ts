@@ -1,12 +1,10 @@
 import { slugifySegment } from './clinicPath'
-import { isReservedHubSegment, prefectureHubPathFromSlug } from './hubPath'
+import { isReservedHubSegment, LANGUAGE_FACET_SUFFIX, prefectureHubPathFromSlug } from './hubPath'
 import { DOCTOR_GENDER, type DoctorGender } from './searchMoreFilters'
 import { Locale, Specialty } from '@findadoc/graphql'
 
 /** Combinations below this professional count 404 and stay out of the sitemap. */
 export const INDEXABLE_FACET_MIN_RESULTS = 3
-
-export const LANGUAGE_FACET_SUFFIX = '-speaking'
 
 const SPECIALTY_VALUES = Object.values(Specialty) as Specialty[]
 const LOCALE_VALUES = (Object.values(Locale) as Locale[]).filter(locale => locale !== Locale.Und)
@@ -182,4 +180,31 @@ export function languageFacetPathFromSlugs(
 export function genderFacetPathFromSlugs(prefectureSlug: string, gender: DoctorGender): string | undefined {
     const prefecturePath = prefectureHubPathFromSlug(prefectureSlug)
     return prefecturePath ? `${prefecturePath}/${genderFacetSlug(gender)}` : undefined
+}
+
+/**
+ * `/tokyo/english-speaking/dentistry`: one professional speaks the language and practises the
+ * specialty (#366). Japanese is left out: every listed doctor in Japan is on the specialty page.
+ */
+export function languageSpecialtyFacetPathFromSlugs(
+    prefectureSlug: string,
+    locale: Locale,
+    specialty: Specialty
+): string | undefined {
+    if (locale === Locale.JaJp) {
+        return undefined
+    }
+    const languagePath = languageFacetPathFromSlugs(prefectureSlug, locale)
+    const specialtySlug = specialtyFacetSlug(specialty)
+    return languagePath && specialtySlug ? `${languagePath}/${specialtySlug}` : undefined
+}
+
+/** The language and specialty a combined facet's second and third segments name, if they do. */
+export function parseLanguageSpecialtySegments(
+    languageSlug: string,
+    specialtySlug: string
+): { locale: Locale, specialty: Specialty } | undefined {
+    const locale = languageFromFacetSlug(languageSlug)
+    const specialty = specialtyFromFacetSlug(specialtySlug)
+    return locale && specialty && locale !== Locale.JaJp ? { locale, specialty } : undefined
 }

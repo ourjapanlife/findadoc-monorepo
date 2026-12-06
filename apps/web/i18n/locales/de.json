@@ -1103,10 +1103,10 @@
     "specialtiesHeading": "Fachgebiete",
     "languagesHeading": "Sprachen",
     "languageChip": "{language}",
-    "specialtyHeading": "{specialty}, Präfektur {prefecture}",
-    "languageHeading": "Versorgung auf {language} in {prefecture}",
-    "specialtyMeta": "Kliniken und {specialty} in {prefecture}, Japan. Adresse, Telefon und Sprachen des Personals.",
-    "languageMeta": "Kliniken und Gesundheitsdienste auf {language} in {prefecture}, Japan.",
+    "specialtyHeading": "{specialty} in {prefecture}: Kliniken mit mehrsprachigen Ärzten",
+    "languageHeading": "Ärzte und Kliniken auf {language} in {prefecture}",
+    "specialtyMeta": "Kliniken für {specialty} in {prefecture}, Japan, mit Ärzten, die deine Sprache sprechen. Adresse, Telefon, Öffnungszeiten und Sprachen der Ärzte.",
+    "languageMeta": "Ärzte, Zahnärzte und Kliniken auf {language} in {prefecture}, Japan. Adresse, Telefon, Öffnungszeiten und Sprachen der Ärzte.",
     "relatedSpecialtiesHeading": "Weitere Fachgebiete in dieser Präfektur",
     "relatedLanguagesHeading": "Weitere Sprachen in dieser Präfektur",
     "nearbySpecialtyHeading": "{specialty} in anderen Präfekturen",
@@ -1118,7 +1118,35 @@
     "genderHeading": "{doctors}, Präfektur {prefecture}",
     "genderMeta": "Kliniken mit {doctors} in {prefecture}, Japan. Adresse, Telefon und Sprachen des Personals.",
     "relatedGendersHeading": "Ebenfalls in dieser Präfektur",
-    "nearbyGenderHeading": "{doctors} in anderen Präfekturen"
+    "nearbyGenderHeading": "{doctors} in anderen Präfekturen",
+    "introSpecialty": "Find a Doc listet {professionals} für {specialty} in {clinics} in {prefecture}.",
+    "introLanguage": "Find a Doc listet {professionals}, die {language} sprechen, in {clinics} in {prefecture}.",
+    "introGender": "Diese Seite listet {professionals} in {clinics} in {prefecture}.",
+    "introOneCity": "Alle befinden sich in {city}.",
+    "introCities": "Diese Kliniken liegen in {count} Städten und Bezirken, darunter {cities}.",
+    "introLanguages": "Weitere gesprochene Sprachen: {languages}.",
+    "introInsurance": "Noch keine Klinik hat angegeben, die japanische gesetzliche Krankenversicherung anzunehmen. | 1 Klinik gibt an, die japanische gesetzliche Krankenversicherung anzunehmen. | {n} Kliniken geben an, die japanische gesetzliche Krankenversicherung anzunehmen.",
+    "introFemale": "Keine Fachkraft ist hier als Frau eingetragen. | 1 Fachkraft auf dieser Liste ist eine Frau. | {n} Fachkräfte auf dieser Liste sind Frauen.",
+    "introWeekend": "Keine Klinik gibt Wochenendzeiten an. | 1 Klinik hat am Samstag oder Sonntag geöffnet. | {n} Kliniken haben am Samstag oder Sonntag geöffnet.",
+    "introClosing": "Jede Klinik unten zeigt ihre Gegend, die heutigen Öffnungszeiten und die Sprachen, die dort gesprochen werden. Adresse und Telefon stehen auf der Seite der Klinik. Öffnungszeiten und Versicherung können sich ändern, frag also vor dem Besuch bei der Klinik nach.",
+    "languageSpecialtyHeading": "{specialty} in {prefecture} mit Ärzten, die {language} sprechen",
+    "languageSpecialtyMeta": "Finde Kliniken für {specialty} in {prefecture}, Japan, in denen ein Arzt {language} spricht. Adresse, Telefon, Öffnungszeiten und die Sprachen jedes Arztes.",
+    "introLanguageSpecialty": "Find a Doc listet {professionals} für {specialty}, die {language} sprechen, in {clinics} in {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Weitere Fachgebiete mit Ärzten, die {language} sprechen",
+    "nearbyLanguageSpecialtyHeading": "{specialty} auf {language} in anderen Präfekturen",
+    "languageSpecialtiesHeading": "Ärzte, die {language} sprechen, nach Fachgebiet",
+    "specialtyLanguagesHeading": "{specialty} nach Sprache",
+    "combinationsHeading": "Nach Sprache und Fachgebiet",
+    "languageSpecialtyChip": "{specialty} (auf {language})",
+    "faqHeading": "Fragen zu dieser Liste",
+    "faqInsuranceQuestion": "Nehmen diese Kliniken die japanische gesetzliche Krankenversicherung an?",
+    "faqInsuranceAnswer": "Mit japanischer gesetzlicher Krankenversicherung: {accepted}. Nur Selbstzahler: {selfPay}. Noch unbekannt: {unknown}. Frag vor dem Besuch bei der Klinik nach.",
+    "faqLanguagesQuestion": "Welche Sprachen sprechen die Ärzte auf dieser Liste noch?",
+    "faqLanguagesAnswer": "Manche Ärzte auf dieser Liste sprechen auch {languages}. Bei jeder Klinik unten stehen die Sprachen, die dort gesprochen werden.",
+    "faqCardQuestion": "Kann ich mit Kreditkarte zahlen?",
+    "faqCardAnswer": "Kreditkarte möglich: {card}. Andere Zahlungsarten bekannt, keine Kreditkarte angegeben: {noCard}. Zahlung noch unbekannt: {unknown}. Frag vor dem Besuch bei der Klinik nach.",
+    "faqWeekendQuestion": "Haben Kliniken hier am Wochenende geöffnet?",
+    "faqWeekendAnswer": "Samstag oder Sonntag geöffnet: {weekend}. Keine Wochenendzeiten angegeben: {weekday}. Öffnungszeiten noch unbekannt: {unknown}."
   },
   "breadcrumbs": {
     "navLabel": "Brotkrumen",
@@ -1691,5 +1719,11 @@
   "filterChip": {
     "reset": "Zurücksetzen",
     "selected": "{count} ausgewählt"
+  },
+  "guidePage": {
+    "reviewed": "Geprüft von {reviewer} ({role}) am {date}.",
+    "disclaimer": "Dieser Leitfaden ist eine allgemeine Information, keine medizinische oder rechtliche Beratung. Regeln ändern sich, also prüfe die unten verlinkten offiziellen Seiten und frag einen Arzt oder Apotheker zu deiner Situation.",
+    "sourcesHeading": "Offizielle Quellen",
+    "relatedHeading": "Klinik finden"
   }
 }

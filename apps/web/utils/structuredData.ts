@@ -1,6 +1,9 @@
-import { Specialty } from '@findadoc/graphql'
-import { DEFAULT_LOCALE_CODE, LOCALE_CODES, localizedPath } from './localePath'
+import { OpeningDay, Specialty, type OpeningHours } from '@findadoc/graphql'
+import { DEFAULT_LOCALE_CODE, isDirectoryPrerenderLocale, LOCALE_CODES, localizedPath } from './localePath'
+import { facilityPath } from './clinicPath'
+import { isJapaneseLocale } from './activeLocale'
 import { canonicalUrl } from './seo'
+import type { FacilitySearchResult } from './searchDirectory'
 import {
     CONTACT_EMAIL,
     NPO_FOUNDING_DATE,
@@ -49,6 +52,10 @@ export type MedicalClinicInput = {
     longitude?: number | null
     /** BCP 47 codes for languages the clinic page lists. */
     availableLanguage?: readonly string[]
+    /** Published opening hours in Japan time (#294). Empty means unknown and stays off the graph. */
+    openingHours?: readonly Pick<OpeningHours, 'day' | 'opens' | 'closes'>[] | null
+    /** Specialties of the clinic's listed professionals, as the clinic page names them. */
+    specialties?: readonly PhysicianSpecialtyInput[]
 }
 
 export type PhysicianSpecialtyInput = {
@@ -116,6 +123,41 @@ const SCHEMA_MEDICAL_SPECIALTY: Partial<Record<Specialty, readonly string[]>> = 
     [Specialty.RadiationOncology]: ['https://schema.org/Oncologic'],
     [Specialty.Surgery]: ['https://schema.org/Surgical'],
     [Specialty.Urology]: ['https://schema.org/Urologic']
+}
+
+const SCHEMA_DAY_OF_WEEK: Readonly<Record<OpeningDay, string>> = {
+    [OpeningDay.Monday]: 'https://schema.org/Monday',
+    [OpeningDay.Tuesday]: 'https://schema.org/Tuesday',
+    [OpeningDay.Wednesday]: 'https://schema.org/Wednesday',
+    [OpeningDay.Thursday]: 'https://schema.org/Thursday',
+    [OpeningDay.Friday]: 'https://schema.org/Friday',
+    [OpeningDay.Saturday]: 'https://schema.org/Saturday',
+    [OpeningDay.Sunday]: 'https://schema.org/Sunday',
+    [OpeningDay.PublicHoliday]: 'https://schema.org/PublicHolidays'
+}
+
+/** schema.org Time has no 24:00. A block that runs to midnight closes at 23:59, as Google documents. */
+function schemaTime(value: string): string {
+    return value === '24:00' ? '23:59' : value
+}
+
+/**
+ * One `OpeningHoursSpecification` per published block. A day with no block is closed once any block
+ * is known, which is what schema.org assumes for a day that is not listed. A `23:59–24:00` block
+ * would close at 23:59 too, an empty block, so it is left out.
+ */
+export function openingHoursSpecification(
+    blocks: readonly Pick<OpeningHours, 'day' | 'opens' | 'closes'>[] | null | undefined
+): JsonLdNode[] {
+    return (blocks ?? [])
+        .map(block => ({ day: block.day, opens: schemaTime(block.opens), closes: schemaTime(block.closes) }))
+        .filter(block => block.opens !== block.closes)
+        .map(block => ({
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: SCHEMA_DAY_OF_WEEK[block.day],
+            opens: block.opens,
+            closes: block.closes
+        }))
 }
 
 function omitEmpty(node: JsonLdNode): JsonLdNode {
@@ -279,6 +321,7 @@ export function medicalClinicJsonLd(input: MedicalClinicInput): JsonLdNode {
         ? input.pagePath
         : canonicalUrl(input.pagePath)
     const languages = input.availableLanguage ?? []
+    const specialties = medicalSpecialtyValues(input.specialties ?? [])
 
     return {
         '@context': 'https://schema.org',
@@ -294,7 +337,9 @@ export function medicalClinicJsonLd(input: MedicalClinicInput): JsonLdNode {
             hasMap: input.mapsUrl?.trim(),
             address: addressFromBilingual(input.address, input.japanese === true),
             geo: geoCoordinates(input.latitude, input.longitude),
-            availableLanguage: languages.length > 0 ? [...languages] : undefined
+            availableLanguage: languages.length > 0 ? [...languages] : undefined,
+            medicalSpecialty: specialties.length > 0 ? specialties : undefined,
+            openingHoursSpecification: openingHoursSpecification(input.openingHours)
         })
     }
 }
@@ -355,6 +400,95 @@ export function breadcrumbListJsonLd(
             position: index + 1,
             name: item.label.trim(),
             item: canonicalUrl(pathOf(item.to ?? currentPath))
+        }))
+    }
+}
+
+export type ItemListEntry = {
+    name: string
+    /** Unlocalized directory path, such as a clinic page. */
+    path: string
+}
+
+/**
+ * The clinics a hub or facet page lists, in page order (#370). Clinic pages are generated in
+ * English and Japanese only, so a hub in another locale points at the English clinic page.
+ */
+export function itemListJsonLd(
+    entries: readonly ItemListEntry[],
+    localeCode: string = DEFAULT_LOCALE_CODE
+): JsonLdNode {
+    const itemLocale = isDirectoryPrerenderLocale(localeCode) ? localeCode : DEFAULT_LOCALE_CODE
+    const items = entries.filter(entry => entry.name.trim().length > 0)
+
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        numberOfItems: items.length,
+        itemListElement: items.map((entry, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: entry.name.trim(),
+            url: canonicalUrl(localizedPath(entry.path, itemLocale))
+        }))
+    }
+}
+
+/** A hub's clinic cards as ItemList entries, named in the page's language. */
+export function facilityItemListEntries(
+    facilities: readonly FacilitySearchResult[],
+    localeCode: string
+): ItemListEntry[] {
+    const japanese = isJapaneseLocale(localeCode)
+    return facilities.map(facility => ({
+        name: japanese
+            ? firstText(facility.nameJa, facility.nameEn)
+            : firstText(facility.nameEn, facility.nameJa),
+        path: facilityPath(facility)
+    }))
+}
+
+export type MedicalWebPageInput = {
+    title: string
+    description: string
+    /** Unlocalized, such as `/guides/bringing-medicine`. */
+    path: string
+    localeCode: string
+    reviewer: string
+    reviewerRole: string
+    /** `YYYY-MM-DD`. */
+    lastReviewed: string
+}
+
+/** A reviewed guide (#373): who checked it and when, so readers and search engines can see it. */
+export function medicalWebPageJsonLd(input: MedicalWebPageInput): JsonLdNode {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'MedicalWebPage',
+        name: input.title,
+        description: input.description,
+        url: canonicalUrl(localizedPath(input.path, input.localeCode)),
+        inLanguage: input.localeCode,
+        lastReviewed: input.lastReviewed,
+        reviewedBy: { '@type': 'Person', name: input.reviewer, jobTitle: input.reviewerRole },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` }
+    }
+}
+
+export type FaqEntry = {
+    question: string
+    answer: string
+}
+
+/** Questions a facet page answers from its own list (#371). Rendered on the page as well. */
+export function faqPageJsonLd(entries: readonly FaqEntry[]): JsonLdNode {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: entries.map(entry => ({
+            '@type': 'Question',
+            name: entry.question,
+            acceptedAnswer: { '@type': 'Answer', text: entry.answer }
         }))
     }
 }

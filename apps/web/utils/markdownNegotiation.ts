@@ -1,3 +1,5 @@
+import { guideMarkdownPath, guidePath, publishedGuides } from './guides'
+
 /**
  * Static generate cannot vary a response on Accept. Sibling `.md` files sit
  * next to the HTML pages. Dev and the preview server serve those URLs
@@ -10,6 +12,12 @@ const MARKDOWN_PAGES: Record<string, string> = {
     '/privacypolicy': '/privacypolicy.md',
     '/npo': '/npo.md',
     '/insurance': '/insurance.md'
+}
+
+/** A published guide's English twin (#373). */
+function guideMarkdownPathFor(pathname: string): string | undefined {
+    const guide = publishedGuides().find(entry => guidePath(entry.slug) === pathname)
+    return guide ? guideMarkdownPath(guide.slug) : undefined
 }
 
 export const MARKDOWN_NOT_FOUND_PATH = '/404.md'
@@ -46,7 +54,7 @@ export function markdownPathFor(pathname: string): string | undefined {
     const trimmed = pathname.length > 1 && pathname.endsWith('/')
         ? pathname.slice(0, -1)
         : pathname || '/'
-    return MARKDOWN_PAGES[trimmed]
+    return MARKDOWN_PAGES[trimmed] ?? guideMarkdownPathFor(trimmed)
 }
 
 /** File-like paths (assets, the markdown files themselves) are not negotiated. */

@@ -1103,10 +1103,10 @@
     "specialtiesHeading": "Chuyên khoa",
     "languagesHeading": "Ngôn ngữ",
     "languageChip": "{language}",
-    "specialtyHeading": "{specialty} tại {prefecture}",
-    "languageHeading": "Khám chữa bằng {language} tại {prefecture}",
-    "specialtyMeta": "Phòng khám và {specialty} tại {prefecture}, Nhật Bản. Địa chỉ, điện thoại và ngôn ngữ của nhân viên.",
-    "languageMeta": "Phòng khám và dịch vụ y tế bằng {language} tại {prefecture}, Nhật Bản.",
+    "specialtyHeading": "{specialty} tại {prefecture}: phòng khám có bác sĩ nói ngoại ngữ",
+    "languageHeading": "Bác sĩ và phòng khám nói {language} tại {prefecture}",
+    "specialtyMeta": "Tìm phòng khám {specialty} tại {prefecture}, Nhật Bản, có bác sĩ nói ngôn ngữ của bạn. Địa chỉ, điện thoại, giờ làm việc và ngôn ngữ bác sĩ sử dụng.",
+    "languageMeta": "Tìm bác sĩ, nha sĩ và phòng khám nói {language} tại {prefecture}, Nhật Bản. Địa chỉ, điện thoại, giờ làm việc và ngôn ngữ bác sĩ sử dụng.",
     "relatedSpecialtiesHeading": "Các chuyên khoa khác trong tỉnh này",
     "relatedLanguagesHeading": "Các ngôn ngữ khác trong tỉnh này",
     "nearbySpecialtyHeading": "{specialty} ở tỉnh khác",
@@ -1118,7 +1118,35 @@
     "genderHeading": "{doctors} tại {prefecture}",
     "genderMeta": "Phòng khám có {doctors} tại {prefecture}, Nhật Bản. Địa chỉ, điện thoại và ngôn ngữ của nhân viên.",
     "relatedGendersHeading": "Cũng trong tỉnh này",
-    "nearbyGenderHeading": "{doctors} ở tỉnh khác"
+    "nearbyGenderHeading": "{doctors} ở tỉnh khác",
+    "introSpecialty": "Find a Doc có {professionals} chuyên khoa {specialty} tại {clinics} ở {prefecture}.",
+    "introLanguage": "Find a Doc có {professionals} nói {language} tại {clinics} ở {prefecture}.",
+    "introGender": "Trang này có {professionals} tại {clinics} ở {prefecture}.",
+    "introOneCity": "Tất cả đều ở {city}.",
+    "introCities": "Các phòng khám này nằm ở {count} thành phố và quận, gồm có {cities}.",
+    "introLanguages": "Các ngôn ngữ khác được sử dụng ở đây gồm {languages}.",
+    "introInsurance": "Chưa có phòng khám nào cho biết nhận bảo hiểm y tế công của Nhật Bản. | 1 phòng khám cho biết nhận bảo hiểm y tế công của Nhật Bản. | {n} phòng khám cho biết nhận bảo hiểm y tế công của Nhật Bản.",
+    "introFemale": "Không có nhân viên y tế nào được ghi nhận là nữ. | Có 1 nhân viên y tế là nữ. | Có {n} nhân viên y tế là nữ.",
+    "introWeekend": "Chưa có phòng khám nào ghi giờ làm việc cuối tuần. | 1 phòng khám mở cửa vào thứ Bảy hoặc Chủ nhật. | {n} phòng khám mở cửa vào thứ Bảy hoặc Chủ nhật.",
+    "introClosing": "Mỗi phòng khám bên dưới có khu vực, giờ làm việc hôm nay và các ngôn ngữ được sử dụng tại đó. Mở trang phòng khám để xem địa chỉ và điện thoại. Giờ làm việc và bảo hiểm có thể thay đổi, hãy hỏi phòng khám trước khi đến.",
+    "languageSpecialtyHeading": "{specialty} tại {prefecture} có bác sĩ nói {language}",
+    "languageSpecialtyMeta": "Tìm phòng khám {specialty} tại {prefecture}, Nhật Bản, có bác sĩ nói {language}. Địa chỉ, điện thoại, giờ mở cửa và ngôn ngữ của từng bác sĩ.",
+    "introLanguageSpecialty": "Find a Doc có {professionals} làm {specialty} và nói {language}, tại {clinics} ở {prefecture}.",
+    "relatedLanguageSpecialtiesHeading": "Chuyên khoa khác có bác sĩ nói {language}",
+    "nearbyLanguageSpecialtyHeading": "{specialty} có bác sĩ nói {language} ở tỉnh khác",
+    "languageSpecialtiesHeading": "Bác sĩ nói {language} theo chuyên khoa",
+    "specialtyLanguagesHeading": "{specialty} theo ngôn ngữ",
+    "combinationsHeading": "Theo ngôn ngữ và chuyên khoa",
+    "languageSpecialtyChip": "{specialty} (nói {language})",
+    "faqHeading": "Câu hỏi về danh sách này",
+    "faqInsuranceQuestion": "Các phòng khám này có nhận bảo hiểm y tế công của Nhật không?",
+    "faqInsuranceAnswer": "Nhận bảo hiểm y tế công của Nhật: {accepted}. Chỉ tự chi trả: {selfPay}. Chưa rõ: {unknown}. Hãy hỏi phòng khám trước khi đến.",
+    "faqLanguagesQuestion": "Các bác sĩ trong danh sách còn nói những ngôn ngữ nào?",
+    "faqLanguagesAnswer": "Một số bác sĩ trong danh sách này còn nói {languages}. Mỗi phòng khám bên dưới ghi các ngôn ngữ được sử dụng tại đó.",
+    "faqCardQuestion": "Tôi có thể trả bằng thẻ tín dụng không?",
+    "faqCardAnswer": "Nhận thẻ tín dụng: {card}. Có ghi cách thanh toán khác, không ghi thẻ tín dụng: {noCard}. Chưa rõ cách thanh toán: {unknown}. Hãy hỏi phòng khám trước khi đến.",
+    "faqWeekendQuestion": "Có phòng khám nào mở cửa cuối tuần không?",
+    "faqWeekendAnswer": "Mở thứ Bảy hoặc Chủ nhật: {weekend}. Không ghi giờ cuối tuần: {weekday}. Chưa rõ giờ mở cửa: {unknown}."
   },
   "breadcrumbs": {
     "navLabel": "Đường dẫn",
@@ -1691,5 +1719,11 @@
   "filterChip": {
     "reset": "Đặt lại",
     "selected": "Đã chọn {count}"
+  },
+  "guidePage": {
+    "reviewed": "Được {reviewer} ({role}) xem xét ngày {date}.",
+    "disclaimer": "Hướng dẫn này là thông tin chung, không phải lời khuyên y tế hay pháp lý. Quy định có thể thay đổi, hãy xem các trang chính thức bên dưới và hỏi bác sĩ hoặc dược sĩ về trường hợp của bạn.",
+    "sourcesHeading": "Nguồn chính thức",
+    "relatedHeading": "Tìm phòng khám"
   }
 }

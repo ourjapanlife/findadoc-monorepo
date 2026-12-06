@@ -23,7 +23,8 @@ export function specialtyMessageKey(specialty: Specialty): string {
 }
 
 export type HubFacetLabelSource = {
-    kind: 'specialty' | 'language' | 'gender'
+    /** A language × specialty facet (#366) is named by its specialty; the page adds the language. */
+    kind: 'specialty' | 'language' | 'gender' | 'languageSpecialty'
     /** English facet label, as indexed today ("Dentistry", "English", "Female doctors"). */
     label: string
     specialty?: Specialty
@@ -47,7 +48,7 @@ export function hubFacetLabelSource(facet: HubFacetLabelSource): HubFacetLabelSo
 /**
  * A facet's name in the reader's language. Languages use `Intl.DisplayNames` ("英語").
  * Specialties use the `specialties` messages ("歯科", "牙医"), except in English, which
- * keeps the field name ("Dentistry in Tokyo") its indexed titles already use.
+ * keeps the field name ("Dentistry") inside the search-phrased facet title (#364).
  */
 export function hubFacetLabel(facet: HubFacetLabelSource, uiLocale: string, t: Translate): string {
     if (facet.kind === 'language') {

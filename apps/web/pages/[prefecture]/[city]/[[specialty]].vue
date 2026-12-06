@@ -26,6 +26,11 @@
             test-id="hub-city-language-list"
         />
         <HubRelatedFacets
+            :heading="t('hubPage.combinationsHeading')"
+            :items="combinationItems"
+            test-id="hub-city-combination-list"
+        />
+        <HubRelatedFacets
             :heading="t('hubPage.siblingCitiesHeading')"
             :items="siblingCityItems"
             test-id="hub-city-sibling-list"
@@ -58,6 +63,19 @@
             </p>
         </header>
 
+        <HubFacetIntro
+            :facet="facet"
+            :facet-label="facetLabel"
+            :prefecture="displayPrefecture"
+        />
+
+        <HubFacetFaq :entries="faqEntries" />
+
+        <HubRelatedFacets
+            :heading="combinationHeading"
+            :items="combinationItems"
+            test-id="hub-related-combinations"
+        />
         <HubRelatedFacets
             :heading="samePlaceHeading"
             :items="samePlaceItems"
@@ -78,25 +96,37 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
-import { canonicalPathMatches, facilityDocumentTitle, slugifySegment } from '~/utils/clinicPath'
+import { canonicalPathMatches, slugifySegment } from '~/utils/clinicPath'
 import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 import { cityHubCrumbs, facetCrumbs } from '~/utils/directoryLinks'
-import { breadcrumbListJsonLd, jsonLdScript } from '~/utils/structuredData'
+import {
+    breadcrumbListJsonLd,
+    facilityItemListEntries,
+    faqPageJsonLd,
+    itemListJsonLd,
+    jsonLdScript
+} from '~/utils/structuredData'
+import { facetFaqEntries } from '~/utils/facetFaq'
+import { facetIntroStats } from '~/utils/facetIntro'
 import { loadPrefectureLeaf } from '~/utils/hubDirectory'
 import { useDirectoryRelatedLinks } from '~/composables/useDirectoryLinks'
 import { hubFacetLabel, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
+import { languageFacetPathFromSlugs } from '~/utils/facetPath'
+import { languageName } from '~/utils/languageName'
 import {
     isIndexableCityHub,
     isReservedHubSegment,
     prefectureHubPathFromSlug
 } from '~/utils/hubPath'
-import { formatPageTitle } from '~/utils/site'
+import { formatPageTitle, headingDocumentTitle } from '~/utils/site'
 
 const route = useRoute()
 const { t, locale } = useI18n()
 
 const prefectureSlug = slugifySegment(String(route.params.prefecture ?? ''))
 const secondSlug = slugifySegment(String(route.params.city ?? ''))
+// Only a language × specialty facet has a third segment (`/tokyo/english-speaking/dentistry`, #366).
+const thirdSlug = slugifySegment(String(route.params.specialty ?? '')) || undefined
 
 if (!prefectureSlug || !secondSlug || isReservedHubSegment(prefectureSlug)) {
     throw createError({ statusCode: 404, statusMessage: 'Page not found' })
@@ -111,8 +141,8 @@ if (
 }
 
 const { data } = await useAsyncData(
-    `hub-leaf:${prefectureSlug}:${secondSlug}`,
-    () => loadPrefectureLeaf(prefectureSlug, secondSlug)
+    `hub-leaf:${prefectureSlug}:${secondSlug}:${thirdSlug ?? ''}`,
+    () => loadPrefectureLeaf(prefectureSlug, secondSlug, thirdSlug)
 )
 
 if (!data.value) {
@@ -143,8 +173,22 @@ function translatedFacetLabel(item: { label: string, facet?: HubFacetLabelSource
 
 // The facet in the reader's language ("英語", "牙医"). English keeps the indexed label.
 const facetLabel = computed(() => (facet.value ? hubFacetLabel(facet.value, locale.value, t) : ''))
+// A combined facet also names its language ("English", "英語").
+const facetLanguage = computed(() => (facet.value?.locale ? languageName(facet.value.locale, locale.value) : ''))
+const languageFacetPath = computed(() => (
+    facet.value?.kind === 'languageSpecialty' && facet.value.locale
+        ? languageFacetPathFromSlugs(facet.value.prefectureSlug, facet.value.locale)
+        : undefined
+))
 
 const heading = computed(() => {
+    if (facet.value?.kind === 'languageSpecialty') {
+        return t('hubPage.languageSpecialtyHeading', {
+            specialty: facetLabel.value,
+            language: facetLanguage.value,
+            prefecture: displayPrefecture.value
+        })
+    }
     if (facet.value?.kind === 'specialty') {
         return t('hubPage.specialtyHeading', {
             specialty: facetLabel.value,
@@ -177,6 +221,10 @@ const crumbs = computed(() => {
     if (facet.value) {
         return facetCrumbs({
             ...shared,
+            parentFacetLabel: languageFacetPath.value
+                ? t('hubPage.languageChip', { language: facetLanguage.value })
+                : undefined,
+            parentFacetPath: languageFacetPath.value,
             facetLabel: facetLabel.value
         })
     }
@@ -199,13 +247,53 @@ const siblingCityItems = computed(() => (related.value?.siblingCities ?? []).map
     path: item.path,
     label: hubPlaceName(item.label, item.labelJa, locale.value)
 })))
+const faqEntries = computed(() => {
+    if (!facet.value) {
+        return []
+    }
+    const stats = facetIntroStats(facet.value)
+    const names = stats.otherLanguages.map(code => languageName(code, locale.value))
+    const languages = names.length
+        ? new Intl.ListFormat(locale.value, { style: 'long', type: 'conjunction' }).format(names)
+        : ''
+    return facetFaqEntries(stats, t, languages)
+})
+// Chips name what the heading does not: the specialty on a language page, the language on a
+// specialty page, and both on a city page (#367).
+const combinationHeading = computed(() => {
+    if (facet.value?.kind === 'language') {
+        return t('hubPage.languageSpecialtiesHeading', { language: facetLabel.value })
+    }
+    return t('hubPage.specialtyLanguagesHeading', { specialty: facetLabel.value })
+})
+const combinationItems = computed(() => (related.value?.combinations ?? []).map(item => {
+    const specialty = hubFacetLabel({ ...item, kind: 'specialty' }, locale.value, t)
+    const language = item.locale ? languageName(item.locale, locale.value) : ''
+    let label = t('hubPage.languageSpecialtyChip', { specialty, language })
+    if (facet.value?.kind === 'language') {
+        label = specialty
+    } else if (facet.value?.kind === 'specialty') {
+        label = t('hubPage.languageChip', { language })
+    }
+    return { path: item.path, label }
+}))
 const SAME_PLACE_HEADING_KEYS = {
     specialty: 'hubPage.relatedSpecialtiesHeading',
     language: 'hubPage.relatedLanguagesHeading',
-    gender: 'hubPage.relatedGendersHeading'
+    gender: 'hubPage.relatedGendersHeading',
+    languageSpecialty: 'hubPage.relatedLanguageSpecialtiesHeading'
 } as const
-const samePlaceHeading = computed(() => t(SAME_PLACE_HEADING_KEYS[facet.value?.kind ?? 'specialty']))
+const samePlaceHeading = computed(() => t(
+    SAME_PLACE_HEADING_KEYS[facet.value?.kind ?? 'specialty'],
+    { language: facetLanguage.value }
+))
 const nearbyHeading = computed(() => {
+    if (facet.value?.kind === 'languageSpecialty') {
+        return t('hubPage.nearbyLanguageSpecialtyHeading', {
+            specialty: facetLabel.value,
+            language: facetLanguage.value
+        })
+    }
     if (facet.value?.kind === 'language') {
         return t('hubPage.nearbyLanguageHeading', { language: facetLabel.value })
     }
@@ -225,9 +313,16 @@ const nearbyItems = computed(() => (related.value?.nearbySame ?? []).map(item =>
     label: hubPlaceName(item.label, item.labelJa, locale.value)
 })))
 // The heading is translated, so the title is too. English titles are unchanged.
-const documentTitle = computed(() => facilityDocumentTitle(heading.value))
+const documentTitle = computed(() => headingDocumentTitle(heading.value))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 const metaDescription = computed(() => {
+    if (facet.value?.kind === 'languageSpecialty') {
+        return t('hubPage.languageSpecialtyMeta', {
+            specialty: facetLabel.value,
+            language: facetLanguage.value,
+            prefecture: displayPrefecture.value
+        })
+    }
     if (facet.value?.kind === 'specialty') {
         return t('hubPage.specialtyMeta', {
             specialty: facetLabel.value,
@@ -275,7 +370,15 @@ if (!canonicalPathMatches(route.path, canonicalPath.value)) {
             ...(robots.value ? [{ name: 'robots', content: robots.value, key: 'robots' }] : [])
         ]),
         script: computed(() => [
-            jsonLdScript('ld-breadcrumb', breadcrumbListJsonLd(crumbs.value, canonicalPath.value, locale.value))
+            jsonLdScript('ld-breadcrumb', breadcrumbListJsonLd(crumbs.value, canonicalPath.value, locale.value)),
+            // A noindex city hub is not a list we ask search engines to read (#370).
+            ...(robots.value
+                ? []
+                : [jsonLdScript('ld-item-list', itemListJsonLd(
+                    facilityItemListEntries(city.value?.facilities ?? facet.value?.facilities ?? [], locale.value),
+                    locale.value
+                ))]),
+            ...(faqEntries.value.length ? [jsonLdScript('ld-faq', faqPageJsonLd(faqEntries.value))] : [])
         ])
     })
 }

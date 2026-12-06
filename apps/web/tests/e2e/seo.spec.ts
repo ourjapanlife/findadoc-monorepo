@@ -2,7 +2,7 @@ import { expect } from '@playwright/test'
 import { test } from './fixtures'
 import { indexableMarketingPaths } from '../../utils/sitemap'
 import { facilityIdFromSlugParam } from '../../utils/clinicPath'
-import { isFacetSecondSegment } from '../../utils/facetPath'
+import { isFacetSecondSegment, parseLanguageSpecialtySegments } from '../../utils/facetPath'
 import { hubSitemapUrls } from '../../utils/hubIndex'
 import { unlocalizedPath } from '../../utils/localePath'
 import { canonicalUrl, socialImageForPath } from '../../utils/seo'
@@ -92,6 +92,11 @@ test.describe('Discovery and social meta', () => {
         }
         for (const path of extraPaths) {
             const parts = path.split('/').filter(Boolean)
+            // A facet is `/tokyo/dentistry`, or a language × specialty facet `/tokyo/english-speaking/dentistry` (#366).
+            if (parts.length === 3) {
+                expect(parseLanguageSpecialtySegments(parts[1] ?? '', parts[2] ?? ''), path).toBeDefined()
+                continue
+            }
             expect(parts, path).toHaveLength(2)
             expect(isFacetSecondSegment(parts[1] ?? ''), path).toBe(true)
         }

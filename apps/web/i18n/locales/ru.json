@@ -1103,10 +1103,10 @@
     "specialtiesHeading": "Специальности",
     "languagesHeading": "Языки",
     "languageChip": "{language}",
-    "specialtyHeading": "{specialty} в {prefecture}",
-    "languageHeading": "Помощь на {language} в {prefecture}",
-    "specialtyMeta": "Клиники и {specialty} в {prefecture}, Япония. Адрес, телефон и языки персонала.",
-    "languageMeta": "Клиники и медицинские услуги на {language} в {prefecture}, Япония.",
+    "specialtyHeading": "{specialty} в {prefecture}: клиники с многоязычными врачами",
+    "languageHeading": "Врачи и клиники в {prefecture}, язык: {language}",
+    "specialtyMeta": "Клиники ({specialty}) в {prefecture}, Япония, с врачами, которые говорят на вашем языке. Адрес, телефон, часы работы и языки врачей.",
+    "languageMeta": "Врачи, стоматологи и клиники в {prefecture}, Япония, язык: {language}. Адрес, телефон, часы работы и языки врачей.",
     "relatedSpecialtiesHeading": "Другие специальности в этой префектуре",
     "relatedLanguagesHeading": "Другие языки в этой префектуре",
     "nearbySpecialtyHeading": "{specialty} в других префектурах",
@@ -1118,7 +1118,35 @@
     "genderHeading": "{doctors}: {prefecture}",
     "genderMeta": "Клиники, где принимают {doctors}, в {prefecture}, Япония. Адрес, телефон и языки персонала.",
     "relatedGendersHeading": "Также в этой префектуре",
-    "nearbyGenderHeading": "{doctors} в других префектурах"
+    "nearbyGenderHeading": "{doctors} в других префектурах",
+    "introSpecialty": "Find a Doc: {specialty}, {prefecture}. В списке: {professionals}, {clinics}.",
+    "introLanguage": "Find a Doc: {prefecture}, язык: {language}. В списке: {professionals}, {clinics}.",
+    "introGender": "На этой странице — {prefecture}. В списке: {professionals}, {clinics}.",
+    "introOneCity": "Все находятся в районе {city}.",
+    "introCities": "Клиники находятся в {count} городах и районах, в том числе: {cities}.",
+    "introLanguages": "Другие языки: {languages}.",
+    "introInsurance": "Пока ни одна клиника не сообщила, что принимает японскую государственную медицинскую страховку. | Клиник, принимающих японскую государственную медицинскую страховку: 1. | Клиник, принимающих японскую государственную медицинскую страховку: {n}.",
+    "introFemale": "Женщин среди специалистов в списке не отмечено. | Женщин среди специалистов в списке: 1. | Женщин среди специалистов в списке: {n}.",
+    "introWeekend": "Ни одна клиника не указала часы работы в выходные. | Клиник, открытых в субботу или воскресенье: 1. | Клиник, открытых в субботу или воскресенье: {n}.",
+    "introClosing": "Для каждой клиники ниже указаны район, часы работы на сегодня и языки, на которых там говорят. Адрес и телефон — на странице клиники. Часы работы и страховка могут меняться, поэтому уточняйте в клинике перед визитом.",
+    "languageSpecialtyHeading": "{specialty} в {prefecture}, язык врачей: {language}",
+    "languageSpecialtyMeta": "Клиники {prefecture} по направлению «{specialty}», где врач говорит на языке: {language}. Адрес, телефон, часы работы и языки каждого врача.",
+    "introLanguageSpecialty": "Find a Doc: {prefecture}, направление «{specialty}», язык: {language}. В списке: {professionals}, {clinics}.",
+    "relatedLanguageSpecialtiesHeading": "Другие направления, язык: {language}",
+    "nearbyLanguageSpecialtyHeading": "{specialty} в других префектурах, язык: {language}",
+    "languageSpecialtiesHeading": "Врачи по направлениям, язык: {language}",
+    "specialtyLanguagesHeading": "{specialty}: по языкам",
+    "combinationsHeading": "По языку и направлению",
+    "languageSpecialtyChip": "{specialty} (язык: {language})",
+    "faqHeading": "Вопросы об этом списке",
+    "faqInsuranceQuestion": "Принимают ли эти клиники японскую государственную медицинскую страховку?",
+    "faqInsuranceAnswer": "Принимают японскую государственную страховку: {accepted}. Только за свой счёт: {selfPay}. Пока неизвестно: {unknown}. Уточните в клинике перед визитом.",
+    "faqLanguagesQuestion": "На каких ещё языках говорят врачи из этого списка?",
+    "faqLanguagesAnswer": "Некоторые врачи из этого списка говорят также на языках: {languages}. У каждой клиники ниже указаны языки, на которых там говорят.",
+    "faqCardQuestion": "Можно ли оплатить кредитной картой?",
+    "faqCardAnswer": "Принимают кредитные карты: {card}. Другие способы оплаты указаны, кредитная карта не указана: {noCard}. Способы оплаты пока неизвестны: {unknown}. Уточните в клинике перед визитом.",
+    "faqWeekendQuestion": "Есть ли клиники, работающие в выходные?",
+    "faqWeekendAnswer": "Работают в субботу или воскресенье: {weekend}. Часы работы в выходные не указаны: {weekday}. Часы работы пока неизвестны: {unknown}."
   },
   "breadcrumbs": {
     "navLabel": "Навигационная цепочка",
@@ -1691,5 +1719,11 @@
   "filterChip": {
     "reset": "Сбросить",
     "selected": "Выбрано: {count}"
+  },
+  "guidePage": {
+    "reviewed": "Проверено: {reviewer} ({role}), {date}.",
+    "disclaimer": "Это общая информация, а не медицинская или юридическая консультация. Правила меняются: проверьте официальные страницы ниже и спросите врача или фармацевта о вашей ситуации.",
+    "sourcesHeading": "Официальные источники",
+    "relatedHeading": "Найти клинику"
   }
 }

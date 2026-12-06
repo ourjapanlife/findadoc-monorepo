@@ -1,5 +1,5 @@
 import { expect } from 'chai'
-import { Specialty, type Facility } from '@findadoc/graphql'
+import { OpeningDay, Specialty, type Facility } from '@findadoc/graphql'
 import { facilityPhone, facilityWebsiteUrl } from '@/utils/searchDirectory'
 import {
     CONTACT_EMAIL,
@@ -11,8 +11,11 @@ import {
 import {
     breadcrumbListJsonLd,
     displayedLanguageCodes,
+    facilityItemListEntries,
+    itemListJsonLd,
     medicalClinicJsonLd,
     medicalSpecialtyValues,
+    openingHoursSpecification,
     organizationJsonLd,
     physicianJsonLd,
     serializeJsonLd
@@ -152,6 +155,72 @@ describe('medicalClinicJsonLd', () => {
     })
 })
 
+describe('openingHoursSpecification', () => {
+    it('writes one specification per block, with public holidays and midnight closing', () => {
+        const specs = openingHoursSpecification([
+            { day: OpeningDay.Monday, opens: '09:00', closes: '12:30' },
+            { day: OpeningDay.Monday, opens: '14:00', closes: '18:00' },
+            { day: OpeningDay.PublicHoliday, opens: '10:00', closes: '24:00' }
+        ])
+
+        expect(specs).to.deep.equal([
+            { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Monday', opens: '09:00', closes: '12:30' },
+            { '@type': 'OpeningHoursSpecification', dayOfWeek: 'https://schema.org/Monday', opens: '14:00', closes: '18:00' },
+            {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: 'https://schema.org/PublicHolidays',
+                opens: '10:00',
+                closes: '23:59'
+            }
+        ])
+    })
+
+    it('leaves out a 23:59 to 24:00 block, which would close as it opens', () => {
+        expect(openingHoursSpecification([
+            { day: OpeningDay.Friday, opens: '23:59', closes: '24:00' }
+        ])).to.deep.equal([])
+    })
+
+    it('returns nothing when the hours are unknown', () => {
+        expect(openingHoursSpecification([])).to.deep.equal([])
+        expect(openingHoursSpecification(null)).to.deep.equal([])
+    })
+})
+
+describe('medicalClinicJsonLd hours and specialties', () => {
+    it('adds the clinic specialties and published hours', () => {
+        const node = medicalClinicJsonLd({
+            name: 'Example Dental',
+            pagePath: '/clinic/tokyo/shibuya/example--abc',
+            openingHours: [{ day: OpeningDay.Saturday, opens: '09:00', closes: '13:00' }],
+            specialties: [
+                { code: Specialty.Dentistry, label: 'Dentistry' },
+                { code: Specialty.PediatricDentistry, label: 'Pediatric dentistry' }
+            ]
+        })
+
+        expect(node.medicalSpecialty).to.deep.equal(['https://schema.org/Dentistry', 'Pediatric dentistry'])
+        expect(node.openingHoursSpecification).to.deep.equal([{
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: 'https://schema.org/Saturday',
+            opens: '09:00',
+            closes: '13:00'
+        }])
+    })
+
+    it('leaves hours and specialties off when the page has none', () => {
+        const node = medicalClinicJsonLd({
+            name: 'Example Dental',
+            pagePath: '/clinic/tokyo/shibuya/example--abc',
+            openingHours: [],
+            specialties: []
+        })
+
+        expect(node).to.not.have.property('openingHoursSpecification')
+        expect(node).to.not.have.property('medicalSpecialty')
+    })
+})
+
 describe('physicianJsonLd', () => {
     it('names the doctor, their specialty, languages, and clinics', () => {
         const node = physicianJsonLd({
@@ -239,6 +308,52 @@ describe('breadcrumbListJsonLd', () => {
                 }
             ]
         })
+    })
+})
+
+describe('itemListJsonLd', () => {
+    it('lists clinic pages in page order, localized for English and Japanese', () => {
+        const node = itemListJsonLd([
+            { name: 'First Clinic', path: '/clinic/tokyo/minato/first--a' },
+            { name: ' ', path: '/clinic/tokyo/minato/blank--b' },
+            { name: 'Second Clinic', path: '/clinic/tokyo/minato/second--c' }
+        ], 'ja-JP')
+
+        expect(node).to.deep.equal({
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            numberOfItems: 2,
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'First Clinic', url: `${SITE_ORIGIN}/ja-JP/clinic/tokyo/minato/first--a` },
+                { '@type': 'ListItem', position: 2, name: 'Second Clinic', url: `${SITE_ORIGIN}/ja-JP/clinic/tokyo/minato/second--c` }
+            ]
+        })
+    })
+
+    it('points a hub in another locale at the English clinic page', () => {
+        const node = itemListJsonLd([{ name: 'First Clinic', path: '/clinic/tokyo/minato/first--a' }], 'zh-CN')
+        const [item] = node.itemListElement as { url: string }[]
+
+        expect(item?.url).to.equal(`${SITE_ORIGIN}/clinic/tokyo/minato/first--a`)
+    })
+})
+
+describe('facilityItemListEntries', () => {
+    const facility = {
+        id: 'abc',
+        nameEn: 'Example Clinic',
+        nameJa: '例クリニック',
+        contact: { address: { cityEn: 'Minato', prefectureEn: 'Tokyo' } },
+        healthcareProfessionals: []
+    }
+
+    it('names each clinic in the page language and points at its clinic page', () => {
+        const [english] = facilityItemListEntries([facility] as never, 'en-US')
+        const [japanese] = facilityItemListEntries([facility] as never, 'ja-JP')
+
+        expect(english?.name).to.equal('Example Clinic')
+        expect(japanese?.name).to.equal('例クリニック')
+        expect(english?.path).to.match(/^\/clinic\/tokyo\/minato\//)
     })
 })
 

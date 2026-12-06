@@ -58,9 +58,10 @@ const UNTITLED_ROUTE_PREFIXES = ['/my-page', '/u', '/login', '/404'] as const
 /**
  * Directory entity pages set their own `<title>` from the record. They are not
  * in PAGE_META_TITLE_ROUTES (one key cannot cover hundreds of clinics or
- * doctors) and must not fall through to the brand-only title in `app.vue`.
+ * doctors) and must not fall through to the brand-only title in `app.vue`. A guide (#373)
+ * sets its title from its own text and is generated in the hub locales, like a facet.
  */
-const ENTITY_ROUTE_PREFIXES = ['/clinic', '/doctor', '/book'] as const
+const ENTITY_ROUTE_PREFIXES = ['/clinic', '/doctor', '/book', '/guides'] as const
 
 function normalisePagePath(path: string): string {
     return unlocalizedPath(path)
