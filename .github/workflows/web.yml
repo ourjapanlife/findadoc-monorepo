@@ -223,9 +223,12 @@ jobs:
 
       # Pages, slashed page URLs, and unknown paths, on the site just published: the preview on a pull
       # request, www.findadoc.jp on main. Amplify can take a minute to serve a new deployment.
+      # The custom headers are checked on main only: Amplify applies them on a production deploy,
+      # and a preview cannot show a header change that Infra has not deployed yet.
       - name: Check the site URLs
         env:
           SITE_URL: ${{ github.event_name == 'pull_request' && steps.publish.outputs.url || 'https://www.findadoc.jp' }}
+          HEADERS: ${{ github.event_name == 'pull_request' && '0' || '1' }}
         run: bash .github/scripts/check-site-urls.sh "$SITE_URL"
 
       - name: Measure the preview

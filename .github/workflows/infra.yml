@@ -113,11 +113,11 @@ jobs:
 
       # Amplify rules cannot be tested before deploy: previews use the production app's rules.
       # Fails on a wrong status or a redirect loop on the live site. The slashed URLs come from the
-      # web build, which deploys on its own, so the Web workflow checks those.
+      # web build, which deploys on its own, so the Web workflow checks those. Amplify applies new
+      # custom headers only on the next site deploy, so the Web workflow checks the headers too.
       - name: Check the live site rules
         run: bash .github/scripts/check-site-urls.sh https://www.findadoc.jp
         env:
           SLASHED: '0'
           NOT_FOUND_PAGE: '1'
           APEX_URL: https://findadoc.jp
-          HEADERS: '1'
