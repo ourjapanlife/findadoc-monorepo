@@ -11,6 +11,8 @@ import {
 import {
     breadcrumbListJsonLd,
     displayedLanguageCodes,
+    facilityItemListEntries,
+    itemListJsonLd,
     medicalClinicJsonLd,
     medicalSpecialtyValues,
     openingHoursSpecification,
@@ -300,6 +302,52 @@ describe('breadcrumbListJsonLd', () => {
                 }
             ]
         })
+    })
+})
+
+describe('itemListJsonLd', () => {
+    it('lists clinic pages in page order, localized for English and Japanese', () => {
+        const node = itemListJsonLd([
+            { name: 'First Clinic', path: '/clinic/tokyo/minato/first--a' },
+            { name: ' ', path: '/clinic/tokyo/minato/blank--b' },
+            { name: 'Second Clinic', path: '/clinic/tokyo/minato/second--c' }
+        ], 'ja-JP')
+
+        expect(node).to.deep.equal({
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            numberOfItems: 2,
+            itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'First Clinic', url: `${SITE_ORIGIN}/ja-JP/clinic/tokyo/minato/first--a` },
+                { '@type': 'ListItem', position: 2, name: 'Second Clinic', url: `${SITE_ORIGIN}/ja-JP/clinic/tokyo/minato/second--c` }
+            ]
+        })
+    })
+
+    it('points a hub in another locale at the English clinic page', () => {
+        const node = itemListJsonLd([{ name: 'First Clinic', path: '/clinic/tokyo/minato/first--a' }], 'zh-CN')
+        const [item] = node.itemListElement as { url: string }[]
+
+        expect(item?.url).to.equal(`${SITE_ORIGIN}/clinic/tokyo/minato/first--a`)
+    })
+})
+
+describe('facilityItemListEntries', () => {
+    const facility = {
+        id: 'abc',
+        nameEn: 'Example Clinic',
+        nameJa: '例クリニック',
+        contact: { address: { cityEn: 'Minato', prefectureEn: 'Tokyo' } },
+        healthcareProfessionals: []
+    }
+
+    it('names each clinic in the page language and points at its clinic page', () => {
+        const [english] = facilityItemListEntries([facility] as never, 'en-US')
+        const [japanese] = facilityItemListEntries([facility] as never, 'ja-JP')
+
+        expect(english?.name).to.equal('Example Clinic')
+        expect(japanese?.name).to.equal('例クリニック')
+        expect(english?.path).to.match(/^\/clinic\/tokyo\/minato\//)
     })
 })
 

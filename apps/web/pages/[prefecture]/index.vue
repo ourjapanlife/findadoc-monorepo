@@ -132,7 +132,7 @@ import { canonicalPathMatches, facilityDocumentTitle, slugifySegment } from '~/u
 import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 import { loadPrefectureFacets, loadPrefectureHub } from '~/utils/hubDirectory'
 import { prefectureHubCrumbs } from '~/utils/directoryLinks'
-import { breadcrumbListJsonLd, jsonLdScript } from '~/utils/structuredData'
+import { breadcrumbListJsonLd, facilityItemListEntries, itemListJsonLd, jsonLdScript } from '~/utils/structuredData'
 import { isReservedHubSegment } from '~/utils/hubPath'
 import { hubFacetLabel, hubPlaceName } from '~/utils/hubLabels'
 import { formatPageTitle } from '~/utils/site'
@@ -212,7 +212,11 @@ if (!canonicalPathMatches(route.path, data.value.path)) {
             { name: 'twitter:description', content: metaDescription.value, key: 'twitter:description' }
         ]),
         script: computed(() => [
-            jsonLdScript('ld-breadcrumb', breadcrumbListJsonLd(crumbs.value, prefecture.value.path, locale.value))
+            jsonLdScript('ld-breadcrumb', breadcrumbListJsonLd(crumbs.value, prefecture.value.path, locale.value)),
+            jsonLdScript('ld-item-list', itemListJsonLd(
+                facilityItemListEntries(prefecture.value.facilities, locale.value),
+                locale.value
+            ))
         ])
     })
 }

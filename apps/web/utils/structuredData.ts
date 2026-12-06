@@ -1,6 +1,9 @@
 import { OpeningDay, Specialty, type OpeningHours } from '@findadoc/graphql'
-import { DEFAULT_LOCALE_CODE, LOCALE_CODES, localizedPath } from './localePath'
+import { DEFAULT_LOCALE_CODE, isDirectoryPrerenderLocale, LOCALE_CODES, localizedPath } from './localePath'
+import { facilityPath } from './clinicPath'
+import { isJapaneseLocale } from './activeLocale'
 import { canonicalUrl } from './seo'
+import type { FacilitySearchResult } from './searchDirectory'
 import {
     CONTACT_EMAIL,
     NPO_FOUNDING_DATE,
@@ -395,6 +398,50 @@ export function breadcrumbListJsonLd(
             item: canonicalUrl(pathOf(item.to ?? currentPath))
         }))
     }
+}
+
+export type ItemListEntry = {
+    name: string
+    /** Unlocalized directory path, such as a clinic page. */
+    path: string
+}
+
+/**
+ * The clinics a hub or facet page lists, in page order (#370). Clinic pages are generated in
+ * English and Japanese only, so a hub in another locale points at the English clinic page.
+ */
+export function itemListJsonLd(
+    entries: readonly ItemListEntry[],
+    localeCode: string = DEFAULT_LOCALE_CODE
+): JsonLdNode {
+    const itemLocale = isDirectoryPrerenderLocale(localeCode) ? localeCode : DEFAULT_LOCALE_CODE
+    const items = entries.filter(entry => entry.name.trim().length > 0)
+
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        numberOfItems: items.length,
+        itemListElement: items.map((entry, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: entry.name.trim(),
+            url: canonicalUrl(localizedPath(entry.path, itemLocale))
+        }))
+    }
+}
+
+/** A hub's clinic cards as ItemList entries, named in the page's language. */
+export function facilityItemListEntries(
+    facilities: readonly FacilitySearchResult[],
+    localeCode: string
+): ItemListEntry[] {
+    const japanese = isJapaneseLocale(localeCode)
+    return facilities.map(facility => ({
+        name: japanese
+            ? firstText(facility.nameJa, facility.nameEn)
+            : firstText(facility.nameEn, facility.nameJa),
+        path: facilityPath(facility)
+    }))
 }
 
 export function organizationJsonLd(): JsonLdNode {

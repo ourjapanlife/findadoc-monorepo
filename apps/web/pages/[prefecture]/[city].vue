@@ -81,7 +81,7 @@ import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#impor
 import { canonicalPathMatches, facilityDocumentTitle, slugifySegment } from '~/utils/clinicPath'
 import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 import { cityHubCrumbs, facetCrumbs } from '~/utils/directoryLinks'
-import { breadcrumbListJsonLd, jsonLdScript } from '~/utils/structuredData'
+import { breadcrumbListJsonLd, facilityItemListEntries, itemListJsonLd, jsonLdScript } from '~/utils/structuredData'
 import { loadPrefectureLeaf } from '~/utils/hubDirectory'
 import { useDirectoryRelatedLinks } from '~/composables/useDirectoryLinks'
 import { hubFacetLabel, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
@@ -275,7 +275,14 @@ if (!canonicalPathMatches(route.path, canonicalPath.value)) {
             ...(robots.value ? [{ name: 'robots', content: robots.value, key: 'robots' }] : [])
         ]),
         script: computed(() => [
-            jsonLdScript('ld-breadcrumb', breadcrumbListJsonLd(crumbs.value, canonicalPath.value, locale.value))
+            jsonLdScript('ld-breadcrumb', breadcrumbListJsonLd(crumbs.value, canonicalPath.value, locale.value)),
+            // A noindex city hub is not a list we ask search engines to read (#370).
+            ...(robots.value
+                ? []
+                : [jsonLdScript('ld-item-list', itemListJsonLd(
+                    facilityItemListEntries(city.value?.facilities ?? facet.value?.facilities ?? [], locale.value),
+                    locale.value
+                ))])
         ])
     })
 }
