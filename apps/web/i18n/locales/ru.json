@@ -77,6 +77,7 @@
     "siteName": "Find a Doc, Japan",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
+    "skipToContent": "Перейти к основному содержанию",
     "loading": "Загрузка",
     "close": "Закрыть",
     "cancel": "Отмена"
@@ -103,7 +104,21 @@
     "involveAdd": "Добавить врача",
     "involveLinkedin": "Подписаться на нас",
     "involveContribute": "Внести вклад",
-    "sectionNavLabel": "На этой странице"
+    "sectionNavLabel": "На этой странице",
+    "roles": {
+      "boardMember": "Член правления",
+      "ceo": "Генеральный директор",
+      "coFounder": "Сооснователь",
+      "cto": "Технический директор",
+      "design": "Дизайн",
+      "developer": "Разработчик",
+      "languageSupport": "Языковая поддержка",
+      "medicalSocialWelfareExpert": "Эксперт в области медицины и социального обеспечения",
+      "moderationLead": "Руководитель модерации",
+      "publicHealthExpert": "Эксперт в области общественного здравоохранения",
+      "representativeDirector": "Представительный директор",
+      "uiUxDesigner": "UI/UX-дизайнер"
+    }
   },
   "footer": {
     "poweredBy": "При поддержке {name}",
@@ -331,7 +346,7 @@
     "loadMoreCount": "Показать ещё (осталось {n})"
   },
   "searchResultsDetails": {
-    "speaks": " Этот доктор говорит на ",
+    "speaks": "Языки",
     "lastUpdate": "Обновлено",
     "healthcareProfessionals": "Медицинские специалисты",
     "callNow": "Позвонить",
@@ -1145,6 +1160,7 @@
   "doctorPage": {
     "backToSearch": "К поиску",
     "metaDescription": "{name} — {specialties}. Языки: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties}, {clinic}, {city}. Языки: {languages}.",
     "specialtiesFallback": "медицинский специалист",
     "languagesFallback": "языки в профиле",
     "specialties": "Специальности",
@@ -1201,6 +1217,7 @@
     "introWeekend": "Ни одна клиника не указала часы работы в выходные. | Клиник, открытых в субботу или воскресенье: 1. | Клиник, открытых в субботу или воскресенье: {n}.",
     "introClosing": "Для каждой клиники ниже указаны район, часы работы на сегодня и языки, на которых там говорят. Адрес и телефон — на странице клиники. Часы работы и страховка могут меняться, поэтому уточняйте в клинике перед визитом.",
     "languageSpecialtyHeading": "{specialty} в {prefecture}, язык врачей: {language}",
+    "languageSpecialtyShortTitle": "{specialty} в {prefecture} ({language})",
     "languageSpecialtyMeta": "Клиники {prefecture} по направлению «{specialty}», где врач говорит на языке: {language}. Адрес, телефон, часы работы и языки каждого врача.",
     "introLanguageSpecialty": "Find a Doc: {prefecture}, направление «{specialty}», язык: {language}. В списке: {professionals}, {clinics}.",
     "relatedLanguageSpecialtiesHeading": "Другие направления, язык: {language}",

@@ -240,11 +240,12 @@ export function buildFacilityUpdatePatch(
     const updatePatch: Record<string, unknown> = {}
     const becomingOnline = fields.online === true
 
+    // Names are stored without surrounding spaces, which would show in titles and Maps searches.
     if (fields.nameEn !== undefined) {
-        updatePatch.name_en = fields.nameEn
+        updatePatch.name_en = typeof fields.nameEn === 'string' ? fields.nameEn.trim() : fields.nameEn
     }
     if (fields.nameJa !== undefined) {
-        updatePatch.name_ja = fields.nameJa
+        updatePatch.name_ja = typeof fields.nameJa === 'string' ? fields.nameJa.trim() : fields.nameJa
     }
     if (fields.contact !== undefined && fields.contact !== null) {
         updatePatch.contact = contactUpdateForStorage(
@@ -816,8 +817,8 @@ export async function createFacility(
             const insertedFacility = await transaction
                 .insertInto('facilities')
                 .values({
-                    name_en: facilityInput.nameEn,
-                    name_ja: facilityInput.nameJa,
+                    name_en: facilityInput.nameEn.trim(),
+                    name_ja: facilityInput.nameJa.trim(),
                     contact: canonicalContact.contact,
                     map_latitude: isOnline ? null : (facilityInput.mapLatitude ?? null),
                     map_longitude: isOnline ? null : (facilityInput.mapLongitude ?? null),

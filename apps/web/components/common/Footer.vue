@@ -27,9 +27,9 @@
 
                 <!-- Explore -->
                 <nav :aria-label="t('footer.exploreHeading')">
-                    <h3 class="mb-3 text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
+                    <h2 class="mb-3 text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
                         {{ t('footer.exploreHeading') }}
-                    </h3>
+                    </h2>
                     <ul class="m-0 flex list-none flex-col gap-2 p-0">
                         <li>
                             <NuxtLink
@@ -61,9 +61,9 @@
 
                 <!-- Community -->
                 <nav :aria-label="t('footer.communityHeading')">
-                    <h3 class="mb-3 text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
+                    <h2 class="mb-3 text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
                         {{ t('footer.communityHeading') }}
-                    </h3>
+                    </h2>
                     <ul class="m-0 flex list-none flex-col gap-2 p-0">
                         <li>
                             <NuxtLink
@@ -102,9 +102,9 @@
 
                 <!-- Legal -->
                 <nav :aria-label="t('footer.legalHeading')">
-                    <h3 class="mb-3 text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
+                    <h2 class="mb-3 text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
                         {{ t('footer.legalHeading') }}
-                    </h3>
+                    </h2>
                     <ul class="m-0 flex list-none flex-col gap-2 p-0">
                         <li>
                             <NuxtLink

@@ -143,12 +143,13 @@
             data-testid="facility-opening-hours"
             aria-labelledby="facility-opening-hours-title"
         >
-            <h3
+            <component
+                :is="sectionHeading"
                 id="facility-opening-hours-title"
                 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase"
             >
                 {{ t('openingHours.title') }}
-            </h3>
+            </component>
             <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                 <template
                     v-for="row in hoursRows"
@@ -181,12 +182,13 @@
             data-testid="facility-additional-info"
             aria-labelledby="facility-additional-info-title"
         >
-            <h3
+            <component
+                :is="sectionHeading"
                 id="facility-additional-info-title"
                 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase"
             >
                 {{ t('facilityAdditionalInfo.title') }}
-            </h3>
+            </component>
             <p
                 class="m-0 text-sm whitespace-pre-line text-primary-text"
                 :lang="note.lang"
@@ -199,9 +201,12 @@
             v-if="professionals.length || listsNoDoctors"
             class="flex flex-col gap-3"
         >
-            <h3 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
+            <component
+                :is="sectionHeading"
+                class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase"
+            >
                 {{ professionalsCountText }}
-            </h3>
+            </component>
             <!--
                 The clinic page narrows its own list by type and gender, even with no search (#336).
                 Nobody is hidden: matches move up and the rest are dimmed.
@@ -315,6 +320,7 @@
                     </div>
                     <p
                         v-if="professional.additionalInfo"
+                        lang="en"
                         class="m-0 text-sm whitespace-pre-line text-primary-text-muted"
                     >
                         {{ professional.additionalInfo }}
@@ -428,6 +434,7 @@ import { noteSearchDetailsContact, type EventProps } from '~/utils/analyticsEven
 import { professionalPath } from '~/utils/doctorPath'
 import { formatPaymentOptions } from '~/utils/paymentOptions'
 import { spokenLanguageNames } from '~/utils/languageName'
+import { joinListForLocale, listSeparator } from '~/utils/listJoin'
 import { openingDayOn, openingHoursRows, visitorNote, type OpeningHoursRow } from '~/utils/openingHours'
 import { useJapanToday } from '~/composables/useJapanToday'
 import { facilityEmail,
@@ -465,6 +472,9 @@ const props = withDefaults(defineProps<{
     heading: 'h2',
     surface: 'search_details'
 })
+
+/** Section headings sit one level under the clinic name. */
+const sectionHeading = computed(() => (props.heading === 'h1' ? 'h2' : 'h3'))
 
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
@@ -524,8 +534,10 @@ const email = computed(() => facilityEmail(props.facility))
 const payment = computed(() => formatPaymentOptions(props.facility.paymentOptions, t))
 
 // Languages the clinic itself supports, with or without a named doctor (#19, #21). Empty shows nothing.
-const facilityLanguages = computed(() => spokenLanguageNames(props.facility.supportedLanguages ?? [], locale.value)
-    .join(', '))
+const facilityLanguages = computed(() => joinListForLocale(
+    spokenLanguageNames(props.facility.supportedLanguages ?? [], locale.value),
+    locale.value
+))
 
 // Unknown hours are an empty list and show nothing. The note follows the reader's language (#294).
 const hoursRows = computed(() => openingHoursRows(props.facility.openingHours, t))
@@ -600,11 +612,11 @@ const professionals = computed(() => orderedProfessionals.value.map(({ professio
     degrees: (professional.degrees ?? []).join(', '),
     specialties: (professional.specialties ?? [])
         .map(code => specialtiesStore.specialtyDisplayOptions.find(option => option.code === code)?.displayText)
-        .filter(Boolean)
-        .join(', '),
+        .filter((name): name is string => !!name)
+        .join(listSeparator(locale.value)),
     languages: spokenLanguageNames(professional.spokenLanguages ?? [], locale.value),
     additionalInfo: professional.additionalInfoForPatients ?? '',
-    updated: professional.updatedDate ? formatToReadableDate(professional.updatedDate) : ''
+    updated: professional.updatedDate ? formatToReadableDate(professional.updatedDate, locale.value) : ''
 })))
 
 // In script rather than the template: i18n/cleanUnusedLocaleKeys.js only sees template t() calls with no second argument.

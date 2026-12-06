@@ -118,6 +118,7 @@
     "siteName": "Find a Doc, Japan",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
+    "skipToContent": "मुख्य सामग्रीमा जानुहोस्",
     "close": "बन्द गर्नुहोस्",
     "cancel": "रद्द गर्नुहोस्"
   },
@@ -143,7 +144,21 @@
     "involveAdd": "डाक्टर थप्नुहोस्",
     "involveLinkedin": "हामीलाई फलो गर्नुहोस्",
     "involveContribute": "योगदान गर्नुहोस्",
-    "sectionNavLabel": "यस पेजमा"
+    "sectionNavLabel": "यस पेजमा",
+    "roles": {
+      "boardMember": "सञ्चालक समितिका सदस्य",
+      "ceo": "प्रमुख कार्यकारी अधिकृत",
+      "coFounder": "सह-संस्थापक",
+      "cto": "प्रमुख प्रविधि अधिकृत",
+      "design": "डिजाइन",
+      "developer": "विकासकर्ता",
+      "languageSupport": "भाषा सहयोग",
+      "medicalSocialWelfareExpert": "चिकित्सा तथा सामाजिक कल्याण विशेषज्ञ",
+      "moderationLead": "मोडरेसन प्रमुख",
+      "publicHealthExpert": "जनस्वास्थ्य विशेषज्ञ",
+      "representativeDirector": "प्रतिनिधि निर्देशक",
+      "uiUxDesigner": "UI/UX डिजाइनर"
+    }
   },
   "localeErrors": {
     "notSpecified": "उल्लेख गरिएको छैन",
@@ -428,7 +443,7 @@
     "loadMoreCount": "थप लोड गर्नुहोस् ({n} बाँकी)"
   },
   "searchResultsDetails": {
-    "speaks": "यी डाक्टर बोल्ने भाषा",
+    "speaks": "बोल्ने भाषाहरू",
     "lastUpdate": "अन्तिम पटक अद्यावधिक",
     "healthcareProfessionals": "स्वास्थ्यकर्मीहरू",
     "callNow": "फोन गर्नुहोस्",
@@ -1155,6 +1170,7 @@
   "doctorPage": {
     "backToSearch": "खोजमा फर्कनुहोस्",
     "metaDescription": "{name} — {specialties}। बोल्ने भाषाहरू: {languages}।",
+    "metaDescriptionAtClinic": "{name} — {city}को {clinic}, {specialties}। बोल्ने भाषाहरू: {languages}।",
     "specialtiesFallback": "स्वास्थ्यकर्मी",
     "languagesFallback": "प्रोफाइलमा उल्लेख गरिएका भाषाहरू",
     "specialties": "विशेषज्ञताहरू",
@@ -1211,6 +1227,7 @@
     "introWeekend": "कुनै क्लिनिकले सप्ताहन्तको समय दिएको छैन। | 1 क्लिनिक शनिबार वा आइतबार खुल्छ। | {n} क्लिनिक शनिबार वा आइतबार खुल्छन्।",
     "introClosing": "तलका प्रत्येक क्लिनिकमा क्षेत्र, आजको खुल्ने समय र त्यहाँ बोलिने भाषाहरू छन्। ठेगाना र फोनका लागि क्लिनिकको पेज खोल्नुहोस्। समय र बीमा परिवर्तन हुन सक्छ, त्यसैले जानुअघि क्लिनिकसँग सोध्नुहोस्।",
     "languageSpecialtyHeading": "{prefecture} मा {language} बोल्ने डाक्टरसहित {specialty}",
+    "languageSpecialtyShortTitle": "{prefecture}मा {specialty} ({language})",
     "languageSpecialtyMeta": "{prefecture}, जापानमा {language} बोल्ने डाक्टर भएका {specialty} क्लिनिकहरू खोज्नुहोस्। ठेगाना, फोन, खुल्ने समय र प्रत्येक डाक्टरले बोल्ने भाषा।",
     "introLanguageSpecialty": "Find a Doc मा {prefecture} का {clinics} मा {specialty} गर्ने र {language} बोल्ने {professionals} सूचीबद्ध छन्।",
     "relatedLanguageSpecialtiesHeading": "{language} बोल्ने डाक्टर भएका अन्य विशेषज्ञता",

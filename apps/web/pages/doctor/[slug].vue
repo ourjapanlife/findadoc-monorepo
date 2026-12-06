@@ -34,7 +34,7 @@
 
 <script setup lang="ts">
 import { useLocaleLink } from '~/composables/useLocaleLink'
-import { computed, onMounted } from 'vue'
+import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
 import { fetchDoctorById } from '~/utils/doctorProfessional'
@@ -51,9 +51,11 @@ import { useUmami } from '~/composables/useUmamiTracking'
 import { doctorViewedProps } from '~/utils/analyticsEvents'
 import { localeDisplayOptions } from '~/stores/localeStore'
 import { spokenLanguageNames } from '~/utils/languageName'
+import { joinListForLocale } from '~/utils/listJoin'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
 import { Locale } from '@findadoc/graphql'
 import { useLiveFacility } from '~/composables/useLiveFacility'
+import { usePageNoindex } from '~/composables/usePageNoindex'
 import { withLiveFacility } from '~/utils/liveFacility'
 
 const route = useRoute()
@@ -149,21 +151,38 @@ const worksFor = computed(() => {
     })
 })
 
+const MAX_DESCRIBED_SPECIALTIES = 3
+
 const metaDescription = computed(() => {
     const specialties = (professional.value.specialties ?? [])
         .map(code => specialtiesStore.specialtyDisplayOptions.find(option => option.code === code)?.displayText)
         .filter((name): name is string => !!name)
-        .join(', ')
-    const languages = spokenLanguageNames(professional.value.spokenLanguages ?? [], locale.value).join(', ')
-
-    return t('doctorPage.metaDescription', {
+    const languages = spokenLanguageNames(professional.value.spokenLanguages ?? [], locale.value)
+    const values = {
         name: displayName.value,
-        specialties: specialties || t('doctorPage.specialtiesFallback'),
-        languages: languages || t('doctorPage.languagesFallback')
-    })
+        // A long list would push the clinic and languages out of the snippet.
+        specialties: joinListForLocale(specialties.slice(0, MAX_DESCRIBED_SPECIALTIES), locale.value)
+          || t('doctorPage.specialtiesFallback'),
+        languages: joinListForLocale(languages, locale.value) || t('doctorPage.languagesFallback')
+    }
+    const clinic = worksFor.value[0]
+    return clinic?.city
+        ? t('doctorPage.metaDescriptionAtClinic', { ...values, clinic: clinic.name, city: clinic.city })
+        : t('doctorPage.metaDescription', values)
 })
 
-const documentTitle = computed(() => professionalDocumentTitle(displayName.value))
+// A doctor with no public clinic gives a patient nothing to act on: the page stays out of search.
+const noClinic = computed(() => professional.value.facilities.length === 0)
+const pageNoindex = usePageNoindex()
+pageNoindex.value = noClinic.value
+watch(noClinic, value => {
+    pageNoindex.value = value
+})
+onBeforeUnmount(() => {
+    pageNoindex.value = false
+})
+
+const documentTitle = computed(() => professionalDocumentTitle(displayName.value, worksFor.value[0]?.city ?? '', locale.value))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 
 const crumbs = computed(() => {
@@ -195,7 +214,8 @@ useHead({
         { property: 'og:title', content: brandedTitle.value, key: 'og:title' },
         { property: 'og:description', content: metaDescription.value, key: 'og:description' },
         { name: 'twitter:title', content: brandedTitle.value, key: 'twitter:title' },
-        { name: 'twitter:description', content: metaDescription.value, key: 'twitter:description' }
+        { name: 'twitter:description', content: metaDescription.value, key: 'twitter:description' },
+        ...(noClinic.value ? [{ name: 'robots', content: 'noindex', key: 'robots' }] : [])
     ]),
     script: computed(() => [
         jsonLdScript('ld-physician', physicianJsonLd({

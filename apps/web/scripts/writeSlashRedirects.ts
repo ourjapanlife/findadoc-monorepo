@@ -3,10 +3,12 @@
  *
  * Usage: tsx scripts/writeSlashRedirects.ts <site folder>
  *
+ * It also marks the app shell (`200.html`) noindex, which Amplify serves for client-only routes.
+ *
  * Amplify serves `/about` from `about.html` and `/about/` from `about/index.html`. Local `serve` prefers
  * `about/index.html` for `/about`, which would redirect the page to itself, so generate does not write them.
  */
-import { writeSlashRedirects } from '../utils/nuxt/slashRedirects'
+import { markSpaFallback, writeSlashRedirects } from '../utils/nuxt/slashRedirects'
 
 async function main() {
     const [site] = process.argv.slice(2)
@@ -18,6 +20,9 @@ async function main() {
         throw new Error(`${site} has no pages to redirect to.`)
     }
     console.info(`[slash redirects] ${written} pages`)
+    if (!await markSpaFallback(site)) {
+        throw new Error(`${site} has no 200.html app shell.`)
+    }
 }
 
 main().catch((error: unknown) => {

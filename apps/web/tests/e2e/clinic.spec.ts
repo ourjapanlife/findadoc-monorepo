@@ -56,7 +56,8 @@ test.describe('Facility pages', () => {
 
         await expect(page.getByTestId('clinic-page')).toBeVisible()
         await expect(page.getByRole('heading', { level: 1, name: facility.nameEn })).toBeVisible()
-        await expect(page).toHaveTitle(formatPageTitle(facilityDocumentTitle(facility.nameEn)))
+        const city = facility.contact?.address?.cityEn ?? ''
+        await expect(page).toHaveTitle(formatPageTitle(facilityDocumentTitle(facility.nameEn, city)))
         await expect(page.getByTestId('clinic-back-to-search')).toBeVisible()
         await expect(page.getByTestId('breadcrumbs')).toBeVisible()
 

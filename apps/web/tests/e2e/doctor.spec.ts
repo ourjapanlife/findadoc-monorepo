@@ -60,14 +60,18 @@ test.describe('Professional pages', () => {
         const heading = page.getByRole('heading', { level: 1 })
         await expect(heading).toBeVisible()
         const headingText = (await heading.innerText()).trim()
-        await expect(page).toHaveTitle(formatPageTitle(professionalDocumentTitle(headingText)))
+        // The title is the name, then the first clinic's city when there is room.
+        await expect(page).toHaveTitle(new RegExp(`^${headingText.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`))
+        const title = await page.title()
+        const city = title.startsWith(`${headingText}, `) ? title.slice(headingText.length + 2).split(' · ')[0] ?? '' : ''
+        expect(title).toBe(formatPageTitle(professionalDocumentTitle(headingText, city)))
         await expect(page.getByTestId('doctor-back-to-search')).toBeVisible()
         await expect(page.getByTestId('breadcrumbs')).toBeVisible()
 
         const blocks = await jsonLdBlocks(page)
         const physician = blocks.find(block => {
             const type = block['@type']
-            return type === 'Physician' || (Array.isArray(type) && type.includes('Physician'))
+            return type === 'IndividualPhysician' || (Array.isArray(type) && type.includes('IndividualPhysician'))
         })
         expect(physician?.name).toBe(headingText)
         const crumbs = blocks.find(block => block['@type'] === 'BreadcrumbList')

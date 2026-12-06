@@ -128,6 +128,8 @@ import { isJapaneseLocale, toGqlLocale } from '~/utils/activeLocale'
 import { facilityPath } from '~/utils/clinicPath'
 import { formatDistance } from '~/utils/nearMe'
 import { spokenLanguageNames } from '~/utils/languageName'
+import { listSeparator } from '~/utils/listJoin'
+import { usesKanjiPlaceNames } from '~/utils/hubLabels'
 import { professionalPath } from '~/utils/doctorPath'
 import { useUmami } from '~/composables/useUmamiTracking'
 import type { FacilitySearchResult } from '~/utils/searchDirectory'
@@ -158,9 +160,12 @@ const addressSummary = computed(() => {
     const address = props.result.contact?.address
     if (!address) return ''
 
-    return isJapanese.value
-        ? `${address.prefectureJa ?? ''}${address.cityJa ?? ''}`
-        : [address.cityEn, address.prefectureEn].filter(Boolean).join(', ')
+    // Kanji, prefecture first, for Japanese and Chinese readers when the kanji names are on record.
+    const kanji = `${address.prefectureJa ?? ''}${address.cityJa ?? ''}`
+    if (isJapanese.value || (usesKanjiPlaceNames(locale.value) && kanji)) {
+        return kanji
+    }
+    return [address.cityEn, address.prefectureEn].filter(Boolean).join(', ')
 })
 
 /**
@@ -191,8 +196,8 @@ const professionals = computed(() => props.result.healthcareProfessionals.map(pr
     degrees: (professional.degrees ?? []).join(', '),
     specialties: (professional.specialties ?? [])
         .map(code => specialtiesStore.specialtyDisplayOptions.find(option => option.code === code)?.displayText)
-        .filter(Boolean)
-        .join(', ')
+        .filter((name): name is string => !!name)
+        .join(listSeparator(locale.value))
 })))
 
 /*

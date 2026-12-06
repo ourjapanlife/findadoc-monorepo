@@ -10,6 +10,8 @@
     { "en": "first visit", "ja": "初診", "note": "A patient's first visit to a clinic." },
     { "en": "appointment", "ja": "予約", "match": ["booking"], "note": "A booked time at a clinic." },
     { "en": "specialty", "ja": "診療科", "match": ["specialties", "department"], "note": "A clinical department such as dentistry or psychiatry." },
+    { "en": "surgery", "ja": "外科", "match": ["general surgery", "surgeon"], "note": "General surgery, the department. Not trauma or injury care (外傷) and not orthopedics (整形外科): in Vietnamese it is Ngoại khoa, not Chấn thương." },
+    { "en": "dentistry", "ja": "歯科", "match": ["dental"], "note": "The department, as a page or facet names it. A dentist (歯科医師) is the person." },
     { "en": "#7119", "ja": "救急安心センター", "note": "The emergency medical advice line. Keep #7119 as written." },
     { "en": "119", "ja": "119番", "match": ["ambulance"], "note": "The ambulance and fire number. Keep 119 as written." },
     { "en": "Find a Doc", "ja": "Find a Doc", "note": "The product name. Never translate it." }

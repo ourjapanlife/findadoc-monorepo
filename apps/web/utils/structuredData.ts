@@ -295,7 +295,8 @@ export function medicalSpecialtyValues(items: readonly PhysicianSpecialtyInput[]
             continue
         }
 
-        for (const value of SCHEMA_MEDICAL_SPECIALTY[item.code] ?? [label]) {
+        // Only MedicalSpecialty members: a code with none (Internal Medicine) is left out, not written as text.
+        for (const value of SCHEMA_MEDICAL_SPECIALTY[item.code] ?? []) {
             if (seen.has(value)) {
                 continue
             }
@@ -369,7 +370,8 @@ export function medicalClinicJsonLd(input: MedicalClinicInput): JsonLdNode {
             hasMap: input.mapsUrl?.trim(),
             address: addressFromBilingual(input.address, input.japanese === true),
             geo: geoCoordinates(input.latitude, input.longitude),
-            availableLanguage: languages.length > 0 ? [...languages] : undefined,
+            // availableLanguage is not a MedicalClinic property; knowsLanguage is, through Organization.
+            knowsLanguage: languages.length > 0 ? [...languages] : undefined,
             medicalSpecialty: specialties.length > 0 ? specialties : undefined,
             openingHoursSpecification: openingHoursSpecification(input.openingHours)
         })
@@ -401,9 +403,9 @@ export function physicianJsonLd(input: PhysicianInput): JsonLdNode {
 
     return {
         '@context': 'https://schema.org',
-        // Physician is an organization in schema.org. Person adds worksFor / knowsLanguage,
-        // which are how an individual doctor's clinic and languages are expressed.
-        '@type': ['Physician', 'Person'],
+        // IndividualPhysician is one practitioner, and practicesAt names the clinic. Person adds
+        // knowsLanguage and worksFor for consumers that do not know the newer type.
+        '@type': ['IndividualPhysician', 'Person'],
         '@id': pageUrl,
         name: input.name.trim(),
         url: pageUrl,
@@ -411,6 +413,7 @@ export function physicianJsonLd(input: PhysicianInput): JsonLdNode {
             alternateName: distinctText(input.alternateName, input.name),
             medicalSpecialty: specialties.length > 0 ? specialties : undefined,
             knowsLanguage: languages.length > 0 ? [...languages] : undefined,
+            practicesAt: worksFor.length > 0 ? worksFor : undefined,
             worksFor: worksFor.length > 0 ? worksFor : undefined
         })
     }
@@ -569,6 +572,19 @@ export function organizationJsonLd(): JsonLdNode {
             availableLanguage: [...LOCALE_CODES]
         },
         sameAs: [...ORGANIZATION_PROFILE_URLS]
+    }
+}
+
+/** The site itself, published by the organization. The home page carries it in every locale. */
+export function websiteJsonLd(localeCode: string): JsonLdNode {
+    return {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': `${SITE_ORIGIN}/#website`,
+        name: SITE_TITLE,
+        url: `${SITE_ORIGIN}/`,
+        inLanguage: localeCode,
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` }
     }
 }
 

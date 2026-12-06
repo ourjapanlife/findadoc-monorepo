@@ -1,7 +1,13 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
-import { MISSING_MARKDOWN_SOURCE, PREFIXED_LOCALES, siteHeaders, siteRules } from '../lib/webStack.js'
+import {
+    MISSING_MARKDOWN_SOURCE,
+    PREFIXED_LOCALES,
+    SECURITY_HEADERS,
+    siteHeaders,
+    siteRules
+} from '../lib/webStack.js'
 
 const rules = siteRules()
 
@@ -47,6 +53,28 @@ describe('siteRules', () => {
             assert.equal(firstMatch(path)?.target, '/404.html', path)
         }
         assert.ok(readFileSync(new URL('../../apps/web/public/404.md', import.meta.url), 'utf8').length > 0)
+    })
+
+    it('serves the app shell under a client tree but never for a .md path there', () => {
+        for (const locale of ['', '/ja-JP', '/de-DE']) {
+            for (const tree of ['/u', '/login', '/my-page', '/book', '/clinic-dashboard']) {
+                assert.equal(firstMatch(`${locale}${tree}/x`)?.target, '/200.html', `${locale}${tree}/x`)
+                assert.equal(firstMatch(`${locale}${tree}/a/b`)?.target, '/200.html', `${locale}${tree}/a/b`)
+                // Amplify applies a 200 rewrite before a 404 rule, so the rewrite itself must not match.
+                const shellRules = rules.filter(rule => rule.status === '200' && rule.target === '/200.html')
+                const md = `${locale}${tree}/x.md`
+                assert.ok(!shellRules.some(rule => sourcePattern(rule.source).test(md)), md)
+            }
+        }
+        assert.notEqual(firstMatch('/urology')?.target, '/200.html')
+        assert.notEqual(firstMatch('/bookstore/x')?.target, '/200.html')
+    })
+
+    it('escapes every slash inside a regular expression source', () => {
+        for (const rule of rules.filter(entry => entry.source.startsWith('</'))) {
+            const body = rule.source.slice(2, -2)
+            assert.ok(!/(^|[^\\])\//.test(body), `${rule.source} has an unescaped slash`)
+        }
     })
 
     it('puts a wildcard only at the end of a source, the one place Amplify honours it', () => {
@@ -102,6 +130,34 @@ describe('siteRules', () => {
 })
 
 describe('siteHeaders', () => {
+    it('sends the security headers on every path, after the specific patterns', () => {
+        const headers = siteHeaders()
+        const sitewide = headers.indexOf("- pattern: '**'\n")
+        assert.ok(sitewide > headers.indexOf("- pattern: '**/*.md'"), 'security headers come last')
+        for (const { key } of SECURITY_HEADERS) {
+            assert.ok(headers.indexOf(`- key: '${key}'`) > sitewide, key)
+        }
+        assert.match(headers, /value: 'frame-ancestors ''self'''/)
+    })
+
+    it('caches hashed scripts and styles for a year, but not the build manifest', () => {
+        const headers = siteHeaders()
+        for (const pattern of ['/_nuxt/*.js', '/_nuxt/*.css']) {
+            assert.ok(headers.includes(`- pattern: '${pattern}'\n    headers:\n      - key: 'Cache-Control'\n        value: 'public, max-age=31536000, immutable'`), pattern)
+        }
+        assert.ok(!headers.includes("'/_nuxt/*'\n"), 'a pattern that could match /_nuxt/builds/latest.json')
+    })
+
+    it('never sets the same header in two patterns', () => {
+        const keys = [...siteHeaders().matchAll(/- key: '([^']+)'/g)].map(match => match[1])
+        const counts = new Map<string, number>()
+        for (const key of keys) {
+            counts.set(key, (counts.get(key) ?? 0) + 1)
+        }
+        assert.ok((counts.get('Strict-Transport-Security') ?? 0) === 1)
+        assert.ok((counts.get('Cache-Control') ?? 0) === 2, 'one per asset type, never on the same file')
+    })
+
     it('serves markdown twins, llms.txt and robots.txt as UTF-8', () => {
         const headers = siteHeaders()
         assert.match(headers, /- pattern: '\*\*\/\*\.md'\n {4}headers:\n {6}- key: 'Content-Type'\n {8}value: 'text\/markdown; charset=utf-8'/)

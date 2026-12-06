@@ -16,7 +16,9 @@ import { PAGE_SOCIAL_IMAGES, SITE_ORIGIN, SITE_SITEMAP_URL, SITE_SOCIAL_IMAGE, S
  *
  * `/u` is a public profile and is intentionally not here.
  */
-export const ROBOTS_DISALLOW_PATHS = ['/moderation', '/my-page', '/login', '/book'] as const
+export const ROBOTS_DISALLOW_PATHS = [
+    '/moderation', '/my-page', '/login', '/book', '/dashboard', '/clinic-dashboard'
+] as const
 
 export const DEFAULT_OG_LOCALE = 'en_US'
 

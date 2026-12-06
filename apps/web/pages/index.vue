@@ -230,12 +230,18 @@ import type { SpecialtyCategory } from '@findadoc/graphql'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import generatedFacetPaths from '#generated-facet-paths'
 import directoryStats from '#directory-stats'
+import { useHead } from '#imports'
+import { jsonLdScript, websiteJsonLd } from '~/utils/structuredData'
 
 const { linkTo, linkRoute } = useLocaleLink()
 
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
+
+useHead({
+    script: computed(() => [jsonLdScript('ld-website', websiteJsonLd(String(locale.value)))])
+})
 
 const heroIllustration = '/illustrations/characters-together-welcomescreen.svg'
 

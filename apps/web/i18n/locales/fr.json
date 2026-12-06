@@ -77,6 +77,7 @@
     "siteName": "Find a Doc, Japan",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
+    "skipToContent": "Aller au contenu principal",
     "loading": "Chargement",
     "close": "Fermer",
     "cancel": "Annuler"
@@ -103,7 +104,21 @@
     "involveAdd": "Ajouter un médecin",
     "involveLinkedin": "Suivez-nous",
     "involveContribute": "Contribuer",
-    "sectionNavLabel": "Sur cette page"
+    "sectionNavLabel": "Sur cette page",
+    "roles": {
+      "boardMember": "Membre du conseil",
+      "ceo": "Directeur général",
+      "coFounder": "Cofondateur",
+      "cto": "Directeur technique",
+      "design": "Design graphique",
+      "developer": "Développeur",
+      "languageSupport": "Soutien linguistique",
+      "medicalSocialWelfareExpert": "Expert en santé et action sociale",
+      "moderationLead": "Responsable de la modération",
+      "publicHealthExpert": "Expert en santé publique",
+      "representativeDirector": "Directeur représentant",
+      "uiUxDesigner": "Designer UI/UX"
+    }
   },
   "footer": {
     "poweredBy": "Propulsé par {name}",
@@ -331,7 +346,7 @@
     "loadMoreCount": "Afficher plus ({n} restants)"
   },
   "searchResultsDetails": {
-    "speaks": "Ce médecin parle",
+    "speaks": "Langues parlées",
     "lastUpdate": "Dernière mise à jour",
     "healthcareProfessionals": "Professionnels de santé",
     "callNow": "Appeler",
@@ -1145,6 +1160,7 @@
   "doctorPage": {
     "backToSearch": "Retour à la recherche",
     "metaDescription": "{name} — {specialties}. Langues parlées : {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} à {clinic}, {city}. Langues parlées : {languages}.",
     "specialtiesFallback": "professionnel de santé",
     "languagesFallback": "langues indiquées sur le profil",
     "specialties": "Spécialités",
@@ -1201,6 +1217,7 @@
     "introWeekend": "Aucune clinique n'indique d'horaires le week-end. | 1 clinique ouvre le samedi ou le dimanche. | {n} cliniques ouvrent le samedi ou le dimanche.",
     "introClosing": "Chaque clinique ci-dessous indique son quartier, ses horaires du jour et les langues qu'on y parle. Ouvrez la page de la clinique pour son adresse et son téléphone. Les horaires et l'assurance peuvent changer : vérifiez auprès de la clinique avant de vous déplacer.",
     "languageSpecialtyHeading": "{specialty} à {prefecture} avec des médecins parlant {language}",
+    "languageSpecialtyShortTitle": "{specialty} à {prefecture} ({language})",
     "languageSpecialtyMeta": "Trouvez des cliniques de {specialty} à {prefecture}, au Japon, où un médecin parle {language}. Adresse, téléphone, horaires et langues de chaque médecin.",
     "introLanguageSpecialty": "Find a Doc répertorie {professionals} en {specialty} parlant {language}, dans {clinics} à {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Autres spécialités avec des médecins parlant {language}",

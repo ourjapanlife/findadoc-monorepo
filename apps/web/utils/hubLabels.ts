@@ -10,9 +10,14 @@ import { languageName } from './languageName'
  */
 const KANJI_PLACE_NAME_LOCALE_CODES = new Set(['ja-JP', 'zh-CN'])
 
+/** True for the locales that write Japanese place names in kanji: Japanese and Chinese. */
+export function usesKanjiPlaceNames(uiLocale: string): boolean {
+    return KANJI_PLACE_NAME_LOCALE_CODES.has(uiLocale)
+}
+
 /** A place name for a hub page: kanji for Japanese and Chinese, romaji otherwise. */
 export function hubPlaceName(nameEn: string, nameJa: string | null | undefined, uiLocale: string): string {
-    return KANJI_PLACE_NAME_LOCALE_CODES.has(uiLocale) && nameJa ? nameJa : nameEn
+    return usesKanjiPlaceNames(uiLocale) && nameJa ? nameJa : nameEn
 }
 
 /** `ALLERGY_AND_IMMUNOLOGY` → `allergyAndImmunology`, the key under `specialties` in the locale files. */

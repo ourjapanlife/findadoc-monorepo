@@ -123,6 +123,54 @@ export function headingDocumentTitle(heading: string): string {
     return `${words.replace(/[\s:,·-]+$/u, '')}…`
 }
 
+const FULL_WIDTH_BRACKET_LOCALES = new Set(['ja-JP', 'zh-CN'])
+
+/**
+ * The title of a clinic or doctor page: the whole name, then its city so that two clinics or doctors
+ * with one name get different titles ("Kojima Dental Clinic, Shinjuku", 「小島歯科（新宿区）」).
+ * The city goes first when the title is too long, then the brand (in `formatPageTitle`). A name
+ * longer than the limit on its own is cut at a word, never inside one.
+ */
+export function directoryDocumentTitle(name: string, place: string, localeCode: string): string {
+    const trimmedName = name.trim()
+    const trimmedPlace = place.trim()
+    if (trimmedPlace && trimmedPlace !== trimmedName) {
+        const withPlace = FULL_WIDTH_BRACKET_LOCALES.has(localeCode)
+            ? `${trimmedName}（${trimmedPlace}）`
+            : `${trimmedName}, ${trimmedPlace}`
+        if (withPlace.length <= PAGE_TITLE_MAX) {
+            return withPlace
+        }
+    }
+    return headingDocumentTitle(trimmedName)
+}
+
+/**
+ * The title of a facet whose heading names a place last, such as a language and specialty page. A heading
+ * that `headingDocumentTitle` would cut loses its place, and pages in different prefectures then share one
+ * title. This tries the shorter form from `shortTitle` instead, and if that is still too long it shortens
+ * the specialty, never the place.
+ */
+export function placeKeepingTitle(
+    heading: string,
+    shortTitle: (specialty: string) => string,
+    specialty: string
+): string {
+    const whole = headingDocumentTitle(heading)
+    if (!whole.endsWith('…')) {
+        return whole
+    }
+    let label = specialty.trim()
+    let candidate = shortTitle(label).trim()
+    while (candidate.length > PAGE_TITLE_MAX && label.length > 1) {
+        const lastSpace = label.lastIndexOf(' ')
+        // Text without spaces (Japanese, Chinese) loses one character at a time.
+        label = lastSpace > 0 ? label.slice(0, lastSpace) : label.slice(0, -1)
+        candidate = shortTitle(`${label.replace(/[\s,·-]+$/u, '')}…`).trim()
+    }
+    return candidate
+}
+
 /**
  * The organisation's public contact address. It replaced a Google Form everywhere the site
  * asks people to get in touch, so the contact a bank or partner sees is on our own domain.

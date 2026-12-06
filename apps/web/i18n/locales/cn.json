@@ -77,6 +77,7 @@
     "siteName": "Find a Doc, Japan",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
+    "skipToContent": "跳到主要内容",
     "loading": "加载中",
     "close": "关闭",
     "cancel": "取消"
@@ -103,7 +104,21 @@
     "involveAdd": "添加医生",
     "involveLinkedin": "关注我们",
     "involveContribute": "贡献",
-    "sectionNavLabel": "本页内容"
+    "sectionNavLabel": "本页内容",
+    "roles": {
+      "boardMember": "理事",
+      "ceo": "首席执行官",
+      "coFounder": "联合创始人",
+      "cto": "首席技术官",
+      "design": "设计",
+      "developer": "开发者",
+      "languageSupport": "语言支持",
+      "medicalSocialWelfareExpert": "医疗与社会福利专家",
+      "moderationLead": "审核负责人",
+      "publicHealthExpert": "公共卫生专家",
+      "representativeDirector": "代表理事",
+      "uiUxDesigner": "UI/UX 设计师"
+    }
   },
   "footer": {
     "poweredBy": "由 {name} 提供技术支持",
@@ -331,7 +346,7 @@
     "loadMoreCount": "继续加载（剩余 {n}）"
   },
   "searchResultsDetails": {
-    "speaks": "这位医师可以说",
+    "speaks": "使用语言",
     "lastUpdate": "最近更新",
     "healthcareProfessionals": "医疗人员",
     "callNow": "拨打",
@@ -1145,6 +1160,7 @@
   "doctorPage": {
     "backToSearch": "返回搜索",
     "metaDescription": "{name} — {specialties}。使用语言：{languages}。",
+    "metaDescriptionAtClinic": "{name} — {city}{clinic}，{specialties}。使用语言：{languages}。",
     "specialtiesFallback": "医疗人员",
     "languagesFallback": "资料中列出的语言",
     "specialties": "专科",
@@ -1201,6 +1217,7 @@
     "introWeekend": "这里没有诊所登记周末营业时间。 | 有1家诊所周六或周日营业。 | 有{n}家诊所周六或周日营业。",
     "introClosing": "下方每家诊所都列出了所在地区、当天营业时间和可使用的语言。打开诊所页面可查看地址和电话。营业时间和保险政策可能变化，就诊前请向诊所确认。",
     "languageSpecialtyHeading": "{prefecture}可用{language}就诊的{specialty}",
+    "languageSpecialtyShortTitle": "{prefecture}的{specialty}（{language}）",
     "languageSpecialtyMeta": "查找{prefecture}有医生会说{language}的{specialty}诊所。提供地址、电话、营业时间以及每位医生使用的语言。",
     "introLanguageSpecialty": "Find a Doc 收录了{prefecture}{clinics}中从事{specialty}且会说{language}的{professionals}医疗人员。",
     "relatedLanguageSpecialtiesHeading": "可用{language}就诊的其他科室",

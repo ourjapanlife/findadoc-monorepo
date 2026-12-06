@@ -77,6 +77,7 @@
     "siteName": "Find a Doc, Japan",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
+    "skipToContent": "Chuyển đến nội dung chính",
     "loading": "Đang tải",
     "close": "Đóng",
     "cancel": "Hủy"
@@ -103,7 +104,21 @@
     "involveAdd": "Thêm bác sĩ",
     "involveLinkedin": "Theo dõi chúng tôi",
     "involveContribute": "Đóng góp",
-    "sectionNavLabel": "Trên trang này"
+    "sectionNavLabel": "Trên trang này",
+    "roles": {
+      "boardMember": "Thành viên Hội đồng quản trị",
+      "ceo": "Giám đốc điều hành",
+      "coFounder": "Đồng sáng lập",
+      "cto": "Giám đốc công nghệ",
+      "design": "Thiết kế",
+      "developer": "Lập trình viên",
+      "languageSupport": "Hỗ trợ ngôn ngữ",
+      "medicalSocialWelfareExpert": "Chuyên gia y tế và phúc lợi xã hội",
+      "moderationLead": "Trưởng nhóm kiểm duyệt",
+      "publicHealthExpert": "Chuyên gia y tế công cộng",
+      "representativeDirector": "Giám đốc đại diện",
+      "uiUxDesigner": "Nhà thiết kế UI/UX"
+    }
   },
   "footer": {
     "poweredBy": "Được cung cấp bởi {name}",
@@ -331,7 +346,7 @@
     "loadMoreCount": "Tải thêm (còn {n})"
   },
   "searchResultsDetails": {
-    "speaks": "Bác sĩ này nói",
+    "speaks": "Ngôn ngữ",
     "lastUpdate": "Cập nhật lần cuối",
     "healthcareProfessionals": "Nhân viên y tế",
     "callNow": "Gọi",
@@ -783,7 +798,7 @@
     "allergyAndImmunology": "Bác sĩ Dị ứng và Miễn dịch học",
     "anesthesiology": "Bác sĩ Gây mê",
     "cardiology": "Bác sĩ Tim mạch",
-    "dentistry": "Nha sĩ",
+    "dentistry": "Nha khoa",
     "dermatology": "Bác sĩ Da liễu",
     "diagnosticRadiology": "Bác sĩ Chẩn đoán hình ảnh",
     "entSpecialist": "Bác sĩ Tai Mũi Họng",
@@ -811,7 +826,7 @@
     "preventiveMedicine": "Y học dự phòng",
     "radiationOncology": "Bác sĩ Xạ trị ung thư",
     "sportsMedicine": "Bác sĩ Y học thể thao",
-    "surgery": "Bác sĩ Chấn thương",
+    "surgery": "Bác sĩ Ngoại khoa",
     "physicalMedicineAndRehabilitation": "Y học vật lý và phục hồi chức năng",
     "urology": "Bác sĩ Tiết niệu",
     "traumatology": "Chấn thương học",
@@ -1145,6 +1160,7 @@
   "doctorPage": {
     "backToSearch": "Về tìm kiếm",
     "metaDescription": "{name} — {specialties}. Ngôn ngữ: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} tại {clinic}, {city}. Ngôn ngữ: {languages}.",
     "specialtiesFallback": "nhân viên y tế",
     "languagesFallback": "ngôn ngữ ghi trên hồ sơ",
     "specialties": "Chuyên khoa",
@@ -1201,6 +1217,7 @@
     "introWeekend": "Chưa có phòng khám nào ghi giờ làm việc cuối tuần. | 1 phòng khám mở cửa vào thứ Bảy hoặc Chủ nhật. | {n} phòng khám mở cửa vào thứ Bảy hoặc Chủ nhật.",
     "introClosing": "Mỗi phòng khám bên dưới có khu vực, giờ làm việc hôm nay và các ngôn ngữ được sử dụng tại đó. Mở trang phòng khám để xem địa chỉ và điện thoại. Giờ làm việc và bảo hiểm có thể thay đổi, hãy hỏi phòng khám trước khi đến.",
     "languageSpecialtyHeading": "{specialty} có bác sĩ nói {language} tại {prefecture}",
+    "languageSpecialtyShortTitle": "{specialty} tại {prefecture} ({language})",
     "languageSpecialtyMeta": "Tìm phòng khám {specialty} tại {prefecture}, Nhật Bản, có bác sĩ nói {language}. Địa chỉ, điện thoại, giờ làm việc và ngôn ngữ.",
     "introLanguageSpecialty": "Find a Doc có {professionals} làm {specialty} và nói {language}, tại {clinics} ở {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Chuyên khoa khác có bác sĩ nói {language}",

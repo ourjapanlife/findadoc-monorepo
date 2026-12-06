@@ -58,6 +58,12 @@ describe('professionalDocumentTitle', () => {
         expect(formatPageTitle(title).length).to.be.at.most(60)
         expect(formatPageTitle(title)).to.equal(`Aiko Tanaka · ${SITE_TITLE}`)
     })
+
+    it('adds the first clinic\'s city so two doctors with one name get different titles', () => {
+        expect(formatPageTitle(professionalDocumentTitle('Jun Morita', 'Minato')))
+            .to.equal(`Jun Morita, Minato · ${SITE_TITLE}`)
+        expect(professionalDocumentTitle('森田 純', '港区', 'ja-JP')).to.equal('森田 純（港区）')
+    })
 })
 
 describe('joinDoctorDirectory', () => {

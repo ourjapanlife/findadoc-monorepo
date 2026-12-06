@@ -150,7 +150,7 @@ const japanese = computed(() => isJapaneseLocale(locale.value))
 
 const displayName = computed(() => {
     const record = facility.value
-    return (japanese.value ? record.nameJa : record.nameEn) || record.nameEn
+    return ((japanese.value ? record.nameJa : record.nameEn) || record.nameEn).trim()
 })
 
 const alternateName = computed(() => {
@@ -174,6 +174,17 @@ const clinicSpecialties = computed(() => [...new Set(facility.value.healthcarePr
             .find(option => option.code === code)?.displayText ?? ''
     })))
 
+/** The clinic's city in the page's language; none for an online clinic. */
+const cityLabel = computed(() => {
+    if (isOnline.value) {
+        return ''
+    }
+    const address = facility.value.contact?.address
+    return japanese.value
+        ? (address?.cityJa || address?.cityEn || '')
+        : (address?.cityEn || address?.cityJa || '')
+})
+
 const metaDescription = computed(() => {
     if (isOnline.value) {
         return t('clinicPage.onlineMetaDescription', {
@@ -182,9 +193,7 @@ const metaDescription = computed(() => {
     }
 
     const address = facility.value.contact?.address
-    const city = japanese.value
-        ? (address?.cityJa || address?.cityEn || '')
-        : (address?.cityEn || address?.cityJa || '')
+    const city = cityLabel.value
     const prefecture = japanese.value
         ? (address?.prefectureJa || address?.prefectureEn || '')
         : (address?.prefectureEn || address?.prefectureJa || '')
@@ -196,7 +205,7 @@ const metaDescription = computed(() => {
     })
 })
 
-const documentTitle = computed(() => facilityDocumentTitle(displayName.value))
+const documentTitle = computed(() => facilityDocumentTitle(displayName.value, cityLabel.value, locale.value))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 
 const locationPrefecture = computed(() => {

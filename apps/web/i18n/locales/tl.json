@@ -77,6 +77,7 @@
     "siteName": "Find a Doc, Japan",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
+    "skipToContent": "Lumaktaw sa pangunahing nilalaman",
     "loading": "Naglo-load",
     "close": "Isara",
     "cancel": "Kanselahin"
@@ -103,7 +104,21 @@
     "involveAdd": "Magdagdag ng Doktor",
     "involveLinkedin": "I-follow Kami",
     "involveContribute": "Mag-ambag",
-    "sectionNavLabel": "Sa pahinang ito"
+    "sectionNavLabel": "Sa pahinang ito",
+    "roles": {
+      "boardMember": "Miyembro ng Lupon",
+      "ceo": "Punong Ehekutibo",
+      "coFounder": "Kasamang Tagapagtatag",
+      "cto": "Punong Opisyal ng Teknolohiya",
+      "design": "Disenyo",
+      "developer": "Developer ng Software",
+      "languageSupport": "Suporta sa Wika",
+      "medicalSocialWelfareExpert": "Eksperto sa Medisina at Kapakanang Panlipunan",
+      "moderationLead": "Pinuno ng Moderasyon",
+      "publicHealthExpert": "Eksperto sa Pampublikong Kalusugan",
+      "representativeDirector": "Kinatawang Direktor",
+      "uiUxDesigner": "Taga-disenyo ng UI/UX"
+    }
   },
   "footer": {
     "poweredBy": "Pinapagana ng {name}",
@@ -331,7 +346,7 @@
     "loadMoreCount": "Magpakita pa ({n} ang natitira)"
   },
   "searchResultsDetails": {
-    "speaks": "Itong Doktor ay nakakapagsalita ng",
+    "speaks": "Mga wikang sinasalita",
     "lastUpdate": "Huling na-update",
     "healthcareProfessionals": "Mga propesyonal sa kalusugan",
     "callNow": "Tumawag",
@@ -1145,6 +1160,7 @@
   "doctorPage": {
     "backToSearch": "Bumalik sa paghahanap",
     "metaDescription": "{name} — {specialties}. Mga wikang sinasalita: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} sa {clinic}, {city}. Mga wikang sinasalita: {languages}.",
     "specialtiesFallback": "propesyonal sa kalusugan",
     "languagesFallback": "mga wikang nakalista sa profile",
     "specialties": "Mga espesyalidad",
@@ -1201,6 +1217,7 @@
     "introWeekend": "Walang klinikang naglista ng oras tuwing weekend. | 1 klinika ang bukas tuwing Sabado o Linggo. | {n} klinika ang bukas tuwing Sabado o Linggo.",
     "introClosing": "Makikita sa bawat klinika sa ibaba ang lugar nito, ang oras ngayong araw, at ang mga wikang ginagamit doon. Buksan ang pahina ng klinika para sa adres at telepono. Maaaring magbago ang oras at insurance, kaya magtanong muna sa klinika bago pumunta.",
     "languageSpecialtyHeading": "{specialty} sa {prefecture} na may doktor na nagsasalita ng {language}",
+    "languageSpecialtyShortTitle": "{specialty} sa {prefecture} ({language})",
     "languageSpecialtyMeta": "Maghanap ng klinika ng {specialty} sa {prefecture}, Japan, na may doktor na nagsasalita ng {language}. Address, telepono, oras ng bukas at mga wika ng bawat doktor.",
     "introLanguageSpecialty": "Nakalista sa Find a Doc ang {professionals} sa {specialty} na nagsasalita ng {language}, sa {clinics} sa {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Iba pang espesyalidad na may doktor na nagsasalita ng {language}",

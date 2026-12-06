@@ -145,12 +145,20 @@ describe('facilityDocumentTitle', () => {
         expect(formatPageTitle(title)).to.equal(`A-ONE Dental Clinic · ${SITE_TITLE}`)
     })
 
-    it('truncates a long clinic name so the branded title fits 60 characters', () => {
-        const longName = 'The International Academic Medical Centre of Greater Tokyo Bay'
-        const branded = formatPageTitle(facilityDocumentTitle(longName))
-        expect(branded.length).to.be.at.most(60)
-        expect(branded.endsWith(` · ${SITE_TITLE}`)).to.equal(true)
-        expect(branded).to.include('…')
+    it('adds the city so two clinics with one name get different titles', () => {
+        expect(formatPageTitle(facilityDocumentTitle('Kojima Dental Clinic', 'Shinjuku')))
+            .to.equal(`Kojima Dental Clinic, Shinjuku · ${SITE_TITLE}`)
+        expect(facilityDocumentTitle('小島歯科クリニック', '新宿区', 'ja-JP')).to.equal('小島歯科クリニック（新宿区）')
+    })
+
+    it('keeps a long name whole and drops the brand and the city instead', () => {
+        const name = 'International University of Health and Welfare Narita Hospital'
+        expect(formatPageTitle(facilityDocumentTitle('International University of Health and Welfare Hospital', 'Narita')))
+            .to.equal('International University of Health and Welfare Hospital')
+        expect(name.length).to.be.above(60)
+        const cut = facilityDocumentTitle(name, 'Narita')
+        expect(cut.length).to.be.at.most(60)
+        expect(cut).to.equal('International University of Health and Welfare Narita…')
     })
 })
 

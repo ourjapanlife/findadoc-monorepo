@@ -118,6 +118,7 @@
     "siteName": "Find a Doc, Japan",
     "siteNameLine1": "Find a Doc",
     "siteNameLine2": "Japan",
+    "skipToContent": "Langsung ke konten utama",
     "close": "Tutup",
     "cancel": "Batal"
   },
@@ -143,7 +144,21 @@
     "involveAdd": "Tambahkan Dokter",
     "involveLinkedin": "Ikuti Kami",
     "involveContribute": "Berkontribusi",
-    "sectionNavLabel": "Di halaman ini"
+    "sectionNavLabel": "Di halaman ini",
+    "roles": {
+      "boardMember": "Anggota Dewan",
+      "ceo": "Direktur Utama",
+      "coFounder": "Salah Satu Pendiri",
+      "cto": "Direktur Teknologi",
+      "design": "Desain",
+      "developer": "Pengembang",
+      "languageSupport": "Dukungan Bahasa",
+      "medicalSocialWelfareExpert": "Pakar Medis dan Kesejahteraan Sosial",
+      "moderationLead": "Kepala Moderasi",
+      "publicHealthExpert": "Pakar Kesehatan Masyarakat",
+      "representativeDirector": "Direktur Perwakilan",
+      "uiUxDesigner": "Desainer UI/UX"
+    }
   },
   "localeErrors": {
     "notSpecified": "Tidak Ditentukan",
@@ -428,7 +443,7 @@
     "loadMoreCount": "Muat lebih banyak ({n} tersisa)"
   },
   "searchResultsDetails": {
-    "speaks": "Dokter ini berbicara",
+    "speaks": "Bahasa yang digunakan",
     "lastUpdate": "Terakhir diperbarui",
     "healthcareProfessionals": "Tenaga Kesehatan",
     "callNow": "Telepon",
@@ -1155,6 +1170,7 @@
   "doctorPage": {
     "backToSearch": "Kembali ke pencarian",
     "metaDescription": "{name} — {specialties}. Bahasa yang digunakan: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} di {clinic}, {city}. Bahasa yang digunakan: {languages}.",
     "specialtiesFallback": "tenaga kesehatan",
     "languagesFallback": "bahasa yang tercantum di profil",
     "specialties": "Spesialisasi",
@@ -1211,6 +1227,7 @@
     "introWeekend": "Belum ada klinik yang mencantumkan jam buka akhir pekan. | 1 klinik buka pada hari Sabtu atau Minggu. | {n} klinik buka pada hari Sabtu atau Minggu.",
     "introClosing": "Setiap klinik di bawah menampilkan wilayahnya, jam buka hari ini, dan bahasa yang digunakan di sana. Buka halaman klinik untuk alamat dan teleponnya. Jam buka dan asuransi bisa berubah, jadi tanyakan ke klinik sebelum datang.",
     "languageSpecialtyHeading": "{specialty} di {prefecture} dengan dokter berbahasa {language}",
+    "languageSpecialtyShortTitle": "{specialty} di {prefecture} ({language})",
     "languageSpecialtyMeta": "Temukan klinik {specialty} di {prefecture}, Jepang, dengan dokter yang berbahasa {language}. Alamat, telepon, jam buka, dan bahasa setiap dokter.",
     "introLanguageSpecialty": "Find a Doc mencantumkan {professionals} bidang {specialty} yang berbahasa {language}, di {clinics} di {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Spesialisasi lain dengan dokter berbahasa {language}",

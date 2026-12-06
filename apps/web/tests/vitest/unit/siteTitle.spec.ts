@@ -10,7 +10,7 @@ import {
     pageMetaI18nKey,
     pageTitleKeyForPath
 } from '@/utils/pageTitles'
-import { formatPageTitle, headingDocumentTitle, PAGE_TITLE_MAX, SITE_TITLE } from '@/utils/site'
+import { formatPageTitle, headingDocumentTitle, PAGE_TITLE_MAX, placeKeepingTitle, SITE_TITLE } from '@/utils/site'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 const localesDir = join(rootDir, 'i18n/locales')
@@ -55,6 +55,51 @@ describe('formatPageTitle', () => {
         const heading = 'English-Speaking Doctors and Clinics in Tokyo'
 
         expect(formatPageTitle(heading)).to.equal(heading)
+    })
+})
+
+describe('placeKeepingTitle', () => {
+    const short = (prefecture: string, language: string) => (specialty: string) => (
+        `${specialty} in ${prefecture} (${language})`
+    )
+
+    it('keeps a heading that fits', () => {
+        const heading = 'English-Speaking Dentistry in Tokyo'
+
+        expect(placeKeepingTitle(heading, short('Tokyo', 'English'), 'Dentistry')).to.equal(heading)
+    })
+
+    it('uses the short form instead of cutting off the place', () => {
+        const title = placeKeepingTitle(
+            'English-Speaking Physical Medicine and Rehabilitation in Fukuoka',
+            short('Fukuoka', 'English'),
+            'Physical Medicine and Rehabilitation'
+        )
+
+        expect(title).to.equal('Physical Medicine and Rehabilitation in Fukuoka (English)')
+        expect(title.length).to.be.at.most(PAGE_TITLE_MAX)
+    })
+
+    it('shortens the specialty, never the place, when the short form is still too long', () => {
+        const title = placeKeepingTitle(
+            'Portuguese-Speaking Physical Medicine and Rehabilitation in Kagoshima',
+            short('Kagoshima', 'Portuguese'),
+            'Physical Medicine and Rehabilitation'
+        )
+
+        expect(title).to.equal('Physical Medicine and… in Kagoshima (Portuguese)')
+        expect(title.length).to.be.at.most(PAGE_TITLE_MAX)
+    })
+
+    it('gives different prefectures different titles', () => {
+        const titles = ['Tokyo', 'Fukuoka', 'Hokkaido'].map(place => placeKeepingTitle(
+            `Bác sĩ Chấn thương chỉnh hình có bác sĩ nói Tiếng Anh tại ${place}`,
+            specialty => `${specialty} tại ${place} (Tiếng Anh)`,
+            'Bác sĩ Chấn thương chỉnh hình'
+        ))
+
+        expect(new Set(titles).size).to.equal(3)
+        expect(titles.every(title => !title.endsWith('…'))).to.equal(true)
     })
 })
 
