@@ -1,5 +1,5 @@
 {
-  "note": "Terms the AI translation script (#372) must render the same way everywhere. Keep the Japanese term in brackets after the translation where a reader will meet it at the clinic.",
+  "note": "Health terms every translation must render the same way (#372). Keep the Japanese term in brackets after the translation where a reader will meet it at the clinic.",
   "terms": [
     { "en": "Japanese public health insurance", "ja": "公的医療保険", "match": ["public health insurance", "national health insurance"], "note": "Japan's public scheme (National Health Insurance or employee insurance). Not private insurance." },
     { "en": "health insurance card", "ja": "保険証", "match": ["insurance card"], "note": "Includes the My Number card used as a health insurance card (マイナ保険証)." },
