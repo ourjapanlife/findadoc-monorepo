@@ -140,8 +140,11 @@ function ensureFacet(
         return existing
     }
 
+    // Fresh label arrays: candidates in one prefecture share an `init` template.
     const created: MutableFacet = {
         ...init,
+        prefectureEnLabels: [],
+        prefectureJaLabels: [],
         professionalIds: new Set(),
         facilitiesById: new Map(),
         updatedDates: []

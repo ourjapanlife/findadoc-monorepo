@@ -14,7 +14,7 @@
                 :key="item.path"
             >
                 <NuxtLink
-                    :to="item.path"
+                    :to="localizedPath(item.path, localeCodeFromPath(route.path))"
                     class="chip h-8 px-3 text-sm"
                     @click="onRelated"
                 >
@@ -26,8 +26,10 @@
 </template>
 
 <script setup lang="ts">
+import { useRoute } from 'vue-router'
 import { useUmami } from '~/composables/useUmamiTracking'
 import type { EventProps } from '~/utils/analyticsEvents'
+import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 
 const props = defineProps<{
     heading: string
@@ -38,6 +40,8 @@ const props = defineProps<{
 }>()
 
 const { track } = useUmami()
+// Items carry the unprefixed directory path; the link stays in the reader's locale.
+const route = useRoute()
 
 function onRelated() {
     const kind = props.kind

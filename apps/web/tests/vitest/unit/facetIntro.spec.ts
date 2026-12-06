@@ -76,6 +76,13 @@ describe('facetIntroStats', () => {
         expect(stats.femaleCount).to.equal(2)
     })
 
+    it('counts one city when clinics spell it with different capitals', () => {
+        const stats = facetIntroStats(facet('specialty', [facility('x', 'Minato'), facility('y', 'minato')]))
+
+        expect(stats.cityCount).to.equal(1)
+        expect(stats.cities.map(city => city.clinicCount)).to.deep.equal([2])
+    })
+
     it('lists other languages, leaving out Japanese and the facet language', () => {
         expect(facetIntroStats(facet('specialty', clinics)).otherLanguages)
             .to.deep.equal([Locale.EnUs, Locale.ZhCn, Locale.KoKr])

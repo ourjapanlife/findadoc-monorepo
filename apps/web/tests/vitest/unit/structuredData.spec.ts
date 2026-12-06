@@ -175,6 +175,12 @@ describe('openingHoursSpecification', () => {
         ])
     })
 
+    it('leaves out a 23:59 to 24:00 block, which would close as it opens', () => {
+        expect(openingHoursSpecification([
+            { day: OpeningDay.Friday, opens: '23:59', closes: '24:00' }
+        ])).to.deep.equal([])
+    })
+
     it('returns nothing when the hours are unknown', () => {
         expect(openingHoursSpecification([])).to.deep.equal([])
         expect(openingHoursSpecification(null)).to.deep.equal([])

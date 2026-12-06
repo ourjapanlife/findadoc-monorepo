@@ -143,17 +143,21 @@ function schemaTime(value: string): string {
 
 /**
  * One `OpeningHoursSpecification` per published block. A day with no block is closed once any block
- * is known, which is what schema.org assumes for a day that is not listed.
+ * is known, which is what schema.org assumes for a day that is not listed. A `23:59–24:00` block
+ * would close at 23:59 too, an empty block, so it is left out.
  */
 export function openingHoursSpecification(
     blocks: readonly Pick<OpeningHours, 'day' | 'opens' | 'closes'>[] | null | undefined
 ): JsonLdNode[] {
-    return (blocks ?? []).map(block => ({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: SCHEMA_DAY_OF_WEEK[block.day],
-        opens: schemaTime(block.opens),
-        closes: schemaTime(block.closes)
-    }))
+    return (blocks ?? [])
+        .map(block => ({ day: block.day, opens: schemaTime(block.opens), closes: schemaTime(block.closes) }))
+        .filter(block => block.opens !== block.closes)
+        .map(block => ({
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: SCHEMA_DAY_OF_WEEK[block.day],
+            opens: block.opens,
+            closes: block.closes
+        }))
 }
 
 function omitEmpty(node: JsonLdNode): JsonLdNode {

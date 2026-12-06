@@ -65,8 +65,10 @@ const leadSentence = computed(() => {
 const placeSentence = computed(() => {
     const names = stats.value.cities.map(city => hubPlaceName(city.cityEn, city.cityJa, locale.value))
     const [only] = names
-    if (stats.value.cityCount === 1 && only) {
-        return t('hubPage.introOneCity', { city: only })
+    if (stats.value.cityCount === 1) {
+        // "All of them" only when every clinic here has that city on record.
+        const everyClinic = stats.value.cities[0]?.clinicCount === stats.value.clinicCount
+        return only && everyClinic ? t('hubPage.introOneCity', { city: only }) : ''
     }
     if (names.length === 0) {
         return ''

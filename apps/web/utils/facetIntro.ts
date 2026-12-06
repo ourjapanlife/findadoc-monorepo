@@ -1,4 +1,5 @@
 import { Gender, JapaneseInsurance, Locale, OpeningDay, PaymentType } from '@findadoc/graphql'
+import { locationCitySlug } from './clinicPath'
 import type { FacetPage } from './facetIndex'
 
 /** Cities named in a facet intro, busiest first (#365). */
@@ -52,9 +53,11 @@ function facetCities(facilities: readonly FacetFacility[]): FacetIntroCity[] {
         if (!cityEn) {
             continue
         }
-        const entry = byCity.get(cityEn) ?? { cityEn, cityJa: address?.cityJa?.trim() ?? '', clinicCount: 0 }
+        // One city per hub slug, as the city hubs group them: `Minato` and `minato` are one city.
+        const key = locationCitySlug(cityEn)
+        const entry = byCity.get(key) ?? { cityEn, cityJa: address?.cityJa?.trim() ?? '', clinicCount: 0 }
         entry.clinicCount += 1
-        byCity.set(cityEn, entry)
+        byCity.set(key, entry)
     }
     return [...byCity.values()].sort((left, right) =>
         right.clinicCount - left.clinicCount || compareText(left.cityEn, right.cityEn))
