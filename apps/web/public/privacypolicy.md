@@ -9,7 +9,7 @@ NPO法人Find a Doc, Japan, a specified non-profit corporation in Tokyo (corpora
 ## What we collect
 
 - Search: no account is needed. We receive search terms, filters and language. Language, theme and recent filters stay in the visitor's own browser.
-- Near me: the browser asks before sharing a location. It is used on the device to sort clinics by distance, and it is not sent to us or saved.
+- Near me: the browser asks before sharing a location. It is used on the device to sort clinics by distance, and it is not sent to us or saved. If the map is open, it moves to the visitor's area, so Google Maps loads the map of that area.
 - Suggesting a clinic or doctor: what the visitor enters, such as a Google Maps link, names, languages and notes.
 - Booking: when a clinic takes requests through the site, what its form asks for. That can include name, email, phone, date of birth, gender, the reason for the visit, the chosen time, and files such as a photo and an insurance card. Booking is only for people in Japan.
 - The reason for a visit is health information (special care-required personal information under the APPI). It is collected only after the visitor ticks a consent box, and the time of consent is recorded.
