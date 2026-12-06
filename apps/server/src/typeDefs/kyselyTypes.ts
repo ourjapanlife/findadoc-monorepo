@@ -160,14 +160,14 @@ export interface SubmissionsTable {
     healthcare_professional_name: string | null
     spoken_languages: ColumnType<gqlTypes.Locale[] | null, gqlTypes.Locale[] | null, gqlTypes.Locale[] | null>
     notes: string | null
-    /** Written from the moderator's input shapes, read back as the submission shapes. */
+    /** The moderator's input shapes. The mapper turns them into the submission shapes on read. */
     facility_partial: ColumnType<
-        gqlTypes.FacilitySubmission | null,
+        gqlTypes.CreateFacilityInput | null,
         gqlTypes.CreateFacilityInput | null,
         gqlTypes.CreateFacilityInput | null
     >
     healthcare_professionals_partial: ColumnType<
-        gqlTypes.HealthcareProfessionalSubmission[] | null,
+        gqlTypes.CreateHealthcareProfessionalInput[] | null,
         gqlTypes.CreateHealthcareProfessionalInput[] | null,
         gqlTypes.CreateHealthcareProfessionalInput[] | null
     >
