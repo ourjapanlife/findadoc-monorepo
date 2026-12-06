@@ -312,12 +312,12 @@
                                 >{{ t('submitPage.previewOpenMap') }}</a>
                             </dd>
                         </div>
-                        <div v-if="submittedName">
+                        <div v-if="previewName">
                             <dt class="font-semibold text-primary-text">
                                 {{ t('submitPage.previewName') }}
                             </dt>
                             <dd class="text-primary-text-muted">
-                                {{ submittedName }}
+                                {{ previewName }}
                             </dd>
                         </div>
                         <div>
@@ -428,6 +428,8 @@ let existingFacilityRequest = 0
 /** True while a Maps link waits for its existing-clinic check, so a listed clinic cannot be submitted as new. */
 const existingFacilityPending = ref(false)
 const submittedName = computed(() => validations.submittedProfessionalName(firstName.value, lastName.value))
+const previewName = computed(() =>
+    validations.previewProfessionalName(firstName.value, lastName.value, isJapaneseLocale(locale.value)))
 const submittedLanguageLabels = computed(() =>
     [Locale.JaJp, ...extraLanguages.value].map(code => languageLabel(code)).join(', '))
 

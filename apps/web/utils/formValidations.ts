@@ -225,7 +225,15 @@ export function validateUserSubmittedFirstName(name: string): boolean {
  * (Taro Tanaka), whatever the page's language.
  */
 export function submittedProfessionalName(firstName: string, lastName: string): string {
-    const familyNameFirst = hasJapaneseCharacters(`${firstName}${lastName}`)
+    return joinedName(firstName, lastName, hasJapaneseCharacters(`${firstName}${lastName}`))
+}
+
+/** The name in the form's preview: family name first on a Japanese page, given name first elsewhere. */
+export function previewProfessionalName(firstName: string, lastName: string, japanesePage: boolean): string {
+    return joinedName(firstName, lastName, japanesePage)
+}
+
+function joinedName(firstName: string, lastName: string, familyNameFirst: boolean): string {
     const parts = familyNameFirst ? [lastName, firstName] : [firstName, lastName]
     return parts.map(part => part.trim()).filter(part => part !== '').join(' ')
 }
