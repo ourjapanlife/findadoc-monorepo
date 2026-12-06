@@ -42,7 +42,11 @@ async function create(): Promise<void> {
     }
 
     // A unique draft name, so the check can tell whether approval created this professional.
-    const lastName = `Linkcheck${randomUUID().slice(0, 8)}`
+    // Letters only: a name with digits is refused (CONTAINS_INVALID_CHARACTER).
+    const suffix = [...randomUUID().replaceAll('-', '').slice(0, 8)]
+        .map(hex => String.fromCharCode(97 + parseInt(hex, 16)))
+        .join('')
+    const lastName = `Linkcheck${suffix}`
     const draft = {
         names: [
             { locale: 'en_US', firstName: 'Test', lastName },
