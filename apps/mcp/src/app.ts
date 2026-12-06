@@ -16,6 +16,8 @@ import { registerRestRoutes } from './rest.js'
 export async function buildMcpApp(): Promise<FastifyInstance> {
     const app = Fastify()
 
+    // The count is kept in each Lambda instance's memory, so this is a best-effort backstop,
+    // not a limit that holds across instances.
     await app.register(rateLimit, {
         max: 100,
         timeWindow: '15 minutes',

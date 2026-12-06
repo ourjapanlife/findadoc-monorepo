@@ -2,6 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { SpecialtyCategory } from '@findadoc/graphql'
 import { listSpecialties } from '../core/taxonomy.js'
+import { failureResult, jsonResult } from './toolResult.js'
 
 export function registerListSpecialties(server: McpServer): void {
     server.registerTool(
@@ -15,18 +16,9 @@ export function registerListSpecialties(server: McpServer): void {
         },
         async ({ category }) => {
             try {
-                const data = await listSpecialties(category)
-
-                return {
-                    content: [{ type: 'text', text: JSON.stringify(data, null, 2) }]
-                }
+                return jsonResult(await listSpecialties(category))
             } catch (error) {
-                const message = error instanceof Error ? error.message : 'Unknown error'
-
-                return {
-                    content: [{ type: 'text', text: `Failed to list specialties: ${message}` }],
-                    isError: true
-                }
+                return failureResult('list specialties', error)
             }
         }
     )
