@@ -15,6 +15,8 @@
         >
             <div
                 v-if="form.attempted.value && form.invalidFields.value.length"
+                :id="MODERATION_FORM_SUMMARY_ID"
+                tabindex="-1"
                 class="rounded-xl border border-error bg-error/10 p-4 text-primary-text"
             >
                 <p class="font-semibold">
@@ -42,7 +44,11 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from '#imports'
-import { focusModerationField, useModerationFormValidation } from '~/composables/useModerationFormValidation'
+import {
+    focusModerationField,
+    MODERATION_FORM_SUMMARY_ID,
+    useModerationFormValidation
+} from '~/composables/useModerationFormValidation'
 
 /** The required-fields legend, and after a failed submit one list of every field to fix. */
 const { t } = useI18n()

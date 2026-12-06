@@ -1,4 +1,4 @@
-import { mount } from '@vue/test-utils'
+import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { createI18n } from 'vue-i18n'
@@ -6,7 +6,9 @@ import { Degree } from '@findadoc/graphql'
 import ModInputField from '~/components/moderation-panel/ModInputField.vue'
 import ModFormErrorSummary from '~/components/moderation-panel/ModFormErrorSummary.vue'
 import ModProfessionalLicenseFields from '~/components/moderation-panel/ModProfessionalLicenseFields.vue'
+import ModCityPicker from '~/components/moderation-panel/ModCityPicker.vue'
 import {
+    MODERATION_FORM_SUMMARY_ID,
     provideModerationFormValidation,
     type ModerationFieldValidateOn,
     type ModerationFormContext
@@ -168,5 +170,60 @@ describe('moderation form fields', () => {
         const select = wrapper.get('select#primary-license')
         expect(select.attributes('aria-invalid')).toBe('true')
         expect(wrapper.find(`[id="${select.attributes('aria-describedby')}"]`).text()).toBe('modInputField.chooseOne')
+    })
+
+    it('focuses the summary when the only field to fix is disabled, such as a city list still loading', async () => {
+        let form: ModerationFormContext | undefined
+        const Host = defineComponent({
+            setup() {
+                form = provideModerationFormValidation()
+                return () => h('form', [
+                    h(ModFormErrorSummary),
+                    // No prefecture yet, so the city select is disabled.
+                    h(ModCityPicker, { id: 'city', label: 'City', prefectureEn: '', cityId: '', required: true })
+                ])
+            }
+        })
+        const wrapper = mount(Host, { attachTo: document.body, global: { plugins: [i18n] } })
+
+        await form?.showErrors()
+        await nextTick()
+
+        expect(wrapper.get('select#city').attributes('disabled')).toBeDefined()
+        expect(document.activeElement?.id).toBe(MODERATION_FORM_SUMMARY_ID)
+
+        await wrapper.get('[data-testid="mod-form-error-summary-link"]').trigger('click')
+        expect(document.activeElement?.id).toBe(MODERATION_FORM_SUMMARY_ID)
+    })
+
+    it('checks the value a blur normalized, not the one typed', async () => {
+        const phone = ref('')
+        const Host = defineComponent({
+            setup() {
+                provideModerationFormValidation()
+                return () => h(ModInputField, {
+                    label: 'Phone',
+                    required: true,
+                    validateOn: 'blur',
+                    inputValidationCheck: (value: string) => !value.includes('-'),
+                    invalidInputErrorMessage: 'Enter a phone.',
+                    normalizeOnBlur: (value: string) => value.replaceAll('-', ''),
+                    modelValue: phone.value,
+                    'onUpdate:modelValue': (value: string | undefined) => {
+                        phone.value = value ?? ''
+                    }
+                })
+            }
+        })
+        const wrapper = mount(Host, { attachTo: document.body, global: { plugins: [i18n] } })
+        const input = wrapper.get('input')
+
+        await input.setValue('090-1234-5678')
+        await input.trigger('blur')
+        await flushPromises()
+
+        expect(phone.value).toBe('09012345678')
+        expect(input.element.value).toBe('09012345678')
+        expect(input.attributes('aria-invalid')).toBeUndefined()
     })
 })
