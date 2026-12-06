@@ -1,8 +1,14 @@
 /// <reference types="vitest/globals" />
 /* eslint-disable camelcase -- The assertions are the Umami property names. */
 import { expect } from 'chai'
+import { PaymentType } from '@findadoc/graphql'
+import { PAYMENT_TYPES } from '@findadoc/utils'
+import { LISTING_COUNT_CAP } from '@/utils/analyticsPrivacy'
 import {
-    LISTING_COUNT_CAP,
+    PAYMENT_FILTER_WORDS,
+    paymentFilterClickedProps,
+    segmentFilterClickedProps,
+    trackFilterClicked,
     breadcrumbLevel,
     clinicViewedProps,
     notFoundArea,
@@ -13,6 +19,7 @@ import {
     noteSearchDetailsContact
 } from '@/utils/analyticsEvents'
 import type { FacilitySearchResult } from '@/utils/searchDirectory'
+import { paymentSearchParam } from '@/utils/searchMoreFilters'
 
 type SentEvent = { name: string, data?: Record<string, unknown> }
 
@@ -57,6 +64,7 @@ describe('track', () => {
             has_insurance: 'no',
             has_payment: 'no'
         })
+        track('Filter clicked', { filter: 'gender', value: 'female', action: 'set', from: 'filter_sheet' })
         track('Filter unavailable', { control: 'city' })
         track('Filters cleared', { from: 'empty_results' })
         track('Results shown', { outcome: 'empty', has_filters: 'yes' })
@@ -96,6 +104,7 @@ describe('track', () => {
             'Browse clicked',
             'Filters opened',
             'Filters changed',
+            'Filter clicked',
             'Filter unavailable',
             'Filters cleared',
             'Results shown',
@@ -272,5 +281,63 @@ describe('search details contact', () => {
         noteSearchDetailsContact()
         expect(takeSearchDetailsActed()).to.equal('yes')
         expect(takeSearchDetailsActed()).to.equal('no')
+    })
+})
+
+describe('Filter clicked', () => {
+    afterEach(() => {
+        delete window.umami
+    })
+
+    it('keeps the payment words in step with the search URL words', () => {
+        expect([...PAYMENT_FILTER_WORDS]).to.deep.equal(PAYMENT_TYPES.map(paymentSearchParam))
+    })
+
+    it('reports the segment word picked, and the word dropped on Any', () => {
+        expect(segmentFilterClickedProps('gender', undefined, 'female', 'filter_sheet')).to.deep.equal({
+            filter: 'gender', value: 'female', action: 'set', from: 'filter_sheet'
+        })
+        expect(segmentFilterClickedProps('type', 'dentist', 'doctor', 'filter_sheet')).to.deep.equal({
+            filter: 'type', value: 'doctor', action: 'set', from: 'filter_sheet'
+        })
+        expect(segmentFilterClickedProps('insurance', 'self-pay', undefined, 'filter_chips')).to.deep.equal({
+            filter: 'insurance', value: 'self-pay', action: 'unset', from: 'filter_chips'
+        })
+    })
+
+    it('reports nothing when a segment click changed nothing', () => {
+        expect(segmentFilterClickedProps('gender', 'male', 'male', 'filter_sheet')).to.equal(null)
+        expect(segmentFilterClickedProps('gender', undefined, undefined, 'filter_sheet')).to.equal(null)
+    })
+
+    it('reports the one payment type a click turned on or off', () => {
+        expect(paymentFilterClickedProps([PaymentType.Cash], [PaymentType.Cash, PaymentType.CreditCard], 'filter_sheet'))
+            .to.deep.equal({ filter: 'payment', value: 'credit-card', action: 'set', from: 'filter_sheet' })
+        expect(paymentFilterClickedProps([PaymentType.Cash, PaymentType.QrCode], [PaymentType.Cash], 'filter_chips'))
+            .to.deep.equal({ filter: 'payment', value: 'qr-code', action: 'unset', from: 'filter_chips' })
+        expect(paymentFilterClickedProps([PaymentType.Cash], [PaymentType.Cash], 'filter_sheet')).to.equal(null)
+        expect(paymentFilterClickedProps([], [PaymentType.Cash, PaymentType.QrCode], 'filter_sheet')).to.equal(null)
+    })
+
+    it('sends every filter word, and nothing outside the fixed words', () => {
+        const sent = installTracker()
+
+        trackFilterClicked(segmentFilterClickedProps('type', undefined, 'dentist', 'filter_sheet'))
+        trackFilterClicked(paymentFilterClickedProps([], [PaymentType.ElectronicMoney], 'filter_sheet'))
+        trackFilterClicked(null)
+        looseTrack('Filter clicked', { filter: 'gender', value: 'Taro Yamada', action: 'set', from: 'filter_sheet' })
+        looseTrack('Filter clicked', { filter: 'payment', value: 'CREDIT_CARD', action: 'set', from: 'filter_sheet' })
+        looseTrack('Filter clicked', { filter: 'specialty', value: 'doctor', action: 'set', from: 'filter_sheet' })
+
+        expect(sent).to.deep.equal([
+            {
+                name: 'Filter clicked',
+                data: { filter: 'type', value: 'dentist', action: 'set', from: 'filter_sheet' }
+            },
+            {
+                name: 'Filter clicked',
+                data: { filter: 'payment', value: 'electronic-money', action: 'set', from: 'filter_sheet' }
+            }
+        ])
     })
 })

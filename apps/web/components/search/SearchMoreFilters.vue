@@ -82,6 +82,11 @@ import {
     professionalTypeOptions
 } from '~/utils/searchMoreFilterLabels'
 import { isDoctorGender, isInsuranceFilter, isProfessionalType } from '~/utils/searchMoreFilters'
+import {
+    paymentFilterClickedProps,
+    segmentFilterClickedProps,
+    trackFilterClicked
+} from '~/utils/analyticsEvents'
 
 const emit = defineEmits<{
     change: []
@@ -90,25 +95,34 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const store = useSearchResultsStore()
 
-// Bound straight to the store, like the main filters. '' is Any.
+/*
+ * Bound straight to the store, like the main filters. '' is Any. Each click reports the fixed
+ * filter word only, after the type guard, so nothing the visitor typed can reach Umami.
+ */
 const professionalType = computed({
     get: () => store.selectedProfessionalType ?? '',
     set: value => {
+        const before = store.selectedProfessionalType
         store.selectedProfessionalType = isProfessionalType(value) ? value : undefined
+        trackFilterClicked(segmentFilterClickedProps('type', before, store.selectedProfessionalType, 'filter_sheet'))
     }
 })
 
 const gender = computed({
     get: () => store.selectedGender ?? '',
     set: value => {
+        const before = store.selectedGender
         store.selectedGender = isDoctorGender(value) ? value : undefined
+        trackFilterClicked(segmentFilterClickedProps('gender', before, store.selectedGender, 'filter_sheet'))
     }
 })
 
 const insurance = computed({
     get: () => store.selectedInsurance ?? '',
     set: value => {
+        const before = store.selectedInsurance
         store.selectedInsurance = isInsuranceFilter(value) ? value : undefined
+        trackFilterClicked(segmentFilterClickedProps('insurance', before, store.selectedInsurance, 'filter_sheet'))
     }
 })
 
@@ -116,8 +130,10 @@ const payments = computed<string[]>({
     get: () => store.selectedPayments ?? [],
     set: values => {
         // In display order, so the URL and the chips read the same whatever was clicked first.
+        const before = store.selectedPayments ?? []
         const picked = PAYMENT_TYPES.filter(type => values.includes(type))
         store.selectedPayments = picked.length ? picked : undefined
+        trackFilterClicked(paymentFilterClickedProps(before, picked, 'filter_sheet'))
     }
 })
 </script>
