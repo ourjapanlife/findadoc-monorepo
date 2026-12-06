@@ -1,14 +1,17 @@
-// helper function to make dates more readable (e.g. Tue Jul 01 2025)
-export function formatToReadableDate(unformattedDate: string) {
+/**
+ * A date and time in Japan time, named in the reader's language (e.g. Tue, Jul 01, 2025, 14:30).
+ * Japan time so the same moment reads the same for every visitor and on the prerendered page.
+ */
+export function formatToReadableDate(unformattedDate: string, localeCode = 'en-US') {
     const updatedDateObj = new Date(unformattedDate)
-    const formattedDate = updatedDateObj.toLocaleString('en-US', {
+    return updatedDateObj.toLocaleString(localeCode, {
         weekday: 'short',
         month: 'short',
         day: '2-digit',
         year: 'numeric',
         hour: '2-digit',
         minute: '2-digit',
-        hour12: false
+        hour12: false,
+        timeZone: 'Asia/Tokyo'
     })
-    return formattedDate
 }
