@@ -1,21 +1,54 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
-import { PREFIXED_LOCALES, siteHeaders, siteRules } from '../lib/webStack.js'
+import { MISSING_MARKDOWN_SOURCE, PREFIXED_LOCALES, siteHeaders, siteRules } from '../lib/webStack.js'
 
 const rules = siteRules()
 
 // Amplify's `<*>` as a regular expression. `.*` also matches an empty segment, which keeps the check strict.
+// A `</regex/>` source is that regular expression.
 function sourcePattern(source: string): RegExp {
+    const regex = /^<\/(.*)\/>$/.exec(source)
+    if (regex) {
+        return new RegExp(regex[1])
+    }
     const escaped = source.split('<*>').map(part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
     return new RegExp(`^${escaped.join('.*')}$`)
 }
 
-function firstMatch(path: string) {
-    return rules.find(rule => sourcePattern(rule.source).test(path))
+// A domain source matches every path on that host only. Other sources match the path on any host.
+function firstMatch(path: string, host = 'www.findadoc.jp') {
+    return rules.find(rule => {
+        const domain = /^https:\/\/([^/]+)$/.exec(rule.source)
+        return domain ? domain[1] === host : sourcePattern(rule.source).test(path)
+    })
 }
 
 describe('siteRules', () => {
+    it('redirects the apex to www first, with no path in the source, which Amplify would ignore', () => {
+        assert.deepEqual(rules[0], { source: 'https://findadoc.jp', target: 'https://www.findadoc.jp', status: '301' })
+        assert.equal(firstMatch('/tokyo', 'findadoc.jp'), rules[0])
+        assert.equal(firstMatch('/stats.js', 'findadoc.jp'), rules[0])
+    })
+
+    it('leaves www and clinic hostnames off the apex redirect', () => {
+        assert.notEqual(firstMatch('/', 'www.findadoc.jp')?.status, '301')
+        assert.notEqual(firstMatch('/', 'sample-clinic.findadoc.jp')?.status, '301')
+        assert.equal(siteRules('example.org')[0]?.source, 'https://example.org')
+    })
+
+    it('serves the markdown 404 for a missing .md URL, and the HTML 404 for anything else', () => {
+        for (const path of [
+            '/missing.md', '/ja-JP/about.md', '/guides/nope.md', '/ja-JP/login/missing.md', '/u/someone/notes.md'
+        ]) {
+            assert.deepEqual(firstMatch(path), { source: MISSING_MARKDOWN_SOURCE, target: '/404.md', status: '404-200' })
+        }
+        for (const path of ['/missing', '/missing.mdx', '/md', '/notes.md/page']) {
+            assert.equal(firstMatch(path)?.target, '/404.html', path)
+        }
+        assert.ok(readFileSync(new URL('../../apps/web/public/404.md', import.meta.url), 'utf8').length > 0)
+    })
+
     it('puts a wildcard only at the end of a source, the one place Amplify honours it', () => {
         for (const rule of rules) {
             const wildcards = rule.source.split('<*>').length - 1

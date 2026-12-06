@@ -119,3 +119,4 @@ jobs:
         env:
           SLASHED: '0'
           NOT_FOUND_PAGE: '1'
+          APEX_URL: https://findadoc.jp

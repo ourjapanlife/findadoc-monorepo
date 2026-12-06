@@ -47,7 +47,7 @@ export class WebStack extends Stack {
             platform: 'WEB',
             description: 'findadoc.jp site',
             buildSpec: siteBuildSpec(),
-            customRules: siteRules(),
+            customRules: siteRules(props.domainName),
             customHeaders: siteHeaders(),
         })
 
@@ -185,14 +185,20 @@ function siteBuildSpec(): string {
     ].join('\n')
 }
 
+/** Any path that ends in `.md`, in Amplify's `</regex/>` source form. */
+export const MISSING_MARKDOWN_SOURCE = '</^.*\\.md$/>'
+
 /**
  * Amplify rules, first match wins. Exported for `test/siteRules.test.ts`.
  *
  * Amplify serves `/tokyo` from `tokyo.html` itself, before any rule, so pages need no rewrite. A path
  * with no file gets a 301 to the slashed path, which the Web workflow fills with a redirect to `/tokyo`
- * for every real page (`writeSlashRedirects`). A miss after that reaches the last rule.
+ * for every real page (`writeSlashRedirects`). A miss after that reaches the last rules.
+ *
+ * The apex answers with a 301 to `www`. A domain source takes no path: Amplify ignores a rule that has one,
+ * and appends the request path to the target itself. Clinic hostnames (`{slug}.findadoc.jp`) do not match it.
  */
-export function siteRules(): CfnApp.CustomRuleProperty[] {
+export function siteRules(domainName = 'findadoc.jp'): CfnApp.CustomRuleProperty[] {
     const rewrite = (locales: string[], paths: string[]) => ['', ...locales].flatMap(locale => {
         const root = locale === '' ? '' : `/${locale}`
         return paths.map(path => ({
@@ -204,8 +210,13 @@ export function siteRules(): CfnApp.CustomRuleProperty[] {
     const clientRules = rewrite(PREFIXED_LOCALES, CLIENT_PATHS)
 
     return [
+        { source: `https://${domainName}`, target: `https://www.${domainName}`, status: '301' },
         { source: '/stats.js', target: 'https://cloud.umami.is/script.js', status: '200' },
         { source: '/api/send', target: 'https://gateway.umami.is/api/send', status: '200' },
+        // A missing markdown file gets the markdown 404, so a `.md` URL never returns HTML, even under a
+        // client route such as `/login/<*>`. `<*>` works only at the end of a source, so this one is a regular
+        // expression. Existing twins are served before any rule.
+        { source: MISSING_MARKDOWN_SOURCE, target: '/404.md', status: '404-200' },
         ...clientRules,
         // `404-200` serves the 404 page with status 404 at the requested URL. A plain `404` is a redirect.
         // No rule may rewrite a miss to `/<*>.html` first: that target is missing too, and Amplify then
