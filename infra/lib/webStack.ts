@@ -193,10 +193,6 @@ function siteRules(): CfnApp.CustomRuleProperty[] {
     const clientRules = [...rewrite(CLIENT_LOCALES, CLIENT_PATHS), ...rewrite(BOOKING_LOCALES, BOOKING_PATHS)]
 
     return [
-        // Pages are slashless (`about.html`, not `about/index.html`), so `/tokyo/` has no file and fell to the
-        // 404 below. Google still had such URLs indexed. Send them to the page that exists. `/` has one slash and
-        // does not match.
-        { source: '/<*>/', target: '/<*>', status: '301' },
         { source: '/stats.js', target: 'https://cloud.umami.is/script.js', status: '200' },
         { source: '/api/send', target: 'https://gateway.umami.is/api/send', status: '200' },
         ...clientRules,
