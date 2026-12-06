@@ -12,6 +12,7 @@
             {{ t('modEditFacilityOrHPTopbar.back') }}
         </button>
         <div
+            v-if="!isApprovedSelected"
             class="grid w-full min-w-0 grid-cols-2 gap-2
             landscape:flex landscape:w-auto landscape:max-w-full landscape:flex-1 landscape:flex-wrap landscape:justify-end"
         >
@@ -89,6 +90,12 @@ const moderationSubmissionsStore = useModerationSubmissionsStore()
 const isCorrectionSelected = computed(() => {
     const selected = moderationSubmissionsStore.selectedSubmissionData
     return selected !== undefined && selected.id === moderationSubmissionsStore.selectedSubmissionId && isCorrection(selected)
+})
+
+// An approved submission is read-only: it has nothing to save, approve, or decline.
+const isApprovedSelected = computed(() => {
+    const selected = moderationSubmissionsStore.selectedSubmissionData
+    return selected !== undefined && selected.id === moderationSubmissionsStore.selectedSubmissionId && selected.isApproved
 })
 
 const goToDashboard = () => {

@@ -419,10 +419,9 @@
     "selectAdditionalCredentials": "其他资格",
     "placeholderPrimaryLicense": "请选择主要执照",
     "placeholderAdditionalCredentials": "搜索 PhD、MPH 等资格",
-    "keepBothLicenses": "保留两个执照",
     "licenseRecommendationMd": "建议的主要执照：MD。在你做出选择之前，患者仍会看到已保存的学位。",
     "licenseRecommendationDental": "建议合并为一个牙科执照。在你做出选择之前，患者仍会看到已保存的学位。",
-    "licenseRecommendationConfirm": "保存了多个临床执照。请选择主要执照，或全部保留。",
+    "licenseRecommendationConfirm": "保存了多个临床执照。请选择一个主要执照。",
     "storedHiddenDegrees": "另外保存、并且仍显示在公开页面上的学位：{degrees}",
     "listingShowsSavedDegrees": "公开页面会显示这里保存的全部学位。",
     "romajiName": "罗马字姓名",
@@ -457,7 +456,11 @@
     "useExistingFacility": "使用此医疗机构",
     "linkedRecordsFailed": "无法加载关联的机构或医疗人员。现在批准会将其作为新记录添加。请重试。",
     "retryLinkedRecords": "重试",
-    "linkedFacilityReplacesNew": "医生将被添加到此机构。不会创建新机构，新机构的信息也不会保存。"
+    "linkedFacilityReplacesNew": "医生将被添加到此机构。不会创建新机构，新机构的信息也不会保存。",
+    "approvedReadOnly": "此申请已获批准，无法编辑。",
+    "approvedEditPublished": "如需修改已发布的内容，请编辑诊所或医生。",
+    "openApprovedFacility": "编辑诊所",
+    "openApprovedProfessional": "编辑医生"
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "医疗机构名称未知",
@@ -662,6 +665,7 @@
     "invalidInformation": "部分信息无效。请检查表单后再试。",
     "submissionCannotBeApproved": "在必填的医疗机构和医疗人员信息填写完整之前，无法批准此申请。",
     "placeIdRequired": "这家诊所需要对应的 Google 地点。请粘贴诊所自己的 Google 地图页面链接；如果没有街道地址，请勾选“在线医疗机构”。",
+    "primaryLicenseRequired": "请为这位医疗专业人员选择一个主要执照，例如 MD 或 DDS。",
     "submissionAlreadyApproved": "此申请已经批准。",
     "clinicRequired": "请为此医疗人员选择医疗机构。",
     "japaneseInEnglishField": "英文栏中包含日文字符。",
@@ -798,9 +802,6 @@
     "chugoku": "中国",
     "shikoku": "四国",
     "kyushu": "九州・冲绳"
-  },
-  "noteInputField": {
-    "optional": "（可选）"
   },
   "modInputField": {
     "optional": "可选"

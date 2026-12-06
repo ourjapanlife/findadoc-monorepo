@@ -594,7 +594,11 @@
     "useExistingFacility": "Gamitin ang klinikang ito",
     "linkedRecordsFailed": "Hindi ma-load ang naka-link na pasilidad o propesyonal. Kapag inaprubahan ngayon, idaragdag ito bilang bago. Subukang muli.",
     "retryLinkedRecords": "Subukang muli",
-    "linkedFacilityReplacesNew": "Idaragdag ang doktor sa pasilidad na ito. Walang bagong pasilidad na gagawin, at hindi ise-save ang mga detalye ng bagong pasilidad."
+    "linkedFacilityReplacesNew": "Idaragdag ang doktor sa pasilidad na ito. Walang bagong pasilidad na gagawin, at hindi ise-save ang mga detalye ng bagong pasilidad.",
+    "approvedReadOnly": "Naaprubahan na ang submission na ito at hindi na ito mae-edit.",
+    "approvedEditPublished": "Para baguhin ang nailathala, i-edit ang klinika o ang doktor.",
+    "openApprovedFacility": "I-edit ang klinika",
+    "openApprovedProfessional": "I-edit ang doktor"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Hindi ito natuloy. Pakisubukan muli.",
@@ -609,6 +613,7 @@
     "invalidInformation": "May impormasyong hindi wasto. Suriin ang form at subukan muli.",
     "submissionCannotBeApproved": "Hindi maaaprubahan ang submission na ito hanggang kumpleto ang kinakailangang detalye ng klinika at propesyonal.",
     "placeIdRequired": "Kailangan ng klinikang ito ang Google place nito. I-paste ang link sa sariling Google Maps page ng klinika, o i-check ang Online na pasilidad kung wala itong address.",
+    "primaryLicenseRequired": "Pumili ng isang pangunahing lisensya para sa propesyonal na ito, tulad ng MD o DDS.",
     "submissionAlreadyApproved": "Naaprubahan na ang submission na ito.",
     "clinicRequired": "Pumili ng klinika para sa propesyonal sa kalusugan na ito.",
     "japaneseInEnglishField": "May Japanese na character sa isang English na field.",
@@ -678,10 +683,9 @@
     "selectAdditionalCredentials": "Karagdagang kredensyal",
     "placeholderPrimaryLicense": "Pumili ng pangunahing lisensya",
     "placeholderAdditionalCredentials": "Hanapin ang kredensyal gaya ng PhD o MPH",
-    "keepBothLicenses": "Panatilihin ang parehong lisensya",
     "licenseRecommendationMd": "Iminumungkahing pangunahing lisensya: MD. Makikita pa rin ang naka-save na mga digri hanggang pumili ka.",
     "licenseRecommendationDental": "Mungkahi: isang lisensyang dental. Makikita pa rin ang naka-save na mga digri hanggang pumili ka.",
-    "licenseRecommendationConfirm": "Mahigit isang klinikal na lisensya ang naka-save. Piliin ang pangunahin, o panatilihin ang pareho.",
+    "licenseRecommendationConfirm": "Mahigit isang klinikal na lisensya ang naka-save. Piliin ang isang pangunahing lisensya.",
     "storedHiddenDegrees": "Naka-save din at makikita pa rin sa pampublikong listahan: {degrees}",
     "listingShowsSavedDegrees": "Ipinapakita ng pampublikong listahan ang bawat digring naka-save dito.",
     "romajiName": "Pangalan sa romaji",
@@ -798,9 +802,6 @@
     "chugoku": "Chugoku",
     "shikoku": "Shikoku",
     "kyushu": "Kyushu at Okinawa"
-  },
-  "noteInputField": {
-    "optional": "(opsyonal)"
   },
   "modInputField": {
     "optional": "Opsyonal"

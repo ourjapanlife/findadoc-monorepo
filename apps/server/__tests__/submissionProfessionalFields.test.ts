@@ -107,6 +107,25 @@ describe('submission professional fields', () => {
         ])
     })
 
+    test('refuses to approve a professional until one primary license is picked', () => {
+        const approval = (degrees: Degree[]) => validateApprovalProfessionalFields({
+            healthcareProfessionals: [{
+                ...draftProfessional,
+                names: [...draftProfessional.names, japaneseName],
+                degrees,
+                specialties: [Specialty.Cardiology]
+            }]
+        })
+
+        expect(approval([Degree.Md, Degree.Do]).errors).toEqual([{
+            field: 'healthcareProfessionals[0].degrees',
+            errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED,
+            httpStatus: 400
+        }])
+        expect(approval([Degree.PhD]).errors?.[0]?.errorCode).toBe(ErrorCode.PRIMARY_LICENSE_REQUIRED)
+        expect(approval([Degree.Md, Degree.PhD]).hasErrors).toBe(false)
+    })
+
     test('approves when those lists and both names are present', () => {
         const result = validateApprovalProfessionalFields({
             healthcareProfessionals: [{

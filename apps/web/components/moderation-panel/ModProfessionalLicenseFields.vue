@@ -10,7 +10,9 @@
             id="primary-license"
             data-testid="mod-healthcare-professional-primary-license"
             class="field mod-edit-only"
-            :disabled="keepBoth || !isEditing"
+            :disabled="!isEditing"
+            required
+            aria-required="true"
             :value="primaryLicense"
             @change="onPrimaryChange"
         >
@@ -36,18 +38,6 @@
         >
             {{ recommendationText }}
         </p>
-        <label
-            v-if="recommendation"
-            class="mod-edit-only mt-2 flex items-center gap-2 text-sm text-primary-text"
-        >
-            <input
-                data-testid="mod-keep-both-licenses"
-                type="checkbox"
-                :checked="keepBoth"
-                @change="onKeepBothChange"
-            >
-            {{ t('modHealthcareProfessionalSection.keepBothLicenses') }}
-        </label>
     </div>
     <div class="mod-picker">
         <label
@@ -81,7 +71,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, type Ref } from 'vue'
-import { LicenseReviewStatus, type Degree, type Maybe } from '@findadoc/graphql'
+import type { Degree, Maybe } from '@findadoc/graphql'
 import { filterByCaseInsensitiveIncludes } from '~/utils/moderationSearchUtils'
 import {
     PICKER_CREDENTIALS,
@@ -93,22 +83,27 @@ import {
 import { useI18n } from '#imports'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 
+/*
+ * Every professional has exactly one primary clinical license. Picking one keeps only that
+ * clinical license in the degrees; credentials such as PhD stay. The stored primary is shown even
+ * when the saved degrees list more than one clinical license, and those licenses stay saved until
+ * the moderator picks a primary: a credential edit alone does not drop one.
+ */
 const props = defineProps<{
     degrees?: Degree[] | null
-    licenseReview?: Maybe<LicenseReviewStatus>
+    storedPrimaryLicense?: Maybe<Degree>
 }>()
 
 const emit = defineEmits<{
     'update:degrees': [degrees: Degree[]]
-    'update:licenseReview': [licenseReview: LicenseReviewStatus | null]
 }>()
 
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()
 
 const primaryLicense = ref<Degree | ''>('')
+const primaryPicked = ref(false)
 const additionalCredentials = ref<Degree[]>([])
-const keepBoth = ref(false)
 const preservedClinicalLicenses = ref<Degree[]>([])
 const hiddenDegrees = ref<Degree[]>([])
 const recommendation = ref<LicenseRecommendation | null>(null)
@@ -121,7 +116,7 @@ const primaryLicenseLabels = computed<string[]>(() => {
 })
 
 const recommendationText = computed(() => {
-    if (!recommendation.value || keepBoth.value) {
+    if (!recommendation.value || primaryLicense.value) {
         return ''
     }
     if (recommendation.value === 'MD') {
@@ -133,42 +128,35 @@ const recommendationText = computed(() => {
     return t('modHealthcareProfessionalSection.licenseRecommendationConfirm')
 })
 
-function load(
-    degrees: readonly Degree[] | null | undefined,
-    licenseReview: Maybe<LicenseReviewStatus> | undefined
-) {
+function load(degrees: readonly Degree[] | null | undefined, storedPrimary: Maybe<Degree> | undefined) {
     const state = formStateFromDegrees(degrees)
-    primaryLicense.value = state.primaryLicense ?? ''
+    const keptPrimary = storedPrimary && state.preservedClinicalLicenses.includes(storedPrimary) ? storedPrimary : null
+    primaryLicense.value = keptPrimary ?? state.primaryLicense ?? ''
+    primaryPicked.value = false
     additionalCredentials.value = [...state.additionalCredentials]
     preservedClinicalLicenses.value = [...state.preservedClinicalLicenses]
     hiddenDegrees.value = [...state.hiddenDegrees]
     recommendation.value = state.recommendation
-    const confirmedDual = licenseReview === LicenseReviewStatus.Confirmed
-    keepBoth.value = confirmedDual && state.preservedClinicalLicenses.length > 1
 }
 
 watch(
-    () => [props.degrees, props.licenseReview] as const,
-    () => load(props.degrees, props.licenseReview),
+    () => [props.degrees, props.storedPrimaryLicense] as const,
+    () => load(props.degrees, props.storedPrimaryLicense),
     { immediate: true }
 )
 
 function publish() {
     emit('update:degrees', degreesFromForm({
-        primaryLicense: primaryLicense.value || null,
+        primaryLicense: primaryPicked.value ? primaryLicense.value || null : null,
         additionalCredentials: additionalCredentials.value,
         preservedClinicalLicenses: preservedClinicalLicenses.value,
-        hiddenDegrees: hiddenDegrees.value,
-        keepBoth: keepBoth.value
+        hiddenDegrees: hiddenDegrees.value
     }))
-    emit('update:licenseReview', keepBoth.value ? LicenseReviewStatus.Confirmed : null)
 }
 
 function onPrimaryChange(event: Event) {
     primaryLicense.value = (event.target as HTMLSelectElement).value as Degree | ''
-    if (primaryLicense.value) {
-        keepBoth.value = false
-    }
+    primaryPicked.value = true
     publish()
 }
 
@@ -179,14 +167,6 @@ const credentialsModel = computed({
         publish()
     }
 })
-
-function onKeepBothChange(event: Event) {
-    keepBoth.value = (event.target as HTMLInputElement).checked
-    if (keepBoth.value) {
-        primaryLicense.value = ''
-    }
-    publish()
-}
 
 function onCredentialSearch(filteredItems: Ref<Degree[]>, inputValue: string) {
     filteredItems.value = filterByCaseInsensitiveIncludes([...PICKER_CREDENTIALS], inputValue)

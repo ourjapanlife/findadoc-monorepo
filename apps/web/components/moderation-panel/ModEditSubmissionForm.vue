@@ -21,7 +21,15 @@
         v-else
         :data-mod-mode="isEditing ? 'edit' : 'preview'"
     >
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <ModApprovedSubmissionNotice
+            v-if="approvedSubmission"
+            :facility-id="approvedSubmission.facilityId"
+            :healthcare-professional-id="approvedSubmission.healthcareProfessionalId"
+        />
+        <div
+            v-else
+            class="mb-4 flex flex-wrap items-center justify-between gap-3"
+        >
             <p class="text-sm text-primary-text-muted">
                 {{ isEditing ? t('modForm.editHint') : t('modForm.previewHint') }}
             </p>
@@ -32,6 +40,7 @@
                 <div
                     v-if="!currentExistingHealthcareProfessionals.length"
                     class="mod-picker"
+                    :class="{ 'mod-edit-only': !linkedFacilityLabels.length && !matchedFacility }"
                 >
                     <label
                         for="mod-edit-submission-form-facilities"
@@ -85,6 +94,7 @@
                 <div
                     v-if="!currentFacilityRelations.length"
                     class="mod-picker"
+                    :class="{ 'mod-edit-only': !linkedHealthcareProfessionalLabels.length }"
                 >
                     <label
                         for="mod-edit-submission-form-healthcare-professionals"
@@ -145,7 +155,6 @@ import { stableStringify } from '~/utils/stableStringify'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
 import { guardWithErrorToastAndEffect } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '~/utils/formErrorMessage'
-import { ErrorCode } from '~/typedefs/serverResponse'
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
 import { mapIdsToEntities } from '~/utils/moderationSearchUtils'
@@ -155,7 +164,7 @@ import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch
 import { formatFirstLocalizedFullName } from '~/utils/nameUtils'
 import { hasBothProfessionalNames, namesFromSubmittedName } from '~/utils/professionalNames'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
-import { statusFlagsForUpdate } from '~/utils/moderationSubmissionStatus'
+import { leaveIfAlreadyApproved, onlyAlreadyApproved, statusFlagsForUpdate } from '~/utils/moderationSubmissionStatus'
 import { provideModerationFormEditing } from '~/composables/useModerationFormMode'
 import {
     hasRequiredHealthcareProfessionalSelections,
@@ -179,6 +188,17 @@ const { healthcareProfessionalSectionFields } = storeToRefs(healthcareProfession
 const currentSubmissionNotes = ref('')
 const editing = provideModerationFormEditing(false)
 const isEditing = computed(() => editing.value)
+
+// An approved submission is read-only (the API refuses changes), so it stays in preview.
+const approvedSubmission = computed(() => {
+    const selected = moderationSubmissionStore.selectedSubmissionData
+    return selected?.isApproved && selected.id === moderationSubmissionStore.selectedSubmissionId ? selected : null
+})
+watch(approvedSubmission, approved => {
+    if (approved) {
+        editing.value = false
+    }
+}, { immediate: true })
 
 // Single reactive snapshot for useUnsavedChanges (plugin shows confirmation on browser back / router leave).
 const formState = computed(() => ({
@@ -587,6 +607,15 @@ async function saveSubmissionDraft(
     }
 
     const result = await moderationSubmissionStore.updateSubmission(submissionInputVariables)
+    // Another moderator approved it while this form was open. It is read-only now (#138).
+    const leftApproved = await leaveIfAlreadyApproved(result, {
+        t,
+        showInfo: message => toast.info(message),
+        leave: () => leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+    })
+    if (leftApproved) {
+        return false
+    }
     if (handleModerationResponseErrors(result, toast, t, te)) {
         await resetModalRefs()
         return false
@@ -690,10 +719,7 @@ async function confirmAndApproveSubmission(e?: Event) {
             toast.error(translatedFormError(t, GENERIC_FORM_ERROR_KEY))
             return
         }
-        const errorCodes = result.errors?.map(error => error.code) ?? []
-        const alreadyApproved = errorCodes.length > 0
-          && errorCodes.every(code => code === ErrorCode.SUBMISSION_ALREADY_APPROVED)
-        if (alreadyApproved) {
+        if (onlyAlreadyApproved(result)) {
             returnWithSuccessToast(result, toast, t, 'modSubmissionForm.successMessageApproved')
             await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
             return
@@ -744,6 +770,11 @@ watch(
         }
 
         lastHandledActionId.value = action.id
+
+        if (approvedSubmission.value) {
+            toast.info(translatedFormError(t, formErrorKey.submissionAlreadyApproved))
+            return
+        }
 
         if (linkedRecordsFailed.value && action.type === ModerationSubmissionActionType.Approve) {
             toast.error(t('modSubmissionForm.linkedRecordsFailed'))

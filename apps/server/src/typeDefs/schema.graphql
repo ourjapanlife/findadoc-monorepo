@@ -397,6 +397,8 @@ type Submission {
   On a CORRECTION this is the reported facility.
   """
   facilityId: ID
+  """The healthcare professional approval created from this listing. Null until then."""
+  healthcareProfessionalId: ID
   """LISTING for a new clinic or professional. CORRECTION for a visitor's report from a clinic page."""
   kind: SubmissionKind!
   """The visitor's report. Null unless kind is CORRECTION."""

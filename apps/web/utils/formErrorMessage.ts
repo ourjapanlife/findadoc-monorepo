@@ -27,6 +27,7 @@ const SENTENCE_BY_CODE: Readonly<Record<string, string>> = {
     SUBMISSION_ALREADY_APPROVED: 'serverErrorMessages.submissionAlreadyApproved',
     // A clinic with an address needs its Google place (#228).
     PLACE_ID_REQUIRED: 'serverErrorMessages.placeIdRequired',
+    PRIMARY_LICENSE_REQUIRED: 'serverErrorMessages.primaryLicenseRequired',
     // Facility opening hours and the bilingual visitor note (#294).
     INVALID_OPENING_HOURS: 'serverErrorMessages.invalidOpeningHours',
     ADDITIONAL_INFO_BOTH_LANGUAGES: 'serverErrorMessages.additionalInfoBothLanguages',
@@ -119,7 +120,7 @@ export function fieldLabelKeyForServerField(field: string | undefined): string |
     return FIELD_LABEL_BY_SERVER_FIELD[field]
 }
 
-type Translate = (key: string) => string | undefined
+export type Translate = (key: string) => string | undefined
 
 /** The translation for a key, or undefined when vue-i18n returns the key because the entry is missing. */
 export function translationOrUndefined(t: Translate, key: string): string | undefined {
