@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan is a registered non-profit in Japan. Our legally required disclosure documents are published here.",
     "search": "Search doctors and clinics across Japan by the languages they speak. Filter by specialty, city, insurance and payment."
   },
+  "socialImage": {
+    "siteAlt": "{site}: find doctors in Japan who speak your language",
+    "aboutAlt": "{site}: healthcare in Japan, in your language",
+    "insuranceAlt": "{site}: paying for a doctor in Japan? Read the guide",
+    "submitAlt": "{site}: know a doctor who speaks your language? Add a doctor"
+  },
   "contactPage": {
     "heading": "Contact",
     "intro": "Find a Doc, Japan is a registered non-profit. Write to us when you need a person, not the search box.",
@@ -93,6 +99,7 @@
     "browseAreaHeading": "Browse by area",
     "browseAreaLead": "Where most of our listings are today.",
     "browseAreaAll": "See all areas",
+    "allPrefecturesHeading": "All prefectures",
     "howHeading": "How it works",
     "howStep1Title": "Tell us what you need",
     "howStep1Body": "Pick a kind of care, a language, or an area. Any one of them is enough to start.",
@@ -945,7 +952,7 @@
     "results": "results"
   },
   "errorPage": {
-    "title": "404 - Diagnosis : Page not Found",
+    "title": "404 - Diagnosis: Page Not Found",
     "description": "This page has failed its health check. Let's head to a healthy page instead!",
     "returnHome": "Return to Home",
     "sitemap": "Sitemap",
@@ -1151,6 +1158,7 @@
   "doctorPage": {
     "backToSearch": "Back to search",
     "metaDescription": "{name} — {specialties}. Languages spoken: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} at {clinic}, {city}. Languages spoken: {languages}.",
     "specialtiesFallback": "healthcare professional",
     "languagesFallback": "languages listed on the profile",
     "specialties": "Specialties",
@@ -1181,7 +1189,7 @@
     "languageChip": "{language}-speaking",
     "specialtyHeading": "{specialty} in {prefecture}: Clinics with Multilingual Doctors",
     "languageHeading": "{language}-Speaking Doctors and Clinics in {prefecture}",
-    "specialtyMeta": "Find {specialty} clinics in {prefecture}, Japan, with doctors who speak your language. Address, phone, hours and languages spoken.",
+    "specialtyMeta": "{specialty} in {prefecture}, Japan: clinics with doctors who speak your language. Address, phone, hours and languages spoken.",
     "languageMeta": "Find {language}-speaking doctors, dentists and clinics in {prefecture}, Japan. Address, phone, hours and languages spoken.",
     "relatedSpecialtiesHeading": "Other specialties in this prefecture",
     "relatedLanguagesHeading": "Other languages in this prefecture",
@@ -1192,7 +1200,7 @@
     "maleDoctors": "Male Doctors",
     "gendersHeading": "Doctors by gender",
     "genderHeading": "{doctors} in {prefecture}",
-    "genderMeta": "{doctors} at clinics in {prefecture}, Japan. Address, phone and the languages spoken by staff.",
+    "genderMeta": "{doctors} in {prefecture}, Japan, and the clinics they work at. Address, phone and the languages spoken by staff.",
     "relatedGendersHeading": "Also in this prefecture",
     "nearbyGenderHeading": "{doctors} in other prefectures",
     "introSpecialty": "Find a Doc lists {professionals} practising {specialty} at {clinics} in {prefecture}.",
@@ -1206,7 +1214,8 @@
     "introWeekend": "No clinic here lists weekend hours. | 1 clinic here opens on Saturday or Sunday. | {n} clinics here open on Saturday or Sunday.",
     "introClosing": "Each clinic below shows its area, today's hours and the languages spoken there. Open a clinic for its address and phone. Hours and insurance can change, so check with the clinic before you go.",
     "languageSpecialtyHeading": "{language}-Speaking {specialty} in {prefecture}",
-    "languageSpecialtyMeta": "Find {specialty} clinics in {prefecture}, Japan, where a doctor speaks {language}. Address, phone, hours and languages spoken.",
+    "languageSpecialtyShortTitle": "{specialty} in {prefecture} ({language})",
+    "languageSpecialtyMeta": "{specialty} in {prefecture}, Japan, where a doctor speaks {language}. Address, phone, hours and languages spoken.",
     "introLanguageSpecialty": "Find a Doc lists {professionals} who practise {specialty} and speak {language}, at {clinics} in {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Other specialties with {language}-speaking doctors",
     "nearbyLanguageSpecialtyHeading": "{specialty} with {language}-speaking doctors in other prefectures",

@@ -9,7 +9,7 @@ import {
     normaliseRoutePath,
     slugifySegment
 } from '@/utils/clinicPath'
-import { formatPageTitle, SITE_TITLE } from '@/utils/site'
+import { formatPageTitle, SITE_TITLE, titleDisplayWidth } from '@/utils/site'
 import { isNuxtGenerateCommand, skipDirectoryPrerender } from '@/utils/clinicPrerender'
 import type { Facility } from '@findadoc/graphql'
 
@@ -145,12 +145,42 @@ describe('facilityDocumentTitle', () => {
         expect(formatPageTitle(title)).to.equal(`A-ONE Dental Clinic · ${SITE_TITLE}`)
     })
 
-    it('truncates a long clinic name so the branded title fits 60 characters', () => {
-        const longName = 'The International Academic Medical Centre of Greater Tokyo Bay'
-        const branded = formatPageTitle(facilityDocumentTitle(longName))
-        expect(branded.length).to.be.at.most(60)
-        expect(branded.endsWith(` · ${SITE_TITLE}`)).to.equal(true)
-        expect(branded).to.include('…')
+    it('adds the city so two clinics with one name get different titles', () => {
+        expect(formatPageTitle(facilityDocumentTitle('Kojima Dental Clinic', 'Shinjuku')))
+            .to.equal(`Kojima Dental Clinic, Shinjuku · ${SITE_TITLE}`)
+        expect(facilityDocumentTitle('小島歯科クリニック', '新宿区', 'ja-JP')).to.equal('小島歯科クリニック（新宿区）')
+    })
+
+    it('cuts the middle of a long name and keeps its end and the city', () => {
+        const name = 'International University of Health and Welfare Narita Hospital'
+        expect(name.length).to.be.above(60)
+        const cut = facilityDocumentTitle(name, 'Narita')
+        expect(cut.length).to.be.at.most(60)
+        expect(cut).to.equal('International University … Welfare Narita Hospital, Narita')
+    })
+
+    it('gives branches of one long-named group different titles', () => {
+        const titles = [
+            ['Japan Association for Development of Community Medicine, Izuimaihama Hospital', 'Kawazu'],
+            ['Japan Association for Development of Community Medicine Tokai Hospital', 'Tokai'],
+            ['International University of Health and Welfare Hospital', 'Nasushiobara'],
+            ['International University of Health and Welfare Narita Hospital', 'Narita'],
+            ['International University of Health and Welfare, Mita Hospital', 'Minato']
+        ].map(([name = '', city = '']) => formatPageTitle(facilityDocumentTitle(name, city)))
+
+        expect(new Set(titles).size).to.equal(titles.length)
+        for (const title of titles) {
+            expect(title.length, title).to.be.at.most(60)
+        }
+        expect(titles[1]).to.include('Tokai Hospital, Tokai')
+    })
+
+    it('cuts the middle of a long Japanese name by width and keeps the city', () => {
+        const title = facilityDocumentTitle('地方独立行政法人東京都立病院機構東京都立東部地域病院', '葛飾区', 'ja-JP')
+
+        expect(titleDisplayWidth(title)).to.be.at.most(60)
+        expect(title.endsWith('東部地域病院（葛飾区）')).to.equal(true)
+        expect(title.startsWith('地方独立行政法人')).to.equal(true)
     })
 })
 

@@ -50,8 +50,32 @@ export function linkPathInLocale(path: string, localeCode: string): string {
         return path
     }
     const bare = unlocalizedPath(path)
-    const first = bare.split('/')[1] ?? ''
-    const directory = first === 'clinic' || first === 'doctor' || isHubOrFacetPath(bare) || isGuidePath(bare)
-    const code = !directory || directoryLocaleCodesForPath(bare).includes(localeCode) ? localeCode : DEFAULT_LOCALE_CODE
+    const code = !isDirectoryPath(bare) || directoryLocaleCodesForPath(bare).includes(localeCode)
+        ? localeCode
+        : DEFAULT_LOCALE_CODE
     return localizedPath(path, code)
+}
+
+/** True for clinic, doctor, hub, facet, and guide pages: the pages generated in only some locales. */
+export function isDirectoryPath(path: string): boolean {
+    const bare = unlocalizedPath(path)
+    const first = bare.split('/')[1] ?? ''
+    return first === 'clinic' || first === 'doctor' || isHubOrFacetPath(bare) || isGuidePath(bare)
+}
+
+/**
+ * Locales the language switcher offers on `path`. A directory page offers only the locales it is
+ * generated in, so the switcher never sends a visitor to a URL that answers 404 on reload. The
+ * current locale stays in the list so the select can show it.
+ */
+export function switchableLocaleCodes(
+    codes: readonly string[],
+    path: string,
+    currentCode: string
+): string[] {
+    if (!isDirectoryPath(path)) {
+        return [...codes]
+    }
+    const published = directoryLocaleCodesForPath(path)
+    return codes.filter(code => code === currentCode || published.includes(code))
 }

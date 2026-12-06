@@ -1,6 +1,6 @@
 import type { Facility } from '@findadoc/graphql'
 import { unlocalizedPath } from './localePath'
-import { SITE_TITLE } from './site'
+import { directoryDocumentTitle } from './site'
 
 /**
  * IDs are UUIDs (they already contain `-`). A single hyphen between slug and id
@@ -101,21 +101,7 @@ export function canonicalPathMatches(currentPath: string, canonicalPath: string)
     return unlocalizedPath(normaliseRoutePath(currentPath)) === unlocalizedPath(normaliseRoutePath(canonicalPath))
 }
 
-/**
- * Document title *before* `formatPageTitle` adds the brand suffix, so the
- * branded result stays within 60 characters.
- */
-export function facilityDocumentTitle(name: string): string {
-    const maxName = 60 - ` · ${SITE_TITLE}`.length
-    const trimmed = name.trim()
-
-    if (trimmed.length <= maxName) {
-        return trimmed
-    }
-
-    if (maxName <= 1) {
-        return '…'
-    }
-
-    return `${trimmed.slice(0, maxName - 1).trimEnd()}…`
+/** The title of a clinic page before `formatPageTitle` adds the brand: see `directoryDocumentTitle`. */
+export function facilityDocumentTitle(name: string, city = '', localeCode = 'en-US'): string {
+    return directoryDocumentTitle(name, city, localeCode)
 }

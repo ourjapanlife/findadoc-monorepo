@@ -129,6 +129,7 @@ import { facilityPath } from '~/utils/clinicPath'
 import { formatDistance } from '~/utils/nearMe'
 import { spokenLanguageNames } from '~/utils/languageName'
 import { listSeparator } from '~/utils/listJoin'
+import { cardAddressSummary } from '~/utils/hubLabels'
 import { professionalPath } from '~/utils/doctorPath'
 import { useUmami } from '~/composables/useUmamiTracking'
 import type { FacilitySearchResult } from '~/utils/searchDirectory'
@@ -157,11 +158,7 @@ const facilityName = computed(() => (isJapanese.value ? props.result.nameJa : pr
 
 const addressSummary = computed(() => {
     const address = props.result.contact?.address
-    if (!address) return ''
-
-    return isJapanese.value
-        ? `${address.prefectureJa ?? ''}${address.cityJa ?? ''}`
-        : [address.cityEn, address.prefectureEn].filter(Boolean).join(', ')
+    return address ? cardAddressSummary(address, locale.value, isJapanese.value) : ''
 })
 
 /**

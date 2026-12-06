@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan è un ente non profit registrato in Giappone. Qui pubblichiamo i documenti richiesti dalla legge.",
     "search": "Cerca medici e cliniche in tutto il Giappone in base alle lingue parlate. Filtra per specialità, città, assicurazione e pagamento."
   },
+  "socialImage": {
+    "siteAlt": "{site}: trova medici in Giappone che parlano la tua lingua",
+    "aboutAlt": "{site}: assistenza sanitaria in Giappone, nella tua lingua",
+    "insuranceAlt": "{site}: come pagare il medico in Giappone? Leggi la guida",
+    "submitAlt": "{site}: conosci un medico che parla la tua lingua? Aggiungi un medico"
+  },
   "contactPage": {
     "heading": "Contatti",
     "intro": "Find a Doc, Japan è un'organizzazione non profit registrata. Scriveteci quando vi serve una persona, non solo la ricerca.",
@@ -978,6 +984,7 @@
     "browseAreaHeading": "Sfoglia per zona",
     "browseAreaLead": "Dove si concentrano oggi le nostre schede.",
     "browseAreaAll": "Vedi tutte le zone",
+    "allPrefecturesHeading": "Tutte le prefetture",
     "howHeading": "Come funziona",
     "howStep1Title": "Dicci di cosa hai bisogno",
     "howStep1Body": "Scegli un tipo di cura, una lingua o una zona. Ne basta uno per iniziare.",
@@ -1141,6 +1148,7 @@
   "doctorPage": {
     "backToSearch": "Torna alla ricerca",
     "metaDescription": "{name} — {specialties}. Lingue parlate: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} presso {clinic}, {city}. Lingue parlate: {languages}.",
     "specialtiesFallback": "professionista sanitario",
     "languagesFallback": "lingue indicate nel profilo",
     "specialties": "Specialità",
@@ -1196,6 +1204,7 @@
     "introWeekend": "Nessuna clinica indica orari nel fine settimana. | 1 clinica è aperta il sabato o la domenica. | {n} cliniche sono aperte il sabato o la domenica.",
     "introClosing": "Ogni clinica qui sotto mostra la zona, gli orari di oggi e le lingue parlate. Apri la pagina della clinica per indirizzo e telefono. Orari e assicurazione possono cambiare: verifica con la clinica prima di andare.",
     "languageSpecialtyHeading": "{specialty} a {prefecture} con medici che parlano {language}",
+    "languageSpecialtyShortTitle": "{specialty} a {prefecture} ({language})",
     "languageSpecialtyMeta": "Trova cliniche di {specialty} a {prefecture}, in Giappone, dove un medico parla {language}. Indirizzo, telefono, orari e le lingue di ogni medico.",
     "introLanguageSpecialty": "Find a Doc elenca {professionals} di {specialty} che parlano {language}, in {clinics} a {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Altre specialità con medici che parlano {language}",

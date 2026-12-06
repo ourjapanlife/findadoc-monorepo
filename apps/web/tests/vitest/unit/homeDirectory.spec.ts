@@ -2,6 +2,7 @@
 import { expect } from 'chai'
 import {
     ALL_PREFECTURES,
+    allPrefectureHubs,
     areaPrefectureLink,
     categorySpecialtyLink,
     homeAreaPrefectures,
@@ -40,13 +41,42 @@ describe('ALL_PREFECTURES', () => {
     })
 })
 
+describe('allPrefectureHubs', () => {
+    it('lists every generated prefecture hub north to south, whatever its size', () => {
+        const hubs = allPrefectureHubs(['/tokyo', '/saga', '/aomori', '/iwate'])
+
+        expect(hubs.map(entry => entry.name)).to.deep.equal(['Aomori', 'Iwate', 'Tokyo', 'Saga'])
+    })
+
+    it('leaves out a prefecture this build has no hub for', () => {
+        expect(allPrefectureHubs(['/tokyo']).map(entry => entry.name))
+            .to.deep.equal(['Tokyo'])
+    })
+
+    it('lists nothing outside generate', () => {
+        expect(allPrefectureHubs(null)).to.deep.equal([])
+    })
+
+    it('starts from every prefecture, so a generated hub missing from the stats is still listed', () => {
+        expect(allPrefectureHubs(['/tokyo', '/osaka']).map(entry => entry.name)).to.deep.equal(['Tokyo', 'Osaka'])
+    })
+})
+
 describe('prefectureOptionLabel', () => {
     it('shows the count only when the directory gave one', () => {
-        expect(prefectureOptionLabel({ name: 'Hiroshima', nameJa: '広島県', approximateFacilities: 24 }, false))
+        expect(prefectureOptionLabel({ name: 'Hiroshima', nameJa: '広島県', approximateFacilities: 24 }, 'en-US'))
             .to.equal('Hiroshima (24)')
-        expect(prefectureOptionLabel({ name: 'Hiroshima', nameJa: '広島県', approximateFacilities: 24 }, true))
+        expect(prefectureOptionLabel({ name: 'Hiroshima', nameJa: '広島県', approximateFacilities: 24 }, 'ja-JP'))
             .to.equal('広島県 (24)')
-        expect(prefectureOptionLabel({ name: 'Hiroshima', nameJa: '広島県' }, false)).to.equal('Hiroshima')
+        expect(prefectureOptionLabel({ name: 'Hiroshima', nameJa: '広島県' }, 'en-US')).to.equal('Hiroshima')
+    })
+
+    it('uses the place name in Simplified characters for Chinese readers and romaji for the rest, as the hubs do', () => {
+        const entry = { name: 'Tokyo', nameJa: '東京都' }
+
+        expect(prefectureOptionLabel(entry, 'zh-CN')).to.equal('东京都')
+        expect(prefectureOptionLabel(entry, 'ko-KR')).to.equal('Tokyo')
+        expect(prefectureOptionLabel(entry, 'vi-VN')).to.equal('Tokyo')
     })
 })
 

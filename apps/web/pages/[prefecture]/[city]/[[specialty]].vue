@@ -119,7 +119,7 @@ import {
     isReservedHubSegment,
     prefectureHubPathFromSlug
 } from '~/utils/hubPath'
-import { formatPageTitle, headingDocumentTitle } from '~/utils/site'
+import { formatPageTitle, headingDocumentTitle, placeKeepingTitle } from '~/utils/site'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -314,7 +314,16 @@ const nearbyItems = computed(() => (related.value?.nearbySame ?? []).map(item =>
     label: hubPlaceName(item.label, item.labelJa, locale.value)
 })))
 // The heading is translated, so the title is too. English titles are unchanged.
-const documentTitle = computed(() => headingDocumentTitle(heading.value))
+// A language and specialty heading names the place last; its title keeps the place when shortened.
+const documentTitle = computed(() => (
+    facet.value?.kind === 'languageSpecialty'
+        ? placeKeepingTitle(heading.value, specialty => t('hubPage.languageSpecialtyShortTitle', {
+            specialty,
+            language: facetLanguage.value,
+            prefecture: displayPrefecture.value
+        }), facetLabel.value)
+        : headingDocumentTitle(heading.value)
+))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 const metaDescription = computed(() => {
     if (facet.value?.kind === 'languageSpecialty') {

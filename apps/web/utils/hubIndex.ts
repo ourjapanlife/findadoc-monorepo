@@ -226,6 +226,16 @@ export function listedHubCities<T extends { facilities: readonly unknown[] }>(ci
     return cities.filter(city => isIndexableCityHub(city.facilities.length))
 }
 
+/**
+ * Whether a city hub path is a page we ask search engines to index: the city is in this hub index
+ * and lists enough clinics. Breadcrumbs link a city only then, the same rule as the sitemap.
+ */
+export function isIndexableCityHubPath(byPrefecture: Readonly<Record<string, HubPrefecture>>, path: string): boolean {
+    const prefectureSlug = path.split('/').filter(Boolean)[0] ?? ''
+    const city = byPrefecture[prefectureSlug]?.cities.find(candidate => candidate.path === path)
+    return city !== undefined && isIndexableCityHub(city.facilities.length)
+}
+
 export function buildHubIndex(
     facilities: readonly HubLocationSource[],
     officialCities: readonly CityOption[] = []
