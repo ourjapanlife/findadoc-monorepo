@@ -1,8 +1,9 @@
 import { spawnSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
-import { expect } from '@playwright/test'
+import { expect, type Request } from '@playwright/test'
 import { test } from './fixtures'
+import { graphqlOperation } from './graphqlRequest'
 
 /*
  * A listing linked to an existing clinic and an existing professional approves onto both:
@@ -23,6 +24,19 @@ type ApprovalOutcome = {
     professionalId: string | null
     linked: boolean
     draftProfessionals: number
+}
+
+type ApproveData = { updateSubmission?: { isApproved?: boolean } | null }
+
+/** The approve call sends only isApproved. The save before it sends the whole draft. */
+function isApproveRequest(request: Request): boolean {
+    if (request.method() !== 'POST') {
+        return false
+    }
+    const input = graphqlOperation(request)?.variables?.input
+    return typeof input === 'object' && input !== null
+      && 'isApproved' in input && input.isApproved === true
+      && Object.keys(input).length === 1
 }
 
 function runListingScript(args: string[]): unknown {
@@ -52,9 +66,15 @@ test.describe('Moderation approve links the chosen records', () => {
         // Both records exist, so the confirmation says nothing new is created.
         await expect(page.getByRole('dialog'))
             .toContainText(enUS.modSubmissionForm.approveOutcome.linkExisting.split('{')[0] ?? '')
+        // Wait for the approve mutation itself, not the toast: the toast text is also copied into a
+        // hidden live region, so a text match alone can find two elements.
+        const approveResponse = page.waitForResponse(response => isApproveRequest(response.request()))
         await page.getByTestId('confirmation-modal-confirm').click()
+        const approved = await (await approveResponse).json() as { errors?: unknown[], data?: ApproveData }
+        expect(approved.errors).toBeUndefined()
+        expect(approved.data?.updateSubmission?.isApproved).toBe(true)
 
-        await expect(page.getByText(enUS.modSubmissionForm.successMessageApproved)).toBeVisible({ timeout: 30_000 })
+        await expect(page.getByText(enUS.modSubmissionForm.successMessageApproved, { exact: true })).toBeVisible()
 
         const outcome = runListingScript(['check', listing.submissionId, listing.draftLastName]) as ApprovalOutcome
         expect(outcome).toEqual({
