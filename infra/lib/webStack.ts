@@ -213,13 +213,14 @@ export function siteRules(domainName = 'findadoc.jp'): CfnApp.CustomRuleProperty
         { source: `https://${domainName}`, target: `https://www.${domainName}`, status: '301' },
         { source: '/stats.js', target: 'https://cloud.umami.is/script.js', status: '200' },
         { source: '/api/send', target: 'https://gateway.umami.is/api/send', status: '200' },
+        // A missing markdown file gets the markdown 404, so a `.md` URL never returns HTML, even under a
+        // client route such as `/login/<*>`. `<*>` works only at the end of a source, so this one is a regular
+        // expression. Existing twins are served before any rule.
+        { source: MISSING_MARKDOWN_SOURCE, target: '/404.md', status: '404-200' },
         ...clientRules,
         // `404-200` serves the 404 page with status 404 at the requested URL. A plain `404` is a redirect.
         // No rule may rewrite a miss to `/<*>.html` first: that target is missing too, and Amplify then
         // answers with an empty 404 instead of trying the next rule.
-        // A missing markdown file gets the markdown 404, so a `.md` URL never returns HTML. `<*>` works only at
-        // the end of a source, so this one is a regular expression. Existing twins are served before any rule.
-        { source: MISSING_MARKDOWN_SOURCE, target: '/404.md', status: '404-200' },
         { source: '/<*>', target: '/404.html', status: '404-200' },
     ]
 }

@@ -38,7 +38,9 @@ describe('siteRules', () => {
     })
 
     it('serves the markdown 404 for a missing .md URL, and the HTML 404 for anything else', () => {
-        for (const path of ['/missing.md', '/ja-JP/about.md', '/guides/nope.md']) {
+        for (const path of [
+            '/missing.md', '/ja-JP/about.md', '/guides/nope.md', '/ja-JP/login/missing.md', '/u/someone/notes.md'
+        ]) {
             assert.deepEqual(firstMatch(path), { source: MISSING_MARKDOWN_SOURCE, target: '/404.md', status: '404-200' })
         }
         for (const path of ['/missing', '/missing.mdx', '/md', '/notes.md/page']) {
