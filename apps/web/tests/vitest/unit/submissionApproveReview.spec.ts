@@ -3,6 +3,7 @@ import { Locale, type LocalizedNameInput } from '@findadoc/graphql'
 import {
     approveOutcomeKind,
     displayPersonName,
+    isApprovableName,
     nextSubmissionId,
     normalizedPhoneKey,
     possibleClinicDuplicates,
@@ -58,6 +59,17 @@ describe('submissionApproveProblems', () => {
         expect(problems[0]?.selector).toBe('[data-testid="mod-facility-section-nameEn"]')
     })
 
+    it('lists a name the API would refuse for a digit, before the confirmation', () => {
+        const problems = submissionApproveProblems({
+            facility: completeFacility,
+            facilityLinked: false,
+            professional: { ...completeProfessional, names: [{ ...romaji, lastName: 'Reviewcheck054c4967' }, japanese] },
+            professionalsLinked: false
+        })
+
+        expect(problems.map(problem => problem.labelKey)).toEqual(['modHealthcareProfessionalSection.romajiName'])
+    })
+
     it('skips the fields of a linked clinic and linked doctors', () => {
         expect(submissionApproveProblems({
             facility: { ...completeFacility, nameEn: '', phone: '' },
@@ -76,6 +88,24 @@ describe('submissionApproveProblems', () => {
         })
 
         expect(problems.map(problem => problem.labelKey)).toContain('modFacilitySection.labelFacilityGoogleMapsUrl')
+    })
+})
+
+describe('isApprovableName', () => {
+    it('takes a complete name in its own script', () => {
+        expect(isApprovableName(romaji)).toBe(true)
+        expect(isApprovableName(japanese)).toBe(true)
+        expect(isApprovableName({ ...romaji, middleName: 'Rose' })).toBe(true)
+    })
+
+    it('refuses digits and symbols, as the API does', () => {
+        expect(isApprovableName({ ...romaji, lastName: 'Tanaka2' })).toBe(false)
+        expect(isApprovableName({ ...romaji, middleName: 'R#' })).toBe(false)
+    })
+
+    it('refuses the other script in each locale', () => {
+        expect(isApprovableName({ ...romaji, lastName: '田中' })).toBe(false)
+        expect(isApprovableName({ ...japanese, firstName: 'Hanako' })).toBe(false)
     })
 })
 
