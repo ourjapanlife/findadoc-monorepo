@@ -26,6 +26,11 @@
             test-id="hub-city-language-list"
         />
         <HubRelatedFacets
+            :heading="t('hubPage.combinationsHeading')"
+            :items="combinationItems"
+            test-id="hub-city-combination-list"
+        />
+        <HubRelatedFacets
             :heading="t('hubPage.siblingCitiesHeading')"
             :items="siblingCityItems"
             test-id="hub-city-sibling-list"
@@ -64,6 +69,11 @@
             :prefecture="displayPrefecture"
         />
 
+        <HubRelatedFacets
+            :heading="combinationHeading"
+            :items="combinationItems"
+            test-id="hub-related-combinations"
+        />
         <HubRelatedFacets
             :heading="samePlaceHeading"
             :items="samePlaceItems"
@@ -227,6 +237,25 @@ const siblingCityItems = computed(() => (related.value?.siblingCities ?? []).map
     path: item.path,
     label: hubPlaceName(item.label, item.labelJa, locale.value)
 })))
+// Chips name what the heading does not: the specialty on a language page, the language on a
+// specialty page, and both on a city page (#367).
+const combinationHeading = computed(() => {
+    if (facet.value?.kind === 'language') {
+        return t('hubPage.languageSpecialtiesHeading', { language: facetLabel.value })
+    }
+    return t('hubPage.specialtyLanguagesHeading', { specialty: facetLabel.value })
+})
+const combinationItems = computed(() => (related.value?.combinations ?? []).map(item => {
+    const specialty = hubFacetLabel({ ...item, kind: 'specialty' }, locale.value, t)
+    const language = item.locale ? languageName(item.locale, locale.value) : ''
+    let label = t('hubPage.languageSpecialtyChip', { specialty, language })
+    if (facet.value?.kind === 'language') {
+        label = specialty
+    } else if (facet.value?.kind === 'specialty') {
+        label = t('hubPage.languageChip', { language })
+    }
+    return { path: item.path, label }
+}))
 const SAME_PLACE_HEADING_KEYS = {
     specialty: 'hubPage.relatedSpecialtiesHeading',
     language: 'hubPage.relatedLanguagesHeading',

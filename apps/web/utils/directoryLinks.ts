@@ -70,6 +70,28 @@ function isSameFacet(
     return facet.gender === current.gender
 }
 
+/**
+ * Generated language × specialty pages in one prefecture (#367), busiest first. A language facet
+ * passes its locale and a specialty facet its specialty; hubs pass neither. Only pages the facet
+ * index generated are in the catalog, so a thin pair is never linked.
+ */
+export function combinationFacetLinks(
+    entry: FacetIndexByPrefecture[string] | undefined,
+    filter: { locale?: Locale, specialty?: Specialty } = {},
+    limit = RELATED_LINK_LIMIT
+): FacetLinkEntry[] {
+    return (entry?.combinations ?? [])
+        .filter(facet => (
+            (filter.locale === undefined || facet.locale === filter.locale)
+            && (filter.specialty === undefined || facet.specialty === filter.specialty)
+        ))
+        .slice()
+        .sort((left, right) => (
+            (right.professionalCount - left.professionalCount) || compareLabel(left.path, right.path)
+        ))
+        .slice(0, limit)
+}
+
 export type ProfessionalFacetLink = {
     path: string
     label: string

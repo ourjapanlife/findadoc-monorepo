@@ -1134,7 +1134,9 @@
     "relatedLanguageSpecialtiesHeading": "Chuyên khoa khác có bác sĩ nói {language}",
     "nearbyLanguageSpecialtyHeading": "{specialty} có bác sĩ nói {language} ở tỉnh khác",
     "languageSpecialtiesHeading": "Bác sĩ nói {language} theo chuyên khoa",
-    "specialtyLanguagesHeading": "{specialty} theo ngôn ngữ"
+    "specialtyLanguagesHeading": "{specialty} theo ngôn ngữ",
+    "combinationsHeading": "Theo ngôn ngữ và chuyên khoa",
+    "languageSpecialtyChip": "{specialty} (nói {language})"
   },
   "breadcrumbs": {
     "navLabel": "Đường dẫn",

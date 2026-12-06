@@ -1,6 +1,7 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
 import {
+    combinationFacetLinks,
     cityHubCrumbs,
     facilityCrumbs,
     facilityFacetLinks,
@@ -350,5 +351,34 @@ describe('facilityFacetLinks', () => {
             contact: tokyoFacility.contact,
             healthcareProfessionals: []
         }, byPrefecture)).to.deep.equal([])
+    })
+})
+
+describe('combinationFacetLinks (#367)', () => {
+    const { byPrefecture } = buildFacetIndex([
+        facility('t1', 'Tokyo', 'Minato', [
+            ...threeOf('ten', [Specialty.Dentistry], [Locale.EnUs]),
+            professional('ten-4', [Specialty.Dentistry], [Locale.EnUs]),
+            ...threeOf('tps', [Specialty.Psychiatry], [Locale.EnUs]),
+            ...threeOf('tko', [Specialty.Dentistry], [Locale.KoKr]),
+            // Two French dentists: no page, so no link.
+            professional('tfr-1', [Specialty.Dentistry], [Locale.FrFr]),
+            professional('tfr-2', [Specialty.Dentistry], [Locale.FrFr])
+        ])
+    ])
+
+    it('lists every generated pair in a prefecture, busiest first', () => {
+        expect(combinationFacetLinks(byPrefecture.tokyo).map(link => link.path)).to.deep.equal([
+            '/tokyo/english-speaking/dentistry',
+            '/tokyo/english-speaking/psychiatry',
+            '/tokyo/korean-speaking/dentistry'
+        ])
+    })
+
+    it('narrows to one language for a language page and one specialty for a specialty page', () => {
+        expect(combinationFacetLinks(byPrefecture.tokyo, { locale: Locale.EnUs }).map(link => link.path))
+            .to.deep.equal(['/tokyo/english-speaking/dentistry', '/tokyo/english-speaking/psychiatry'])
+        expect(combinationFacetLinks(byPrefecture.tokyo, { specialty: Specialty.Dentistry }).map(link => link.path))
+            .to.deep.equal(['/tokyo/english-speaking/dentistry', '/tokyo/korean-speaking/dentistry'])
     })
 })

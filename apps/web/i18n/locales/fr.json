@@ -1134,7 +1134,9 @@
     "relatedLanguageSpecialtiesHeading": "Autres spécialités avec des médecins parlant {language}",
     "nearbyLanguageSpecialtyHeading": "{specialty} en {language} dans d’autres préfectures",
     "languageSpecialtiesHeading": "Médecins parlant {language} par spécialité",
-    "specialtyLanguagesHeading": "{specialty} par langue"
+    "specialtyLanguagesHeading": "{specialty} par langue",
+    "combinationsHeading": "Par langue et spécialité",
+    "languageSpecialtyChip": "{specialty} (en {language})"
   },
   "breadcrumbs": {
     "navLabel": "Fil d’Ariane",

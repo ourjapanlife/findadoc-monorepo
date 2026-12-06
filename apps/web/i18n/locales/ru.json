@@ -1134,7 +1134,9 @@
     "relatedLanguageSpecialtiesHeading": "Другие направления, язык: {language}",
     "nearbyLanguageSpecialtyHeading": "{specialty} в других префектурах, язык: {language}",
     "languageSpecialtiesHeading": "Врачи по направлениям, язык: {language}",
-    "specialtyLanguagesHeading": "{specialty}: по языкам"
+    "specialtyLanguagesHeading": "{specialty}: по языкам",
+    "combinationsHeading": "По языку и направлению",
+    "languageSpecialtyChip": "{specialty} (язык: {language})"
   },
   "breadcrumbs": {
     "navLabel": "Навигационная цепочка",

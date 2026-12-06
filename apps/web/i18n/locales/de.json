@@ -1134,7 +1134,9 @@
     "relatedLanguageSpecialtiesHeading": "Weitere Fachgebiete mit Ärzten, die {language} sprechen",
     "nearbyLanguageSpecialtyHeading": "{specialty} auf {language} in anderen Präfekturen",
     "languageSpecialtiesHeading": "Ärzte, die {language} sprechen, nach Fachgebiet",
-    "specialtyLanguagesHeading": "{specialty} nach Sprache"
+    "specialtyLanguagesHeading": "{specialty} nach Sprache",
+    "combinationsHeading": "Nach Sprache und Fachgebiet",
+    "languageSpecialtyChip": "{specialty} (auf {language})"
   },
   "breadcrumbs": {
     "navLabel": "Brotkrumen",

@@ -1144,7 +1144,9 @@
     "relatedLanguageSpecialtiesHeading": "{language} बोल्ने डाक्टर भएका अन्य विशेषज्ञता",
     "nearbyLanguageSpecialtyHeading": "अन्य प्रिफेक्चरमा {language} बोल्ने डाक्टरसहित {specialty}",
     "languageSpecialtiesHeading": "विशेषज्ञता अनुसार {language} बोल्ने डाक्टर",
-    "specialtyLanguagesHeading": "भाषा अनुसार {specialty}"
+    "specialtyLanguagesHeading": "भाषा अनुसार {specialty}",
+    "combinationsHeading": "भाषा र विशेषज्ञता अनुसार",
+    "languageSpecialtyChip": "{specialty} ({language} बोल्ने)"
   },
   "toast": {
     "successTitle": "सम्पन्न",

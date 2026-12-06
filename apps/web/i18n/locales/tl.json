@@ -1134,7 +1134,9 @@
     "relatedLanguageSpecialtiesHeading": "Iba pang espesyalidad na may doktor na nagsasalita ng {language}",
     "nearbyLanguageSpecialtyHeading": "{specialty} sa {language} sa ibang prepektura",
     "languageSpecialtiesHeading": "Mga doktor na nagsasalita ng {language} ayon sa espesyalidad",
-    "specialtyLanguagesHeading": "{specialty} ayon sa wika"
+    "specialtyLanguagesHeading": "{specialty} ayon sa wika",
+    "combinationsHeading": "Ayon sa wika at espesyalidad",
+    "languageSpecialtyChip": "{specialty} (sa {language})"
   },
   "breadcrumbs": {
     "navLabel": "Landas ng pahina",

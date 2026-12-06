@@ -1140,7 +1140,9 @@
     "relatedLanguageSpecialtiesHeading": "{language}対応のほかの診療科",
     "nearbyLanguageSpecialtyHeading": "ほかの都道府県の{language}対応の{specialty}",
     "languageSpecialtiesHeading": "{language}対応の診療科",
-    "specialtyLanguagesHeading": "言語別の{specialty}"
+    "specialtyLanguagesHeading": "言語別の{specialty}",
+    "combinationsHeading": "言語・診療科から探す",
+    "languageSpecialtyChip": "{specialty}（{language}対応）"
   },
   "breadcrumbs": {
     "navLabel": "パンくず",

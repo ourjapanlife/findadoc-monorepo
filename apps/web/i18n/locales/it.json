@@ -1134,7 +1134,9 @@
     "relatedLanguageSpecialtiesHeading": "Altre specialità con medici che parlano {language}",
     "nearbyLanguageSpecialtyHeading": "{specialty} in {language} in altre prefetture",
     "languageSpecialtiesHeading": "Medici che parlano {language} per specialità",
-    "specialtyLanguagesHeading": "{specialty} per lingua"
+    "specialtyLanguagesHeading": "{specialty} per lingua",
+    "combinationsHeading": "Per lingua e specialità",
+    "languageSpecialtyChip": "{specialty} (in {language})"
   },
   "breadcrumbs": {
     "navLabel": "Percorso di navigazione",

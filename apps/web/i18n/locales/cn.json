@@ -1134,7 +1134,9 @@
     "relatedLanguageSpecialtiesHeading": "可用{language}就诊的其他科室",
     "nearbyLanguageSpecialtyHeading": "其他都道府县可用{language}就诊的{specialty}",
     "languageSpecialtiesHeading": "按科室查找会说{language}的医生",
-    "specialtyLanguagesHeading": "按语言查找{specialty}"
+    "specialtyLanguagesHeading": "按语言查找{specialty}",
+    "combinationsHeading": "按语言和科室查找",
+    "languageSpecialtyChip": "{specialty}（{language}）"
   },
   "breadcrumbs": {
     "navLabel": "面包屑导航",

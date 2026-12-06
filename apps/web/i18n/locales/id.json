@@ -1144,7 +1144,9 @@
     "relatedLanguageSpecialtiesHeading": "Spesialisasi lain dengan dokter berbahasa {language}",
     "nearbyLanguageSpecialtyHeading": "{specialty} berbahasa {language} di prefektur lain",
     "languageSpecialtiesHeading": "Dokter berbahasa {language} menurut spesialisasi",
-    "specialtyLanguagesHeading": "{specialty} menurut bahasa"
+    "specialtyLanguagesHeading": "{specialty} menurut bahasa",
+    "combinationsHeading": "Menurut bahasa dan spesialisasi",
+    "languageSpecialtyChip": "{specialty} (berbahasa {language})"
   },
   "toast": {
     "successTitle": "Selesai",

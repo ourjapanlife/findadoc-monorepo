@@ -1144,7 +1144,9 @@
     "relatedLanguageSpecialtiesHeading": "Other specialties with {language}-speaking doctors",
     "nearbyLanguageSpecialtyHeading": "{specialty} with {language}-speaking doctors in other prefectures",
     "languageSpecialtiesHeading": "{language}-speaking doctors by specialty",
-    "specialtyLanguagesHeading": "{specialty} by language"
+    "specialtyLanguagesHeading": "{specialty} by language",
+    "combinationsHeading": "By language and specialty",
+    "languageSpecialtyChip": "{specialty} ({language}-speaking)"
   },
   "toast": {
     "successTitle": "Done",

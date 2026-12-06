@@ -1138,7 +1138,9 @@
     "relatedLanguageSpecialtiesHeading": "{language} 진료 가능한 다른 진료과",
     "nearbyLanguageSpecialtyHeading": "다른 도도부현의 {language} 진료 가능 {specialty}",
     "languageSpecialtiesHeading": "진료과별 {language} 진료 의사",
-    "specialtyLanguagesHeading": "언어별 {specialty}"
+    "specialtyLanguagesHeading": "언어별 {specialty}",
+    "combinationsHeading": "언어·진료과별",
+    "languageSpecialtyChip": "{specialty} ({language} 진료)"
   },
   "modForm": {
     "edit": "편집",
