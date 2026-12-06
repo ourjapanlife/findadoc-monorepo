@@ -77,6 +77,26 @@ function blankAddress(): gqlTypes.PhysicalAddressInput {
     }
 }
 
+/** Every address field without the spaces around it, which showed on pages. Null stays null. */
+function trimmedAddress(
+    address: gqlTypes.PhysicalAddressInput | null | undefined
+): gqlTypes.PhysicalAddressInput | null | undefined {
+    if (!address) {
+        return address
+    }
+    return {
+        postalCode: address.postalCode.trim(),
+        prefectureEn: address.prefectureEn.trim(),
+        cityEn: address.cityEn.trim(),
+        addressLine1En: address.addressLine1En.trim(),
+        addressLine2En: address.addressLine2En.trim(),
+        prefectureJa: address.prefectureJa.trim(),
+        cityJa: address.cityJa.trim(),
+        addressLine1Ja: address.addressLine1Ja.trim(),
+        addressLine2Ja: address.addressLine2Ja.trim()
+    }
+}
+
 /** Maps a stored Contact address into ContactInput shape. Null stays null. */
 export function addressInputFromStored(
     address: gqlTypes.PhysicalAddress | gqlTypes.PhysicalAddressInput | null | undefined
@@ -166,18 +186,18 @@ export function contactForStorage(
     if (options.clearLocation) {
         return {
             phone: phoneForStorage(contact.phone),
-            email: contact.email ?? '',
-            website: contact.website ?? '',
+            email: (contact.email ?? '').trim(),
+            website: (contact.website ?? '').trim(),
             googleMapsUrl: '',
             address: null
         }
     }
     return {
         phone: phoneForStorage(contact.phone),
-        email: contact.email ?? '',
-        website: contact.website ?? '',
-        googleMapsUrl: contact.googleMapsUrl ?? '',
-        address: contact.address === undefined ? blankAddress() : contact.address
+        email: (contact.email ?? '').trim(),
+        website: (contact.website ?? '').trim(),
+        googleMapsUrl: (contact.googleMapsUrl ?? '').trim(),
+        address: contact.address === undefined ? blankAddress() : trimmedAddress(contact.address)
     }
 }
 
