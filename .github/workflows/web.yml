@@ -187,6 +187,11 @@ jobs:
             "$RUNNER_TEMP/unpacked/site-shard-0" $others
           echo "Site: $(find apps/web/.output/public -name '*.html' | wc -l) HTML files"
 
+      # `/about/` gets `about/index.html`, a redirect to `/about`. Only for Amplify: local `serve`
+      # would answer `/about` with that file, so generate does not write it.
+      - name: Write the slashed-URL redirects
+        run: pnpm --filter @findadoc/web prerender:slash-redirects "$GITHUB_WORKSPACE/apps/web/.output/public"
+
       # /search shows this file before the API answers (#242). Previews skip the directory, so
       # they have none. A production build without it still works, so this warns instead of failing.
       - name: Check the search snapshot

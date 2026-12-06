@@ -92,7 +92,7 @@ DNSゾーンは Route 53 のままにします。ネームサーバーは変え�
 
 リダイレクトとリライトのルールは Amplify アプリのもので、`infra/lib/webStack.ts` の `siteRules()` にあります。プレビューは本番アプリのルールを使うので、ルールの変更は `Infra` ワークフローが `main` からデプロイして初めて本番に出ます。Amplify は `<*>` をソースの末尾でしか受け付けず、それ以外の位置にあるルールは無視します。`pnpm --filter @findadoc/infra test` はそれとルールの順番を確認します。
 
-ページはスラッシュなしのファイル（`about.html`）です。Amplify はファイルのないスラッシュなしのパスをスラッシュ付きのパスへ301するので、スラッシュ付きのURLをスラッシュなしへリダイレクトするルールはループになり、作れません。代わりに、generate がすべてのページに `about/index.html` を書き出します。これは `/about` へすぐ移動するページで、canonical は `/about` です（`apps/web/utils/nuxt/slashRedirects.ts`）。`.github/scripts/check-site-urls.sh` はページ、スラッシュ付きのページURL、存在しないパスを確認します。`Web` ワークフローはプルリクエストのプレビューごとと、デプロイ後の www.findadoc.jp に対して実行し、`Infra` ワークフローはインフラのデプロイ後に実行します。
+ページはスラッシュなしのファイル（`about.html`）です。Amplify はファイルのないスラッシュなしのパスをスラッシュ付きのパスへ301するので、スラッシュ付きのURLをスラッシュなしへリダイレクトするルールはループになり、作れません。代わりに、`Web` ワークフローが Amplify に公開する前に、サイトに対して `pnpm --filter @findadoc/web prerender:slash-redirects` を実行します。これがすべてのページに `about/index.html` を書き出します。`/about` へすぐ移動するページで、canonical は `/about` です（`apps/web/utils/nuxt/slashRedirects.ts`）。generate はこのファイルを書き出しません。ローカルの `serve` は `/about` に `about/index.html` を返すので、ページが自分自身へリダイレクトし続けるためです。`.github/scripts/check-site-urls.sh` はページ、スラッシュ付きのページURL、存在しないパスを確認します。`Web` ワークフローはプルリクエストのプレビューごとと、デプロイ後の www.findadoc.jp に対して実行し、`Infra` ワークフローはインフラのデプロイ後に実行します。
 
 ### 新しいクリニックと医師のページ
 

@@ -45,7 +45,7 @@ async function htmlFiles(dir: string): Promise<string[]> {
  * Returns how many it wrote, or 0 when nothing was generated.
  */
 export async function writeSlashRedirects(publicDir: string): Promise<number> {
-    // Nitro also closes when nothing was generated (dev, tests); there is no folder then.
+    // No generated site, nothing to redirect.
     if (!existsSync(publicDir)) {
         return 0
     }
