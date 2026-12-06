@@ -457,7 +457,7 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
         = submissionData?.facility?.contact?.address?.prefectureJa ?? ''
     facilitySectionFields.cityJa
         = submissionData?.facility?.contact?.address?.cityJa ?? ''
-    facilitySectionFields.cityId = ''
+    facilitySectionFields.cityId = submissionData?.facility?.cityId ?? ''
     facilitySectionFields.addressLine1Ja
         = submissionData?.facility?.contact?.address?.addressLine1Ja ?? ''
     facilitySectionFields.addressLine2Ja
