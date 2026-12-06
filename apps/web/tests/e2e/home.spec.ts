@@ -1,8 +1,18 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
 import koKR from '../../i18n/locales/ko.json' with { type: 'json' }
 import ruRU from '../../i18n/locales/ru.json' with { type: 'json' }
-import { expect } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import { test } from './fixtures'
+
+/**
+ * Opens a page and waits until Vue has mounted and the network is quiet. WebKit lets a page that is
+ * still loading start its own navigation, which interrupts the next `goto` in a loop over pages.
+ */
+async function gotoSettled(page: Page, path: string) {
+    await page.goto(path)
+    await page.waitForFunction(() => document.querySelector('#__nuxt')?.hasAttribute('data-v-app') === true)
+    await page.waitForLoadState('networkidle')
+}
 
 test.describe('Home page', () => {
     test.describe('Landscape mode', () => {
@@ -210,7 +220,7 @@ test.describe('Home page', () => {
                 await page.setViewportSize({ width, height: 700 })
 
                 for (const path of ['/', '/pt-BR', '/ru-RU']) {
-                    await page.goto(path)
+                    await gotoSettled(page, path)
                     await expect(page.getByTestId('hamburger-menu-icon')).toBeVisible()
                     await expect(page.getByTestId('top-nav-desktop-links')).toBeHidden()
                     const overflows = await page.evaluate(() =>
@@ -232,7 +242,7 @@ test.describe('Home page', () => {
             await page.setViewportSize({ width: 1280, height: 720 })
 
             for (const path of ['/', '/pt-BR', '/ru-RU']) {
-                await page.goto(path)
+                await gotoSettled(page, path)
                 await expect(page.getByTestId('hamburger-menu-icon')).toBeHidden()
                 await expect(page.getByTestId('top-nav-insurance-link')).toBeVisible()
                 const overflows = await page.evaluate(() =>
