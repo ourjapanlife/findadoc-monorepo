@@ -13,7 +13,8 @@
   "pageMetaDescription": {
     "about": "A Tokyo non-profit helping people find doctors who speak their language. Read our story, meet the team, and get involved.",
     "insurance": "How Japanese health insurance works at a clinic, what self-pay means, and what to do with travel or overseas insurance.",
-    "npo": "Find a Doc, Japan is a registered non-profit in Japan. Our legally required disclosure documents are published here."
+    "npo": "Find a Doc, Japan is a registered non-profit in Japan. Our legally required disclosure documents are published here.",
+    "search": "Search doctors and clinics across Japan by the languages they speak. Filter by specialty, city, insurance and payment."
   },
   "contactPage": {
     "heading": "Contact",
@@ -227,7 +228,7 @@
     "sections": {
       "whoWeAre": {
         "heading": "1. Who we are",
-        "p1": "Find a Doc, Japan (NPO法人Find a Doc, Japan, a specified non-profit corporation in Tokyo, corporate number 9011005010215) runs findadoc.jp and the clinic pages on its subdomains. We handle personal information under Japan's Act on the Protection of Personal Information (APPI)."
+        "p1": "Find a Doc, Japan (NPO法人Find a Doc Japan, a specified non-profit corporation in Tokyo, corporate number 9011005010215) runs findadoc.jp and the clinic pages on its subdomains. We handle personal information under Japan's Act on the Protection of Personal Information (APPI)."
       },
       "collect": {
         "heading": "2. Information we collect",
@@ -286,7 +287,7 @@
       },
       "contact": {
         "heading": "12. Contact",
-        "p1": "NPO法人Find a Doc, Japan · contact{'@'}findadoc.jp"
+        "p1": "NPO法人Find a Doc Japan · contact{'@'}findadoc.jp"
       }
     }
   },
@@ -1123,8 +1124,8 @@
     "nearbySpecialtyHeading": "{specialty} in other prefectures",
     "nearbyLanguageHeading": "{language}-speaking care in other prefectures",
     "siblingCitiesHeading": "Other cities in this prefecture",
-    "femaleDoctors": "Female doctors",
-    "maleDoctors": "Male doctors",
+    "femaleDoctors": "Female Doctors",
+    "maleDoctors": "Male Doctors",
     "gendersHeading": "Doctors by gender",
     "genderHeading": "{doctors} in {prefecture}",
     "genderMeta": "{doctors} at clinics in {prefecture}, Japan. Address, phone and the languages spoken by staff.",

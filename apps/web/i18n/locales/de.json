@@ -13,7 +13,8 @@
   "pageMetaDescription": {
     "about": "Gemeinnütziger Verein aus Tokio, der dir hilft, Ärzte zu finden, die deine Sprache sprechen. Lerne unser Team kennen.",
     "insurance": "So funktioniert die japanische Krankenversicherung in der Praxis, dazu Selbstzahlung und Reiseversicherung.",
-    "npo": "Find a Doc, Japan ist ein eingetragener gemeinnütziger Verein in Japan. Hier stehen unsere Pflichtveröffentlichungen."
+    "npo": "Find a Doc, Japan ist ein eingetragener gemeinnütziger Verein in Japan. Hier stehen unsere Pflichtveröffentlichungen.",
+    "search": "Ärzte und Kliniken in ganz Japan nach ihren Sprachen suchen. Nach Fachgebiet, Stadt, Versicherung und Zahlungsart filtern."
   },
   "contactPage": {
     "heading": "Kontakt",
@@ -130,7 +131,7 @@
     "sections": {
       "whoWeAre": {
         "heading": "1. Wer wir sind",
-        "p1": "Find a Doc, Japan (NPO法人Find a Doc, Japan, eine gemeinnützige Körperschaft nach japanischem NPO-Recht in Tokio, Unternehmensnummer 9011005010215) betreibt findadoc.jp und die Praxisseiten auf seinen Subdomains. Wir verarbeiten personenbezogene Daten nach dem japanischen Gesetz zum Schutz personenbezogener Informationen (APPI)."
+        "p1": "Find a Doc, Japan (NPO法人Find a Doc Japan, eine gemeinnützige Körperschaft nach japanischem NPO-Recht in Tokio, Unternehmensnummer 9011005010215) betreibt findadoc.jp und die Praxisseiten auf seinen Subdomains. Wir verarbeiten personenbezogene Daten nach dem japanischen Gesetz zum Schutz personenbezogener Informationen (APPI)."
       },
       "collect": {
         "heading": "2. Welche Daten wir erheben",
@@ -189,7 +190,7 @@
       },
       "contact": {
         "heading": "12. Kontakt",
-        "p1": "NPO法人Find a Doc, Japan · contact{'@'}findadoc.jp"
+        "p1": "NPO法人Find a Doc Japan · contact{'@'}findadoc.jp"
       }
     }
   },

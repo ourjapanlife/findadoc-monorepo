@@ -13,7 +13,8 @@
   "pageMetaDescription": {
     "about": "あなたの言語を話す医師探しを支援する東京のNPO法人です。私たちの歩み、チーム、参加の方法を紹介します。",
     "insurance": "クリニックでの日本の公的医療保険の使い方、自費診療の意味、海外旅行保険や海外の保険の扱いを説明します。",
-    "npo": "Find a Doc, Japanは東京都の認証を受けたNPO法人です。法律で定められた情報公開書類をこちらで公開しています。"
+    "npo": "Find a Doc, Japanは東京都の認証を受けたNPO法人です。法律で定められた情報公開書類をこちらで公開しています。",
+    "search": "日本全国の医師とクリニックを、話せる言語で検索できます。診療科、市区町村、保険、支払い方法で絞り込めます。"
   },
   "contactPage": {
     "heading": "お問い合わせ",
@@ -130,7 +131,7 @@
     "sections": {
       "whoWeAre": {
         "heading": "1. 当法人について",
-        "p1": "Find a Doc, Japan（東京都所轄の特定非営利活動法人「NPO法人Find a Doc, Japan」、法人番号 9011005010215）は、findadoc.jp およびそのサブドメイン上のクリニックページを運営しています。当法人は、個人情報の保護に関する法律（個人情報保護法）に従って個人情報を取り扱います。"
+        "p1": "Find a Doc, Japan（東京都所轄の特定非営利活動法人「NPO法人Find a Doc Japan」、法人番号 9011005010215）は、findadoc.jp およびそのサブドメイン上のクリニックページを運営しています。当法人は、個人情報の保護に関する法律（個人情報保護法）に従って個人情報を取り扱います。"
       },
       "collect": {
         "heading": "2. 収集する情報",
@@ -189,7 +190,7 @@
       },
       "contact": {
         "heading": "12. お問い合わせ",
-        "p1": "NPO法人Find a Doc, Japan · contact{'@'}findadoc.jp"
+        "p1": "NPO法人Find a Doc Japan · contact{'@'}findadoc.jp"
       }
     }
   },

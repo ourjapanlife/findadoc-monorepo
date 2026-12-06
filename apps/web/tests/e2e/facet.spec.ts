@@ -145,7 +145,7 @@ test.describe('Specialty and language facet pages', () => {
 
         await page.goto('/tokyo/female-doctors')
         await expect(page.getByTestId('hub-facet-page')).toBeVisible()
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Female doctors in Tokyo')
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Female Doctors in Tokyo')
         await expect(page.getByTestId('hub-gender-note')).toBeVisible()
         await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(0)
         await expect(page.getByTestId('search-result-card').first()).toBeVisible()

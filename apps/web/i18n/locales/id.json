@@ -13,7 +13,8 @@
   "pageMetaDescription": {
     "about": "Organisasi nirlaba di Tokyo yang membantu Anda menemukan dokter yang berbahasa sama. Kenali kisah dan tim kami.",
     "insurance": "Cara kerja asuransi kesehatan Jepang di klinik, arti bayar sendiri, dan apa yang dilakukan dengan asuransi perjalanan.",
-    "npo": "Find a Doc, Japan adalah organisasi nirlaba terdaftar di Jepang. Dokumen wajib kami diterbitkan di sini."
+    "npo": "Find a Doc, Japan adalah organisasi nirlaba terdaftar di Jepang. Dokumen wajib kami diterbitkan di sini.",
+    "search": "Cari dokter dan klinik di seluruh Jepang berdasarkan bahasa yang mereka gunakan. Saring menurut spesialisasi, kota, asuransi, dan pembayaran."
   },
   "contactPage": {
     "heading": "Kontak",
@@ -227,7 +228,7 @@
     "sections": {
       "whoWeAre": {
         "heading": "1. Siapa kami",
-        "p1": "Find a Doc, Japan (NPO法人Find a Doc, Japan, badan hukum nirlaba tertentu di Tokyo, nomor badan hukum 9011005010215) mengelola findadoc.jp dan halaman klinik di subdomainnya. Kami menangani informasi pribadi berdasarkan Undang-Undang Perlindungan Informasi Pribadi Jepang (APPI)."
+        "p1": "Find a Doc, Japan (NPO法人Find a Doc Japan, badan hukum nirlaba tertentu di Tokyo, nomor badan hukum 9011005010215) mengelola findadoc.jp dan halaman klinik di subdomainnya. Kami menangani informasi pribadi berdasarkan Undang-Undang Perlindungan Informasi Pribadi Jepang (APPI)."
       },
       "collect": {
         "heading": "2. Informasi yang kami kumpulkan",
@@ -286,7 +287,7 @@
       },
       "contact": {
         "heading": "12. Kontak",
-        "p1": "NPO法人Find a Doc, Japan · contact{'@'}findadoc.jp"
+        "p1": "NPO法人Find a Doc Japan · contact{'@'}findadoc.jp"
       }
     }
   },

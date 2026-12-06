@@ -4,7 +4,7 @@ This is a short guide for agents and readers. The policy people agree to is http
 
 ## Who we are
 
-NPO法人Find a Doc, Japan, a specified non-profit corporation in Tokyo (corporate number 9011005010215), runs findadoc.jp and the clinic pages on its subdomains. It handles personal information under Japan's Act on the Protection of Personal Information (APPI).
+NPO法人Find a Doc Japan, a specified non-profit corporation in Tokyo (corporate number 9011005010215), runs findadoc.jp and the clinic pages on its subdomains. It handles personal information under Japan's Act on the Protection of Personal Information (APPI).
 
 ## What we collect
 

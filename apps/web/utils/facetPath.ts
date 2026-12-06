@@ -67,8 +67,8 @@ const GENDER_FACET_SLUGS: Readonly<Record<DoctorGender, string>> = {
 }
 
 const GENDER_FACET_LABELS: Readonly<Record<DoctorGender, string>> = {
-    [DOCTOR_GENDER.FEMALE]: 'Female doctors',
-    [DOCTOR_GENDER.MALE]: 'Male doctors'
+    [DOCTOR_GENDER.FEMALE]: 'Female Doctors',
+    [DOCTOR_GENDER.MALE]: 'Male Doctors'
 }
 
 const slugToGender = new Map<string, DoctorGender>(
@@ -103,7 +103,7 @@ export function genderFromFacetSlug(slug: string): DoctorGender | undefined {
     return slugToGender.get(slug)
 }
 
-/** The English label a gender facet is indexed under ("Female doctors"). */
+/** The English label a gender facet is indexed under ("Female Doctors"). */
 export function genderFacetDisplayName(gender: DoctorGender): string {
     return GENDER_FACET_LABELS[gender]
 }

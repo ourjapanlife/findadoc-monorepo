@@ -15,7 +15,7 @@
         </header>
 
         <section
-            v-if="prefecture.cities.length"
+            v-if="listedCities.length"
             class="flex flex-col gap-3"
         >
             <h2 class="text-lg font-semibold text-primary-text">
@@ -26,7 +26,7 @@
                 data-testid="hub-city-list"
             >
                 <li
-                    v-for="city in prefecture.cities"
+                    v-for="city in listedCities"
                     :key="city.path"
                 >
                     <NuxtLink
@@ -163,7 +163,7 @@ import { isReservedHubSegment } from '~/utils/hubPath'
 import { hubFacetLabel, hubFacetLabelSource, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
 import { languageName } from '~/utils/languageName'
 import { formatPageTitle, headingDocumentTitle } from '~/utils/site'
-import type { HubCity } from '~/utils/hubIndex'
+import { listedHubCities, type HubCity } from '~/utils/hubIndex'
 
 type FacetChip = { path: string } & HubFacetLabelSource
 
@@ -211,6 +211,7 @@ if (!data.value) {
 }
 
 const prefecture = computed(() => data.value!)
+const listedCities = computed(() => listedHubCities(prefecture.value.cities))
 const facets = computed(() => facetData.value ?? { specialties: [], languages: [], genders: [], combinations: [] })
 const displayPrefecture = computed(() => hubPlaceName(
     prefecture.value.prefectureEn,

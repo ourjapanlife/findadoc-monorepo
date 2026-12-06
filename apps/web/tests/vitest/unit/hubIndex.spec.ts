@@ -4,6 +4,7 @@ import {
     buildHubIndex,
     hubPathsFromFacilities,
     hubSitemapUrls,
+    listedHubCities,
     prefectureHubPaths,
     type HubLocationSource
 } from '@/utils/hubIndex'
@@ -123,5 +124,18 @@ describe('hub sitemap and prerender paths', () => {
             { loc: '/tokyo/shibuya', lastmod: '2026-08-02T00:00:00.000Z' }
         ])
         expect(prefectureHubPaths(hubPathsFromFacilities(facilities))).to.deep.equal(['/tokyo'])
+    })
+})
+
+describe('listedHubCities', () => {
+    it('lists a city with two clinics and leaves out a city with one', () => {
+        const { byPrefecture } = buildHubIndex([
+            facility('a', 'Tokyo', 'Minato'),
+            facility('b', 'Tokyo', 'Minato'),
+            facility('c', 'Tokyo', 'Akishima')
+        ])
+
+        expect(byPrefecture.tokyo?.cities.map(city => city.citySlug).sort()).to.deep.equal(['akishima', 'minato'])
+        expect(listedHubCities(byPrefecture.tokyo?.cities ?? []).map(city => city.citySlug)).to.deep.equal(['minato'])
     })
 })
