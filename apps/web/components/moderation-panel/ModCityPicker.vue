@@ -5,6 +5,12 @@
             class="field-label"
         >
             {{ label }}
+            <span
+                v-if="!required"
+                class="ml-1 font-normal text-primary-text-muted"
+            >
+                ({{ t('modInputField.optional') }})
+            </span>
         </label>
         <select
             :id="id"
