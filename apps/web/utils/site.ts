@@ -102,13 +102,18 @@ export function formatPageTitle(title?: string | null): string {
 
 /**
  * The title of a hub or facet page: its heading, whole, because the heading is the phrase people
- * search for ("English-Speaking Doctors and Clinics in Tokyo", #364). The brand is added only when it
- * fits. A heading past the limit is cut at a word with an ellipsis.
+ * search for ("English-Speaking Doctors and Clinics in Tokyo"). The brand is added only when it
+ * fits. A heading past the limit keeps the clause before its colon when that fits
+ * ("Physical Medicine and Rehabilitation in Tokyo"), else it is cut at a word with an ellipsis.
  */
 export function headingDocumentTitle(heading: string): string {
     const trimmed = heading.trim()
     if (trimmed.length <= PAGE_TITLE_MAX) {
         return trimmed
+    }
+    const clause = trimmed.split(/[:：]/u)[0]?.trim() ?? ''
+    if (clause.length > 0 && clause.length < trimmed.length && clause.length <= PAGE_TITLE_MAX) {
+        return clause
     }
     const cut = trimmed.slice(0, PAGE_TITLE_MAX - 1)
     // Cut at a word, so the title never ends on half a word ("Englis…").
