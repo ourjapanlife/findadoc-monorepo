@@ -62,6 +62,52 @@ export function languageName(code: string, uiLocale: string): string {
     }
 }
 
+const sharedNameCache = new Map<string, Set<string>>()
+
+/** Names that more than one listed language has in this reader's language, such as "Chinese". */
+function sharedLanguageNames(uiLocale: string): Set<string> {
+    const cached = sharedNameCache.get(uiLocale)
+    if (cached !== undefined) {
+        return cached
+    }
+    const seen = new Set<string>()
+    const shared = new Set<string>()
+    for (const option of localeDisplayOptions) {
+        const name = languageName(option.code, uiLocale)
+        if (seen.has(name)) {
+            shared.add(name)
+        }
+        seen.add(name)
+    }
+    sharedNameCache.set(uiLocale, shared)
+    return shared
+}
+
+function regionName(code: string, uiLocale: string): string {
+    const region = code.replace('_', '-').split('-')[1] ?? ''
+    if (!/^[A-Z]{2}$/.test(region)) {
+        return ''
+    }
+    try {
+        return new Intl.DisplayNames([uiLocale.replace('_', '-') || 'en', 'en'], { type: 'region' }).of(region) ?? ''
+    } catch {
+        return ''
+    }
+}
+
+/**
+ * A spoken language's label in a picker, in the reader's language. Only a language whose name
+ * another listed language shares (zh_CN and zh_TW are both "Chinese") adds its region.
+ */
+export function spokenLanguageLabel(code: string, uiLocale: string): string {
+    const name = languageName(code, uiLocale)
+    if (!sharedLanguageNames(uiLocale).has(name)) {
+        return name
+    }
+    const region = regionName(code, uiLocale)
+    return region === '' ? name : `${name} (${region})`
+}
+
 /**
  * Names for a list of spoken-language codes in the reader's language, in order. Codes the
  * directory does not list are dropped, as before, and a name is shown once: `zh_CN` and

@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest'
+import { FIELD_LIMITS } from './fieldLimits.js'
+import { isValidWebsite } from './string.js'
+
+describe('isValidWebsite', () => {
+    it('accepts real https addresses a clinic site uses', () => {
+        for (const website of [
+            'https://www.clinic.jp/access.html',
+            'https://clinic.jp/About',
+            'https://clinic.jp/%E6%A1%88%E5%86%85',
+            'https://www.clinic.jp/?id=Ab',
+            'https://clinic.jp?x=1',
+            'https://Example.com',
+            'https://clinic.jp:8443/'
+        ]) {
+            expect(isValidWebsite(website), website).toBe(true)
+        }
+    })
+
+    it('refuses http, a bare host, and other schemes', () => {
+        for (const website of [
+            'http://example.com',
+            'example.com',
+            'www.example.com',
+            'javascript:alert(1)',
+            'data:text/html,hi',
+            'ftp://example.com'
+        ]) {
+            expect(isValidWebsite(website), website).toBe(false)
+        }
+    })
+
+    it('refuses a host without a dot, an empty label, a login, and spaces', () => {
+        expect(isValidWebsite('https://localhost/')).toBe(false)
+        expect(isValidWebsite('https://clinic..jp/')).toBe(false)
+        expect(isValidWebsite('https://user:pass@clinic.jp/')).toBe(false)
+        expect(isValidWebsite('https://clinic.jp/a b')).toBe(false)
+    })
+
+    it('refuses an address over the field limit', () => {
+        expect(isValidWebsite(`https://clinic.jp/${'a'.repeat(FIELD_LIMITS.website)}`)).toBe(false)
+    })
+
+    it('accepts empty, because the field is optional', () => {
+        expect(isValidWebsite('')).toBe(true)
+    })
+})

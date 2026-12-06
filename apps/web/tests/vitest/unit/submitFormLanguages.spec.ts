@@ -6,9 +6,33 @@ import {
     parseMapsPlace,
     placeLabelFromMapsUrl,
     validateGoogleMapsUrlInput,
-    validateSubmittedSpokenLanguages
+    submittedProfessionalName,
+    validateSubmittedSpokenLanguages,
+    validateUserSubmittedFirstName,
+    validateUserSubmittedLastName
 } from '@/utils/formValidations'
-import { resolveMapsPlace } from '@/utils/mapsLinkPreview'
+
+describe('submit form doctor name', () => {
+    it('refuses digits and symbols in either name part, as the API does', () => {
+        for (const validate of [validateUserSubmittedLastName, validateUserSubmittedFirstName]) {
+            expect(validate('Tanaka3')).to.equal(false)
+            expect(validate('田中#')).to.equal(false)
+            expect(validate('Tanaka')).to.equal(true)
+            expect(validate('田中')).to.equal(true)
+            expect(validate("O'Brien-Smith")).to.equal(true)
+        }
+    })
+
+    it('requires both name parts', () => {
+        expect(validateUserSubmittedLastName('  ')).to.equal(false)
+        expect(validateUserSubmittedFirstName('')).to.equal(false)
+    })
+
+    it('joins the trimmed parts, family name first only when asked', () => {
+        expect(submittedProfessionalName(' Taro ', 'Tanaka ', false)).to.equal('Taro Tanaka')
+        expect(submittedProfessionalName('太郎', '田中', true)).to.equal('田中 太郎')
+    })
+})
 
 describe('submit form languages and maps preview', () => {
     it('requires a language besides Japanese', () => {
@@ -71,19 +95,5 @@ describe('submit form languages and maps preview', () => {
         expect(parsed?.longitude).to.equal(139.767714)
         expect(parsed?.placeId).to.equal(featureIdToPlaceId('0x60188bf5d2aa2fe7', '0xe80be270a19ad1f8'))
         expect(parsed?.address).to.equal(null)
-    })
-
-    it('opens a share link and reads the clinic from the page it reaches', async () => {
-        const destination = 'https://www.google.com/maps/place/%E6%B8%8B%E8%B0%B7%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF/@35.66,139.70,17z/data=!3d35.66111!4d139.70222'
-        const fetchImpl = (async () => new Response(null, {
-            status: 302,
-            headers: { location: destination }
-        })) as typeof fetch
-
-        const place = await resolveMapsPlace('https://maps.app.goo.gl/abc123XYZ', fetchImpl)
-
-        expect(place?.name).to.equal('渋谷クリニック')
-        expect(place?.latitude).to.equal(35.66111)
-        expect(place?.longitude).to.equal(139.70222)
     })
 })

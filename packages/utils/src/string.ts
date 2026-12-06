@@ -1,3 +1,5 @@
+import { fitsFieldLimit } from './fieldLimits.js'
+
 export function hasSpecialCharacters(str: string) {
     // eslint-disable-next-line no-useless-escape
     return /[~`!#$%\^&*+=\-\[\]\\';,/{}|\\":<>\?]/g.test(str)
@@ -27,8 +29,30 @@ export function isValidEmail(email: string) {
     return /\S+@\S+\.\S+/.test(email)
 }
 
-export function isValidWebsite(website: string) {
-    return /^((https?:\/\/)?([a-z0-9-]+\.)+[a-z0-9-]{2,}(\/[a-z0-9\-._~:/?#[\]@!$&'()*+,;=]*)?)?$/.test(website)
+/**
+ * A clinic website: an https URL with a dotted host, no login, and no spaces, within the field limit.
+ * It is parsed with `new URL()`, so any case, a port, a query, and a percent-encoded path pass.
+ * Empty passes because the field is optional; callers that need a value check that themselves.
+ */
+export function isValidWebsite(website: string): boolean {
+    if (website === '') {
+        return true
+    }
+    if (!fitsFieldLimit('website', website) || /\s/.test(website)) {
+        return false
+    }
+    let url: URL
+    try {
+        url = new URL(website)
+    } catch {
+        return false
+    }
+    const labels = url.hostname.split('.')
+    return url.protocol === 'https:'
+        && labels.length > 1
+        && labels.every(label => label !== '')
+        && url.username === ''
+        && url.password === ''
 }
 
 export function isFloat(float: string) {

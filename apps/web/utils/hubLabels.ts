@@ -1,18 +1,28 @@
 import type { Locale, Specialty } from '@findadoc/graphql'
 import type { DoctorGender } from './searchMoreFilters'
+import { chinesePlaceName } from './chinesePlaceName'
 import { DEFAULT_LOCALE_CODE } from './localePath'
 import { languageName } from './languageName'
 
-/**
- * Locales that read a Japanese place in its kanji name. Chinese readers know Japanese
- * places as 東京都 or 港区, not as romaji. Every other locale gets the romaji name: the
- * directory holds no Hangul, Vietnamese, or other spellings.
- */
 const KANJI_PLACE_NAME_LOCALE_CODES = new Set(['ja-JP', 'zh-CN'])
 
-/** A place name for a hub page: kanji for Japanese and Chinese, romaji otherwise. */
+/** True for the locales that write Japanese place names in kanji: Japanese and Chinese. */
+export function usesKanjiPlaceNames(uiLocale: string): boolean {
+    return KANJI_PLACE_NAME_LOCALE_CODES.has(uiLocale)
+}
+
+/** A Japanese place name as this locale writes it: Simplified characters for Chinese. */
+export function kanjiPlaceName(nameJa: string, uiLocale: string): string {
+    return uiLocale === 'zh-CN' ? chinesePlaceName(nameJa) : nameJa
+}
+
+/**
+ * A place name for a hub page. Japanese reads the kanji name, and Chinese reads it in
+ * Simplified forms (东京都, 爱知县). Every other locale gets the romaji name: the directory
+ * holds no Hangul, Vietnamese, or other spellings.
+ */
 export function hubPlaceName(nameEn: string, nameJa: string | null | undefined, uiLocale: string): string {
-    return KANJI_PLACE_NAME_LOCALE_CODES.has(uiLocale) && nameJa ? nameJa : nameEn
+    return usesKanjiPlaceNames(uiLocale) && nameJa ? kanjiPlaceName(nameJa, uiLocale) : nameEn
 }
 
 /** `ALLERGY_AND_IMMUNOLOGY` → `allergyAndImmunology`, the key under `specialties` in the locale files. */
