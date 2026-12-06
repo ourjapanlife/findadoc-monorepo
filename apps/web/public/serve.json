@@ -2,7 +2,6 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/search", "destination": "/200.html" },
     { "source": "/u/:username", "destination": "/200.html" },
     { "source": "/login", "destination": "/200.html" },
     { "source": "/login/:path*", "destination": "/200.html" },
@@ -13,7 +12,6 @@
     { "source": "/dashboard", "destination": "/200.html" },
     { "source": "/clinic-dashboard", "destination": "/200.html" },
     { "source": "/clinic-dashboard/:path*", "destination": "/200.html" },
-    { "source": "/:locale/search", "destination": "/200.html" },
     { "source": "/:locale/u/:username", "destination": "/200.html" },
     { "source": "/:locale/login", "destination": "/200.html" },
     { "source": "/:locale/login/:path*", "destination": "/200.html" },

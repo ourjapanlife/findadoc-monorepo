@@ -8,32 +8,35 @@
             {{ t('search.pageHeading') }}
         </h1>
 
-        <SearchFilterBar v-model:show-map="showMap" />
+        <!-- The filters and results come from the query string, so they render in the browser only. -->
+        <ClientOnly>
+            <SearchFilterBar v-model:show-map="showMap" />
 
-        <div
-            class="page-container flex flex-col gap-6 px-4 py-6 landscape:flex-row landscape:items-start
-                   landscape:gap-8 landscape:px-6"
-        >
-            <!-- List first. The map is opt-in and sits beside the list in landscape, above it in portrait. -->
-            <SearchMapPanel
-                v-if="showMap"
-                class="w-full landscape:order-last landscape:w-[42%] landscape:shrink-0"
-                @select="openDetails"
-                @deselect="closeDetails"
-            />
-            <SearchResultsList class="min-w-0 flex-1" />
-        </div>
+            <div
+                class="page-container flex flex-col gap-6 px-4 py-6 landscape:flex-row landscape:items-start
+                       landscape:gap-8 landscape:px-6"
+            >
+                <!-- List first. The map is opt-in and sits beside the list in landscape, above it in portrait. -->
+                <SearchMapPanel
+                    v-if="showMap"
+                    class="w-full landscape:order-last landscape:w-[42%] landscape:shrink-0"
+                    @select="openDetails"
+                    @deselect="closeDetails"
+                />
+                <SearchResultsList class="min-w-0 flex-1" />
+            </div>
 
-        <SearchDetailsPanel
-            :open="!!activeFacility"
-            @close="closeDetails"
-        >
-            <SearchResultDetails
-                v-if="activeFacility"
-                :facility="activeFacility"
-                :filters="searchResultsStore.filters"
-            />
-        </SearchDetailsPanel>
+            <SearchDetailsPanel
+                :open="!!activeFacility"
+                @close="closeDetails"
+            >
+                <SearchResultDetails
+                    v-if="activeFacility"
+                    :facility="activeFacility"
+                    :filters="searchResultsStore.filters"
+                />
+            </SearchDetailsPanel>
+        </ClientOnly>
     </div>
 </template>
 
@@ -150,7 +153,8 @@ watch(() => route.query, query => {
 })
 
 watch(queryFromStore, query => {
-    if (sameQuery(query, route.query)) return
+    // The prerendered page has no query string. Only the browser writes the URL.
+    if (import.meta.server || sameQuery(query, route.query)) return
 
     /*
      * Same filters in a different spelling (`DENTISTRY` vs `dentistry`) rewrite in place.

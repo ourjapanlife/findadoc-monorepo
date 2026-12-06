@@ -16,7 +16,6 @@
 /stats.js       https://cloud.umami.is/script.js       200
 /api/send       https://gateway.umami.is/api/send      200
 
-/search             /200.html   200
 /u/*                /200.html   200
 /login              /200.html   200
 /login/*            /200.html   200
@@ -27,7 +26,6 @@
 /dashboard          /200.html   200
 /clinic-dashboard   /200.html   200
 /clinic-dashboard/* /200.html   200
-/:locale/search     /200.html   200
 /:locale/u/*        /200.html   200
 /:locale/login      /200.html   200
 /:locale/login/*    /200.html   200
