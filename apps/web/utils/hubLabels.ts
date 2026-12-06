@@ -16,6 +16,27 @@ export function kanjiPlaceName(nameJa: string, uiLocale: string): string {
     return uiLocale === 'zh-CN' ? chinesePlaceName(nameJa) : nameJa
 }
 
+/** The address parts a search card summarises. */
+export interface CardAddress {
+    cityEn?: string | null
+    cityJa?: string | null
+    prefectureEn?: string | null
+    prefectureJa?: string | null
+}
+
+/**
+ * The short place line on a search card. Japanese and Chinese read the kanji, prefecture first,
+ * when it names the same places as the romaji; a city with only a romaji name keeps the romaji
+ * line, so the city is not lost. `isJapanese` is true on every Japanese locale.
+ */
+export function cardAddressSummary(address: CardAddress, uiLocale: string, isJapanese: boolean): string {
+    const kanjiComplete = Boolean(address.prefectureJa) && (Boolean(address.cityJa) || !address.cityEn)
+    if (isJapanese || (usesKanjiPlaceNames(uiLocale) && kanjiComplete)) {
+        return kanjiPlaceName(`${address.prefectureJa ?? ''}${address.cityJa ?? ''}`, uiLocale)
+    }
+    return [address.cityEn, address.prefectureEn].filter(Boolean).join(', ')
+}
+
 /**
  * A place name for a hub page. Japanese reads the kanji name, and Chinese reads it in
  * Simplified forms (东京都, 爱知县). Every other locale gets the romaji name: the directory
@@ -57,8 +78,8 @@ export function hubFacetLabelSource(facet: HubFacetLabelSource): HubFacetLabelSo
 
 /**
  * A facet's name in the reader's language. Languages use `Intl.DisplayNames` ("英語").
- * Specialties use the `specialties` messages ("歯科", "牙医"), except in English, which
- * keeps the field name ("Dentistry") inside the search-phrased facet title (#364).
+ * Specialties use the `specialties` messages, which name the department ("歯科", "牙科"),
+ * except in English, which keeps the field name ("Dentistry") inside the search-phrased title.
  */
 export function hubFacetLabel(facet: HubFacetLabelSource, uiLocale: string, t: Translate): string {
     if (facet.kind === 'language') {

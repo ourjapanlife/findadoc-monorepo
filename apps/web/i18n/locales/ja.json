@@ -1,7 +1,7 @@
 {
   "pageMeta": {
     "homeTitle": "外国語対応の医師・クリニック（日本）",
-    "aboutTitle": "私たちについて：あなたの言語で受けられる医療",
+    "aboutTitle": "私たちについて：あなたの言語で受ける医療",
     "submitTitle": "医師を追加",
     "termsTitle": "利用規約",
     "privacyTitle": "プライバシーポリシー",
@@ -15,6 +15,12 @@
     "insurance": "クリニックでの日本の公的医療保険の使い方、自費診療の意味、海外旅行保険や海外の保険の扱いを説明します。",
     "npo": "Find a Doc, Japanは東京都の認証を受けたNPO法人です。法律で定められた情報公開書類をこちらで公開しています。",
     "search": "日本全国の医師とクリニックを、話せる言語で検索できます。診療科、市区町村、保険、支払い方法で絞り込めます。"
+  },
+  "socialImage": {
+    "siteAlt": "{site}：あなたの言葉が通じる日本の医師を探す",
+    "aboutAlt": "{site}：日本の医療を、あなたの言葉で",
+    "insuranceAlt": "{site}：日本で医師にかかる費用は？ガイドを読む",
+    "submitAlt": "{site}：あなたの言葉を話す医師をご存じですか？医師を追加"
   },
   "contactPage": {
     "heading": "お問い合わせ",
@@ -981,6 +987,7 @@
     "browseAreaHeading": "エリアから探す",
     "browseAreaLead": "現在、掲載の多い地域です。",
     "browseAreaAll": "すべてのエリアを見る",
+    "allPrefecturesHeading": "都道府県の一覧",
     "howHeading": "ご利用の流れ",
     "howStep1Title": "必要な情報を選ぶ",
     "howStep1Body": "診療科、言語、エリアのいずれかを選ぶだけで検索を始められます。",
@@ -1144,7 +1151,8 @@
   },
   "doctorPage": {
     "backToSearch": "検索に戻る",
-    "metaDescription": "{name} — {specialties}。対応言語: {languages}。",
+    "metaDescription": "{name} — {specialties}。対応言語：{languages}。",
+    "metaDescriptionAtClinic": "{name} — {city}の{clinic}、{specialties}。対応言語：{languages}。",
     "specialtiesFallback": "医療従事者",
     "languagesFallback": "プロフィールに記載された言語",
     "specialties": "専門",
@@ -1201,6 +1209,7 @@
     "introWeekend": "週末の診療時間を掲載しているクリニックはありません。 | 土曜または日曜に診療するクリニックは1件です。 | 土曜または日曜に診療するクリニックは{n}件です。",
     "introClosing": "各クリニックの地域、本日の診療時間、対応言語を下に掲載しています。住所と電話番号はクリニックのページでご覧ください。診療時間や保険の扱いは変わることがあるため、受診前にクリニックへご確認ください。",
     "languageSpecialtyHeading": "{prefecture}の{language}対応の{specialty}",
+    "languageSpecialtyShortTitle": "{prefecture}の{specialty}（{language}）",
     "languageSpecialtyMeta": "{prefecture}で{language}を話す医師がいる{specialty}のクリニックを探せます。住所、電話番号、診療時間、医師ごとの対応言語を掲載しています。",
     "introLanguageSpecialty": "{prefecture}で{specialty}を担当し、{language}を話す医療従事者{professionals}、クリニック{clinics}を掲載しています。",
     "relatedLanguageSpecialtiesHeading": "{language}対応のほかの診療科",

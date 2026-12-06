@@ -2,7 +2,7 @@
   "pageMeta": {
     "homeTitle": "Médicos no Japão, por idioma",
     "aboutTitle": "Sobre nós: saúde no seu idioma",
-    "submitTitle": "Adicionar um médico",
+    "submitTitle": "Adicionar um profissional de saúde",
     "termsTitle": "Termos e Condições",
     "privacyTitle": "Política de privacidade",
     "npoTitle": "Transparência da ONG",
@@ -15,6 +15,12 @@
     "insurance": "Como o seguro de saúde público japonês funciona na clínica, o que é pagar do próprio bolso e o que fazer com seguro viagem.",
     "npo": "A Find a Doc, Japan é uma organização sem fins lucrativos registrada no Japão. Aqui estão os documentos exigidos por lei.",
     "search": "Pesquise médicos e clínicas em todo o Japão pelos idiomas que falam. Filtre por especialidade, cidade, seguro e pagamento."
+  },
+  "socialImage": {
+    "siteAlt": "{site}: encontre médicos no Japão que falam o seu idioma",
+    "aboutAlt": "{site}: atendimento médico no Japão, no seu idioma",
+    "insuranceAlt": "{site}: como pagar o médico no Japão? Leia o guia",
+    "submitAlt": "{site}: conhece um médico que fala o seu idioma? Adicione um médico"
   },
   "contactPage": {
     "heading": "Contato",
@@ -975,6 +981,7 @@
     "browseAreaHeading": "Procurar por região",
     "browseAreaLead": "Onde estão hoje a maioria dos nossos registos.",
     "browseAreaAll": "Ver todas as regiões",
+    "allPrefecturesHeading": "Todas as províncias",
     "howHeading": "Como funciona",
     "howStep1Title": "Diga-nos do que precisa",
     "howStep1Body": "Escolha um tipo de cuidado, uma língua ou uma região. Qualquer um deles basta para começar.",
@@ -1139,6 +1146,7 @@
   "doctorPage": {
     "backToSearch": "Voltar à pesquisa",
     "metaDescription": "{name} — {specialties}. Idiomas falados: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} em {clinic}, {city}. Idiomas falados: {languages}.",
     "specialtiesFallback": "profissional de saúde",
     "languagesFallback": "idiomas listados no perfil",
     "specialties": "Especialidades",
@@ -1195,6 +1203,7 @@
     "introWeekend": "Nenhuma clínica informa horário no fim de semana. | 1 clínica abre aos sábados ou domingos. | {n} clínicas abrem aos sábados ou domingos.",
     "introClosing": "Cada clínica abaixo mostra a região, o horário de hoje e os idiomas falados lá. Abra a página da clínica para ver endereço e telefone. Horários e seguro podem mudar, então confirme com a clínica antes de ir.",
     "languageSpecialtyHeading": "{specialty} em {prefecture} com médicos que falam {language}",
+    "languageSpecialtyShortTitle": "{specialty} em {prefecture} ({language})",
     "languageSpecialtyMeta": "Encontre clínicas de {specialty} em {prefecture}, Japão, onde um médico fala {language}. Endereço, telefone, horário e os idiomas de cada médico.",
     "introLanguageSpecialty": "O Find a Doc lista {professionals} de {specialty} que falam {language}, em {clinics} em {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Outras especialidades com médicos que falam {language}",
