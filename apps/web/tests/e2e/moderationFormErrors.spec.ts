@@ -23,14 +23,16 @@ test.describe('Moderation form errors', () => {
         const summary = page.getByTestId('mod-form-error-summary')
         await expect(summary).toContainText(enUS.modForm.errorSummaryHeading)
         const links = summary.getByTestId('mod-form-error-summary-link')
-        await expect(links.first()).toHaveText(enUS.modFacilitySection.labelFacilityNameJa)
+        // The form starts with the location source, so the Maps link is the first missing field.
+        await expect(links.first()).toHaveText(enUS.modFacilitySection.labelFacilityGoogleMapsUrl)
+        await expect(summary).toContainText(enUS.modFacilitySection.labelFacilityNameJa)
         await expect(summary).toContainText(enUS.modFacilitySection.labelFacilityPhoneNumber)
         await expect(summary).toContainText(enUS.modFacilitySection.labelFacilityPostalCode)
         await expect(summary).toContainText(enUS.modFacilitySection.labelFacilityGoogleMapsUrl)
         await expect(summary).not.toContainText(enUS.modFacilitySection.labelFacilityNameEn)
 
+        await expect(page.getByTestId('mod-facility-section-google-maps').locator('input')).toBeFocused()
         const nameJa = page.getByTestId('mod-facility-section-nameJa').locator('input')
-        await expect(nameJa).toBeFocused()
         await expect(nameJa).toHaveAttribute('aria-invalid', 'true')
         const errorId = await nameJa.getAttribute('aria-describedby')
         expect(errorId).not.toBeNull()
