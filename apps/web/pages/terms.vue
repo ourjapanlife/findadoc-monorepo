@@ -14,6 +14,12 @@
                 <p class="text-lg text-primary-text-muted">
                     {{ t('termsPage.subheading') }}
                 </p>
+                <p
+                    data-testid="terms-governing-language"
+                    class="text-sm text-primary-text-muted"
+                >
+                    {{ t('legalPages.japaneseGoverns') }}
+                </p>
             </header>
 
             <div class="prose-legal *:first:mt-0">

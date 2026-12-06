@@ -23,14 +23,14 @@
     "whatHeading": "Hal yang dapat kami bantu",
     "whatBody": "Beri tahu kami tentang klinik atau dokter yang sebaiknya dicantumkan, koreksi untuk halaman yang sudah ada, atau masalah saat menggunakan situs ini. Kami juga menjawab pertanyaan dari mitra, jurnalis, dan kantor pemerintah tentang organisasi kami. Kami tidak memberikan nasihat medis, diagnosis, atau janji temu. Untuk mendapatkan perawatan, gunakan direktori untuk menemukan klinik, lalu hubungi klinik tersebut secara langsung.",
     "npoHeading": "Organisasi",
-    "npoBody": "Nama terdaftar kami adalah NPO法人Find a Doc Japan, nomor registrasi 9011005010215, disahkan di Tokyo pada 28 Agustus 2023. Dokumen yang telah diajukan, termasuk neraca, dipublikasikan di halaman keterbukaan informasi NPO. Kantor terdaftar kami adalah kantor virtual, sehingga alamat lengkapnya diberikan atas permintaan dan tidak dicantumkan di sini.",
+    "npoBody": "Nama terdaftar kami adalah NPO法人Find a Doc Japan, nomor badan hukum (法人番号) 9011005010215, disahkan di Tokyo pada 28 Agustus 2023. Dokumen yang telah diajukan, termasuk neraca, dipublikasikan di halaman keterbukaan informasi NPO. Kantor terdaftar kami adalah kantor virtual, sehingga alamat lengkapnya diberikan atas permintaan dan tidak dicantumkan di sini.",
     "addressNote": "Kami bekerja secara jarak jauh dari seluruh Jepang."
   },
   "npoPage": {
     "heading": "Keterbukaan informasi NPO",
     "intro": "Find a Doc, Japan adalah badan hukum nirlaba tertentu (NPO法人) yang terdaftar di Jepang. Dokumen di bawah ini dipublikasikan di sini sebagaimana diwajibkan bagi organisasi nirlaba terdaftar.",
     "entityLabel": "Nama terdaftar",
-    "numberLabel": "Nomor registrasi NPO",
+    "numberLabel": "Nomor badan hukum (法人番号)",
     "documentsHeading": "Dokumen yang diajukan",
     "balanceSheet": "Neraca",
     "balanceSheetNote": "Dipublikasikan setiap tahun, sebagaimana diwajibkan bagi badan hukum nirlaba terdaftar.",
@@ -1796,5 +1796,8 @@
     "disclaimer": "Panduan ini adalah informasi umum, bukan nasihat medis atau hukum. Aturan bisa berubah, jadi periksa halaman resmi di bawah dan tanyakan kepada dokter atau apoteker tentang kondisi Anda.",
     "sourcesHeading": "Sumber resmi",
     "relatedHeading": "Cari klinik"
+  },
+  "legalPages": {
+    "japaneseGoverns": "Halaman ini juga tersedia dalam bahasa lain untuk kemudahan. Jika terjemahan berbeda dari versi bahasa Jepang, versi bahasa Jepang yang berlaku."
   }
 }

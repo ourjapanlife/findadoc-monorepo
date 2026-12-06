@@ -23,14 +23,14 @@
     "whatHeading": "Ce pour quoi nous pouvons aider",
     "whatBody": "Signalez une clinique ou un médecin à ajouter, une correction sur une page déjà en ligne, ou un problème d'utilisation du site. Nous répondons aussi aux partenaires, aux journalistes et aux administrations au sujet de l'organisation. Nous ne donnons pas de conseil médical, de diagnostic, ni de rendez-vous. Pour des soins, trouvez une clinique dans l'annuaire et contactez-la directement.",
     "npoHeading": "L'organisation",
-    "npoBody": "Le nom enregistré est NPO法人Find a Doc Japan, numéro 9011005010215, certifiée à Tokyo le 28 août 2023. Les documents déposés, dont le bilan, sont sur la page d'informations légales. Le siège enregistré est un bureau virtuel : l'adresse n'est pas publiée ici et s'obtient sur demande.",
+    "npoBody": "Le nom enregistré est NPO法人Find a Doc Japan, numéro d'entreprise (法人番号) 9011005010215, certifiée à Tokyo le 28 août 2023. Les documents déposés, dont le bilan, sont sur la page d'informations légales. Le siège enregistré est un bureau virtuel : l'adresse n'est pas publiée ici et s'obtient sur demande.",
     "addressNote": "Nous travaillons à distance, partout au Japon."
   },
   "npoPage": {
     "heading": "Informations légales de l’association",
     "intro": "Find a Doc, Japan est une organisation à but non lucratif enregistrée au Japon. Les documents ci-dessous sont publiés ici comme l’exige la réglementation applicable aux organisations enregistrées.",
     "entityLabel": "Nom enregistré",
-    "numberLabel": "Numéro d’enregistrement",
+    "numberLabel": "Numéro d'entreprise (法人番号)",
     "documentsHeading": "Documents déposés",
     "balanceSheet": "Bilan",
     "balanceSheetNote": "Publié chaque année, comme l’exige la réglementation applicable aux organisations à but non lucratif enregistrées.",
@@ -1796,5 +1796,8 @@
     "disclaimer": "Ce guide est une information générale, pas un avis médical ou juridique. Les règles changent : vérifiez les pages officielles ci-dessous et demandez à un médecin ou à un pharmacien pour votre situation.",
     "sourcesHeading": "Sources officielles",
     "relatedHeading": "Trouver une clinique"
+  },
+  "legalPages": {
+    "japaneseGoverns": "Cette page est proposée dans d'autres langues pour plus de commodité. En cas de différence entre une traduction et la version japonaise, la version japonaise prévaut."
   }
 }

@@ -20,6 +20,12 @@
                 <p class="text-sm text-primary-text-muted">
                     {{ t('privacyPage.date') }}
                 </p>
+                <p
+                    data-testid="privacy-governing-language"
+                    class="text-sm text-primary-text-muted"
+                >
+                    {{ t('legalPages.japaneseGoverns') }}
+                </p>
             </header>
 
             <div class="prose-legal">
