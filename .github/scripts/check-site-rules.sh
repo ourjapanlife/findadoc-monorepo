@@ -44,7 +44,10 @@ check() {
 EOF
 
     # A slashed URL serves the page, whose canonical is the slashless URL.
-    if curl -s "${BASE_URL}/about/" | grep -q '<link rel="canonical" href="https://www.findadoc.jp/about"'; then
+    # Read the whole page first: under pipefail, `curl | grep -q` fails when grep stops reading early.
+    local body
+    body=$(curl -s "${BASE_URL}/about/" || true)
+    if grep -q '<link rel="canonical" href="https://www.findadoc.jp/about"' <<< "$body"; then
         echo 'ok   /about/ canonical is /about'
     else
         echo 'FAIL /about/ canonical is not https://www.findadoc.jp/about'
