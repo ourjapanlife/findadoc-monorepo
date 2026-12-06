@@ -64,6 +64,7 @@ describe('doctor page links', () => {
 
         expect(targets.some(target => target.startsWith('/ja-JP/clinic/tokyo/minato/'))).toBe(true)
         expect(targets).toContain('/ja-JP/tokyo/english-speaking')
+        expect(targets).toContain('/ja-JP/tokyo/dentistry')
     })
 
     it('keeps English links on an English doctor page', () => {
@@ -71,5 +72,6 @@ describe('doctor page links', () => {
 
         expect(targets.some(target => target.startsWith('/clinic/tokyo/minato/'))).toBe(true)
         expect(targets).toContain('/tokyo/english-speaking')
+        expect(targets).toContain('/tokyo/dentistry')
     })
 })

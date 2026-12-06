@@ -40,9 +40,8 @@ test.describe('Geography hub pages', () => {
                 && Boolean(row?.contact?.address?.cityEn)
             ))
             const cityKey = (row: typeof facility) => `${row?.contact?.address?.prefectureEn}/${row?.contact?.address?.cityEn}`
-            // The prefecture page lists only cities with enough clinics to be indexed.
+            // The prefecture page lists only cities with enough clinics to be indexed. The seed has one.
             facility = located.find(row => located.filter(other => cityKey(other) === cityKey(row)).length >= 2)
-              ?? located[0]
         } catch (error) {
             skipIfLocalApiIsDown(error)
             return
@@ -54,7 +53,7 @@ test.describe('Geography hub pages', () => {
         const cityPath = cityHubPath(prefectureEn, cityEn)
 
         if (!facility?.id || !prefecturePath || !cityPath) {
-            requireLocalRows([], 'local API returned no located facilities')
+            requireLocalRows([], 'local API returned no city with two located facilities')
             return
         }
 

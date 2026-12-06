@@ -221,6 +221,11 @@ function finishPrefecture(prefecture: HubPrefecture): HubPrefecture {
     return prefecture
 }
 
+/** The cities a prefecture hub lists: the indexable ones, the same rule as the sitemap and sibling-city links. */
+export function listedHubCities<T extends { facilities: readonly unknown[] }>(cities: readonly T[]): T[] {
+    return cities.filter(city => isIndexableCityHub(city.facilities.length))
+}
+
 export function buildHubIndex(
     facilities: readonly HubLocationSource[],
     officialCities: readonly CityOption[] = []
