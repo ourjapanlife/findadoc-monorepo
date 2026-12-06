@@ -338,7 +338,7 @@
                                     class="text-primary underline"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                >{{ t('bookingPage.privacyPolicyLink') }}</NuxtLink>
+                                >{{ t('bookingPage.privacyPolicyLink') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></NuxtLink>
                             </span>
                         </label>
                     </fieldset>

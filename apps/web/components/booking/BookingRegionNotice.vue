@@ -66,7 +66,7 @@
                         target="_blank"
                         rel="noopener noreferrer"
                         data-testid="clinic-booking-region-website"
-                    >{{ websiteLabel }}</a>
+                    >{{ websiteLabel }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
                 </dd>
             </div>
         </dl>

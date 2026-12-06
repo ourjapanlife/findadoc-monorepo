@@ -197,9 +197,6 @@ describe('pageMeta titles', () => {
         }
     })
 
-    // Too wide to carry the brand. Each entry fails this test once its translation is short enough.
-    const TOO_WIDE_FOR_BRAND = new Set(['ja.json aboutTitle'])
-
     it('keeps every locale\'s titles within 60 half-width characters once branded', () => {
         for (const fileName of localeFiles) {
             const locale = JSON.parse(readFileSync(join(localesDir, fileName), 'utf-8')) as {
@@ -209,11 +206,6 @@ describe('pageMeta titles', () => {
             for (const [key, title] of Object.entries(locale.pageMeta)) {
                 const label = `${fileName} ${key}`
                 const branded = `${title} · ${SITE_TITLE}`
-                if (TOO_WIDE_FOR_BRAND.has(label)) {
-                    expect(titleDisplayWidth(branded), label).to.be.above(PAGE_TITLE_MAX)
-                    expect(formatPageTitle(title), label).to.equal(title)
-                    continue
-                }
                 expect(formatPageTitle(title), label).to.equal(branded)
                 expect(titleDisplayWidth(formatPageTitle(title)), `${label}: ${branded}`).to.be.at.most(60)
             }

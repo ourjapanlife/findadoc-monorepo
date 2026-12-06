@@ -44,7 +44,8 @@ describe('BookingRegionNotice', () => {
 
         const link = notice.get('[data-testid="clinic-booking-region-website"]')
         expect(link.attributes('href')).toBe('https://clinic.example.jp/Access')
-        expect(link.text()).toBe('clinic.example.jp/Access')
+        expect(link.text()).toBe('clinic.example.jp/Access (opens in a new tab)')
+        expect(link.get('.sr-only').text()).toBe('(opens in a new tab)')
         expect(link.attributes('rel')).toBe('noopener noreferrer')
     })
 

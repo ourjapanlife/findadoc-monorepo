@@ -54,7 +54,7 @@
                         class="size-4 stroke-current"
                         aria-hidden="true"
                     />
-                    {{ t('search.website') }}
+                    {{ t('search.website') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span>
                 </a>
                 <OpenMapsButton
                     v-if="mapsUrl"
@@ -392,7 +392,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="underline"
-                >{{ t('searchResultsDetails.sourceInstitutionList') }}</a>
+                >{{ t('searchResultsDetails.sourceInstitutionList') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
             </template>
             <template #openData>
                 <a
@@ -400,7 +400,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="underline"
-                >{{ t('searchResultsDetails.sourceOpenData') }}</a>
+                >{{ t('searchResultsDetails.sourceOpenData') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
             </template>
         </i18n-t>
         <!--
@@ -421,7 +421,7 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="underline"
-                >{{ t('searchResultsDetails.pinSourceGsi') }}</a>
+                >{{ t('searchResultsDetails.pinSourceGsi') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
             </template>
         </i18n-t>
     </div>

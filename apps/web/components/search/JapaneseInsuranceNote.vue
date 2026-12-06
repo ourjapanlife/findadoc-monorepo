@@ -4,7 +4,7 @@
         class="flex flex-wrap items-center gap-x-3 gap-y-1.5"
     >
         <span
-            class="chip h-7 gap-1.5 px-2.5 text-xs"
+            class="chip h-auto min-h-7 max-w-full gap-1.5 px-2.5 py-1 text-xs whitespace-normal"
             :data-testid="testId"
         >
             <svg

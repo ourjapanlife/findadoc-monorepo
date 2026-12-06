@@ -97,7 +97,7 @@
                 >
                     <span
                         class="flex size-16 shrink-0 flex-col items-center justify-center rounded-lg
-                        bg-primary/10 text-primary"
+                        bg-primary/10 text-primary-hover"
                         aria-hidden="true"
                     >
                         <template v-if="row.startsAt">
@@ -222,7 +222,7 @@ const STATUS_BADGE_CLASS: Record<BookingAppointmentStatus, string> = {
     [BookingAppointmentStatus.Requested]: 'border-warning/40 bg-warning/10 text-warning',
     [BookingAppointmentStatus.PendingPayment]: 'border-info/40 bg-info/10 text-info',
     [BookingAppointmentStatus.Confirmed]: 'border-success/40 bg-success/10 text-success',
-    [BookingAppointmentStatus.Completed]: 'border-primary/30 bg-primary/10 text-primary',
+    [BookingAppointmentStatus.Completed]: 'border-primary/30 bg-primary/10 text-primary-hover',
     [BookingAppointmentStatus.Declined]: 'border-accent-bg bg-primary-bg text-primary-text-muted',
     [BookingAppointmentStatus.Cancelled]: 'border-accent-bg bg-primary-bg text-primary-text-muted'
 }

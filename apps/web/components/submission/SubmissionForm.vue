@@ -309,7 +309,7 @@
                                     class="text-primary"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                >{{ t('submitPage.previewOpenMap') }}</a>
+                                >{{ t('submitPage.previewOpenMap') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
                             </dd>
                         </div>
                         <div v-if="submittedName">

@@ -175,7 +175,7 @@
         <div
             v-show="filtersOpen"
             data-testid="search-filters-frame"
-            class="pointer-events-none fixed inset-x-0 bottom-0 flex flex-col landscape:px-6"
+            class="pointer-events-none fixed inset-x-0 bottom-[var(--consent-banner-height,0px)] flex flex-col landscape:px-6"
             :style="{ top: sheetTop }"
         >
             <form
