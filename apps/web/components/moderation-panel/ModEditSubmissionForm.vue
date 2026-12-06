@@ -38,7 +38,7 @@
         <div class="grid items-start gap-6 landscape:grid-cols-2">
             <section class="mod-sheet">
                 <div
-                    v-if="!currentExistingHealthcareProfessionals.length"
+                    v-if="!currentExistingHealthcareProfessionals.length || currentFacilityRelations.length"
                     class="mod-picker"
                     :class="{ 'mod-edit-only': !linkedFacilityLabels.length && !matchedFacility }"
                 >
@@ -92,7 +92,7 @@
             </section>
             <section class="mod-sheet">
                 <div
-                    v-if="!currentFacilityRelations.length"
+                    v-if="!currentFacilityRelations.length || currentExistingHealthcareProfessionals.length"
                     class="mod-picker"
                     :class="{ 'mod-edit-only': !linkedHealthcareProfessionalLabels.length }"
                 >
