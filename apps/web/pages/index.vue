@@ -54,7 +54,7 @@
                         :key="category.code"
                     >
                         <NuxtLink
-                            :to="categoryLink(category.code)"
+                            :to="linkTo(categoryLink(category.code))"
                             :data-testid="`home-category-${category.code}`"
                             class="flex h-full min-h-16 items-center rounded-xl border border-accent-bg bg-primary-bg
                                    px-4 py-3 font-semibold text-primary-text transition-colors
@@ -83,7 +83,7 @@
                         :key="prefecture.name"
                     >
                         <NuxtLink
-                            :to="areaLink(prefecture)"
+                            :to="linkTo(areaLink(prefecture))"
                             :data-testid="`home-prefecture-${prefecture.name}`"
                             class="chip h-11 px-4 transition-colors hover:border-primary hover:bg-primary/5"
                             @click="track('Browse clicked', { kind: 'prefecture' })"
@@ -119,7 +119,7 @@
                             :key="link.path"
                         >
                             <NuxtLink
-                                :to="link.path"
+                                :to="linkTo(link.path)"
                                 :data-testid="`home-popular-${link.path.slice(1).replace('/', '-')}`"
                                 class="chip h-9 px-3 text-sm transition-colors hover:border-primary hover:bg-primary/5"
                                 @click="track('Browse clicked', { kind: 'popular' })"
@@ -209,6 +209,7 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
@@ -229,6 +230,8 @@ import type { SpecialtyCategory } from '@findadoc/graphql'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import generatedFacetPaths from '#generated-facet-paths'
 import directoryStats from '#directory-stats'
+
+const linkTo = useLocaleLink()
 
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()

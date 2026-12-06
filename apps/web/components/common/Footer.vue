@@ -11,7 +11,7 @@
                 <!-- Brand -->
                 <div class="flex flex-col gap-3">
                     <NuxtLink
-                        to="/"
+                        :to="linkTo('/')"
                         class="flex w-fit items-center gap-2 font-semibold text-primary"
                     >
                         <SVGSiteLogo
@@ -33,25 +33,25 @@
                     <ul class="m-0 flex list-none flex-col gap-2 p-0">
                         <li>
                             <NuxtLink
-                                to="/search"
+                                :to="linkTo('/search')"
                                 :class="footerLink"
                             >{{ t('topNav.search') }}</NuxtLink>
                         </li>
                         <li>
                             <NuxtLink
-                                to="/about"
+                                :to="linkTo('/about')"
                                 :class="footerLink"
                             >{{ t('topNav.about') }}</NuxtLink>
                         </li>
                         <li>
                             <NuxtLink
-                                to="/submit"
+                                :to="linkTo('/submit')"
                                 :class="footerLink"
                             >{{ t('topNav.submit') }}</NuxtLink>
                         </li>
                         <li>
                             <NuxtLink
-                                :to="insurancePath"
+                                :to="linkTo(INSURANCE_GUIDE_PATH)"
                                 :class="footerLink"
                                 data-testid="insurance-link"
                             >{{ t('pageMeta.insuranceTitle') }}</NuxtLink>
@@ -69,14 +69,14 @@
                             <NuxtLink
                                 to="https://docs.findadoc.jp"
                                 target="_blank"
-                                rel="noopener"
+                                rel="noopener noreferrer"
                                 :class="footerLink"
                                 data-testid="contribute-link"
                             >{{ t('footer.contribute') }}</NuxtLink>
                         </li>
                         <li>
                             <NuxtLink
-                                to="/contact"
+                                :to="linkTo('/contact')"
                                 :class="footerLink"
                                 data-testid="contact-link"
                             >{{ t('footer.contact') }}</NuxtLink>
@@ -85,7 +85,7 @@
                             <NuxtLink
                                 :to="GITHUB_ORGANIZATION_URL"
                                 target="_blank"
-                                rel="noopener"
+                                rel="noopener noreferrer"
                                 :class="footerLink"
                             >GitHub</NuxtLink>
                         </li>
@@ -93,7 +93,7 @@
                             <NuxtLink
                                 :to="LINKEDIN_ORGANIZATION_URL"
                                 target="_blank"
-                                rel="noopener"
+                                rel="noopener noreferrer"
                                 :class="footerLink"
                             >LinkedIn</NuxtLink>
                         </li>
@@ -108,21 +108,21 @@
                     <ul class="m-0 flex list-none flex-col gap-2 p-0">
                         <li>
                             <NuxtLink
-                                to="/privacypolicy"
+                                :to="linkTo('/privacypolicy')"
                                 :class="footerLink"
                                 data-testid="privacy-link"
                             >{{ t('footer.privacy') }}</NuxtLink>
                         </li>
                         <li>
                             <NuxtLink
-                                to="/terms"
+                                :to="linkTo('/terms')"
                                 :class="footerLink"
                                 data-testid="terms-link"
                             >{{ t('footer.terms') }}</NuxtLink>
                         </li>
                         <li>
                             <NuxtLink
-                                to="/npo"
+                                :to="linkTo('/npo')"
                                 :class="footerLink"
                                 data-testid="npo-link"
                             >{{ t('footer.npo') }}</NuxtLink>
@@ -161,21 +161,18 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from '#imports'
 import SVGSiteLogo from '~/assets/icons/site-logo.svg'
 import { GITHUB_ORGANIZATION_URL, LINKEDIN_ORGANIZATION_URL } from '~/utils/site'
 import { useConsent } from '~/composables/useConsent'
 import { CONSENT_SETTINGS_HASH } from '~/utils/consent'
 import { INSURANCE_GUIDE_PATH } from '~/utils/japaneseInsurance'
-import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
+import { useLocaleLink } from '~/composables/useLocaleLink'
 
 const { t } = useI18n()
 
 const { openSettings } = useConsent()
-const route = useRoute()
-const insurancePath = computed(() => localizedPath(INSURANCE_GUIDE_PATH, localeCodeFromPath(route.path)))
+const linkTo = useLocaleLink()
 
 const currentYear = new Date().getUTCFullYear()
 

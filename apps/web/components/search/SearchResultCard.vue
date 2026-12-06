@@ -13,7 +13,7 @@
                         the indexable clinic URL (#1789); Back returns to this search.
                     -->
                     <NuxtLink
-                        :to="detailsRoute"
+                        :to="linkTo(detailsRoute)"
                         :aria-current="active ? 'true' : undefined"
                         class="after:absolute after:inset-0 after:rounded-xl after:content-['']"
                         @click="track('Clinic opened', { from })"
@@ -91,7 +91,7 @@
             >
                 <span class="leading-snug">
                     <NuxtLink
-                        :to="professional.path"
+                        :to="linkTo(professional.path)"
                         class="relative z-10 font-medium text-primary hover:underline"
                         @click="track('Doctor opened', { from })"
                     >
@@ -118,6 +118,7 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { computed } from 'vue'
 import DoctorMatchMeter from '~/components/search/DoctorMatchMeter.vue'
 import { useI18n } from 'vue-i18n'
@@ -130,6 +131,8 @@ import { spokenLanguageNames } from '~/utils/languageName'
 import { professionalPath } from '~/utils/doctorPath'
 import { useUmami } from '~/composables/useUmamiTracking'
 import type { FacilitySearchResult } from '~/utils/searchDirectory'
+
+const linkTo = useLocaleLink()
 
 const props = defineProps<{
     result: FacilitySearchResult

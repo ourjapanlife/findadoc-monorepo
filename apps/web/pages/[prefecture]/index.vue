@@ -30,7 +30,7 @@
                     :key="city.path"
                 >
                     <NuxtLink
-                        :to="city.path"
+                        :to="linkTo(city.path)"
                         class="chip h-8 px-3 text-sm"
                     >
                         {{ cityLabel(city) }}
@@ -55,7 +55,7 @@
                     :key="entry.path"
                 >
                     <NuxtLink
-                        :to="entry.path"
+                        :to="linkTo(entry.path)"
                         class="chip h-8 px-3 text-sm"
                     >
                         {{ facetLabel(entry) }}
@@ -80,7 +80,7 @@
                     :key="entry.path"
                 >
                     <NuxtLink
-                        :to="entry.path"
+                        :to="linkTo(entry.path)"
                         class="chip h-8 px-3 text-sm"
                     >
                         {{ t('hubPage.languageChip', { language: facetLabel(entry) }) }}
@@ -105,7 +105,7 @@
                     :key="entry.path"
                 >
                     <NuxtLink
-                        :to="entry.path"
+                        :to="linkTo(entry.path)"
                         class="chip h-8 px-3 text-sm"
                     >
                         {{ combinationLabel(entry) }}
@@ -130,7 +130,7 @@
                     :key="entry.path"
                 >
                     <NuxtLink
-                        :to="entry.path"
+                        :to="linkTo(entry.path)"
                         class="chip h-8 px-3 text-sm"
                     >
                         {{ facetLabel(entry) }}
@@ -149,6 +149,7 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
@@ -171,6 +172,7 @@ function facetLink(facet: FacetChip): FacetChip {
 }
 
 const route = useRoute()
+const linkTo = useLocaleLink()
 const { t, locale } = useI18n()
 
 const prefectureSlug = slugifySegment(String(route.params.prefecture ?? ''))

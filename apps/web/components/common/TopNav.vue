@@ -7,7 +7,7 @@
             <div class="page-container flex h-16 items-center justify-between gap-4">
                 <!-- Brand -->
                 <NuxtLink
-                    to="/"
+                    :to="linkTo('/')"
                     :aria-label="t('common.siteName')"
                     data-testid="site-logo"
                     :aria-current="isActive('/') ? 'page' : undefined"
@@ -41,7 +41,7 @@
                     <NuxtLink
                         v-for="item in navItems"
                         :key="item.to"
-                        :to="item.href ?? item.to"
+                        :to="linkTo(item.to)"
                         :data-testid="item.testId"
                         :class="navLinkClass(item.to)"
                         :aria-current="isActive(item.to) ? 'page' : undefined"
@@ -96,7 +96,7 @@
                             class="card absolute right-0 mt-2 min-w-56 p-2 shadow-raised"
                         >
                             <NuxtLink
-                                to="/my-page"
+                                :to="linkTo('/my-page')"
                                 data-testid="top-nav-mod-link"
                                 class="flex h-11 items-center gap-2 rounded-lg px-3 text-primary-text
                                    transition-colors hover:bg-primary/10"
@@ -184,6 +184,7 @@ const { t } = useI18n()
 const toast = useAppToast()
 const router = useRouter()
 const route = useRoute()
+const linkTo = useLocaleLink()
 
 const authStore = useAuthStore()
 const moderationScreenStore = useModerationScreenStore()
@@ -204,10 +205,8 @@ const navItems = computed(() => [
     { to: '/search', label: t('topNav.search') },
     { to: '/about', label: t('topNav.about') },
     { to: '/submit', label: t('topNav.submit') },
-    // /insurance is a marketing page in every locale, so the link keeps the visitor's locale.
     {
         to: INSURANCE_GUIDE_PATH,
-        href: localizedPath(INSURANCE_GUIDE_PATH, localeCodeFromPath(route.path)),
         label: t('topNav.insurance'),
         testId: 'top-nav-insurance-link'
     }

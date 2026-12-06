@@ -12,7 +12,7 @@
             >
                 <NuxtLink
                     v-if="item.to"
-                    :to="item.to"
+                    :to="linkTo(item.to)"
                     class="link link-hover"
                     @click="onCrumb(item.to)"
                 >
@@ -36,6 +36,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { breadcrumbLevel } from '~/utils/analyticsEvents'
 import type { BreadcrumbItem } from '~/utils/directoryLinks'
@@ -46,6 +47,7 @@ defineProps<{
 
 const { t } = useI18n()
 const { track } = useUmami()
+const linkTo = useLocaleLink()
 
 function onCrumb(to: string) {
     const level = breadcrumbLevel(to)

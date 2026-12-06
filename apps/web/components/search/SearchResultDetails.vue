@@ -269,7 +269,7 @@
                     <div class="flex flex-col">
                         <div class="flex items-start justify-between gap-3">
                             <NuxtLink
-                                :to="professional.path"
+                                :to="linkTo(professional.path)"
                                 class="text-lg/snug font-semibold text-primary hover:underline"
                                 @click="track('Doctor opened', { from: surface })"
                             >
@@ -409,6 +409,7 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { computed, nextTick, ref, watch, type ComponentPublicInstance } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FacilitySource } from '@findadoc/graphql'
@@ -448,6 +449,8 @@ import {
     type DoctorGender,
     type ProfessionalType
 } from '~/utils/searchMoreFilters'
+
+const linkTo = useLocaleLink()
 
 const props = withDefaults(defineProps<{
     facility: FacilitySearchResult
