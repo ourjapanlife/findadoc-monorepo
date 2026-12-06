@@ -243,6 +243,15 @@ describe('prerender HTML layout', () => {
         expect(errorPage).to.match(/name=["']error-layout["']/)
         expect(errorLayout).to.match(/name:\s*'robots',\s*content:\s*'noindex',\s*key:\s*'robots'/)
     })
+
+    it('gives the error layout a description in the page locale, not the English site default', () => {
+        const errorLayout = readFileSync(join(rootDir, 'layouts', 'errorLayout.vue'), 'utf8')
+
+        const localized = String.raw`,\s*content:\s*\(\)\s*=>\s*t\('errorPage\.description'\)`
+        expect(errorLayout).to.match(new RegExp(String.raw`name:\s*'description'${localized}`))
+        expect(errorLayout).to.match(new RegExp(String.raw`property:\s*'og:description'${localized}`))
+        expect(errorLayout).to.match(new RegExp(String.raw`name:\s*'twitter:description'${localized}`))
+    })
 })
 
 /** `nitro.prerender { … }` with comment lines removed, so this cannot pass on comment text. */

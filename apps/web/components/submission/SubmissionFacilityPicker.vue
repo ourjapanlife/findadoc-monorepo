@@ -122,7 +122,7 @@
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isJapaneseLocale } from '~/utils/activeLocale'
-import { usesKanjiPlaceNames } from '~/utils/hubLabels'
+import { kanjiPlaceName, usesKanjiPlaceNames } from '~/utils/hubLabels'
 import { existingFacilityFromDirectory, type ExistingFacilityMatch } from '~/utils/existingFacility'
 import {
     DIRECTORY_FACILITY_SEARCH_MIN_LENGTH,
@@ -197,7 +197,7 @@ function facilityLabel(facility: ExistingFacilityMatch): string {
 /** 東京都港区 on Japanese and Chinese pages, "Minato, Tokyo" elsewhere or when a kanji name is missing. */
 function facilityPlace(facility: ExistingFacilityMatch): string {
     if (usesKanjiPlaceNames(String(locale.value)) && facility.prefectureJa && facility.cityJa) {
-        return `${facility.prefectureJa}${facility.cityJa}`
+        return kanjiPlaceName(`${facility.prefectureJa}${facility.cityJa}`, String(locale.value))
     }
     return [facility.cityEn, facility.prefectureEn].filter(Boolean).join(', ')
 }

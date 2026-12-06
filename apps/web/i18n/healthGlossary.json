@@ -1,19 +1,123 @@
 {
   "note": "Health terms every translation must render the same way (#372). Keep the Japanese term in brackets after the translation where a reader will meet it at the clinic.",
   "terms": [
-    { "en": "Japanese public health insurance", "ja": "公的医療保険", "match": ["public health insurance", "national health insurance"], "note": "Japan's public scheme (National Health Insurance or employee insurance). Not private insurance." },
-    { "en": "health insurance card", "ja": "保険証", "match": ["insurance card"], "note": "Includes the My Number card used as a health insurance card (マイナ保険証)." },
-    { "en": "self-pay", "ja": "自費診療", "match": ["self-pay only", "out of pocket"], "note": "The patient pays the full cost; public insurance is not used." },
-    { "en": "prescription", "ja": "処方箋", "note": "A doctor's prescription taken to a pharmacy." },
-    { "en": "pharmacy", "ja": "薬局", "note": "A dispensing pharmacy (調剤薬局), not a drugstore (ドラッグストア)." },
-    { "en": "referral letter", "ja": "紹介状", "match": ["referral"], "note": "A letter from one doctor to another hospital or clinic." },
-    { "en": "first visit", "ja": "初診", "note": "A patient's first visit to a clinic." },
-    { "en": "appointment", "ja": "予約", "match": ["booking"], "note": "A booked time at a clinic." },
-    { "en": "specialty", "ja": "診療科", "match": ["specialties", "department"], "note": "A clinical department such as dentistry or psychiatry." },
-    { "en": "surgery", "ja": "外科", "match": ["general surgery", "surgeon"], "note": "General surgery, the department. Not trauma or injury care (外傷) and not orthopedics (整形外科): in Vietnamese it is Ngoại khoa, not Chấn thương." },
-    { "en": "dentistry", "ja": "歯科", "match": ["dental"], "note": "The department, as a page or facet names it. A dentist (歯科医師) is the person." },
-    { "en": "#7119", "ja": "救急安心センター", "note": "The emergency medical advice line. Keep #7119 as written." },
-    { "en": "119", "ja": "119番", "match": ["ambulance"], "note": "The ambulance and fire number. Keep 119 as written." },
-    { "en": "Find a Doc", "ja": "Find a Doc", "note": "The product name. Never translate it." }
+    {
+      "en": "Japanese public health insurance",
+      "ja": "公的医療保険",
+      "match": [
+        "public health insurance",
+        "national health insurance"
+      ],
+      "note": "Japan's public scheme (National Health Insurance or employee insurance). Not private insurance."
+    },
+    {
+      "en": "health insurance card",
+      "ja": "保険証",
+      "match": [
+        "insurance card"
+      ],
+      "note": "Includes the My Number card used as a health insurance card (マイナ保険証)."
+    },
+    {
+      "en": "self-pay",
+      "ja": "自費診療",
+      "match": [
+        "self-pay only",
+        "out of pocket"
+      ],
+      "note": "The patient pays the full cost; public insurance is not used."
+    },
+    {
+      "en": "prescription",
+      "ja": "処方箋",
+      "note": "A doctor's prescription taken to a pharmacy."
+    },
+    {
+      "en": "pharmacy",
+      "ja": "薬局",
+      "note": "A dispensing pharmacy (調剤薬局), not a drugstore (ドラッグストア)."
+    },
+    {
+      "en": "referral letter",
+      "ja": "紹介状",
+      "match": [
+        "referral"
+      ],
+      "note": "A letter from one doctor to another hospital or clinic."
+    },
+    {
+      "en": "first visit",
+      "ja": "初診",
+      "note": "A patient's first visit to a clinic."
+    },
+    {
+      "en": "appointment",
+      "ja": "予約",
+      "match": [
+        "booking"
+      ],
+      "note": "A booked time at a clinic."
+    },
+    {
+      "en": "specialty",
+      "ja": "診療科",
+      "match": [
+        "specialties",
+        "department"
+      ],
+      "note": "A clinical department such as dentistry or psychiatry. Outside English, specialty labels name the department (zh 皮肤科, vi Da liễu, ko 피부과), not the practitioner, because hub titles read them as a field."
+    },
+    {
+      "en": "surgery",
+      "ja": "外科",
+      "match": [
+        "general surgery",
+        "surgeon"
+      ],
+      "note": "General surgery, the department. Not trauma or injury care (外傷) and not orthopedics (整形外科): in Vietnamese it is Ngoại khoa, not Chấn thương."
+    },
+    {
+      "en": "dentistry",
+      "ja": "歯科",
+      "match": [
+        "dental"
+      ],
+      "note": "The department, as a page or facet names it. A dentist (歯科医師) is the person."
+    },
+    {
+      "en": "orthopedics",
+      "ja": "整形外科",
+      "match": [
+        "orthopedic surgery",
+        "orthopedic surgeon"
+      ],
+      "note": "Bones and joints. In Chinese 整形外科 means plastic surgery, so zh writes 骨科 and keeps 整形外科 in brackets."
+    },
+    {
+      "en": "plastic surgery",
+      "ja": "形成外科",
+      "match": [
+        "plastic surgeon"
+      ],
+      "note": "Reconstructive surgery. zh writes 整形外科 and keeps 形成外科 in brackets, so a reader does not go to the 整形外科 (orthopedics) sign."
+    },
+    {
+      "en": "#7119",
+      "ja": "救急安心センター",
+      "note": "The emergency medical advice line. Keep #7119 as written."
+    },
+    {
+      "en": "119",
+      "ja": "119番",
+      "match": [
+        "ambulance"
+      ],
+      "note": "The ambulance and fire number. Keep 119 as written."
+    },
+    {
+      "en": "Find a Doc",
+      "ja": "Find a Doc",
+      "note": "The product name. Never translate it."
+    }
   ]
 }
