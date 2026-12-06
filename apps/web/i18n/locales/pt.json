@@ -126,7 +126,7 @@
   "privacyPage": {
     "heading": "Política de Privacidade",
     "subheading": "O que coletamos, por que coletamos, com quem compartilhamos e como falar conosco sobre suas informações.",
-    "date": "Data de vigência: 27 de novembro de 2026",
+    "date": "Data de vigência: 6 de dezembro de 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Quem somos",
@@ -148,7 +148,7 @@
       "share": {
         "heading": "4. Com quem compartilhamos",
         "p1": "A clínica com quem você agenda recebe seu pedido, suas respostas e seus arquivos, e os trata conforme suas próprias obrigações como prestadora de serviços de saúde.",
-        "p2": "Prestadores de serviço operam partes do serviço para nós e só podem usar as informações para isso: Amazon Web Services (hospedagem, banco de dados, armazenamento de arquivos e e-mail, em Tóquio), Auth0 by Okta (login), Sentry (relatórios de erro, sem nomes ou e-mails), Umami (contagem de visitas sem cookies), Google Maps (o mapa nos resultados de busca) e Google Ads e Google Analytics (somente depois que você aceitar cookies).",
+        "p2": "Prestadores de serviço operam partes do serviço para nós e só podem usar as informações para isso: Amazon Web Services (hospedagem, banco de dados, armazenamento de arquivos e e-mail, em Tóquio), Auth0 by Okta (login), Sentry (relatórios de erro, sem nomes ou e-mails), Umami (contagem de visitas e dos filtros de busca usados, sem cookies nem dados pessoais), Google Maps (o mapa nos resultados de busca) e Google Ads e Google Analytics (somente depois que você aceitar cookies).",
         "p3": "Google, Auth0 e Sentry podem tratar informações fora do Japão, principalmente nos Estados Unidos. Escolhemos prestadores que protegem informações pessoais em padrão equivalente à APPI. Fale conosco para saber detalhes sobre um prestador e o país envolvido.",
         "p4": "Só divulgamos informações pessoais a terceiros com seu consentimento ou quando a lei exige."
       },
@@ -156,7 +156,8 @@
         "heading": "5. Por quanto tempo guardamos",
         "p1": "Fotos de cartões de seguro e outros documentos de identidade enviados com um agendamento são excluídas 30 dias após o envio. Outros arquivos de agendamento são excluídos após um ano, e arquivos de um agendamento que nunca foi enviado são excluídos após 24 horas.",
         "p2": "Suas respostas no agendamento, como nome, contatos, data de nascimento e motivo da consulta, são excluídas 90 dias depois do fim da consulta. Se a consulta for cancelada ou a clínica recusar o pedido, elas são excluídas na hora. As respostas de um pedido sem horário marcado são excluídas 90 dias depois do envio, e uma observação deixada num cancelamento ou numa recusa, 90 dias depois do cancelamento ou da recusa, ou 90 dias depois do horário da consulta, se isso vier antes. Depois disso, guardamos o pedido sem essas respostas: a clínica, o médico e o serviço, os idiomas que você pediu, o idioma do site que você usou, o horário e a situação da consulta e as datas (por exemplo, quando você deu consentimento). A clínica guarda os próprios prontuários conforme as próprias obrigações legais. Informações de conta são guardadas enquanto a conta estiver ativa. Você pode pedir que excluamos suas informações antes (seção 8).",
-        "p3": "As observações que você adiciona ao sugerir uma clínica ou um médico são excluídas 180 dias depois que um moderador aprova ou recusa a sugestão. Se não houver decisão, elas são excluídas um ano depois do envio. O restante da sugestão, como os dados da clínica e do médico, é mantido."
+        "p3": "As observações que você adiciona ao sugerir uma clínica ou um médico são excluídas 180 dias depois que um moderador aprova ou recusa a sugestão. Se não houver decisão, elas são excluídas um ano depois do envio. O restante da sugestão, como os dados da clínica e do médico, é mantido.",
+        "p4": "A exclusão é feita uma vez por dia, então as informações podem permanecer por até mais um dia depois do fim do prazo."
       },
       "cookies": {
         "heading": "6. Cookies e medição de publicidade",

@@ -126,7 +126,7 @@
   "privacyPage": {
     "heading": "Chính sách quyền riêng tư",
     "subheading": "Chúng tôi thu thập gì, vì sao, chia sẻ với ai, và cách liên hệ với chúng tôi về thông tin của bạn.",
-    "date": "Ngày hiệu lực: 27 tháng 11 năm 2026",
+    "date": "Ngày hiệu lực: 6 tháng 12 năm 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Chúng tôi là ai",
@@ -148,7 +148,7 @@
       "share": {
         "heading": "4. Chúng tôi chia sẻ với ai",
         "p1": "Phòng khám bạn đặt lịch nhận yêu cầu, câu trả lời và tệp của bạn, và xử lý theo nghĩa vụ riêng của họ với tư cách cơ sở y tế.",
-        "p2": "Các nhà cung cấp dịch vụ vận hành một phần dịch vụ cho chúng tôi và chỉ được dùng thông tin cho mục đích đó: Amazon Web Services (lưu trữ, cơ sở dữ liệu, lưu tệp và email, tại Tokyo), Auth0 by Okta (đăng nhập), Sentry (báo lỗi, không kèm tên hay email), Umami (đếm lượt truy cập không dùng cookie), Google Maps (bản đồ trong kết quả tìm kiếm), cùng Google Ads và Google Analytics (chỉ sau khi bạn chấp nhận cookie).",
+        "p2": "Các nhà cung cấp dịch vụ vận hành một phần dịch vụ cho chúng tôi và chỉ được dùng thông tin cho mục đích đó: Amazon Web Services (lưu trữ, cơ sở dữ liệu, lưu tệp và email, tại Tokyo), Auth0 by Okta (đăng nhập), Sentry (báo lỗi, không kèm tên hay email), Umami (đếm lượt truy cập và các bộ lọc tìm kiếm được dùng, không dùng cookie và không có dữ liệu cá nhân), Google Maps (bản đồ trong kết quả tìm kiếm), cùng Google Ads và Google Analytics (chỉ sau khi bạn chấp nhận cookie).",
         "p3": "Google, Auth0 và Sentry có thể xử lý thông tin bên ngoài Nhật Bản, chủ yếu tại Hoa Kỳ. Chúng tôi chọn nhà cung cấp bảo vệ thông tin cá nhân ở mức tương đương APPI. Hãy liên hệ để biết chi tiết về nhà cung cấp và quốc gia liên quan.",
         "p4": "Chúng tôi chỉ tiết lộ thông tin cá nhân cho người khác khi có sự đồng ý của bạn hoặc khi pháp luật yêu cầu."
       },
@@ -156,7 +156,8 @@
         "heading": "5. Thời gian lưu giữ",
         "p1": "Ảnh thẻ bảo hiểm và các giấy tờ tùy thân khác tải lên khi đặt lịch sẽ bị xóa 30 ngày sau khi tải lên. Các tệp đặt lịch khác bị xóa sau một năm, và tệp của lượt đặt lịch chưa được gửi bị xóa sau 24 giờ.",
         "p2": "Câu trả lời khi đặt lịch của bạn, như họ tên, thông tin liên lạc, ngày sinh và lý do khám, được xóa 90 ngày sau khi buổi hẹn kết thúc. Nếu lịch hẹn bị hủy hoặc phòng khám từ chối yêu cầu, chúng được xóa ngay. Câu trả lời của yêu cầu không có giờ hẹn được xóa 90 ngày sau khi gửi, và ghi chú kèm theo khi hủy hoặc từ chối được xóa 90 ngày sau khi được ghi, hoặc 90 ngày sau giờ hẹn nếu thời điểm đó sớm hơn. Sau đó, chúng tôi giữ yêu cầu nhưng không có các câu trả lời đó: phòng khám, bác sĩ và dịch vụ, các ngôn ngữ bạn yêu cầu, ngôn ngữ trang web bạn dùng, giờ và trạng thái lịch hẹn, và các ngày (như thời điểm bạn đồng ý). Phòng khám tự lưu hồ sơ bệnh án theo nghĩa vụ pháp lý của mình. Thông tin tài khoản được lưu khi tài khoản còn hoạt động. Bạn có thể yêu cầu chúng tôi xóa sớm hơn (mục 8).",
-        "p3": "Ghi chú bạn thêm khi đề xuất phòng khám hoặc bác sĩ được xóa 180 ngày sau khi người kiểm duyệt chấp nhận hoặc từ chối đề xuất. Nếu chưa có quyết định, ghi chú được xóa một năm sau khi gửi. Phần còn lại của đề xuất, như thông tin phòng khám và bác sĩ, vẫn được giữ."
+        "p3": "Ghi chú bạn thêm khi đề xuất phòng khám hoặc bác sĩ được xóa 180 ngày sau khi người kiểm duyệt chấp nhận hoặc từ chối đề xuất. Nếu chưa có quyết định, ghi chú được xóa một năm sau khi gửi. Phần còn lại của đề xuất, như thông tin phòng khám và bác sĩ, vẫn được giữ.",
+        "p4": "Việc xóa được thực hiện mỗi ngày một lần, nên thông tin có thể còn lại thêm tối đa một ngày sau khi hết thời hạn."
       },
       "cookies": {
         "heading": "6. Cookie và đo lường quảng cáo",
