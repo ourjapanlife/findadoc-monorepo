@@ -3,11 +3,11 @@
     "homeTitle": "English-Speaking Doctors in Japan",
     "aboutTitle": "About us: healthcare in your language",
     "submitTitle": "Add a doctor",
-    "termsTitle": "Terms of service",
+    "termsTitle": "Terms and Conditions",
     "privacyTitle": "Privacy policy",
     "npoTitle": "NPO disclosures",
     "insuranceTitle": "Paying for care in Japan",
-    "searchTitle": "Search clinics",
+    "searchTitle": "Search doctors and clinics",
     "contactTitle": "Contact"
   },
   "pageMetaDescription": {
@@ -1210,7 +1210,7 @@
     "introFemale": "No professional listed here is recorded as a woman. | 1 professional listed here is a woman. | {n} professionals listed here are women.",
     "introWeekend": "No clinic here lists weekend hours. | 1 clinic here opens on Saturday or Sunday. | {n} clinics here open on Saturday or Sunday.",
     "introClosing": "Each clinic below shows its area, today's hours and the languages spoken there. Open a clinic for its address and phone. Hours and insurance can change, so check with the clinic before you go.",
-    "languageSpecialtyHeading": "{specialty} in {prefecture} with {language}-Speaking Doctors",
+    "languageSpecialtyHeading": "{language}-Speaking {specialty} in {prefecture}",
     "languageSpecialtyMeta": "Find {specialty} clinics in {prefecture}, Japan, where a doctor speaks {language}. Address, phone, hours and languages spoken.",
     "introLanguageSpecialty": "Find a Doc lists {professionals} who practise {specialty} and speak {language}, at {clinics} in {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Other specialties with {language}-speaking doctors",

@@ -10,6 +10,7 @@ const MARKDOWN_PAGES: Record<string, string> = {
     '/about': '/about.md',
     '/contact': '/contact.md',
     '/privacypolicy': '/privacypolicy.md',
+    '/terms': '/terms.md',
     '/npo': '/npo.md',
     '/insurance': '/insurance.md'
 }

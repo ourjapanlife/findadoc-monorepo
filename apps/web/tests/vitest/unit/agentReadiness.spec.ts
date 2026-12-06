@@ -121,6 +121,25 @@ describe('privacy policy markdown twin', () => {
     })
 })
 
+describe('terms markdown twin', () => {
+    it('carries every numbered section heading of the terms page', () => {
+        const en = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8')) as {
+            termsPage: { heading: string, sections: Record<string, { heading: string }> }
+        }
+        const markdown = readPublic('terms.md')
+
+        expect(markdown).to.include(`# ${en.termsPage.heading}`)
+        for (const [key, section] of Object.entries(en.termsPage.sections)) {
+            expect(markdown, `termsPage.sections.${key}`).to.include(`## ${section.heading}`)
+        }
+    })
+
+    it('is listed in llms.txt and offered for /terms', () => {
+        expect(readPublic('llms.txt')).to.include(`${SITE_ORIGIN}/terms.md`)
+        expect(markdownPathFor('/terms')).to.equal('/terms.md')
+    })
+})
+
 describe('insurance markdown twin', () => {
     it('carries every English paragraph of the insurance page', () => {
         const en = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8')) as {

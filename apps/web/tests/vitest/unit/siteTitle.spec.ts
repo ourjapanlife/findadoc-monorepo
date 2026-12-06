@@ -87,6 +87,18 @@ describe('headingDocumentTitle', () => {
         expect(headingDocumentTitle(heading)).to.equal('Physical Medicine and Rehabilitation in Tokyo')
     })
 
+    it('keeps the language in a long English language and specialty title', () => {
+        const en = JSON.parse(readFileSync(join(localesDir, 'en.json'), 'utf-8')) as {
+            hubPage: { languageSpecialtyHeading: string }
+        }
+        const heading = en.hubPage.languageSpecialtyHeading
+            .replace('{language}', 'English')
+            .replace('{specialty}', 'Physical Medicine and Rehabilitation')
+            .replace('{prefecture}', 'Kagoshima')
+
+        expect(headingDocumentTitle(heading)).to.include('English-Speaking')
+    })
+
     it('cuts text with no spaces where the limit falls', () => {
         const title = headingDocumentTitle('東'.repeat(PAGE_TITLE_MAX + 5))
 
