@@ -172,6 +172,63 @@ describe('searchFacilities', () => {
         expect(specialtyIds).toContain(englishPediatricsFacility.id)
     })
 
+    test('treats % and _ in a facility name filter as plain characters', async () => {
+        const withPercent = await search({ nameEn: `${searchTag}%` })
+        const withUnderscore = await search({ nameEn: `_${searchTag.slice(1)}` })
+        const japaneseWildcard = await search({ nameJa: '%' })
+
+        expect(withPercent.errors).toBeUndefined()
+        expect(withPercent.data.facilitiesTotalCount).toBe(0)
+        expect(withUnderscore.data.facilitiesTotalCount).toBe(0)
+        expect(japaneseWildcard.data.facilitiesTotalCount).toBe(0)
+    })
+
+    test('filters by the name of a linked professional, in romaji or Japanese', async () => {
+        const facility = await createFacility('ByProfessionalName', 'Okinawa', '沖縄県')
+        const lastName = `Zq${randomUUID().replace(/[^a-f]/g, '').slice(0, 10)}`
+        const created = await request(gqlApiUrl).post('').send({
+            query: createHealthcareProfessionalMutation,
+            variables: {
+                input: {
+                    ...generateRandomCreateHealthcareProfessionalInput(),
+                    facilityIds: [facility.id],
+                    names: [
+                        { firstName: 'Hanako', lastName, locale: gqlType.Locale.EnUs },
+                        { firstName: '花子', lastName: '試験名前', locale: gqlType.Locale.JaJp }
+                    ]
+                } satisfies gqlType.CreateHealthcareProfessionalInput
+            }
+        } as gqlMutation<gqlType.CreateHealthcareProfessionalInput>)
+        expect(created.body.errors).toBeUndefined()
+
+        for (const healthcareProfessionalName of [lastName, `Hanako ${lastName}`, '試験名前']) {
+            const body = await search({ healthcareProfessionalName })
+
+            expect(body.errors).toBeUndefined()
+            expect((body.data.facilities as gqlType.Facility[]).map(row => row.id)).toEqual([facility.id])
+            expect(body.data.facilitiesTotalCount).toBe(1)
+        }
+
+        const nobody = await search({ healthcareProfessionalName: `${lastName}NoSuchPerson` })
+        expect(nobody.data.facilities).toEqual([])
+        expect(nobody.data.facilitiesTotalCount).toBe(0)
+    })
+
+    test('refuses a professional name filter over the length limit', async () => {
+        const body = await search({ healthcareProfessionalName: 'a'.repeat(129) })
+        const errors = body.errors[0].extensions.errors as Error[]
+
+        expect(errors[0].field).toBe('healthcareProfessionalName')
+        expect(errors[0].errorCode).toBe(ErrorCode.INVALID_LENGTH_TOO_LONG)
+    })
+
+    test('refuses a negative offset with a 400, not a server error', async () => {
+        const body = await search({ offset: -5 })
+        const errors = body.errors[0].extensions.errors as Error[]
+
+        expect(errors[0]).toMatchObject({ field: 'offset', errorCode: ErrorCode.MIN_LIMIT, httpStatus: 400 })
+    })
+
     test('rejects a facility language that is not on the published list', async () => {
         const input = generateRandomCreateFacilityInput()
 

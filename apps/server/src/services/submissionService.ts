@@ -1098,8 +1098,8 @@ export const approveSubmission = async (
                 const insertedFacility = await transaction
                     .insertInto('facilities')
                     .values({
-                        name_en: facilityInput.nameEn,
-                        name_ja: facilityInput.nameJa,
+                        name_en: facilityInput.nameEn.trim(),
+                        name_ja: facilityInput.nameJa.trim(),
                         contact: asJsonb<gqlTypes.ContactInput>(storedContact),
                         map_latitude: isOnline ? null : (facilityInput.mapLatitude ?? null),
                         map_longitude: isOnline ? null : (facilityInput.mapLongitude ?? null),
