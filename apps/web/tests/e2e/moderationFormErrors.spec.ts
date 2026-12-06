@@ -35,7 +35,9 @@ test.describe('Moderation form errors', () => {
         const errorId = await nameJa.getAttribute('aria-describedby')
         expect(errorId).not.toBeNull()
         await expect(page.locator(`[id="${errorId}"]`))
-            .toHaveText(enUS.modFacilitySection.inputErrorMessageFacilityNameJa)
+            .toHaveText(enUS.modInputField.required)
+        // The summary and the focused field say what to fix, so no error toast repeats it.
+        await expect(page.getByText(enUS.serverErrorMessages.facilityFieldsIncomplete, { exact: true })).toHaveCount(0)
 
         await expect(nameEn).toHaveValue('Kept after a failed create')
         await expect(nameEn).not.toHaveAttribute('aria-invalid', 'true')

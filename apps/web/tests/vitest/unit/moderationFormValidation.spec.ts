@@ -91,7 +91,7 @@ describe('moderation form fields', () => {
 
         expect(name.attributes('aria-invalid')).toBe('true')
         const errorId = name.attributes('aria-describedby')
-        expect(wrapper.find(`[id="${errorId}"]`).text()).toBe('Enter a name.')
+        expect(wrapper.find(`[id="${errorId}"]`).text()).toBe('modInputField.required')
     })
 
     it('leaves an empty optional field valid and checks it once it has a value', async () => {
@@ -128,6 +128,16 @@ describe('moderation form fields', () => {
         expect(links.map(link => link.text())).toEqual(['Name', 'Email'])
         expect(document.activeElement).toBe(input(0).element)
         expect(input(0).attributes('aria-invalid')).toBe('true')
+    })
+
+    it('keeps the field message for a filled value that fails its check', async () => {
+        const { wrapper, input } = mountForm()
+        const email = input(1)
+
+        await email.setValue('not-an-email')
+        await email.trigger('blur')
+
+        expect(wrapper.find(`[id="${email.attributes('aria-describedby')}"]`).text()).toBe('Enter an email.')
     })
 
     it('takes a fixed field off the summary', async () => {
