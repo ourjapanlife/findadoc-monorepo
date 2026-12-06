@@ -21,6 +21,7 @@
                 :key="localeOption.code"
                 :data-testid="`locale-option-${localeOption.code}`"
                 :value="localeOption.code"
+                :lang="toI18nCode(localeOption.code)"
             >
                 {{ localeOption.simpleText }}
             </option>

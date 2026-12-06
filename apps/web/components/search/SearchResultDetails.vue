@@ -16,6 +16,7 @@
                     v-if="otherLanguageName"
                     class="m-0 text-lg text-primary-text-muted"
                     data-testid="clinic-other-name"
+                    :lang="isJapanese ? 'en' : 'ja'"
                 >
                     {{ otherLanguageName }}
                 </p>
@@ -167,7 +168,16 @@
                         class="m-0"
                         :class="hoursRowClass(row)"
                     >
-                        {{ row.times }}
+                        <template v-if="row.closed">
+                            {{ row.times }}
+                        </template>
+                        <template
+                            v-for="(range, rangeIndex) in row.ranges"
+                            v-else
+                            :key="range"
+                        >
+                            <span class="whitespace-nowrap">{{ range }}</span>{{ rangeIndex < row.ranges.length - 1 ? ', ' : '' }}
+                        </template>
                     </dd>
                 </template>
             </dl>
@@ -260,15 +270,18 @@
                 class="m-0 flex list-none flex-col gap-3 p-0"
             >
                 <li
-                    v-for="(professional, index) in visibleProfessionals"
+                    v-for="(professional, index) in professionals"
                     :key="professional.id"
                     :ref="element => setProfessionalItem(element, index)"
                     data-testid="search-details-professional"
                     :data-matches="isFiltering ? String(professional.matches) : undefined"
-                    class="card flex flex-col gap-3 p-4 transition-opacity"
-                    :class="isFiltering && !professional.matches
-                        ? 'opacity-70 focus-within:opacity-100 hover:opacity-100'
-                        : ''"
+                    class="card flex-col gap-3 p-4 transition-opacity"
+                    :class="[
+                        index < visibleProfessionalCount ? 'flex' : 'hidden',
+                        isFiltering && !professional.matches
+                            ? 'opacity-70 focus-within:opacity-100 hover:opacity-100'
+                            : '',
+                    ]"
                     tabindex="-1"
                 >
                     <div class="flex flex-col">
@@ -335,7 +348,7 @@
             </ul>
             <!--
                 A clinic can list dozens of doctors. Show a page at a time so the correction prompt
-                below the list stays in reach.
+                below the list stays in reach. Every doctor stays in the HTML, so crawlers find each link.
             -->
             <div
                 v-if="hiddenProfessionalCount"
@@ -630,7 +643,6 @@ const professionalsCountText = computed(() => t('search.professionalsAtFacility'
 const PROFESSIONALS_PAGE_SIZE = 5
 
 const visibleProfessionalCount = ref(PROFESSIONALS_PAGE_SIZE)
-const visibleProfessionals = computed(() => professionals.value.slice(0, visibleProfessionalCount.value))
 const hiddenProfessionalCount = computed(() => Math.max(professionals.value.length - visibleProfessionalCount.value, 0))
 const showMoreText = computed(() => t('search.showMoreProfessionals', {
     n: Math.min(hiddenProfessionalCount.value, PROFESSIONALS_PAGE_SIZE)

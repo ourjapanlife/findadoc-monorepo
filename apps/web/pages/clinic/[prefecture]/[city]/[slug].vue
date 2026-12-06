@@ -70,7 +70,7 @@ import { bookingClinicPath } from '~/utils/booking/paths'
 import { useClinicPreviewAccess } from '~/composables/useClinicLanding'
 import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 import { facilityCrumbs, facilityFacetLinks, facilityHubPaths } from '~/utils/directoryLinks'
-import { loadFacetLinkCatalog } from '~/utils/hubDirectory'
+import { loadCityHubIndexable, loadFacetLinkCatalog } from '~/utils/hubDirectory'
 import { isJapaneseLocale } from '~/utils/activeLocale'
 import { formatPageTitle } from '~/utils/site'
 import { breadcrumbListJsonLd, facilityLanguageCodes, jsonLdScript, medicalClinicJsonLd } from '~/utils/structuredData'
@@ -109,6 +109,15 @@ const { data: facetLinks } = await useAsyncData(
         }
         const catalog = await loadFacetLinkCatalog()
         return facilityFacetLinks(record, catalog ?? {})
+    }
+)
+
+// A one-clinic city hub is noindex, so the breadcrumb skips it. Unknown keeps the city.
+const { data: cityHubIndexable } = await useAsyncData(
+    `clinic-city-hub:${facilityId}`,
+    async () => {
+        const cityPath = facilityHubPaths(data.value?.contact?.address, data.value?.online).cityPath
+        return cityPath ? (await loadCityHubIndexable(cityPath)) ?? true : false
     }
 )
 
@@ -229,7 +238,7 @@ const crumbs = computed(() => {
         prefectureLabel: locationPrefecture.value,
         prefecturePath: hubs.prefecturePath,
         cityLabel: locationCity.value,
-        cityPath: hubs.cityPath,
+        cityPath: cityHubIndexable.value === false ? undefined : hubs.cityPath,
         onlineLabel: isOnline.value ? t('clinicPage.onlineBreadcrumb') : undefined,
         facilityLabel: displayName.value
     })

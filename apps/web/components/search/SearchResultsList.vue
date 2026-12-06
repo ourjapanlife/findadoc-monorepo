@@ -23,6 +23,16 @@
             </button>
         </div>
 
+        <!-- Offline: the read waits for the connection, so say so instead of loading for ever. -->
+        <p
+            v-else-if="isOffline"
+            data-testid="search-offline"
+            role="status"
+            class="card m-0 p-6 text-primary-text"
+        >
+            {{ t('search.offline') }}
+        </p>
+
         <!-- Loading -->
         <ul
             v-else-if="isLoading"
@@ -126,6 +136,7 @@ const { t } = useI18n()
 const searchResultsStore = useSearchResultsStore()
 const {
     isLoading,
+    isOffline,
     isReady,
     hasLoadError,
     reloadDirectory,

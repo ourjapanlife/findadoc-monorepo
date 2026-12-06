@@ -15,6 +15,7 @@
                     v-if="otherLanguageName"
                     class="m-0 text-lg text-primary-text-muted"
                     data-testid="doctor-other-name"
+                    :lang="otherName?.lang"
                 >
                     {{ otherLanguageName }}
                 </p>
@@ -188,13 +189,11 @@ function formatOneName(name: LocalizedName): string {
     return name.locale === Locale.JaJp ? `${last} ${first}`.trim() : `${first} ${last}`.trim()
 }
 
-const otherLanguageName = computed(() => {
-    const names = (props.professional.names ?? [])
-        .map(formatOneName)
-        .filter(name => name && name !== displayName.value)
+const otherName = computed(() => (props.professional.names ?? [])
+    .map(name => ({ text: formatOneName(name), lang: name.locale === Locale.JaJp ? 'ja' : 'en' }))
+    .find(name => name.text && name.text !== displayName.value))
 
-    return [...new Set(names)][0] ?? ''
-})
+const otherLanguageName = computed(() => otherName.value?.text ?? '')
 
 const degrees = computed(() => (props.professional.degrees ?? []).join(', '))
 

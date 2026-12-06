@@ -288,7 +288,7 @@ import data from '../member_directory/members.json'
 import MemberComponent from '~/components/about/MemberComponent.vue'
 import { shuffleArray } from '~/utils/arrayUtils'
 import { memberRoleTitle } from '~/utils/memberRoles'
-import { directoryCounts } from '~/utils/homeDirectory'
+import { directoryCounts, formatDirectoryCount } from '~/utils/homeDirectory'
 import directoryStats from '#directory-stats'
 import { CONTACT_MAILTO, LINKEDIN_ORGANIZATION_URL } from '~/utils/site'
 import SvgNotes from '~/assets/icons/note-stack-add.svg'
@@ -307,7 +307,7 @@ interface Member {
     personalWebsite?: string | null
 }
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const heroIllustration = '/illustrations/characters-together-welcomescreen.svg'
 
@@ -335,13 +335,12 @@ const sectionLinks = computed(() => [
     { id: 'involve', label: t('about.involveHeader') }
 ])
 
-// Counted from this build's directory (#directory-stats). Framed as approximate so they do not
-// read as a live counter.
+// Exact counts from this build's directory (#directory-stats), grouped the reader's way.
 const counts = directoryCounts(directoryStats)
 const stats = computed(() => [
-    t('home.statFacilities', { n: counts.facilities }),
-    t('home.statProfessionals', { n: counts.professionals }),
-    t('home.statLanguages', { n: counts.languages })
+    t('home.statFacilities', { n: formatDirectoryCount(counts.facilities, locale.value) }),
+    t('home.statProfessionals', { n: formatDirectoryCount(counts.professionals, locale.value) }),
+    t('home.statLanguages', { n: formatDirectoryCount(counts.languages, locale.value) })
 ])
 
 /*

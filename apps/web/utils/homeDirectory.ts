@@ -8,6 +8,7 @@ import {
     specialtyFacetSlug
 } from './facetPath'
 import { prefectureHubPath } from './hubPath'
+import { hubPlaceName } from './hubLabels'
 import { listPrefectureJapanEn, listPrefectureJapanJa } from './prefectureNames'
 import { specialtySearchParam } from './searchDirectory'
 import { DOCTOR_GENDERS, type DoctorGender } from './searchMoreFilters'
@@ -31,8 +32,8 @@ export interface PrefectureEntry {
 }
 
 /** The picker label: the name for the reader's language, with the count when it is known. */
-export function prefectureOptionLabel(entry: PrefectureEntry, japanese: boolean): string {
-    const name = japanese ? entry.nameJa : entry.name
+export function prefectureOptionLabel(entry: PrefectureEntry, uiLocale: string): string {
+    const name = hubPlaceName(entry.name, entry.nameJa, uiLocale)
     return entry.approximateFacilities === undefined ? name : `${name} (${entry.approximateFacilities})`
 }
 
@@ -93,6 +94,11 @@ export function directoryCounts(
     }
 }
 
+/** A directory count with the reader's digit grouping ("1,627" in English, "1.627" in German). */
+export function formatDirectoryCount(value: number, localeCode: string): string {
+    return new Intl.NumberFormat(localeCode).format(value)
+}
+
 /** Prefectures with facilities in this build's directory, or the fallback list. */
 export function directoryPrefectures(generated: DirectoryStats | null | undefined): readonly PrefectureEntry[] {
     return generated && generated.prefectures.length > 0 ? generated.prefectures : ALL_PREFECTURES
@@ -136,6 +142,26 @@ export function homeAreaPrefectures(
 
     const rest = prefectures.filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
     return rest.length > 0 ? rest.slice(0, TOP_PREFECTURE_COUNT) : topPrefectures
+}
+
+/**
+ * Every prefecture hub this build generates, north to south, so each one has a link from the
+ * homepage and not only from its own clinics. Empty outside generate, where no hub list exists.
+ */
+export function allPrefectureHubs(
+    generatedPrefectureHubs: readonly string[] | null | undefined,
+    prefectures: readonly PrefectureEntry[] = ALL_PREFECTURES
+): PrefectureEntry[] {
+    if (!Array.isArray(generatedPrefectureHubs)) {
+        return []
+    }
+    const order = (entry: PrefectureEntry) => {
+        const index = listPrefectureJapanEn.indexOf(entry.name)
+        return index === -1 ? listPrefectureJapanEn.length : index
+    }
+    return prefectures
+        .filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
+        .sort((left, right) => order(left) - order(right))
 }
 
 /**

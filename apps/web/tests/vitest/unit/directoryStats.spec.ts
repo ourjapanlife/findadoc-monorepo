@@ -8,6 +8,7 @@ import {
     TOP_PREFECTURES,
     directoryCounts,
     directoryPrefectures,
+    formatDirectoryCount,
     homeAreaPrefectures
 } from '@/utils/homeDirectory'
 
@@ -35,6 +36,15 @@ describe('directoryStatsFrom', () => {
         expect(stats.languages).to.equal(4)
     })
 
+    it('counts only languages that search offers as a facet', () => {
+        const stats = directoryStatsFrom(
+            [facility('Tokyo', [Locale.EnUs, Locale.HeIl])],
+            [{ spokenLanguages: [Locale.Und, Locale.JaJp] }]
+        )
+
+        expect(stats.languages).to.equal(2)
+    })
+
     it('orders prefectures by facility count, then by name, with the Japanese name', () => {
         const stats = directoryStatsFrom(
             [facility('Osaka'), facility('Tokyo'), facility('Tokyo'), facility('Aichi')],
@@ -52,6 +62,14 @@ describe('directoryStatsFrom', () => {
         const stats = directoryStatsFrom([facility(null), facility('Tokyo-to'), facility('Kyoto')], [])
 
         expect(stats.prefectures.map(entry => entry.name)).to.deep.equal(['Kyoto'])
+    })
+})
+
+describe('formatDirectoryCount', () => {
+    it('groups digits the reader\'s way', () => {
+        expect(formatDirectoryCount(1627, 'en-US')).to.equal('1,627')
+        expect(formatDirectoryCount(1627, 'de-DE')).to.equal('1.627')
+        expect(formatDirectoryCount(17, 'ja-JP')).to.equal('17')
     })
 })
 

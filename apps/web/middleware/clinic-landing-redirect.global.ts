@@ -1,12 +1,16 @@
 import { useClinicLandingMode, useRequestHost } from '~/composables/useClinicLanding'
 import { clinicLandingRedirectTarget } from '~/utils/clinicLanding'
 import { graphqlEndpoint } from '~/utils/graphqlEndpoint'
-import { hostedClinicIndex } from '~/utils/hostedClinicIndex'
+import { cachedHostedClinicIndex, hostedClinicIndex } from '~/utils/hostedClinicIndex'
 
 /**
  * The subdomain is the clinic. The clean path, the breadcrumb, and the
  * shareable `--{id}` address all leave for `{slug}.findadoc.jp`. Returning
  * `navigateTo` from middleware stops the directory page from answering first.
+ *
+ * The prerender waits for the clinic list. The browser never does: it decides from the last list it
+ * loaded, and otherwise lets the page open and redirects once the list arrives, so a slow API does
+ * not hold hydration or an in-app link to a clinic.
  */
 export default defineNuxtRouteMiddleware(async to => {
     const mode = useClinicLandingMode()
@@ -14,8 +18,27 @@ export default defineNuxtRouteMiddleware(async to => {
         return
     }
 
-    const sites = await hostedClinicIndex(graphqlEndpoint())
-    const target = clinicLandingRedirectTarget(to.fullPath, mode, sites, useRequestHost().host)
+    const host = useRequestHost().host
+    const endpoint = graphqlEndpoint()
+
+    if (import.meta.client) {
+        const cached = cachedHostedClinicIndex(endpoint)
+        const known = cached === undefined ? undefined : clinicLandingRedirectTarget(to.fullPath, mode, cached, host)
+        if (known !== undefined) {
+            return navigateTo(known, { redirectCode: 301, external: true })
+        }
+        const router = useRouter()
+        void hostedClinicIndex(endpoint).then(sites => {
+            const target = clinicLandingRedirectTarget(to.fullPath, mode, sites, host)
+            if (target !== undefined && router.currentRoute.value.fullPath === to.fullPath) {
+                window.location.replace(target)
+            }
+        })
+        return
+    }
+
+    const sites = await hostedClinicIndex(endpoint)
+    const target = clinicLandingRedirectTarget(to.fullPath, mode, sites, host)
     if (target === undefined) {
         return
     }

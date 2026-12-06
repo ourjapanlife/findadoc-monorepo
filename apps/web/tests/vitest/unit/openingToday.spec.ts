@@ -35,7 +35,13 @@ describe('openingDayOn (#294)', () => {
 describe('todayHours (#294)', () => {
     it('gives today\'s blocks on an open day', () => {
         expect(todayHours(HOURS, '2026-12-02', t))
-            .toEqual({ day: OpeningDay.Wednesday, closed: false, text: 'Today: 09:00–12:30, 15:00–18:30' })
+            .toEqual({
+                day: OpeningDay.Wednesday,
+                closed: false,
+                keypath: 'openingHours.today',
+                ranges: ['09:00–12:30', '15:00–18:30'],
+                text: 'Today: 09:00–12:30, 15:00–18:30'
+            })
     })
 
     it('says closed on a day with no block once any hours are known', () => {
@@ -69,6 +75,16 @@ describe('OpeningToday', () => {
 
         expect(wrapper.get('[data-testid="opening-today"]').text()).toBe('Today: 09:00–12:30, 15:00–18:30')
         expect(openingDayOn('2026-12-03')).toBe(OpeningDay.Thursday)
+    })
+
+    it('keeps each time range on one line', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] })
+        vi.setSystemTime(new Date('2026-12-02T03:00:00.000Z'))
+
+        const wrapper = mount(OpeningToday, { props: { hours: HOURS }, global: { plugins: [i18n] } })
+        await nextTick()
+
+        expect(wrapper.findAll('.whitespace-nowrap').map(range => range.text())).toEqual(['09:00–12:30', '15:00–18:30'])
     })
 
     it('renders nothing when the hours are unknown', async () => {

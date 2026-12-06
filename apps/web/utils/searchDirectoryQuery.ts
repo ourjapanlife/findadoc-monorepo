@@ -31,11 +31,12 @@ const MAX_CONCURRENT_PAGE_REQUESTS = 6
 
 /**
  * Anonymous, cacheable GET reads (#242): no Auth0 wait, and a hard per-attempt deadline so a hung connection
- * surfaces the error state instead of leaving the page on skeletons. vue-query owns the retry.
+ * surfaces the error state instead of leaving the page on skeletons. vue-query owns the retry. Six pages
+ * share a slow phone connection at once, so each gets 20 seconds before it counts as failed.
  */
 const PUBLIC_REQUEST_OPTIONS = {
     publicRead: true,
-    abortAfterMs: 10000
+    abortAfterMs: 20000
 }
 
 export interface SearchDirectory {

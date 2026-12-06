@@ -10,7 +10,14 @@ import {
     pageMetaI18nKey,
     pageTitleKeyForPath
 } from '@/utils/pageTitles'
-import { formatPageTitle, headingDocumentTitle, PAGE_TITLE_MAX, placeKeepingTitle, SITE_TITLE } from '@/utils/site'
+import {
+    formatPageTitle,
+    headingDocumentTitle,
+    PAGE_TITLE_MAX,
+    placeKeepingTitle,
+    SITE_TITLE,
+    titleDisplayWidth
+} from '@/utils/site'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 const localesDir = join(rootDir, 'i18n/locales')
@@ -55,6 +62,30 @@ describe('formatPageTitle', () => {
         const heading = 'English-Speaking Doctors and Clinics in Tokyo'
 
         expect(formatPageTitle(heading)).to.equal(heading)
+    })
+
+    it('measures Japanese, Chinese, and Korean titles by their width', () => {
+        const titles = [
+            '千葉県の糖尿病・内分泌内科｜外国語対応のクリニック',
+            '秋田県的眼科医生（眼科手术医生）｜提供外语服务的诊所',
+            'Aichi의 정신건강의학과 전문의: 외국어 진료 가능 병원'
+        ]
+
+        for (const title of titles) {
+            expect(title.length + ` · ${SITE_TITLE}`.length, title).to.be.at.most(PAGE_TITLE_MAX)
+            expect(formatPageTitle(title)).to.equal(title)
+        }
+        expect(formatPageTitle('東京都の歯科')).to.equal(`東京都の歯科 · ${SITE_TITLE}`)
+    })
+})
+
+describe('titleDisplayWidth', () => {
+    it('counts full-width characters as two and Latin ones as one', () => {
+        expect(titleDisplayWidth('Tokyo')).to.equal(5)
+        expect(titleDisplayWidth('東京都')).to.equal(6)
+        expect(titleDisplayWidth('서울')).to.equal(4)
+        expect(titleDisplayWidth('（港区）')).to.equal(8)
+        expect(titleDisplayWidth('Tiếng Việt')).to.equal(10)
     })
 })
 
@@ -144,10 +175,11 @@ describe('headingDocumentTitle', () => {
         expect(headingDocumentTitle(heading)).to.include('English-Speaking')
     })
 
-    it('cuts text with no spaces where the limit falls', () => {
+    it('cuts text with no spaces where the limit falls, by width', () => {
         const title = headingDocumentTitle('東'.repeat(PAGE_TITLE_MAX + 5))
 
-        expect(title).to.have.length(PAGE_TITLE_MAX)
+        expect(title).to.equal(`${'東'.repeat(PAGE_TITLE_MAX / 2 - 1)}…`)
+        expect(titleDisplayWidth(title)).to.be.at.most(PAGE_TITLE_MAX)
     })
 })
 
@@ -165,18 +197,25 @@ describe('pageMeta titles', () => {
         }
     })
 
-    it('keeps every locale\'s titles under 60 characters once branded', () => {
+    // Too wide to carry the brand. Each entry fails this test once its translation is short enough.
+    const TOO_WIDE_FOR_BRAND = new Set(['ja.json aboutTitle'])
+
+    it('keeps every locale\'s titles within 60 half-width characters once branded', () => {
         for (const fileName of localeFiles) {
             const locale = JSON.parse(readFileSync(join(localesDir, fileName), 'utf-8')) as {
                 pageMeta: Record<string, string>
             }
 
             for (const [key, title] of Object.entries(locale.pageMeta)) {
-                expect(formatPageTitle(title), `${fileName} ${key}`).to.equal(`${title} · ${SITE_TITLE}`)
-                expect(
-                    formatPageTitle(title).length,
-                    `${fileName} ${key}: ${formatPageTitle(title)}`
-                ).to.be.at.most(60)
+                const label = `${fileName} ${key}`
+                const branded = `${title} · ${SITE_TITLE}`
+                if (TOO_WIDE_FOR_BRAND.has(label)) {
+                    expect(titleDisplayWidth(branded), label).to.be.above(PAGE_TITLE_MAX)
+                    expect(formatPageTitle(title), label).to.equal(title)
+                    continue
+                }
+                expect(formatPageTitle(title), label).to.equal(branded)
+                expect(titleDisplayWidth(formatPageTitle(title)), `${label}: ${branded}`).to.be.at.most(60)
             }
         }
     })

@@ -321,7 +321,7 @@
                                     :key="entry.name"
                                     :value="entry.name.toLowerCase()"
                                 >
-                                    {{ prefectureOptionLabel(entry, locale === 'ja-JP') }}
+                                    {{ prefectureOptionLabel(entry, locale) }}
                                 </option>
                             </select>
                         </div>
@@ -421,6 +421,8 @@ import {
     trackFilterClicked
 } from '~/utils/analyticsEvents'
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel } from '~/utils/homeDirectory'
+import { hubPlaceName } from '~/utils/hubLabels'
+import { useFocusTrap } from '~/composables/useFocusTrap'
 import { hasActiveFilters } from '~/utils/searchDirectory'
 import { genderChipLabel, insuranceChipLabel, professionalTypeChipLabel } from '~/utils/searchMoreFilterLabels'
 import { paymentTypeLabel } from '~/utils/paymentOptions'
@@ -442,7 +444,7 @@ const emit = defineEmits<{ (e: 'update:showMap', value: boolean): void }>()
 
 const { t, locale } = useI18n()
 const searchResultsStore = useSearchResultsStore()
-const { isLoading, hasLoadError, totalResults, isSortedByDistance } = useSearchDirectory()
+const { isLoading, isOffline, hasLoadError, totalResults, isSortedByDistance } = useSearchDirectory()
 const nearMe = useNearMeStore()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
@@ -466,9 +468,11 @@ function measureSheet() {
     }
 }
 
-function onKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape') closeFilters()
-}
+/*
+ * While the sheet is open it covers the results, so Tab stays in the bar and the sheet, and Escape
+ * closes it. Focus starts on the toggle that opened it.
+ */
+useFocusTrap(barRoot, filtersOpen, { onEscape: closeFilters, initialFocus: filtersToggle })
 
 /* While the sheet is open the page behind it holds still, as under any other overlay. */
 watch(filtersOpen, async open => {
@@ -477,7 +481,6 @@ watch(filtersOpen, async open => {
         measureSheet()
         window.addEventListener('resize', measureSheet)
         window.visualViewport?.addEventListener('resize', measureSheet)
-        document.addEventListener('keydown', onKeydown)
         // Again once the page has settled under the lock.
         await nextTick()
         requestAnimationFrame(measureSheet)
@@ -489,7 +492,6 @@ watch(filtersOpen, async open => {
 function stopSheetListeners() {
     window.removeEventListener('resize', measureSheet)
     window.visualViewport?.removeEventListener('resize', measureSheet)
-    document.removeEventListener('keydown', onKeydown)
 }
 
 onBeforeUnmount(() => {
@@ -701,21 +703,23 @@ const CHIP = {
 
 /** The main filters' chips, in the order of the controls. */
 function mainChips(): { key: string, label: string | undefined }[] {
-    const isJapanese = locale.value === 'ja-JP'
     const prefectureEntry = prefectures.value.find(entry => entry.name.toLowerCase() === prefecture.value)
     const cityEntry = cityOptions.value.find(option => option.slug === city.value)
     // A specialty names its group already, so the group is shown only on its own.
     const specialtyOption = specialtyOptions.value.find(option => option.code === specialty.value)
     const groupOption = specialtyGroupOptions.value.find(option => option.code === specialtyGroup.value)
     // Likewise a prefecture names its region, so the region is shown only on its own.
-    const prefectureLabel = isJapanese ? prefectureEntry?.nameJa : prefectureEntry?.name
+    const prefectureLabel = prefectureEntry && hubPlaceName(prefectureEntry.name, prefectureEntry.nameJa, locale.value)
     const regionLabel = isJapanRegion(region.value) ? t(REGION_LABEL_KEYS[region.value]) : undefined
     return [
         { key: CHIP.SPECIALTY, label: specialtyOption?.displayText ?? groupOption?.displayText },
         { key: CHIP.LANGUAGE, label: language.value ? languageName(language.value, locale.value) : undefined },
         { key: CHIP.AREA, label: prefectureLabel ?? regionLabel },
         // A city from a link with no prefecture has no options loaded; its slug still names the chip.
-        { key: CHIP.CITY, label: cityEntry ? (isJapanese ? cityEntry.nameJa : cityEntry.nameEn) : city.value || undefined }
+        {
+            key: CHIP.CITY,
+            label: cityEntry ? hubPlaceName(cityEntry.nameEn, cityEntry.nameJa, locale.value) : city.value || undefined
+        }
     ]
 }
 
@@ -793,7 +797,7 @@ const showResultsText = computed(() => t('search.showResults', totalResults.valu
 
 const countText = computed(() => {
     if (isLoading.value) return t('search.loading')
-    if (hasLoadError.value) return ''
+    if (hasLoadError.value || isOffline.value) return ''
     return t('searchBar.resultsFound', totalResults.value)
 })
 </script>
