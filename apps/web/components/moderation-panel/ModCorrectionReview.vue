@@ -40,7 +40,8 @@
                     class="text-primary underline underline-offset-4"
                     data-testid="mod-correction-clinic-page"
                 >
-                    {{ t('modCorrectionReview.openClinicPage') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span>
+                    {{ t('modCorrectionReview.openClinicPage') }}
+                    <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span>
                 </a>
                 <NuxtLink
                     :to="`/my-page/edit-facility/${facility.id}`"
@@ -173,7 +174,8 @@
                     class="w-fit text-sm wrap-anywhere text-primary underline underline-offset-4"
                     data-testid="mod-correction-duplicate-link"
                 >
-                    {{ t('modCorrectionReview.duplicateOtherListing') }}: {{ duplicateHref }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span>
+                    {{ t('modCorrectionReview.duplicateOtherListing') }}: {{ duplicateHref }}
+                    <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span>
                 </a>
                 <p
                     v-else

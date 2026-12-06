@@ -392,7 +392,8 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="underline"
-                >{{ t('searchResultsDetails.sourceInstitutionList') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
+                >{{ t('searchResultsDetails.sourceInstitutionList') }}
+                    <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
             </template>
             <template #openData>
                 <a
@@ -400,7 +401,8 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="underline"
-                >{{ t('searchResultsDetails.sourceOpenData') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
+                >{{ t('searchResultsDetails.sourceOpenData') }}
+                    <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
             </template>
         </i18n-t>
         <!--
@@ -421,7 +423,8 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="underline"
-                >{{ t('searchResultsDetails.pinSourceGsi') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
+                >{{ t('searchResultsDetails.pinSourceGsi') }}
+                    <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
             </template>
         </i18n-t>
     </div>

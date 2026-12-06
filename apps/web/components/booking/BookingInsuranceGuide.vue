@@ -20,7 +20,8 @@
                 rel="noopener noreferrer"
                 class="w-fit font-semibold text-primary underline"
             >
-                {{ t('bookingPage.insuranceGuide.myna.portalLink') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span>
+                {{ t('bookingPage.insuranceGuide.myna.portalLink') }}
+                <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span>
             </a>
         </template>
         <p

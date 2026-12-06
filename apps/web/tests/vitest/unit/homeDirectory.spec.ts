@@ -69,10 +69,10 @@ describe('prefectureOptionLabel', () => {
         expect(prefectureOptionLabel({ name: 'Hiroshima', nameJa: '広島県' }, 'en-US')).to.equal('Hiroshima')
     })
 
-    it('uses the kanji name for Chinese readers and romaji for the rest, as the hubs do', () => {
+    it('uses the place name in Simplified characters for Chinese readers and romaji for the rest, as the hubs do', () => {
         const entry = { name: 'Tokyo', nameJa: '東京都' }
 
-        expect(prefectureOptionLabel(entry, 'zh-CN')).to.equal('東京都')
+        expect(prefectureOptionLabel(entry, 'zh-CN')).to.equal('东京都')
         expect(prefectureOptionLabel(entry, 'ko-KR')).to.equal('Tokyo')
         expect(prefectureOptionLabel(entry, 'vi-VN')).to.equal('Tokyo')
     })
