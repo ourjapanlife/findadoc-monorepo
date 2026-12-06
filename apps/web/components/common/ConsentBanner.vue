@@ -1,8 +1,9 @@
 <template>
     <section
         v-if="isOpen"
+        ref="banner"
         class="fixed inset-x-0 bottom-0 z-50 max-h-dvh overflow-y-auto border-t border-accent-bg bg-secondary-bg
-        p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg"
+        p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg print:hidden"
         :aria-label="t('consent.title')"
         data-testid="consent-banner"
     >
@@ -21,7 +22,7 @@
                 </p>
             </div>
             <!-- Same style and size for both: declining must be as easy as accepting. -->
-            <div class="flex shrink-0 gap-2">
+            <div class="flex shrink-0 flex-wrap gap-2">
                 <button
                     ref="firstAction"
                     type="button"
@@ -45,13 +46,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useConsent } from '~/composables/useConsent'
 import { useRequestHost } from '~/composables/useClinicLanding'
 import { clinicLandingHostSlug } from '~/utils/clinicLanding'
 import { localizedPath } from '~/utils/localePath'
 import { SITE_ORIGIN } from '~/utils/site'
+import { CONSENT_BANNER_HEIGHT_VAR, trackConsentBannerHeight } from '~/utils/consentBannerHeight'
 
 const { t, locale } = useI18n()
 const { isOpen, openedOnRequest, openIfUndecided, openFromHash, choose } = useConsent()
@@ -63,6 +65,16 @@ const privacyPath = computed(() => {
     return onClinicHost ? `${SITE_ORIGIN}${path}` : path
 })
 const firstAction = ref<HTMLButtonElement | null>(null)
+const bannerElement = useTemplateRef<HTMLElement>('banner')
+
+// Bottom sheets read the banner's height from a CSS variable, so their own buttons stay above it.
+let stopTrackingHeight: (() => void) | undefined
+watch(bannerElement, element => {
+    stopTrackingHeight?.()
+    stopTrackingHeight = element === null
+        ? undefined
+        : trackConsentBannerHeight(element, document.documentElement)
+})
 
 // Opened from Cookie settings: move focus in, so the change is obvious and keyboard users land on it.
 watch(isOpen, async open => {
@@ -77,5 +89,9 @@ onMounted(() => {
     openFromHash()
     window.addEventListener('hashchange', openFromHash)
 })
-onBeforeUnmount(() => window.removeEventListener('hashchange', openFromHash))
+onBeforeUnmount(() => {
+    window.removeEventListener('hashchange', openFromHash)
+    stopTrackingHeight?.()
+    document.documentElement.style.removeProperty(CONSENT_BANNER_HEIGHT_VAR)
+})
 </script>

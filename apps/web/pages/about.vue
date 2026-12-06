@@ -261,7 +261,7 @@
                         <NuxtLink
                             :to="link.to"
                             :target="link.external ? '_blank' : undefined"
-                            :rel="link.external ? 'noopener' : undefined"
+                            :rel="link.external ? 'noopener noreferrer' : undefined"
                             class="card flex items-center gap-4 p-5 transition-colors hover:border-primary hover:bg-primary/5"
                         >
                             <component
@@ -270,7 +270,13 @@
                                 :class="link.iconClass"
                                 aria-hidden="true"
                             />
-                            <span class="font-semibold text-primary-text">{{ link.label }}</span>
+                            <span class="font-semibold text-primary-text">
+                                {{ link.label }}
+                                <span
+                                    v-if="link.external"
+                                    class="sr-only"
+                                >{{ t('common.opensInNewTab') }}</span>
+                            </span>
                         </NuxtLink>
                     </li>
                 </ul>

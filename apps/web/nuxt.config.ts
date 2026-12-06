@@ -257,8 +257,9 @@ export default defineNuxtConfig({
         // list. Generate copies the app shell to `{slug}.html`. Amplify's
         // catch-all serves that file. There is no `/clinic/*` rewrite.
     },
+    // No client source maps: nothing uploads them to Sentry, and a published map serves the full client source.
     sourcemap: {
-        client: true
+        client: false
     },
 
     /*
@@ -359,6 +360,7 @@ export default defineNuxtConfig({
         detectBrowserLanguage: {
             useCookie: true,
             cookieKey: 'i18n_redirected',
+            cookieSecure: true,
             redirectOn: 'root',
             fallbackLocale: 'en-US',
             alwaysRedirect: false
@@ -392,8 +394,10 @@ export default defineNuxtConfig({
     viewport: {
         breakpoints: { ...VIEWPORT_BREAKPOINTS },
 
+        // No cookie: the site is prerendered, so no server reads it, and the privacy policy names only
+        // the language and cookie-choice cookies. The breakpoint comes from media queries in the browser.
         cookie: {
-            name: 'viewport'
+            name: ''
         },
 
         defaultBreakpoints: {

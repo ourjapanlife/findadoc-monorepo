@@ -7,7 +7,7 @@ import {
 import { directoryLocaleCodesForPath, isPrerenderedDirectoryPath } from './directoryLocales'
 import { CLINIC_LANDING_MODE, clinicLandingMode, isClinicLandingPath } from './clinicLanding'
 import { isEntityRoute } from './pageTitles'
-import { PAGE_SOCIAL_IMAGES, SITE_ORIGIN, SITE_SITEMAP_URL, SITE_SOCIAL_IMAGE, SITE_SOCIAL_IMAGE_ALT } from './site'
+import { PAGE_SOCIAL_IMAGES, SITE_ORIGIN, SITE_SITEMAP_URL, SITE_SOCIAL_IMAGE, SITE_SOCIAL_IMAGE_ALT_KEY } from './site'
 
 /**
  * Paths crawlers must not index. `public/robots.txt` Disallow lines are kept in
@@ -47,7 +47,8 @@ export function canonicalUrl(path: string): string {
 
 export type SocialImage = {
     url: string
-    alt: string
+    /** i18n key of the alt text, translated with `{ site: SITE_TITLE }`. */
+    altKey: string
 }
 
 /**
@@ -57,7 +58,7 @@ export type SocialImage = {
 export function socialImageForPath(path: string): SocialImage {
     const page = unlocalizedPath(normalisePagePath(path))
     const pageImages: Partial<Record<string, SocialImage>> = PAGE_SOCIAL_IMAGES
-    return pageImages[page] ?? { url: SITE_SOCIAL_IMAGE, alt: SITE_SOCIAL_IMAGE_ALT }
+    return pageImages[page] ?? { url: SITE_SOCIAL_IMAGE, altKey: SITE_SOCIAL_IMAGE_ALT_KEY }
 }
 
 /** Open Graph wants `en_US`; vue-i18n ships `en-US`. */

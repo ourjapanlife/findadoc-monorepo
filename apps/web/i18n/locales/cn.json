@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan 是日本注册的非营利法人。我们在此公开法律要求的信息披露文件。",
     "search": "按医生使用的语言搜索日本各地的医生和诊所。可按专科、城市、保险和付款方式筛选。"
   },
+  "socialImage": {
+    "siteAlt": "{site}：在日本寻找会说您的语言的医生",
+    "aboutAlt": "{site}：在日本，用您的语言获得医疗服务",
+    "insuranceAlt": "{site}：在日本看医生怎么付费？阅读指南",
+    "submitAlt": "{site}：认识会说您的语言的医生吗？添加医生"
+  },
   "contactPage": {
     "heading": "联系我们",
     "intro": "Find a Doc, Japan 是已注册的非营利组织。需要找人而不是搜索框时，请写信给我们。",
@@ -78,7 +84,8 @@
     "skipToContent": "跳到主要内容",
     "loading": "加载中",
     "close": "关闭",
-    "cancel": "取消"
+    "cancel": "取消",
+    "opensInNewTab": "（在新标签页中打开）"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -366,7 +373,6 @@
   "login": {
     "checkingauth": "正在认证...",
     "redirectingtoauth0": "引导您至 Auth0 以完成认证",
-    "unauthorizedline1": "看起来您没有访问此页面的权限。将在10秒内重定向...",
     "unauthorizedline2": "如果您想成为审核员或有任何疑问，请联系我们。",
     "unauthorizedline3": "这里"
   },

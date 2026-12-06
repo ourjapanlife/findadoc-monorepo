@@ -7,13 +7,13 @@
             <div class="flex flex-col gap-1">
                 <h1
                     id="doctor-details-title"
-                    class="text-2xl/tight font-bold text-primary-text"
+                    class="text-2xl/tight font-bold wrap-anywhere text-primary-text"
                 >
                     {{ displayName }}
                 </h1>
                 <p
                     v-if="otherLanguageName"
-                    class="m-0 text-lg text-primary-text-muted"
+                    class="m-0 text-lg wrap-anywhere text-primary-text-muted"
                     data-testid="doctor-other-name"
                     :lang="otherName?.lang"
                 >
@@ -94,7 +94,7 @@
                 {{ t('doctorPage.additionalInfo') }}
             </h2>
             <p
-                class="m-0 whitespace-pre-line text-primary-text"
+                class="m-0 wrap-anywhere whitespace-pre-line text-primary-text"
                 lang="en"
             >
                 {{ additionalInfo }}

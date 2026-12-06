@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan is a registered non-profit in Japan. Our legally required disclosure documents are published here.",
     "search": "Search doctors and clinics across Japan by the languages they speak. Filter by specialty, city, insurance and payment."
   },
+  "socialImage": {
+    "siteAlt": "{site}: find doctors in Japan who speak your language",
+    "aboutAlt": "{site}: healthcare in Japan, in your language",
+    "insuranceAlt": "{site}: paying for a doctor in Japan? Read the guide",
+    "submitAlt": "{site}: know a doctor who speaks your language? Add a doctor"
+  },
   "contactPage": {
     "heading": "Contact",
     "intro": "Find a Doc, Japan is a registered non-profit. Write to us when you need a person, not the search box.",
@@ -119,7 +125,8 @@
     "siteName": "Find a Doc, Japan",
     "skipToContent": "Skip to main content",
     "close": "Close",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "opensInNewTab": "(opens in a new tab)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -464,7 +471,6 @@
   "login": {
     "checkingauth": "Checking Authentication...",
     "redirectingtoauth0": "Redirecting you to Auth0 for authentication",
-    "unauthorizedline1": "It looks like you don't have the necessary permissions to access this page. Redirecting in 10 seconds...",
     "unauthorizedline2": "If you want to become a moderator or have any questions, please contact us ",
     "unauthorizedline3": "here"
   },

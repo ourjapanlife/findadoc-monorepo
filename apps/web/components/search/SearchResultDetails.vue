@@ -8,19 +8,19 @@
                 <component
                     :is="heading"
                     id="search-details-title"
-                    class="text-2xl/tight font-bold text-primary-text"
+                    class="text-2xl/tight font-bold wrap-anywhere text-primary-text"
                 >
                     {{ facilityName }}
                 </component>
                 <p
                     v-if="otherLanguageName"
-                    class="m-0 text-lg text-primary-text-muted"
+                    class="m-0 text-lg wrap-anywhere text-primary-text-muted"
                     data-testid="clinic-other-name"
                     :lang="isJapanese ? 'en' : 'ja'"
                 >
                     {{ otherLanguageName }}
                 </p>
-                <p class="m-0 text-primary-text-muted">
+                <p class="m-0 wrap-anywhere text-primary-text-muted">
                     {{ addressLine1 }}
                     <template v-if="addressLine2">
                         <br>{{ addressLine2 }}
@@ -200,7 +200,7 @@
                 {{ t('facilityAdditionalInfo.title') }}
             </component>
             <p
-                class="m-0 text-sm whitespace-pre-line text-primary-text"
+                class="m-0 text-sm wrap-anywhere whitespace-pre-line text-primary-text"
                 :lang="note.lang"
             >
                 {{ note.text }}
@@ -288,7 +288,7 @@
                         <div class="flex items-start justify-between gap-3">
                             <NuxtLink
                                 :to="linkTo(professional.path)"
-                                class="text-lg/snug font-semibold text-primary hover:underline"
+                                class="min-w-0 text-lg/snug font-semibold wrap-anywhere text-primary hover:underline"
                                 @click="track('Doctor opened', { from: surface })"
                             >
                                 {{ professional.name }}
@@ -334,7 +334,7 @@
                     <p
                         v-if="professional.additionalInfo"
                         lang="en"
-                        class="m-0 text-sm whitespace-pre-line text-primary-text-muted"
+                        class="m-0 text-sm wrap-anywhere whitespace-pre-line text-primary-text-muted"
                     >
                         {{ professional.additionalInfo }}
                     </p>

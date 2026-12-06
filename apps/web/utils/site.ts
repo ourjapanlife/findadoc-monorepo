@@ -48,26 +48,29 @@ export const SITE_SOCIAL_IMAGE_WIDTH = 1200
 
 export const SITE_SOCIAL_IMAGE_HEIGHT = 630
 
+/** English alt for the default head in nuxt.config. Pages use the translated `socialImage.siteAlt`. */
 export const SITE_SOCIAL_IMAGE_ALT = `${SITE_TITLE}: find doctors in Japan who speak your language`
 
+export const SITE_SOCIAL_IMAGE_ALT_KEY = 'socialImage.siteAlt'
+
 /**
- * Pages with their own share card. Every other page uses `SITE_SOCIAL_IMAGE`. The
- * cards are English only; one image serves every locale of the page.
+ * Pages with their own share card. Every other page uses `SITE_SOCIAL_IMAGE`. One image
+ * serves every locale of the page; its alt text is an i18n key with a `{site}` token.
  */
 export const PAGE_SOCIAL_IMAGES = {
     '/about': {
         url: `${SITE_ORIGIN}/findadoc-social-about.jpg`,
-        alt: `${SITE_TITLE}: healthcare in Japan, in your language`
+        altKey: 'socialImage.aboutAlt'
     },
     '/insurance': {
         url: `${SITE_ORIGIN}/findadoc-social-insurance.jpg`,
-        alt: `${SITE_TITLE}: paying for a doctor in Japan? Read the guide`
+        altKey: 'socialImage.insuranceAlt'
     },
     '/submit': {
         url: `${SITE_ORIGIN}/findadoc-social-submit.jpg`,
-        alt: `${SITE_TITLE}: know a doctor who speaks your language? Add a doctor`
+        altKey: 'socialImage.submitAlt'
     }
-} as const satisfies Record<string, { url: string, alt: string }>
+} as const satisfies Record<string, { url: string, altKey: string }>
 
 export const SITE_SITEMAP_URL = `${SITE_ORIGIN}/sitemap.xml`
 

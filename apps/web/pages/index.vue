@@ -121,7 +121,8 @@
                             <NuxtLink
                                 :to="linkTo(link.path)"
                                 :data-testid="`home-popular-${link.path.slice(1).replace('/', '-')}`"
-                                class="chip h-9 px-3 text-sm transition-colors hover:border-primary hover:bg-primary/5"
+                                class="chip h-auto min-h-9 max-w-full px-3 py-1 text-sm whitespace-normal transition-colors
+                                       hover:border-primary hover:bg-primary/5"
                                 @click="track('Browse clicked', { kind: 'popular' })"
                             >
                                 {{ popularLabel(link) }}
@@ -220,7 +221,7 @@
                 <h2 class="text-2xl font-bold text-primary-text-inverted landscape:text-3xl">
                     {{ t('home.contributeHeading') }}
                 </h2>
-                <p class="text-lg text-primary-text-inverted/90">
+                <p class="text-lg text-primary-text-inverted">
                     {{ t('home.contributeBody') }}
                 </p>
                 <NuxtLink

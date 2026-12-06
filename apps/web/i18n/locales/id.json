@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan adalah organisasi nirlaba terdaftar di Jepang. Dokumen wajib kami diterbitkan di sini.",
     "search": "Cari dokter dan klinik di seluruh Jepang berdasarkan bahasa yang mereka gunakan. Saring menurut spesialisasi, kota, asuransi, dan pembayaran."
   },
+  "socialImage": {
+    "siteAlt": "{site}: temukan dokter di Jepang yang berbicara dalam bahasa Anda",
+    "aboutAlt": "{site}: layanan kesehatan di Jepang dalam bahasa Anda",
+    "insuranceAlt": "{site}: membayar dokter di Jepang? Baca panduannya",
+    "submitAlt": "{site}: kenal dokter yang berbicara dalam bahasa Anda? Tambahkan dokter"
+  },
   "contactPage": {
     "heading": "Kontak",
     "intro": "Find a Doc, Japan adalah organisasi nirlaba terdaftar. Hubungi kami jika Anda perlu berbicara dengan orang, bukan dengan kotak pencarian.",
@@ -119,7 +125,8 @@
     "siteName": "Find a Doc, Japan",
     "skipToContent": "Langsung ke konten utama",
     "close": "Tutup",
-    "cancel": "Batal"
+    "cancel": "Batal",
+    "opensInNewTab": "(terbuka di tab baru)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -464,7 +471,6 @@
   "login": {
     "checkingauth": "Memeriksa Autentikasi...",
     "redirectingtoauth0": "Mengalihkan Anda ke Auth0 untuk autentikasi",
-    "unauthorizedline1": "Sepertinya Anda tidak memiliki izin yang diperlukan untuk mengakses halaman ini. Mengalihkan dalam 10 detik...",
     "unauthorizedline2": "Jika Anda ingin menjadi moderator atau memiliki pertanyaan, silakan hubungi kami ",
     "unauthorizedline3": "di sini"
   },

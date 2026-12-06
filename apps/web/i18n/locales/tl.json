@@ -16,6 +16,12 @@
     "npo": "Ang Find a Doc, Japan ay rehistradong non-profit sa Japan. Narito ang mga dokumentong hinihingi ng batas.",
     "search": "Maghanap ng mga doktor at klinika sa buong Japan ayon sa mga wikang sinasalita nila. I-filter ayon sa espesyalidad, lungsod, insurance at bayad."
   },
+  "socialImage": {
+    "siteAlt": "{site}: maghanap ng doktor sa Japan na nagsasalita ng iyong wika",
+    "aboutAlt": "{site}: pangangalagang pangkalusugan sa Japan, sa iyong wika",
+    "insuranceAlt": "{site}: paano magbayad sa doktor sa Japan? Basahin ang gabay",
+    "submitAlt": "{site}: may kilala kang doktor na nagsasalita ng iyong wika? Magdagdag ng doktor"
+  },
   "contactPage": {
     "heading": "Makipag-ugnayan",
     "intro": "Ang Find a Doc, Japan ay isang rehistradong non-profit. Sumulat sa amin kapag kailangan mo ng tao, hindi lang ng search box.",
@@ -78,7 +84,8 @@
     "skipToContent": "Lumaktaw sa pangunahing nilalaman",
     "loading": "Naglo-load",
     "close": "Isara",
-    "cancel": "Kanselahin"
+    "cancel": "Kanselahin",
+    "opensInNewTab": "(magbubukas sa bagong tab)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -366,7 +373,6 @@
   "login": {
     "checkingauth": "Sinusuri ang Authentication...",
     "redirectingtoauth0": "Iri-redirect ka sa Auth0 para sa authentication",
-    "unauthorizedline1": "Walang sapat na permiso upang ma-access ang pahinang ito. Iri-redirect ka sa loob ng 10 segundo...",
     "unauthorizedline2": "Kung nais mong maging isang tagapamagitan o may mga katanungan, mangyaring makipag-ugnayan sa amin.",
     "unauthorizedline3": "dito"
   },

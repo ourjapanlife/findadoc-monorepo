@@ -1,7 +1,7 @@
 <template>
     <header
         data-testid="top-nav"
-        class="sticky top-0 z-30 w-full border-b border-accent-bg bg-primary-bg/90 backdrop-blur-md"
+        class="sticky top-0 z-30 w-full border-b border-accent-bg bg-primary-bg/90 backdrop-blur-md print:hidden"
     >
         <div class="px-6 landscape:px-12">
             <div class="page-container flex h-16 items-center justify-between gap-4">
@@ -51,7 +51,7 @@
 
                     <!-- Signed-in menu -->
                     <div
-                        v-if="authStore.isLoggedIn"
+                        v-if="hasMounted && authStore.isLoggedIn"
                         v-close-on-outside-click="{
                             onOutside: closeProfileMenu,
                             when: () => profileMenuIsOpen,
@@ -139,7 +139,7 @@
                     </div>
 
                     <NuxtLink
-                        v-else-if="!authStore.isLoadingAuth"
+                        v-else-if="hasMounted && !authStore.isLoadingAuth"
                         :to="loginRoute"
                         data-testid="topnav-login"
                         :class="navLinkClass('/login')"
@@ -162,6 +162,7 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useAppToast } from '~/composables/useAppToast'
+import { useHasMounted } from '~/composables/useHasMounted'
 import HamburgerMenu from './HamburgerMenu.vue'
 import ClinicRequestCountBadge from '~/components/booking/ClinicRequestCountBadge.vue'
 import SVGSiteLogo from '~/assets/icons/site-logo.svg'
@@ -187,6 +188,8 @@ const route = useRoute()
 const { linkTo } = useLocaleLink()
 
 const authStore = useAuthStore()
+// Auth state exists only in the browser; the prerendered HTML has neither the menu nor Login.
+const hasMounted = useHasMounted()
 const moderationScreenStore = useModerationScreenStore()
 const moderationSubmissionUnsavedStore = useModerationSubmissionUnsavedStore()
 const modalStore = useModalStore()

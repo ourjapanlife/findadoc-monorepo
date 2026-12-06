@@ -1,8 +1,89 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
-import { describe, expect, it } from 'vitest'
+import { flushPromises } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
 import LocaleSelector from '~/components/common/LocaleSelector.vue'
+import { useLocaleStore } from '~/stores/localeStore'
+import { isSelectBrowseKey } from '~/utils/selectKeyboard'
+
+function key(value: string, modifiers: { altKey?: boolean, ctrlKey?: boolean, metaKey?: boolean } = {}) {
+    return { key: value, altKey: false, ctrlKey: false, metaKey: false, ...modifiers }
+}
+
+describe('isSelectBrowseKey', () => {
+    it('counts arrows, Home, End, Page keys, and type-ahead letters', () => {
+        for (const value of ['ArrowDown', 'ArrowUp', 'Home', 'End', 'PageDown', 'j']) {
+            expect(isSelectBrowseKey(key(value))).toBe(true)
+        }
+    })
+
+    it('does not count Enter, Space, Tab, Alt+Arrow, or shortcuts', () => {
+        expect(isSelectBrowseKey(key('Enter'))).toBe(false)
+        expect(isSelectBrowseKey(key(' '))).toBe(false)
+        expect(isSelectBrowseKey(key('Tab'))).toBe(false)
+        expect(isSelectBrowseKey(key('ArrowDown', { altKey: true }))).toBe(false)
+        expect(isSelectBrowseKey(key('c', { ctrlKey: true }))).toBe(false)
+    })
+})
 
 describe('LocaleSelector', () => {
+    // The selector records a chosen language in the store before it navigates.
+    function chosenLocale(): string {
+        return useLocaleStore().activeLocale.code
+    }
+
+    afterEach(() => {
+        document.body.innerHTML = ''
+    })
+
+    it('does not switch the language when an arrow key changes the option', async () => {
+        const wrapper = await mountSuspended(LocaleSelector)
+        const select = wrapper.get('select')
+
+        await select.trigger('keydown', { key: 'ArrowDown' })
+        select.element.value = 'ja_JP'
+        await select.trigger('change')
+        await flushPromises()
+
+        expect(chosenLocale()).toBe('en_US')
+    })
+
+    it('puts the current language back when focus leaves without Enter', async () => {
+        const wrapper = await mountSuspended(LocaleSelector)
+        const select = wrapper.get('select')
+
+        await select.trigger('keydown', { key: 'ArrowDown' })
+        select.element.value = 'ja_JP'
+        await select.trigger('change')
+        await select.trigger('blur')
+
+        expect(select.element.value).toBe('en_US')
+        expect(chosenLocale()).toBe('en_US')
+    })
+
+    it('switches the language on Enter after an arrow key', async () => {
+        const wrapper = await mountSuspended(LocaleSelector)
+        const select = wrapper.get('select')
+
+        await select.trigger('keydown', { key: 'ArrowDown' })
+        select.element.value = 'ja_JP'
+        await select.trigger('change')
+        await select.trigger('keydown', { key: 'Enter' })
+        await flushPromises()
+
+        expect(chosenLocale()).toBe('ja_JP')
+    })
+
+    it('switches the language at once when an option is picked from the list', async () => {
+        const wrapper = await mountSuspended(LocaleSelector)
+        const select = wrapper.get('select')
+
+        select.element.value = 'ja_JP'
+        await select.trigger('change')
+        await flushPromises()
+
+        expect(chosenLocale()).toBe('ja_JP')
+    })
+
     it('marks each language name with its own language, so a screen reader reads it right', async () => {
         const wrapper = await mountSuspended(LocaleSelector)
 

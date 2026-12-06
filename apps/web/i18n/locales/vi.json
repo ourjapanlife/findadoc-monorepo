@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan là tổ chức phi lợi nhuận đã đăng ký tại Nhật Bản. Các tài liệu công khai theo luật được đăng tại đây.",
     "search": "Tìm bác sĩ và phòng khám trên khắp Nhật Bản theo ngôn ngữ họ nói. Lọc theo chuyên khoa, thành phố, bảo hiểm và cách thanh toán."
   },
+  "socialImage": {
+    "siteAlt": "{site}: tìm bác sĩ ở Nhật Bản nói ngôn ngữ của bạn",
+    "aboutAlt": "{site}: chăm sóc sức khỏe tại Nhật Bản bằng ngôn ngữ của bạn",
+    "insuranceAlt": "{site}: trả tiền khám bệnh ở Nhật Bản thế nào? Đọc hướng dẫn",
+    "submitAlt": "{site}: bạn biết bác sĩ nói ngôn ngữ của bạn? Thêm bác sĩ"
+  },
   "contactPage": {
     "heading": "Liên hệ",
     "intro": "Find a Doc, Japan là tổ chức phi lợi nhuận đã đăng ký. Hãy viết cho chúng tôi khi bạn cần một người, không chỉ ô tìm kiếm.",
@@ -78,7 +84,8 @@
     "skipToContent": "Chuyển đến nội dung chính",
     "loading": "Đang tải",
     "close": "Đóng",
-    "cancel": "Hủy"
+    "cancel": "Hủy",
+    "opensInNewTab": "(mở trong thẻ mới)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -366,7 +373,6 @@
   "login": {
     "checkingauth": "Đang kiểm tra xác thực...",
     "redirectingtoauth0": "Đang chuyển hướng bạn đến Auth0 để xác thực.",
-    "unauthorizedline1": "Có vẻ như bạn không có quyền truy cập trang này. Đang chuyển hướng trong 10 giây...",
     "unauthorizedline2": "Nếu bạn muốn trở thành quản trị viên hoặc có bất kỳ câu hỏi nào, vui lòng liên hệ với chúng tôi.",
     "unauthorizedline3": "Ở đây"
   },

@@ -3,6 +3,8 @@
     <ClientOnly>
         <RouteLoading />
     </ClientOnly>
+    <!-- Reads the new page title out after a client navigation; plugins/route-focus moves focus to <main>. -->
+    <NuxtRouteAnnouncer />
     <NuxtLayout
         v-if="hostedClinicSlug !== undefined"
         name="clinic-landing"
@@ -60,7 +62,7 @@ import {
     socialImageForPath
 } from '~/utils/seo'
 import { jsonLdScript, organizationJsonLd } from '~/utils/structuredData'
-import { formatPageTitle, SITE_SOCIAL_IMAGE_HEIGHT, SITE_SOCIAL_IMAGE_WIDTH } from '~/utils/site'
+import { formatPageTitle, SITE_SOCIAL_IMAGE_HEIGHT, SITE_SOCIAL_IMAGE_WIDTH, SITE_TITLE } from '~/utils/site'
 import { useHead, useRoute } from '#imports'
 
 initializeGqlClient()
@@ -149,15 +151,16 @@ useHead(() => {
     // lay out the preview before they fetch the image.
     if (!clinicPage) {
         const image = socialImageForPath(route.path)
+        const imageAlt = t(image.altKey, { site: SITE_TITLE })
         meta.push(
             { property: 'og:image', content: image.url, key: 'og:image' },
             { property: 'og:image:secure_url', content: image.url, key: 'og:image:secure_url' },
-            { property: 'og:image:alt', content: image.alt, key: 'og:image:alt' },
+            { property: 'og:image:alt', content: imageAlt, key: 'og:image:alt' },
             { property: 'og:image:type', content: 'image/jpeg', key: 'og:image:type' },
             { property: 'og:image:width', content: String(SITE_SOCIAL_IMAGE_WIDTH), key: 'og:image:width' },
             { property: 'og:image:height', content: String(SITE_SOCIAL_IMAGE_HEIGHT), key: 'og:image:height' },
             { name: 'twitter:image', content: image.url, key: 'twitter:image' },
-            { name: 'twitter:image:alt', content: image.alt, key: 'twitter:image:alt' }
+            { name: 'twitter:image:alt', content: imageAlt, key: 'twitter:image:alt' }
         )
     }
 

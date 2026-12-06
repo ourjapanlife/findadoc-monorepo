@@ -4,6 +4,7 @@ import {
     directoryLocaleCodesForPath,
     isPrerenderedDirectoryPath,
     linkPathInLocale,
+    switchableLocaleCodes,
     withDirectoryLocaleVariants
 } from '@/utils/directoryLocales'
 import { DIRECTORY_PRERENDER_LOCALE_CODES, HUB_PRERENDER_LOCALE_CODES, LOCALE_CODES } from '@/utils/localePath'
@@ -76,5 +77,29 @@ describe('linkPathInLocale', () => {
         expect(linkPathInLocale('/tokyo', 'en-US')).to.equal('/tokyo')
         expect(linkPathInLocale('https://docs.findadoc.jp', 'ja-JP')).to.equal('https://docs.findadoc.jp')
         expect(linkPathInLocale('/search?type=doctor', 'vi-VN')).to.equal('/vi-VN/search?type=doctor')
+    })
+})
+
+describe('switchableLocaleCodes', () => {
+    const ALL = ['en-US', 'ja-JP', 'zh-CN', 'vi-VN', 'ko-KR', 'de-DE']
+
+    it('offers only English and Japanese on a clinic or doctor page', () => {
+        expect(switchableLocaleCodes(ALL, '/clinic/tokyo/minato/example--abc', 'en-US')).to.deep.equal(['en-US', 'ja-JP'])
+        expect(switchableLocaleCodes(ALL, '/ja-JP/doctor/example--abc', 'ja-JP')).to.deep.equal(['en-US', 'ja-JP'])
+    })
+
+    it('offers the hub locales on a hub or facet page', () => {
+        expect(switchableLocaleCodes(ALL, '/tokyo/dentistry', 'en-US'))
+            .to.deep.equal(['en-US', 'ja-JP', 'zh-CN', 'vi-VN', 'ko-KR'])
+    })
+
+    it('keeps the current locale even where the page is not generated in it', () => {
+        expect(switchableLocaleCodes(ALL, '/de-DE/tokyo', 'de-DE'))
+            .to.deep.equal(['en-US', 'ja-JP', 'zh-CN', 'vi-VN', 'ko-KR', 'de-DE'])
+    })
+
+    it('offers every locale on a page that is not a directory page', () => {
+        expect(switchableLocaleCodes(ALL, '/about', 'en-US')).to.deep.equal(ALL)
+        expect(switchableLocaleCodes(ALL, '/search', 'en-US')).to.deep.equal(ALL)
     })
 })

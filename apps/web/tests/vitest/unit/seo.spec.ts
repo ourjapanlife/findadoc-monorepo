@@ -21,11 +21,16 @@ import {
     SITE_ORIGIN,
     SITE_SITEMAP_URL,
     SITE_SOCIAL_IMAGE,
+    SITE_SOCIAL_IMAGE_ALT,
     SITE_SOCIAL_IMAGE_HEIGHT,
     SITE_SOCIAL_IMAGE_WIDTH
 } from '@/utils/site'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
+
+function localeFile(code: string): string {
+    return join(rootDir, 'i18n/locales', `${code}.json`)
+}
 
 function readPublic(filename: string): string {
     return readFileSync(join(rootDir, 'public', filename), 'utf8')
@@ -190,6 +195,21 @@ describe('social preview assets', () => {
         expect(socialImageForPath('/ko-KR/insurance').url).to.equal(`${SITE_ORIGIN}/findadoc-social-insurance.jpg`)
         expect(socialImageForPath('/').url).to.equal(SITE_SOCIAL_IMAGE)
         expect(socialImageForPath('/search?lang=en').url).to.equal(SITE_SOCIAL_IMAGE)
+    })
+
+    it('names the card alt text with an i18n key, so each locale reads it in its own language', () => {
+        type Messages = { socialImage: Record<string, string> }
+        const read = (code: string) => JSON.parse(readFileSync(localeFile(code), 'utf8')) as Messages
+        const enMessages = read('en')
+        const jaMessages = read('ja')
+        const alt = (messages: Messages, key: string) =>
+            messages.socialImage[key.replace('socialImage.', '')]
+        expect(socialImageForPath('/ja-JP/insurance').altKey).to.equal('socialImage.insuranceAlt')
+        expect(alt(enMessages, socialImageForPath('/').altKey)?.replace('{site}', 'Find a Doc, Japan'))
+            .to.equal(SITE_SOCIAL_IMAGE_ALT)
+        for (const image of [socialImageForPath('/'), ...Object.values(PAGE_SOCIAL_IMAGES)]) {
+            expect(alt(jaMessages, image.altKey)).to.be.a('string').and.not.equal(alt(enMessages, image.altKey))
+        }
     })
 
     it('keeps the shell description short enough for a social preview', () => {

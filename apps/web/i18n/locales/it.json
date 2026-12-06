@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan è un ente non profit registrato in Giappone. Qui pubblichiamo i documenti richiesti dalla legge.",
     "search": "Cerca medici e cliniche in tutto il Giappone in base alle lingue parlate. Filtra per specialità, città, assicurazione e pagamento."
   },
+  "socialImage": {
+    "siteAlt": "{site}: trova medici in Giappone che parlano la tua lingua",
+    "aboutAlt": "{site}: assistenza sanitaria in Giappone, nella tua lingua",
+    "insuranceAlt": "{site}: come pagare il medico in Giappone? Leggi la guida",
+    "submitAlt": "{site}: conosci un medico che parla la tua lingua? Aggiungi un medico"
+  },
   "contactPage": {
     "heading": "Contatti",
     "intro": "Find a Doc, Japan è un'organizzazione non profit registrata. Scriveteci quando vi serve una persona, non solo la ricerca.",
@@ -78,7 +84,8 @@
     "skipToContent": "Vai al contenuto principale",
     "loading": "Caricamento",
     "close": "Chiudi",
-    "cancel": "Annulla"
+    "cancel": "Annulla",
+    "opensInNewTab": "(si apre in una nuova scheda)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -413,7 +420,6 @@
   "login": {
     "checkingauth": "Verifica autenticazione...",
     "redirectingtoauth0": "Ti stiamo reindirizzando ad Auth0 per l'autenticazione",
-    "unauthorizedline1": "Sembra che non hai i permessi necessari per accedere a questa pagina. Verrai reindirizzato tra 10 secondi...",
     "unauthorizedline2": "Se desideri diventare un moderatore o hai domande, contattaci",
     "unauthorizedline3": "qui"
   },

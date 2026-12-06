@@ -2,7 +2,7 @@
     <footer
         role="contentinfo"
         data-testid="footer"
-        class="w-full border-t border-accent-bg bg-secondary-bg text-primary-text"
+        class="w-full border-t border-accent-bg bg-secondary-bg text-primary-text print:hidden"
     >
         <div class="px-6 py-12 landscape:px-12">
             <div
@@ -72,7 +72,9 @@
                                 rel="noopener noreferrer"
                                 :class="footerLink"
                                 data-testid="contribute-link"
-                            >{{ t('footer.contribute') }}</NuxtLink>
+                            >
+                                {{ t('footer.contribute') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span>
+                            </NuxtLink>
                         </li>
                         <li>
                             <NuxtLink
@@ -87,7 +89,7 @@
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 :class="footerLink"
-                            >GitHub</NuxtLink>
+                            >GitHub<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></NuxtLink>
                         </li>
                         <li>
                             <NuxtLink
@@ -95,7 +97,7 @@
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 :class="footerLink"
-                            >LinkedIn</NuxtLink>
+                            >LinkedIn<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></NuxtLink>
                         </li>
                     </ul>
                 </nav>
