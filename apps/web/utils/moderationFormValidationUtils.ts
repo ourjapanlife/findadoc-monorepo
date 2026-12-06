@@ -14,7 +14,6 @@ import {
     validateWebsite
 } from '~/utils/formValidations'
 import { checkPrefectureNameMatch } from '~/utils/facilitiesUtils'
-import { triggerFormValidationErrorMessages } from '~/utils/triggerFormValidationErrorMessages'
 import { isValidJapaneseInsuranceSource, type JapaneseInsuranceChoice } from '~/utils/japaneseInsurance'
 
 type FacilityValidationFields = {
@@ -168,8 +167,6 @@ function getFacilityValidationResults(fields: NormalizedFacilityValidationFields
 }
 
 export function validateModerationFacilityFields(fields: FacilityValidationFields): boolean {
-    triggerFormValidationErrorMessages('mod-input-field')
-
     const normalizedFields = normalizeFacilityValidationFields(fields)
     const validationResults = getFacilityValidationResults(normalizedFields)
     const insuranceSourceValid = isValidJapaneseInsuranceSource(fields.japaneseInsuranceSource)

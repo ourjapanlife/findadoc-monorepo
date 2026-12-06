@@ -859,10 +859,18 @@
     "edit": "Ubah",
     "preview": "Pratinjau",
     "previewHint": "Pratinjau. Beralih ke mode edit sebelum mengubah apa pun.",
-    "editHint": "Sedang mengedit. Kembali ke pratinjau jika Anda hanya perlu membaca."
+    "editHint": "Sedang mengedit. Kembali ke pratinjau jika Anda hanya perlu membaca.",
+    "modeLabel": "Mode formulir",
+    "switchToEdit": "Beralih ke Edit untuk mengubah",
+    "requiredLegend": "Semua kolom wajib diisi kecuali yang ditandai opsional.",
+    "errorSummaryHeading": "Perbaiki kolom berikut sebelum menyimpan:"
   },
   "modInputField": {
-    "optional": "Opsional"
+    "optional": "Opsional",
+    "required": "Kolom ini wajib diisi.",
+    "invalid": "Periksa nilai ini.",
+    "chooseOne": "Pilih salah satu.",
+    "chooseAtLeastOne": "Pilih setidaknya satu."
   },
   "modListContainerItem": {
     "newSubmission": "Baru",

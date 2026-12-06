@@ -14,9 +14,12 @@
                     :class="tone === 'healthcare' ? 'bg-accent' : 'bg-primary'"
                     aria-hidden="true"
                 />
-                <span class="text-base font-semibold tracking-tight text-primary-text">
+                <component
+                    :is="`h${headingLevel ?? 3}`"
+                    class="m-0 text-base font-semibold tracking-tight text-primary-text"
+                >
                     {{ title }}
-                </span>
+                </component>
             </span>
             <svg
                 class="size-4 shrink-0 text-primary-text-muted transition-transform group-open:rotate-180"
@@ -40,8 +43,10 @@
 </template>
 
 <script setup lang="ts">
+/** A collapsible form section. Its title is a real heading, h3 unless the page needs another level. */
 defineProps<{
     title: string
+    headingLevel?: 2 | 3 | 4
     id?: string
     tone?: 'facility' | 'healthcare'
 }>()

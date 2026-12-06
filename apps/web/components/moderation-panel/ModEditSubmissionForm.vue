@@ -26,15 +26,10 @@
             :facility-id="approvedSubmission.facilityId"
             :healthcare-professional-id="approvedSubmission.healthcareProfessionalId"
         />
-        <div
+        <ModFormModeToggle
             v-else
-            class="mb-4 flex flex-wrap items-center justify-between gap-3"
-        >
-            <p class="text-sm text-primary-text-muted">
-                {{ isEditing ? t('modForm.editHint') : t('modForm.previewHint') }}
-            </p>
-            <ModFormModeToggle />
-        </div>
+            class="mb-4"
+        />
         <div class="grid items-start gap-6 landscape:grid-cols-2">
             <section class="mod-sheet">
                 <div
@@ -166,6 +161,7 @@ import { hasBothProfessionalNames, namesFromSubmittedName } from '~/utils/profes
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
 import { leaveIfAlreadyApproved, onlyAlreadyApproved, statusFlagsForUpdate } from '~/utils/moderationSubmissionStatus'
 import { provideModerationFormEditing } from '~/composables/useModerationFormMode'
+import { useModerationFormValidation } from '~/composables/useModerationFormValidation'
 import {
     hasRequiredHealthcareProfessionalSelections,
     validateModerationFacilityFields
@@ -187,6 +183,7 @@ const { healthcareProfessionalSectionFields } = storeToRefs(healthcareProfession
 
 const currentSubmissionNotes = ref('')
 const editing = provideModerationFormEditing(false)
+const moderationForm = useModerationFormValidation()
 const isEditing = computed(() => editing.value)
 
 // An approved submission is read-only (the API refuses changes), so it stays in preview.
@@ -652,6 +649,12 @@ async function saveSubmissionDraft(
     return true
 }
 
+// A blocked approval closes its dialog, then marks the fields to fix and focuses the first one.
+async function showFieldErrors() {
+    await resetModalRefs()
+    await moderationForm.showErrors()
+}
+
 async function confirmAndApproveSubmission(e?: Event) {
     // stop the form submitting before we validate
     e?.preventDefault()
@@ -675,7 +678,7 @@ async function confirmAndApproveSubmission(e?: Event) {
             toast,
             t,
             formErrorKey.facilityFieldsIncomplete,
-            resetModalRefs
+            showFieldErrors
         )) {
             return
         }
@@ -688,7 +691,7 @@ async function confirmAndApproveSubmission(e?: Event) {
             toast,
             t,
             formErrorKey.healthcareProfessionalFieldsIncomplete,
-            resetModalRefs
+            showFieldErrors
         )) {
             return
         }
@@ -698,7 +701,7 @@ async function confirmAndApproveSubmission(e?: Event) {
             toast,
             t,
             formErrorKey.professionalNamesRequired,
-            resetModalRefs
+            showFieldErrors
         )) {
             return
         }

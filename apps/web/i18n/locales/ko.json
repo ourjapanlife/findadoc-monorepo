@@ -856,7 +856,11 @@
     "closeEditName": "이 이름 편집 종료"
   },
   "modInputField": {
-    "optional": "선택"
+    "optional": "선택",
+    "required": "필수 항목입니다.",
+    "invalid": "이 값을 확인하세요.",
+    "chooseOne": "하나를 선택하세요.",
+    "chooseAtLeastOne": "하나 이상 선택하세요."
   },
   "modListContainerItem": {
     "newSubmission": "신규",
@@ -1158,7 +1162,11 @@
     "edit": "편집",
     "preview": "미리보기",
     "previewHint": "미리보기입니다. 바꾸기 전에 편집으로 전환하세요.",
-    "editHint": "편집 중입니다. 읽기만 할 때는 미리보기로 돌아가세요."
+    "editHint": "편집 중입니다. 읽기만 할 때는 미리보기로 돌아가세요.",
+    "modeLabel": "양식 모드",
+    "switchToEdit": "바꾸려면 편집으로 전환하세요",
+    "requiredLegend": "\"선택\"으로 표시된 항목을 제외한 모든 항목은 필수입니다.",
+    "errorSummaryHeading": "저장하기 전에 다음 항목을 고치세요:"
   },
   "toast": {
     "successTitle": "완료",

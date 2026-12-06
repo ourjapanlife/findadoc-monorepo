@@ -806,7 +806,11 @@
     "kyushu": "九州・冲绳"
   },
   "modInputField": {
-    "optional": "可选"
+    "optional": "可选",
+    "required": "此字段为必填项。",
+    "invalid": "请检查此值。",
+    "chooseOne": "请选择一项。",
+    "chooseAtLeastOne": "请至少选择一项。"
   },
   "pagination": {
     "of": "/",
@@ -1158,7 +1162,11 @@
     "edit": "编辑",
     "preview": "预览",
     "previewHint": "当前为预览。修改前请切换到编辑。",
-    "editHint": "当前为编辑。只需查看时请切换回预览。"
+    "editHint": "当前为编辑。只需查看时请切换回预览。",
+    "modeLabel": "表单模式",
+    "switchToEdit": "切换到编辑后才能修改",
+    "requiredLegend": "除标注“可选”的字段外，其余均为必填。",
+    "errorSummaryHeading": "保存前请修正以下字段："
   },
   "toast": {
     "successTitle": "完成",

@@ -2,17 +2,17 @@
     <div class="mod-picker">
         <label
             class="field-label"
-            for="primary-license"
+            :for="licenseField.id"
         >
             {{ t('modHealthcareProfessionalSection.selectPrimaryLicense') }}
         </label>
         <select
-            id="primary-license"
+            :id="licenseField.id"
             data-testid="mod-healthcare-professional-primary-license"
             class="field mod-edit-only"
             :disabled="!isEditing"
             required
-            aria-required="true"
+            v-bind="licenseField.controlAttributes.value"
             :value="primaryLicense"
             @change="onPrimaryChange"
         >
@@ -27,6 +27,10 @@
                 {{ license }}
             </option>
         </select>
+        <ModFieldError
+            :id="licenseField.errorId"
+            :message="licenseField.visibleError.value"
+        />
         <ModTokenList
             :labels="primaryLicenseLabels"
             data-testid="mod-primary-license-tokens"
@@ -82,6 +86,8 @@ import {
 } from '~/utils/professionalLicense'
 import { useI18n } from '#imports'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
+import { useModerationFormField } from '~/composables/useModerationFormValidation'
+import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
 
 /*
  * Every professional has exactly one primary clinical license. Picking one keeps only that
@@ -100,6 +106,13 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()
+// A professional needs a clinical license, which is what puts the first degree in the list.
+const licenseField = useModerationFormField({
+    id: 'primary-license',
+    label: () => t('modHealthcareProfessionalSection.selectPrimaryLicense'),
+    required: true,
+    error: () => (props.degrees?.length ?? 0) > 0 ? undefined : t('modInputField.chooseOne')
+})
 
 const primaryLicense = ref<Degree | ''>('')
 const primaryPicked = ref(false)

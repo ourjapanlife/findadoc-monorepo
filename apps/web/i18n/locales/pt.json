@@ -806,7 +806,11 @@
     "kyushu": "Kyushu e Okinawa"
   },
   "modInputField": {
-    "optional": "Opcional"
+    "optional": "Opcional",
+    "required": "Este campo é obrigatório.",
+    "invalid": "Verifique este valor.",
+    "chooseOne": "Escolha uma opção.",
+    "chooseAtLeastOne": "Escolha pelo menos uma opção."
   },
   "pagination": {
     "of": "de",
@@ -1158,7 +1162,11 @@
     "edit": "Editar",
     "preview": "Pré-visualização",
     "previewHint": "Pré-visualização. Mude para editar antes de alterar algo.",
-    "editHint": "A editar. Volte à pré-visualização se só precisar de ler."
+    "editHint": "A editar. Volte à pré-visualização se só precisar de ler.",
+    "modeLabel": "Modo do formulário",
+    "switchToEdit": "Mude para Editar para alterar",
+    "requiredLegend": "Todos os campos são obrigatórios, exceto os marcados como opcionais.",
+    "errorSummaryHeading": "Corrija estes campos antes de salvar:"
   },
   "toast": {
     "successTitle": "Concluído",

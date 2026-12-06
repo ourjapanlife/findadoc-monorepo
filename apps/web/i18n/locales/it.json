@@ -806,7 +806,11 @@
     "closeEditName": "Interrompi la modifica di questo nome"
   },
   "modInputField": {
-    "optional": "Facoltativo"
+    "optional": "Facoltativo",
+    "required": "Questo campo è obbligatorio.",
+    "invalid": "Controlla questo valore.",
+    "chooseOne": "Scegli un’opzione.",
+    "chooseAtLeastOne": "Scegli almeno un’opzione."
   },
   "pagination": {
     "of": "di",
@@ -1158,7 +1162,11 @@
     "edit": "Modifica",
     "preview": "Anteprima",
     "previewHint": "Anteprima. Passa alla modifica prima di cambiare qualcosa.",
-    "editHint": "Modifica in corso. Torna all’anteprima se devi solo leggere."
+    "editHint": "Modifica in corso. Torna all’anteprima se devi solo leggere.",
+    "modeLabel": "Modalità del modulo",
+    "switchToEdit": "Passa a Modifica per cambiare",
+    "requiredLegend": "Tutti i campi sono obbligatori, salvo quelli indicati come facoltativi.",
+    "errorSummaryHeading": "Correggi questi campi prima di salvare:"
   },
   "toast": {
     "successTitle": "Fatto",

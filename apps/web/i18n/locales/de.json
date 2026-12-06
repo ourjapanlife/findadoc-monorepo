@@ -593,7 +593,7 @@
     "onlineHint": "Optional. Nur ankreuzen, wenn die Einrichtung keine Straßenadresse hat. Dann sind Adresse, Ort und Karte nicht erforderlich.",
     "contactInformation": "Kontakt",
     "facilityHeading": "Angaben zur Einrichtung",
-    "googleMapsInformation": "Google Maps information",
+    "googleMapsInformation": "Google-Maps-Informationen",
     "placeMatchHeading": "Google-Ort",
     "placeMatchFind": "Passende Orte suchen",
     "placeMatchSave": "Diese Place-ID speichern",
@@ -806,7 +806,11 @@
     "closeEditName": "Bearbeitung dieses Namens beenden"
   },
   "modInputField": {
-    "optional": "Freiwillig"
+    "optional": "Freiwillig",
+    "required": "Dieses Feld ist erforderlich.",
+    "invalid": "Bitte prüfen Sie diesen Wert.",
+    "chooseOne": "Bitte wählen Sie eine Option.",
+    "chooseAtLeastOne": "Bitte wählen Sie mindestens eine Option."
   },
   "pagination": {
     "of": "von",
@@ -1158,7 +1162,11 @@
     "edit": "Bearbeiten",
     "preview": "Vorschau",
     "previewHint": "Vorschau. Wechseln Sie zum Bearbeiten, bevor Sie etwas ändern.",
-    "editHint": "Bearbeitung. Wechseln Sie zurück zur Vorschau, wenn Sie nur lesen."
+    "editHint": "Bearbeitung. Wechseln Sie zurück zur Vorschau, wenn Sie nur lesen.",
+    "modeLabel": "Formularmodus",
+    "switchToEdit": "Zum Ändern auf Bearbeiten wechseln",
+    "requiredLegend": "Alle Felder sind Pflichtfelder, sofern sie nicht als freiwillig markiert sind.",
+    "errorSummaryHeading": "Korrigieren Sie vor dem Speichern diese Felder:"
   },
   "toast": {
     "successTitle": "Erledigt",
