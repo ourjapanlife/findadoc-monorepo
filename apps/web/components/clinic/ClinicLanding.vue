@@ -424,7 +424,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, nextTick, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ClinicSiteStatus, type ClinicSite } from '@findadoc/graphql'
 import { createError, navigateTo, useAsyncData, useCookie, useHead, useRoute } from '#imports'
@@ -436,7 +436,8 @@ import {
     clinicSiteFetchIsServer,
     clinicPageLocaleCodes,
     clinicSubdomainHreflang,
-    clinicSubdomainUrl
+    clinicSubdomainUrl,
+    removeInheritedHeadTags
 } from '~/utils/clinicLanding'
 import { bookingClinicPath, findadocBookUrl } from '~/utils/booking/paths'
 import { fetchClinicSite } from '~/utils/clinicSiteQuery'
@@ -556,6 +557,15 @@ const shareImage = clinicLandingShareImage(landing.shareImagePath)
 const indexable = mode === 'public' && landing.status === ClinicSiteStatus.Published
 
 const pageLocaleCodes = clinicPageLocaleCodes(siteLocaleCodes)
+
+// A clinic host is served Find a Doc's prerendered HTML, whose hreflang and JSON-LD would stay in the head.
+onMounted(async () => {
+    if (clinicLandingHostSlug(hostname) !== props.slug) {
+        return
+    }
+    await nextTick()
+    removeInheritedHeadTags(document, host)
+})
 
 useHead(() => {
     const current = copy.value

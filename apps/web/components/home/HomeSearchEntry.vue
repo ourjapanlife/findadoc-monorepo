@@ -103,7 +103,7 @@
                         :key="prefecture.name"
                         :value="prefectureQueryParam(prefecture.name)"
                     >
-                        {{ prefectureOptionLabel(prefecture, locale === 'ja-JP') }}
+                        {{ prefectureOptionLabel(prefecture, locale) }}
                     </option>
                 </optgroup>
             </select>

@@ -21,11 +21,16 @@ import {
     SITE_ORIGIN,
     SITE_SITEMAP_URL,
     SITE_SOCIAL_IMAGE,
+    SITE_SOCIAL_IMAGE_ALT,
     SITE_SOCIAL_IMAGE_HEIGHT,
     SITE_SOCIAL_IMAGE_WIDTH
 } from '@/utils/site'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
+
+function localeFile(code: string): string {
+    return join(rootDir, 'i18n/locales', `${code}.json`)
+}
 
 function readPublic(filename: string): string {
     return readFileSync(join(rootDir, 'public', filename), 'utf8')
@@ -192,6 +197,21 @@ describe('social preview assets', () => {
         expect(socialImageForPath('/search?lang=en').url).to.equal(SITE_SOCIAL_IMAGE)
     })
 
+    it('names the card alt text with an i18n key, so each locale reads it in its own language', () => {
+        type Messages = { socialImage: Record<string, string> }
+        const read = (code: string) => JSON.parse(readFileSync(localeFile(code), 'utf8')) as Messages
+        const enMessages = read('en')
+        const jaMessages = read('ja')
+        const alt = (messages: Messages, key: string) =>
+            messages.socialImage[key.replace('socialImage.', '')]
+        expect(socialImageForPath('/ja-JP/insurance').altKey).to.equal('socialImage.insuranceAlt')
+        expect(alt(enMessages, socialImageForPath('/').altKey)?.replace('{site}', 'Find a Doc, Japan'))
+            .to.equal(SITE_SOCIAL_IMAGE_ALT)
+        for (const image of [socialImageForPath('/'), ...Object.values(PAGE_SOCIAL_IMAGES)]) {
+            expect(alt(jaMessages, image.altKey)).to.be.a('string').and.not.equal(alt(enMessages, image.altKey))
+        }
+    })
+
     it('keeps the shell description short enough for a social preview', () => {
         expect(SITE_DESCRIPTION.length).to.be.at.most(125)
     })
@@ -242,6 +262,15 @@ describe('prerender HTML layout', () => {
 
         expect(errorPage).to.match(/name=["']error-layout["']/)
         expect(errorLayout).to.match(/name:\s*'robots',\s*content:\s*'noindex',\s*key:\s*'robots'/)
+    })
+
+    it('gives the error layout a description in the page locale, not the English site default', () => {
+        const errorLayout = readFileSync(join(rootDir, 'layouts', 'errorLayout.vue'), 'utf8')
+
+        const localized = String.raw`,\s*content:\s*\(\)\s*=>\s*t\('errorPage\.description'\)`
+        expect(errorLayout).to.match(new RegExp(String.raw`name:\s*'description'${localized}`))
+        expect(errorLayout).to.match(new RegExp(String.raw`property:\s*'og:description'${localized}`))
+        expect(errorLayout).to.match(new RegExp(String.raw`name:\s*'twitter:description'${localized}`))
     })
 })
 

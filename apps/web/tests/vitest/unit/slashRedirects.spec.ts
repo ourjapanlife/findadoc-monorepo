@@ -3,7 +3,12 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { slashRedirectHtml, writeSlashRedirects } from '~/utils/nuxt/slashRedirects'
+import {
+    markSpaFallback,
+    markSpaFallbackHtml,
+    slashRedirectHtml,
+    writeSlashRedirects
+} from '~/utils/nuxt/slashRedirects'
 
 describe('slashRedirectHtml', () => {
     it('sends the slashed URL to the slashless page at once', () => {
@@ -11,6 +16,12 @@ describe('slashRedirectHtml', () => {
 
         expect(html).toContain('<meta http-equiv="refresh" content="0; url=/tokyo/dentistry">')
         expect(html).toContain('<link rel="canonical" href="https://www.findadoc.jp/tokyo/dentistry">')
+    })
+
+    it('names the page language and has a title', () => {
+        expect(slashRedirectHtml('/tokyo')).toContain('<html lang="en-US">')
+        expect(slashRedirectHtml('/ja-JP/tokyo')).toContain('<html lang="ja-JP">')
+        expect(slashRedirectHtml('/tokyo')).toContain('<title>Find a Doc, Japan</title>')
     })
 
     it('escapes the path in attributes', () => {
@@ -68,5 +79,34 @@ describe('writeSlashRedirects', () => {
 
         expect(await writeSlashRedirects(dir)).toBe(0)
         expect(await readFile(join(dir, 'guides/index.html'), 'utf8')).toBe('<html>real</html>')
+    })
+})
+
+describe('markSpaFallbackHtml', () => {
+    it('marks the app shell noindex and English before JavaScript runs', () => {
+        const html = markSpaFallbackHtml('<!DOCTYPE html><html><head><title>Home</title></head><body></body></html>')
+
+        expect(html).toContain('<html lang="en-US"><head><meta name="robots" content="noindex">')
+    })
+
+    it('keeps a lang and a robots tag that are already there', () => {
+        const html = '<html lang="ja-JP"><head><meta name="robots" content="noindex"></head></html>'
+
+        expect(markSpaFallbackHtml(html)).toBe(html)
+    })
+})
+
+describe('markSpaFallback', () => {
+    it('rewrites 200.html in the site folder and reports a missing one', async () => {
+        const dir = await mkdtemp(join(tmpdir(), 'spa-fallback-'))
+        try {
+            expect(await markSpaFallback(dir)).toBe(false)
+            await writeFile(join(dir, '200.html'), '<html><head></head></html>')
+
+            expect(await markSpaFallback(dir)).toBe(true)
+            expect(await readFile(join(dir, '200.html'), 'utf8')).toContain('content="noindex"')
+        } finally {
+            await rm(dir, { recursive: true, force: true })
+        }
     })
 })

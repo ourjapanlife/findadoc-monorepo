@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan — зарегистрированная некоммерческая организация в Японии. Здесь опубликованы обязательные документы.",
     "search": "Ищите врачей и клиники по всей Японии по языкам, на которых они говорят. Фильтры по специальности, городу, страховке и оплате."
   },
+  "socialImage": {
+    "siteAlt": "{site}: найдите врачей в Японии, говорящих на вашем языке",
+    "aboutAlt": "{site}: медицинская помощь в Японии на вашем языке",
+    "insuranceAlt": "{site}: как оплатить визит к врачу в Японии? Читайте руководство",
+    "submitAlt": "{site}: знаете врача, говорящего на вашем языке? Добавьте врача"
+  },
   "contactPage": {
     "heading": "Контакты",
     "intro": "Find a Doc, Japan — зарегистрированная некоммерческая организация. Напишите нам, если нужен человек, а не только поиск.",
@@ -982,6 +988,7 @@
     "browseAreaHeading": "По региону",
     "browseAreaLead": "Где сейчас больше всего наших записей.",
     "browseAreaAll": "Все регионы",
+    "allPrefecturesHeading": "Все префектуры",
     "howHeading": "Как это работает",
     "howStep1Title": "Скажите, что вам нужно",
     "howStep1Body": "Выберите вид помощи, язык или регион. Достаточно чего-то одного.",
@@ -1148,6 +1155,7 @@
   "doctorPage": {
     "backToSearch": "К поиску",
     "metaDescription": "{name} — {specialties}. Языки: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties}, {clinic}, {city}. Языки: {languages}.",
     "specialtiesFallback": "медицинский специалист",
     "languagesFallback": "языки в профиле",
     "specialties": "Специальности",
@@ -1204,6 +1212,7 @@
     "introWeekend": "Ни одна клиника не указала часы работы в выходные. | Клиник, открытых в субботу или воскресенье: 1. | Клиник, открытых в субботу или воскресенье: {n}.",
     "introClosing": "Для каждой клиники ниже указаны район, часы работы на сегодня и языки, на которых там говорят. Адрес и телефон — на странице клиники. Часы работы и страховка могут меняться, поэтому уточняйте в клинике перед визитом.",
     "languageSpecialtyHeading": "{specialty} в {prefecture}, язык врачей: {language}",
+    "languageSpecialtyShortTitle": "{specialty} в {prefecture} ({language})",
     "languageSpecialtyMeta": "Клиники {prefecture} по направлению «{specialty}», где врач говорит на языке: {language}. Адрес, телефон, часы работы и языки каждого врача.",
     "introLanguageSpecialty": "Find a Doc: {prefecture}, направление «{specialty}», язык: {language}. В списке: {professionals}, {clinics}.",
     "relatedLanguageSpecialtiesHeading": "Другие направления, язык: {language}",
