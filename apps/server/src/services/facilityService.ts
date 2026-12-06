@@ -16,12 +16,14 @@ import { uniqueLocales } from '../languages/publishedLocales.js'
 import { asJsonb } from '../../utils/dbUtils.js'
 import { prefectureTranslations, resolvePrefectureKey } from '../../utils/japanesePrefectures.js'
 import { likeContainsPattern, listQueryValue } from '../search/listQuery.js'
+import { nameQueryWords, professionalNameMatches } from '../search/nameSearch.js'
 import { databaseOrderColumn, FACILITY_ORDER_COLUMNS } from '../search/orderColumn.js'
 import { isCityRecordId, resolveFacilityPublication, verificationStatusForUpdate } from './facilityPublication.js'
 import { isAcceptedUpdatePhone, phoneForStorage } from '../validation/validatePhone.js'
 import { cityExists, findCityBySlug } from './cityService.js'
 import { FacilitySource } from '@findadoc/graphql'
 import { matchingFacilityId } from '../places/facilityMapsMatch.js'
+import { allowBookingCall } from '../booking/rateLimits.js'
 import { canonicalMapsFields, isShortMapsUrl, previewTargetFromMapsUrl, resolveMapsPlace } from '../places/mapsLink.js'
 import { sql, type Selectable, type SelectQueryBuilder, type Transaction } from 'kysely'
 import type { Database, FacilitiesTable } from '../typeDefs/kyselyTypes.js'
@@ -357,12 +359,14 @@ export function applyFacilityFilters<O>(
 ): SelectQueryBuilder<Database, 'facilities', O> {
     let filtered = applyFacilityHiddenFilter(applyFacilityArchiveFilter(query, filters.archive), options)
 
-    // Text filters (case-insensitive contains)
-    if (filters.nameEn) {
-        filtered = filtered.where('facilities.name_en', 'ilike', `%${filters.nameEn}%`)
+    // Text filters (case-insensitive contains). % and _ in a name match themselves.
+    const nameEn = listQueryValue(filters.nameEn)
+    if (nameEn) {
+        filtered = filtered.where('facilities.name_en', 'ilike', likeContainsPattern(nameEn))
     }
-    if (filters.nameJa) {
-        filtered = filtered.where('facilities.name_ja', 'ilike', `%${filters.nameJa}%`)
+    const nameJa = listQueryValue(filters.nameJa)
+    if (nameJa) {
+        filtered = filtered.where('facilities.name_ja', 'ilike', likeContainsPattern(nameJa))
     }
     const queryText = listQueryValue(filters.query)
     if (queryText) {
@@ -501,15 +505,23 @@ export async function getFacilityByGooglePlaceId(
  */
 export async function getFacilityMatchingMapsUrl(
     url: string,
-    options: ArchivedReadOptions = {}
+    options: ArchivedReadOptions & { shortLinkBudgetIp?: string } = {}
 ): Promise<Result<FacilityParent | null>> {
     const trimmed = url.trim()
     if (!trimmed || trimmed.length > 2000) {
         return { data: null, hasErrors: false }
     }
 
+    // Opening a short link is an outbound fetch. Over the caller's budget, the link stays unresolved.
+    const isShortLink = isShortMapsUrl(trimmed)
+    if (isShortLink && options.shortLinkBudgetIp !== undefined
+        && !allowBookingCall('mapsLink', options.shortLinkBudgetIp)) {
+        logger.warn('facilityMatchingMapsUrl skipped a short link because the lookup limit was reached')
+        return { data: null, hasErrors: false }
+    }
+
     try {
-        const target = isShortMapsUrl(trimmed)
+        const target = isShortLink
             ? await resolveMapsPlace(trimmed)
             : previewTargetFromMapsUrl(trimmed)
         if (!target) {
@@ -593,7 +605,7 @@ export const getFacilityById = async (
         const validationResult = validateIdInput(id)
 
         if (validationResult.hasErrors) {
-            logger.warn(`Validation Error: User passed in invalid facility id: ${id}`)
+            logger.warn('Validation Error: invalid facility id', { field: 'id', errorCode: ErrorCode.INVALID_ID })
             return {
                 data: {} as gqlTypes.Facility,
                 hasErrors: true,
@@ -743,24 +755,43 @@ async function facilityIdSubsetForFilters(
     }
 
     if (filters.spokenLanguages?.length && !matchesThroughProfessional(filters)) {
-        const languageIds = await facilityIdsAdvertisingLanguages(filters.spokenLanguages)
+        subset = intersectIds(subset, await facilityIdsAdvertisingLanguages(filters.spokenLanguages))
 
-        if (!languageIds.size) {
+        if (!subset.size) {
             return []
         }
+    }
 
-        if (subset) {
-            subset = new Set([...subset].filter(id => languageIds.has(id)))
+    const nameWords = nameQueryWords(listQueryValue(filters.healthcareProfessionalName) ?? '')
+    if (nameWords.length) {
+        subset = intersectIds(subset, await facilityIdsByProfessionalName(nameWords))
 
-            if (!subset.size) {
-                return []
-            }
-        } else {
-            subset = languageIds
+        if (!subset.size) {
+            return []
         }
     }
 
     return subset ? Array.from(subset) : null
+}
+
+function intersectIds(subset: Set<string> | null, ids: Set<string>): Set<string> {
+    return subset ? new Set([...subset].filter(id => ids.has(id))) : ids
+}
+
+/** Facilities linked to an active professional whose name matches, by the professional search rule. */
+async function facilityIdsByProfessionalName(words: readonly string[]): Promise<Set<string>> {
+    const matchingProfessionals = db
+        .selectFrom('hps')
+        .select('hps.id')
+        .where('hps.archived_at', 'is', null)
+        .where(eb => professionalNameMatches(eb, words))
+    const rows = await db
+        .selectFrom('hps_facilities')
+        .select('hps_facilities.facilities_id')
+        .where('hps_facilities.hps_id', 'in', matchingProfessionals)
+        .execute()
+
+    return new Set(rows.map(row => row.facilities_id))
 }
 
 /**

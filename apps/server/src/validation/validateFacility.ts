@@ -1,7 +1,7 @@
 import * as gqlTypes from '@findadoc/graphql'
 import { ErrorCode, Result } from '../result.js'
 import { hasUsableMapPin } from '@findadoc/utils'
-import { hasScriptTags, hasSpecialCharacters, isValidEmail, isValidWebsite } from '../../utils/stringUtils.js'
+import { hasScriptTags, isValidEmail, isValidWebsite } from '../../utils/stringUtils.js'
 import { isStorablePhone } from './validatePhone.js'
 import { resolvePrefectureKey } from '../../utils/japanesePrefectures.js'
 import { LIST_QUERY_MAX } from '../search/listQuery.js'
@@ -44,30 +44,17 @@ export function validateGooglePlaceId(
 export const UUID_REGEX =
     /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/
 
-/**
- * Validates the ID input for database queries, checking for length and special characters.
- */
+/** Refuses any id that is not a UUID, the empty string included, before it reaches a uuid column. */
 export function validateIdInput(id: string): Result<unknown> {
-    const validationResults: Result<unknown> = {
+    if (typeof id === 'string' && UUID_REGEX.test(id)) {
+        return { data: undefined, hasErrors: false, errors: [] }
+    }
+
+    return {
         data: undefined,
-        hasErrors: false,
-        errors: []
+        hasErrors: true,
+        errors: [{ field: 'id', errorCode: ErrorCode.INVALID_ID, httpStatus: 400 }]
     }
-
-    if (UUID_REGEX.test(id)) {
-        return validationResults
-    }
-    
-    if (id && (hasSpecialCharacters(id) || id.length > 4096)) {
-        validationResults.hasErrors = true
-        validationResults.errors?.push({
-            field: 'id',
-            errorCode: ErrorCode.INVALID_ID,
-            httpStatus: 400
-        })
-    }
-
-    return validationResults
 }
 
 /**
@@ -116,25 +103,45 @@ export function validateFacilitiesSearchInput(searchInput: gqlTypes.FacilitySear
         })
     }
 
-    if (searchInput.limit && searchInput.limit > 1000) {
+    if (searchInput.healthcareProfessionalName && searchInput.healthcareProfessionalName.length > LIST_QUERY_MAX) {
         validationResults.hasErrors = true
         validationResults.errors?.push({
-            field: 'limit',
-            errorCode: ErrorCode.MAX_LIMIT,
+            field: 'healthcareProfessionalName',
+            errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG,
             httpStatus: 400
         })
     }
 
-    if (searchInput.limit && searchInput.limit < 0) {
-        validationResults.hasErrors = true
-        validationResults.errors?.push({
-            field: 'limit',
-            errorCode: ErrorCode.MIN_LIMIT,
-            httpStatus: 400
-        })
-    }
+    validatePageRange(searchInput, validationResults)
 
     return validationResults
+}
+
+/** The most rows a facility page may skip. Matches the professional search. */
+const FACILITY_OFFSET_MAX = 100000
+
+/** limit is 0 to 1000 and offset is 0 to FACILITY_OFFSET_MAX, so Postgres never sees a negative one. */
+function validatePageRange(
+    searchInput: Pick<gqlTypes.FacilitySearchFilters, 'limit' | 'offset'>,
+    validationResults: Result<unknown>
+): void {
+    const ranges = [
+        { field: 'limit', value: searchInput.limit, max: 1000 },
+        { field: 'offset', value: searchInput.offset, max: FACILITY_OFFSET_MAX }
+    ]
+    for (const { field, value, max } of ranges) {
+        if (value === undefined || value === null) {
+            continue
+        }
+        if (value > max) {
+            validationResults.hasErrors = true
+            validationResults.errors?.push({ field, errorCode: ErrorCode.MAX_LIMIT, httpStatus: 400 })
+        }
+        if (value < 0) {
+            validationResults.hasErrors = true
+            validationResults.errors?.push({ field, errorCode: ErrorCode.MIN_LIMIT, httpStatus: 400 })
+        }
+    }
 }
 
 const SUPPORTED_LANGUAGE_MAX = 16

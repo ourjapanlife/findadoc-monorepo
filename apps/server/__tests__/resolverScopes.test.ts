@@ -196,6 +196,56 @@ describe('submitFacilityCorrection scope', () => {
     })
 })
 
+describe('createSubmission budget', () => {
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    const tooManyRequests = {
+        extensions: { errors: [expect.objectContaining({ errorCode: 'TOO_MANY_REQUESTS', httpStatus: 429 })] }
+    }
+    const call = (context: UserContext, clientIp: string) => Promise.resolve().then(() =>
+        resolvers.Mutation.createSubmission(
+            {},
+            { input: { googleMapsUrl: 'not a link', healthcareProfessionalName: '', spokenLanguages: [] } },
+            { ...context, clientIp },
+            info
+        ))
+
+    it('refuses a signed-out address after five submissions in an hour, and not another address', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const address = '198.51.100.21'
+
+        for (let attempt = 0; attempt < 5; attempt++) {
+            await expect(call(anonymousContext, address)).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+        }
+        await expect(call(anonymousContext, address)).rejects.toMatchObject(tooManyRequests)
+        await expect(call(anonymousContext, '198.51.100.22')).rejects.toMatchObject({
+            extensions: { errors: expect.not.arrayContaining([expect.objectContaining({ errorCode: 'TOO_MANY_REQUESTS' })]) }
+        })
+    })
+
+    it('does not budget a moderator', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const moderator: UserContext = {
+            user: { sub: 'test|moderator', name: 'Moderator', email: 'mod@example.com', roles: [Role.Moderator], scope: '' }
+        }
+
+        for (let attempt = 0; attempt < 7; attempt++) {
+            await expect(call(moderator, '198.51.100.23')).rejects.toMatchObject({
+                extensions: { errors: expect.not.arrayContaining([expect.objectContaining({ errorCode: 'TOO_MANY_REQUESTS' })]) }
+            })
+        }
+    })
+})
+
+describe('removed legacy fields', () => {
+    it('has no reservation query or mutation', () => {
+        expect(Object.keys(resolvers.Query)).not.toContain('reservation')
+        expect(Object.keys(resolvers.Mutation)).not.toContain('createReservation')
+    })
+})
+
 describe('withScope', () => {
     afterEach(() => {
         vi.restoreAllMocks()

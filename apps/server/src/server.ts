@@ -8,10 +8,11 @@ import rateLimitPlugin from '@fastify/rate-limit'
 import compressionPlugin from '@fastify/compress'
 import healthcheck from 'fastify-healthcheck'
 import { ApolloServer, GraphQLRequestContext } from '@apollo/server'
-import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default'
 import { ApolloServerPluginCacheControlDisabled } from '@apollo/server/plugin/disabled'
 import { envVariables } from '../utils/environmentVariables.js'
 import { isAllowedApiOrigin } from './apiCors.js'
+import { apiSecurityHeaders, apolloPublicSurface } from './apiSurface.js'
+import { operationLimitsRule } from './validation/operationLimits.js'
 import { apiRateLimitOptions } from './apiRateLimit.js'
 import { buildUserContext, canReadArchivedFacilities, canReadArchivedProfessionals, initializeAuth } from './auth.js'
 import { createLoaders, type ApiContext } from './loaders.js'
@@ -49,12 +50,14 @@ export const buildApiServer = async (): Promise<FastifyInstance> => {
         origin: (origin: string | undefined, cb: (err: Error | null, allow: boolean) => void): void => {
             cb(null, isAllowedApiOrigin(origin, {
                 isLocal: envVariables.isLocal(),
-                websiteURL: envVariables.websiteURL()
+                websiteURL: envVariables.websiteURL(),
+                amplifyAppId: envVariables.amplifyAppId()
             }))
         },
         allowedHeaders: ['content-type', 'authorization', ...PREFLIGHT_HEADERS],
         methods: ['GET', 'HEAD', 'POST', 'PUT', 'OPTIONS'],
-        credentials: true,
+        // The API reads a bearer token, never a cookie, so a browser does not send credentials.
+        credentials: false,
         // The browser reuses a preflight answer this long, instead of asking before every request.
         maxAge: 600
     })
@@ -73,15 +76,23 @@ export const buildApiServer = async (): Promise<FastifyInstance> => {
         healthcheckUrl: '/health'
     })
 
+    const securityHeaders = apiSecurityHeaders(envVariables.isProduction())
+    fastify.addHook('onSend', async (_request, reply, payload) => {
+        reply.headers(securityHeaders)
+        return payload
+    })
+
     // Auth integration
     await initializeAuth(fastify)    
+
+    const publicSurface = apolloPublicSurface(envVariables.isProduction())
 
     //set up the apollo graphql server
     const apolloServer = new ApolloServer<ApiContext>({
         typeDefs: loadSchema(),
         resolvers,
-        //allows the sandbox to be used in production as well as locally
-        introspection: true,
+        introspection: publicSurface.introspection,
+        validationRules: [operationLimitsRule],
         // csrfPreventionPlugin keeps Apollo's rule, except that a public read needs no preflight (#242).
         csrfPrevention: false,
         plugins: [
@@ -90,8 +101,7 @@ export const buildApiServer = async (): Promise<FastifyInstance> => {
             ApolloServerPluginCacheControlDisabled(),
             csrfPreventionPlugin(),
             publicCachePlugin(),
-            //enables the apollo sandbox as the landing page
-            ApolloServerPluginLandingPageLocalDefault(),
+            publicSurface.landingPage,
             {
                 async requestDidStart(requestContext: GraphQLRequestContext<ApiContext>) {
                     const startedAt = performance.now()

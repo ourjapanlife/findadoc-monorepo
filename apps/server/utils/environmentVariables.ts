@@ -14,6 +14,8 @@ const envVariables = {
     serverPort: () => process.env.SERVER_PORT as string,
     apiURL: () => process.env.API_URL as string,
     websiteURL: () => process.env.WEBSITE_URL as string,
+    // The web Amplify app whose main and pr-<number> branches may call the API (apiCors.ts).
+    amplifyAppId: () => process.env.AMPLIFY_APP_ID,
     logLevel: () => process.env.LOG_LEVEL,
     authAuth0APIKey: () => process.env.AUTH_AUTH0_API_KEY as string,
     authAuth0URL: () => process.env.AUTH_AUTH0_URL as string,
