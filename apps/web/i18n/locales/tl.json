@@ -29,7 +29,7 @@
     "whatHeading": "Mga bagay na matutulungan namin",
     "whatBody": "Sabihin sa amin ang klinik o doktor na dapat mailista, ang pagwawasto sa pahinang naka-publish na, o ang problemang nae-encounter sa paggamit ng site. Sinasagot din namin ang mga tanong ng kasosyo, mamamahayag, at tanggapan ng gobyerno tungkol sa samahan. Hindi kami nagbibigay ng medikal na payo, diagnosis, o appointment. Para magpagamot, hanapin ang klinik sa direktoryo at direktang kontakin ang klinik na iyon.",
     "npoHeading": "Ang samahan",
-    "npoBody": "Ang rehistradong pangalan ay NPO法人Find a Doc Japan, corporate number (法人番号) na 9011005010215, sertipikado sa Tokyo noong 28 Agosto 2023. Ang mga isinumiteng dokumento, kasama ang balance sheet, ay nasa pahina ng pagsisiwalat ng NPO. Virtual office ang rehistradong opisina, kaya ang street address ay ibinibigay kapag hiniling, hindi inilalathala rito.",
+    "npoBody": "Ang rehistradong pangalan ay NPO法人Find a Doc Japan, corporate number (法人番号) na 9011005010215, sertipikado sa Tokyo noong Agosto 28, 2023. Ang mga isinumiteng dokumento, kasama ang balance sheet, ay nasa pahina ng pagsisiwalat ng NPO. Virtual office ang rehistradong opisina, kaya ang street address ay ibinibigay kapag hiniling, hindi inilalathala rito.",
     "addressNote": "Nagtatrabaho kami nang malayo sa iba't ibang lugar ng Japan."
   },
   "npoPage": {
@@ -53,7 +53,7 @@
   },
   "insurancePage": {
     "heading": "Pagbabayad para sa pangangalagang medikal sa Japan",
-    "intro": "Paano gumagana ang pampublikong health insurance ng Japan sa klinika, ano ang ibig sabihin ng self-pay, at ano ang gagawin sa insurance mula sa ibang bansa o travel insurance.",
+    "intro": "Paano gumagana ang pampublikong health insurance ng Japan sa klinika, ano ang ibig sabihin ng sariling bayad, at ano ang gagawin sa insurance mula sa ibang bansa o travel insurance.",
     "disclaimer": "Hindi sinusuri ng Find a Doc ang coverage ng sinuman at hindi ito nagbibigay ng payong medikal o insurance. Kung hindi ka sigurado, magtanong sa klinika, sa iyong insurer, o sa city office.",
     "schemesHeading": "Pampublikong health insurance",
     "schemesIntro": "Halos lahat ng nakatira sa Japan ay kailangang sumali sa isang pampublikong health insurance. Ang pangunahing eksepsiyon ay ang mga tumatanggap ng pampublikong tulong (生活保護): ang kanilang pagpapagamot ay sinasagot ng pampublikong tulong. Hindi napapalitan ng pribadong life insurance o insurance mula sa ibang bansa ang pampublikong insurance.",
@@ -63,12 +63,12 @@
     "shareHeading": "Ang binabayaran mo sa counter",
     "shareBody": "Sa klinikang tumatanggap ng pampublikong insurance, binabayaran mo ang bahagi mo sa counter at ang insurer mo ang magbabayad ng natitira sa klinika. Ang karaniwang bahagi ay 20% bago ang edad ng pag-aaral, 30% mula sa edad ng pag-aaral hanggang 69, 20% mula 70 hanggang 74, at 10% mula 75. Maaaring tumaas ang bahagi ng mga matatandang pasyente depende sa kita. Ang napakataas na bill sa isang buwan ay maaaring lagyan ng limitasyon sa ilalim ng benepisyo para sa mataas na gastusing medikal (高額療養費).",
     "bringHeading": "Ano ang dadalhin",
-    "bringBody": "Dalhin ang iyong My Number card na nakarehistro bilang health insurance card, o ang eligibility certificate (資格確認書) na ipinadala sa iyo ng insurer mo. Hindi na magagamit ang mga lumang papel na insurance card mula 1 Disyembre 2025.",
+    "bringBody": "Dalhin ang iyong My Number card na nakarehistro bilang health insurance card, o ang eligibility certificate (資格確認書) na ipinadala sa iyo ng insurer mo. Hindi na magagamit ang mga lumang papel na insurance card mula Disyembre 1, 2025.",
     "clinicsHeading": "Mga klinikang hindi tumatanggap ng pampublikong insurance",
-    "clinicsBody": "Makakasingil lang ang klinika sa pampublikong insurance kung itinalaga ito bilang insurance medical institution (保険医療機関). May ilang klinikang hindi itinalaga at self-pay (自由診療) ang lahat ng pasyente. Madalas itong mga cosmetic clinic, ilang dental clinic, at ilang international clinic. Sinasabi ito sa pahina ng klinika sa Find a Doc kapag may pinagmulan kami.",
-    "selfPayHeading": "Pagbabayad nang sarili (self-pay)",
+    "clinicsBody": "Makakasingil lang ang klinika sa pampublikong insurance kung itinalaga ito bilang insurance medical institution (保険医療機関). May ilang klinikang hindi itinalaga at sariling bayad (自由診療) ang lahat ng pasyente. Madalas itong mga cosmetic clinic, ilang dental clinic, at ilang international clinic. Sinasabi ito sa pahina ng klinika sa Find a Doc kapag may pinagmulan kami.",
+    "selfPayHeading": "Sariling bayad (self-pay)",
     "selfPayBody": "Kung wala kang pampublikong insurance ng Japan, halimbawa bilang bisita o bago ka magpalista, ikaw mismo ang magbabayad ng buong singil sa klinika. Maraming ordinaryong klinika ang tatanggap pa rin sa iyo. Ang klinikang hindi tumatanggap ng pampublikong insurance ang nagtatakda ng sarili nitong presyo.",
-    "mixedBody": "Kung ang isang saklaw na konsultasyon ay may kasamang paggamot na hindi saklaw ng insurance, maaaring maging self-pay ang buong konsultasyon, maliban sa ilang aprubadong eksepsyon. Magtanong sa klinika bago ka pumayag sa karagdagang paggamot.",
+    "mixedBody": "Kung ang isang saklaw na konsultasyon ay may kasamang paggamot na hindi saklaw ng insurance, maaaring maging sariling bayad ang buong konsultasyon, maliban sa ilang aprubadong eksepsyon. Magtanong sa klinika bago ka pumayag sa karagdagang paggamot.",
     "overseasHeading": "Insurance mula sa ibang bansa at travel insurance",
     "overseasBody": "Karamihan sa mga klinika ay hindi naniningil sa insurer mula sa ibang bansa o travel insurer. Magbabayad ka sa klinika, itatago mo ang resibo (領収書) at ang itemized na statement (診療明細書), at ipapadala mo ang mga ito sa insurer mo para humingi ng refund. May ilang ospital na direktang naniningil sa insurer, pero kapag nagpadala lang ang insurer na iyon ng garantiya ng bayad bago ang konsultasyon.",
     "sourcesHeading": "Mga opisyal na sanggunian",
@@ -82,8 +82,6 @@
     "menu": "Menu",
     "siteName": "Find a Doc, Japan",
     "skipToContent": "Lumaktaw sa pangunahing nilalaman",
-    "siteNameLine1": "Find a Doc",
-    "siteNameLine2": "Japan",
     "loading": "Naglo-load",
     "close": "Isara",
     "cancel": "Kanselahin",
@@ -111,7 +109,21 @@
     "involveAdd": "Magdagdag ng Doktor",
     "involveLinkedin": "I-follow Kami",
     "involveContribute": "Mag-ambag",
-    "sectionNavLabel": "Sa pahinang ito"
+    "sectionNavLabel": "Sa pahinang ito",
+    "roles": {
+      "boardMember": "Miyembro ng Lupon",
+      "ceo": "Punong Ehekutibo",
+      "coFounder": "Kasamang Tagapagtatag",
+      "cto": "Punong Opisyal ng Teknolohiya",
+      "design": "Disenyo",
+      "developer": "Developer ng Software",
+      "languageSupport": "Suporta sa Wika",
+      "medicalSocialWelfareExpert": "Eksperto sa Medisina at Kapakanang Panlipunan",
+      "moderationLead": "Pinuno ng Moderasyon",
+      "publicHealthExpert": "Eksperto sa Pampublikong Kalusugan",
+      "representativeDirector": "Kinatawang Direktor",
+      "uiUxDesigner": "Taga-disenyo ng UI/UX"
+    }
   },
   "footer": {
     "poweredBy": "Pinapagana ng {name}",
@@ -333,15 +345,13 @@
   },
   "searchResultsList": {
     "loadMore": "โหลดเพิ่มเติม",
-    "remaining": "เหลืออยู่",
     "noResults": "Walang natagpuang resulta",
     "noResultsSubtext": "Paki-subukang gumamit ng ibang kombinasyon ng filter.",
     "loadMoreCount": "Magpakita pa ({n} ang natitira)"
   },
   "searchResultsDetails": {
-    "speaks": "Itong Doktor ay nakakapagsalita ng",
+    "speaks": "Mga wikang sinasalita",
     "lastUpdate": "Huling na-update",
-    "healthcareProfessionals": "Mga propesyonal sa kalusugan",
     "callNow": "Tumawag",
     "sourceCredit": "Pinagmulan: {list} at {openData} (Ministry of Health, Labour and Welfare ng Japan), inayos ng Find a Doc.",
     "sourceInstitutionList": "Listahan ng mga pasilidad medikal na tumatanggap ng dayuhang pasyente",
@@ -377,10 +387,7 @@
     "create": "Gumawa",
     "exit": "Lumabas",
     "unsavedChangesMessage": "Lalabas ka nang hindi sine-save. Mawawala ang hindi naka-save na datos.",
-    "hasEmptyFieldsFacility": "Punan ang mga kinakailangang field ng pasilidad.",
     "facilityCreatedSuccessfully": "Nagawa ang pasilidad",
-    "hasEmptyFieldsHealthcareProfessional": "Punan ang mga kinakailangang field ng propesyonal sa kalusugan.",
-    "healthcareProfessionalEnglishNameRequired": "Kailangan ng propesyonal sa kalusugan ang pangalan sa Ingles",
     "healthcareProfessionalCreatedSuccessfully": "Nagawa ang propesyonal sa kalusugan"
   },
   "modDashboardLeftNav": {
@@ -412,7 +419,7 @@
     "facilityNameUnknown": "Walang impormasyon sa pangalan ng pasilidad",
     "healthcareProfessionalName": "Pangalan ng propesyonal sa Pangangalagang Pangkalusugan",
     "healthcareProfessionalMedicalInfo": "Medikal na impormasyon ng propesyonal sa Pangangalagang Pangkalusugan",
-    "healthcareProfessionalFacilities": "Healthcare Professional Related Facilities"
+    "healthcareProfessionalFacilities": "Mga pasilidad ng propesyonal"
   },
   "modDashboardTopbar": {
     "addFacility": "Magdagdag ng pasilidad",
@@ -558,8 +565,6 @@
     "inputErrorMessageFacilityAddressLine1Ja": "Hindi wastong address sa Hapon",
     "inputErrorMessageFacilityAddressLine1En": "Hindi wastong address sa Ingles",
     "inputErrorMessagePrefectureMismatch": "Hindi magkatugma ang prepektura sa Hapon at Ingles",
-    "inputErrorMessageFacilityCityEn": "Hindi wastong pangalan ng Lungsod sa Ingles",
-    "inputErrorMessageFacilityCityJa": "Hindi wastong pangalan ng Lungsod sa Hapon",
     "inputErrorMessageFacilityGoogleMapsUrl": "Hindi wastong Google Maps URL",
     "inputErrorMessageFacilityMapLatitude": "Hindi wastong Latitude",
     "inputErrorMessageFacilityMapLongitude": "Hindi wastong Longitude",
@@ -586,7 +591,6 @@
     "placeholderTextFacilityAddressLine2En": "Apartment, gusali, kwarto...",
     "placeholderTextFacilityAddressLine1Ja": "Address ng Kalye",
     "placeholderTextFacilityAddressLine2Ja": "Apartment, gusali, kwarto...",
-    "placeholderTextFacilityCityEn": "hal. Shibuya",
     "placeholderSelectCity": "Pumili ng lungsod",
     "cityListUnavailable": "Hindi makuha ang listahan ng lungsod",
     "citySuggestionLabel": "Maghanap ng lungsod",
@@ -595,7 +599,6 @@
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "Hindi available ang mga mungkahi ng lungsod",
     "citySuggestionSaveFailed": "Napili ang lungsod, pero hindi na-save ang place id",
-    "placeholderTextFacilityCityJa": "hal. 渋谷区",
     "placeholderTextFacilityEmail": "hal. example{'@'}mail.com",
     "placeholderTextFacilityGoogleMapsUrl": "hal. https://www.google.co.jp/maps/",
     "placeholderTextHealthcareProfessionalSearchbar": "Hanapin ayon sa pangalan o ID upang magdagdag ng doktor",
@@ -621,7 +624,7 @@
     "japaneseInsuranceUnknown": "Hindi alam. Walang makikita ang mga mambabasa.",
     "japaneseInsuranceAccepted": "Tumatanggap ng pampublikong health insurance ng Japan.",
     "japaneseInsuranceHint": "Iwanang hindi alam hangga't hindi ito nakukumpirma ng website ng klinika, listahan ng regional health bureau, o tawag. May mga klinikang pribado lang, kaya huwag manghula.",
-    "japaneseInsuranceNotAccepted": "Hindi tumatanggap ng pampublikong health insurance ng Japan. Self-pay ang konsultasyon.",
+    "japaneseInsuranceNotAccepted": "Hindi tumatanggap ng pampublikong health insurance ng Japan. Sariling bayad ang konsultasyon.",
     "japaneseInsuranceSourceLabel": "Pinagmulan",
     "japaneseInsuranceSourcePlaceholder": "Isang link, o tala gaya ng: tinawagan ang klinika noong 2 Nob 2026",
     "paymentLabel": "Paraan ng pagbabayad",
@@ -734,7 +737,6 @@
     "placeholderTextHealthcareProfessionalFirstName": "hal. John",
     "placeholderTextHealthcareProfessionalLastName": "hal. Doe",
     "placeholderTextHealthcareProfessionalMiddleName": "hal. Bronson",
-    "selectDegrees": "Mga digri",
     "genderLabel": "Kasarian",
     "genderHint": "Itakda lang mula sa site ng klinika, sa isang tawag, o sa paghahanap ng lisensya ng MHLW (医師等資格確認検索). Huwag hulaan mula sa pangalan o larawan.",
     "genderUnknown": "Hindi alam (hindi pa nasusuri)",
@@ -744,13 +746,12 @@
     "selectLocales": "Mga wikang sinasalita",
     "selectSpecialties": "Mga espesyalidad",
     "facilities": "Mga kaugnay na pasilidad",
-    "placeholderTextFacilitySearchBar": "Search by name or ID add a Facility",
+    "placeholderTextFacilitySearchBar": "Maghanap ayon sa pangalan o ID ng pasilidad",
     "removeFacility": "Alisin ang {name}",
     "noFacilitiesWereFound": "Walang nahanap na pasilidad",
     "noFacilitiesLinked": "Wala pang kaugnay na pasilidad. Maghanap sa itaas para magdagdag.",
     "errorMessageHealthcareProfessionalId": "Hindi nahanap ang ID ng propesyonal sa kalusugan",
     "placeholderTextSpecialties": "Hanapin ayon sa espesyalidad",
-    "placeholderTextDegrees": "Hanapin ayon sa digri",
     "placeholderTextLocales": "Hanapin ayon sa wika",
     "noSpecialtiesWereFound": "Walang nahanap na espesyalidad",
     "noDegreesWereFound": "Walang nahanap na digri",
@@ -779,10 +780,6 @@
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Mga wikang sinasalita",
-    "lastName": "Apelyido",
-    "firstName": "Pangalan",
-    "middleName": "Gitnang pangalan",
-    "nameLocale": "Wika ng pangalan",
     "editName": "I-edit ang pangalang ito",
     "closeEditName": "Itigil ang pag-edit ng pangalang ito"
   },
@@ -1081,8 +1078,7 @@
     "metaDescription": "{name} sa {city}, {prefecture}. Adres, telepono, at mga wika ng kawani.",
     "onlineBreadcrumb": "Online",
     "onlineMetaDescription": "{name}. Online na pasilidad na walang street address. Telepono at mga wika ng kawani.",
-    "locationNav": "Lokasyon",
-    "relatedSpecialtiesHeading": "Mag-browse ayon sa specialty",
+    "relatedSpecialtiesHeading": "Mag-browse ayon sa espesyalidad",
     "relatedLanguagesHeading": "Mag-browse ayon sa wika",
     "book": "Mag-book"
   },
@@ -1168,7 +1164,7 @@
   },
   "insuranceNote": {
     "accepted": "Tumatanggap ng health insurance ng Japan",
-    "selfPay": "Self-pay lang: hindi tumatanggap ng health insurance ng Japan",
+    "selfPay": "Sariling bayad lang: hindi tumatanggap ng health insurance ng Japan",
     "guideLink": "Paano gumagana ang pagbabayad para sa pangangalagang medikal sa Japan"
   },
   "hubPage": {
@@ -1179,7 +1175,6 @@
     "citiesHeading": "Mga lungsod",
     "facilitiesHeading": "Mga klinika",
     "facilityCount": "Walang klinika | 1 klinika | {n} klinika",
-    "backToPrefecture": "Bumalik sa {prefecture}",
     "backToSearch": "Bumalik sa paghahanap",
     "professionalCount": "Walang propesyonal | 1 propesyonal | {n} propesyonal",
     "specialtiesHeading": "Mga espesyalidad",
@@ -1308,7 +1303,6 @@
       "form": "Suriin ang mga naka-highlight na field",
       "submitFailed": "Hindi maipadala ang kahilingan. Subukan ulit.",
       "slot": "Pumili ng available na oras",
-      "duration": "Pumili ng haba na inaalok ng klinika",
       "tooManyRequests": "Masyadong maraming kahilingan mula sa koneksyong ito. Maghintay ng ilang minuto at subukan ulit.",
       "openRequestLimit": "May mga kahilingan na ang email na ito na naghihintay sa klinikang ito. Hintayin ang sagot ng klinika, o kanselahin ang isa gamit ang link sa iyong email.",
       "confirmations": "Lagyan ng tsek ang dalawang kahon bago ipadala ang kahilingan",
@@ -1318,7 +1312,6 @@
     },
     "slotLabel": "Gustong oras",
     "slotLoading": "Naglo-load ng bukas na oras…",
-    "authRequired": "Mag-sign in upang buksan ang form ng booking na ito…",
     "stepsNav": "Mga hakbang sa pag-book",
     "stepOf": "Hakbang {current} ng {total}",
     "next": "Susunod",
@@ -1411,7 +1404,7 @@
       "certificate": "Kunan ng larawan ang pahinang may pangalan mo at mga detalye ng insurance.",
       "myna": {
         "heading": "Ipadala ang iyong insurance information mula sa マイナポータル",
-        "step1": "Buksan ang マイナポータル app o website at mag-sign in gamit ang iyong My Number card.",
+        "step1": "Buksan ang マイナアプリ app (dating マイナポータル app) o ang マイナポータル website at mag-sign in gamit ang iyong My Number card.",
         "step2": "Buksan ang iyong health insurance information (健康保険証).",
         "step3": "Mag-screenshot ng pahinang nagpapakita ng insurer at mga detalye ng insurance mo.",
         "step4": "I-upload ang screenshot na iyon sa ibaba.",
