@@ -458,6 +458,11 @@
     "useExistingFacility": "使用此医疗机构",
     "linkedRecordsFailed": "无法加载关联的机构或医疗人员。现在批准会将其作为新记录添加。请重试。",
     "retryLinkedRecords": "重试",
+    "confirmLinkButton": "关联",
+    "confirmLinkFacilityTitle": "关联此诊所？",
+    "confirmLinkFacilityMessage": "您已填写新诊所的信息。关联诊所期间，这些信息不会被使用。移除关联后，它们仍保留在表单中。",
+    "confirmLinkProfessionalTitle": "关联此医生？",
+    "confirmLinkProfessionalMessage": "您已填写新医生的信息。关联医生期间，这些信息不会被使用。移除关联后，它们仍保留在表单中。",
     "linkedFacilityReplacesNew": "医生将被添加到此机构。不会创建新机构，新机构的信息也不会保存。",
     "approvedReadOnly": "此申请已获批准，无法编辑。",
     "approvedEditPublished": "如需修改已发布的内容，请编辑诊所或医生。",
@@ -544,7 +549,7 @@
     "cityListUnavailable": "无法加载城市列表",
     "citySuggestionLabel": "查找城市",
     "citySuggestionPlaceholder": "搜索日本的市区町村",
-    "citySuggestionUnmapped": "这个建议不在我们的城市列表中。在从列表中选择之前，地点保持未核实。",
+    "citySuggestionUnmapped": "这个建议不在我们的城市列表中，因此城市未被更改。请从列表中选择城市。",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "无法加载城市建议",
     "citySuggestionSaveFailed": "已选择城市，但未能保存 place id",
@@ -1158,7 +1163,9 @@
     "edit": "编辑",
     "preview": "预览",
     "previewHint": "当前为预览。修改前请切换到编辑。",
-    "editHint": "当前为编辑。只需查看时请切换回预览。"
+    "editHint": "当前为编辑。只需查看时请切换回预览。",
+    "notFoundTitle": "无法加载此记录",
+    "notFoundMessage": "它可能不存在，或连接失败。请返回并从列表中打开。此处无法保存任何内容。"
   },
   "toast": {
     "successTitle": "完成",

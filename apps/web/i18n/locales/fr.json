@@ -399,6 +399,11 @@
     "useExistingFacility": "Utiliser cette clinique",
     "linkedRecordsFailed": "L’établissement ou le professionnel lié n’a pas pu être chargé. L’approuver maintenant le créerait comme nouveau. Réessayez.",
     "retryLinkedRecords": "Réessayer",
+    "confirmLinkButton": "Lier",
+    "confirmLinkFacilityTitle": "Lier cette clinique ?",
+    "confirmLinkFacilityMessage": "Vous avez saisi les informations d’une nouvelle clinique. Tant qu’une clinique est liée, elles ne sont pas utilisées. Elles restent dans le formulaire si vous retirez le lien.",
+    "confirmLinkProfessionalTitle": "Lier ce médecin ?",
+    "confirmLinkProfessionalMessage": "Vous avez saisi les informations d’un nouveau médecin. Tant qu’un médecin est lié, elles ne sont pas utilisées. Elles restent dans le formulaire si vous retirez le lien.",
     "linkedFacilityReplacesNew": "Le médecin sera ajouté à cet établissement. Aucun nouvel établissement n'est créé et les informations du nouvel établissement ne sont pas enregistrées.",
     "approvedReadOnly": "Cette soumission a été approuvée et ne peut plus être modifiée.",
     "approvedEditPublished": "Pour changer ce qui a été publié, modifiez la clinique ou le médecin.",
@@ -587,7 +592,7 @@
     "cityListUnavailable": "La liste des villes est indisponible",
     "citySuggestionLabel": "Trouver une ville",
     "citySuggestionPlaceholder": "Rechercher des villes au Japon",
-    "citySuggestionUnmapped": "Cette suggestion ne fait pas partie de nos villes. Le lieu reste non vérifié tant que vous n’en choisissez pas une dans la liste.",
+    "citySuggestionUnmapped": "Cette suggestion ne fait pas partie de nos villes, la ville n’a donc pas été modifiée. Choisissez une ville dans la liste.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "Les suggestions de ville sont indisponibles",
     "citySuggestionSaveFailed": "La ville a été choisie, mais son place id n’a pas été enregistré",
@@ -1158,7 +1163,9 @@
     "edit": "Modifier",
     "preview": "Aperçu",
     "previewHint": "Aperçu. Passez en modification avant de changer quoi que ce soit.",
-    "editHint": "Modification. Revenez à l’aperçu si vous ne faites que lire."
+    "editHint": "Modification. Revenez à l’aperçu si vous ne faites que lire.",
+    "notFoundTitle": "Impossible de charger cet enregistrement",
+    "notFoundMessage": "Il n’existe peut-être pas, ou la connexion a échoué. Revenez en arrière et ouvrez-le depuis la liste. Rien ne peut être enregistré ici."
   },
   "toast": {
     "successTitle": "Terminé",

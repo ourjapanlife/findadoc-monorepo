@@ -451,6 +451,11 @@
     "useExistingFacility": "Usar esta clínica",
     "linkedRecordsFailed": "Não foi possível carregar a instituição ou o profissional vinculado. Aprovar agora o adicionaria como novo. Tente novamente.",
     "retryLinkedRecords": "Tentar novamente",
+    "confirmLinkButton": "Vincular",
+    "confirmLinkFacilityTitle": "Vincular esta clínica?",
+    "confirmLinkFacilityMessage": "Você digitou dados de uma nova clínica. Enquanto uma clínica estiver vinculada, esses dados não são usados. Eles ficam no formulário se você remover o vínculo.",
+    "confirmLinkProfessionalTitle": "Vincular este médico?",
+    "confirmLinkProfessionalMessage": "Você digitou dados de um novo médico. Enquanto um médico estiver vinculado, esses dados não são usados. Eles ficam no formulário se você remover o vínculo.",
     "linkedFacilityReplacesNew": "O médico será adicionado a este estabelecimento. Nenhum novo estabelecimento é criado e os dados do novo estabelecimento não são salvos.",
     "approvedReadOnly": "Este envio foi aprovado e não pode mais ser editado.",
     "approvedEditPublished": "Para mudar o que foi publicado, edite a clínica ou o médico.",
@@ -544,7 +549,7 @@
     "cityListUnavailable": "A lista de cidades não está disponível",
     "citySuggestionLabel": "Encontrar uma cidade",
     "citySuggestionPlaceholder": "Pesquisar cidades no Japão",
-    "citySuggestionUnmapped": "Esta sugestão não é uma das nossas cidades. O local permanece não verificado até você escolher uma cidade da lista.",
+    "citySuggestionUnmapped": "Esta sugestão não é uma das nossas cidades, por isso a cidade não foi alterada. Escolha uma cidade da lista.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "As sugestões de cidade não estão disponíveis",
     "citySuggestionSaveFailed": "A cidade foi selecionada, mas o place id não foi salvo",
@@ -1158,7 +1163,9 @@
     "edit": "Editar",
     "preview": "Pré-visualização",
     "previewHint": "Pré-visualização. Mude para editar antes de alterar algo.",
-    "editHint": "A editar. Volte à pré-visualização se só precisar de ler."
+    "editHint": "A editar. Volte à pré-visualização se só precisar de ler.",
+    "notFoundTitle": "Não foi possível carregar este registro",
+    "notFoundMessage": "Ele pode não existir, ou a conexão falhou. Volte e abra-o pela lista. Nada pode ser salvo aqui."
   },
   "toast": {
     "successTitle": "Concluído",

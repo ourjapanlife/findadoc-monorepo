@@ -14,7 +14,8 @@
         >
             <form class="p-4 md:h-full md:overflow-y-auto">
                 <ModCorrectionReview v-if="selectedSubmissionIsCorrection" />
-                <ModEditSubmissionForm v-else-if="selectedSubmissionChecked" />
+                <ModEditSubmissionForm v-else-if="selectedSubmissionChecked && selectedSubmissionLoaded" />
+                <ModRecordNotFound v-else-if="selectedSubmissionChecked" />
             </form>
         </div>
         <div
@@ -90,6 +91,10 @@ const selectedSubmissionChecked = ref(false)
 const selectedSubmissionIsCorrection = computed(() => selectedSubmissionChecked.value
   && moderationSubmissionsStore.selectedSubmissionData !== undefined
   && isCorrection(moderationSubmissionsStore.selectedSubmissionData))
+
+// A submission that did not load shows not-found. An empty form could be saved over it.
+const selectedSubmissionLoaded = computed(() =>
+    moderationSubmissionsStore.selectedSubmissionData?.id === moderationSubmissionsStore.selectedSubmissionId)
 
 // Two quick clicks start two loads. Only the last one may mark the screen as loaded.
 let submissionLoads = 0

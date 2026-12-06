@@ -158,6 +158,7 @@ import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '~/uti
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
 import { mapIdsToEntities } from '~/utils/moderationSearchUtils'
+import { linkNeedsConfirmation, sectionSnapshotWithoutLinks } from '~/utils/moderationSubmissionLinks'
 import { fetchFacilityById, fetchHealthcareProfessionalsWithCount } from '~/utils/graphqlHelpers'
 import { useDirectoryPickerSearch } from '~/composables/useDirectoryPickerSearch'
 import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch'
@@ -232,26 +233,84 @@ const linkedHealthcareProfessionalLabels = computed(() =>
         [healthcareProfessional.names[0]?.lastName, healthcareProfessional.names[0]?.firstName]
             .filter(Boolean)
             .join(' ')))
+// The new-facility and new-professional sections as they were last loaded or saved, without their links.
+const cleanFacilitySection: Ref<string | null> = ref(null)
+const cleanHealthcareProfessionalSection: Ref<string | null> = ref(null)
+const facilitySectionSnapshot = () => sectionSnapshotWithoutLinks(facilitySectionFields.value, 'healthcareProfessionalIds')
+const healthcareProfessionalSectionSnapshot = () =>
+    sectionSnapshotWithoutLinks(healthcareProfessionalSectionFields.value, 'facilityIds')
+
+/** Runs a link change, asking first when the first link would hide new-record details the moderator typed. */
+function changeLinks(
+    linkedBefore: number,
+    linkedAfter: number,
+    sectionChange: { current: string, clean: string | null },
+    messages: { title: string, message: string },
+    apply: () => void
+) {
+    if (!linkNeedsConfirmation(linkedBefore, linkedAfter, sectionChange.current, sectionChange.clean)) {
+        apply()
+        return
+    }
+    useNuxtApp().$withConfirmation(apply, {
+        title: messages.title,
+        message: messages.message,
+        textConfirm: t('modSubmissionForm.confirmLinkButton'),
+        textCancel: t('common.cancel')
+    })
+}
+
 const selectedFacilityRelationsModel = computed({
     get: () => currentFacilityRelations.value,
     set: (newValue: Facility[]) => {
-        currentFacilityRelations.value = newValue
-        if (isEditSubmissionFormInitialized.value) {
-            healthcareProfessionalsStore.healthcareProfessionalSectionFields.facilityIds = newValue.map(facility => facility.id)
-        }
+        changeLinks(
+            currentFacilityRelations.value.length,
+            newValue.length,
+            { current: facilitySectionSnapshot(), clean: cleanFacilitySection.value },
+            {
+                title: t('modSubmissionForm.confirmLinkFacilityTitle'),
+                message: t('modSubmissionForm.confirmLinkFacilityMessage')
+            },
+            () => {
+                currentFacilityRelations.value = newValue
+                if (isEditSubmissionFormInitialized.value) {
+                    healthcareProfessionalSectionFields.value.facilityIds = newValue.map(facility => facility.id)
+                }
+            }
+        )
     }
 })
 const selectedHealthcareProfessionalsModel = computed({
     get: () => currentExistingHealthcareProfessionals.value,
     set: (newValue: HealthcareProfessional[]) => {
-        currentExistingHealthcareProfessionals.value = newValue
-        if (isEditSubmissionFormInitialized.value) {
-            facilitiesStore.facilitySectionFields.healthcareProfessionalIds = newValue.map(
-                healthcareProfessional => healthcareProfessional.id
-            )
-        }
+        changeLinks(
+            currentExistingHealthcareProfessionals.value.length,
+            newValue.length,
+            { current: healthcareProfessionalSectionSnapshot(), clean: cleanHealthcareProfessionalSection.value },
+            {
+                title: t('modSubmissionForm.confirmLinkProfessionalTitle'),
+                message: t('modSubmissionForm.confirmLinkProfessionalMessage')
+            },
+            () => {
+                currentExistingHealthcareProfessionals.value = newValue
+                if (isEditSubmissionFormInitialized.value) {
+                    facilitySectionFields.value.healthcareProfessionalIds = newValue.map(
+                        healthcareProfessional => healthcareProfessional.id
+                    )
+                }
+            }
+        )
     }
 })
+
+/** The form now matches the saved submission: Back and leaving stay quiet until something changes. */
+function markFormSaved() {
+    makeNonDirty()
+    facilitiesStore.markSectionFieldsSaved()
+    healthcareProfessionalsStore.markSectionFieldsSaved()
+    cleanFacilitySection.value = facilitySectionSnapshot()
+    cleanHealthcareProfessionalSection.value = healthcareProfessionalSectionSnapshot()
+}
 
 const { match: matchedFacility } = useExistingFacilityMatch(
     () => facilitiesStore.facilitySectionFields.googlemapsURL
@@ -271,21 +330,9 @@ function useMatchedFacility() {
 const applyFacilitySearch = useDirectoryPickerSearch(
     query => facilitiesStore.searchFacilities(query)
 )
+// Typing in a picker only searches. Picking or removing a result is what changes the form.
 const handleFacilitySearchInputChange = (filteredItems: Ref<Facility[]>, inputValue: string) => {
     applyFacilitySearch(filteredItems, inputValue)
-    if (inputValue.trim() === '') {
-        return
-    }
-
-    if (currentFacilityRelations.value.length) {
-        facilitiesStore.resetFacilitySectionFields()
-        return
-    }
-
-    if (!currentFacilityRelations.value.length) {
-        initializeSubmissionFormValues(moderationSubmissionStore.selectedSubmissionData)
-        return
-    }
 }
 
 const facilitiesFieldsToDisplayCallback = (item: Facility) => [item.nameEn, item.nameJa]
@@ -295,19 +342,6 @@ const applyHealthcareProfessionalSearch = useDirectoryPickerSearch(
 )
 const handleHealthcareProfessionalsInputChange = (filteredItems: Ref<HealthcareProfessional[]>, inputValue: string) => {
     applyHealthcareProfessionalSearch(filteredItems, inputValue)
-    if (inputValue.trim() === '') {
-        return
-    }
-
-    if (currentExistingHealthcareProfessionals.value.length) {
-        healthcareProfessionalsStore.resetHealthcareProfessionalSectionFields()
-        return
-    }
-
-    if (!currentExistingHealthcareProfessionals.value.length) {
-        initializeSubmissionFormValues(moderationSubmissionStore.selectedSubmissionData)
-        return
-    }
 }
 const healthcareProfessionalsToDisplayCallback = (healthcareProfessional: HealthcareProfessional) =>
     [formatFirstLocalizedFullName(healthcareProfessional.names)]
@@ -636,7 +670,8 @@ async function saveSubmissionDraft(
         facilitiesStore.facilitySectionFields.nameEn = keptNames.nameEn
         facilitiesStore.facilitySectionFields.nameJa = keptNames.nameJa
     }
-    makeNonDirty()
+    await nextTick()
+    markFormSaved()
 
     if (options.showSuccessToast ?? true) {
         returnWithSuccessToast(result, toast, t, 'modSubmissionForm.successMessageUpdated')
@@ -771,6 +806,11 @@ watch(
 
         lastHandledActionId.value = action.id
 
+        // A half-loaded form would save or approve empty fields.
+        if (!isEditSubmissionFormInitialized.value) {
+            return
+        }
+
         if (approvedSubmission.value) {
             toast.info(translatedFormError(t, formErrorKey.submissionAlreadyApproved))
             return
@@ -827,6 +867,7 @@ onUnmounted(() => {
     mountGeneration++
     moderationSubmissionUnsavedStore.registerEditFormTryLeave(null)
     moderationSubmissionUnsavedStore.setEditSubmissionFormDirty(false)
+    moderationSubmissionUnsavedStore.setEditSubmissionFormReady(false)
 })
 
 onMounted(async () => {
@@ -860,7 +901,7 @@ onMounted(async () => {
     }
 
     await nextTick()
-    makeNonDirty()
+    markFormSaved()
 
     await nextTick()
     if (generation !== mountGeneration) {
@@ -869,6 +910,7 @@ onMounted(async () => {
 
     isEditSubmissionFormInitialized.value = true
     moderationSubmissionUnsavedStore.registerEditFormTryLeave(tryLeave)
+    moderationSubmissionUnsavedStore.setEditSubmissionFormReady(true)
     loadingStore.setIsLoading(false)
 })
 </script>

@@ -21,7 +21,7 @@
                     type="button"
                     :class="[buttonBaseClass, actionButtonClass, buttonOutlineClass, buttonPaddingClass]"
                     data-testid="submission-topNav-update"
-                    :disabled="actionPending"
+                    :disabled="actionsDisabled"
                     :aria-busy="isActionPending(ModerationSubmissionActionType.Update)"
                     @click="requestUpdate"
                 >
@@ -32,7 +32,7 @@
                     type="button"
                     :class="[buttonBaseClass, actionButtonClass, buttonOutlineClass, buttonPaddingClass]"
                     data-testid="submission-topNav-updateAndExit"
-                    :disabled="actionPending"
+                    :disabled="actionsDisabled"
                     :aria-busy="isActionPending(ModerationSubmissionActionType.UpdateAndExit)"
                     @click="requestUpdateAndExit"
                 >
@@ -42,7 +42,7 @@
             </template>
             <button
                 data-testid="mod-edit-submission-reject-button"
-                :disabled="actionPending"
+                :disabled="actionsDisabled"
                 :aria-busy="isActionPending(ModerationSubmissionActionType.Reject)"
                 type="button"
                 :class="[buttonBaseClass, actionButtonClass, buttonDangerClass, buttonPaddingClass]"
@@ -54,7 +54,7 @@
             <button
                 type="button"
                 data-testid="mod-edit-submission-approve-button"
-                :disabled="actionPending"
+                :disabled="actionsDisabled"
                 :aria-busy="isActionPending(ModerationSubmissionActionType.Approve)"
                 :class="[buttonBaseClass, actionButtonClass, buttonPrimaryClass, buttonPaddingClass]"
                 @click="requestApproveConfirmation"
@@ -97,6 +97,15 @@ const isApprovedSelected = computed(() => {
     const selected = moderationSubmissionsStore.selectedSubmissionData
     return selected !== undefined && selected.id === moderationSubmissionsStore.selectedSubmissionId && selected.isApproved
 })
+
+// Nothing is saved, approved, or declined until the submission has loaded and, for a listing, the form is filled.
+const selectedLoaded = computed(() => {
+    const selected = moderationSubmissionsStore.selectedSubmissionData
+    return selected !== undefined && selected.id === moderationSubmissionsStore.selectedSubmissionId
+})
+const actionsDisabled = computed(() => actionPending.value
+  || !selectedLoaded.value
+  || (!isCorrectionSelected.value && !moderationSubmissionUnsavedStore.isEditSubmissionFormReady))
 
 const goToDashboard = () => {
     moderationSubmissionUnsavedStore.runLeaveOr(() =>

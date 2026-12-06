@@ -84,7 +84,7 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{
-    select: [city: (CityOption & { prefectureJa: string, placeId: string }) | null]
+    select: [city: CityOption & { prefectureJa: string, placeId: string }]
 }>()
 
 const { t } = useI18n()
@@ -132,9 +132,9 @@ async function choose(suggestion: CitySuggestion) {
     if (timer) clearTimeout(timer)
     suggestions.value = []
     query.value = ''
+    // A place that is not one of our cities leaves the current city alone.
     if (!suggestion.city) {
         unmapped.value = true
-        emit('select', null)
         return
     }
 
