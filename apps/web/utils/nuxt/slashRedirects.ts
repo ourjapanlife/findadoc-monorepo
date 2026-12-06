@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs'
-import { mkdir, readdir, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { join, relative, sep } from 'node:path'
-import { SITE_ORIGIN } from '../site'
+import { localeCodeFromPath } from '../localePath'
+import { SITE_ORIGIN, SITE_TITLE } from '../site'
 
 /** Files every shard writes the same, which are not pages with a URL of their own. */
 const NOT_PAGES = new Set(['200.html', '404.html'])
@@ -19,7 +20,8 @@ export function slashRedirectHtml(pagePath: string): string {
     const canonical = escapeAttribute(`${SITE_ORIGIN}${pagePath}`)
     return [
         '<!DOCTYPE html>',
-        '<html><head><meta charset="utf-8">',
+        `<html lang="${localeCodeFromPath(pagePath)}"><head><meta charset="utf-8">`,
+        `<title>${SITE_TITLE}</title>`,
         `<link rel="canonical" href="${canonical}">`,
         `<meta http-equiv="refresh" content="0; url=${target}">`,
         `</head><body><a href="${target}">${target}</a></body></html>`,
@@ -65,4 +67,30 @@ export async function writeSlashRedirects(publicDir: string): Promise<number> {
         written += 1
     }
     return written
+}
+
+const SPA_FALLBACK = '200.html'
+const NOINDEX_META = '<meta name="robots" content="noindex">'
+
+/**
+ * Mark the app shell (`200.html`) noindex and English before JavaScript runs. Amplify serves it for the
+ * client-only routes (sign-in, account, booking, dashboards), and at `/200` itself, so a crawler that
+ * does not run the app would otherwise see an indexable copy of the home page head.
+ */
+export function markSpaFallbackHtml(html: string): string {
+    const withLang = /<html(?![^>]*\blang=)/u.test(html) ? html.replace(/<html/u, '<html lang="en-US"') : html
+    if (withLang.includes('name="robots"')) {
+        return withLang
+    }
+    return withLang.replace(/<head>/u, `<head>${NOINDEX_META}`)
+}
+
+/** Rewrites `200.html` in `publicDir` with `markSpaFallbackHtml`. Returns false when there is no such file. */
+export async function markSpaFallback(publicDir: string): Promise<boolean> {
+    const file = join(publicDir, SPA_FALLBACK)
+    if (!existsSync(file)) {
+        return false
+    }
+    await writeFile(file, markSpaFallbackHtml(await readFile(file, 'utf8')))
+    return true
 }
