@@ -806,7 +806,11 @@
     "closeEditName": "Arrêter de modifier ce nom"
   },
   "modInputField": {
-    "optional": "Facultatif"
+    "optional": "Facultatif",
+    "required": "Ce champ est obligatoire.",
+    "invalid": "Vérifiez cette valeur.",
+    "chooseOne": "Choisissez une option.",
+    "chooseAtLeastOne": "Choisissez au moins une option."
   },
   "pagination": {
     "of": "sur",
@@ -1158,7 +1162,11 @@
     "edit": "Modifier",
     "preview": "Aperçu",
     "previewHint": "Aperçu. Passez en modification avant de changer quoi que ce soit.",
-    "editHint": "Modification. Revenez à l’aperçu si vous ne faites que lire."
+    "editHint": "Modification. Revenez à l’aperçu si vous ne faites que lire.",
+    "modeLabel": "Mode du formulaire",
+    "switchToEdit": "Passez en Modifier pour changer",
+    "requiredLegend": "Tous les champs sont obligatoires, sauf ceux marqués facultatifs.",
+    "errorSummaryHeading": "Corrigez ces champs avant d’enregistrer :"
   },
   "toast": {
     "successTitle": "Terminé",

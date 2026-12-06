@@ -44,7 +44,7 @@ test.describe('Moderation edit submission topbar modals', () => {
 
     test('keeps the form and reports a failed save', async ({ page }) => {
         await navigateToFirstSubmissionEditPage(page)
-        await page.getByTestId('mod-form-mode-toggle').click()
+        await page.getByTestId('mod-form-mode-edit').click()
 
         const facilityName = page.getByPlaceholder(enUS.modFacilitySection.placeholderTextFacilityNameEn)
         const keptName = 'Kept after a failed save'

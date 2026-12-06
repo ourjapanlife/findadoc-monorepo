@@ -806,7 +806,11 @@
     "kyushu": "Kyushu và Okinawa"
   },
   "modInputField": {
-    "optional": "Không bắt buộc"
+    "optional": "Không bắt buộc",
+    "required": "Trường này là bắt buộc.",
+    "invalid": "Hãy kiểm tra giá trị này.",
+    "chooseOne": "Hãy chọn một mục.",
+    "chooseAtLeastOne": "Hãy chọn ít nhất một mục."
   },
   "pagination": {
     "of": "/",
@@ -1158,7 +1162,11 @@
     "edit": "Sửa",
     "preview": "Xem trước",
     "previewHint": "Đang xem trước. Hãy chuyển sang sửa trước khi thay đổi.",
-    "editHint": "Đang sửa. Hãy quay lại xem trước nếu bạn chỉ cần đọc."
+    "editHint": "Đang sửa. Hãy quay lại xem trước nếu bạn chỉ cần đọc.",
+    "modeLabel": "Chế độ biểu mẫu",
+    "switchToEdit": "Chuyển sang Sửa để thay đổi",
+    "requiredLegend": "Tất cả các trường đều bắt buộc, trừ khi được đánh dấu là không bắt buộc.",
+    "errorSummaryHeading": "Hãy sửa các trường này trước khi lưu:"
   },
   "toast": {
     "successTitle": "Xong",

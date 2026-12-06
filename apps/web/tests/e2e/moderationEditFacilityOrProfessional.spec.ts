@@ -4,7 +4,7 @@ import { moderationSuccessToastPattern, test } from './fixtures'
 import { submissionStatusChip } from './moderationFilters'
 
 async function switchModerationFormToEdit(page: Page) {
-    await page.getByTestId('mod-form-mode-toggle').click()
+    await page.getByTestId('mod-form-mode-edit').click()
 }
 
 test.describe('Moderation facility and healthcare professional happy paths', () => {

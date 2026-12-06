@@ -42,6 +42,7 @@ import { guardWithErrorToast } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey } from '~/utils/formErrorMessage'
 import { hasBothProfessionalNames } from '~/utils/professionalNames'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
+import { useModerationFormValidation } from '~/composables/useModerationFormValidation'
 import {
     hasRequiredHealthcareProfessionalSelections,
     validateModerationFacilityFields
@@ -57,6 +58,7 @@ const modalStore = useModalStore()
 
 const toast = useAppToast()
 const { pending, run } = usePendingAction()
+const moderationForm = useModerationFormValidation()
 
 const { t, te } = useI18n()
 const buttonBaseClass = 'inline-flex min-h-11 w-full min-w-0 max-w-full flex-1 basis-[calc(50%-0.25rem)]'
@@ -98,6 +100,7 @@ const createFacilityOrHealthcareProfessionalUnchecked = async () => {
             t,
             formErrorKey.professionalNamesRequired
         )) {
+            await moderationForm.showErrors()
             return
         }
 
@@ -107,6 +110,7 @@ const createFacilityOrHealthcareProfessionalUnchecked = async () => {
             t,
             formErrorKey.healthcareProfessionalFieldsIncomplete
         )) {
+            await moderationForm.showErrors()
             return
         }
 
@@ -135,6 +139,7 @@ const createFacilityOrHealthcareProfessionalUnchecked = async () => {
             t,
             formErrorKey.facilityFieldsIncomplete
         )) {
+            await moderationForm.showErrors()
             return
         }
         const response = await facilitiesStore.createFacility()

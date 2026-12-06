@@ -5,7 +5,7 @@
         class="mod-sheet"
         :data-mod-mode="isEditing ? 'edit' : 'preview'"
     >
-        <div class="flex items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
             <ModFormKind
                 kind="healthcare"
                 :label="t('modDashboardLeftNav.healthcareProfessionals')"
@@ -40,20 +40,26 @@
                 <ModProfessionalGenderField v-model="hpStore.healthcareProfessionalSectionFields.gender" />
                 <div class="mod-picker">
                     <label
-                        for="locales"
+                        :for="languagesField.id"
                         class="field-label"
                     >
                         {{ t("modHealthcareProfessionalSection.selectLocales") }}
                     </label>
                     <ModSearchBar
                         v-model="hpStore.healthcareProfessionalSectionFields.spokenLanguages"
-                        input-id="locales"
+                        :input-id="languagesField.id"
+                        :invalid="languagesField.visibleError.value !== undefined"
+                        :described-by="languagesField.controlAttributes.value['aria-describedby']"
                         data-test-id="mod-healthcare-professional-section-spoken-locales"
                         :place-holder-text="t('modHealthcareProfessionalSection.placeholderTextLocales')"
                         :no-match-text="t('modHealthcareProfessionalSection.noLocalesWereFound')"
                         :fields-to-display-callback="localesToDisplayCallback"
                         :default-suggestions="Object.values(Locale)"
                         @search-input-change="handleLocaleInputChange"
+                    />
+                    <ModFieldError
+                        :id="languagesField.errorId"
+                        :message="languagesField.visibleError.value"
                     />
                     <ModTokenList :labels="spokenLanguageLabels" />
                 </div>
@@ -94,6 +100,8 @@ import { useModerationScreenStore } from '~/stores/moderationScreenStore'
 import { useLocaleStore } from '~/stores/localeStore'
 import { Locale, NameReviewStatus } from '@findadoc/graphql'
 import { useI18n } from '#imports'
+import { useModerationFormField } from '~/composables/useModerationFormValidation'
+import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
 import { stableStringify } from '~/utils/stableStringify'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
 import { provideModerationFormEditing, useModerationFormEditing } from '~/composables/useModerationFormMode'
@@ -111,6 +119,14 @@ const ownsFormMode = moderationScreenStore.editHealthcareProfessionalScreenIsAct
 const ownedEditing = ownsFormMode ? provideModerationFormEditing(false) : null
 const parentEditing = useModerationFormEditing()
 const isEditing = computed(() => ownedEditing?.value ?? parentEditing.value)
+const languagesField = useModerationFormField({
+    id: 'locales',
+    label: () => t('modHealthcareProfessionalSection.selectLocales'),
+    required: true,
+    error: () => (hpStore.healthcareProfessionalSectionFields.spokenLanguages?.length ?? 0) > 0
+        ? undefined
+        : t('modInputField.chooseAtLeastOne')
+})
 const localesStore = useLocaleStore()
 const hpStore = useHealthcareProfessionalsStore()
 const facilitiesStore = useFacilitiesStore()

@@ -806,7 +806,11 @@
     "kyushu": "Kyushu at Okinawa"
   },
   "modInputField": {
-    "optional": "Opsyonal"
+    "optional": "Opsyonal",
+    "required": "Kailangan ang field na ito.",
+    "invalid": "Suriin ang value na ito.",
+    "chooseOne": "Pumili ng isa.",
+    "chooseAtLeastOne": "Pumili ng kahit isa."
   },
   "pagination": {
     "of": "sa",
@@ -1158,7 +1162,11 @@
     "edit": "I-edit",
     "preview": "Paunang tingin",
     "previewHint": "Preview. Lumipat sa edit bago baguhin ang anuman.",
-    "editHint": "Ine-edit. Bumalik sa preview kung babasahin mo lang."
+    "editHint": "Ine-edit. Bumalik sa preview kung babasahin mo lang.",
+    "modeLabel": "Mode ng form",
+    "switchToEdit": "Lumipat sa Edit para magbago",
+    "requiredLegend": "Kailangan ang lahat ng field maliban sa may markang opsyonal.",
+    "errorSummaryHeading": "Ayusin ang mga field na ito bago mag-save:"
   },
   "toast": {
     "successTitle": "Tapos na",

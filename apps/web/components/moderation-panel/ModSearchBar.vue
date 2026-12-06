@@ -16,6 +16,8 @@
                 :aria-expanded="isInputFocused"
                 :aria-controls="listId"
                 :aria-activedescendant="activeOptionId"
+                :aria-invalid="invalid ? 'true' : undefined"
+                :aria-describedby="describedBy"
                 :placeholder="placeHolderText"
                 :data-testid="`${dataTestId}`"
                 :disabled="!isEditing"
@@ -164,6 +166,9 @@ type Props = {
     searching?: boolean
     // Id for the input, so a field label's `for` names it
     inputId?: string
+    // Set by a required picker after a failed submit: the error state and the id of its message
+    invalid?: boolean
+    describedBy?: string
 
     //Optional test id for testing the component
     dataTestId?: string
@@ -175,7 +180,9 @@ const {
     fieldsToDisplayCallback,
     defaultSuggestions,
     searching = false,
-    inputId
+    inputId,
+    invalid = false,
+    describedBy
 } = defineProps<Props>()
 
 const showResultId = (item: { id?: unknown }) => {

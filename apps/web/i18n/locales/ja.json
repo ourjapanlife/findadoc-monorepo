@@ -809,10 +809,18 @@
     "edit": "編集",
     "preview": "プレビュー",
     "previewHint": "プレビューです。変更する前に編集に切り替えてください。",
-    "editHint": "編集中です。読むだけならプレビューに戻してください。"
+    "editHint": "編集中です。読むだけならプレビューに戻してください。",
+    "modeLabel": "フォームのモード",
+    "switchToEdit": "変更するには編集に切り替えてください",
+    "requiredLegend": "「任意」と書かれた項目以外はすべて必須です。",
+    "errorSummaryHeading": "保存する前に次の項目を直してください:"
   },
   "modInputField": {
-    "optional": "任意"
+    "optional": "任意",
+    "required": "この項目は必須です。",
+    "invalid": "この値を確認してください。",
+    "chooseOne": "1つ選んでください。",
+    "chooseAtLeastOne": "1つ以上選んでください。"
   },
   "pagination": {
     "of": "/",

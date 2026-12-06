@@ -30,6 +30,7 @@
                     :aria-busy="isPending('update')"
                     :class="[buttonBaseClass, actionButtonClass, buttonOutlineClass, buttonPaddingClass]"
                     data-testid="mod-edit-facility-hp-topbar-update"
+                    :aria-describedby="updateNeedsEditMode ? 'mod-edit-topbar-update-hint' : undefined"
                     @click="run('update', saveChanges)"
                 >
                     <ButtonSpinner v-if="isPending('update')" />
@@ -41,6 +42,7 @@
                     :aria-busy="isPending('updateAndExit')"
                     :class="[buttonBaseClass, actionButtonClass, buttonOutlineClass, buttonPaddingClass]"
                     data-testid="mod-edit-facility-hp-topbar-update-and-exit"
+                    :aria-describedby="updateNeedsEditMode ? 'mod-edit-topbar-update-hint' : undefined"
                     @click="run('updateAndExit', saveChangesAndExit)"
                 >
                     <ButtonSpinner v-if="isPending('updateAndExit')" />
@@ -95,6 +97,14 @@
                 </button>
             </div>
         </div>
+        <p
+            v-if="updateNeedsEditMode"
+            id="mod-edit-topbar-update-hint"
+            class="px-2 pb-2 text-right text-sm text-primary-text-muted"
+            data-testid="mod-edit-topbar-update-hint"
+        >
+            {{ t('modForm.switchToEdit') }}
+        </p>
         <div
             v-if="selectedIsArchived"
             role="status"
@@ -176,6 +186,7 @@ import { useModerationScreenStore, ModerationScreen } from '~/stores/moderationS
 import { useModalStore } from '~/stores/modalStore'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
 import { guardWithErrorToast } from '~/composables/useModerationGuardFeedback'
+import { useModerationFormValidation } from '~/composables/useModerationFormValidation'
 import { formErrorKey } from '~/utils/formErrorMessage'
 import { handleModerationResponseErrors, toastUnexpectedModerationError } from '~/composables/useModerationResponseHandling'
 import { Locale, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
@@ -250,8 +261,11 @@ watch(
     { immediate: true }
 )
 
+const moderationForm = useModerationFormValidation()
 // Disable the buttons if there are no changes
 const hasPendingChanges = computed(() => hasPendingFormChanges())
+// In preview nothing can change, so the disabled Update says how to start.
+const updateNeedsEditMode = computed(() => moderationForm.editing.value === false && !hasPendingChanges.value)
 
 const toast = useAppToast()
 const { pending, isPending, run } = usePendingAction()
@@ -360,6 +374,7 @@ const saveChanges = async () => {
                 t,
                 formErrorKey.professionalNamesRequired
             )) {
+                await moderationForm.showErrors()
                 return
             }
         }
