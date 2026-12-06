@@ -7,11 +7,12 @@ import { ErrorCode } from '~/typedefs/serverResponse'
 import ManagePage from '~/pages/book/manage.vue'
 
 const fetchPatientBooking = vi.fn()
+const cancelPatientBooking = vi.fn()
 
 vi.mock('~/utils/booking/formQuery', async importOriginal => ({
     ...await importOriginal<typeof import('~/utils/booking/formQuery')>(),
     fetchPatientBooking: (token: string) => fetchPatientBooking(token),
-    cancelPatientBooking: vi.fn()
+    cancelPatientBooking: (token: string, reason: string) => cancelPatientBooking(token, reason)
 }))
 vi.mock('~/composables/useClinicBranding', () => ({
     useClinicBranding: () => ({ show: vi.fn() })
@@ -22,8 +23,10 @@ const BOOKING = {
     startsAt: '2026-12-10T01:00:00.000Z',
     canCancel: false,
     clinicId: null,
+    clinicName: 'Fake Clinic',
+    clinicNameJa: 'フェイククリニック',
     branding: null
-} as unknown as PatientBookingView
+} satisfies PatientBookingView
 
 async function openManageLink() {
     window.history.replaceState(null, '', '/book/manage#fake-token-1234')
@@ -46,6 +49,7 @@ describe('bookingRefusal', () => {
 describe('/book/manage', () => {
     beforeEach(() => {
         fetchPatientBooking.mockReset()
+        cancelPatientBooking.mockReset()
     })
 
     afterEach(() => {
@@ -74,6 +78,27 @@ describe('/book/manage', () => {
         expect(fetchPatientBooking).toHaveBeenNthCalledWith(2, 'fake-token-1234')
         expect(page.find('[data-testid="patient-booking-unavailable"]').exists()).toBe(false)
         expect(page.find('[data-testid="patient-booking-status"]').exists()).toBe(true)
+    })
+
+    it('keeps the booking and offers a retry when the reload after a failed cancel cannot get through', async () => {
+        const cancellable = { ...BOOKING, canCancel: true }
+        fetchPatientBooking.mockResolvedValueOnce(cancellable)
+            .mockResolvedValueOnce('unavailable')
+            .mockResolvedValueOnce(cancellable)
+        cancelPatientBooking.mockResolvedValueOnce('unavailable')
+        const page = await openManageLink()
+
+        await page.get('[data-testid="patient-booking-cancel"]').trigger('submit')
+        await page.get('[data-testid="patient-booking-confirm-cancel"]').trigger('click')
+        await flushPromises()
+
+        expect(page.find('[data-testid="patient-booking-status"]').exists()).toBe(true)
+        await page.get('[data-testid="patient-booking-retry"]').trigger('click')
+        await flushPromises()
+
+        expect(fetchPatientBooking).toHaveBeenCalledTimes(3)
+        expect(page.find('[data-testid="patient-booking-status"]').exists()).toBe(true)
+        expect(page.find('[data-testid="patient-booking-retry"]').exists()).toBe(false)
     })
 
     it('shows the rate-limit message with a retry, not not-found', async () => {

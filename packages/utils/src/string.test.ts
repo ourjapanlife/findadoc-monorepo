@@ -37,6 +37,12 @@ describe('isValidWebsite', () => {
         expect(isValidWebsite('https://clinic.jp/a b')).toBe(false)
     })
 
+    it('refuses a scheme without its slashes, which the site could not link', () => {
+        expect(isValidWebsite('https:clinic.jp')).toBe(false)
+        expect(isValidWebsite('https:/clinic.jp')).toBe(false)
+        expect(isValidWebsite('HTTPS://clinic.jp:8443/%E3%81%82')).toBe(true)
+    })
+
     it('refuses an address over the field limit', () => {
         expect(isValidWebsite(`https://clinic.jp/${'a'.repeat(FIELD_LIMITS.website)}`)).toBe(false)
     })

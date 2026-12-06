@@ -160,6 +160,19 @@
             >
                 {{ rateLimited ? t('patientBooking.tooManyRequests') : t('patientBooking.cancelFailed') }}
             </p>
+            <!-- A reload after a failed cancel did not get through. The booking above may be out of date. -->
+            <button
+                v-if="unavailable || rateLimited"
+                type="button"
+                class="btn btn-secondary self-start"
+                :disabled="refreshing"
+                :aria-busy="refreshing"
+                data-testid="patient-booking-retry"
+                @click="retry"
+            >
+                <ButtonSpinner v-if="refreshing" />
+                {{ t('patientBooking.retry') }}
+            </button>
         </template>
     </div>
 </template>
@@ -196,6 +209,8 @@ const reason = ref('')
 const confirmingCancel = ref(false)
 const cancelling = ref(false)
 const cancelError = ref(false)
+// A retry while a booking is on screen reloads it in place instead of blanking the page.
+const refreshing = ref(false)
 // The API refused the last call because this address made too many.
 const rateLimited = ref(false)
 // The API could not be reached or failed on its side, so the booking may well exist.
@@ -237,9 +252,13 @@ async function loadBooking(): Promise<void> {
 
 /** Ask again with the token kept in memory. The address bar no longer holds it. */
 async function retry(): Promise<void> {
-    loading.value = true
+    const pending = booking.value === null ? loading : refreshing
+    pending.value = true
     await loadBooking()
-    loading.value = false
+    pending.value = false
+    if (!unavailable.value && !rateLimited.value) {
+        cancelError.value = false
+    }
 }
 
 async function cancel(): Promise<void> {

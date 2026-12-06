@@ -220,10 +220,12 @@ export function validateUserSubmittedFirstName(name: string): boolean {
 }
 
 /**
- * The name sent with a submission: the trimmed parts, family name first on a Japanese
- * page (田中 太郎) and given name first everywhere else (Taro Tanaka).
+ * The name sent with a submission: the trimmed parts in the order the moderation form reads them.
+ * A name in Japanese script is family name first (田中 太郎); a romaji name is given name first
+ * (Taro Tanaka), whatever the page's language.
  */
-export function submittedProfessionalName(firstName: string, lastName: string, familyNameFirst: boolean): string {
+export function submittedProfessionalName(firstName: string, lastName: string): string {
+    const familyNameFirst = hasJapaneseCharacters(`${firstName}${lastName}`)
     const parts = familyNameFirst ? [lastName, firstName] : [firstName, lastName]
     return parts.map(part => part.trim()).filter(part => part !== '').join(' ')
 }

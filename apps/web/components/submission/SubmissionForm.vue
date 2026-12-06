@@ -427,8 +427,7 @@ const existingFacility = ref<ExistingFacilityMatch | null>(null)
 let existingFacilityRequest = 0
 /** True while a Maps link waits for its existing-clinic check, so a listed clinic cannot be submitted as new. */
 const existingFacilityPending = ref(false)
-const submittedName = computed(() =>
-    validations.submittedProfessionalName(firstName.value, lastName.value, isJapaneseLocale(locale.value)))
+const submittedName = computed(() => validations.submittedProfessionalName(firstName.value, lastName.value))
 const submittedLanguageLabels = computed(() =>
     [Locale.JaJp, ...extraLanguages.value].map(code => languageLabel(code)).join(', '))
 

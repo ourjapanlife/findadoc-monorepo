@@ -11,6 +11,7 @@ import {
     validateUserSubmittedFirstName,
     validateUserSubmittedLastName
 } from '@/utils/formValidations'
+import { namesFromSubmittedName } from '@/utils/professionalNames'
 
 describe('submit form doctor name', () => {
     it('refuses digits and symbols in either name part, as the API does', () => {
@@ -28,9 +29,16 @@ describe('submit form doctor name', () => {
         expect(validateUserSubmittedFirstName('')).to.equal(false)
     })
 
-    it('joins the trimmed parts, family name first only when asked', () => {
-        expect(submittedProfessionalName(' Taro ', 'Tanaka ', false)).to.equal('Taro Tanaka')
-        expect(submittedProfessionalName('太郎', '田中', true)).to.equal('田中 太郎')
+    it('puts a Japanese-script name family name first and a romaji name given name first', () => {
+        expect(submittedProfessionalName(' Taro ', 'Tanaka ')).to.equal('Taro Tanaka')
+        expect(submittedProfessionalName('太郎', '田中')).to.equal('田中 太郎')
+    })
+
+    it('sends names in the order the moderation form reads them', () => {
+        expect(namesFromSubmittedName(submittedProfessionalName('Taro', 'Tanaka').split(' ')))
+            .to.deep.equal([{ firstName: 'Taro', lastName: 'Tanaka', locale: Locale.EnUs }])
+        expect(namesFromSubmittedName(submittedProfessionalName('太郎', '田中').split(' ')))
+            .to.deep.equal([{ firstName: '太郎', lastName: '田中', locale: Locale.JaJp }])
     })
 })
 

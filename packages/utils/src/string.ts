@@ -38,7 +38,8 @@ export function isValidWebsite(website: string): boolean {
     if (website === '') {
         return true
     }
-    if (!fitsFieldLimit('website', website) || /\s/.test(website)) {
+    // `new URL()` also accepts `https:clinic.jp`, which the site cannot link as stored.
+    if (!fitsFieldLimit('website', website) || /\s/.test(website) || !/^https:\/\//i.test(website)) {
         return false
     }
     let url: URL
