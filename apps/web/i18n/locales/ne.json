@@ -161,6 +161,7 @@
     "invalidInformation": "यीमध्ये केही जानकारी मान्य छैन। फारम जाँचेर फेरि प्रयास गर्नुहोस्।",
     "submissionCannotBeApproved": "क्लिनिक र स्वास्थ्यकर्मीका आवश्यक विवरण पूरा नभएसम्म यो विवरण स्वीकृत गर्न सकिँदैन।",
     "placeIdRequired": "यो क्लिनिकलाई यसको Google स्थान चाहिन्छ। क्लिनिकको आफ्नै Google Maps पृष्ठको लिङ्क टाँस्नुहोस्, वा सडक ठेगाना छैन भने अनलाइन संस्थामा चिन्ह लगाउनुहोस्।",
+    "primaryLicenseRequired": "यो स्वास्थ्यकर्मीको एउटा मुख्य लाइसेन्स छान्नुहोस्, जस्तै MD वा DDS।",
     "submissionAlreadyApproved": "यो विवरण पहिले नै स्वीकृत भइसकेको छ।",
     "clinicRequired": "यो स्वास्थ्यकर्मीका लागि क्लिनिक छान्नुहोस्।",
     "japaneseInEnglishField": "अंग्रेजी फिल्डमा जापानी अक्षर छन्।",
@@ -675,10 +676,9 @@
     "selectAdditionalCredentials": "थप योग्यताहरू",
     "placeholderPrimaryLicense": "मुख्य लाइसेन्स छान्नुहोस्",
     "placeholderAdditionalCredentials": "PhD वा MPH जस्ता योग्यता खोज्नुहोस्",
-    "keepBothLicenses": "दुवै लाइसेन्स राख्नुहोस्",
     "licenseRecommendationMd": "सुझाव गरिएको मुख्य लाइसेन्स: MD। तपाईंले नछानेसम्म बिरामीहरूले सेभ गरिएका डिग्रीहरू नै देख्छन्।",
     "licenseRecommendationDental": "सुझाव: एउटै दन्त लाइसेन्समा मिलाउनुहोस्। तपाईंले नछानेसम्म बिरामीहरूले सेभ गरिएका डिग्रीहरू नै देख्छन्।",
-    "licenseRecommendationConfirm": "एकभन्दा बढी क्लिनिकल लाइसेन्स सेभ गरिएका छन्। मुख्य लाइसेन्स छान्नुहोस्, वा दुवै राख्नुहोस्।",
+    "licenseRecommendationConfirm": "एकभन्दा बढी क्लिनिकल लाइसेन्स सेभ गरिएका छन्। एउटा मुख्य लाइसेन्स छान्नुहोस्।",
     "storedHiddenDegrees": "यी पनि सेभ गरिएका छन्, र सार्वजनिक सूचीमा अझै देखिन्छन्: {degrees}",
     "listingShowsSavedDegrees": "सार्वजनिक सूचीमा यहाँ सेभ गरिएका सबै डिग्रीहरू देखिन्छन्।",
     "selectLocales": "बोल्ने भाषाहरू",
@@ -838,7 +838,11 @@
     "submissionRejected": "आवेदन अस्वीकार गरियो",
     "linkedRecordsFailed": "जोडिएको सुविधा वा स्वास्थ्यकर्मी लोड गर्न सकिएन। अहिले स्वीकृत गर्दा यसलाई नयाँ रूपमा थपिनेछ। फेरि प्रयास गर्नुहोस्।",
     "retryLinkedRecords": "फेरि प्रयास गर्नुहोस्",
-    "linkedFacilityReplacesNew": "डाक्टर यस संस्थामा थपिनुहुनेछ। नयाँ संस्था बनाइँदैन, र नयाँ संस्थाको विवरण सुरक्षित गरिँदैन।"
+    "linkedFacilityReplacesNew": "डाक्टर यस संस्थामा थपिनुहुनेछ। नयाँ संस्था बनाइँदैन, र नयाँ संस्थाको विवरण सुरक्षित गरिँदैन।",
+    "approvedReadOnly": "यो सबमिसन स्वीकृत भइसकेको छ र सम्पादन गर्न मिल्दैन।",
+    "approvedEditPublished": "प्रकाशित विवरण बदल्न क्लिनिक वा डाक्टर सम्पादन गर्नुहोस्।",
+    "openApprovedFacility": "क्लिनिक सम्पादन गर्नुहोस्",
+    "openApprovedProfessional": "डाक्टर सम्पादन गर्नुहोस्"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "बोल्ने भाषाहरू",
@@ -848,9 +852,6 @@
     "nameLocale": "नामको भाषा",
     "editName": "यो नाम सम्पादन गर्नुहोस्",
     "closeEditName": "यो नाम सम्पादन गर्न रोक्नुहोस्"
-  },
-  "noteInputField": {
-    "optional": "(ऐच्छिक)"
   },
   "modForm": {
     "edit": "सम्पादन",

@@ -117,6 +117,7 @@
     "invalidInformation": "Alcune di queste informazioni non sono valide. Controlla il modulo e riprova.",
     "submissionCannotBeApproved": "Questa segnalazione non può essere approvata finché i dati obbligatori della struttura e del professionista non sono completi.",
     "placeIdRequired": "Questa clinica ha bisogno del suo luogo Google. Incolla il link alla pagina Google Maps della clinica, oppure seleziona Struttura online se non ha un indirizzo.",
+    "primaryLicenseRequired": "Scegli una licenza principale per questo professionista, per esempio MD o DDS.",
     "submissionAlreadyApproved": "Questa segnalazione è già stata approvata.",
     "clinicRequired": "Scegli una struttura per questo professionista sanitario.",
     "japaneseInEnglishField": "Un campo in inglese contiene caratteri giapponesi.",
@@ -543,10 +544,9 @@
     "selectAdditionalCredentials": "Altre qualifiche",
     "placeholderPrimaryLicense": "Scegli la licenza principale",
     "placeholderAdditionalCredentials": "Cerca qualifiche come PhD o MPH",
-    "keepBothLicenses": "Mantieni entrambe le licenze",
     "licenseRecommendationMd": "Licenza principale suggerita: MD. I titoli salvati restano visibili finché non scegli.",
     "licenseRecommendationDental": "Suggerimento: una sola licenza odontoiatrica. I titoli salvati restano visibili finché non scegli.",
-    "licenseRecommendationConfirm": "È salvata più di una licenza clinica. Scegli quella principale oppure tieni entrambe.",
+    "licenseRecommendationConfirm": "È salvata più di una licenza clinica. Scegli la licenza principale.",
     "storedHiddenDegrees": "Salvati e ancora visibili nella scheda pubblica: {degrees}",
     "listingShowsSavedDegrees": "La scheda pubblica mostra tutti i titoli salvati qui.",
     "romajiName": "Nome in romaji",
@@ -693,7 +693,11 @@
     "useExistingFacility": "Usa questa clinica",
     "linkedRecordsFailed": "Impossibile caricare la struttura o il professionista collegato. Approvando ora verrebbe aggiunto come nuovo. Riprova.",
     "retryLinkedRecords": "Riprova",
-    "linkedFacilityReplacesNew": "Il medico verrà aggiunto a questa struttura. Non viene creata una nuova struttura e i dati della nuova struttura non vengono salvati."
+    "linkedFacilityReplacesNew": "Il medico verrà aggiunto a questa struttura. Non viene creata una nuova struttura e i dati della nuova struttura non vengono salvati.",
+    "approvedReadOnly": "Questa segnalazione è stata approvata e non si può più modificare.",
+    "approvedEditPublished": "Per cambiare ciò che è stato pubblicato, modifica la clinica o il medico.",
+    "openApprovedFacility": "Modifica la clinica",
+    "openApprovedProfessional": "Modifica il medico"
   },
   "specialties": {
     "allergyAndImmunology": "Allergologo/Allergologa",
@@ -798,9 +802,6 @@
     "nameLocale": "Lingua del nome",
     "editName": "Modifica questo nome",
     "closeEditName": "Interrompi la modifica di questo nome"
-  },
-  "noteInputField": {
-    "optional": "(facoltativo)"
   },
   "modInputField": {
     "optional": "Facoltativo"

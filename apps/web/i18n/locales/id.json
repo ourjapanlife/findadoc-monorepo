@@ -161,6 +161,7 @@
     "invalidInformation": "Sebagian informasi ini tidak valid. Periksa formulir dan coba lagi.",
     "submissionCannotBeApproved": "Pengajuan ini belum dapat disetujui sampai data klinik dan tenaga kesehatan yang wajib diisi sudah lengkap.",
     "placeIdRequired": "Klinik ini memerlukan tempat Google-nya. Tempelkan tautan ke halaman Google Maps milik klinik, atau centang Fasilitas online jika tidak punya alamat jalan.",
+    "primaryLicenseRequired": "Pilih satu lisensi utama untuk tenaga kesehatan ini, misalnya MD atau DDS.",
     "submissionAlreadyApproved": "Pengajuan ini sudah disetujui.",
     "clinicRequired": "Pilih klinik untuk tenaga kesehatan ini.",
     "japaneseInEnglishField": "Kolom bahasa Inggris berisi karakter Jepang.",
@@ -675,10 +676,9 @@
     "selectAdditionalCredentials": "Kredensial tambahan",
     "placeholderPrimaryLicense": "Pilih lisensi utama",
     "placeholderAdditionalCredentials": "Cari kredensial seperti PhD atau MPH",
-    "keepBothLicenses": "Pertahankan kedua lisensi",
     "licenseRecommendationMd": "Saran lisensi utama: MD. Pasien tetap melihat gelar yang tersimpan sampai Anda memilih.",
     "licenseRecommendationDental": "Saran penggabungan: satu lisensi dokter gigi. Pasien tetap melihat gelar yang tersimpan sampai Anda memilih.",
-    "licenseRecommendationConfirm": "Tersimpan lebih dari satu lisensi klinis. Pilih lisensi utama, atau pertahankan keduanya.",
+    "licenseRecommendationConfirm": "Tersimpan lebih dari satu lisensi klinis. Pilih satu lisensi utama.",
     "storedHiddenDegrees": "Juga tersimpan, dan masih ditampilkan di daftar publik: {degrees}",
     "listingShowsSavedDegrees": "Daftar publik menampilkan semua gelar yang tersimpan di sini.",
     "selectLocales": "Bahasa yang Digunakan",
@@ -838,7 +838,11 @@
     "submissionRejected": "Pengajuan ditolak",
     "linkedRecordsFailed": "Fasilitas atau tenaga kesehatan yang tertaut tidak dapat dimuat. Menyetujui sekarang akan menambahkannya sebagai data baru. Coba lagi.",
     "retryLinkedRecords": "Coba lagi",
-    "linkedFacilityReplacesNew": "Dokter akan ditambahkan ke fasilitas ini. Fasilitas baru tidak dibuat, dan detail fasilitas baru tidak disimpan."
+    "linkedFacilityReplacesNew": "Dokter akan ditambahkan ke fasilitas ini. Fasilitas baru tidak dibuat, dan detail fasilitas baru tidak disimpan.",
+    "approvedReadOnly": "Kiriman ini sudah disetujui dan tidak bisa diubah.",
+    "approvedEditPublished": "Untuk mengubah yang sudah diterbitkan, edit klinik atau dokternya.",
+    "openApprovedFacility": "Edit klinik",
+    "openApprovedProfessional": "Edit dokter"
   },
   "modDashboardHealthcareProfessionalCard": {
     "spokenLanguages": "Bahasa yang digunakan",
@@ -848,9 +852,6 @@
     "nameLocale": "Bahasa nama",
     "editName": "Edit nama ini",
     "closeEditName": "Berhenti mengedit nama ini"
-  },
-  "noteInputField": {
-    "optional": "(opsional)"
   },
   "modForm": {
     "edit": "Ubah",

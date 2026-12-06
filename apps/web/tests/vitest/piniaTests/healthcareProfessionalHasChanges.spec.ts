@@ -31,8 +31,8 @@ describe('healthcareProfessionalHasChanges', () => {
         expect(healthcareProfessionalHasChanges(saved, { ...saved })).toBe(false)
     })
 
-    it('counts "Keep both licenses" as a change, so it can be saved', () => {
-        expect(healthcareProfessionalHasChanges(saved, { ...saved, licenseReview: LicenseReviewStatus.Confirmed })).toBe(true)
+    it('counts picking the primary license as a change, so it can be saved', () => {
+        expect(healthcareProfessionalHasChanges(saved, { ...saved, degrees: [Degree.Md] })).toBe(true)
     })
 
     it('counts a gender change', () => {

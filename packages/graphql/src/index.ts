@@ -3012,6 +3012,8 @@ export type Submission = {
   facilityId?: Maybe<Scalars['ID']['output']>;
   /** Google Maps URL for the facility associated with this submission. */
   googleMapsUrl: Scalars['String']['output'];
+  /** The healthcare professional approval created from this listing. Null until then. */
+  healthcareProfessionalId?: Maybe<Scalars['ID']['output']>;
   /** Name of the healthcare professional being submitted. */
   healthcareProfessionalName: Scalars['String']['output'];
   /** Healthcare professional data included in this submission. */
@@ -4478,6 +4480,7 @@ export type SubmissionResolvers<ContextType = any, ParentType extends ResolversP
   facility?: Resolver<Maybe<ResolversTypes['FacilitySubmission']>, ParentType, ContextType>;
   facilityId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
   googleMapsUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  healthcareProfessionalId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
   healthcareProfessionalName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   healthcareProfessionals?: Resolver<Maybe<Array<ResolversTypes['HealthcareProfessionalSubmission']>>, ParentType, ContextType>;
   id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;

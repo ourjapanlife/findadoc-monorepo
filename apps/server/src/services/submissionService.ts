@@ -77,15 +77,6 @@ const SUBMISSION_EQ_QUERY_FILTERS = [
     { flag: 'updatedDate' as const, column: 'updated_date' }
 ] as const
 
-/** Scalar fields copied directly onto a submission update patch. */
-const SUBMISSION_SCALAR_UPDATE_FIELDS = [
-    ['googleMapsUrl', 'google_maps_url'],
-    ['healthcareProfessionalName', 'healthcare_professional_name'],
-    ['notes', 'notes']
-] as const satisfies ReadonlyArray<
-    readonly [keyof gqlTypes.UpdateSubmissionInput, keyof SubmissionsTable]
->
-
 /**
  * Resolves at most one DB status from GraphQL boolean status flags.
  * Single-pass: O(n) with no intermediate arrays.
@@ -139,8 +130,8 @@ function listingFacilityAfterUpdate(
 }
 
 /**
- * The column update for a moderator's edit to a submission. Typed as the table's update object,
- * so a misspelled column fails typecheck.
+ * The update for the fields every submission shares. Typed as the table's update object, so a
+ * misspelled column, or a value of the wrong type, fails typecheck.
  */
 function buildSubmissionUpdatePatch(
     current: Pick<Selectable<SubmissionsTable>, 'status' | 'created_date' | 'kind' | 'hps_id' | 'facilities_id'>,
@@ -159,12 +150,14 @@ function buildSubmissionUpdatePatch(
         patch.retain_until = submissionRetainUntil(nextStatus, current.created_date)
     }
 
-    for (const [inputField, column] of SUBMISSION_SCALAR_UPDATE_FIELDS) {
-        const value = fieldsToUpdate[inputField]
-
-        if (value !== undefined) {
-            patch[column] = value
-        }
+    if (fieldsToUpdate.googleMapsUrl !== undefined) {
+        patch.google_maps_url = fieldsToUpdate.googleMapsUrl
+    }
+    if (fieldsToUpdate.healthcareProfessionalName !== undefined) {
+        patch.healthcare_professional_name = fieldsToUpdate.healthcareProfessionalName
+    }
+    if (fieldsToUpdate.notes !== undefined) {
+        patch.notes = fieldsToUpdate.notes
     }
 
     if (fieldsToUpdate.spokenLanguages !== undefined) {
@@ -243,10 +236,10 @@ async function canonicalizeSubmissionMapsUrls(
 
 function mapsUrlForApprovalFacility(submission: {
     google_maps_url: string | null
-    facility_partial: gqlTypes.FacilitySubmission | null
+    facility_partial: gqlTypes.CreateFacilityInput | null
 }): string {
     if (submission.facility_partial) {
-        return (submission.facility_partial as gqlTypes.CreateFacilityInput).contact?.googleMapsUrl ?? ''
+        return submission.facility_partial.contact.googleMapsUrl ?? ''
     }
     return submission.google_maps_url ?? ''
 }
@@ -753,6 +746,12 @@ export const updateSubmission = async (
                 throw new Error('NOT_FOUND')
             }
 
+            // An approved submission is the record of what approval published, so it is read-only.
+            // A later change is made on the facility or professional it created.
+            if (currentSubmission.status === SUBMISSION_STATUS.APPROVED) {
+                refuseUpdate('status', ErrorCode.SUBMISSION_ALREADY_APPROVED, 409)
+            }
+
             // Map boolean flags to status via SUBMISSION_STATUS_FILTERS
             const patch = {
                 ...buildSubmissionUpdatePatch(currentSubmission, fields),
@@ -760,8 +759,8 @@ export const updateSubmission = async (
             }
 
             // Compare-and-set on the status and hps_id read above, so two moderators cannot both
-            // decide, and an approve-and-reopen in between (which sets hps_id) refuses a stale save
-            // instead of letting it move the facility away from the professional approval created.
+            // decide, and an approval in between (which sets hps_id) refuses a stale save instead of
+            // letting it change a submission that is now read-only.
             const updatedSubmission = await transaction
                 .updateTable('submissions')
                 .set(patch)
@@ -774,7 +773,16 @@ export const updateSubmission = async (
                 .executeTakeFirst()
 
             if (updatedSubmission === undefined) {
-                refuseUpdate('status', ErrorCode.SUBMISSION_STATUS_CHANGED, 409)
+                // Read again to tell an approval apart from any other change: an approval makes the
+                // submission read-only, and the form leaves for the dashboard on that code (#138).
+                const latest = await transaction
+                    .selectFrom('submissions')
+                    .select('status')
+                    .where('id', '=', submissionId)
+                    .executeTakeFirst()
+                refuseUpdate('status', latest?.status === SUBMISSION_STATUS.APPROVED
+                    ? ErrorCode.SUBMISSION_ALREADY_APPROVED
+                    : ErrorCode.SUBMISSION_STATUS_CHANGED, 409)
             }
 
             // Map to GraphQL for audit log
@@ -884,6 +892,15 @@ async function tryCreateHealthcareProfessionalForSubmissionInTransaction(
     }
 
     const licensed = licenseColumnsForDegrees(hpInput!.degrees)
+    // Checked here as well as in validateApprovalProfessionalFields: that check is skipped when the
+    // submitted facility lists existing professionals, and this professional is still created.
+    if (licensed.primaryLicense === null) {
+        throw new SubmissionApprovalValidationError([{
+            field: 'healthcareProfessionals[0].degrees',
+            errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED,
+            httpStatus: 400
+        }])
+    }
     // Create HP inline in transaction (NO Supabase calls!)
     const insertedHp = await transaction
         .insertInto('hps')

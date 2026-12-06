@@ -552,6 +552,15 @@
     padding-left: 0;
   }
 
+  /* An empty field in preview shows nothing. Its placeholder example would read as stored data. */
+  [data-mod-mode='preview'] .field::placeholder {
+    color: transparent;
+  }
+
+  [data-mod-mode='preview'] textarea.field {
+    resize: none;
+  }
+
   [data-mod-mode='preview'] select.field {
     appearance: none;
     opacity: 1;
