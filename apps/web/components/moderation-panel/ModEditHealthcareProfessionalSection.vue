@@ -1,5 +1,6 @@
 <template>
     <Loader v-if="moderationScreenStore.editHealthcareProfessionalScreenIsActive()" />
+    <ModRecordNotFound v-if="healthcareProfessionalNotFound" />
     <div
         v-if="isHealthcareProfessionalInitialized"
         class="mod-sheet"
@@ -117,6 +118,8 @@ const facilitiesStore = useFacilitiesStore()
 await facilitiesStore.getFacilities() // Fix a bug where facilities disappear after the user refreshes the page
 
 const isHealthcareProfessionalInitialized: Ref<boolean> = ref(false)
+// Set when the professional in the URL did not load, so the screen says so instead of showing an empty form.
+const healthcareProfessionalNotFound: Ref<boolean> = ref(false)
 
 const hpFormState = computed(() =>
     JSON.parse(stableStringify(hpStore.healthcareProfessionalSectionFields)))
@@ -161,6 +164,7 @@ let healthcareProfessionalSectionLoads = 0
 async function initializeHealthcareProfessionalSection(id: string) {
     const load = ++healthcareProfessionalSectionLoads
     isHealthcareProfessionalInitialized.value = false
+    healthcareProfessionalNotFound.value = false
     // Leaving the edit route clears the id before this section unmounts. There is nothing to load.
     if (!id) {
         return
@@ -173,6 +177,7 @@ async function initializeHealthcareProfessionalSection(id: string) {
     }
     loadingStore.setIsLoading(false)
     if (professional === undefined) {
+        healthcareProfessionalNotFound.value = true
         toast.error(t('modHealthcareProfessionalSection.errorMessageHealthcareProfessionalId'))
         return
     }

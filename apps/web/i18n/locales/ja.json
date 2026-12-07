@@ -539,6 +539,11 @@
     "successMessageApproved": "投稿を承認しました",
     "linkedRecordsFailed": "紐づいた施設または医療従事者を読み込めませんでした。このまま承認すると新規として追加されます。もう一度お試しください。",
     "retryLinkedRecords": "もう一度試す",
+    "confirmLinkButton": "紐付ける",
+    "confirmLinkFacilityTitle": "このクリニックを紐付けますか？",
+    "confirmLinkFacilityMessage": "新しいクリニックの情報が入力されています。クリニックを紐付けている間、その情報は使われず、新しいクリニック名は保存されません。保存する前に紐付けを外せば、情報はフォームに残っています。",
+    "confirmLinkProfessionalTitle": "この医師を紐付けますか？",
+    "confirmLinkProfessionalMessage": "新しい医師の情報が入力されています。医師を紐付けている間、その情報は使われません。紐付けを外すとフォームに残っています。",
     "linkedFacilityReplacesNew": "医師はこの医療機関に追加されます。新しい医療機関は作成されず、新規医療機関の入力内容は保存されません。",
     "approvedReadOnly": "この申請は承認済みのため、編集できません。",
     "approvedEditPublished": "公開した内容を変えるには、医療機関または医師を編集してください。",
@@ -627,7 +632,7 @@
     "cityListUnavailable": "市区町村の一覧を読み込めません",
     "citySuggestionLabel": "市区町村を探す",
     "citySuggestionPlaceholder": "日本の市区町村を検索",
-    "citySuggestionUnmapped": "この候補はこちらの市区町村一覧にありません。一覧から選ぶまで、所在地は未確認のままです。",
+    "citySuggestionUnmapped": "この候補はこちらの市区町村一覧にないため、市区町村は変更していません。一覧から選んでください。",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "市区町村の候補を読み込めません",
     "citySuggestionSaveFailed": "市区町村は選択されましたが、place id は保存されませんでした",
@@ -882,7 +887,9 @@
     "edit": "編集",
     "preview": "プレビュー",
     "previewHint": "プレビューです。変更する前に編集に切り替えてください。",
-    "editHint": "編集中です。読むだけならプレビューに戻してください。"
+    "editHint": "編集中です。読むだけならプレビューに戻してください。",
+    "notFoundTitle": "このレコードを読み込めませんでした",
+    "notFoundMessage": "存在しないか、接続に失敗した可能性があります。戻って一覧から開いてください。この画面では保存できません。"
   },
   "modInputField": {
     "optional": "任意"

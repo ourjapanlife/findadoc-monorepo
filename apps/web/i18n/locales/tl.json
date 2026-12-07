@@ -595,7 +595,7 @@
     "cityListUnavailable": "Hindi makuha ang listahan ng lungsod",
     "citySuggestionLabel": "Maghanap ng lungsod",
     "citySuggestionPlaceholder": "Maghanap ng mga lungsod sa Japan",
-    "citySuggestionUnmapped": "Wala ang mungkahing ito sa aming listahan ng lungsod. Mananatiling hindi beripikado ang lokasyon hanggang pumili ka mula sa listahan.",
+    "citySuggestionUnmapped": "Wala ang mungkahing ito sa aming listahan ng lungsod, kaya hindi binago ang lungsod. Pumili ng lungsod mula sa listahan.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "Hindi available ang mga mungkahi ng lungsod",
     "citySuggestionSaveFailed": "Napili ang lungsod, pero hindi na-save ang place id",
@@ -675,6 +675,11 @@
     "useExistingFacility": "Gamitin ang klinikang ito",
     "linkedRecordsFailed": "Hindi ma-load ang naka-link na pasilidad o propesyonal. Kapag inaprubahan ngayon, idaragdag ito bilang bago. Subukang muli.",
     "retryLinkedRecords": "Subukang muli",
+    "confirmLinkButton": "I-link",
+    "confirmLinkFacilityTitle": "I-link ang klinikang ito?",
+    "confirmLinkFacilityMessage": "May tinype kang detalye ng bagong klinika. Habang may naka-link na klinika, hindi ginagamit ang mga detalyeng iyon at hindi nase-save ang pangalan ng bagong klinika. Kapag inalis mo ang link bago mag-save, nasa form pa rin ang mga ito.",
+    "confirmLinkProfessionalTitle": "I-link ang doktor na ito?",
+    "confirmLinkProfessionalMessage": "May tinype kang detalye ng bagong doktor. Habang may naka-link na doktor, hindi ginagamit ang mga detalyeng iyon. Mananatili ang mga ito sa form kapag inalis mo ang link.",
     "linkedFacilityReplacesNew": "Idaragdag ang doktor sa pasilidad na ito. Walang bagong pasilidad na gagawin, at hindi ise-save ang mga detalye ng bagong pasilidad.",
     "approvedReadOnly": "Naaprubahan na ang submission na ito at hindi na ito mae-edit.",
     "approvedEditPublished": "Para baguhin ang nailathala, i-edit ang klinika o ang doktor.",
@@ -1234,7 +1239,9 @@
     "edit": "I-edit",
     "preview": "Paunang tingin",
     "previewHint": "Preview. Lumipat sa edit bago baguhin ang anuman.",
-    "editHint": "Ine-edit. Bumalik sa preview kung babasahin mo lang."
+    "editHint": "Ine-edit. Bumalik sa preview kung babasahin mo lang.",
+    "notFoundTitle": "Hindi ma-load ang record na ito",
+    "notFoundMessage": "Maaaring wala ito, o pumalya ang koneksyon. Bumalik at buksan ito mula sa listahan. Walang maise-save dito."
   },
   "toast": {
     "successTitle": "Tapos na",
