@@ -68,6 +68,7 @@
                     <ModTokenList
                         :labels="linkedFacilityLabels"
                         removable
+                        input-id="mod-edit-submission-form-facilities"
                         @remove="removeLinkedFacility"
                     />
                     <p
@@ -123,6 +124,7 @@
                     <ModTokenList
                         :labels="linkedHealthcareProfessionalLabels"
                         removable
+                        input-id="mod-edit-submission-form-healthcare-professionals"
                         @remove="removeLinkedHealthcareProfessional"
                     />
                     <p

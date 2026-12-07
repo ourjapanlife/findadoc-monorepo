@@ -240,7 +240,7 @@ const activeOptionId = computed(() => (isListOpen.value && filteredItems.value.l
 /** What the polite live region says: the result count, or that the search is running or failed. */
 const liveMessage = computed(() => {
     if (!isListOpen.value) return ''
-    if (searching && !filteredItems.value.length) return t('modSearchBar.searching')
+    if (searching) return t('modSearchBar.searching')
     if (searchFailed && !filteredItems.value.length) return t('modSearchBar.searchFailed')
     return t('modSearchBar.resultCount', { count: searchResultCount.value }, searchResultCount.value)
 })

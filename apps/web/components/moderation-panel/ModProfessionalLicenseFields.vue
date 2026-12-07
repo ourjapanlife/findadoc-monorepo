@@ -63,6 +63,7 @@
         <ModTokenList
             :labels="credentialLabels"
             removable
+            input-id="additional-credentials"
             data-testid="mod-additional-credential-tokens"
             @remove="removeCredential"
         />

@@ -1722,7 +1722,8 @@
   "moderationListErrors": {
     "submissions": "Pengajuan tidak dapat dimuat. Coba lagi.",
     "facilities": "Klinik tidak dapat dimuat. Coba lagi.",
-    "professionals": "Tenaga kesehatan tidak dapat dimuat. Coba lagi."
+    "professionals": "Tenaga kesehatan tidak dapat dimuat. Coba lagi.",
+    "linkedProfessionals": "Tenaga kesehatan di fasilitas ini tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi."
   },
   "paymentOptions": {
     "types": {

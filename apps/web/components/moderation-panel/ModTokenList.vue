@@ -1,6 +1,7 @@
 <template>
     <ul
         v-if="labels.length"
+        ref="list"
         class="mod-token-list m-0 mt-2 flex list-none flex-wrap gap-2 p-0"
     >
         <li
@@ -17,7 +18,7 @@
                     text-primary-text hover:bg-accent-bg"
                 :aria-label="t('modTokenList.remove', { name: label })"
                 data-testid="mod-token-remove"
-                @click="emit('remove', index)"
+                @click="remove(index)"
             >
                 <span aria-hidden="true">×</span>
             </button>
@@ -33,6 +34,7 @@
 </template>
 
 <script setup lang="ts">
+import { nextTick, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 
@@ -41,9 +43,11 @@ import { useModerationFormEditing } from '~/composables/useModerationFormMode'
  * leaving a blank gap, and in edit mode each chip has its own × so a value can be removed
  * without reopening the search. The parent removes the value at the emitted index.
  */
-defineProps<{
+const props = defineProps<{
     labels: string[]
     removable?: boolean
+    /** The picker's input, which takes focus when the last chip is removed. */
+    inputId?: string
 }>()
 
 const emit = defineEmits<{
@@ -52,4 +56,15 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()
+const list = ref<HTMLUListElement>()
+
+/** Removes one chip and keeps focus in the picker: the next ×, else the previous one, else the input. */
+async function remove(index: number) {
+    emit('remove', index)
+    await nextTick()
+    const buttons = [...list.value?.querySelectorAll<HTMLButtonElement>('[data-testid="mod-token-remove"]') ?? []]
+    const input = props.inputId ? document.getElementById(props.inputId) : null
+    const target = buttons[index] ?? buttons[index - 1] ?? input
+    target?.focus()
+}
 </script>

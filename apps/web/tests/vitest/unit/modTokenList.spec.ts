@@ -1,5 +1,6 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { flushPromises, mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
+import { defineComponent, h, ref } from 'vue'
 import { Locale } from '@findadoc/graphql'
 import { createI18n } from 'vue-i18n'
 import enUS from '~/i18n/locales/en.json'
@@ -40,6 +41,52 @@ describe('ModTokenList', () => {
         const wrapper = mountTokens(['MD'])
 
         expect(wrapper.find('[data-testid="mod-token-remove"]').exists()).toBe(false)
+    })
+})
+
+describe('ModTokenList focus after a removal', () => {
+    afterEach(() => {
+        document.body.innerHTML = ''
+    })
+
+    /** A picker input and its chips, removing the value the list asks for, as the pickers do. */
+    function mountPicker(initial: string[]) {
+        const labels = ref([...initial])
+        const Host = defineComponent({
+            setup: () => () => h('div', [
+                h('input', { id: 'picker-input' }),
+                h(ModTokenList, {
+                    labels: labels.value,
+                    removable: true,
+                    inputId: 'picker-input',
+                    onRemove: (index: number) => {
+                        labels.value = withoutIndex(labels.value, index)
+                    }
+                })
+            ])
+        })
+        return mount(Host, {
+            attachTo: document.body,
+            global: { plugins: [i18n], stubs: { ChipTag: { props: ['label'], template: '<span>{{ label }}</span>' } } }
+        })
+    }
+
+    const removeButton = (name: string) => document.querySelector<HTMLButtonElement>(`[aria-label="Remove ${name}"]`)
+
+    it('moves focus to the next chip, then the previous one, then the picker input', async () => {
+        const wrapper = mountPicker(['English', 'French', 'German'])
+
+        removeButton('French')?.click()
+        await flushPromises()
+        expect(document.activeElement).toBe(removeButton('German'))
+
+        removeButton('German')?.click()
+        await flushPromises()
+        expect(document.activeElement).toBe(removeButton('English'))
+
+        removeButton('English')?.click()
+        await flushPromises()
+        expect(document.activeElement).toBe(wrapper.get('#picker-input').element)
     })
 })
 

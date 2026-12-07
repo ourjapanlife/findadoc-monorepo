@@ -1722,7 +1722,8 @@
   "moderationListErrors": {
     "submissions": "Die Einreichungen konnten nicht geladen werden. Versuchen Sie es erneut.",
     "facilities": "Die Kliniken konnten nicht geladen werden. Versuchen Sie es erneut.",
-    "professionals": "Die Gesundheitsfachkräfte konnten nicht geladen werden. Versuchen Sie es erneut."
+    "professionals": "Die Gesundheitsfachkräfte konnten nicht geladen werden. Versuchen Sie es erneut.",
+    "linkedProfessionals": "Die Fachkräfte dieser Einrichtung konnten nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut."
   },
   "paymentOptions": {
     "types": {

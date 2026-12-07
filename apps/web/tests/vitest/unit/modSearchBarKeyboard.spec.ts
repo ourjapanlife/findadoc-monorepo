@@ -10,7 +10,7 @@ import ModInputField from '~/components/moderation-panel/ModInputField.vue'
 const i18n = createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': enUS }, missingWarn: false })
 const LANGUAGES = ['en_US', 'ja_JP', 'fr_FR']
 
-function mountLanguagePicker(options: { searchFailed?: boolean, onParentEscape?: () => void } = {}) {
+function mountLanguagePicker(options: { searchFailed?: boolean, searching?: boolean, onParentEscape?: () => void } = {}) {
     const selected = ref<string[]>([])
     const Host = defineComponent({
         components: { ModSearchBar },
@@ -19,6 +19,7 @@ function mountLanguagePicker(options: { searchFailed?: boolean, onParentEscape?:
                 selected,
                 languages: LANGUAGES,
                 searchFailed: options.searchFailed ?? false,
+                searching: options.searching ?? false,
                 display: (code: string) => [code],
                 // Stands in for a dialog that closes on Escape
                 onParentKeydown: (event: KeyboardEvent) => {
@@ -37,6 +38,7 @@ function mountLanguagePicker(options: { searchFailed?: boolean, onParentEscape?:
                     place-holder-text="Search languages"
                     no-match-text="None"
                     :search-failed="searchFailed"
+                    :searching="searching"
                     :fields-to-display-callback="display"
                     :default-suggestions="languages"
                 />
@@ -221,6 +223,16 @@ describe('moderation search picker keyboard use', () => {
         await wrapper.get('input').trigger('focus')
 
         expect(status.text()).to.equal(`${LANGUAGES.length} results`)
+        wrapper.unmount()
+    })
+
+    it('says it is searching while a search runs, even with earlier results listed', async () => {
+        const { wrapper } = mountLanguagePicker({ searching: true })
+
+        await wrapper.get('input').trigger('focus')
+
+        expect(visibleOptions().length).to.equal(LANGUAGES.length)
+        expect(wrapper.get('[data-testid="mod-search-bar-status"]').text()).to.equal('Searching…')
         wrapper.unmount()
     })
 

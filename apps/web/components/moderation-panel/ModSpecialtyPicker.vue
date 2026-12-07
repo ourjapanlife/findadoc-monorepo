@@ -54,6 +54,7 @@
         <ModTokenList
             :labels="selectedLabels"
             removable
+            :input-id="specialtyField.id"
             @remove="removeSpecialty"
         />
     </div>

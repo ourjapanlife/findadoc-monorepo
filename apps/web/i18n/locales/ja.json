@@ -1722,7 +1722,8 @@
   "moderationListErrors": {
     "submissions": "申請を読み込めませんでした。もう一度お試しください。",
     "facilities": "医療機関を読み込めませんでした。もう一度お試しください。",
-    "professionals": "医療従事者を読み込めませんでした。もう一度お試しください。"
+    "professionals": "医療従事者を読み込めませんでした。もう一度お試しください。",
+    "linkedProfessionals": "この医療機関の医療従事者を読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
   },
   "paymentOptions": {
     "types": {

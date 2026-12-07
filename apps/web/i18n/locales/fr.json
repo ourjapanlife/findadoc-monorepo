@@ -1722,7 +1722,8 @@
   "moderationListErrors": {
     "submissions": "Les soumissions n’ont pas pu être chargées. Réessayez.",
     "facilities": "Les établissements n’ont pas pu être chargés. Réessayez.",
-    "professionals": "Les professionnels de santé n’ont pas pu être chargés. Réessayez."
+    "professionals": "Les professionnels de santé n’ont pas pu être chargés. Réessayez.",
+    "linkedProfessionals": "Les professionnels de cet établissement n’ont pas pu être chargés. Rechargez la page pour réessayer."
   },
   "paymentOptions": {
     "types": {

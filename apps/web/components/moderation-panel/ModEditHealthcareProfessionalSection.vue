@@ -64,6 +64,7 @@
                     <ModTokenList
                         :labels="spokenLanguageLabels"
                         removable
+                        :input-id="languagesField.id"
                         @remove="removeSpokenLanguage"
                     />
                 </div>

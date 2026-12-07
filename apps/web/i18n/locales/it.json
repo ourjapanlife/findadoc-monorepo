@@ -1722,7 +1722,8 @@
   "moderationListErrors": {
     "submissions": "Non è stato possibile caricare le segnalazioni. Riprova.",
     "facilities": "Non è stato possibile caricare le strutture. Riprova.",
-    "professionals": "Non è stato possibile caricare i professionisti sanitari. Riprova."
+    "professionals": "Non è stato possibile caricare i professionisti sanitari. Riprova.",
+    "linkedProfessionals": "Non è stato possibile caricare i professionisti di questa struttura. Ricarica la pagina per riprovare."
   },
   "paymentOptions": {
     "types": {

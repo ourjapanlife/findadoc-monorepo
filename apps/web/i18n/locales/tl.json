@@ -1722,7 +1722,8 @@
   "moderationListErrors": {
     "submissions": "Hindi ma-load ang mga pagsusumite. Subukan muli.",
     "facilities": "Hindi ma-load ang mga klinika. Subukan muli.",
-    "professionals": "Hindi ma-load ang mga propesyonal sa kalusugan. Subukan muli."
+    "professionals": "Hindi ma-load ang mga propesyonal sa kalusugan. Subukan muli.",
+    "linkedProfessionals": "Hindi ma-load ang mga propesyonal sa pasilidad na ito. I-reload ang page para subukan muli."
   },
   "paymentOptions": {
     "types": {

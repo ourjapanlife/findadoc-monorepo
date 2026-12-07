@@ -104,6 +104,7 @@ import { useDirectoryPickerSearch } from '~/composables/useDirectoryPickerSearch
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { fetchHealthcareProfessionalsWithCount } from '~/utils/graphqlHelpers'
 import { formatFirstLocalizedFullName } from '~/utils/nameUtils'
+import { toastModerationLoadError } from '~/utils/moderationListToast'
 import {
     PROFESSIONAL_LINK_STATE,
     addProfessionalLink,
@@ -199,7 +200,11 @@ async function loadLinked(ids: string[]) {
             known.value.set(professional.id, professional)
         }
     } catch (error) {
+        if (request !== linkedRequest) {
+            return
+        }
         console.error('Loading linked professionals failed', error)
+        toastModerationLoadError('moderationListErrors.linkedProfessionals')
     }
 }
 

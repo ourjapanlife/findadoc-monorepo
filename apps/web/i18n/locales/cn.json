@@ -1722,7 +1722,8 @@
   "moderationListErrors": {
     "submissions": "无法加载提交。请重试。",
     "facilities": "无法加载医疗机构。请重试。",
-    "professionals": "无法加载医疗人员。请重试。"
+    "professionals": "无法加载医疗人员。请重试。",
+    "linkedProfessionals": "无法加载该机构的医疗人员。请刷新页面后重试。"
   },
   "paymentOptions": {
     "types": {

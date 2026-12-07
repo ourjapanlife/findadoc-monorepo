@@ -1722,7 +1722,8 @@
   "moderationListErrors": {
     "submissions": "Não foi possível carregar os envios. Tente novamente.",
     "facilities": "Não foi possível carregar as clínicas. Tente novamente.",
-    "professionals": "Não foi possível carregar os profissionais de saúde. Tente novamente."
+    "professionals": "Não foi possível carregar os profissionais de saúde. Tente novamente.",
+    "linkedProfessionals": "Não foi possível carregar os profissionais deste estabelecimento. Recarregue a página para tentar novamente."
   },
   "paymentOptions": {
     "types": {

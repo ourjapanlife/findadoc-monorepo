@@ -1722,7 +1722,8 @@
   "moderationListErrors": {
     "submissions": "Không tải được danh sách gửi. Hãy thử lại.",
     "facilities": "Không tải được danh sách cơ sở. Hãy thử lại.",
-    "professionals": "Không tải được danh sách nhân viên y tế. Hãy thử lại."
+    "professionals": "Không tải được danh sách nhân viên y tế. Hãy thử lại.",
+    "linkedProfessionals": "Không tải được nhân viên y tế của cơ sở này. Hãy tải lại trang để thử lại."
   },
   "paymentOptions": {
     "types": {
