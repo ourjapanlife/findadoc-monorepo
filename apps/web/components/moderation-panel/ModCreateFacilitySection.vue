@@ -316,7 +316,7 @@
                     :data-testid="`healthcare-professional-card-${index}`"
                     :healthcare-professional="healthcareProfessional"
                     :healthcare-professionals-related-to-facility="healthcareProfessionalsRelatedToFacility"
-                    :show-trash-can="false"
+                    @remove="removeSelectedHealthcareProfessional"
                 />
             </div>
         </ModAccordion>
@@ -375,6 +375,11 @@ const selectedHealthcareProfessionalsModel = computed({
             = newValue.map(healthcareProfessional => healthcareProfessional.id)
     }
 })
+
+function removeSelectedHealthcareProfessional(id: string) {
+    selectedHealthcareProfessionalsModel.value = selectedHealthcareProfessionals.value
+        .filter(healthcareProfessional => healthcareProfessional.id !== id)
+}
 
 const defaultHealthcareProfessionalSuggestions: Ref<HealthcareProfessional[]> = ref([])
 
@@ -447,13 +452,8 @@ function clearCreateCity() {
     facilityStore.createFacilityFields.contact.address.cityJa = ''
 }
 
-function applySuggestedCreateCity(city: (CityOption & { prefectureJa: string }) | null) {
+function applySuggestedCreateCity(city: CityOption & { prefectureJa: string }) {
     const address = facilityStore.createFacilityFields.contact.address
-    if (!city) {
-        applyCreateCity(null)
-        return
-    }
-
     address.prefectureEn = city.prefectureEn
     address.prefectureJa = city.prefectureJa
     applyCreateCity(city)
