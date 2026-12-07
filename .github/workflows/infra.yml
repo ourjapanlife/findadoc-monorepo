@@ -81,6 +81,8 @@ jobs:
     permissions:
       contents: read
       id-token: write
+      # Starts the Web workflow after the deploy.
+      actions: write
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -120,4 +122,30 @@ jobs:
           SLASHED: '0'
           NOT_FOUND_PAGE: '1'
           APEX_URL: https://findadoc.jp
+
+      # Amplify applies new custom headers only when the site is next published, so publish main again.
+      - name: Publish the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run web.yml --ref main
+
+  headers:
+    name: Check the live headers
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # Waits out the Web run, which can queue behind another one and then prerender for half an hour.
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Passes once any Web run published after the deploy. A newer push to main can replace the run
+      # the deploy started while it waits; that newer run publishes instead.
+      - name: Wait for the new headers on the live site
+        run: bash .github/scripts/check-site-urls.sh https://www.findadoc.jp
+        env:
+          SLASHED: '0'
           HEADERS: '1'
+          ATTEMPTS: '45'
+          WAIT_SECONDS: '90'

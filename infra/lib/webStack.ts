@@ -241,6 +241,12 @@ export function siteRules(domainName = 'findadoc.jp'): CfnApp.CustomRuleProperty
 
 type HeaderRule = { pattern: string, headers: Array<{ key: string, value: string }> }
 
+/**
+ * Markdown twins are copies of pages for agents, listed in `llms.txt`. Search engines index the HTML page
+ * instead: `noindex` keeps a twin from competing with its page. Agents that fetch a twin still read it.
+ */
+export const MARKDOWN_NOINDEX = { key: 'X-Robots-Tag', value: 'noindex' }
+
 // Text files that agents read. Without a charset, a client may not read the Japanese in them as UTF-8.
 const TEXT_FILE_TYPES = [
     { pattern: '**/*.md', contentType: 'text/markdown; charset=utf-8' },
@@ -277,7 +283,10 @@ function headerRules(): HeaderRule[] {
     return [
         ...TEXT_FILE_TYPES.map(({ pattern, contentType }) => ({
             pattern,
-            headers: [{ key: 'Content-Type', value: contentType }],
+            headers: [
+                { key: 'Content-Type', value: contentType },
+                ...(pattern === '**/*.md' ? [MARKDOWN_NOINDEX] : []),
+            ],
         })),
         ...IMMUTABLE_ASSET_PATTERNS.map(pattern => ({
             pattern,
