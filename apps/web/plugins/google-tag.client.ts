@@ -1,6 +1,6 @@
 import { defineNuxtPlugin, useRouter } from '#imports'
 import { useGoogleTagIds } from '~/composables/useConsent'
-import { isGoogleTagExcludedPath } from '~/utils/analyticsExclusions'
+import { googleTagNavigation, shouldLoadGoogleTagAfter } from '~/utils/analyticsExclusions'
 import { isGoogleTagLoaded, loadGoogleTag, parseConsentCookie, restoreConsent } from '~/utils/consent'
 
 /**
@@ -15,7 +15,7 @@ export default defineNuxtPlugin(() => {
 
     const router = useRouter()
     router.beforeEach(to => {
-        if (isGoogleTagExcludedPath(to.path) && isGoogleTagLoaded(document)) {
+        if (googleTagNavigation(to.path, isGoogleTagLoaded(document)) === 'reload') {
             window.location.assign(to.fullPath)
             return false
         }
@@ -23,7 +23,7 @@ export default defineNuxtPlugin(() => {
     })
     // Arriving on a booking page and then leaving it: load the tag the visitor accepted.
     router.afterEach(to => {
-        if (!isGoogleTagExcludedPath(to.path) && parseConsentCookie(document.cookie) === 'granted') {
+        if (shouldLoadGoogleTagAfter(to.path, parseConsentCookie(document.cookie) === 'granted')) {
             loadGoogleTag(tagIds, window, document)
         }
     })
