@@ -491,13 +491,16 @@
     "copy": "Sao chép",
     "copied": "Đã sao chép",
     "copyFailed": "Không thể sao chép mã. Hãy chọn và sao chép thủ công.",
-    "copyLabel": "Sao chép {label} {id}"
+    "copyLabel": "Sao chép {label} {id}",
+    "submissionId": "Mã bài gửi"
   },
   "modEditSubmissionTopNav": {
     "updateAndExit": "Lưu và thoát.",
     "approve": "Phê duyệt",
     "reject": "Từ chối",
-    "update": "Lưu"
+    "update": "Lưu",
+    "approveAndNext": "Phê duyệt và tiếp",
+    "rejectAndNext": "Từ chối và tiếp"
   },
   "modCorrectionReview": {
     "reportedOn": "Báo cáo ngày {date}",
@@ -603,19 +606,16 @@
   },
   "modFacilitySection": {
     "addresses": "Địa chỉ.",
-    "onlineLabel": "Cơ sở trực tuyến",
-    "onlineHint": "Tùy chọn. Chỉ chọn khi cơ sở không có địa chỉ đường phố. Khi đó không cần địa chỉ, thành phố và bản đồ.",
-    "contactInformation": "Thông tin liên lạc",
+    "onlineHint": "Chọn Chỉ trực tuyến cho phòng khám không có địa chỉ đường phố. Khi đó không cần địa chỉ, thành phố và ghim bản đồ.",
+    "contactInformation": "Tên và liên hệ",
     "facilityHeading": "Thông tin cơ sở",
-    "googleMapsInformation": "Thông tin Google Maps",
     "placeMatchHeading": "Địa điểm Google",
     "placeMatchFind": "Tìm địa điểm khớp",
-    "placeMatchSave": "Lưu place ID này",
+    "placeMatchSave": "Liên kết địa điểm này",
     "placeMatchSaved": "Đã lưu place ID",
     "placeMatchLow": "Độ tin cậy thấp",
     "placeMatchHigh": "Khớp rõ",
     "placeMatchEmpty": "Không có địa điểm nào khớp với phòng khám này.",
-    "placeMatchCurrent": "Place ID đã lưu",
     "placeMatchError": "Không lưu được place ID này.",
     "inputErrorMessageFacilityAddressLine1Ja": "Địa chỉ Nhật Bản không hợp lệ",
     "inputErrorMessageFacilityAddressLine1En": "Địa chỉ tiếng Anh không hợp lệ",
@@ -665,14 +665,10 @@
     "placeholderTextFacilityPostalCode": "Ví dụ: 186-0000",
     "placeholderTextFacilityWebsite": "Ví.dụ http://www.example.com/",
     "errorMessageFacilityId": "Không tìm thấy ID cơ sở",
-    "existingHPHeading": "Nhân viên y tế hiện tại tại cơ sở",
-    "addHealthcareProfessional": "Thêm nhân viên y tế đã có",
-    "noHPSelected": "Chưa chọn nhân viên y tế",
     "placeholderTextFacilityAddressLine1En": "Địa chỉ đường",
     "noHealthcareProfessionalFound": "Không có nhân viên y tế khớp",
     "fillFromMaps": "Điền các ô trống từ liên kết này",
     "fillFromMapsHint": "Điền tên, địa chỉ và ghim còn trống từ liên kết Maps. Ô đã có nội dung được giữ nguyên.",
-    "fillFromMapsDone": "Đã điền {count} ô trống từ liên kết Maps.",
     "fillFromMapsNone": "Không còn ô trống để điền từ liên kết này.",
     "fillFromMapsFailed": "Không đọc được liên kết này. Hãy mở trong Maps và sao chép thông tin.",
     "japaneseInsuranceLabel": "Bảo hiểm y tế công của Nhật",
@@ -707,7 +703,35 @@
     "verificationHint": "Chỉ xác nhận phòng khám sau khi trang web của phòng khám hoặc một cuộc gọi khớp với tên, địa chỉ và số điện thoại ở đây. Phòng khám đã xác nhận sẽ có một liên kết nhỏ \"Phát hiện lỗi?\". Các phòng khám khác sẽ nhờ người đọc giúp xác nhận.",
     "verificationUnverified": "Chưa xác minh",
     "verificationConfirmed": "Đã xác nhận",
-    "verificationNeedsCity": "Hãy thêm thành phố trước khi xác nhận phòng khám này."
+    "verificationNeedsCity": "Hãy thêm thành phố trước khi xác nhận phòng khám này.",
+    "locationHeading": "Vị trí",
+    "locationKindLabel": "Trực tiếp hoặc chỉ trực tuyến",
+    "locationInPerson": "Phòng khám trực tiếp",
+    "locationOnline": "Chỉ trực tuyến",
+    "mapPinHeading": "Ghim bản đồ",
+    "labelFacilityPrefecture": "Tỉnh",
+    "placeholderSelectPrefecture": "Chọn tỉnh",
+    "labelFacilityCity": "Thành phố (Tokyo: quận)",
+    "citySearchPlaceholder": "Nhập để tìm trong danh sách",
+    "cityChoosePrefectureFirst": "Hãy chọn tỉnh trước",
+    "cityWardHint": "Ở Tokyo, hãy chọn quận. Ở nơi khác, quận của thành phố được chỉ định thuộc về thành phố đó: quận Hakata ở Fukuoka là Fukuoka.",
+    "cityNoMatch": "Không có thành phố nào trong tỉnh này khớp.",
+    "cityClear": "Xóa thành phố",
+    "cityCantFind": "Không tìm thấy? Tìm thành phố trên Google",
+    "cityUnverified": "Thành phố đã lưu “{city}” không có trong danh sách chính thức. Hãy chọn thành phố mà nó thuộc về.",
+    "fillFromMapsFilled": "Đã điền từ Maps: {fields}. Kiểm tra các trường được tô sáng trước khi lưu.",
+    "fillFromMapsPickCity": "Maps đưa ra một thành phố không có trong danh sách chính thức. Hãy chọn thành phố.",
+    "placeMatchLinked": "Đã liên kết với địa điểm Google",
+    "placeMatchSavesNow": "Lưu ngay",
+    "placeMatchSavesNowHint": "Liên kết một địa điểm sẽ lưu ngay. Không cần chờ Cập nhật.",
+    "professionalsHeading": "Nhân viên y tế tại phòng khám này",
+    "professionalsEmpty": "Chưa có nhân viên y tế nào được liên kết với phòng khám này.",
+    "professionalsSearchLabel": "Thêm nhân viên y tế",
+    "professionalNew": "Mới",
+    "professionalRemoving": "Sẽ xóa khi Cập nhật",
+    "professionalRemove": "Xóa {name}",
+    "professionalUndo": "Hoàn tác",
+    "professionalUndoLabel": "Giữ {name}"
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "Mã cơ sở vật chất là bắt buộc để cập nhật cơ sở vật chất.",
@@ -716,8 +740,6 @@
     "labelHealthcareProfessionalLastName": "Họ",
     "labelHealthcareProfessionalMiddleName": "Tên đệm",
     "placeholderTextHealthcareProfessionalSearchbar": "Tìm kiếm theo tên hoặc ID để thêm bác sĩ.",
-    "submissionConfirmationAcceptanceButton": "Vâng, gửi đi",
-    "submissionConfirmationMessage": "Bạn có chắc chắn muốn gửi mẫu đơn này không?",
     "submissionRejected": "Đã từ chối nội dung gửi",
     "rejectSubmissionConfirmationMessage": "Từ chối nội dung gửi này?",
     "rejectSubmissionConfirmationButton": "Có, từ chối",
@@ -736,10 +758,38 @@
     "confirmLinkProfessionalTitle": "Liên kết bác sĩ này?",
     "confirmLinkProfessionalMessage": "Bạn đã nhập thông tin bác sĩ mới. Khi đang liên kết một bác sĩ, thông tin đó không được dùng. Thông tin vẫn còn trong biểu mẫu nếu bạn gỡ liên kết.",
     "linkedFacilityReplacesNew": "Bác sĩ sẽ được thêm vào cơ sở này. Không tạo cơ sở mới và thông tin cơ sở mới sẽ không được lưu.",
+    "linkedProfessionalsReplaceNew": "Các bác sĩ đã chọn sẽ được thêm vào cơ sở. Không tạo bác sĩ mới và thông tin bác sĩ mới sẽ không được dùng.",
     "approvedReadOnly": "Bài gửi này đã được duyệt và không thể chỉnh sửa.",
     "approvedEditPublished": "Để thay đổi nội dung đã đăng, hãy chỉnh sửa phòng khám hoặc bác sĩ.",
     "openApprovedFacility": "Chỉnh sửa phòng khám",
-    "openApprovedProfessional": "Chỉnh sửa bác sĩ"
+    "openApprovedProfessional": "Chỉnh sửa bác sĩ",
+    "approveConfirmButton": "Phê duyệt",
+    "approveOutcome": {
+      "createBoth": "Tạo cơ sở {clinic} và bác sĩ {doctor}, liên kết với nhau.",
+      "newDoctorExistingClinic": "Tạo bác sĩ {doctor} và liên kết với cơ sở đã có {clinic}.",
+      "newClinicExistingDoctor": "Tạo cơ sở {clinic} và liên kết bác sĩ đã có {doctor} với cơ sở đó.",
+      "linkExisting": "Liên kết bác sĩ đã có {doctor} với cơ sở đã có {clinic}. Không tạo mục mới nào."
+    },
+    "submittedOn": "Gửi lúc {date}",
+    "approveProblemsHeading": "Cần những mục sau để phê duyệt. Sửa rồi phê duyệt lại:",
+    "approveProblemInsuranceSource": "Ghi chú nguồn (tự chi trả)",
+    "approveProblemSpecialties": "Chuyên khoa",
+    "approveWarningMapsMatch": "Kiểm tra trước: liên kết Maps trùng với cơ sở đã có trong danh sách {clinic}.",
+    "approveWarningClinicDuplicates": "Kiểm tra trước: cơ sở trong danh sách có cùng tên hoặc số điện thoại: {clinics}.",
+    "approveWarningDoctorDuplicates": "Kiểm tra trước: bác sĩ trong danh sách có cùng tên: {doctors}.",
+    "queueEmpty": "Đó là bài gửi cuối cùng trong hàng đợi này.",
+    "submittedName": "Tên đã gửi",
+    "submittedNameReadAsRomaji": "Đã điền làm tên romaji: {name}",
+    "submittedNameReadAsJapanese": "Đã điền làm tên tiếng Nhật: {name}",
+    "submittedNameNotSplit": "Không tự tách được. Hãy nhập cả hai tên bên dưới.",
+    "submittedNameFamily": "họ {name}",
+    "submittedNameGiven": "tên {name}",
+    "submittedNameMiddle": "tên đệm {name}",
+    "possibleDuplicateClinics": "Cơ sở trong danh sách có thể là cùng một nơi",
+    "possibleDuplicateDoctors": "Bác sĩ trong danh sách có cùng tên",
+    "useExistingDoctor": "Dùng bác sĩ này",
+    "duplicateReasonName": "cùng tên",
+    "duplicateReasonPhone": "cùng điện thoại"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Không thể hoàn tất. Vui lòng thử lại.",
@@ -787,11 +837,6 @@
     "alreadyHidden": "Cơ sở này đã bị ẩn. Hãy tải lại trang để xem.",
     "notHidden": "Cơ sở này không bị ẩn. Hãy tải lại trang để xem.",
     "facilityHidden": "Cơ sở này đang bị ẩn. Hãy hiện lại trước khi lưu trữ."
-  },
-  "modDashboardHealthcareProfessionalCard": {
-    "spokenLanguages": "Ngôn ngữ sử dụng",
-    "editName": "Sửa tên này",
-    "closeEditName": "Dừng sửa tên này"
   },
   "specialties": {
     "allergyAndImmunology": "Dị ứng và Miễn dịch học",
@@ -889,7 +934,11 @@
     "kyushu": "Kyushu và Okinawa"
   },
   "modInputField": {
-    "optional": "Không bắt buộc"
+    "optional": "Không bắt buộc",
+    "required": "Trường này là bắt buộc.",
+    "invalid": "Hãy kiểm tra giá trị này.",
+    "chooseOne": "Hãy chọn một mục.",
+    "chooseAtLeastOne": "Hãy chọn ít nhất một mục."
   },
   "pagination": {
     "of": "/",
@@ -1258,7 +1307,11 @@
     "previewHint": "Đang xem trước. Hãy chuyển sang sửa trước khi thay đổi.",
     "editHint": "Đang sửa. Hãy quay lại xem trước nếu bạn chỉ cần đọc.",
     "notFoundTitle": "Không thể tải bản ghi này",
-    "notFoundMessage": "Có thể bản ghi không tồn tại, hoặc kết nối bị lỗi. Hãy quay lại và mở từ danh sách. Không thể lưu gì ở đây."
+    "notFoundMessage": "Có thể bản ghi không tồn tại, hoặc kết nối bị lỗi. Hãy quay lại và mở từ danh sách. Không thể lưu gì ở đây.",
+    "modeLabel": "Chế độ biểu mẫu",
+    "switchToEdit": "Chuyển sang Sửa để thay đổi",
+    "requiredLegend": "Tất cả các trường đều bắt buộc, trừ khi được đánh dấu là không bắt buộc.",
+    "errorSummaryHeading": "Hãy sửa các trường này trước khi lưu:"
   },
   "toast": {
     "successTitle": "Xong",
@@ -1771,7 +1824,8 @@
   "moderationListErrors": {
     "submissions": "Không tải được danh sách gửi. Hãy thử lại.",
     "facilities": "Không tải được danh sách cơ sở. Hãy thử lại.",
-    "professionals": "Không tải được danh sách nhân viên y tế. Hãy thử lại."
+    "professionals": "Không tải được danh sách nhân viên y tế. Hãy thử lại.",
+    "linkedProfessionals": "Không tải được nhân viên y tế của cơ sở này. Hãy tải lại trang để thử lại."
   },
   "paymentOptions": {
     "types": {
@@ -1828,5 +1882,36 @@
   },
   "legalPages": {
     "japaneseGoverns": "Trang này cũng có bằng các ngôn ngữ khác để tiện theo dõi. Nếu bản dịch khác với bản tiếng Nhật, bản tiếng Nhật được ưu tiên áp dụng."
+  },
+  "modSearchBar": {
+    "searching": "Đang tìm…",
+    "searchFailed": "Không tìm được. Hãy thử lại.",
+    "resultCount": "Không có kết quả | {count} kết quả | {count} kết quả"
+  },
+  "modTokenList": {
+    "noneSelected": "Chưa chọn",
+    "remove": "Xóa {name}"
+  },
+  "degreeNames": {
+    "CNM": "Nữ hộ sinh điều dưỡng được chứng nhận",
+    "DC": "Tiến sĩ nắn chỉnh cột sống",
+    "DDS": "Tiến sĩ phẫu thuật nha khoa",
+    "DMD": "Tiến sĩ y khoa nha khoa",
+    "DNP": "Tiến sĩ thực hành điều dưỡng",
+    "DO": "Tiến sĩ y khoa nắn xương",
+    "DPM": "Tiến sĩ y khoa chân",
+    "DPT": "Tiến sĩ vật lý trị liệu",
+    "DSW": "Tiến sĩ công tác xã hội",
+    "DSc": "Tiến sĩ khoa học",
+    "DVM": "Tiến sĩ thú y",
+    "EdD": "Tiến sĩ giáo dục",
+    "MD": "Bác sĩ y khoa",
+    "MPH": "Thạc sĩ y tế công cộng",
+    "NP": "Điều dưỡng hành nghề",
+    "OD": "Tiến sĩ đo thị lực",
+    "PA": "Trợ lý bác sĩ",
+    "PhD": "Tiến sĩ triết học",
+    "PharmD": "Tiến sĩ dược",
+    "PsyD": "Tiến sĩ tâm lý học"
   }
 }

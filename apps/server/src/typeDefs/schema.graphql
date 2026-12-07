@@ -397,7 +397,10 @@ type Submission {
   On a CORRECTION this is the reported facility.
   """
   facilityId: ID
-  """The healthcare professional approval created from this listing. Null until then."""
+  """
+  The healthcare professional approval created from this listing, or the first existing one the
+  moderator chose and approval linked. Null until then.
+  """
   healthcareProfessionalId: ID
   """LISTING for a new clinic or professional. CORRECTION for a visitor's report from a clinic page."""
   kind: SubmissionKind!
@@ -533,7 +536,12 @@ type FacilitySubmission {
   nameJa: String
   """Submitted contact information."""
   contact: Contact
-  """IDs of healthcare professionals associated with this facility."""
+  """City a moderator chose for this facility, from the city vocabulary. Null until one is chosen."""
+  cityId: ID
+  """
+  Existing healthcare professionals the moderator chose for this listing. Approval links them to
+  the facility and creates no new professional.
+  """
   healthcareProfessionalIds: [ID!]!
   """Submitted latitude coordinate."""
   mapLatitude: Float

@@ -14,7 +14,10 @@
         >
             <form class="p-4 md:h-full md:overflow-y-auto">
                 <ModCorrectionReview v-if="selectedSubmissionIsCorrection" />
-                <ModEditSubmissionForm v-else-if="selectedSubmissionChecked && selectedSubmissionLoaded" />
+                <template v-else-if="selectedSubmissionChecked && selectedSubmissionLoaded">
+                    <ModFormErrorSummary />
+                    <ModEditSubmissionForm />
+                </template>
                 <ModRecordNotFound v-else-if="selectedSubmissionChecked" />
             </form>
         </div>
@@ -25,6 +28,7 @@
             <form
                 class="p-4 md:h-full md:overflow-y-auto"
             >
+                <ModFormErrorSummary />
                 <ModCreateFacilitySection />
             </form>
         </div>
@@ -33,6 +37,7 @@
             class="overflow-y-auto md:h-full"
         >
             <form class="p-4 md:h-full md:overflow-y-auto">
+                <ModFormErrorSummary />
                 <ModEditFacilitySection />
             </form>
         </div>
@@ -43,6 +48,7 @@
             <form
                 class="p-4 md:h-full md:overflow-y-auto"
             >
+                <ModFormErrorSummary />
                 <ModEditHealthcareProfessionalSection />
             </form>
         </div>
@@ -53,6 +59,7 @@
             <form
                 class="p-4 md:h-full md:overflow-y-auto"
             >
+                <ModFormErrorSummary />
                 <ModCreateHealthcareProfessionalSection />
             </form>
         </div>

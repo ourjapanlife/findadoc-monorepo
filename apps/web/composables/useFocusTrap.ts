@@ -28,6 +28,12 @@ function focusableWithin(container: HTMLElement): HTMLElement[] {
         .filter(el => el.offsetParent !== null || el === document.activeElement)
 }
 
+function isExpandedCombobox(target: EventTarget | null): boolean {
+    return target instanceof HTMLElement
+      && target.getAttribute('role') === 'combobox'
+      && target.getAttribute('aria-expanded') === 'true'
+}
+
 export interface FocusTrapOptions {
     /** Called when Escape is pressed while the trap is active. */
     onEscape?: () => void
@@ -48,6 +54,8 @@ export function useFocusTrap(
 
     function onKeydown(event: KeyboardEvent) {
         if (event.key === 'Escape') {
+            // An open picker list inside the dialog closes first; the next Escape closes the dialog.
+            if (isExpandedCombobox(event.target)) return
             options.onEscape?.()
             return
         }

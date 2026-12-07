@@ -38,18 +38,14 @@ export function matchesHealthcareProfessionalSearch(
     return idMatches || nameMatches
 }
 
-export function filterByCaseInsensitiveIncludes<T extends string>(items: T[], rawInput: string): T[] {
-    const input = normalizeInput(rawInput)
-    if (!input) {
-        return items
-    }
-
-    return items.filter(item => item.toLowerCase().includes(input))
-}
-
 export function mapIdsToEntities<T extends { id: string }>(ids: string[], entities: T[]): T[] {
     const byId = new Map(entities.map(entity => [entity.id, entity] as const))
     return ids
         .map(id => byId.get(id))
         .filter((entity): entity is T => entity !== undefined)
+}
+
+/** A copy of the list without the item at `index`, for a picker chip's × button. */
+export function withoutIndex<T>(items: readonly T[], index: number): T[] {
+    return items.filter((item, itemIndex) => itemIndex !== index)
 }

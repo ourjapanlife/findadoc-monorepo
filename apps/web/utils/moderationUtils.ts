@@ -100,6 +100,33 @@ export async function leaveToModerationDashboard(
     }
 }
 
+/** Opens another submission from a submission screen, without the unsaved-changes prompt. */
+export async function openSubmissionForReview(
+    router: Router,
+    submissionId: string,
+    modalStore?: { hideModal: () => void }
+) {
+    clearModerationNavigationBlockers()
+    modalStore?.hideModal()
+    await router.push(localizedPath(
+        `/my-page/edit-submission/${submissionId}`,
+        localeCodeFromPath(router.currentRoute.value.path)
+    ))
+}
+
+/** The edit page of a facility, in the locale of the current page. */
+export function moderationFacilityPath(router: Router, facilityId: string): string {
+    return localizedPath(`/my-page/edit-facility/${facilityId}`, localeCodeFromPath(router.currentRoute.value.path))
+}
+
+/** The edit page of a healthcare professional, in the locale of the current page. */
+export function moderationHealthcareProfessionalPath(router: Router, professionalId: string): string {
+    return localizedPath(
+        `/my-page/edit-healthcare-professional/${professionalId}`,
+        localeCodeFromPath(router.currentRoute.value.path)
+    )
+}
+
 export async function leaveToAppHome(
     router: Router,
     moderationScreenStore: { setActiveScreen: (screen: ModerationScreen) => void },

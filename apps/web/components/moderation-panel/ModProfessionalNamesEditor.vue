@@ -26,6 +26,8 @@
                 <ModInputField
                     v-model="romajiLastName"
                     data-testid="mod-professional-name-romaji-lastName"
+                    validate-on="blur"
+                    :summary-label="summaryLabel('romajiName', 'LastName')"
                     :label="t('modHealthcareProfessionalSection.labelHealthcareProfessionalLastName')"
                     type="text"
                     :placeholder="t('modHealthcareProfessionalSection.placeholderTextHealthcareProfessionalLastName')"
@@ -34,6 +36,8 @@
                 <ModInputField
                     v-model="romajiFirstName"
                     data-testid="mod-professional-name-romaji-firstName"
+                    validate-on="blur"
+                    :summary-label="summaryLabel('romajiName', 'FirstName')"
                     :label="t('modHealthcareProfessionalSection.labelHealthcareProfessionalFirstName')"
                     type="text"
                     :placeholder="t('modHealthcareProfessionalSection.placeholderTextHealthcareProfessionalFirstName')"
@@ -42,6 +46,8 @@
                 <ModInputField
                     v-model="romajiMiddleName"
                     data-testid="mod-professional-name-romaji-middleName"
+                    validate-on="blur"
+                    :summary-label="summaryLabel('romajiName', 'MiddleName')"
                     :label="t('modHealthcareProfessionalSection.labelHealthcareProfessionalMiddleName')"
                     type="text"
                     :placeholder="t('modHealthcareProfessionalSection.placeholderTextHealthcareProfessionalMiddleName')"
@@ -60,6 +66,8 @@
                 <ModInputField
                     v-model="japaneseLastName"
                     data-testid="mod-professional-name-japanese-lastName"
+                    validate-on="blur"
+                    :summary-label="summaryLabel('japaneseName', 'LastName')"
                     :label="t('modHealthcareProfessionalSection.labelHealthcareProfessionalLastName')"
                     type="text"
                     :placeholder="t('modHealthcareProfessionalSection.placeholderTextJapaneseLastName')"
@@ -68,6 +76,8 @@
                 <ModInputField
                     v-model="japaneseFirstName"
                     data-testid="mod-professional-name-japanese-firstName"
+                    validate-on="blur"
+                    :summary-label="summaryLabel('japaneseName', 'FirstName')"
                     :label="t('modHealthcareProfessionalSection.labelHealthcareProfessionalFirstName')"
                     type="text"
                     :placeholder="t('modHealthcareProfessionalSection.placeholderTextJapaneseFirstName')"
@@ -97,6 +107,12 @@ const names = defineModel<LocalizedNameInput[]>({ required: true })
 const { t } = useI18n()
 
 const hasOtherLocales = computed(() => hasOtherLocaleNames(names.value))
+
+/** Romaji and Japanese both have a "Last name", so the error summary names the group too. */
+const summaryLabel = (group: 'romajiName' | 'japaneseName', field: 'LastName' | 'FirstName' | 'MiddleName') => {
+    const fieldLabel = t(`modHealthcareProfessionalSection.labelHealthcareProfessional${field}`)
+    return `${t(`modHealthcareProfessionalSection.${group}`)}: ${fieldLabel}`
+}
 
 const nameField = (locale: ProfessionalNameLocale, field: ProfessionalNameField) => computed({
     get: () => professionalNameFor(names.value, locale)?.[field] ?? '',

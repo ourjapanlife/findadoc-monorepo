@@ -413,7 +413,9 @@
     "updateAndExit": "Enregistrer et quitter",
     "approve": "Approuver",
     "reject": "Refuser",
-    "update": "Mettre à jour"
+    "update": "Mettre à jour",
+    "approveAndNext": "Approuver et suivante",
+    "rejectAndNext": "Refuser et suivante"
   },
   "modCorrectionReview": {
     "reportedOn": "Signalé le {date}",
@@ -474,8 +476,6 @@
     "labelHealthcareProfessionalFirstName": "Prénom",
     "labelHealthcareProfessionalLastName": "Nom",
     "labelHealthcareProfessionalMiddleName": "Deuxième prénom",
-    "submissionConfirmationAcceptanceButton": "Oui, envoyer",
-    "submissionConfirmationMessage": "Envoyer ce formulaire ?",
     "submissionRejected": "Soumission rejetée",
     "rejectSubmissionConfirmationMessage": "Rejeter cette soumission ?",
     "rejectSubmissionConfirmationButton": "Oui, rejeter",
@@ -494,10 +494,38 @@
     "confirmLinkProfessionalTitle": "Lier ce médecin ?",
     "confirmLinkProfessionalMessage": "Vous avez saisi les informations d’un nouveau médecin. Tant qu’un médecin est lié, elles ne sont pas utilisées. Elles restent dans le formulaire si vous retirez le lien.",
     "linkedFacilityReplacesNew": "Le médecin sera ajouté à cet établissement. Aucun nouvel établissement n'est créé et les informations du nouvel établissement ne sont pas enregistrées.",
+    "linkedProfessionalsReplaceNew": "Les médecins choisis seront ajoutés à l’établissement. Aucun nouveau médecin n’est créé et les informations du nouveau médecin ne sont pas utilisées.",
     "approvedReadOnly": "Cette soumission a été approuvée et ne peut plus être modifiée.",
     "approvedEditPublished": "Pour changer ce qui a été publié, modifiez la clinique ou le médecin.",
     "openApprovedFacility": "Modifier la clinique",
-    "openApprovedProfessional": "Modifier le médecin"
+    "openApprovedProfessional": "Modifier le médecin",
+    "approveConfirmButton": "Approuver",
+    "approveOutcome": {
+      "createBoth": "Crée la clinique {clinic} et le médecin {doctor}, liés entre eux.",
+      "newDoctorExistingClinic": "Crée le médecin {doctor} et le lie à la clinique existante {clinic}.",
+      "newClinicExistingDoctor": "Crée la clinique {clinic} et y lie le médecin existant {doctor}.",
+      "linkExisting": "Lie le médecin existant {doctor} à la clinique existante {clinic}. Rien de nouveau n’est créé."
+    },
+    "submittedOn": "Soumise le {date}",
+    "approveProblemsHeading": "Pour approuver, il manque ceci. Corrigez puis approuvez à nouveau :",
+    "approveProblemInsuranceSource": "Note sur la source (sans assurance)",
+    "approveProblemSpecialties": "Spécialités",
+    "approveWarningMapsMatch": "À vérifier d’abord : le lien Maps correspond à la clinique répertoriée {clinic}.",
+    "approveWarningClinicDuplicates": "À vérifier d’abord : cliniques répertoriées avec le même nom ou le même téléphone : {clinics}.",
+    "approveWarningDoctorDuplicates": "À vérifier d’abord : médecins répertoriés avec le même nom : {doctors}.",
+    "queueEmpty": "C’était la dernière soumission de cette file.",
+    "submittedName": "Nom soumis",
+    "submittedNameReadAsRomaji": "Saisi comme nom en romaji : {name}",
+    "submittedNameReadAsJapanese": "Saisi comme nom japonais : {name}",
+    "submittedNameNotSplit": "Non séparé automatiquement. Saisissez les deux noms ci-dessous.",
+    "submittedNameFamily": "nom de famille {name}",
+    "submittedNameGiven": "prénom {name}",
+    "submittedNameMiddle": "deuxième prénom {name}",
+    "possibleDuplicateClinics": "Cliniques répertoriées qui pourraient être la même",
+    "possibleDuplicateDoctors": "Médecins répertoriés avec le même nom",
+    "useExistingDoctor": "Utiliser ce médecin",
+    "duplicateReasonName": "même nom",
+    "duplicateReasonPhone": "même téléphone"
   },
   "login": {
     "checkingauth": "Vérification de l’authentification…",
@@ -630,19 +658,16 @@
   },
   "modFacilitySection": {
     "addresses": "Adresses",
-    "onlineLabel": "Établissement en ligne",
-    "onlineHint": "Facultatif. Cochez uniquement si l'établissement n'a pas d'adresse postale. Adresse, ville et carte ne sont alors pas obligatoires.",
-    "contactInformation": "Coordonnées",
+    "onlineHint": "Choisissez « En ligne uniquement » pour une clinique sans adresse postale. L’adresse, la ville et le repère sur la carte ne sont alors pas nécessaires.",
+    "contactInformation": "Nom et contact",
     "facilityHeading": "Informations sur l’établissement",
-    "googleMapsInformation": "Informations Google Maps",
     "placeMatchHeading": "Lieu Google",
     "placeMatchFind": "Trouver des lieux correspondants",
-    "placeMatchSave": "Enregistrer cet identifiant de lieu",
+    "placeMatchSave": "Associer ce lieu",
     "placeMatchSaved": "Identifiant de lieu enregistré",
     "placeMatchLow": "Confiance faible",
     "placeMatchHigh": "Correspondance nette",
     "placeMatchEmpty": "Aucun lieu ne correspond à cette clinique.",
-    "placeMatchCurrent": "Identifiant de lieu enregistré",
     "placeMatchError": "Cet identifiant de lieu n’a pas pu être enregistré.",
     "inputErrorMessageFacilityAddressLine1Ja": "Adresse japonaise non valide",
     "inputErrorMessageFacilityAddressLine1En": "Adresse anglaise non valide",
@@ -693,13 +718,9 @@
     "placeholderTextFacilityWebsite": "p. ex. http://www.example.com/",
     "placeholderTextFacilityAddressLine1En": "Adresse",
     "errorMessageFacilityId": "ID de l’établissement introuvable",
-    "existingHPHeading": "Professionnels de santé actuellement dans l’établissement",
-    "addHealthcareProfessional": "Ajouter un professionnel de santé existant",
-    "noHPSelected": "Aucun professionnel de santé sélectionné",
     "noHealthcareProfessionalFound": "Aucun professionnel de santé correspondant",
     "fillFromMaps": "Remplir les champs vides à partir de ce lien",
     "fillFromMapsHint": "Remplit le nom, l’adresse et le repère vides à partir du lien Maps. Les champs déjà remplis restent inchangés.",
-    "fillFromMapsDone": "{count} champs vides ont été remplis à partir du lien Maps.",
     "fillFromMapsNone": "Aucun champ vide ne restait à remplir à partir de ce lien.",
     "fillFromMapsFailed": "Ce lien n’a pas pu être lu. Ouvrez-le dans Maps et copiez les informations.",
     "japaneseInsuranceLabel": "Assurance maladie publique japonaise",
@@ -734,7 +755,35 @@
     "verificationHint": "Ne confirmez une clinique qu'après avoir vérifié le nom, l'adresse et le téléphone sur son site ou par un appel. Une clinique confirmée affiche un petit lien « Une erreur ? ». Pour les autres, on demande aux lecteurs d'aider à la confirmer.",
     "verificationUnverified": "Non vérifiée",
     "verificationConfirmed": "Confirmée",
-    "verificationNeedsCity": "Ajoutez une ville avant de confirmer cette clinique."
+    "verificationNeedsCity": "Ajoutez une ville avant de confirmer cette clinique.",
+    "locationHeading": "Emplacement",
+    "locationKindLabel": "Sur place ou en ligne uniquement",
+    "locationInPerson": "Clinique sur place",
+    "locationOnline": "En ligne uniquement",
+    "mapPinHeading": "Repère sur la carte",
+    "labelFacilityPrefecture": "Préfecture",
+    "placeholderSelectPrefecture": "Choisir une préfecture",
+    "labelFacilityCity": "Ville (Tokyo : arrondissement)",
+    "citySearchPlaceholder": "Tapez pour chercher dans la liste",
+    "cityChoosePrefectureFirst": "Choisissez d’abord une préfecture",
+    "cityWardHint": "À Tokyo, choisissez l’arrondissement. Ailleurs, un arrondissement d’une ville désignée appartient à cette ville : Hakata à Fukuoka, c’est Fukuoka.",
+    "cityNoMatch": "Aucune ville de cette préfecture ne correspond.",
+    "cityClear": "Effacer la ville",
+    "cityCantFind": "Introuvable ? Cherchez la ville sur Google",
+    "cityUnverified": "La ville enregistrée « {city} » ne figure pas sur la liste officielle. Choisissez la ville à laquelle elle appartient.",
+    "fillFromMapsFilled": "Rempli depuis Maps : {fields}. Vérifiez les champs surlignés avant d’enregistrer.",
+    "fillFromMapsPickCity": "Maps indique une ville absente de la liste officielle. Choisissez la ville.",
+    "placeMatchLinked": "Associé à un lieu Google",
+    "placeMatchSavesNow": "Enregistre tout de suite",
+    "placeMatchSavesNowHint": "Associer un lieu l’enregistre tout de suite. Cela n’attend pas « Mettre à jour ».",
+    "professionalsHeading": "Professionnels de cette clinique",
+    "professionalsEmpty": "Aucun professionnel n’est encore associé à cette clinique.",
+    "professionalsSearchLabel": "Ajouter un professionnel",
+    "professionalNew": "Nouveau",
+    "professionalRemoving": "Retiré à la mise à jour",
+    "professionalRemove": "Retirer {name}",
+    "professionalUndo": "Annuler",
+    "professionalUndoLabel": "Garder {name}"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "Mettre à jour et quitter",
@@ -784,7 +833,8 @@
     "copy": "Copier",
     "copied": "Copié",
     "copyFailed": "Impossible de copier l’ID. Sélectionnez-le et copiez-le à la main.",
-    "copyLabel": "Copier {label} {id}"
+    "copyLabel": "Copier {label} {id}",
+    "submissionId": "ID de la soumission"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Cela n’a pas fonctionné. Veuillez réessayer.",
@@ -883,13 +933,12 @@
     "allSpecialtyGroups": "Tous les groupes",
     "specialtySearchHint": "Recherchez en anglais ou en japonais. Le nom de service indiqué sur le site de la clinique fonctionne aussi, par exemple 胃腸内科."
   },
-  "modDashboardHealthcareProfessionalCard": {
-    "spokenLanguages": "Langues parlées",
-    "editName": "Modifier ce nom",
-    "closeEditName": "Arrêter de modifier ce nom"
-  },
   "modInputField": {
-    "optional": "Facultatif"
+    "optional": "Facultatif",
+    "required": "Ce champ est obligatoire.",
+    "invalid": "Vérifiez cette valeur.",
+    "chooseOne": "Choisissez une option.",
+    "chooseAtLeastOne": "Choisissez au moins une option."
   },
   "pagination": {
     "of": "sur",
@@ -1258,7 +1307,11 @@
     "previewHint": "Aperçu. Passez en modification avant de changer quoi que ce soit.",
     "editHint": "Modification. Revenez à l’aperçu si vous ne faites que lire.",
     "notFoundTitle": "Impossible de charger cet enregistrement",
-    "notFoundMessage": "Il n’existe peut-être pas, ou la connexion a échoué. Revenez en arrière et ouvrez-le depuis la liste. Rien ne peut être enregistré ici."
+    "notFoundMessage": "Il n’existe peut-être pas, ou la connexion a échoué. Revenez en arrière et ouvrez-le depuis la liste. Rien ne peut être enregistré ici.",
+    "modeLabel": "Mode du formulaire",
+    "switchToEdit": "Passez en Modifier pour changer",
+    "requiredLegend": "Tous les champs sont obligatoires, sauf ceux marqués facultatifs.",
+    "errorSummaryHeading": "Corrigez ces champs avant d’enregistrer :"
   },
   "toast": {
     "successTitle": "Terminé",
@@ -1771,7 +1824,8 @@
   "moderationListErrors": {
     "submissions": "Les soumissions n’ont pas pu être chargées. Réessayez.",
     "facilities": "Les établissements n’ont pas pu être chargés. Réessayez.",
-    "professionals": "Les professionnels de santé n’ont pas pu être chargés. Réessayez."
+    "professionals": "Les professionnels de santé n’ont pas pu être chargés. Réessayez.",
+    "linkedProfessionals": "Les professionnels de cet établissement n’ont pas pu être chargés. Rechargez la page pour réessayer."
   },
   "paymentOptions": {
     "types": {
@@ -1828,5 +1882,36 @@
   },
   "legalPages": {
     "japaneseGoverns": "Cette page est proposée dans d'autres langues pour plus de commodité. En cas de différence entre une traduction et la version japonaise, la version japonaise prévaut."
+  },
+  "modSearchBar": {
+    "searching": "Recherche en cours…",
+    "searchFailed": "La recherche a échoué. Réessayez.",
+    "resultCount": "Aucun résultat | {count} résultat | {count} résultats"
+  },
+  "modTokenList": {
+    "noneSelected": "Aucune sélection",
+    "remove": "Retirer {name}"
+  },
+  "degreeNames": {
+    "CNM": "Infirmière sage-femme certifiée",
+    "DC": "Docteur en chiropraxie",
+    "DDS": "Docteur en chirurgie dentaire",
+    "DMD": "Docteur en médecine dentaire",
+    "DNP": "Docteur en pratique infirmière",
+    "DO": "Docteur en médecine ostéopathique",
+    "DPM": "Docteur en médecine podiatrique",
+    "DPT": "Docteur en physiothérapie",
+    "DSW": "Docteur en travail social",
+    "DSc": "Docteur ès sciences",
+    "DVM": "Docteur en médecine vétérinaire",
+    "EdD": "Docteur en sciences de l'éducation",
+    "MD": "Docteur en médecine",
+    "MPH": "Master en santé publique",
+    "NP": "Infirmier praticien",
+    "OD": "Docteur en optométrie",
+    "PA": "Assistant médical",
+    "PhD": "Docteur en philosophie",
+    "PharmD": "Docteur en pharmacie",
+    "PsyD": "Docteur en psychologie"
   }
 }

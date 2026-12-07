@@ -1,5 +1,5 @@
 <template>
-    <p
+    <h2
         class="mod-kind"
         :class="kind === 'facility' ? 'mod-kind-facility' : 'mod-kind-healthcare'"
     >
@@ -9,7 +9,7 @@
             aria-hidden="true"
         />
         {{ label }}
-    </p>
+    </h2>
 </template>
 
 <script setup lang="ts">

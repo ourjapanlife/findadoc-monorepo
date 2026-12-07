@@ -7,11 +7,22 @@
         <p class="text-sm font-medium text-primary-text">
             {{ t('modFacilitySection.placeMatchHeading') }}
         </p>
-        <p
+        <div
             v-if="currentPlaceId"
-            class="text-sm break-all text-primary-text-muted"
+            class="flex flex-wrap items-center gap-3"
+            data-testid="mod-facility-place-linked"
         >
-            {{ t('modFacilitySection.placeMatchCurrent') }}: {{ currentPlaceId }}
+            <p class="text-sm text-primary-text">
+                {{ t('modFacilitySection.placeMatchLinked') }}
+                <span class="block text-xs break-all text-primary-text-muted">{{ currentPlaceId }}</span>
+            </p>
+            <OpenMapsButton
+                :href="facilityPlaceUrl(currentPlaceId)"
+                data-testid="mod-facility-place-open"
+            />
+        </div>
+        <p class="text-sm text-primary-text-muted">
+            {{ t('modFacilitySection.placeMatchSavesNowHint') }}
         </p>
         <button
             type="button"
@@ -73,12 +84,19 @@
                     type="button"
                     class="btn btn-secondary btn-sm mt-2"
                     :disabled="savingId === candidate.placeId"
+                    data-testid="mod-facility-place-save"
                     @click="savePlace(candidate.placeId)"
                 >
                     <ButtonSpinner v-if="savingId === candidate.placeId" />
-                    {{ savedPlaceId === candidate.placeId
-                        ? t('modFacilitySection.placeMatchSaved')
-                        : t('modFacilitySection.placeMatchSave') }}
+                    <template v-if="savedPlaceId === candidate.placeId">
+                        {{ t('modFacilitySection.placeMatchSaved') }}
+                    </template>
+                    <template v-else>
+                        {{ t('modFacilitySection.placeMatchSave') }}
+                        <span class="rounded-full bg-accent-bg px-2 py-0.5 text-xs font-semibold text-primary-text">
+                            {{ t('modFacilitySection.placeMatchSavesNow') }}
+                        </span>
+                    </template>
                 </button>
             </li>
         </ul>
@@ -87,12 +105,14 @@
 
 <script lang="ts" setup>
 import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import OpenMapsButton from '~/components/common/OpenMapsButton.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from '#imports'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import {
     confirmFacilityPlace,
     fetchFacilityPlaceCandidates,
+    facilityPlaceUrl,
     type FacilityPlaceCandidate
 } from '~/utils/facilityPlace'
 

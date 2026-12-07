@@ -125,3 +125,36 @@ export function matchOfficialCity(
 
     return inPrefecture.find(city => city.slug === slug)
 }
+
+const CITY_QUERY_SUFFIX = /(?:[\s-]+(?:city|ward|ku|shi|town|village))+$/
+
+/**
+ * Cities whose English name, Japanese name, or slug contains the query, best first.
+ * A name that starts with the query comes before one that only contains it.
+ * "Minato City" and "minato-ku" find Minato, because the official English names have no suffix.
+ */
+export function filterCityOptions(cities: readonly CityOption[], query: string): CityOption[] {
+    const text = query.trim().toLowerCase()
+    if (!text) {
+        return [...cities]
+    }
+    const english = text.replace(CITY_QUERY_SUFFIX, '').trim() || text
+
+    const ranked = cities.flatMap(city => {
+        const rank = cityQueryRank(city, english, text)
+        return rank === null ? [] : [{ city, rank }]
+    })
+    ranked.sort((left, right) => left.rank - right.rank)
+    return ranked.map(item => item.city)
+}
+
+function cityQueryRank(city: CityOption, english: string, text: string): number | null {
+    const nameEn = city.nameEn.toLowerCase()
+    if (nameEn.startsWith(english) || city.nameJa.startsWith(text)) {
+        return 0
+    }
+    if (nameEn.includes(english) || city.nameJa.includes(text) || city.slug.includes(english.replace(/\s+/g, '-'))) {
+        return 1
+    }
+    return null
+}
