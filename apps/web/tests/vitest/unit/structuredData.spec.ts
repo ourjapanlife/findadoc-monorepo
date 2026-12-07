@@ -277,14 +277,15 @@ describe('physicianJsonLd', () => {
             }]
         })
 
-        expect(node['@type']).to.deep.equal(['IndividualPhysician', 'Person'])
+        // One type: IndividualPhysician is an Organization, so Person beside it would be two kinds of thing.
+        expect(node['@type']).to.equal('IndividualPhysician')
+        expect(node).to.not.have.property('worksFor')
         expect(node.name).to.equal('Ada Lovelace')
         expect(node.url).to.equal(`${SITE_ORIGIN}/doctor/ada-lovelace--hp1`)
         // Internal Medicine has no schema.org MedicalSpecialty member, so it is left out, not written as text.
         expect(node.medicalSpecialty).to.deep.equal(['https://schema.org/Psychiatric'])
-        expect(node.practicesAt).to.deep.equal(node.worksFor)
         expect(node.knowsLanguage).to.deep.equal(['en-US'])
-        expect(node.worksFor).to.deep.equal([{
+        expect(node.practicesAt).to.deep.equal([{
             '@type': 'MedicalClinic',
             '@id': `${SITE_ORIGIN}/clinic/tokyo/shibuya/example--abc`,
             name: 'Example Dental',
@@ -298,14 +299,14 @@ describe('physicianJsonLd', () => {
         }])
     })
 
-    it('omits worksFor when the clinic name is blank', () => {
+    it('omits practicesAt when the clinic name is blank', () => {
         const node = physicianJsonLd({
             name: 'Ada Lovelace',
             pagePath: '/doctor/ada-lovelace--hp1',
             worksFor: [{ name: '  ', pagePath: '/clinic/tokyo/shibuya/example--abc' }]
         })
 
-        expect(node).to.not.have.property('worksFor')
+        expect(node).to.not.have.property('practicesAt')
         expect(node).to.not.have.property('medicalSpecialty')
         expect(node).to.not.have.property('knowsLanguage')
     })
