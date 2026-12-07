@@ -18,6 +18,12 @@ export const PROFESSIONAL_ORDER_COLUMNS: Record<string, string> = {
     updatedDate: 'updated_date'
 }
 
+/**
+ * The professional name order field. It sorts by the romaji family name, then the given name,
+ * with a fixed SQL expression in the service: names are a JSON list, not a column.
+ */
+export const PROFESSIONAL_NAME_ORDER_FIELD = 'name'
+
 export function databaseOrderColumn(
     field: string | null | undefined,
     columns: Record<string, string>

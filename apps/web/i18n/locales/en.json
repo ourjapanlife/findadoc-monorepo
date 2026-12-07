@@ -736,7 +736,12 @@
     "openOtherReport": "Report from {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "There are no pending submissions"
+    "emptyNew": "No new submissions. The queue is clear.",
+    "emptyForReview": "No submissions are waiting for review.",
+    "emptyApproved": "No approved submissions yet.",
+    "emptyRejected": "No rejected submissions.",
+    "emptyUserFeedback": "No open user feedback.",
+    "emptyQueues": "No submissions in the chosen queues."
   },
   "modHealthcareProfessionalSection": {
     "errorMessageHealthcareProfessionalId": "Healthcare Professional ID was not found",
@@ -985,7 +990,19 @@
     "sortBy": "Sort by {column}",
     "dragColumn": "Drag to move {column}",
     "page": "Page {page}",
-    "working": "Updating the selected rows"
+    "working": "Updating the selected rows",
+    "city": "City",
+    "unverifiedCity": "City unverified",
+    "specialty": "Specialty",
+    "licenseReview": "License review",
+    "licenseNeedsReview": "Needs review",
+    "licenseConfirmed": "Confirmed",
+    "retry": "Retry",
+    "clearSearch": "Clear search",
+    "noResults": "No results for '{q}'",
+    "loading": "Loading the list",
+    "emptyFacilities": "No facilities to show.",
+    "emptyProfessionals": "No healthcare professionals to show."
   },
   "settingsPage": {
     "heading": "Settings",

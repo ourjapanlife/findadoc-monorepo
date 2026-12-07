@@ -458,7 +458,12 @@
     "openOtherReport": "Сообщение от {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Нет заявок на рассмотрении"
+    "emptyNew": "Новых заявок нет. Очередь пуста.",
+    "emptyForReview": "Нет заявок, ожидающих проверки.",
+    "emptyApproved": "Одобренных заявок пока нет.",
+    "emptyRejected": "Отклонённых заявок нет.",
+    "emptyUserFeedback": "Нет открытых отзывов пользователей.",
+    "emptyQueues": "В выбранных очередях нет заявок."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Сведения о медицинском специалисте",
@@ -908,7 +913,19 @@
     "sortBy": "Сортировать по полю {column}",
     "dragColumn": "Перетащите, чтобы переместить {column}",
     "page": "Страница {page}",
-    "working": "Обновление выбранных строк"
+    "working": "Обновление выбранных строк",
+    "city": "Город",
+    "unverifiedCity": "Город не подтверждён",
+    "specialty": "Специальность",
+    "licenseReview": "Проверка лицензии",
+    "licenseNeedsReview": "Нужна проверка",
+    "licenseConfirmed": "Подтверждено",
+    "retry": "Повторить",
+    "clearSearch": "Очистить поиск",
+    "noResults": "Нет результатов по запросу «{q}»",
+    "loading": "Загрузка списка",
+    "emptyFacilities": "Нет учреждений для показа.",
+    "emptyProfessionals": "Нет медицинских специалистов для показа."
   },
   "errorPage": {
     "title": "404 - Диагноз: Страница не найдена",

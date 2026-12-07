@@ -458,7 +458,12 @@
     "openOtherReport": "Signalement du {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Il n'y a pas de soumissions en attente"
+    "emptyNew": "Aucune nouvelle soumission. La file est vide.",
+    "emptyForReview": "Aucune soumission n'attend de vérification.",
+    "emptyApproved": "Aucune soumission approuvée pour l'instant.",
+    "emptyRejected": "Aucune soumission rejetée.",
+    "emptyUserFeedback": "Aucun retour utilisateur en attente.",
+    "emptyQueues": "Aucune soumission dans les files choisies."
   },
   "modSubmissionForm": {
     "healthcareProfessionalId": "Identifiants des professionnels de santé",
@@ -908,7 +913,19 @@
     "sortBy": "Trier par {column}",
     "dragColumn": "Glisser pour déplacer {column}",
     "page": "Page n° {page}",
-    "working": "Mise à jour des lignes sélectionnées"
+    "working": "Mise à jour des lignes sélectionnées",
+    "city": "Ville",
+    "unverifiedCity": "Ville non vérifiée",
+    "specialty": "Spécialité",
+    "licenseReview": "Vérification du diplôme",
+    "licenseNeedsReview": "À vérifier",
+    "licenseConfirmed": "Confirmé",
+    "retry": "Réessayer",
+    "clearSearch": "Effacer la recherche",
+    "noResults": "Aucun résultat pour « {q} »",
+    "loading": "Chargement de la liste",
+    "emptyFacilities": "Aucun établissement à afficher.",
+    "emptyProfessionals": "Aucun professionnel de santé à afficher."
   },
   "errorPage": {
     "title": "404 - Diagnostic : Page non trouvée",
