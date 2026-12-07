@@ -76,6 +76,7 @@
                 class="field-label"
             >
                 {{ t('modFacilitySection.professionalsSearchLabel') }}
+                <ModOptionalMark />
             </label>
             <ModSearchBar
                 v-model="searchSelection"

@@ -7,7 +7,7 @@
             :prefecture-en="prefectureEn"
             :city-id="city.cityId"
             test-id="mod-facility-section-city"
-            :required="!unverified"
+            :required="pickRequired"
             @select="picked => emit('pick', picked)"
         />
         <p
@@ -39,7 +39,12 @@
 import { computed } from 'vue'
 import { useI18n } from '#imports'
 import type { CityOption } from '~/utils/cityOptions'
-import { hasUnverifiedCity, unverifiedCityLabel, type FacilityCityFields } from '~/utils/facilityFormLocation'
+import {
+    cityPickRequired,
+    hasUnverifiedCity,
+    unverifiedCityLabel,
+    type FacilityCityFields
+} from '~/utils/facilityFormLocation'
 import ModCityPicker from '~/components/moderation-panel/ModCityPicker.vue'
 import ModCitySuggest from '~/components/moderation-panel/ModCitySuggest.vue'
 
@@ -60,6 +65,7 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const unverified = computed(() => hasUnverifiedCity(props.city))
+const pickRequired = computed(() => cityPickRequired(props.city))
 
 /** A Google suggestion with no official row leaves the current city alone. ModCitySuggest says why. */
 function onSuggest(city: (CityOption & { prefectureJa: string }) | null) {

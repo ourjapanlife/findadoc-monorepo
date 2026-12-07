@@ -48,8 +48,29 @@ export type ModerationFormContext = {
 
 const moderationFormContextKey: InjectionKey<ModerationFormContext> = Symbol('moderationFormContext')
 
+/** True when something between the element and the section hides it (v-show, preview-only CSS). */
+function hiddenWithin(element: HTMLElement, section: HTMLElement): boolean {
+    for (let node: HTMLElement | null = element; node && node !== section; node = node.parentElement) {
+        if (node.hidden || getComputedStyle(node).display === 'none') {
+            return true
+        }
+    }
+    return false
+}
+
+/**
+ * On screen, or only folded away in a collapsed section that is itself shown. Opening the
+ * section shows that field, so it still counts for a submit.
+ */
 function isShown(element: HTMLElement): boolean {
-    return element.getClientRects().length > 0
+    if (element.getClientRects().length > 0) {
+        return true
+    }
+    const section = element.parentElement?.closest('details')
+    if (!section || section.open) {
+        return false
+    }
+    return !hiddenWithin(element, section) && isShown(section)
 }
 
 function isDisabled(element: HTMLElement | null): boolean {
@@ -124,15 +145,14 @@ function createModerationFormContext(): ModerationFormContext {
 /** The error summary's id. Focus goes there when the field to fix cannot take focus yet. */
 export const MODERATION_FORM_SUMMARY_ID = 'mod-form-error-summary-box'
 
-/** Opens a collapsed section if needed and moves focus to one field, or to the summary if it is disabled. */
+/** Opens the collapsed sections around one field and focuses it, or the summary if the field is disabled. */
 export function focusModerationField(id: string) {
     const target = document.getElementById(id)
     const element = isDisabled(target) ? document.getElementById(MODERATION_FORM_SUMMARY_ID) : target
     if (!element) {
         return
     }
-    const section = element.closest('details')
-    if (section && !section.open) {
+    for (let section = element.closest('details'); section; section = section.parentElement?.closest('details') ?? null) {
         section.open = true
     }
     element.focus()

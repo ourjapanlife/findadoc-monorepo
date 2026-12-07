@@ -51,6 +51,7 @@
                         class="field-label mod-edit-only"
                     >
                         {{ t('modSubmissionForm.searchExistingFacilities') }}
+                        <ModOptionalMark />
                     </label>
                     <ModSearchBar
                         v-model="selectedFacilityRelationsModel"
@@ -104,6 +105,7 @@
                         class="field-label mod-edit-only"
                     >
                         {{ t('modSubmissionForm.searchExistingHealthcareProfessionals') }}
+                        <ModOptionalMark />
                     </label>
                     <ModSearchBar
                         v-model="selectedHealthcareProfessionalsModel"

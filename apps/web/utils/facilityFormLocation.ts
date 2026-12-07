@@ -1,6 +1,7 @@
 import { pairedPrefectureJa } from '~/stores/locationsStore'
 import { listPrefectureJapanEn } from '~/utils/prefectureNames'
 import type { CityOption } from '~/utils/cityOptions'
+import { validateCityEn, validateCityJa } from '~/utils/formValidations'
 
 export type FacilityCityFields = {
     cityId: string
@@ -69,6 +70,14 @@ export function cityAfterPick(
  */
 export function hasUnverifiedCity(fields: FacilityCityFields): boolean {
     return fields.cityId.trim() === '' && (fields.cityEn.trim() !== '' || fields.cityJa.trim() !== '')
+}
+
+/**
+ * Whether the city needs a pick. Only a legacy city whose two saved names still pass the
+ * address checks may stay as it is; anything else would block Update with no field to explain it.
+ */
+export function cityPickRequired(fields: FacilityCityFields): boolean {
+    return !hasUnverifiedCity(fields) || !validateCityEn(fields.cityEn) || !validateCityJa(fields.cityJa)
 }
 
 /** The legacy city as one label, `Minato City / 港区`, or the one name that is set. */

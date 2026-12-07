@@ -3,6 +3,7 @@ import { expect } from 'chai'
 import {
     PREFECTURE_OPTIONS,
     cityAfterPick,
+    cityPickRequired,
     hasUnverifiedCity,
     prefectureOptionValue,
     prefecturePair,
@@ -66,6 +67,22 @@ describe('hasUnverifiedCity', () => {
     it('does not flag a picked city or an empty one', () => {
         expect(hasUnverifiedCity({ cityId: 'minato', cityEn: 'Minato', cityJa: '港区' })).to.equal(false)
         expect(hasUnverifiedCity({ cityId: '', cityEn: '', cityJa: '' })).to.equal(false)
+    })
+})
+
+describe('cityPickRequired', () => {
+    it('lets a legacy city with both names stay without a pick', () => {
+        expect(cityPickRequired({ cityId: '', cityEn: 'Minato City', cityJa: '港区' })).to.equal(false)
+    })
+
+    it('asks for a pick when a legacy city is missing a name, since Update would refuse it', () => {
+        expect(cityPickRequired({ cityId: '', cityEn: 'Minato City', cityJa: '' })).to.equal(true)
+        expect(cityPickRequired({ cityId: '', cityEn: '', cityJa: '港区' })).to.equal(true)
+    })
+
+    it('requires a city that is picked or empty', () => {
+        expect(cityPickRequired({ cityId: 'minato', cityEn: 'Minato', cityJa: '港区' })).to.equal(true)
+        expect(cityPickRequired({ cityId: '', cityEn: '', cityJa: '' })).to.equal(true)
     })
 })
 

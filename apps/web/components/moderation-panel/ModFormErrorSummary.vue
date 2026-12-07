@@ -9,12 +9,20 @@
         >
             {{ t('modForm.requiredLegend') }}
         </p>
-        <div
+        <!-- Announced once per failed submit. The list below is not live, so typing a fix does not re-announce it. -->
+        <p
             role="alert"
-            data-testid="mod-form-error-summary"
+            class="sr-only"
+            data-testid="mod-form-error-announcement"
         >
+            <span
+                v-if="showsSummary"
+                :key="form.attempts.value"
+            >{{ t('modForm.errorSummaryHeading') }}</span>
+        </p>
+        <div data-testid="mod-form-error-summary">
             <div
-                v-if="form.attempted.value && form.invalidFields.value.length"
+                v-if="showsSummary"
                 :id="MODERATION_FORM_SUMMARY_ID"
                 tabindex="-1"
                 class="rounded-xl border border-error bg-error/10 p-4 text-primary-text"
@@ -42,7 +50,7 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from '#imports'
 import {
     focusModerationField,
@@ -54,6 +62,7 @@ import {
 const { t } = useI18n()
 const form = useModerationFormValidation()
 const root = ref<HTMLElement>()
+const showsSummary = computed(() => form.attempted.value && form.invalidFields.value.length > 0)
 
 // v-show and preview mode hide sections without touching the fields' values, so watch the form itself.
 let observer: MutationObserver | null = null
@@ -73,7 +82,7 @@ onMounted(() => {
         subtree: true,
         childList: true,
         attributes: true,
-        attributeFilter: ['style', 'class', 'hidden', 'data-mod-mode']
+        attributeFilter: ['style', 'class', 'hidden', 'open', 'data-mod-mode']
     })
 })
 onBeforeUnmount(() => {

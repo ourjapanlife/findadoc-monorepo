@@ -5,6 +5,7 @@
     >
         <legend class="mb-2 text-sm font-medium text-primary-text">
             {{ t('modFacilitySection.additionalInfoLabel') }}
+            <ModOptionalMark />
         </legend>
         <p class="m-0 text-sm text-primary-text-muted">
             {{ t('modFacilitySection.additionalInfoHint') }}
