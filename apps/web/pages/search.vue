@@ -32,7 +32,7 @@
                     @select="openDetails"
                     @deselect="closeDetails"
                 />
-                <SearchResultsList class="min-h-screen min-w-0 flex-1" />
+                <SearchResultsList class="min-w-0 flex-1" />
             </div>
 
             <SearchDetailsPanel

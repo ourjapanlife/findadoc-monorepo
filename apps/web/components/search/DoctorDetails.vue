@@ -93,10 +93,7 @@
             <h2 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
                 {{ t('doctorPage.additionalInfo') }}
             </h2>
-            <p
-                class="m-0 wrap-anywhere whitespace-pre-line text-primary-text"
-                lang="en"
-            >
+            <p class="m-0 wrap-anywhere whitespace-pre-line text-primary-text">
                 {{ additionalInfo }}
             </p>
         </section>

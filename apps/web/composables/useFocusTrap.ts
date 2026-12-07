@@ -91,7 +91,7 @@ export function useFocusTrap(
 
         await nextTick()
         // The code that opened the dialog may already have focused a field in it. Keep that.
-        if (document.activeElement !== previouslyFocused) return
+        if (container.value?.contains(document.activeElement)) return
         const target = options.initialFocus?.value
           ?? (container.value ? focusableWithin(container.value)[0] : null)
         target?.focus()

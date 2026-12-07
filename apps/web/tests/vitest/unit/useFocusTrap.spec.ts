@@ -55,4 +55,18 @@ describe('useFocusTrap', () => {
         expect(document.activeElement?.id).toBe('field')
         wrapper.unmount()
     })
+
+    it('focuses the initial element when focus fell to the page body', async () => {
+        const wrapper = mount(Dialog, { attachTo: document.body })
+        const opener = wrapper.get<HTMLButtonElement>('#opener').element
+        opener.focus()
+
+        open.value = true
+        await nextTick()
+        opener.blur()
+        await settle()
+
+        expect(document.activeElement?.id).toBe('close')
+        wrapper.unmount()
+    })
 })

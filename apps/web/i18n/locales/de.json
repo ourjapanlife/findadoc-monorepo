@@ -16,12 +16,6 @@
     "npo": "Find a Doc, Japan ist ein eingetragener gemeinnütziger Verein in Japan. Hier stehen unsere Pflichtveröffentlichungen.",
     "search": "Ärzte und Praxen in ganz Japan nach ihren Sprachen suchen. Nach Fachgebiet, Stadt, Versicherung und Zahlungsart filtern."
   },
-  "socialImage": {
-    "siteAlt": "{site}: Ärzte in Japan finden, die Ihre Sprache sprechen",
-    "aboutAlt": "{site}: Gesundheitsversorgung in Japan in Ihrer Sprache",
-    "insuranceAlt": "{site}: Arztbesuch in Japan bezahlen? Lesen Sie den Ratgeber",
-    "submitAlt": "{site}: Kennen Sie einen Arzt, der Ihre Sprache spricht? Arzt hinzufügen"
-  },
   "contactPage": {
     "heading": "Kontakt",
     "intro": "Find a Doc, Japan ist eine eingetragene gemeinnützige Organisation. Schreiben Sie uns, wenn Sie eine Person brauchen und nicht nur das Suchfeld.",
@@ -985,7 +979,6 @@
     "browseAreaHeading": "Nach Region suchen",
     "browseAreaLead": "Wo die meisten unserer Einträge derzeit liegen.",
     "browseAreaAll": "Alle Regionen ansehen",
-    "allPrefecturesHeading": "Alle Präfekturen",
     "howHeading": "So funktioniert es",
     "howStep1Title": "Sagen Sie uns, was Sie brauchen",
     "howStep1Body": "Wählen Sie eine Versorgungsart, eine Sprache oder eine Region. Eines davon genügt zum Start.",
@@ -1003,7 +996,8 @@
     "contributeCta": "Arzt hinzufügen",
     "searchSubspecialtyLabel": "Fachgebiet",
     "popularHeading": "Beliebte Suchen",
-    "moreOptions": "Weitere Optionen"
+    "moreOptions": "Weitere Optionen",
+    "allPrefecturesHeading": "Alle Präfekturen"
   },
   "search": {
     "filters": "Filter",
@@ -1151,7 +1145,6 @@
   "doctorPage": {
     "backToSearch": "Zurück zur Suche",
     "metaDescription": "{name} — {specialties}. Gesprochene Sprachen: {languages}.",
-    "metaDescriptionAtClinic": "{name} — {specialties}, {clinic} in {city}. Gesprochene Sprachen: {languages}.",
     "specialtiesFallback": "Gesundheitsfachkraft",
     "languagesFallback": "im Profil genannte Sprachen",
     "specialties": "Fachgebiete",
@@ -1160,7 +1153,8 @@
     "facilities": "Praxen",
     "gender": "Geschlecht",
     "genderFemale": "Weiblich",
-    "genderMale": "Männlich"
+    "genderMale": "Männlich",
+    "metaDescriptionAtClinic": "{name} — {specialties}, {clinic} in {city}. Gesprochene Sprachen: {languages}."
   },
   "insuranceNote": {
     "accepted": "Akzeptiert die japanische Krankenversicherung",
@@ -1207,7 +1201,6 @@
     "introWeekend": "Keine Praxis gibt Wochenendzeiten an. | 1 Praxis hat am Samstag oder Sonntag geöffnet. | {n} Praxen haben am Samstag oder Sonntag geöffnet.",
     "introClosing": "Jede Praxis unten zeigt ihre Gegend, die heutigen Öffnungszeiten und die Sprachen, die dort gesprochen werden. Adresse und Telefon stehen auf der Seite der Praxis. Öffnungszeiten und Versicherung können sich ändern, fragen Sie also vor dem Besuch bei der Praxis nach.",
     "languageSpecialtyHeading": "{specialty} in {prefecture} mit Ärzten, die {language} sprechen",
-    "languageSpecialtyShortTitle": "{specialty} in {prefecture}, Sprache: {language}",
     "languageSpecialtyMeta": "Finden Sie Praxen für {specialty} in {prefecture}, Japan, in denen ein Arzt {language} spricht. Adresse, Telefon, Öffnungszeiten und die Sprachen jedes Arztes.",
     "introLanguageSpecialty": "Find a Doc listet {professionals} für {specialty}, die {language} sprechen, in {clinics} in {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Weitere Fachgebiete mit Ärzten, die {language} sprechen",
@@ -1224,7 +1217,8 @@
     "faqCardQuestion": "Kann ich mit Kreditkarte zahlen?",
     "faqCardAnswer": "Kreditkarte möglich: {card}. Andere Zahlungsarten bekannt, keine Kreditkarte angegeben: {noCard}. Zahlung noch unbekannt: {unknown}. Fragen Sie vor dem Besuch bei der Praxis nach.",
     "faqWeekendQuestion": "Haben Praxen hier am Wochenende geöffnet?",
-    "faqWeekendAnswer": "Samstag oder Sonntag geöffnet: {weekend}. Keine Wochenendzeiten angegeben: {weekday}. Öffnungszeiten noch unbekannt: {unknown}."
+    "faqWeekendAnswer": "Samstag oder Sonntag geöffnet: {weekend}. Keine Wochenendzeiten angegeben: {weekday}. Öffnungszeiten noch unbekannt: {unknown}.",
+    "languageSpecialtyShortTitle": "{specialty} in {prefecture}, Sprache: {language}"
   },
   "breadcrumbs": {
     "navLabel": "Brotkrumen",
@@ -1804,5 +1798,11 @@
   },
   "legalPages": {
     "japaneseGoverns": "Diese Seite gibt es zur besseren Verständlichkeit auch in anderen Sprachen. Weicht eine Übersetzung von der japanischen Fassung ab, gilt die japanische Fassung."
+  },
+  "socialImage": {
+    "siteAlt": "{site}: Ärzte in Japan finden, die Ihre Sprache sprechen",
+    "aboutAlt": "{site}: Gesundheitsversorgung in Japan in Ihrer Sprache",
+    "insuranceAlt": "{site}: Arztbesuch in Japan bezahlen? Lesen Sie den Ratgeber",
+    "submitAlt": "{site}: Kennen Sie einen Arzt, der Ihre Sprache spricht? Arzt hinzufügen"
   }
 }

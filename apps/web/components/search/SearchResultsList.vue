@@ -3,6 +3,7 @@
         :aria-label="t('search.resultsRegion')"
         :aria-busy="isLoading"
         class="flex flex-col gap-4"
+        :class="{ 'min-h-screen': isLoading }"
     >
         <!-- Failed load -->
         <div

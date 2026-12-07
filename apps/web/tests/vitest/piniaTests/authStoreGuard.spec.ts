@@ -20,6 +20,7 @@ vi.mock('vue-router', async importOriginal => ({
 }))
 
 const { useAuthStore } = await import('~/stores/authStore')
+const { resolveAuthReturnPath } = await import('~/utils/auth0Config')
 
 function visit(fullPath: string) {
     fakeRoute.fullPath = fullPath
@@ -44,6 +45,15 @@ describe('the signed-in page guard', () => {
             query: { returnTo: '/ja-JP/my-page?view=facilities' }
         })
         expect(hasAccess.value).toBe(false)
+    })
+
+    it('comes back to the page from the localized login page', async () => {
+        visit('/ja-JP/my-page?view=facilities')
+
+        await useAuthStore().redirectIfUnauthenticatedUser('/my-page', ref(true))
+
+        const loginTarget = new URLSearchParams({ returnTo: '/ja-JP/my-page?view=facilities' })
+        expect(resolveAuthReturnPath(`/ja-JP/login?${loginTarget.toString()}`)).toBe('/ja-JP/my-page?view=facilities')
     })
 
     it('lets a signed-in visitor stay', async () => {

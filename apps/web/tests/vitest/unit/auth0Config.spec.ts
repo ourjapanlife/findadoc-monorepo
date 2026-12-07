@@ -36,6 +36,20 @@ describe('resolveAuthReturnPath', () => {
         expect(resolveAuthReturnPath('/login?foo=bar')).to.equal('/')
     })
 
+    it('uses returnTo on a locale-prefixed login page', () => {
+        expect(resolveAuthReturnPath('/ja-JP/login?returnTo=%2Fja-JP%2Fmy-page')).to.equal('/ja-JP/my-page')
+    })
+
+    it('falls back to the locale home when a locale-prefixed login has no return target', () => {
+        expect(resolveAuthReturnPath('/ja-JP/login')).to.equal('/ja-JP')
+        expect(resolveAuthReturnPath('/ja-JP/login?foo=bar')).to.equal('/ja-JP')
+    })
+
+    it('never returns a locale-prefixed login page', () => {
+        expect(resolveAuthReturnPath('/ja-JP/login?returnTo=%2Fja-JP%2Flogin')).to.equal('/ja-JP')
+        expect(sanitizeAuthReturnPath('/ja-JP/login?returnTo=/')).to.equal(null)
+    })
+
     it('preserves the current route outside login', () => {
         expect(resolveAuthReturnPath('/my-page')).to.equal('/my-page')
         expect(resolveAuthReturnPath('/my-page?view=settings')).to.equal('/my-page?view=settings')

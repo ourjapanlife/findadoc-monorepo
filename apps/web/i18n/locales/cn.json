@@ -16,12 +16,6 @@
     "npo": "Find a Doc, Japan 是日本注册的非营利法人。我们在此公开法律要求的信息披露文件。",
     "search": "按医生使用的语言搜索日本各地的医生和诊所。可按专科、城市、保险和付款方式筛选。"
   },
-  "socialImage": {
-    "siteAlt": "{site}：在日本寻找会说您的语言的医生",
-    "aboutAlt": "{site}：在日本，用您的语言获得医疗服务",
-    "insuranceAlt": "{site}：在日本看医生怎么付费？阅读指南",
-    "submitAlt": "{site}：认识会说您的语言的医生吗？添加医生"
-  },
   "contactPage": {
     "heading": "联系我们",
     "intro": "Find a Doc, Japan 是已注册的非营利组织。需要找人而不是搜索框时，请写信给我们。",
@@ -985,7 +979,6 @@
     "browseAreaHeading": "按地区浏览",
     "browseAreaLead": "目前收录最多的地区。",
     "browseAreaAll": "查看所有地区",
-    "allPrefecturesHeading": "都道府县一览",
     "howHeading": "使用方法",
     "howStep1Title": "告诉我们您的需求",
     "howStep1Body": "选择诊疗类型、语言或地区，任选其一即可开始。",
@@ -1003,7 +996,8 @@
     "contributeCta": "添加医生",
     "searchSubspecialtyLabel": "细分专科",
     "popularHeading": "热门搜索",
-    "moreOptions": "更多选项"
+    "moreOptions": "更多选项",
+    "allPrefecturesHeading": "都道府县一览"
   },
   "search": {
     "filters": "筛选",
@@ -1151,7 +1145,6 @@
   "doctorPage": {
     "backToSearch": "返回搜索",
     "metaDescription": "{name} — {specialties}。使用语言：{languages}。",
-    "metaDescriptionAtClinic": "{name} — {city}{clinic}，{specialties}。使用语言：{languages}。",
     "specialtiesFallback": "医疗人员",
     "languagesFallback": "资料中列出的语言",
     "specialties": "专科",
@@ -1160,7 +1153,8 @@
     "facilities": "诊所",
     "gender": "性别",
     "genderFemale": "女",
-    "genderMale": "男"
+    "genderMale": "男",
+    "metaDescriptionAtClinic": "{name} — {city}{clinic}，{specialties}。使用语言：{languages}。"
   },
   "insuranceNote": {
     "accepted": "可使用日本公共医疗保险",
@@ -1207,7 +1201,6 @@
     "introWeekend": "这里没有诊所登记周末营业时间。 | 有1家诊所周六或周日营业。 | 有{n}家诊所周六或周日营业。",
     "introClosing": "下方每家诊所都列出了所在地区、当天营业时间和可使用的语言。打开诊所页面可查看地址和电话。营业时间和保险政策可能变化，就诊前请向诊所确认。",
     "languageSpecialtyHeading": "{prefecture}可用{language}就诊的{specialty}",
-    "languageSpecialtyShortTitle": "{prefecture}的{specialty}（{language}）",
     "languageSpecialtyMeta": "查找{prefecture}有医生会说{language}的{specialty}诊所。提供地址、电话、营业时间以及每位医生使用的语言。",
     "introLanguageSpecialty": "Find a Doc 收录了{prefecture}{clinics}中从事{specialty}且会说{language}的{professionals}医疗人员。",
     "relatedLanguageSpecialtiesHeading": "可用{language}就诊的其他科室",
@@ -1224,7 +1217,8 @@
     "faqCardQuestion": "可以用信用卡付款吗？",
     "faqCardAnswer": "可用信用卡：{card}家。有其他支付方式记录、未列出信用卡：{noCard}家。支付方式尚不清楚：{unknown}家。就诊前请向诊所确认。",
     "faqWeekendQuestion": "有周末营业的诊所吗？",
-    "faqWeekendAnswer": "周六或周日营业：{weekend}家。未列出周末营业时间：{weekday}家。营业时间尚不清楚：{unknown}家。"
+    "faqWeekendAnswer": "周六或周日营业：{weekend}家。未列出周末营业时间：{weekday}家。营业时间尚不清楚：{unknown}家。",
+    "languageSpecialtyShortTitle": "{prefecture}的{specialty}（{language}）"
   },
   "breadcrumbs": {
     "navLabel": "面包屑导航",
@@ -1804,5 +1798,11 @@
   },
   "legalPages": {
     "japaneseGoverns": "本页面的其他语言版本仅供参考。如译文与日文版本不一致，以日文版本为准。"
+  },
+  "socialImage": {
+    "siteAlt": "{site}：在日本寻找会说您的语言的医生",
+    "aboutAlt": "{site}：在日本，用您的语言获得医疗服务",
+    "insuranceAlt": "{site}：在日本看医生怎么付费？阅读指南",
+    "submitAlt": "{site}：认识会说您的语言的医生吗？添加医生"
   }
 }

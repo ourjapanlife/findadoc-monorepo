@@ -333,7 +333,6 @@
                     </div>
                     <p
                         v-if="professional.additionalInfo"
-                        lang="en"
                         class="m-0 text-sm wrap-anywhere whitespace-pre-line text-primary-text-muted"
                     >
                         {{ professional.additionalInfo }}

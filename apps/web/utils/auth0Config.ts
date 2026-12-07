@@ -1,3 +1,5 @@
+import { localeCodeFromPath, localizedPath, unlocalizedPath } from './localePath'
+
 /** Auth0 API identifier — must match the findadoc API in Auth0 and the server JWT audience. */
 export const AUTH0_API_AUDIENCE = 'findadoc'
 
@@ -68,22 +70,29 @@ export function sanitizeAuthReturnPath(path: string | null | undefined): string 
         return null
     }
 
-    const [pathname] = path.split('?')
-    if (pathname === LOGIN_PATH || (pathname && pathname.startsWith(`${LOGIN_PATH}/`))) {
+    const [pathname = ''] = path.split('?')
+    if (isLoginPathname(pathname)) {
         return null
     }
 
     return path
 }
 
+/** The login page in any locale: `/login` and `/ja-JP/login`. */
+function isLoginPathname(pathname: string): boolean {
+    const bare = unlocalizedPath(pathname)
+    return bare === LOGIN_PATH || bare.startsWith(`${LOGIN_PATH}/`)
+}
+
 /**
  * Resolve where to send the user after Auth0 login.
- * On `/login`, honors `?returnTo=`; otherwise uses the current route.
+ * On the login page in any locale, honors `?returnTo=`, else that locale's home.
+ * Elsewhere it uses the current route.
  */
 export function resolveAuthReturnPath(currentFullPath: string): string {
-    const [pathname, search = ''] = currentFullPath.split('?')
+    const [pathname = '', search = ''] = currentFullPath.split('?')
 
-    if (pathname === LOGIN_PATH || (pathname && pathname.startsWith(`${LOGIN_PATH}/`))) {
+    if (isLoginPathname(pathname)) {
         if (search) {
             const returnTo = sanitizeAuthReturnPath(
                 new URLSearchParams(search).get(AUTH_RETURN_TO_QUERY)
@@ -93,7 +102,7 @@ export function resolveAuthReturnPath(currentFullPath: string): string {
             }
         }
 
-        return '/'
+        return localizedPath('/', localeCodeFromPath(pathname))
     }
 
     return sanitizeAuthReturnPath(currentFullPath) ?? '/'
