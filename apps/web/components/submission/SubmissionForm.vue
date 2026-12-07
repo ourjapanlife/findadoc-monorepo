@@ -53,7 +53,6 @@
                         <p
                             v-if="hasVisibleError('googleMapsUrl')"
                             id="submit-googlemaps-error"
-                            role="alert"
                             class="field-error"
                         >
                             {{ t('submitPage.googleMapsValidation') }}
@@ -62,7 +61,6 @@
                     <p
                         v-if="hasVisibleError('facility')"
                         id="submit-facility-error"
-                        role="alert"
                         data-testid="submit-facility-error"
                         class="field-error mt-0"
                     >
@@ -94,7 +92,6 @@
                                 <p
                                     v-if="hasVisibleError('lastName')"
                                     id="submit-lastname-error"
-                                    role="alert"
                                     class="field-error"
                                 >
                                     {{ t('submitPage.lastNameValidation') }}
@@ -120,7 +117,6 @@
                                 <p
                                     v-if="hasVisibleError('firstName')"
                                     id="submit-firstname-error"
-                                    role="alert"
                                     class="field-error"
                                 >
                                     {{ t('submitPage.firstNameValidation') }}
@@ -192,7 +188,6 @@
                         <p
                             v-if="hasVisibleError('spokenLanguages')"
                             id="submit-languages-error"
-                            role="alert"
                             class="field-error"
                         >
                             {{ t('submitPage.spokenLanguageValidation') }}
@@ -312,12 +307,12 @@
                                 >{{ t('submitPage.previewOpenMap') }}</a>
                             </dd>
                         </div>
-                        <div v-if="previewName">
+                        <div v-if="submittedName">
                             <dt class="font-semibold text-primary-text">
                                 {{ t('submitPage.previewName') }}
                             </dt>
                             <dd class="text-primary-text-muted">
-                                {{ previewName }}
+                                {{ submittedName }}
                             </dd>
                         </div>
                         <div>
@@ -428,8 +423,6 @@ let existingFacilityRequest = 0
 /** True while a Maps link waits for its existing-clinic check, so a listed clinic cannot be submitted as new. */
 const existingFacilityPending = ref(false)
 const submittedName = computed(() => validations.submittedProfessionalName(firstName.value, lastName.value))
-const previewName = computed(() =>
-    validations.previewProfessionalName(firstName.value, lastName.value, isJapaneseLocale(locale.value)))
 const submittedLanguageLabels = computed(() =>
     [Locale.JaJp, ...extraLanguages.value].map(code => languageLabel(code)).join(', '))
 
@@ -553,7 +546,7 @@ async function submitNewSubmission() {
     }
 }
 
-/** After a refused submit, move focus to the first field that needs fixing, so its error is read out. */
+/** After a refused submit, focus the first invalid field; its error is read through aria-describedby. */
 async function focusFirstInvalidField() {
     await nextTick()
     formElement.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()

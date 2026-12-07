@@ -6,7 +6,6 @@ import {
     parseMapsPlace,
     placeLabelFromMapsUrl,
     validateGoogleMapsUrlInput,
-    previewProfessionalName,
     submittedProfessionalName,
     validateSubmittedSpokenLanguages,
     validateUserSubmittedFirstName,
@@ -33,12 +32,6 @@ describe('submit form doctor name', () => {
     it('puts a Japanese-script name family name first and a romaji name given name first', () => {
         expect(submittedProfessionalName(' Taro ', 'Tanaka ')).to.equal('Taro Tanaka')
         expect(submittedProfessionalName('太郎', '田中')).to.equal('田中 太郎')
-    })
-
-    it('previews the name in the page\'s order, family name first on a Japanese page', () => {
-        expect(previewProfessionalName('Taro', 'Tanaka', true)).to.equal('Tanaka Taro')
-        expect(previewProfessionalName('Taro', 'Tanaka', false)).to.equal('Taro Tanaka')
-        expect(submittedProfessionalName('Taro', 'Tanaka')).to.equal('Taro Tanaka')
     })
 
     it('sends names in the order the moderation form reads them', () => {

@@ -37,6 +37,27 @@ describe('isValidWebsite', () => {
         expect(isValidWebsite('https://clinic.jp/a b')).toBe(false)
     })
 
+    it('refuses an IP address host and a one-letter or numeric TLD', () => {
+        for (const website of [
+            'https://127.0.0.1/',
+            'https://0x7f.1/',
+            'https://203.0.113.5:8443/',
+            'https://[::1]/',
+            'https://[2001:db8::1]/',
+            'https://a.b',
+            'https://clinic.1'
+        ]) {
+            expect(isValidWebsite(website), website).toBe(false)
+        }
+    })
+
+    it('accepts an internationalized domain and TLD', () => {
+        expect(isValidWebsite('https://クリニック.jp/')).toBe(true)
+        expect(isValidWebsite('https://例え.日本/')).toBe(true)
+        expect(isValidWebsite('https://xn--pcka3d5a7l.jp/')).toBe(true)
+        expect(isValidWebsite('https://1.2.3.4.example/')).toBe(true)
+    })
+
     it('refuses a scheme without its slashes, which the site could not link', () => {
         expect(isValidWebsite('https:clinic.jp')).toBe(false)
         expect(isValidWebsite('https:/clinic.jp')).toBe(false)

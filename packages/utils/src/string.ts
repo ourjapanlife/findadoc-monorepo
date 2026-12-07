@@ -30,10 +30,14 @@ export function isValidEmail(email: string) {
 }
 
 /**
- * A clinic website: an https URL with a dotted host, no login, and no spaces, within the field limit.
+ * A clinic website: an https URL on a domain name, no login, and no spaces, within the field limit.
+ * The domain ends in a letter TLD of two or more letters or an IDN (`xn--`) TLD, so an IP address is refused.
  * It is parsed with `new URL()`, so any case, a port, a query, and a percent-encoded path pass.
  * Empty passes because the field is optional; callers that need a value check that themselves.
  */
+/** A top-level domain as `new URL()` writes it: letters, or punycode for an IDN TLD such as .日本. */
+const WEBSITE_TLD = /^(?:[a-z]{2,}|xn--[a-z0-9-]+)$/
+
 export function isValidWebsite(website: string): boolean {
     if (website === '') {
         return true
@@ -52,6 +56,7 @@ export function isValidWebsite(website: string): boolean {
     return url.protocol === 'https:'
         && labels.length > 1
         && labels.every(label => label !== '')
+        && WEBSITE_TLD.test(labels.at(-1) ?? '')
         && url.username === ''
         && url.password === ''
 }

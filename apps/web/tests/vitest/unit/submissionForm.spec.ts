@@ -96,20 +96,35 @@ describe('SubmissionForm', () => {
         await wrapper.get('[data-testid="submit-input-lastname"]').trigger('blur')
         await flushPromises()
 
-        const error = wrapper.get('#submit-lastname-error')
-        expect(error.attributes('role')).toBe('alert')
-        expect(wrapper.get('[data-testid="submit-input-lastname"]').attributes('aria-invalid')).toBe('true')
+        const input = wrapper.get('[data-testid="submit-input-lastname"]')
+        expect(wrapper.find('#submit-lastname-error').exists()).toBe(true)
+        expect(input.attributes('aria-invalid')).toBe('true')
+        expect(input.attributes('aria-describedby')).toBe('submit-lastname-error')
     })
 
-    it('moves focus to the first field to fix after a refused submit', async () => {
+    it('moves focus to the first field to fix after a refused submit, and announces each error once', async () => {
         wrapper = mountForm()
         await wrapper.get('[data-testid="submit-form"]').trigger('submit')
         await flushPromises()
 
         expect(document.activeElement).toBe(wrapper.get('[data-testid="submit-input-facility"]').element)
         for (const id of ['#submit-lastname-error', '#submit-firstname-error', '#submit-languages-error']) {
-            expect(wrapper.get(id).attributes('role')).toBe('alert')
+            expect(wrapper.get(id).attributes('role')).toBeUndefined()
         }
+        // Focus reads the error through aria-describedby; a live region would read it a second time.
+        expect(wrapper.findAll('[role="alert"], [aria-live="assertive"]')).toHaveLength(0)
+    })
+
+    it('previews the name in the order it is sent', async () => {
+        wrapper = mountForm('ja-JP')
+        await wrapper.get('[data-testid="submit-input-googlemaps"]')
+            .setValue('https://www.google.com/maps/place/Hoshi+Hospital/@35.66,139.70,17z')
+        await wrapper.get('[data-testid="submit-input-lastname"]').setValue('Tanaka')
+        await wrapper.get('[data-testid="submit-input-firstname"]').setValue('Taro')
+
+        const preview = wrapper.get('[data-testid="submit-preview"]').text()
+        expect(preview).toContain('Taro Tanaka')
+        expect(preview).not.toContain('Tanaka Taro')
     })
 
     it('sends the trimmed name, family name first on a Japanese page', async () => {
