@@ -413,7 +413,9 @@
     "updateAndExit": "保存并退出",
     "approve": "批准",
     "reject": "驳回",
-    "update": "更新"
+    "update": "更新",
+    "approveAndNext": "批准并下一条",
+    "rejectAndNext": "驳回并下一条"
   },
   "modCorrectionReview": {
     "reportedOn": "报告于 {date}",
@@ -523,8 +525,6 @@
     "labelHealthcareProfessionalFirstName": "名",
     "labelHealthcareProfessionalLastName": "姓",
     "labelHealthcareProfessionalMiddleName": "中间名",
-    "submissionConfirmationAcceptanceButton": "确认提交",
-    "submissionConfirmationMessage": "确定提交此表单吗？",
     "errorMessageFacilityId": "更新医疗机构需要 ID",
     "submissionRejected": "提交已拒绝",
     "rejectSubmissionConfirmationMessage": "确定拒绝此提交吗？",
@@ -544,10 +544,38 @@
     "confirmLinkProfessionalTitle": "关联此医生？",
     "confirmLinkProfessionalMessage": "您已填写新医生的信息。关联医生期间，这些信息不会被使用。移除关联后，它们仍保留在表单中。",
     "linkedFacilityReplacesNew": "医生将被添加到此机构。不会创建新机构，新机构的信息也不会保存。",
+    "linkedProfessionalsReplaceNew": "所选医生将被添加到该机构。不会创建新医生，新医生的信息也不会被使用。",
     "approvedReadOnly": "此申请已获批准，无法编辑。",
     "approvedEditPublished": "如需修改已发布的内容，请编辑诊所或医生。",
     "openApprovedFacility": "编辑诊所",
-    "openApprovedProfessional": "编辑医生"
+    "openApprovedProfessional": "编辑医生",
+    "approveConfirmButton": "批准",
+    "approveOutcome": {
+      "createBoth": "新建医疗机构 {clinic} 和医生 {doctor}，并将两者关联。",
+      "newDoctorExistingClinic": "新建医生 {doctor}，并关联到已有的医疗机构 {clinic}。",
+      "newClinicExistingDoctor": "新建医疗机构 {clinic}，并将已有的医生 {doctor} 关联到该机构。",
+      "linkExisting": "将已有的医生 {doctor} 关联到已有的医疗机构 {clinic}。不会新建任何记录。"
+    },
+    "submittedOn": "提交于 {date}",
+    "approveProblemsHeading": "批准前需要以下内容。请修改后再次批准：",
+    "approveProblemInsuranceSource": "自费来源备注",
+    "approveProblemSpecialties": "专科",
+    "approveWarningMapsMatch": "请先确认：地图链接与已收录的医疗机构 {clinic} 一致。",
+    "approveWarningClinicDuplicates": "请先确认：名称或电话相同的已收录医疗机构：{clinics}。",
+    "approveWarningDoctorDuplicates": "请先确认：姓名相同的已收录医生：{doctors}。",
+    "queueEmpty": "这是此队列中的最后一条提交。",
+    "submittedName": "提交的姓名",
+    "submittedNameReadAsRomaji": "已填为罗马字姓名：{name}",
+    "submittedNameReadAsJapanese": "已填为日文姓名：{name}",
+    "submittedNameNotSplit": "无法自动拆分。请在下方填写两种姓名。",
+    "submittedNameFamily": "姓 {name}",
+    "submittedNameGiven": "名 {name}",
+    "submittedNameMiddle": "中间名 {name}",
+    "possibleDuplicateClinics": "可能是同一家的已收录医疗机构",
+    "possibleDuplicateDoctors": "姓名相同的已收录医生",
+    "useExistingDoctor": "使用此医生",
+    "duplicateReasonName": "名称相同",
+    "duplicateReasonPhone": "电话相同"
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "医疗机构名称未知",
@@ -579,19 +607,16 @@
   },
   "modFacilitySection": {
     "addresses": "地址",
-    "onlineLabel": "在线医疗机构",
-    "onlineHint": "可选。仅在医疗机构没有街道地址时勾选。勾选后不必填写地址、城市和地图。",
-    "contactInformation": "联系方式",
+    "onlineHint": "没有街道地址的诊所请选择“仅线上”。这样就不需要地址、城市和地图标记。",
+    "contactInformation": "名称和联系方式",
     "facilityHeading": "医疗机构信息",
-    "googleMapsInformation": "Google 地图信息",
     "placeMatchHeading": "Google 地点",
     "placeMatchFind": "查找匹配的地点",
-    "placeMatchSave": "保存此 place ID",
+    "placeMatchSave": "关联此地点",
     "placeMatchSaved": "place ID 已保存",
     "placeMatchLow": "置信度低",
     "placeMatchHigh": "明确匹配",
     "placeMatchEmpty": "没有地点与这家诊所匹配。",
-    "placeMatchCurrent": "已保存的 place ID",
     "placeMatchError": "无法保存此 place ID。",
     "inputErrorMessageFacilityAddressLine1Ja": "日文地址无效",
     "inputErrorMessageFacilityAddressLine1En": "英文地址无效",
@@ -642,13 +667,9 @@
     "placeholderTextFacilityWebsite": "例如 http://www.example.com/",
     "placeholderTextFacilityAddressLine1En": "街道地址",
     "errorMessageFacilityId": "未找到医疗机构 ID",
-    "existingHPHeading": "该医疗机构目前的医疗人员",
-    "addHealthcareProfessional": "添加已有的医疗人员",
-    "noHPSelected": "未选择医疗人员",
     "noHealthcareProfessionalFound": "没有匹配的医疗人员",
     "fillFromMaps": "用此链接填写空白项",
     "fillFromMapsHint": "根据地图链接填写空白的名称、地址和地图钉。已有内容的字段保持不变。",
-    "fillFromMapsDone": "已根据地图链接填写 {count} 个空白项。",
     "fillFromMapsNone": "没有可以用此链接填写的空白项。",
     "fillFromMapsFailed": "无法读取此链接。请在地图中打开并复制详细信息。",
     "japaneseInsuranceLabel": "日本公共医疗保险",
@@ -683,7 +704,35 @@
     "verificationHint": "只有在诊所网站或电话确认这里的名称、地址和电话后，才能标记为已确认。已确认的诊所会显示一个小的“发现错误？”链接，其他诊所会请读者帮忙确认。",
     "verificationUnverified": "未核实",
     "verificationConfirmed": "已确认",
-    "verificationNeedsCity": "请先设置城市，再确认这家诊所。"
+    "verificationNeedsCity": "请先设置城市，再确认这家诊所。",
+    "locationHeading": "位置",
+    "locationKindLabel": "实体诊所或仅线上",
+    "locationInPerson": "实体诊所",
+    "locationOnline": "仅线上",
+    "mapPinHeading": "地图标记",
+    "labelFacilityPrefecture": "都道府县",
+    "placeholderSelectPrefecture": "选择都道府县",
+    "labelFacilityCity": "市区町村（东京：区）",
+    "citySearchPlaceholder": "输入以搜索列表",
+    "cityChoosePrefectureFirst": "请先选择都道府县",
+    "cityWardHint": "在东京请选择区。其他地方，政令指定都市的区属于该市：福冈的博多区就是福冈市。",
+    "cityNoMatch": "此都道府县中没有匹配的市区町村。",
+    "cityClear": "清除市区町村",
+    "cityCantFind": "找不到？用 Google 搜索市区町村",
+    "cityUnverified": "已保存的城市“{city}”不在官方列表中。请选择它所属的市区町村。",
+    "fillFromMapsFilled": "已从地图填写：{fields}。保存前请检查高亮的字段。",
+    "fillFromMapsPickCity": "地图给出的城市不在官方列表中。请选择市区町村。",
+    "placeMatchLinked": "已关联到 Google 地点",
+    "placeMatchSavesNow": "立即保存",
+    "placeMatchSavesNowHint": "关联地点会立即保存，不必等待“更新”。",
+    "professionalsHeading": "本诊所的医疗专业人员",
+    "professionalsEmpty": "本诊所尚未关联任何医疗专业人员。",
+    "professionalsSearchLabel": "添加医疗专业人员",
+    "professionalNew": "新",
+    "professionalRemoving": "更新时移除",
+    "professionalRemove": "移除 {name}",
+    "professionalUndo": "撤销",
+    "professionalUndoLabel": "保留 {name}"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "更新并退出",
@@ -733,7 +782,8 @@
     "copy": "复制",
     "copied": "已复制",
     "copyFailed": "无法复制 ID。请选中后手动复制。",
-    "copyLabel": "复制{label} {id}"
+    "copyLabel": "复制{label} {id}",
+    "submissionId": "提交 ID"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "操作未成功，请重试。",
@@ -781,11 +831,6 @@
     "alreadyHidden": "此机构已被隐藏。请重新加载页面查看。",
     "notHidden": "此机构未被隐藏。请重新加载页面查看。",
     "facilityHidden": "此机构已被隐藏。请先取消隐藏，再进行归档。"
-  },
-  "modDashboardHealthcareProfessionalCard": {
-    "spokenLanguages": "使用语言",
-    "editName": "编辑此姓名",
-    "closeEditName": "停止编辑此姓名"
   },
   "specialties": {
     "allergyAndImmunology": "过敏与免疫科",
@@ -883,7 +928,11 @@
     "kyushu": "九州・冲绳"
   },
   "modInputField": {
-    "optional": "可选"
+    "optional": "可选",
+    "required": "此字段为必填项。",
+    "invalid": "请检查此值。",
+    "chooseOne": "请选择一项。",
+    "chooseAtLeastOne": "请至少选择一项。"
   },
   "pagination": {
     "of": "/",
@@ -1250,7 +1299,11 @@
     "previewHint": "当前为预览。修改前请切换到编辑。",
     "editHint": "当前为编辑。只需查看时请切换回预览。",
     "notFoundTitle": "无法加载此记录",
-    "notFoundMessage": "它可能不存在，或连接失败。请返回并从列表中打开。此处无法保存任何内容。"
+    "notFoundMessage": "它可能不存在，或连接失败。请返回并从列表中打开。此处无法保存任何内容。",
+    "modeLabel": "表单模式",
+    "switchToEdit": "切换到编辑后才能修改",
+    "requiredLegend": "除标注“可选”的字段外，其余均为必填。",
+    "errorSummaryHeading": "保存前请修正以下字段："
   },
   "toast": {
     "successTitle": "完成",
@@ -1763,7 +1816,8 @@
   "moderationListErrors": {
     "submissions": "无法加载提交。请重试。",
     "facilities": "无法加载医疗机构。请重试。",
-    "professionals": "无法加载医疗人员。请重试。"
+    "professionals": "无法加载医疗人员。请重试。",
+    "linkedProfessionals": "无法加载该机构的医疗人员。请刷新页面后重试。"
   },
   "paymentOptions": {
     "types": {
@@ -1826,5 +1880,36 @@
     "aboutAlt": "{site}：在日本，用您的语言获得医疗服务",
     "insuranceAlt": "{site}：在日本看医生怎么付费？阅读指南",
     "submitAlt": "{site}：认识会说您的语言的医生吗？添加医生"
+  },
+  "modSearchBar": {
+    "searching": "正在搜索…",
+    "searchFailed": "搜索失败，请重试。",
+    "resultCount": "没有结果 | {count} 个结果 | {count} 个结果"
+  },
+  "modTokenList": {
+    "noneSelected": "未选择",
+    "remove": "删除{name}"
+  },
+  "degreeNames": {
+    "CNM": "注册护士助产士",
+    "DC": "脊椎矫正医学博士",
+    "DDS": "牙外科博士",
+    "DMD": "牙医学博士",
+    "DNP": "护理实践博士",
+    "DO": "整骨医学博士",
+    "DPM": "足病医学博士",
+    "DPT": "物理治疗博士",
+    "DSW": "社会工作博士",
+    "DSc": "科学博士",
+    "DVM": "兽医学博士",
+    "EdD": "教育学博士",
+    "MD": "医学博士",
+    "MPH": "公共卫生硕士",
+    "NP": "执业护士",
+    "OD": "视光学博士",
+    "PA": "医师助理",
+    "PhD": "哲学博士",
+    "PharmD": "药学博士",
+    "PsyD": "心理学博士"
   }
 }

@@ -112,3 +112,8 @@ export async function confirmFacilityPlace(
 
     return response.hasErrors ? null : response.data?.confirmFacilityPlaceId?.googlePlaceId ?? null
 }
+
+/** The Google Maps page for a saved place id, so a moderator can check what the facility is linked to. */
+export function facilityPlaceUrl(placeId: string): string {
+    return `https://www.google.com/maps/place/?q=place_id:${encodeURIComponent(placeId)}`
+}

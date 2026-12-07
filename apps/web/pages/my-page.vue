@@ -80,6 +80,8 @@ import { definePageMeta, useI18n } from '#imports'
 import { unlocalizedPath } from '~/utils/localePath'
 import { hidesModerationListTopbar } from '~/utils/moderationView'
 import { CONTACT_MAILTO } from '~/utils/site'
+import { useModerationScreenStore } from '~/stores/moderationScreenStore'
+import { provideModerationFormValidation } from '~/composables/useModerationFormValidation'
 
 definePageMeta({
     layout: 'my-page',
@@ -109,5 +111,10 @@ watch(
     runModerationAuthRedirect
 )
 watch(() => route.path, runModerationAuthRedirect)
+
+// The topbars submit and the forms show the errors, so the failed-submit state lives on the page.
+const moderationForm = provideModerationFormValidation()
+const moderationScreenStore = useModerationScreenStore()
+watch(() => [route.fullPath, moderationScreenStore.activeScreen], moderationForm.reset)
 onMounted(runModerationAuthRedirect)
 </script>

@@ -4,7 +4,9 @@ export enum ModerationSubmissionActionType {
     Update = 'UPDATE',
     UpdateAndExit = 'UPDATE_AND_EXIT',
     Approve = 'APPROVE',
-    Reject = 'REJECT'
+    ApproveAndNext = 'APPROVE_AND_NEXT',
+    Reject = 'REJECT',
+    RejectAndNext = 'REJECT_AND_NEXT'
 }
 
 type ModerationSubmissionAction = {

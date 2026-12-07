@@ -684,13 +684,16 @@
     "copy": "Salin",
     "copied": "Disalin",
     "copyFailed": "ID tidak dapat disalin. Pilih lalu salin secara manual.",
-    "copyLabel": "Salin {label} {id}"
+    "copyLabel": "Salin {label} {id}",
+    "submissionId": "ID kiriman"
   },
   "modEditSubmissionTopNav": {
     "update": "Perbarui",
     "updateAndExit": "Perbarui & Keluar",
     "approve": "Setujui",
-    "reject": "Tolak"
+    "reject": "Tolak",
+    "approveAndNext": "Setujui & berikutnya",
+    "rejectAndNext": "Tolak & berikutnya"
   },
   "modCorrectionReview": {
     "reportedOn": "Dilaporkan pada {date}",
@@ -796,28 +799,22 @@
   },
   "modFacilitySection": {
     "addresses": "Alamat",
-    "onlineLabel": "Fasilitas online",
-    "onlineHint": "Opsional. Centang hanya untuk fasilitas tanpa alamat fisik. Alamat, kota, dan peta tidak lagi wajib diisi.",
-    "contactInformation": "Informasi Kontak",
+    "onlineHint": "Pilih Hanya daring untuk klinik tanpa alamat jalan. Alamat, kota, dan penanda peta tidak diperlukan.",
+    "contactInformation": "Nama dan kontak",
     "errorMessageFacilityId": "ID Fasilitas tidak ditemukan",
-    "existingHPHeading": "Tenaga Kesehatan Saat Ini di Fasilitas",
     "facilityHeading": "Informasi Fasilitas",
-    "googleMapsInformation": "Informasi Google Maps",
     "fillFromMaps": "Isi kolom kosong dari tautan ini",
     "fillFromMapsHint": "Mengisi kolom nama, alamat, dan penanda yang masih kosong dari tautan Maps. Kolom yang sudah berisi tidak diubah.",
-    "fillFromMapsDone": "{count} kolom kosong telah diisi dari tautan Maps.",
     "fillFromMapsNone": "Tidak ada kolom kosong yang dapat diisi dari tautan ini.",
     "fillFromMapsFailed": "Tautan ini tidak dapat dibaca. Buka di Maps dan salin detailnya.",
     "placeMatchHeading": "Tempat Google",
     "placeMatchFind": "Cari tempat yang cocok",
-    "placeMatchSave": "Simpan place id ini",
+    "placeMatchSave": "Tautkan tempat ini",
     "placeMatchSaved": "Place id tersimpan",
     "placeMatchLow": "Tingkat kecocokan rendah",
     "placeMatchHigh": "Cocok dengan jelas",
     "placeMatchEmpty": "Tidak ada tempat yang cocok dengan klinik ini.",
-    "placeMatchCurrent": "Place id tersimpan",
     "placeMatchError": "Place id ini tidak dapat disimpan.",
-    "addHealthcareProfessional": "Tambahkan Tenaga Kesehatan yang sudah ada",
     "inputErrorMessageFacilityAddressLine1Ja": "Alamat Jepang Tidak Valid",
     "inputErrorMessageFacilityAddressLine1En": "Alamat Bahasa Inggris Tidak Valid",
     "inputErrorMessagePrefectureMismatch": "Nama Prefektur dalam bahasa Jepang dan/atau Inggris tidak cocok",
@@ -844,7 +841,6 @@
     "labelFacilityGoogleMapsUrl": "URL Google Maps",
     "labelFacilityMapLatitude": "Lintang Peta",
     "labelFacilityMapLongitude": "Bujur Peta",
-    "noHPSelected": "Tidak ada Tenaga Kesehatan yang dipilih",
     "noHealthcareProfessionalFound": "Tidak ditemukan Tenaga Kesehatan yang cocok",
     "placeholderTextFacilityAddressLine1En": "Alamat jalan",
     "placeholderTextFacilityAddressLine2En": "Apartemen, gedung, kamar...",
@@ -900,7 +896,35 @@
     "verificationHint": "Konfirmasi klinik hanya setelah situs web klinik atau telepon mencocokkan nama, alamat, dan nomor telepon di sini. Klinik yang terkonfirmasi menampilkan tautan kecil \"Menemukan kesalahan?\". Klinik lain meminta pembaca membantu mengonfirmasinya.",
     "verificationUnverified": "Belum diverifikasi",
     "verificationConfirmed": "Terkonfirmasi",
-    "verificationNeedsCity": "Tambahkan kota sebelum mengonfirmasi klinik ini."
+    "verificationNeedsCity": "Tambahkan kota sebelum mengonfirmasi klinik ini.",
+    "locationHeading": "Lokasi",
+    "locationKindLabel": "Fisik atau hanya daring",
+    "locationInPerson": "Klinik fisik",
+    "locationOnline": "Hanya daring",
+    "mapPinHeading": "Penanda peta",
+    "labelFacilityPrefecture": "Prefektur",
+    "placeholderSelectPrefecture": "Pilih prefektur",
+    "labelFacilityCity": "Kota (Tokyo: distrik)",
+    "citySearchPlaceholder": "Ketik untuk mencari di daftar",
+    "cityChoosePrefectureFirst": "Pilih prefektur terlebih dahulu",
+    "cityWardHint": "Di Tokyo, pilih distriknya. Di tempat lain, distrik di kota yang ditetapkan termasuk kota itu: Distrik Hakata di Fukuoka adalah Fukuoka.",
+    "cityNoMatch": "Tidak ada kota di prefektur ini yang cocok.",
+    "cityClear": "Hapus kota",
+    "cityCantFind": "Tidak ketemu? Cari kota di Google",
+    "cityUnverified": "Kota tersimpan “{city}” tidak ada di daftar resmi. Pilih kota tempatnya berada.",
+    "fillFromMapsFilled": "Diisi dari Maps: {fields}. Periksa kolom yang disorot sebelum menyimpan.",
+    "fillFromMapsPickCity": "Maps menyebut kota yang tidak ada di daftar resmi. Pilih kotanya.",
+    "placeMatchLinked": "Tertaut ke tempat Google",
+    "placeMatchSavesNow": "Langsung tersimpan",
+    "placeMatchSavesNowHint": "Menautkan tempat langsung menyimpannya. Tidak menunggu Perbarui.",
+    "professionalsHeading": "Tenaga kesehatan di klinik ini",
+    "professionalsEmpty": "Belum ada tenaga kesehatan yang ditautkan ke klinik ini.",
+    "professionalsSearchLabel": "Tambah tenaga kesehatan",
+    "professionalNew": "Baru",
+    "professionalRemoving": "Dihapus saat Perbarui",
+    "professionalRemove": "Hapus {name}",
+    "professionalUndo": "Batalkan",
+    "professionalUndoLabel": "Pertahankan {name}"
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "ID Fasilitas diperlukan untuk memperbarui Fasilitas",
@@ -914,8 +938,6 @@
     "searchExistingFacilities": "Cari Fasilitas yang sudah ada",
     "useExistingFacility": "Gunakan klinik ini",
     "searchExistingHealthcareProfessionals": "Cari Tenaga Kesehatan yang sudah ada",
-    "submissionConfirmationAcceptanceButton": "Ya, kirim",
-    "submissionConfirmationMessage": "Apakah Anda yakin ingin mengirim formulir ini?",
     "rejectSubmissionConfirmationMessage": "Apakah Anda yakin ingin menolak pengajuan ini?",
     "rejectSubmissionConfirmationButton": "Ya, tolak pengajuan ini",
     "successMessageUpdated": "Pengajuan berhasil diperbarui",
@@ -929,15 +951,38 @@
     "confirmLinkProfessionalTitle": "Tautkan dokter ini?",
     "confirmLinkProfessionalMessage": "Anda sudah mengisi data dokter baru. Selama seorang dokter ditautkan, data itu tidak dipakai. Data tetap ada di formulir jika Anda menghapus tautannya.",
     "linkedFacilityReplacesNew": "Dokter akan ditambahkan ke fasilitas ini. Fasilitas baru tidak dibuat, dan detail fasilitas baru tidak disimpan.",
+    "linkedProfessionalsReplaceNew": "Dokter yang dipilih akan ditambahkan ke fasilitas. Dokter baru tidak dibuat, dan detail dokter baru tidak digunakan.",
     "approvedReadOnly": "Kiriman ini sudah disetujui dan tidak bisa diubah.",
     "approvedEditPublished": "Untuk mengubah yang sudah diterbitkan, edit klinik atau dokternya.",
     "openApprovedFacility": "Edit klinik",
-    "openApprovedProfessional": "Edit dokter"
-  },
-  "modDashboardHealthcareProfessionalCard": {
-    "spokenLanguages": "Bahasa yang digunakan",
-    "editName": "Edit nama ini",
-    "closeEditName": "Berhenti mengedit nama ini"
+    "openApprovedProfessional": "Edit dokter",
+    "approveConfirmButton": "Setujui",
+    "approveOutcome": {
+      "createBoth": "Membuat klinik {clinic} dan dokter {doctor}, saling ditautkan.",
+      "newDoctorExistingClinic": "Membuat dokter {doctor} dan menautkannya ke klinik yang sudah ada {clinic}.",
+      "newClinicExistingDoctor": "Membuat klinik {clinic} dan menautkan dokter yang sudah ada {doctor} ke klinik itu.",
+      "linkExisting": "Menautkan dokter yang sudah ada {doctor} ke klinik yang sudah ada {clinic}. Tidak ada data baru yang dibuat."
+    },
+    "submittedOn": "Dikirim {date}",
+    "approveProblemsHeading": "Persetujuan memerlukan hal berikut. Perbaiki, lalu setujui lagi:",
+    "approveProblemInsuranceSource": "Catatan sumber bayar sendiri",
+    "approveProblemSpecialties": "Spesialisasi",
+    "approveWarningMapsMatch": "Periksa dulu: tautan Maps cocok dengan klinik terdaftar {clinic}.",
+    "approveWarningClinicDuplicates": "Periksa dulu: klinik terdaftar dengan nama atau telepon yang sama: {clinics}.",
+    "approveWarningDoctorDuplicates": "Periksa dulu: dokter terdaftar dengan nama yang sama: {doctors}.",
+    "queueEmpty": "Itu kiriman terakhir di antrean ini.",
+    "submittedName": "Nama yang dikirim",
+    "submittedNameReadAsRomaji": "Diisi sebagai nama romaji: {name}",
+    "submittedNameReadAsJapanese": "Diisi sebagai nama Jepang: {name}",
+    "submittedNameNotSplit": "Tidak dipisah otomatis. Isi kedua nama di bawah.",
+    "submittedNameFamily": "nama keluarga {name}",
+    "submittedNameGiven": "nama depan {name}",
+    "submittedNameMiddle": "nama tengah {name}",
+    "possibleDuplicateClinics": "Klinik terdaftar yang mungkin sama",
+    "possibleDuplicateDoctors": "Dokter terdaftar dengan nama yang sama",
+    "useExistingDoctor": "Gunakan dokter ini",
+    "duplicateReasonName": "nama sama",
+    "duplicateReasonPhone": "telepon sama"
   },
   "modForm": {
     "edit": "Ubah",
@@ -945,10 +990,18 @@
     "previewHint": "Pratinjau. Beralih ke mode edit sebelum mengubah apa pun.",
     "editHint": "Sedang mengedit. Kembali ke pratinjau jika Anda hanya perlu membaca.",
     "notFoundTitle": "Data ini tidak dapat dimuat",
-    "notFoundMessage": "Data ini mungkin tidak ada, atau koneksi gagal. Kembali dan buka dari daftar. Tidak ada yang bisa disimpan di sini."
+    "notFoundMessage": "Data ini mungkin tidak ada, atau koneksi gagal. Kembali dan buka dari daftar. Tidak ada yang bisa disimpan di sini.",
+    "modeLabel": "Mode formulir",
+    "switchToEdit": "Beralih ke Edit untuk mengubah",
+    "requiredLegend": "Semua kolom wajib diisi kecuali yang ditandai opsional.",
+    "errorSummaryHeading": "Perbaiki kolom berikut sebelum menyimpan:"
   },
   "modInputField": {
-    "optional": "Opsional"
+    "optional": "Opsional",
+    "required": "Kolom ini wajib diisi.",
+    "invalid": "Periksa nilai ini.",
+    "chooseOne": "Pilih salah satu.",
+    "chooseAtLeastOne": "Pilih setidaknya satu."
   },
   "modListContainerItem": {
     "newSubmission": "Baru",
@@ -1769,7 +1822,8 @@
   "moderationListErrors": {
     "submissions": "Pengajuan tidak dapat dimuat. Coba lagi.",
     "facilities": "Klinik tidak dapat dimuat. Coba lagi.",
-    "professionals": "Tenaga kesehatan tidak dapat dimuat. Coba lagi."
+    "professionals": "Tenaga kesehatan tidak dapat dimuat. Coba lagi.",
+    "linkedProfessionals": "Tenaga kesehatan di fasilitas ini tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi."
   },
   "paymentOptions": {
     "types": {
@@ -1826,5 +1880,36 @@
   },
   "legalPages": {
     "japaneseGoverns": "Halaman ini juga tersedia dalam bahasa lain untuk kemudahan. Jika terjemahan berbeda dari versi bahasa Jepang, versi bahasa Jepang yang berlaku."
+  },
+  "modSearchBar": {
+    "searching": "Mencari…",
+    "searchFailed": "Pencarian gagal. Coba lagi.",
+    "resultCount": "Tidak ada hasil | {count} hasil | {count} hasil"
+  },
+  "modTokenList": {
+    "noneSelected": "Belum ada yang dipilih",
+    "remove": "Hapus {name}"
+  },
+  "degreeNames": {
+    "CNM": "Bidan perawat bersertifikat",
+    "DC": "Doktor kiropraktik",
+    "DDS": "Doktor bedah gigi",
+    "DMD": "Doktor kedokteran gigi",
+    "DNP": "Doktor praktik keperawatan",
+    "DO": "Doktor kedokteran osteopati",
+    "DPM": "Doktor kedokteran podiatri",
+    "DPT": "Doktor terapi fisik",
+    "DSW": "Doktor pekerjaan sosial",
+    "DSc": "Doktor sains",
+    "DVM": "Doktor kedokteran hewan",
+    "EdD": "Doktor pendidikan",
+    "MD": "Dokter medis",
+    "MPH": "Magister kesehatan masyarakat",
+    "NP": "Perawat praktisi",
+    "OD": "Doktor optometri",
+    "PA": "Asisten dokter",
+    "PhD": "Doktor filsafat",
+    "PharmD": "Doktor farmasi",
+    "PsyD": "Doktor psikologi"
   }
 }

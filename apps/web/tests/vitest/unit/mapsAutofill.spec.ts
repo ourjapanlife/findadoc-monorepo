@@ -6,7 +6,11 @@ import { mount } from '@vue/test-utils'
 import { expect } from 'chai'
 import {
     fillEmptyFacilityFields,
+    mapsFilledFields,
+    mapsFilledFieldsUnchanged,
     officialCityPatch,
+    streetOnly,
+    withoutCity,
     withoutFilledFields,
     type FacilityMapsFillTarget
 } from '~/utils/mapsAutofill'
@@ -141,6 +145,74 @@ describe('fillEmptyFacilityFields', () => {
     })
 })
 
+describe('streetOnly', () => {
+    it('strips the city, prefecture, postal code, and country from an English line', () => {
+        expect(streetOnly('1-2-3 Shibakoen, Minato City, Tokyo 105-0011, Japan', ['Minato City', 'Tokyo']))
+            .to.equal('1-2-3 Shibakoen')
+    })
+
+    it('keeps a town that shares the city name', () => {
+        expect(streetOnly('1-2-3 Nakano', ['Nakano', 'Tokyo'])).to.equal('1-2-3 Nakano')
+    })
+
+    it('strips the prefecture and city from a Japanese line', () => {
+        expect(streetOnly('日本、〒105-0011 東京都港区芝公園1-2-3', ['港区', '東京都'])).to.equal('芝公園1-2-3')
+    })
+
+    it('keeps 日本橋 and a building named after Japan', () => {
+        expect(streetOnly('中央区日本橋1-1', ['中央区', '東京都'])).to.equal('日本橋1-1')
+        expect(streetOnly('Japan Life Building 2F, 1-1 Nihonbashi', ['Tokyo'])).to.equal('Japan Life Building 2F, 1-1 Nihonbashi')
+    })
+
+    it('returns null when nothing but place names is left', () => {
+        expect(streetOnly('Tokyo, Japan', ['Tokyo'])).to.equal(null)
+    })
+
+    it('is used for the address lines Fill from Maps writes', () => {
+        const patch = fillEmptyFacilityFields(emptyFacility(), {
+            ...emptySource,
+            prefectureEn: 'Tokyo',
+            prefectureJa: '東京都',
+            cityEn: 'Minato City',
+            cityJa: '港区',
+            streetEn: '1-2-3 Shibakoen, Minato City, Japan',
+            streetJa: '東京都港区芝公園1-2-3'
+        })
+
+        expect(patch.addressLine1En).to.equal('1-2-3 Shibakoen')
+        expect(patch.addressLine1Ja).to.equal('芝公園1-2-3')
+    })
+})
+
+describe('mapsFilledFields', () => {
+    it('names each filled form field once, in form order', () => {
+        expect(mapsFilledFields({
+            mapLatitude: '35.7',
+            mapLongitude: '139.6',
+            prefectureEn: 'Tokyo',
+            prefectureJa: '東京都',
+            cityId: 'city-nakano',
+            cityEn: 'Nakano',
+            cityJa: '中野区',
+            nameJa: '中野クリニック'
+        })).to.deep.equal(['nameJa', 'prefecture', 'city', 'pin'])
+    })
+
+    it('does not count a city that has no official row', () => {
+        expect(mapsFilledFields(withoutCity({ cityEn: 'Somewhere', postalCode: '164-0002' })))
+            .to.deep.equal(['postalCode'])
+    })
+})
+
+describe('mapsFilledFieldsUnchanged', () => {
+    it('stops highlighting a field the moderator changed after the fill', () => {
+        const filled = { nameEn: 'A-ONE Dental Clinic', postalCode: '164-0002' }
+        const current = emptyFacility({ nameEn: 'A-ONE Dental', postalCode: '164-0002' })
+
+        expect(mapsFilledFieldsUnchanged(filled, current)).to.deep.equal(['postalCode'])
+    })
+})
+
 describe('withoutFilledFields', () => {
     it('drops keys the moderator filled during the city lookup', () => {
         const patch = withoutFilledFields(emptyFacility({
@@ -187,14 +259,14 @@ describe('officialCityPatch', () => {
         expect(patch.cityJa).to.equal('中野区')
     })
 
-    it('keeps the Places spelling when no official row matches', () => {
+    it('drops the Places spelling when no official row matches, so the moderator picks the city', () => {
         const patch = officialCityPatch(emptyFacility({ prefectureEn: 'Tokyo' }), {
+            postalCode: '164-0002',
             cityEn: 'Somewhere City',
             cityJa: 'どこか'
         }, [nakano])
 
-        expect(patch.cityId).to.equal(undefined)
-        expect(patch.cityJa).to.equal('どこか')
+        expect(patch).to.deep.equal({ postalCode: '164-0002' })
     })
 })
 

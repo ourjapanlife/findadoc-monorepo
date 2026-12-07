@@ -29,7 +29,7 @@ import { submissionFromRow } from '../services/mappersEntityService.js'
 import { asJsonb } from '../../utils/dbUtils.js'
 import { licenseColumnsForDegrees } from '../licenses/professionalLicense.js'
 import { canonicalMapsFields } from '../places/mapsLink.js'
-import { googlePlaceIdOrNull } from '../validation/validateFacility.js'
+import { googlePlaceIdOrNull, UUID_REGEX } from '../validation/validateFacility.js'
 import { isPublishedLocale, uniqueLocales } from '../languages/publishedLocales.js'
 import { databaseOrderColumn, SUBMISSION_ORDER_COLUMNS } from '../search/orderColumn.js'
 import { likeContainsPattern, listQueryValue } from '../search/listQuery.js'
@@ -907,27 +907,13 @@ export const updateSubmission = async (
 }
 
 /**
- * Creates HP within an existing Kysely transaction (for approveSubmission). 
- * WHY THIS FUNCTION EXISTS:
- * - The original tryCreateHealthcareProfessionalForSubmission uses Supabase
- * - It cannot be called inside a Kysely transaction (different connection pools)
- * - This version does inline INSERT using the same transaction object
- * 
- * TRANSACTION-SAFE DESIGN:
- * - Uses transaction.insertInto() instead of Supabase client
- * - Shares the same transaction as approveSubmission
- * - If HP creation fails, entire approval is rolled back atomically
- * @param transaction - Kysely transaction object from parent function
- * @param current - Current submission row from DB
- * @param finalFacilityId - Facility ID to link the HP to
- * @param updatedBy - User performing the action (for audit)
- * @returns HP ID if created, undefined if skipped
+ * Creates the submitted professional inside the approval transaction and links it to the facility,
+ * so a failure rolls back the whole approval. Returns its id, or undefined when the draft has no names.
  */
 async function tryCreateHealthcareProfessionalForSubmissionInTransaction(
     transaction: Transaction<Database>,
     current: Selectable<SubmissionsTable>,
     finalFacilityId: string
-    // updatedBy: string
 ): Promise<string | undefined> {
     if (current.hps_id) {
         return undefined
@@ -957,8 +943,7 @@ async function tryCreateHealthcareProfessionalForSubmissionInTransaction(
     }
 
     const licensed = licenseColumnsForDegrees(hpInput!.degrees)
-    // Checked here as well as in validateApprovalProfessionalFields: that check is skipped when the
-    // submitted facility lists existing professionals, and this professional is still created.
+    // Checked here as well as in validateApprovalProfessionalFields, the last check before the insert.
     if (licensed.primaryLicense === null) {
         throw new SubmissionApprovalValidationError([{
             field: 'healthcareProfessionals[0].degrees',
@@ -1001,15 +986,61 @@ async function tryCreateHealthcareProfessionalForSubmissionInTransaction(
 }
 
 /**
- * Approves a pending submission and, if needed, creates:
- * - a Facility (from facility_partial or fallback data)
- * - a HealthcareProfessional (from partial data or name string)
- * Load current submission.
- * Short-circuit if already approved.
- * Ensure we have a Facility ID (create one if missing).
- * Ensure we optionally create an HP if enough data is present.
- * Update submission status to "approved" and link created entities.
- * Log an audit entry with old/new values.
+ * The existing professionals a moderator chose on a listing, stored as the submitted facility's
+ * healthcareProfessionalIds. Approval links these to the facility and creates no professional.
+ */
+export function chosenHealthcareProfessionalIds(
+    submission: Pick<Selectable<SubmissionsTable>, 'facility_partial'>
+): string[] {
+    const ids = submission.facility_partial?.healthcareProfessionalIds ?? []
+    return [...new Set(ids.map(id => id.toLowerCase()))]
+}
+
+/**
+ * Links the chosen professionals to the approved facility, inside the approval transaction.
+ * Each must exist and not be archived, or the approval is refused. Returns the first one, which
+ * becomes the submission's healthcare professional.
+ */
+async function linkChosenHealthcareProfessionalsInTransaction(
+    transaction: Transaction<Database>,
+    professionalIds: readonly string[],
+    facilityId: string
+): Promise<string> {
+    const refuse = () => new SubmissionApprovalValidationError([{
+        field: 'facility.healthcareProfessionalIds',
+        errorCode: ErrorCode.NOT_FOUND,
+        httpStatus: 404
+    }])
+    if (professionalIds.some(id => !UUID_REGEX.test(id))) {
+        throw refuse()
+    }
+
+    const active = await transaction
+        .selectFrom('hps')
+        .select('id')
+        .where('id', 'in', [...professionalIds])
+        .where('archived_at', 'is', null)
+        .forShare()
+        .execute()
+    const [firstId] = professionalIds
+    if (active.length !== professionalIds.length || firstId === undefined) {
+        throw refuse()
+    }
+
+    await transaction
+        .insertInto('hps_facilities')
+        .values(professionalIds.map(id => ({ hps_id: id, facilities_id: facilityId })))
+        .onConflict(oc => oc.columns(['hps_id', 'facilities_id']).doNothing())
+        .execute()
+
+    return firstId
+}
+
+/**
+ * Approves a pending listing in one transaction. The facility is the linked one (facilities_id) or a
+ * new one from facility_partial. The professional is the existing ones the moderator chose
+ * (chosenHealthcareProfessionalIds), linked to that facility, or else a new one from the submitted
+ * draft. The submission records both ids, and an audit entry holds the old and new values.
  */
 export const approveSubmission = async (
     submissionId: string,
@@ -1166,16 +1197,22 @@ export const approveSubmission = async (
                 finalFacilityId = insertedFacility.id
             }
 
-            // Create HP if needed
+            // Link the professionals the moderator chose, or create the submitted one.
             let createdHpId: string | undefined
+            const chosenProfessionalIds = chosenHealthcareProfessionalIds(currentSubmission)
 
             if (finalFacilityId && !currentSubmission.hps_id) {
-                createdHpId = await tryCreateHealthcareProfessionalForSubmissionInTransaction(
-                    transaction,
-                    currentSubmission,
-                    finalFacilityId
-                    // updatedBy
-                )
+                createdHpId = chosenProfessionalIds.length > 0
+                    ? await linkChosenHealthcareProfessionalsInTransaction(
+                        transaction,
+                        chosenProfessionalIds,
+                        finalFacilityId
+                    )
+                    : await tryCreateHealthcareProfessionalForSubmissionInTransaction(
+                        transaction,
+                        currentSubmission,
+                        finalFacilityId
+                    )
             }
 
             // Update submission to be approved

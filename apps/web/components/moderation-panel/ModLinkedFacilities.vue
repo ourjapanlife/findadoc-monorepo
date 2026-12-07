@@ -8,6 +8,7 @@
             :fields-to-display-callback="fieldsToDisplay"
             :default-suggestions="suggestions"
             :searching="handleSearchInputChange.pending.value"
+            :search-failed="handleSearchInputChange.failed.value"
             @search-input-blur="handleSearchInputChange.cancel"
             @search-input-change="handleSearchInputChange"
         />

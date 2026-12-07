@@ -1,7 +1,17 @@
 <template>
+    <!-- A heading inside <summary> is flattened into its button, so the real heading sits just before it. -->
+    <component
+        :is="`h${headingLevel ?? 3}`"
+        :id="headingId"
+        class="sr-only"
+    >
+        {{ title }}
+    </component>
     <details
+        v-bind="$attrs"
         :id="id"
         class="group overflow-hidden rounded-lg border border-accent-bg bg-primary-bg"
+        :aria-labelledby="headingId"
         open
     >
         <summary
@@ -14,7 +24,7 @@
                     :class="tone === 'healthcare' ? 'bg-accent' : 'bg-primary'"
                     aria-hidden="true"
                 />
-                <span class="text-base font-semibold tracking-tight text-primary-text">
+                <span class="m-0 text-base font-semibold tracking-tight text-primary-text">
                     {{ title }}
                 </span>
             </span>
@@ -40,9 +50,19 @@
 </template>
 
 <script setup lang="ts">
+import { useId } from 'vue'
+
+/**
+ * A collapsible form section. Its title is a real heading (h3 unless the page needs another level),
+ * kept outside the <summary> toggle so screen readers can find it.
+ */
+defineOptions({ inheritAttrs: false })
 defineProps<{
     title: string
+    headingLevel?: 2 | 3 | 4
     id?: string
     tone?: 'facility' | 'healthcare'
 }>()
+
+const headingId = useId()
 </script>

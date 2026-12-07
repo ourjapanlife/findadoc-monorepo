@@ -237,6 +237,7 @@ function facilitySubmissionFromStored(stored: gqlTypes.CreateFacilityInput): gql
         mapLatitude: stored.mapLatitude ?? null,
         mapLongitude: stored.mapLongitude ?? null,
         online: stored.online ?? null,
+        cityId: stored.cityId ?? null,
         healthcareProfessionalIds: stored.healthcareProfessionalIds ?? []
     }
 }
