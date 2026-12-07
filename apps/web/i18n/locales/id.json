@@ -842,7 +842,7 @@
     "cityListUnavailable": "Daftar kota tidak tersedia",
     "citySuggestionLabel": "Cari kota",
     "citySuggestionPlaceholder": "Cari kota di Jepang",
-    "citySuggestionUnmapped": "Saran ini tidak termasuk kota dalam daftar kami. Lokasi tetap belum terverifikasi sampai Anda memilih kota dari daftar.",
+    "citySuggestionUnmapped": "Saran ini tidak termasuk kota dalam daftar kami, jadi kota tidak diubah. Pilih kota dari daftar.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "Saran kota tidak tersedia",
     "citySuggestionSaveFailed": "Kota sudah dipilih, tetapi place id-nya tidak tersimpan",
@@ -911,6 +911,11 @@
     "submissionRejected": "Pengajuan ditolak",
     "linkedRecordsFailed": "Fasilitas atau tenaga kesehatan yang tertaut tidak dapat dimuat. Menyetujui sekarang akan menambahkannya sebagai data baru. Coba lagi.",
     "retryLinkedRecords": "Coba lagi",
+    "confirmLinkButton": "Tautkan",
+    "confirmLinkFacilityTitle": "Tautkan klinik ini?",
+    "confirmLinkFacilityMessage": "Anda sudah mengisi data klinik baru. Selama sebuah klinik ditautkan, data itu tidak dipakai dan nama klinik baru tidak disimpan. Jika Anda menghapus tautannya sebelum menyimpan, data masih ada di formulir.",
+    "confirmLinkProfessionalTitle": "Tautkan dokter ini?",
+    "confirmLinkProfessionalMessage": "Anda sudah mengisi data dokter baru. Selama seorang dokter ditautkan, data itu tidak dipakai. Data tetap ada di formulir jika Anda menghapus tautannya.",
     "linkedFacilityReplacesNew": "Dokter akan ditambahkan ke fasilitas ini. Fasilitas baru tidak dibuat, dan detail fasilitas baru tidak disimpan.",
     "approvedReadOnly": "Kiriman ini sudah disetujui dan tidak bisa diubah.",
     "approvedEditPublished": "Untuk mengubah yang sudah diterbitkan, edit klinik atau dokternya.",
@@ -926,7 +931,9 @@
     "edit": "Ubah",
     "preview": "Pratinjau",
     "previewHint": "Pratinjau. Beralih ke mode edit sebelum mengubah apa pun.",
-    "editHint": "Sedang mengedit. Kembali ke pratinjau jika Anda hanya perlu membaca."
+    "editHint": "Sedang mengedit. Kembali ke pratinjau jika Anda hanya perlu membaca.",
+    "notFoundTitle": "Data ini tidak dapat dimuat",
+    "notFoundMessage": "Data ini mungkin tidak ada, atau koneksi gagal. Kembali dan buka dari daftar. Tidak ada yang bisa disimpan di sini."
   },
   "modInputField": {
     "optional": "Opsional"

@@ -164,8 +164,13 @@ export const useHealthcareProfessionalsStore = defineStore(
             additionalInfoForPatients: ''
         })
 
-        /** Bumped after a successful moderation edit save so useUnsavedChanges can call makeNonDirty before router navigation. */
+        /** Bumped when the section fields match what is saved, after a load or an Update, so its unsaved-changes check resets. */
         const unsavedChangesResetTick: Ref<number> = ref(0)
+
+        /** Marks the professional section fields as matching the saved record. */
+        function markSectionFieldsSaved() {
+            unsavedChangesResetTick.value++
+        }
 
         function setSelectedHealthcareProfessional(healthcareProfessionalId: string) {
             selectedHealthcareProfessionalId.value = healthcareProfessionalId
@@ -604,6 +609,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             setArchiveFilter,
             healthcareProfessionalSectionFields,
             unsavedChangesResetTick,
+            markSectionFieldsSaved,
             displayChosenLocaleForHealthcareProfessional,
             setSelectedHealthcareProfessional,
             loadSelectedHealthcareProfessional,

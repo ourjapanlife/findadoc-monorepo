@@ -837,7 +837,7 @@
     "cityListUnavailable": "시·구 목록을 불러올 수 없습니다",
     "citySuggestionLabel": "도시 찾기",
     "citySuggestionPlaceholder": "일본의 시구정촌 검색",
-    "citySuggestionUnmapped": "이 제안은 우리 도시 목록에 없습니다. 목록에서 도시를 고르기 전까지 위치는 미확인으로 남습니다.",
+    "citySuggestionUnmapped": "이 제안은 우리 도시 목록에 없어서 도시를 바꾸지 않았습니다. 목록에서 도시를 고르세요.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "도시 제안을 불러올 수 없습니다",
     "citySuggestionSaveFailed": "도시는 선택되었지만 place id는 저장되지 않았습니다",
@@ -911,6 +911,11 @@
     "useExistingFacility": "이 의료기관 사용",
     "linkedRecordsFailed": "연결된 시설 또는 의료인을 불러오지 못했습니다. 지금 승인하면 새 항목으로 추가됩니다. 다시 시도하세요.",
     "retryLinkedRecords": "다시 시도",
+    "confirmLinkButton": "연결",
+    "confirmLinkFacilityTitle": "이 병원을 연결할까요?",
+    "confirmLinkFacilityMessage": "새 병원 정보를 입력했습니다. 병원이 연결된 동안에는 그 정보가 사용되지 않고 새 병원 이름도 저장되지 않습니다. 저장하기 전에 연결을 해제하면 양식에 그대로 남아 있습니다.",
+    "confirmLinkProfessionalTitle": "이 의사를 연결할까요?",
+    "confirmLinkProfessionalMessage": "새 의사 정보를 입력했습니다. 의사가 연결된 동안에는 그 정보가 사용되지 않습니다. 연결을 해제하면 양식에 그대로 남아 있습니다.",
     "linkedFacilityReplacesNew": "의사가 이 시설에 추가됩니다. 새 시설은 만들어지지 않으며, 새 시설 정보는 저장되지 않습니다.",
     "approvedReadOnly": "이 제출은 승인되어 수정할 수 없습니다.",
     "approvedEditPublished": "게시된 내용을 바꾸려면 클리닉이나 의사를 수정하세요.",
@@ -1225,7 +1230,9 @@
     "edit": "편집",
     "preview": "미리보기",
     "previewHint": "미리보기입니다. 바꾸기 전에 편집으로 전환하세요.",
-    "editHint": "편집 중입니다. 읽기만 할 때는 미리보기로 돌아가세요."
+    "editHint": "편집 중입니다. 읽기만 할 때는 미리보기로 돌아가세요.",
+    "notFoundTitle": "이 기록을 불러올 수 없습니다",
+    "notFoundMessage": "존재하지 않거나 연결에 실패했을 수 있습니다. 돌아가서 목록에서 여세요. 이 화면에서는 저장할 수 없습니다."
   },
   "toast": {
     "successTitle": "완료",

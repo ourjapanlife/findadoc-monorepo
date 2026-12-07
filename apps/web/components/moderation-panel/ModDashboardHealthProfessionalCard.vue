@@ -99,20 +99,21 @@
                 </div>
                 <!-- A hidden trash can is no button at all, so Tab never stops on an invisible control. -->
                 <button
-                    v-if="showTrashCan && isEditOrCreateFacility
-                        && !isHealthcareProfessionalReadyForRemoval(healthcareProfessional?.id)"
+                    v-if="showTrashCan && (isCreateFacility
+                        || (isEditFacility && !isHealthcareProfessionalReadyForRemoval(healthcareProfessional?.id)))"
                     id="remove-related-healthcare-professional-to-facility"
                     type="button"
                     class="mod-edit-only flex w-8 shrink-0 cursor-pointer items-center justify-center
                         p-1 text-sm font-bold text-secondary"
                     aria-label="Remove healthcare professional from facility"
+                    data-testid="healthcare-professional-card-remove"
                     @click="() => removeHealthcareProfessional(healthcareProfessional?.id)"
                 >
                     <SVGTrashCan aria-hidden="true" />
                 </button>
 
                 <button
-                    v-if="isEditOrCreateFacility
+                    v-if="showTrashCan && isEditFacility
                         && isHealthcareProfessionalReadyForRemoval(healthcareProfessional?.id)"
                     id="undo-remove-related-healthcare-professional-to-facility"
                     type="button"
@@ -200,8 +201,17 @@ const isHealthcareProfessionalReadyForRemoval = (id: string = '0') =>
         .find(healthcareProfessionalRelation => healthcareProfessionalRelation.otherEntityId === id
           && healthcareProfessionalRelation.action === RelationshipAction.Delete)
 
+const emit = defineEmits<{
+    remove: [id: string]
+}>()
+
 const removeHealthcareProfessional = (id: string = '0') => {
     if (!isEditing.value) return
+    // A facility being created has nothing saved to undo: its form drops the professional itself.
+    if (isCreateFacility.value) {
+        emit('remove', id)
+        return
+    }
     if (props.healthcareProfessionalsRelatedToFacility && props.healthcareProfessionalsRelatedToFacility.includes(id)) {
         facilitiesStore.facilitySectionFields.healthProfessionalsRelations
             .push({ otherEntityId: id, action: RelationshipAction.Delete })
@@ -249,7 +259,7 @@ const props = withDefaults(defineProps<{
 
 const isEditOrCreateHealthcareProfessional = computed(() => moderationScreenStore.editHealthcareProfessionalScreenIsActive()
   || moderationScreenStore.createHealthcareProfessionalScreenIsActive())
-const isEditOrCreateFacility = computed(() => moderationScreenStore.editFacilityScreenIsActive()
-  || moderationScreenStore.createFacilityScreenIsActive())
+const isCreateFacility = computed(() => moderationScreenStore.createFacilityScreenIsActive())
+const isEditFacility = computed(() => moderationScreenStore.editFacilityScreenIsActive())
 const isEditSubmission = computed(() => moderationScreenStore.editSubmissionScreenIsActive())
 </script>

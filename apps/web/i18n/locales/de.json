@@ -621,6 +621,11 @@
     "useExistingFacility": "Diese Praxis verwenden",
     "linkedRecordsFailed": "Die verknüpfte Einrichtung oder Fachkraft konnte nicht geladen werden. Eine Freigabe würde sie jetzt neu anlegen. Versuchen Sie es erneut.",
     "retryLinkedRecords": "Erneut versuchen",
+    "confirmLinkButton": "Verknüpfen",
+    "confirmLinkFacilityTitle": "Diese Klinik verknüpfen?",
+    "confirmLinkFacilityMessage": "Sie haben Angaben für eine neue Klinik eingegeben. Solange eine Klinik verknüpft ist, werden diese Angaben nicht verwendet, und der Name der neuen Klinik wird nicht gespeichert. Wenn Sie die Verknüpfung vor dem Speichern entfernen, sind sie noch im Formular.",
+    "confirmLinkProfessionalTitle": "Diesen Arzt verknüpfen?",
+    "confirmLinkProfessionalMessage": "Sie haben Angaben für einen neuen Arzt eingegeben. Solange ein Arzt verknüpft ist, werden diese Angaben nicht verwendet. Sie bleiben im Formular, wenn Sie die Verknüpfung entfernen.",
     "linkedFacilityReplacesNew": "Die Ärztin oder der Arzt wird dieser Einrichtung hinzugefügt. Es wird keine neue Einrichtung angelegt, und die Angaben zur neuen Einrichtung werden nicht gespeichert.",
     "approvedReadOnly": "Diese Einreichung wurde genehmigt und kann nicht mehr bearbeitet werden.",
     "approvedEditPublished": "Um Veröffentlichtes zu ändern, bearbeiten Sie die Praxis oder die Ärztin bzw. den Arzt.",
@@ -704,7 +709,7 @@
     "cityListUnavailable": "Städteliste nicht verfügbar",
     "citySuggestionLabel": "Stadt suchen",
     "citySuggestionPlaceholder": "Städte in Japan suchen",
-    "citySuggestionUnmapped": "Dieser Vorschlag ist keine unserer Städte. Der Ort bleibt ungeprüft, bis Sie eine Stadt aus der Liste wählen.",
+    "citySuggestionUnmapped": "Dieser Vorschlag ist keine unserer Städte, daher wurde die Stadt nicht geändert. Wählen Sie eine Stadt aus der Liste.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "Stadtvorschläge sind nicht verfügbar",
     "citySuggestionSaveFailed": "Die Stadt wurde gewählt, aber die Place-ID wurde nicht gespeichert",
@@ -1219,7 +1224,9 @@
     "edit": "Bearbeiten",
     "preview": "Vorschau",
     "previewHint": "Vorschau. Wechseln Sie zum Bearbeiten, bevor Sie etwas ändern.",
-    "editHint": "Bearbeitung. Wechseln Sie zurück zur Vorschau, wenn Sie nur lesen."
+    "editHint": "Bearbeitung. Wechseln Sie zurück zur Vorschau, wenn Sie nur lesen.",
+    "notFoundTitle": "Dieser Eintrag konnte nicht geladen werden",
+    "notFoundMessage": "Er existiert vielleicht nicht, oder die Verbindung ist fehlgeschlagen. Gehen Sie zurück und öffnen Sie ihn aus der Liste. Hier kann nichts gespeichert werden."
   },
   "toast": {
     "successTitle": "Erledigt",
