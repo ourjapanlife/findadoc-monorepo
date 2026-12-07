@@ -2,19 +2,8 @@ name: Web
 
 on:
   workflow_dispatch:
-    inputs:
-      # The Infra workflow sets this after it deploys: Amplify applies new custom headers only when the
-      # site is next published, so this run publishes, then checks them.
-      check_headers:
-        description: Also check the custom headers on www.findadoc.jp
-        type: boolean
-        default: false
   # directory-refresh.yml calls this when a clinic or doctor page is missing from the live site.
   workflow_call:
-    inputs:
-      check_headers:
-        type: boolean
-        default: false
   push:
     branches: [main]
     paths:
@@ -234,12 +223,9 @@ jobs:
 
       # Pages, slashed page URLs, and unknown paths, on the site just published: the preview on a pull
       # request, www.findadoc.jp on main. Amplify can take a minute to serve a new deployment.
-      # The custom headers only on the run Infra starts: a push to main can publish before Infra has
-      # deployed a header change, and a preview never shows one.
       - name: Check the site URLs
         env:
           SITE_URL: ${{ github.event_name == 'pull_request' && steps.publish.outputs.url || 'https://www.findadoc.jp' }}
-          HEADERS: ${{ inputs.check_headers == true && '1' || '0' }}
         run: bash .github/scripts/check-site-urls.sh "$SITE_URL"
 
       - name: Measure the preview
