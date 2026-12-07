@@ -68,10 +68,16 @@ export function parseSort(raw: string | undefined): ListOrder | null {
     return { field, direction: descending ? 'desc' : 'asc' }
 }
 
-/** The queues named in the URL, each once, or null when none is valid. */
+/** The URL value for a choice of no queue, so a reload keeps every chip off. */
+export const NO_QUEUES_QUERY_VALUE = 'none'
+
+/** The queues named in the URL, each once, [] for `none`, or null when none is valid. */
 export function parseQueues(raw: string | undefined): SubmissionQueue[] | null {
     if (raw === undefined) {
         return null
+    }
+    if (raw === NO_QUEUES_QUERY_VALUE) {
+        return []
     }
     const queues = [...new Set(raw.split(',').map(part => part.trim()).filter(isSubmissionQueue))]
     return queues.length > 0 ? queues : null
@@ -126,8 +132,8 @@ export function moderationListQuery(
     if (state.order !== null) {
         query.sort = sortQueryValue(state.order)
     }
-    if (state.queues !== undefined && state.queues.length > 0 && !sameQueues(state.queues, defaultQueues)) {
-        query.queues = state.queues.join(',')
+    if (state.queues !== undefined && !sameQueues(state.queues, defaultQueues)) {
+        query.queues = state.queues.length > 0 ? state.queues.join(',') : NO_QUEUES_QUERY_VALUE
     }
     return query
 }

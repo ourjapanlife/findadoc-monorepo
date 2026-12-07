@@ -280,7 +280,7 @@ const rows = computed((): ModerationTableRow[] => {
             href: `/my-page/edit-facility/${facility.id}`,
             testId: `mod-facility-list-item-${index + 1}`,
             linkColumn: 'englishName',
-            badges: [...archivedBadges(facility), ...hiddenBadges(facility)],
+            badges: [],
             cellBadges: {
                 englishName: [...archivedBadges(facility), ...hiddenBadges(facility)],
                 city: unverifiedCityBadges(facility)

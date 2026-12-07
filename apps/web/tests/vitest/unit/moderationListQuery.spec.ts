@@ -75,6 +75,20 @@ describe('moderation list URL state', () => {
         expect(readModerationListQuery(moderationListQuery(state, NEW_ONLY), 25)).toEqual(state)
     })
 
+    it('keeps a choice of no queue through a reload', () => {
+        const state = { offset: 0, pageSize: 25, search: '', order: null, queues: [] }
+
+        expect(moderationListQuery(state, NEW_ONLY)).toEqual({ queues: 'none' })
+        expect(readModerationListQuery(moderationListQuery(state, NEW_ONLY), 25)).toEqual(state)
+    })
+
+    it('reads only the exact word for no queue', () => {
+        expect(parseQueues('none')).toEqual([])
+        expect(parseQueues('')).toBeNull()
+        expect(parseQueues('none,NEW')).toEqual([SubmissionQueue.New])
+        expect(parseQueues('NONE')).toBeNull()
+    })
+
     it('keeps the view and replaces only the list keys', () => {
         const next = withModerationListQuery({ view: 'facilities', page: '4', q: 'old' }, { sort: 'nameEn' })
 

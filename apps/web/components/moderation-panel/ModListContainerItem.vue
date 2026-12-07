@@ -40,6 +40,7 @@
                     :key="badge.label"
                     class="ml-2 inline-block rounded-full px-2 py-0.5 text-xs text-primary-inverted"
                     :class="badge.className"
+                    :data-testid="badge.testId"
                 >
                     {{ badge.label }}
                 </span>
