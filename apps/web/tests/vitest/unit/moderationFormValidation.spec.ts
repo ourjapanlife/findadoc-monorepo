@@ -179,7 +179,7 @@ describe('moderation form fields', () => {
                 form = provideModerationFormValidation()
                 return () => h('form', [
                     h(ModFormErrorSummary),
-                    // No prefecture yet, so the city select is disabled.
+                    // No prefecture yet, so the city field is disabled.
                     h(ModCityPicker, { id: 'city', label: 'City', prefectureEn: '', cityId: '', required: true })
                 ])
             }
@@ -189,7 +189,7 @@ describe('moderation form fields', () => {
         await form?.showErrors()
         await nextTick()
 
-        expect(wrapper.get('select#city').attributes('disabled')).toBeDefined()
+        expect(wrapper.get('input#city').attributes('disabled')).toBeDefined()
         expect(document.activeElement?.id).toBe(MODERATION_FORM_SUMMARY_ID)
 
         await wrapper.get('[data-testid="mod-form-error-summary-link"]').trigger('click')

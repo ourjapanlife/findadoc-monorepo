@@ -944,7 +944,6 @@ watch(
             case ModerationSubmissionActionType.ApproveAndNext:
                 void requestApprove(action.type)
                 return
-            }
             case ModerationSubmissionActionType.Reject:
             case ModerationSubmissionActionType.RejectAndNext:
                 requestReject(action.type)

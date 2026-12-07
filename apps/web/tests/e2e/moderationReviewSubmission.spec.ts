@@ -93,10 +93,11 @@ test.describe('Moderation review a submission', () => {
         await page.getByTestId('mod-facility-section-phone').locator('input').fill('')
         await page.getByTestId('mod-edit-submission-approve-button').click()
 
-        const problems = page.getByTestId('mod-approve-problems')
-        await expect(problems).toBeVisible()
-        await expect(problems).toContainText(enUS.modFacilitySection.labelFacilityNameEn)
-        await expect(problems).toContainText(enUS.modFacilitySection.labelFacilityPhoneNumber)
+        // The fields on screen explain the block, so the form's own summary lists them and no second list repeats it.
+        const summary = page.getByTestId('mod-form-error-summary')
+        await expect(summary).toContainText(enUS.modFacilitySection.labelFacilityNameEn)
+        await expect(summary).toContainText(enUS.modFacilitySection.labelFacilityPhoneNumber)
+        await expect(page.getByTestId('mod-approve-problems')).toBeHidden()
         await expect(page.getByTestId('confirmation-modal')).toBeHidden()
         await expect(page.getByTestId('mod-facility-section-nameEn').locator('input')).toBeFocused()
     })
