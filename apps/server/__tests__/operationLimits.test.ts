@@ -73,4 +73,24 @@ describe('operation limits', () => {
         expect(nestedErrors(nestedQuery(OPERATION_LIMITS.depth))[0]).toMatchObject(tooLarge)
         expect(nestedErrors('query { node { ...A } } fragment A on Node { child { ...A } }')).toEqual([])
     })
+
+    it('measures fragments spread many times in linear time and counts every spread', () => {
+        const levels = 30
+        const fragments = Array.from({ length: levels }, (_, index) =>
+            `fragment F${index} on Query { ...F${index + 1} ...F${index + 1} }`)
+        const query = `query { ...F0 } ${fragments.join(' ')} fragment F${levels} on Query { __typename }`
+        const started = performance.now()
+        const errors = validate(schema ??= buildASTSchema(loadSchema()), parse(query), [operationLimitsRule])
+
+        expect(performance.now() - started).toBeLessThan(1000)
+        expect(errors[0]).toMatchObject(tooLarge)
+    })
+
+    it('lets a fragment spread twice under different parents through', () => {
+        expect(errorsFor(`query {
+            facilities(filters: { limit: 10 }) { ...Names }
+            healthcareProfessionals(filters: { limit: 10 }) { facilityIds }
+            facility(id: "00000000-0000-0000-0000-000000000001") { ...Names }
+        } fragment Names on Facility { id nameEn nameJa }`)).toEqual([])
+    })
 })
