@@ -4,8 +4,8 @@ import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin
 
 /**
  * Introspection and the landing page Apollo serves on GET /. Production has neither: the Sandbox
- * loads scripts from Apollo's CDN, and the public schema is published as graphql.json instead.
- * A local API keeps both for development.
+ * loads scripts from Apollo's CDN. The schema is src/typeDefs/schema.graphql in the repository,
+ * and a local API keeps both for development.
  */
 export function apolloPublicSurface(isProduction: boolean): {
     introspection: boolean

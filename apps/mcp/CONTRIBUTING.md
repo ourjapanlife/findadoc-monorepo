@@ -91,12 +91,14 @@ pnpm build    # type-checks cleanly
 
 ## Working with the GraphQL API
 
-The Find a Doc schema is introspectable. To explore queries, types, and enums, POST GraphQL to `https://api.findadoc.jp` (note: the endpoint is the **root** — there is no `/graphql` path). Example:
+The schema is [`apps/server/src/typeDefs/schema.graphql`](../server/src/typeDefs/schema.graphql). Read it for queries, types, and enums. Production (`https://api.findadoc.jp`) turns introspection off. To introspect, run the API locally with `pnpm dev:server` from the repo root and POST to its **root** (there is no `/graphql` path):
 
 ```bash
-curl -s -X POST https://api.findadoc.jp \
+curl -s -X POST http://127.0.0.1:4000 \
   -H "Content-Type: application/json" \
   -d '{"query":"{ __schema { queryType { fields { name } } } }"}'
 ```
+
+Filter codes and labels come from the `specialties`, `specialtyCategories`, and `languages` queries, which production does answer.
 
 See [docs/testing.md](docs/testing.md) for the full testing workflow.
