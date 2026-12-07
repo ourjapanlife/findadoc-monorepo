@@ -35,9 +35,9 @@ describe('submit form doctor name', () => {
     })
 
     it('sends names in the order the moderation form reads them', () => {
-        expect(namesFromSubmittedName(submittedProfessionalName('Taro', 'Tanaka').split(' ')))
+        expect(namesFromSubmittedName(submittedProfessionalName('Taro', 'Tanaka')))
             .to.deep.equal([{ firstName: 'Taro', lastName: 'Tanaka', locale: Locale.EnUs }])
-        expect(namesFromSubmittedName(submittedProfessionalName('太郎', '田中').split(' ')))
+        expect(namesFromSubmittedName(submittedProfessionalName('太郎', '田中')))
             .to.deep.equal([{ firstName: '太郎', lastName: '田中', locale: Locale.JaJp }])
     })
 })
