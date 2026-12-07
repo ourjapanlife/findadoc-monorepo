@@ -413,6 +413,7 @@
     "existingPlacePossible": "This link may already match a clinic in the database:",
     "existingPlacePage": "Clinic page",
     "existingPlaceContact": "Contact us if you think this is wrong.",
+    "existingPlaceCheckLimited": "We could not check this link against our clinics because this connection sent many requests. Wait a few minutes, or pick the clinic from the list.",
     "spokenLanguageValidation": "Choose at least one language besides Japanese",
     "subheading": "Want to add a doctor to the database? Complete the form below and it will be reviewed by our moderators.",
     "submissionSuccessful": "Thank you for contributing! Your submission about the doctor has been successfully recorded. We’re grateful for your support!",

@@ -314,6 +314,7 @@
     "existingPlace": "Phòng khám này đã có trong cơ sở dữ liệu của chúng tôi:",
     "existingPlacePage": "Trang phòng khám",
     "existingPlaceContact": "Hãy liên hệ nếu bạn nghĩ điều này không đúng.",
+    "existingPlaceCheckLimited": "Chúng tôi không thể đối chiếu liên kết này với các phòng khám vì kết nối này đã gửi nhiều yêu cầu. Hãy đợi vài phút hoặc chọn phòng khám trong danh sách.",
     "spokenLanguageValidation": "Chọn ít nhất một ngôn ngữ ngoài tiếng Nhật",
     "subheading": "Bạn muốn thêm bác sĩ vào cơ sở dữ liệu? Hãy điền vào mẫu dưới đây và nó sẽ được xem xét bởi các quản trị viên của chúng tôi.",
     "submitButton": "Gửi",

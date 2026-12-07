@@ -412,6 +412,7 @@
     "existingPlace": "이 의료기관은 이미 등록되어 있습니다:",
     "existingPlacePage": "의료기관 페이지",
     "existingPlaceContact": "잘못되었다고 생각되면 연락해 주세요.",
+    "existingPlaceCheckLimited": "이 연결에서 요청이 많아 이 링크가 등록된 병원인지 확인하지 못했습니다. 몇 분 후에 다시 시도하거나 목록에서 병원을 선택해 주세요.",
     "spokenLanguageValidation": "일본어 외에 언어를 하나 이상 선택해 주세요",
     "subheading": "데이터베이스에 의사를 추가하고 싶으신가요? 아래 양식을 작성해 주시면 모더레이터가 검토합니다.",
     "submissionSuccessful": "기여해 주셔서 감사합니다! 의사에 관한 제보가 접수되었습니다. 감사합니다!",

@@ -488,12 +488,17 @@ export async function getFacilityMatchingMapsUrl(
         return { data: null, hasErrors: false }
     }
 
-    // Opening a short link is an outbound fetch. Over the caller's budget, the link stays unresolved.
+    // Opening a short link is an outbound fetch. Over the caller's budget the check is refused,
+    // not answered "no match", so the form cannot take a duplicate for a new clinic.
     const isShortLink = isShortMapsUrl(trimmed)
     if (isShortLink && options.shortLinkBudgetIp !== undefined
         && !allowBookingCall('mapsLink', options.shortLinkBudgetIp)) {
-        logger.warn('facilityMatchingMapsUrl skipped a short link because the lookup limit was reached')
-        return { data: null, hasErrors: false }
+        logger.warn('facilityMatchingMapsUrl refused a short link because the lookup limit was reached')
+        return {
+            data: null,
+            hasErrors: true,
+            errors: [{ field: 'url', errorCode: ErrorCode.TOO_MANY_REQUESTS, httpStatus: 429 }]
+        }
     }
 
     try {

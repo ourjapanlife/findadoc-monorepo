@@ -413,6 +413,7 @@
     "existingPlacePossible": "Tautan ini mungkin cocok dengan klinik yang sudah ada di database:",
     "existingPlacePage": "Halaman klinik",
     "existingPlaceContact": "Hubungi kami jika menurut Anda ini keliru.",
+    "existingPlaceCheckLimited": "Kami tidak dapat mencocokkan tautan ini dengan klinik kami karena koneksi ini mengirim banyak permintaan. Tunggu beberapa menit, atau pilih klinik dari daftar.",
     "spokenLanguageValidation": "Pilih setidaknya satu bahasa selain bahasa Jepang",
     "subheading": "Ingin menambahkan dokter ke database? Isi formulir di bawah ini dan moderator kami akan memeriksanya.",
     "submissionSuccessful": "Terima kasih atas kontribusi Anda! Pengajuan Anda tentang dokter tersebut telah berhasil dicatat. Kami sangat menghargai dukungan Anda!",

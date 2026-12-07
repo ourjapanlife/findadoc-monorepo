@@ -314,6 +314,7 @@
     "existingPlace": "Esta clínica já está na nossa base:",
     "existingPlacePage": "Página da clínica",
     "existingPlaceContact": "Fale conosco se achar que isto está errado.",
+    "existingPlaceCheckLimited": "Não conseguimos comparar este link com as nossas clínicas porque esta conexão enviou muitos pedidos. Aguarde alguns minutos ou escolha a clínica na lista.",
     "spokenLanguageValidation": "Escolha pelo menos um idioma além do japonês",
     "subheading": "Gostaria de adicionar um profissional de saúde ao banco de dados? Comlete o formulário abaixo e será revisado por um de nossos moderadores.",
     "submitButton": "Enviar",

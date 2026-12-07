@@ -2,6 +2,7 @@ import { gql } from 'graphql-request'
 import { gqlClient, graphQLClientRequestWithRetry } from './graphql'
 import { facilitySelection } from './graphqlSelection'
 import type { Facility } from '@findadoc/graphql'
+import { ErrorCode, type ServerResponse } from '~/typedefs/serverResponse'
 
 export type ExistingFacilityMatch = {
     id: string
@@ -51,11 +52,22 @@ const facilityMatchingMapsUrlQuery = gql`
     }
 `
 
-type FacilityMatchingMapsUrlResponse = {
+export type FacilityMatchingMapsUrlResponse = {
     facilityMatchingMapsUrl?: FacilityByPlaceIdResponse['facilityByGooglePlaceId']
 }
 
-/** The clinic this Maps link already is, after the link is normalized. */
+/** The API would not check the link because this connection used its lookup budget. */
+export class FacilityMatchCheckLimitedError extends Error {
+    constructor() {
+        super('The existing-clinic check is rate-limited')
+        this.name = 'FacilityMatchCheckLimitedError'
+    }
+}
+
+/**
+ * The clinic this Maps link already is, after the link is normalized. Throws
+ * FacilityMatchCheckLimitedError when the API refused the check, which is not the same as no match.
+ */
 export async function fetchFacilityMatchingMapsUrl(url: string): Promise<ExistingFacilityMatch | null> {
     const response = await graphQLClientRequestWithRetry<FacilityMatchingMapsUrlResponse>(
         gqlClient.request.bind(gqlClient),
@@ -64,6 +76,16 @@ export async function fetchFacilityMatchingMapsUrl(url: string): Promise<Existin
         { skipAuth: true, retryAmount: 1, requestTimeoutInMilliseconds: 8000, abortAfterMs: 12000 }
     )
 
+    return facilityMatchFromResponse(response)
+}
+
+/** The match in a facilityMatchingMapsUrl response. A rate-limit refusal throws instead of reading as no match. */
+export function facilityMatchFromResponse(
+    response: ServerResponse<FacilityMatchingMapsUrlResponse | undefined>
+): ExistingFacilityMatch | null {
+    if ((response.errors ?? []).some(error => error.code === ErrorCode.TOO_MANY_REQUESTS)) {
+        throw new FacilityMatchCheckLimitedError()
+    }
     return matchFromFacility(response.hasErrors ? null : response.data?.facilityMatchingMapsUrl)
 }
 

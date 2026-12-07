@@ -336,13 +336,22 @@
                 </div>
             </div>
 
+            <p
+                v-if="existingFacilityLimited"
+                id="submit-existing-place-limited"
+                data-testid="submit-existing-place-limited"
+                role="alert"
+                class="field-error"
+            >
+                {{ t('submitPage.existingPlaceCheckLimited') }}
+            </p>
             <button
                 type="submit"
                 data-testid="submit-submitbutton"
                 :aria-busy="isSubmitting"
                 class="btn btn-primary w-full"
-                :disabled="isSubmitting || Boolean(existingFacility) || existingFacilityPending"
-                :aria-describedby="existingFacility ? 'submit-existing-place' : undefined"
+                :disabled="isSubmitting || Boolean(existingFacility) || existingFacilityPending || existingFacilityLimited"
+                :aria-describedby="submitDescribedBy"
             >
                 <ButtonSpinner v-if="isSubmitting" />
                 {{ t('submitPage.submitButton') }}
@@ -362,7 +371,11 @@ import { Locale, type MutationCreateSubmissionArgs } from '@findadoc/graphql'
 import { spokenLanguageSortKey, useLocaleStore } from '~/stores/localeStore'
 import { handleServerErrorMessaging } from '~/composables/handleServerErrorMessaging'
 import { isJapaneseLocale } from '~/utils/activeLocale'
-import { fetchFacilityMatchingMapsUrl, type ExistingFacilityMatch } from '~/utils/existingFacility'
+import {
+    FacilityMatchCheckLimitedError,
+    fetchFacilityMatchingMapsUrl,
+    type ExistingFacilityMatch
+} from '~/utils/existingFacility'
 import SubmissionFacilityPicker from '~/components/submission/SubmissionFacilityPicker.vue'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { fetchMapsPlaceDetails } from '~/utils/mapsPlaceDetails'
@@ -418,6 +431,12 @@ const existingFacility = ref<ExistingFacilityMatch | null>(null)
 let existingFacilityRequest = 0
 /** True while a Maps link waits for its existing-clinic check, so a listed clinic cannot be submitted as new. */
 const existingFacilityPending = ref(false)
+/** True when the API refused the check for this connection; Submit waits rather than treat it as no match. */
+const existingFacilityLimited = ref(false)
+const submitDescribedBy = computed(() => {
+    if (existingFacility.value) return 'submit-existing-place'
+    return existingFacilityLimited.value ? 'submit-existing-place-limited' : undefined
+})
 const submittedName = computed(() => [firstName.value, lastName.value].map(part => part.trim()).filter(Boolean).join(' '))
 const submittedLanguageLabels = computed(() =>
     [Locale.JaJp, ...extraLanguages.value].map(code => languageLabel(code)).join(', '))
@@ -500,7 +519,7 @@ const validateFields = () => {
 }
 
 async function submitNewSubmission() {
-    if (isSubmitting.value || existingFacilityPending.value
+    if (isSubmitting.value || existingFacilityPending.value || existingFacilityLimited.value
       || (existingFacility.value && !selectedFacility.value)) return
 
     const isValid = validateFields()
@@ -605,6 +624,7 @@ function useExistingFacility() {
 
 async function lookupExistingFacility(url: string | null) {
     const request = ++existingFacilityRequest
+    existingFacilityLimited.value = false
     if (!url || !validations.validateGoogleMapsUrlInput(url)) {
         existingFacility.value = null
         existingFacilityPending.value = false
@@ -617,9 +637,14 @@ async function lookupExistingFacility(url: string | null) {
         existingFacility.value = match
     } catch (error) {
         if (request !== existingFacilityRequest) return
+        existingFacility.value = null
+        // A refused check is not "no match": Submit waits until the visitor picks the clinic or tries later.
+        if (error instanceof FacilityMatchCheckLimitedError) {
+            existingFacilityLimited.value = true
+            return
+        }
         // A failed check must not block the form for good. The moderator still sees a match.
         console.error('Checking for an existing clinic failed', error)
-        existingFacility.value = null
     } finally {
         if (request === existingFacilityRequest) existingFacilityPending.value = false
     }
@@ -656,6 +681,7 @@ function scheduleMapsPlace(value: string) {
     // A new link: the old link's match must not stay selectable while this one is checked.
     existingFacilityRequest++
     existingFacility.value = null
+    existingFacilityLimited.value = false
     existingFacilityPending.value = true
     const canLookUp = Boolean(parsed.name || parsed.placeId || validations.isResolvableShortMapsUrl(trimmed))
       && mapsPlaceLookups < PLACE_LOOKUP_LIMIT
