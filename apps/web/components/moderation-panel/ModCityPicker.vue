@@ -49,7 +49,7 @@
                 @keydown.esc="closeList"
             >
             <button
-                v-if="selectedCity && isEditing && !required"
+                v-if="selectedCity && isEditing"
                 type="button"
                 class="absolute right-2 flex size-8 items-center justify-center rounded-sm text-primary-text-muted
                     hover:text-primary"

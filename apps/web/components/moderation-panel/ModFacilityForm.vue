@@ -311,9 +311,13 @@ const isEditFacilityScreen = computed(() => props.mode === 'edit'
 const showsFacilityFacts = computed(() => props.mode === 'create' || isEditFacilityScreen.value)
 
 /** The saved address of the facility being edited, so clearing a city pick brings back its saved city. */
-const savedAddress = computed<SavedFacilityAddress | null>(() => isEditFacilityScreen.value
-    ? facilityStore.selectedFacilityData?.contact?.address ?? null
-    : null)
+const savedAddress = computed<SavedFacilityAddress | null>(() => {
+    const saved = isEditFacilityScreen.value ? facilityStore.selectedFacilityData : undefined
+    if (!saved?.contact?.address) {
+        return null
+    }
+    return { ...saved.contact.address, cityId: saved.cityId ?? null }
+})
 
 const matchUrl = computed(() => moderationScreenStore.editSubmissionScreenIsActive() ? '' : fields.value.googlemapsURL)
 const { match: matchedFacility } = useExistingFacilityMatch(

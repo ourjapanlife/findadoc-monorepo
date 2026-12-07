@@ -15,7 +15,11 @@ type PrefecturePair = {
 }
 
 /** The address a saved facility already has, so clearing a pick can bring its city back. */
-export type SavedFacilityAddress = Partial<PrefecturePair & { cityEn: string | null, cityJa: string | null }>
+export type SavedFacilityAddress = Partial<PrefecturePair & {
+    cityId: string | null
+    cityEn: string | null
+    cityJa: string | null
+}>
 
 export type PrefectureOption = {
     value: string
@@ -42,8 +46,8 @@ export function prefecturePair(prefectureEn: string): PrefecturePair {
 
 /**
  * The city fields after the moderator picks a city, or clears it. A cleared city on a saved
- * facility goes back to its saved text while the prefecture is unchanged, so clearing a pick
- * never loses data the facility already had.
+ * facility goes back to its saved city, official row included, while the prefecture is unchanged,
+ * so clearing a pick never loses data the facility already had.
  */
 export function cityAfterPick(
     city: CityOption | null,
@@ -58,7 +62,7 @@ export function cityAfterPick(
       && current.prefectureEn.trim().toLowerCase() === (saved.prefectureEn ?? '').trim().toLowerCase()
       && current.prefectureJa.trim() === (saved.prefectureJa ?? '').trim()
     return {
-        cityId: '',
+        cityId: samePrefecture ? saved.cityId ?? '' : '',
         cityEn: samePrefecture ? saved.cityEn ?? '' : '',
         cityJa: samePrefecture ? saved.cityJa ?? '' : ''
     }

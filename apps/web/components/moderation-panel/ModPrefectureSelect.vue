@@ -55,7 +55,12 @@ const emit = defineEmits<{ change: [prefecture: { prefectureEn: string, prefectu
 
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()
-const selectedValue = computed(() => prefectureOptionValue(props.prefectureEn))
+// A saved pair that disagrees selects nothing, so picking the shown prefecture still counts as a change.
+const pairMatches = computed(() => checkPrefectureNameMatch({
+    prefectureEn: props.prefectureEn,
+    prefectureJa: props.prefectureJa
+}))
+const selectedValue = computed(() => pairMatches.value ? prefectureOptionValue(props.prefectureEn) : '')
 
 const field = useModerationFormField({
     id: props.id,
@@ -66,11 +71,7 @@ const field = useModerationFormField({
             return t('modInputField.chooseOne')
         }
         // A saved pair from before this select can disagree. Picking again fixes it.
-        const pairMatches = checkPrefectureNameMatch({
-            prefectureEn: props.prefectureEn,
-            prefectureJa: props.prefectureJa
-        })
-        return pairMatches ? undefined : t('modFacilitySection.inputErrorMessagePrefectureMismatch')
+        return pairMatches.value ? undefined : t('modFacilitySection.inputErrorMessagePrefectureMismatch')
     }
 })
 

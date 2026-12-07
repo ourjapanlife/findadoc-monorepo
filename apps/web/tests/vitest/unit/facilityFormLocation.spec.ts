@@ -50,6 +50,14 @@ describe('cityAfterPick', () => {
         expect(cityAfterPick(null, tokyo, saved)).to.deep.equal({ cityId: '', cityEn: 'Minato City', cityJa: '港区' })
     })
 
+    it('brings back the saved official city when the prefecture returns to the saved one', () => {
+        const saved = { ...tokyo, cityId: 'minato', cityEn: 'Minato', cityJa: '港区' }
+        const osaka = { prefectureEn: 'Osaka', prefectureJa: '大阪府' }
+
+        expect(cityAfterPick(null, osaka, saved)).to.deep.equal({ cityId: '', cityEn: '', cityJa: '' })
+        expect(cityAfterPick(null, tokyo, saved)).to.deep.equal({ cityId: 'minato', cityEn: 'Minato', cityJa: '港区' })
+    })
+
     it('empties the city when the prefecture changed', () => {
         const saved = { ...tokyo, cityEn: 'Minato City', cityJa: '港区' }
         expect(cityAfterPick(null, { prefectureEn: 'Osaka', prefectureJa: '大阪府' }, saved))
