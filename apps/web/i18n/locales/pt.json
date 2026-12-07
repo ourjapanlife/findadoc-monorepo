@@ -834,7 +834,11 @@
     "kyushu": "Kyushu e Okinawa"
   },
   "modInputField": {
-    "optional": "Opcional"
+    "optional": "Opcional",
+    "required": "Este campo é obrigatório.",
+    "invalid": "Verifique este valor.",
+    "chooseOne": "Escolha uma opção.",
+    "chooseAtLeastOne": "Escolha pelo menos uma opção."
   },
   "pagination": {
     "of": "de",
@@ -1186,7 +1190,11 @@
     "edit": "Editar",
     "preview": "Pré-visualização",
     "previewHint": "Pré-visualização. Mude para editar antes de alterar algo.",
-    "editHint": "A editar. Volte à pré-visualização se só precisar de ler."
+    "editHint": "A editar. Volte à pré-visualização se só precisar de ler.",
+    "modeLabel": "Modo do formulário",
+    "switchToEdit": "Mude para Editar para alterar",
+    "requiredLegend": "Todos os campos são obrigatórios, exceto os marcados como opcionais.",
+    "errorSummaryHeading": "Corrija estes campos antes de salvar:"
   },
   "toast": {
     "successTitle": "Concluído",
@@ -1755,5 +1763,36 @@
     "disclaimer": "Este guia é informação geral, não aconselhamento médico ou jurídico. As regras mudam, então confira as páginas oficiais abaixo e pergunte a um médico ou farmacêutico sobre a sua situação.",
     "sourcesHeading": "Fontes oficiais",
     "relatedHeading": "Encontrar uma clínica"
+  },
+  "modSearchBar": {
+    "searching": "Pesquisando…",
+    "searchFailed": "A pesquisa falhou. Tente novamente.",
+    "resultCount": "Nenhum resultado | {count} resultado | {count} resultados"
+  },
+  "modTokenList": {
+    "noneSelected": "Nenhuma seleção",
+    "remove": "Remover {name}"
+  },
+  "degreeNames": {
+    "CNM": "Enfermeira obstetra certificada",
+    "DC": "Doutor em quiropraxia",
+    "DDS": "Doutor em cirurgia dentária",
+    "DMD": "Doutor em medicina dentária",
+    "DNP": "Doutor em prática de enfermagem",
+    "DO": "Doutor em medicina osteopática",
+    "DPM": "Doutor em medicina podológica",
+    "DPT": "Doutor em fisioterapia",
+    "DSW": "Doutor em serviço social",
+    "DSc": "Doutor em ciências",
+    "DVM": "Doutor em medicina veterinária",
+    "EdD": "Doutor em educação",
+    "MD": "Doutor em medicina",
+    "MPH": "Mestre em saúde pública",
+    "NP": "Enfermeiro especialista",
+    "OD": "Doutor em optometria",
+    "PA": "Assistente médico",
+    "PhD": "Doutor em filosofia",
+    "PharmD": "Doutor em farmácia",
+    "PsyD": "Doutor em psicologia"
   }
 }

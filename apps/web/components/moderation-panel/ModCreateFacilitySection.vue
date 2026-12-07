@@ -38,7 +38,7 @@
                     v-model="facilityStore.createFacilityFields.contact.phone"
                     data-testid="mod-facility-section-phone"
                     :label="t('modFacilitySection.labelFacilityPhoneNumber')"
-                    type="text"
+                    type="tel"
                     :placeholder="t('modFacilitySection.placeholderTextFacilityPhoneNumber')"
                     :required="true"
                     :input-validation-check="validatePhoneNumber"
@@ -104,66 +104,18 @@
                 data-testid="mod-facility-section-postalCode"
                 :label="t('modFacilitySection.labelFacilityPostalCode')"
                 type="text"
+                inputmode="numeric"
                 :placeholder="t('modFacilitySection.placeholderTextFacilityPostalCode')"
                 :required="true"
                 :input-validation-check="validatePostalCode"
                 :invalid-input-error-message="t('modFacilitySection.inputErrorMessageFacilityPostalCode')"
             />
-            <p
-                class="field-error"
-                :class="isPrefectureNameMismatch ? '' : 'invisible'"
-                :role="isPrefectureNameMismatch ? 'alert' : undefined"
-            >
-                {{ t('modFacilitySection.inputErrorMessagePrefectureMismatch') }}
-            </p>
-            <div class="mod-form-grid">
-                <div class="min-w-0">
-                    <label
-                        for="mod-create-facility-section-prefecture-select-en"
-                        class="field-label"
-                    >
-                        {{ t('modFacilitySection.labelFacilityPrefectureEn') }}
-                    </label>
-                    <select
-                        id="mod-create-facility-section-prefecture-select-en"
-                        v-model="facilityStore.createFacilityFields.contact.address.prefectureEn"
-                        data-testid="mod-facility-section-prefectureEn"
-                        name="prefecture-japan-en"
-                        class="field"
-                        @change="onCreatePrefectureEn"
-                    >
-                        <option
-                            v-for="(prefecture, index) in listPrefectureJapanEn"
-                            :key="index"
-                        >
-                            {{ prefecture }}
-                        </option>
-                    </select>
-                </div>
-                <div class="min-w-0">
-                    <label
-                        for="mod-create-facility-section-prefecture-select-ja"
-                        class="field-label"
-                    >
-                        {{ t('modFacilitySection.labelFacilityPrefectureJa') }}
-                    </label>
-                    <select
-                        id="mod-create-facility-section-prefecture-select-ja"
-                        v-model="facilityStore.createFacilityFields.contact.address.prefectureJa"
-                        data-testid="mod-facility-section-prefectureJa"
-                        name="prefecture-japan-ja"
-                        class="field"
-                        @change="onCreatePrefectureJa"
-                    >
-                        <option
-                            v-for="(prefecture, index) in listPrefectureJapanJa"
-                            :key="index"
-                        >
-                            {{ prefecture }}
-                        </option>
-                    </select>
-                </div>
-            </div>
+            <ModPrefectureFields
+                v-model:en="facilityStore.createFacilityFields.contact.address.prefectureEn"
+                v-model:ja="facilityStore.createFacilityFields.contact.address.prefectureJa"
+                id-prefix="mod-create-facility-section"
+                @change="language => language === 'en' ? onCreatePrefectureEn() : onCreatePrefectureJa()"
+            />
             <ModCitySuggest
                 id="mod-create-facility-city-suggest"
                 class="mt-4"
@@ -269,6 +221,7 @@
                     data-testid="mod-facility-section-mapLatitude"
                     :label="t('modFacilitySection.labelFacilityMapLatitude')"
                     type="text"
+                    inputmode="decimal"
                     :placeholder="t('modFacilitySection.placeholderTextFacilityMapLatitude')"
                     :required="true"
                     :input-validation-check="validateFloat"
@@ -279,6 +232,7 @@
                     data-testid="mod-facility-section-mapLongitude"
                     :label="t('modFacilitySection.labelFacilityMapLongitude')"
                     type="text"
+                    inputmode="decimal"
                     :placeholder="t('modFacilitySection.placeholderTextFacilityMapLongitude')"
                     :required="true"
                     :input-validation-check="validateFloat"
@@ -299,6 +253,7 @@
                 :fields-to-display-callback="healthcareProfessionalsToDisplayCallback"
                 :default-suggestions="defaultHealthcareProfessionalSuggestions"
                 :searching="handleHealthcareProfessionalsInputChange.pending.value"
+                :search-failed="handleHealthcareProfessionalsInputChange.failed.value"
                 @search-input-blur="handleHealthcareProfessionalsInputChange.cancel"
                 @search-input-change="handleHealthcareProfessionalsInputChange"
             />
@@ -344,8 +299,6 @@ import {
 import type { HealthcareProfessional } from '@findadoc/graphql'
 import type { CityOption } from '~/utils/cityOptions'
 import { pairedPrefectureEn, pairedPrefectureJa } from '~/stores/locationsStore'
-import { listPrefectureJapanEn, listPrefectureJapanJa } from '~/utils/prefectureNames'
-import { checkPrefectureNameMatch } from '~/utils/facilitiesUtils'
 import { useDirectoryPickerSearch } from '~/composables/useDirectoryPickerSearch'
 import { formatFirstLocalizedFullName } from '~/utils/nameUtils'
 import type { FacilityMapsFillTarget } from '~/utils/mapsAutofill'
@@ -384,10 +337,6 @@ const handleHealthcareProfessionalsInputChange = useDirectoryPickerSearch(
 const healthcareProfessionalsToDisplayCallback = (healthcareProfessional: HealthcareProfessional) =>
     [formatFirstLocalizedFullName(healthcareProfessional.names)]
 
-const isPrefectureNameMismatch = computed(() => !checkPrefectureNameMatch({
-    prefectureEn: facilityStore.createFacilityFields.contact.address.prefectureEn,
-    prefectureJa: facilityStore.createFacilityFields.contact.address.prefectureJa
-}))
 const { match: matchedFacility } = useExistingFacilityMatch(
     () => facilityStore.createFacilityFields.contact.googleMapsUrl
 )

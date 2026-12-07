@@ -6,12 +6,15 @@ type PickerSearch<T> = ((filteredItems: Ref<T[]>, inputValue: string) => void) &
     cancel: () => void
     /** True from the keystroke until the reply lands, so the menu says "Loading", not "no match". */
     pending: Ref<boolean>
+    /** True when the last search failed, so the menu says "Search failed", not "no match". */
+    failed: Ref<boolean>
 }
 
 /**
  * The moderation menus used to filter the first page already loaded.
  * This asks the directory for the typed name, and a late reply cannot replace a newer one.
  * Clearing or blurring the picker cancels a search that has not been applied yet.
+ * A failed search empties the menu and sets `failed`, so the picker can say so.
  */
 export function useDirectoryPickerSearch<T>(
     search: (query: string) => Promise<T[]>,
@@ -20,10 +23,12 @@ export function useDirectoryPickerSearch<T>(
     let request = 0
     let timer: ReturnType<typeof setTimeout> | undefined
     const pending = ref(false)
+    const failed = ref(false)
 
     function cancel() {
         request += 1
         pending.value = false
+        failed.value = false
         if (timer !== undefined) {
             clearTimeout(timer)
             timer = undefined
@@ -49,12 +54,15 @@ export function useDirectoryPickerSearch<T>(
                     return
                 }
                 pending.value = false
-                console.error(error)
+                // Old rows under a failed query would read as its results.
+                filteredItems.value = []
+                failed.value = true
+                console.error('Directory picker search failed', error)
             })
         }, PICKER_SEARCH_DELAY_MS)
     }
 
-    const pickerSearch = Object.assign(apply, { cancel, pending })
+    const pickerSearch = Object.assign(apply, { cancel, pending, failed })
     onScopeDispose(cancel)
     return pickerSearch
 }

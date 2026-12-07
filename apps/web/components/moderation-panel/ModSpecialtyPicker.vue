@@ -27,14 +27,16 @@
             </select>
         </div>
         <label
-            for="specialties"
+            :for="specialtyField.id"
             class="field-label"
         >
             {{ t('modHealthcareProfessionalSection.selectSpecialties') }}
         </label>
         <ModSearchBar
             v-model="selected"
-            input-id="specialties"
+            :input-id="specialtyField.id"
+            :invalid="specialtyField.visibleError.value !== undefined"
+            :described-by="specialtyField.controlAttributes.value['aria-describedby']"
             :data-test-id="testId"
             :place-holder-text="t('modHealthcareProfessionalSection.placeholderTextSpecialties')"
             :no-match-text="t('modHealthcareProfessionalSection.noSpecialtiesWereFound')"
@@ -45,7 +47,15 @@
         <p class="mod-edit-only m-0 text-xs text-primary-text-muted">
             {{ t('modHealthcareProfessionalSection.specialtySearchHint') }}
         </p>
-        <ModTokenList :labels="selectedLabels" />
+        <ModFieldError
+            :id="specialtyField.errorId"
+            :message="specialtyField.visibleError.value"
+        />
+        <ModTokenList
+            :labels="selectedLabels"
+            removable
+            @remove="removeSpecialty"
+        />
     </div>
 </template>
 
@@ -55,6 +65,8 @@ import { useI18n } from 'vue-i18n'
 import type { Specialty, SpecialtyCategory } from '@findadoc/graphql'
 import { SPECIALTY_DISPLAY_ORDER, HIDDEN_SPECIALTIES } from '@findadoc/utils'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
+import { useModerationFormField } from '~/composables/useModerationFormValidation'
+import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
 import { CATEGORY_LABEL_KEYS, SPECIALTY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
 import {
     bilingualSpecialtyLabel,
@@ -63,6 +75,7 @@ import {
     specialtyMatchesQuery
 } from '~/utils/specialtyPicker'
 import { sortByDisplayText } from '~/utils/localeCollator'
+import { withoutIndex } from '~/utils/moderationSearchUtils'
 
 /*
  * Group first, then the specialty, so a moderator scans a handful of options, not 58 (#277). Typing
@@ -76,6 +89,13 @@ const { t, locale } = useI18n()
 const isEditing = useModerationFormEditing()
 const groupSelectId = useId()
 const group = ref<SpecialtyCategory | ''>('')
+
+const specialtyField = useModerationFormField({
+    id: 'specialties',
+    label: () => t('modHealthcareProfessionalSection.selectSpecialties'),
+    required: true,
+    error: () => selected.value.length ? undefined : t('modInputField.chooseAtLeastOne')
+})
 
 const labelOf = (code: Specialty) => t(SPECIALTY_LABEL_KEYS[code])
 
@@ -96,4 +116,8 @@ function filterSuggestions(filteredItems: Ref<Specialty[]>, inputValue: string) 
 const displayFields = (code: Specialty) => [bilingualSpecialtyLabel(code, labelOf(code))]
 
 const selectedLabels = computed(() => (selected.value ?? []).map(code => labelOf(code)))
+
+function removeSpecialty(index: number) {
+    selected.value = withoutIndex(selected.value ?? [], index)
+}
 </script>

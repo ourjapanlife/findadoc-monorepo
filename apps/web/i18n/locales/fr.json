@@ -834,7 +834,11 @@
     "closeEditName": "Arrêter de modifier ce nom"
   },
   "modInputField": {
-    "optional": "Facultatif"
+    "optional": "Facultatif",
+    "required": "Ce champ est obligatoire.",
+    "invalid": "Vérifiez cette valeur.",
+    "chooseOne": "Choisissez une option.",
+    "chooseAtLeastOne": "Choisissez au moins une option."
   },
   "pagination": {
     "of": "sur",
@@ -1186,7 +1190,11 @@
     "edit": "Modifier",
     "preview": "Aperçu",
     "previewHint": "Aperçu. Passez en modification avant de changer quoi que ce soit.",
-    "editHint": "Modification. Revenez à l’aperçu si vous ne faites que lire."
+    "editHint": "Modification. Revenez à l’aperçu si vous ne faites que lire.",
+    "modeLabel": "Mode du formulaire",
+    "switchToEdit": "Passez en Modifier pour changer",
+    "requiredLegend": "Tous les champs sont obligatoires, sauf ceux marqués facultatifs.",
+    "errorSummaryHeading": "Corrigez ces champs avant d’enregistrer :"
   },
   "toast": {
     "successTitle": "Terminé",
@@ -1755,5 +1763,36 @@
     "disclaimer": "Ce guide est une information générale, pas un avis médical ou juridique. Les règles changent : vérifiez les pages officielles ci-dessous et demandez à un médecin ou à un pharmacien pour votre situation.",
     "sourcesHeading": "Sources officielles",
     "relatedHeading": "Trouver une clinique"
+  },
+  "modSearchBar": {
+    "searching": "Recherche en cours…",
+    "searchFailed": "La recherche a échoué. Réessayez.",
+    "resultCount": "Aucun résultat | {count} résultat | {count} résultats"
+  },
+  "modTokenList": {
+    "noneSelected": "Aucune sélection",
+    "remove": "Retirer {name}"
+  },
+  "degreeNames": {
+    "CNM": "Infirmière sage-femme certifiée",
+    "DC": "Docteur en chiropraxie",
+    "DDS": "Docteur en chirurgie dentaire",
+    "DMD": "Docteur en médecine dentaire",
+    "DNP": "Docteur en pratique infirmière",
+    "DO": "Docteur en médecine ostéopathique",
+    "DPM": "Docteur en médecine podiatrique",
+    "DPT": "Docteur en physiothérapie",
+    "DSW": "Docteur en travail social",
+    "DSc": "Docteur ès sciences",
+    "DVM": "Docteur en médecine vétérinaire",
+    "EdD": "Docteur en sciences de l'éducation",
+    "MD": "Docteur en médecine",
+    "MPH": "Master en santé publique",
+    "NP": "Infirmier praticien",
+    "OD": "Docteur en optométrie",
+    "PA": "Assistant médical",
+    "PhD": "Docteur en philosophie",
+    "PharmD": "Docteur en pharmacie",
+    "PsyD": "Docteur en psychologie"
   }
 }

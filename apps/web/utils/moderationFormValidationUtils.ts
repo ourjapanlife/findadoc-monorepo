@@ -14,7 +14,6 @@ import {
     validateWebsite
 } from '~/utils/formValidations'
 import { checkPrefectureNameMatch } from '~/utils/facilitiesUtils'
-import { triggerFormValidationErrorMessages } from '~/utils/triggerFormValidationErrorMessages'
 import { isValidJapaneseInsuranceSource, type JapaneseInsuranceChoice } from '~/utils/japaneseInsurance'
 
 export type FacilityValidationFields = {
@@ -187,7 +186,6 @@ export function invalidFacilityFields(fields: FacilityValidationFields): Facilit
 }
 
 export function validateModerationFacilityFields(fields: FacilityValidationFields): boolean {
-    triggerFormValidationErrorMessages('mod-input-field')
     return invalidFacilityFields(fields).length === 0
 }
 

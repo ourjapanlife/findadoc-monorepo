@@ -834,7 +834,11 @@
     "closeEditName": "Interrompi la modifica di questo nome"
   },
   "modInputField": {
-    "optional": "Facoltativo"
+    "optional": "Facoltativo",
+    "required": "Questo campo è obbligatorio.",
+    "invalid": "Controlla questo valore.",
+    "chooseOne": "Scegli un’opzione.",
+    "chooseAtLeastOne": "Scegli almeno un’opzione."
   },
   "pagination": {
     "of": "di",
@@ -1186,7 +1190,11 @@
     "edit": "Modifica",
     "preview": "Anteprima",
     "previewHint": "Anteprima. Passa alla modifica prima di cambiare qualcosa.",
-    "editHint": "Modifica in corso. Torna all’anteprima se devi solo leggere."
+    "editHint": "Modifica in corso. Torna all’anteprima se devi solo leggere.",
+    "modeLabel": "Modalità del modulo",
+    "switchToEdit": "Passa a Modifica per cambiare",
+    "requiredLegend": "Tutti i campi sono obbligatori, salvo quelli indicati come facoltativi.",
+    "errorSummaryHeading": "Correggi questi campi prima di salvare:"
   },
   "toast": {
     "successTitle": "Fatto",
@@ -1755,5 +1763,36 @@
     "disclaimer": "Questa guida è un'informazione generale, non un parere medico o legale. Le regole cambiano: controlla le pagine ufficiali qui sotto e chiedi a un medico o a un farmacista per la tua situazione.",
     "sourcesHeading": "Fonti ufficiali",
     "relatedHeading": "Trova una clinica"
+  },
+  "modSearchBar": {
+    "searching": "Ricerca in corso…",
+    "searchFailed": "La ricerca non è riuscita. Riprova.",
+    "resultCount": "Nessun risultato | {count} risultato | {count} risultati"
+  },
+  "modTokenList": {
+    "noneSelected": "Nessuna selezione",
+    "remove": "Rimuovi {name}"
+  },
+  "degreeNames": {
+    "CNM": "Infermiera ostetrica certificata",
+    "DC": "Dottore in chiropratica",
+    "DDS": "Dottore in chirurgia dentale",
+    "DMD": "Dottore in medicina dentale",
+    "DNP": "Dottore in pratica infermieristica",
+    "DO": "Dottore in medicina osteopatica",
+    "DPM": "Dottore in medicina podiatrica",
+    "DPT": "Dottore in fisioterapia",
+    "DSW": "Dottore in servizio sociale",
+    "DSc": "Dottore in scienze",
+    "DVM": "Dottore in medicina veterinaria",
+    "EdD": "Dottore in scienze dell'educazione",
+    "MD": "Dottore in medicina",
+    "MPH": "Master in sanità pubblica",
+    "NP": "Infermiere specializzato",
+    "OD": "Dottore in optometria",
+    "PA": "Assistente medico",
+    "PhD": "Dottorato di ricerca",
+    "PharmD": "Dottore in farmacia",
+    "PsyD": "Dottore in psicologia"
   }
 }

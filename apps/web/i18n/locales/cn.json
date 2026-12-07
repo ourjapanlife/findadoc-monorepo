@@ -834,7 +834,11 @@
     "kyushu": "九州・冲绳"
   },
   "modInputField": {
-    "optional": "可选"
+    "optional": "可选",
+    "required": "此字段为必填项。",
+    "invalid": "请检查此值。",
+    "chooseOne": "请选择一项。",
+    "chooseAtLeastOne": "请至少选择一项。"
   },
   "pagination": {
     "of": "/",
@@ -1186,7 +1190,11 @@
     "edit": "编辑",
     "preview": "预览",
     "previewHint": "当前为预览。修改前请切换到编辑。",
-    "editHint": "当前为编辑。只需查看时请切换回预览。"
+    "editHint": "当前为编辑。只需查看时请切换回预览。",
+    "modeLabel": "表单模式",
+    "switchToEdit": "切换到编辑后才能修改",
+    "requiredLegend": "除标注“可选”的字段外，其余均为必填。",
+    "errorSummaryHeading": "保存前请修正以下字段："
   },
   "toast": {
     "successTitle": "完成",
@@ -1755,5 +1763,36 @@
     "disclaimer": "本指南为一般信息，不构成医疗或法律建议。规定可能变化，请查看下方链接的官方页面，并就您自身的情况咨询医生或药剂师。",
     "sourcesHeading": "官方信息",
     "relatedHeading": "查找诊所"
+  },
+  "modSearchBar": {
+    "searching": "正在搜索…",
+    "searchFailed": "搜索失败，请重试。",
+    "resultCount": "没有结果 | {count} 个结果 | {count} 个结果"
+  },
+  "modTokenList": {
+    "noneSelected": "未选择",
+    "remove": "删除{name}"
+  },
+  "degreeNames": {
+    "CNM": "注册护士助产士",
+    "DC": "脊椎矫正医学博士",
+    "DDS": "牙外科博士",
+    "DMD": "牙医学博士",
+    "DNP": "护理实践博士",
+    "DO": "整骨医学博士",
+    "DPM": "足病医学博士",
+    "DPT": "物理治疗博士",
+    "DSW": "社会工作博士",
+    "DSc": "科学博士",
+    "DVM": "兽医学博士",
+    "EdD": "教育学博士",
+    "MD": "医学博士",
+    "MPH": "公共卫生硕士",
+    "NP": "执业护士",
+    "OD": "视光学博士",
+    "PA": "医师助理",
+    "PhD": "哲学博士",
+    "PharmD": "药学博士",
+    "PsyD": "心理学博士"
   }
 }

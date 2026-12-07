@@ -28,7 +28,7 @@
                 <ModProfessionalGenderField v-model="createGender" />
                 <div class="mod-picker">
                     <label
-                        for="locales"
+                        :for="languagesField.id"
                         class="field-label"
                     >
                         {{ t("modHealthcareProfessionalSection.selectLocales") }}
@@ -36,15 +36,25 @@
                     <ModSearchBar
                         v-if="createHealthcareProfessionalSectionFields.spokenLanguages"
                         v-model="createHealthcareProfessionalSectionFields.spokenLanguages"
-                        input-id="locales"
+                        :input-id="languagesField.id"
+                        :invalid="languagesField.visibleError.value !== undefined"
+                        :described-by="languagesField.controlAttributes.value['aria-describedby']"
                         data-testid="mod-healthcare-professional-section-spoken-locales"
                         :place-holder-text="t('modHealthcareProfessionalSection.placeholderTextLocales')"
                         :no-match-text="t('modHealthcareProfessionalSection.noLocalesWereFound')"
                         :fields-to-display-callback="localesToDisplayCallback"
-                        :default-suggestions="Object.values(Locale)"
+                        :default-suggestions="[...SPOKEN_LANGUAGE_CHOICES]"
                         @search-input-change="handleLocaleInputChange"
                     />
-                    <ModTokenList :labels="spokenLanguageLabels" />
+                    <ModFieldError
+                        :id="languagesField.errorId"
+                        :message="languagesField.visibleError.value"
+                    />
+                    <ModTokenList
+                        :labels="spokenLanguageLabels"
+                        removable
+                        @remove="removeSpokenLanguage"
+                    />
                 </div>
                 <NoteInputField
                     v-model="createHealthcareProfessionalSectionFields.additionalInfoForPatients!"
@@ -77,8 +87,12 @@ import { computed, type Ref } from 'vue'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import { useLocaleStore } from '~/stores/localeStore'
-import { Gender, Locale } from '@findadoc/graphql'
+import { Gender, type Locale } from '@findadoc/graphql'
+import { SPOKEN_LANGUAGE_CHOICES, spokenLanguageMatches } from '~/utils/spokenLanguagePicker'
+import { withoutIndex } from '~/utils/moderationSearchUtils'
 import { useI18n } from '#imports'
+import { useModerationFormField } from '~/composables/useModerationFormValidation'
+import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
 
 const { t } = useI18n()
 
@@ -101,19 +115,32 @@ const createGender = computed({
 const spokenLanguageLabels = computed(() =>
     (createHealthcareProfessionalSectionFields.spokenLanguages ?? [])
         .map(locale => localesStore.formatLanguageCodeToSimpleText(locale)))
+const languagesField = useModerationFormField({
+    id: 'locales',
+    label: () => t('modHealthcareProfessionalSection.selectLocales'),
+    required: true,
+    error: () => (createHealthcareProfessionalSectionFields.spokenLanguages?.length ?? 0) > 0
+        ? undefined
+        : t('modInputField.chooseAtLeastOne')
+})
 const facilityRemoveLabel = (name: string) =>
     t('modHealthcareProfessionalSection.removeFacility', { name })
 
 const handleLocaleInputChange = (filteredItems: Ref<Locale[]>, inputValue: string) => {
-    const arrayOfLocales = Object.values(Locale) as Locale[]
-
     if (!inputValue) {
-        filteredItems.value = arrayOfLocales
+        filteredItems.value = [...SPOKEN_LANGUAGE_CHOICES]
         return
     }
 
-    filteredItems.value = localesStore.getLocaleByNameInput(inputValue)
+    filteredItems.value = spokenLanguageMatches(localesStore.getLocaleByNameInput(inputValue))
 }
 
 const localesToDisplayCallback = (locale: Locale) => [localesStore.formatLanguageCodeToSimpleText(locale)]
+
+function removeSpokenLanguage(index: number) {
+    createHealthcareProfessionalSectionFields.spokenLanguages = withoutIndex(
+        createHealthcareProfessionalSectionFields.spokenLanguages ?? [],
+        index
+    )
+}
 </script>

@@ -834,7 +834,11 @@
     "kyushu": "Kyushu at Okinawa"
   },
   "modInputField": {
-    "optional": "Opsyonal"
+    "optional": "Opsyonal",
+    "required": "Kailangan ang field na ito.",
+    "invalid": "Suriin ang value na ito.",
+    "chooseOne": "Pumili ng isa.",
+    "chooseAtLeastOne": "Pumili ng kahit isa."
   },
   "pagination": {
     "of": "sa",
@@ -1186,7 +1190,11 @@
     "edit": "I-edit",
     "preview": "Paunang tingin",
     "previewHint": "Preview. Lumipat sa edit bago baguhin ang anuman.",
-    "editHint": "Ine-edit. Bumalik sa preview kung babasahin mo lang."
+    "editHint": "Ine-edit. Bumalik sa preview kung babasahin mo lang.",
+    "modeLabel": "Mode ng form",
+    "switchToEdit": "Lumipat sa Edit para magbago",
+    "requiredLegend": "Kailangan ang lahat ng field maliban sa may markang opsyonal.",
+    "errorSummaryHeading": "Ayusin ang mga field na ito bago mag-save:"
   },
   "toast": {
     "successTitle": "Tapos na",
@@ -1755,5 +1763,36 @@
     "disclaimer": "Pangkalahatang impormasyon ang gabay na ito, hindi payong medikal o legal. Nagbabago ang mga patakaran, kaya tingnan ang mga opisyal na pahina sa ibaba at magtanong sa doktor o parmasyutiko tungkol sa iyong sitwasyon.",
     "sourcesHeading": "Mga opisyal na pinagmulan",
     "relatedHeading": "Maghanap ng klinika"
+  },
+  "modSearchBar": {
+    "searching": "Naghahanap…",
+    "searchFailed": "Hindi natuloy ang paghahanap. Subukan muli.",
+    "resultCount": "Walang resulta | {count} resulta | {count} na resulta"
+  },
+  "modTokenList": {
+    "noneSelected": "Walang napili",
+    "remove": "Alisin ang {name}"
+  },
+  "degreeNames": {
+    "CNM": "Sertipikadong nars-komadrona",
+    "DC": "Doktor ng kiropraktika",
+    "DDS": "Doktor ng dental na operasyon",
+    "DMD": "Doktor ng medisinang dental",
+    "DNP": "Doktor ng praktika ng pag-aalaga",
+    "DO": "Doktor ng osteopatikong medisina",
+    "DPM": "Doktor ng podiatrikong medisina",
+    "DPT": "Doktor ng pisikal na terapiya",
+    "DSW": "Doktor ng gawaing panlipunan",
+    "DSc": "Doktor ng agham",
+    "DVM": "Doktor ng medisinang pambeterinaryo",
+    "EdD": "Doktor ng edukasyon",
+    "MD": "Doktor ng medisina",
+    "MPH": "Master ng pampublikong kalusugan",
+    "NP": "Nars na praktisyoner",
+    "OD": "Doktor ng optometriya",
+    "PA": "Katuwang ng manggagamot",
+    "PhD": "Doktor ng pilosopiya",
+    "PharmD": "Doktor ng parmasya",
+    "PsyD": "Doktor ng sikolohiya"
   }
 }

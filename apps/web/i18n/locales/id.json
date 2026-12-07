@@ -887,10 +887,18 @@
     "edit": "Ubah",
     "preview": "Pratinjau",
     "previewHint": "Pratinjau. Beralih ke mode edit sebelum mengubah apa pun.",
-    "editHint": "Sedang mengedit. Kembali ke pratinjau jika Anda hanya perlu membaca."
+    "editHint": "Sedang mengedit. Kembali ke pratinjau jika Anda hanya perlu membaca.",
+    "modeLabel": "Mode formulir",
+    "switchToEdit": "Beralih ke Edit untuk mengubah",
+    "requiredLegend": "Semua kolom wajib diisi kecuali yang ditandai opsional.",
+    "errorSummaryHeading": "Perbaiki kolom berikut sebelum menyimpan:"
   },
   "modInputField": {
-    "optional": "Opsional"
+    "optional": "Opsional",
+    "required": "Kolom ini wajib diisi.",
+    "invalid": "Periksa nilai ini.",
+    "chooseOne": "Pilih salah satu.",
+    "chooseAtLeastOne": "Pilih setidaknya satu."
   },
   "modListContainerItem": {
     "newSubmission": "Baru",
@@ -1755,5 +1763,36 @@
     "disclaimer": "Panduan ini adalah informasi umum, bukan nasihat medis atau hukum. Aturan bisa berubah, jadi periksa halaman resmi di bawah dan tanyakan kepada dokter atau apoteker tentang kondisi Anda.",
     "sourcesHeading": "Sumber resmi",
     "relatedHeading": "Cari klinik"
+  },
+  "modSearchBar": {
+    "searching": "Mencari…",
+    "searchFailed": "Pencarian gagal. Coba lagi.",
+    "resultCount": "Tidak ada hasil | {count} hasil | {count} hasil"
+  },
+  "modTokenList": {
+    "noneSelected": "Belum ada yang dipilih",
+    "remove": "Hapus {name}"
+  },
+  "degreeNames": {
+    "CNM": "Bidan perawat bersertifikat",
+    "DC": "Doktor kiropraktik",
+    "DDS": "Doktor bedah gigi",
+    "DMD": "Doktor kedokteran gigi",
+    "DNP": "Doktor praktik keperawatan",
+    "DO": "Doktor kedokteran osteopati",
+    "DPM": "Doktor kedokteran podiatri",
+    "DPT": "Doktor terapi fisik",
+    "DSW": "Doktor pekerjaan sosial",
+    "DSc": "Doktor sains",
+    "DVM": "Doktor kedokteran hewan",
+    "EdD": "Doktor pendidikan",
+    "MD": "Dokter medis",
+    "MPH": "Magister kesehatan masyarakat",
+    "NP": "Perawat praktisi",
+    "OD": "Doktor optometri",
+    "PA": "Asisten dokter",
+    "PhD": "Doktor filsafat",
+    "PharmD": "Doktor farmasi",
+    "PsyD": "Doktor psikologi"
   }
 }

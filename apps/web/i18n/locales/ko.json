@@ -884,7 +884,11 @@
     "closeEditName": "이 이름 편집 종료"
   },
   "modInputField": {
-    "optional": "선택"
+    "optional": "선택",
+    "required": "필수 항목입니다.",
+    "invalid": "이 값을 확인하세요.",
+    "chooseOne": "하나를 선택하세요.",
+    "chooseAtLeastOne": "하나 이상 선택하세요."
   },
   "modListContainerItem": {
     "newSubmission": "신규",
@@ -1186,7 +1190,11 @@
     "edit": "편집",
     "preview": "미리보기",
     "previewHint": "미리보기입니다. 바꾸기 전에 편집으로 전환하세요.",
-    "editHint": "편집 중입니다. 읽기만 할 때는 미리보기로 돌아가세요."
+    "editHint": "편집 중입니다. 읽기만 할 때는 미리보기로 돌아가세요.",
+    "modeLabel": "양식 모드",
+    "switchToEdit": "바꾸려면 편집으로 전환하세요",
+    "requiredLegend": "\"선택\"으로 표시된 항목을 제외한 모든 항목은 필수입니다.",
+    "errorSummaryHeading": "저장하기 전에 다음 항목을 고치세요:"
   },
   "toast": {
     "successTitle": "완료",
@@ -1755,5 +1763,36 @@
     "disclaimer": "이 안내는 일반적인 정보이며 의료나 법률 조언이 아닙니다. 제도는 바뀔 수 있으니 아래 공식 페이지를 확인하고, 본인 상황은 의사나 약사와 상담하세요.",
     "sourcesHeading": "공식 정보",
     "relatedHeading": "병원 찾기"
+  },
+  "modSearchBar": {
+    "searching": "검색 중…",
+    "searchFailed": "검색에 실패했습니다. 다시 시도해 주세요.",
+    "resultCount": "결과 없음 | 결과 {count}개 | 결과 {count}개"
+  },
+  "modTokenList": {
+    "noneSelected": "선택 안 함",
+    "remove": "{name} 삭제"
+  },
+  "degreeNames": {
+    "CNM": "공인 간호조산사",
+    "DC": "카이로프랙틱 박사",
+    "DDS": "치과외과 박사",
+    "DMD": "치의학 박사",
+    "DNP": "간호실무 박사",
+    "DO": "정골의학 박사",
+    "DPM": "족부의학 박사",
+    "DPT": "물리치료 박사",
+    "DSW": "사회복지 박사",
+    "DSc": "이학 박사",
+    "DVM": "수의학 박사",
+    "EdD": "교육학 박사",
+    "MD": "의학 박사",
+    "MPH": "보건학 석사",
+    "NP": "전문간호사",
+    "OD": "검안학 박사",
+    "PA": "의사 보조인",
+    "PhD": "철학 박사",
+    "PharmD": "약학 박사",
+    "PsyD": "심리학 박사"
   }
 }

@@ -837,10 +837,18 @@
     "edit": "編集",
     "preview": "プレビュー",
     "previewHint": "プレビューです。変更する前に編集に切り替えてください。",
-    "editHint": "編集中です。読むだけならプレビューに戻してください。"
+    "editHint": "編集中です。読むだけならプレビューに戻してください。",
+    "modeLabel": "フォームのモード",
+    "switchToEdit": "変更するには編集に切り替えてください",
+    "requiredLegend": "「任意」と書かれた項目以外はすべて必須です。",
+    "errorSummaryHeading": "保存する前に次の項目を直してください:"
   },
   "modInputField": {
-    "optional": "任意"
+    "optional": "任意",
+    "required": "この項目は必須です。",
+    "invalid": "この値を確認してください。",
+    "chooseOne": "1つ選んでください。",
+    "chooseAtLeastOne": "1つ以上選んでください。"
   },
   "pagination": {
     "of": "/",
@@ -1755,5 +1763,36 @@
     "disclaimer": "このガイドは一般的な情報で、医療や法律の助言ではありません。制度は変わるため、下の公式ページで確認し、ご自身の状況は医師や薬剤師に相談してください。",
     "sourcesHeading": "公式情報",
     "relatedHeading": "クリニックを探す"
+  },
+  "modSearchBar": {
+    "searching": "検索中…",
+    "searchFailed": "検索できませんでした。もう一度お試しください。",
+    "resultCount": "結果なし | {count}件の結果 | {count}件の結果"
+  },
+  "modTokenList": {
+    "noneSelected": "未選択",
+    "remove": "{name}を削除"
+  },
+  "degreeNames": {
+    "CNM": "認定看護助産師",
+    "DC": "カイロプラクティック博士",
+    "DDS": "歯科外科学博士",
+    "DMD": "歯科医学博士",
+    "DNP": "看護実践博士",
+    "DO": "オステオパシー医学博士",
+    "DPM": "足病医学博士",
+    "DPT": "理学療法博士",
+    "DSW": "ソーシャルワーク博士",
+    "DSc": "理学博士",
+    "DVM": "獣医学博士",
+    "EdD": "教育学博士",
+    "MD": "医師",
+    "MPH": "公衆衛生学修士",
+    "NP": "ナース・プラクティショナー",
+    "OD": "検眼医",
+    "PA": "フィジシャン・アシスタント",
+    "PhD": "博士（PhD）",
+    "PharmD": "薬学博士",
+    "PsyD": "心理学博士"
   }
 }

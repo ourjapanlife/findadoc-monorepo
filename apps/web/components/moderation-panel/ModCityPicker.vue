@@ -5,16 +5,24 @@
             class="field-label"
         >
             {{ label }}
+            <span
+                v-if="!required"
+                class="ml-1 font-normal text-primary-text-muted"
+            >
+                ({{ t('modInputField.optional') }})
+            </span>
         </label>
         <select
             :id="id"
             :value="cityId"
             :required="required"
+            v-bind="cityField.controlAttributes.value"
             :disabled="!prefectureEn || loading || !isEditing"
             :data-testid="testId"
             class="field"
             :class="isEditing ? 'disabled:cursor-not-allowed disabled:opacity-60' : ''"
             @change="onChange"
+            @blur="cityField.touch"
         >
             <option value="">
                 {{ t('modFacilitySection.placeholderSelectCity') }}
@@ -27,6 +35,11 @@
                 {{ city.nameEn }} · {{ city.nameJa }}
             </option>
         </select>
+        <ModFieldError
+            v-if="required"
+            :id="cityField.errorId"
+            :message="cityField.visibleError.value"
+        />
         <p
             v-if="loadError"
             class="mt-1.5 font-sans text-xs text-error"
@@ -40,6 +53,8 @@
 import { ref, watch } from 'vue'
 import { fetchCities, type CityOption } from '~/utils/cityOptions'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
+import { useModerationFormField } from '~/composables/useModerationFormValidation'
+import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
 
 const props = defineProps<{
     id: string
@@ -56,6 +71,12 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()
+const cityField = useModerationFormField({
+    id: props.id,
+    label: () => props.label,
+    required: () => props.required,
+    error: () => props.required && !props.cityId ? t('modInputField.chooseOne') : undefined
+})
 const cities = ref<CityOption[]>([])
 const loading = ref(false)
 const loadError = ref(false)
