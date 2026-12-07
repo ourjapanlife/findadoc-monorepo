@@ -13,6 +13,16 @@ import {
 } from './graphqlSelection'
 
 /**
+ * One page and the total. `failed` is true when the server refused or never answered: the
+ * moderation lists then show an error with Retry instead of an empty list.
+ */
+export interface ListWithCount<T> {
+    filteredSearchResults: T[]
+    totalCount: number
+    failed: boolean
+}
+
+/**
  * Fetches a paginated list of healthcare professionals along with their total count.
  * It uses the generic `graphQLClientRequestWithRetry` function, providing a specific
  * type for the response that includes both the list and the total count.
@@ -23,7 +33,7 @@ import {
  */
 export async function fetchHealthcareProfessionalsWithCount(
     filters: HealthcareProfessionalSearchFilters
-): Promise<{ filteredSearchResults: HealthcareProfessional[], totalCount: number }> {
+): Promise<ListWithCount<HealthcareProfessional>> {
     try {
         // We define the expected type of the GraphQL response here:
         // an object containing the list of professionals and the total count.
@@ -43,7 +53,7 @@ export async function fetchHealthcareProfessionalsWithCount(
         const filteredSearchResults = response.data?.healthcareProfessionals ?? []
         const totalCount = response.data?.healthcareProfessionalsTotalCount ?? 0
 
-        return { filteredSearchResults, totalCount }
+        return { filteredSearchResults, totalCount, failed: response.hasErrors === true }
     } catch (error) {
         console.error(`Error retrieving healthcare professionals: ${JSON.stringify(error)}`)
         throw new Error('Failed to retrieve healthcare professional data.', { cause: error })
@@ -56,7 +66,7 @@ export async function fetchHealthcareProfessionalsWithCount(
  */
 export async function fetchFacilitiesWithCount(
     filters: FacilitySearchFilters
-): Promise<{ filteredSearchResults: Facility[], totalCount: number }> {
+): Promise<ListWithCount<Facility>> {
     try {
         // Object containthe list of facility and the total count.
         const response = await graphQLClientRequestWithRetry<
@@ -74,7 +84,7 @@ export async function fetchFacilitiesWithCount(
         const filteredSearchResults = response.data?.facilities ?? []
         const totalCount = response.data?.facilitiesTotalCount ?? 0
 
-        return { filteredSearchResults, totalCount }
+        return { filteredSearchResults, totalCount, failed: response.hasErrors === true }
     } catch (error) {
         console.error(`Error retrieving facilities with count: ${JSON.stringify(error)}`)
         throw new Error('Failed to retrieve facility data.', { cause: error })
@@ -119,7 +129,7 @@ export async function fetchHealthcareProfessionalById(id: string): Promise<Healt
  */
 export async function fetchSubmissionsWithCount(
     filters: SubmissionSearchFilters
-): Promise<{ filteredSearchResults: Submission[], totalCount: number }> {
+): Promise<ListWithCount<Submission>> {
     try {
         const response = await graphQLClientRequestWithRetry<
             { submissions: Submission[], submissionsTotalCount: number }
@@ -136,7 +146,7 @@ export async function fetchSubmissionsWithCount(
         const filteredSearchResults = response.data?.submissions ?? []
         const totalCount = response.data?.submissionsTotalCount ?? 0
 
-        return { filteredSearchResults, totalCount }
+        return { filteredSearchResults, totalCount, failed: response.hasErrors === true }
     } catch (error) {
         console.error(`Error retrieving submissions with count: ${JSON.stringify(error)}`)
         throw new Error('Failed to retrieve submission data.', { cause: error })

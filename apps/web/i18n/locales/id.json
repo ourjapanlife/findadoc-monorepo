@@ -737,7 +737,12 @@
     "openOtherReport": "Laporan dari {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Tidak ada pengajuan yang tertunda"
+    "emptyNew": "Tidak ada kiriman baru. Antrean kosong.",
+    "emptyForReview": "Tidak ada kiriman yang menunggu tinjauan.",
+    "emptyApproved": "Belum ada kiriman yang disetujui.",
+    "emptyRejected": "Tidak ada kiriman yang ditolak.",
+    "emptyUserFeedback": "Tidak ada masukan pengguna yang terbuka.",
+    "emptyQueues": "Tidak ada kiriman di antrean yang dipilih."
   },
   "modHealthcareProfessionalSection": {
     "errorMessageHealthcareProfessionalId": "ID Tenaga Kesehatan tidak ditemukan",
@@ -986,7 +991,19 @@
     "sortBy": "Urutkan berdasarkan {column}",
     "dragColumn": "Seret untuk memindahkan {column}",
     "page": "Halaman {page}",
-    "working": "Memperbarui baris yang dipilih"
+    "working": "Memperbarui baris yang dipilih",
+    "city": "Kota",
+    "unverifiedCity": "Kota belum diverifikasi",
+    "specialty": "Spesialisasi",
+    "licenseReview": "Tinjauan lisensi",
+    "licenseNeedsReview": "Perlu ditinjau",
+    "licenseConfirmed": "Dikonfirmasi",
+    "retry": "Coba lagi",
+    "clearSearch": "Hapus pencarian",
+    "noResults": "Tidak ada hasil untuk '{q}'",
+    "loading": "Memuat daftar",
+    "emptyFacilities": "Tidak ada fasilitas untuk ditampilkan.",
+    "emptyProfessionals": "Tidak ada tenaga kesehatan untuk ditampilkan."
   },
   "settingsPage": {
     "heading": "Pengaturan",

@@ -139,12 +139,61 @@ describe('moderationSubmissionsStore queues (#22)', () => {
         expect(store.filteredSubmissionDataForListComponent.map(row => row.id)).to.deep.equal(['correction-approved'])
     })
 
-    it('finds a correction in User feedback by its clinic name', async () => {
-        const store = useModerationSubmissionsStore()
-        await store.setSelectedSubmissionQueues([SubmissionQueue.UserFeedback])
-        store.setSubmissionSearchQuery('港サンプル')
+    it('searches on the server from the first page once typing pauses', async () => {
+        vi.useFakeTimers()
+        try {
+            const store = useModerationSubmissionsStore()
+            await store.setSelectedSubmissionQueues([SubmissionQueue.UserFeedback])
+            store.currentOffset = 25
+            const requestsBefore = requestedFilters.length
 
-        expect(store.filteredSubmissionDataForListComponent).to.have.length(2)
+            store.setSubmissionSearchQuery('港サン')
+            store.setSubmissionSearchQuery(' 港サンプル ')
+            expect(store.currentOffset).to.equal(0)
+            expect(requestedFilters.length).to.equal(requestsBefore)
+
+            await vi.runAllTimersAsync()
+
+            // One request for the last text, trimmed, with the queue and the first page.
+            expect(requestedFilters.length).to.equal(requestsBefore + 1)
+            expect(requestedFilters.at(-1)).to.deep.include({
+                query: '港サンプル',
+                queues: [SubmissionQueue.UserFeedback],
+                offset: 0
+            })
+        } finally {
+            vi.useRealTimers()
+        }
+    })
+
+    it('shows an error instead of an empty queue when the list fails to load', async () => {
+        graphQLClientRequestWithRetry.mockImplementation(() => Promise.resolve({
+            data: {},
+            errors: [{ code: 'NETWORK' }],
+            hasErrors: true
+        }))
+        const store = useModerationSubmissionsStore()
+        await store.getSubmissions()
+
+        expect(store.listError).to.equal(true)
+        expect(store.submissionsData).to.deep.equal([])
+    })
+
+    it('takes the page, search, sort, and queues from the URL without loading', () => {
+        const store = useModerationSubmissionsStore()
+        store.restoreListState({
+            offset: 50,
+            pageSize: 25,
+            search: 'Taro',
+            order: { field: 'createdDate', direction: 'desc' },
+            queues: [SubmissionQueue.Approved]
+        })
+
+        expect(store.currentOffset).to.equal(50)
+        expect(store.submissionSearchQuery).to.equal('Taro')
+        expect(store.listOrder).to.deep.equal({ field: 'createdDate', direction: 'desc' })
+        expect(store.selectedSubmissionQueues).to.deep.equal([SubmissionQueue.Approved])
+        expect(graphQLClientRequestWithRetry.mock.calls).to.have.length(0)
     })
 
     it('knows how many open reports the clinic of each row has', async () => {

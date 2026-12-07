@@ -1,6 +1,6 @@
 import { gql } from 'graphql-request'
 import { defineStore } from 'pinia'
-import { ref, type Ref } from 'vue'
+import { computed, ref, type Ref } from 'vue'
 import { fetchSubmissionsWithCount } from '../utils/graphqlHelpers'
 import { submissionSelection } from '../utils/graphqlSelection'
 import { SubmissionQueue } from '@findadoc/graphql'
@@ -17,9 +17,10 @@ import {
     fetchSubmissionById,
     type CorrectionFacilityName
 } from '~/utils/moderationCorrections'
-import { toastModerationLoadError } from '~/utils/moderationListToast'
+import type { ModerationListState } from '~/utils/moderationListQuery'
 import {
     DEFAULT_MODERATION_PAGE_SIZE,
+    LIST_SEARCH_DEBOUNCE_MS,
     loadPageInRange,
     MODERATION_PAGE_SIZES,
     nextListOrder,
@@ -65,7 +66,8 @@ export const useModerationSubmissionsStore = defineStore(
         const selectedModerationListViewChosen: Ref<SelectedModerationListView> = ref(SelectedModerationListView.Submissions)
         const selectedSubmissionId: Ref<string> = ref('')
         const selectedSubmissionData: Ref<Submission | undefined> = ref()
-        const filteredSubmissionDataForListComponent: Ref<Submission[]> = ref([])
+        // The server filters and pages the list, so the loaded page is what the table shows.
+        const filteredSubmissionDataForListComponent = computed(() => submissionsData.value)
         const submissionSearchQuery: Ref<string> = ref('')
         const didMutationFail: Ref<boolean> = ref(false)
         // The status chip. Not kept between visits: a filter left on from an earlier visit looked
@@ -78,7 +80,8 @@ export const useModerationSubmissionsStore = defineStore(
         const openCorrectionCounts: Ref<Record<string, number>> = ref({})
 
         const totalSubmissionsCount: Ref<number> = ref(0)
-        const currentOffset = usePersistentFilters('submissions', 'offset', 0)
+        // The page lives in the URL (?page=), not in storage. The dashboard restores it from there.
+        const currentOffset: Ref<number> = ref(0)
         const itemsPerPage = usePersistentFilters(
             'submissions',
             'pageSize',
@@ -86,9 +89,14 @@ export const useModerationSubmissionsStore = defineStore(
             MODERATION_PAGE_SIZES
         )
         const listOrder: Ref<ListOrder | null> = ref(null)
+        // The last list query each dashboard view had, so leaving an edit form returns to the same page.
+        const dashboardListQueries: Ref<Record<string, Record<string, string>>> = ref({})
         let submissionListRequest = 0
-        /** True while the latest list request is in flight, so the table shows Chiko instead of "no results". */
+        let submissionSearchTimer: ReturnType<typeof setTimeout> | undefined
+        /** True while the latest list request is in flight, so the table shows skeleton rows instead of "no results". */
         const isListLoading: Ref<boolean> = ref(false)
+        /** True when the latest list request failed. The table shows an error with Retry. */
+        const listError: Ref<boolean> = ref(false)
         // Counts loadSelectedSubmission calls, so a slow answer for an older id is dropped.
         let selectedSubmissionLoads = 0
         const hasNextPage = computed(() => currentOffset.value + itemsPerPage.value < totalSubmissionsCount.value)
@@ -96,24 +104,6 @@ export const useModerationSubmissionsStore = defineStore(
 
         function setDidMutationFail(newValue: boolean) {
             didMutationFail.value = newValue
-        }
-
-        function applySearchFilter(submissions: Submission[]) {
-            const query = submissionSearchQuery.value.trim().toLowerCase()
-            if (!query) {
-                return submissions
-            }
-            return submissions.filter((submission: Submission) => {
-                const submissionId = submission.id.toLowerCase()
-                const healthcareProfessionalName = submission.healthcareProfessionalName.toLowerCase()
-                const facility = submissionFacilityName(submission)
-                const facilityNameEn = facility?.nameEn?.toLowerCase() || ''
-                const facilityNameJa = facility?.nameJa?.toLowerCase() || ''
-                return submissionId.includes(query)
-                  || healthcareProfessionalName.includes(query)
-                  || facilityNameEn.includes(query)
-                  || facilityNameJa.includes(query)
-            })
         }
 
         /** The submitted clinic on a listing, or the clinic a correction is about. */
@@ -171,13 +161,14 @@ export const useModerationSubmissionsStore = defineStore(
             currentOffset.value = offset
             submissionsData.value = rows
             totalSubmissionsCount.value = totalCount
-            filteredSubmissionDataForListComponent.value = applySearchFilter(rows)
         }
 
         async function getSubmissions() {
             // A tab switch can start a second request before the first returns. Only the latest one lands.
             const request = ++submissionListRequest
             isListLoading.value = true
+            listError.value = false
+            const query = submissionSearchQuery.value.trim()
             try {
                 const orderBy = orderByInput(listOrder.value)
                 const page = await loadPageInRange(
@@ -190,13 +181,16 @@ export const useModerationSubmissionsStore = defineStore(
                             queues: selectedSubmissionQueues.value.length > 0
                                 ? selectedSubmissionQueues.value
                                 : [...DEFAULT_SUBMISSION_QUEUES],
+                            ...(query === '' ? {} : { query }),
                             ...(orderBy === null ? {} : { orderBy })
                         }
-                        const { filteredSearchResults, totalCount } = await fetchSubmissionsWithCount(filters)
+                        const { filteredSearchResults, totalCount, failed } = await fetchSubmissionsWithCount(filters)
+                        if (failed) {
+                            throw new Error('The submission list request failed.')
+                        }
                         return { rows: filteredSearchResults, totalCount }
                     }
                 )
-                // Names first: the search box matches a correction by its clinic's name.
                 await Promise.all([loadCorrectionFacilityNames(page.rows), loadOpenCorrectionCounts(page.rows)])
                 if (request !== submissionListRequest) {
                     return
@@ -207,9 +201,8 @@ export const useModerationSubmissionsStore = defineStore(
                     return
                 }
                 console.error(`Error fetching submissions: ${JSON.stringify(error)}`)
-                toastModerationLoadError('moderationListErrors.submissions')
+                listError.value = true
                 submissionsData.value = []
-                filteredSubmissionDataForListComponent.value = []
                 totalSubmissionsCount.value = 0
             } finally {
                 if (request === submissionListRequest) {
@@ -288,9 +281,36 @@ export const useModerationSubmissionsStore = defineStore(
             return loaded
         }
 
+        /** Searches on the server from the first page, once typing pauses. */
         function setSubmissionSearchQuery(newQuery: string) {
             submissionSearchQuery.value = newQuery
-            filteredSubmissionDataForListComponent.value = applySearchFilter(submissionsData.value)
+            currentOffset.value = 0
+            if (submissionSearchTimer !== undefined) {
+                clearTimeout(submissionSearchTimer)
+            }
+            submissionSearchTimer = setTimeout(() => {
+                submissionSearchTimer = undefined
+                getSubmissions()
+            }, LIST_SEARCH_DEBOUNCE_MS)
+        }
+
+        function rememberDashboardListQuery(view: string, query: Record<string, string>) {
+            dashboardListQueries.value = { ...dashboardListQueries.value, [view]: query }
+        }
+
+        /** Takes the list state from the URL without loading. A pending search is dropped. */
+        function restoreListState(state: ModerationListState) {
+            if (submissionSearchTimer !== undefined) {
+                clearTimeout(submissionSearchTimer)
+                submissionSearchTimer = undefined
+            }
+            itemsPerPage.value = state.pageSize
+            currentOffset.value = state.offset
+            submissionSearchQuery.value = state.search
+            listOrder.value = state.order
+            selectedSubmissionQueues.value = state.queues === undefined
+                ? [...DEFAULT_SUBMISSION_QUEUES]
+                : [...state.queues]
         }
 
         async function updateSubmission(
@@ -390,6 +410,10 @@ export const useModerationSubmissionsStore = defineStore(
         return {
             getSubmissions,
             isListLoading,
+            listError,
+            restoreListState,
+            dashboardListQueries,
+            rememberDashboardListQuery,
             fetchStatusCounts,
             submissionsData,
             filteredSubmissionDataForListComponent,

@@ -2,13 +2,24 @@ import { expect, describe, test } from 'vitest'
 import { faker } from '@faker-js/faker'
 import request from 'supertest'
 import { generateRandomCreateSubmissionInput, generateRandomUpdateSubmissionInput } from '../src/fakeData/fakeSubmissions.js'
-import { CreateSubmissionInput, Submission, SubmissionSearchFilters, UpdateSubmissionInput } from '@findadoc/graphql'
+import {
+    CreateFacilityInput,
+    CreateSubmissionInput,
+    Facility,
+    Submission,
+    SubmissionQueue,
+    SubmissionSearchFilters,
+    UpdateSubmissionInput
+} from '@findadoc/graphql'
 import { Error, ErrorCode } from '../src/result.js'
 import { generateRandomCreateHealthcareProfessionalInput, generateSpokenLanguages } from '../src/fakeData/fakeHealthcareProfessionals.js'
 import { gqlMutation, gqlRequest } from '../utils/gqlTool.js'
 import { gqlApiUrl } from './testSetup.test.js'
 import { logger } from '../src/logger.js'
+import { validateSubmissionSearchFilters } from '../src/validation/validateSubmissions.js'
+import { LIST_QUERY_MAX } from '../src/search/listQuery.js'
 import { generateRandomCreateFacilityInput } from '../src/fakeData/fakeFacilities.js'
+import { createFacilityMutation } from './facilities.test.js'
 
 describe('createSubmission', () => {
     test('creates a new Submission', async () => {
@@ -523,6 +534,67 @@ describe('submission status filters and counts', () => {
 
         return countResult.body.data.submissionsTotalCount as number
     }
+
+    test('searches the name across pages and counts only the matches', async () => {
+        const marker = `Zephyrine${faker.string.alpha({ length: 8, casing: 'lower' })}`
+        const first = await createSubmissionForTest({
+            ...generateRandomCreateSubmissionInput(),
+            healthcareProfessionalName: `${marker} Alpha`
+        })
+        const second = await createSubmissionForTest({
+            ...generateRandomCreateSubmissionInput(),
+            healthcareProfessionalName: `${marker} Beta`
+        })
+        const filters: SubmissionSearchFilters = { query: marker.toUpperCase(), queues: [SubmissionQueue.New] }
+
+        expect(await countSubmissionsWithFilters(filters)).toBe(2)
+        const firstPage = await searchSubmissionsWithFilters({ ...filters, limit: 1, offset: 0 })
+        const secondPage = await searchSubmissionsWithFilters({ ...filters, limit: 1, offset: 1 })
+        expect([...firstPage, ...secondPage].map(submission => submission.id).sort())
+            .toEqual([first.id, second.id].sort())
+    })
+
+    test('finds a submission by the Japanese name of the facility it is linked to', async () => {
+        const marker = `ミズナギ${faker.string.alpha({ length: 8, casing: 'lower' })}`
+        const facilityResult = await request(gqlApiUrl).post('').send({
+            query: createFacilityMutation,
+            variables: { input: { ...generateRandomCreateFacilityInput(), nameJa: `${marker}クリニック` } }
+        } as gqlMutation<CreateFacilityInput>)
+
+        expect(facilityResult.body?.errors).toBeUndefined()
+        const facility = facilityResult.body.data.createFacility as Facility
+        const linked = await createSubmissionForTest({
+            ...generateRandomCreateSubmissionInput(),
+            facilityId: facility.id
+        })
+
+        expect((await searchSubmissionsWithFilters({ query: marker })).map(submission => submission.id))
+            .toEqual([linked.id])
+        expect(await countSubmissionsWithFilters({ query: marker })).toBe(1)
+    })
+
+    test('finds a submission by the English name of the clinic it submits', async () => {
+        const marker = `Halcyrine${faker.string.alpha({ length: 8, casing: 'lower' })}`
+        const submission = await createSubmissionForTest()
+        const updateResult = await updateSubmissionForTest(submission.id, {
+            facility: { ...generateRandomCreateFacilityInput(), nameEn: `${marker} Clinic` }
+        })
+
+        expect(updateResult.body.errors).toBeUndefined()
+        expect((await searchSubmissionsWithFilters({ query: marker.toLowerCase() })).map(found => found.id))
+            .toEqual([submission.id])
+        expect(await countSubmissionsWithFilters({ query: marker })).toBe(1)
+    })
+
+    test('treats % and _ in the search as plain characters', async () => {
+        expect(await countSubmissionsWithFilters({ query: '%_%' })).toBe(0)
+    })
+
+    test('refuses a search longer than the list query limit', () => {
+        expect(validateSubmissionSearchFilters({ query: 'a'.repeat(LIST_QUERY_MAX) }).hasErrors).toBe(false)
+        expect(validateSubmissionSearchFilters({ query: 'a'.repeat(LIST_QUERY_MAX + 1) }).errors?.[0])
+            .toMatchObject({ field: 'query', errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG })
+    })
 
     test('filters submissions by isUnderReview and matches total count', async () => {
         const input = generateRandomCreateSubmissionInput()
