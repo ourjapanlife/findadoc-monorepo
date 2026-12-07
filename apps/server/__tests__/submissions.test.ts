@@ -3,7 +3,9 @@ import { faker } from '@faker-js/faker'
 import request from 'supertest'
 import { generateRandomCreateSubmissionInput, generateRandomUpdateSubmissionInput } from '../src/fakeData/fakeSubmissions.js'
 import {
+    CreateFacilityInput,
     CreateSubmissionInput,
+    Facility,
     Submission,
     SubmissionQueue,
     SubmissionSearchFilters,
@@ -17,6 +19,7 @@ import { logger } from '../src/logger.js'
 import { validateSubmissionSearchFilters } from '../src/validation/validateSubmissions.js'
 import { LIST_QUERY_MAX } from '../src/search/listQuery.js'
 import { generateRandomCreateFacilityInput } from '../src/fakeData/fakeFacilities.js'
+import { createFacilityMutation } from './facilities.test.js'
 
 describe('createSubmission', () => {
     test('creates a new Submission', async () => {
@@ -549,6 +552,38 @@ describe('submission status filters and counts', () => {
         const secondPage = await searchSubmissionsWithFilters({ ...filters, limit: 1, offset: 1 })
         expect([...firstPage, ...secondPage].map(submission => submission.id).sort())
             .toEqual([first.id, second.id].sort())
+    })
+
+    test('finds a submission by the Japanese name of the facility it is linked to', async () => {
+        const marker = `ミズナギ${faker.string.alpha({ length: 8, casing: 'lower' })}`
+        const facilityResult = await request(gqlApiUrl).post('').send({
+            query: createFacilityMutation,
+            variables: { input: { ...generateRandomCreateFacilityInput(), nameJa: `${marker}クリニック` } }
+        } as gqlMutation<CreateFacilityInput>)
+
+        expect(facilityResult.body?.errors).toBeUndefined()
+        const facility = facilityResult.body.data.createFacility as Facility
+        const linked = await createSubmissionForTest({
+            ...generateRandomCreateSubmissionInput(),
+            facilityId: facility.id
+        })
+
+        expect((await searchSubmissionsWithFilters({ query: marker })).map(submission => submission.id))
+            .toEqual([linked.id])
+        expect(await countSubmissionsWithFilters({ query: marker })).toBe(1)
+    })
+
+    test('finds a submission by the English name of the clinic it submits', async () => {
+        const marker = `Halcyrine${faker.string.alpha({ length: 8, casing: 'lower' })}`
+        const submission = await createSubmissionForTest()
+        const updateResult = await updateSubmissionForTest(submission.id, {
+            facility: { ...generateRandomCreateFacilityInput(), nameEn: `${marker} Clinic` }
+        })
+
+        expect(updateResult.body.errors).toBeUndefined()
+        expect((await searchSubmissionsWithFilters({ query: marker.toLowerCase() })).map(found => found.id))
+            .toEqual([submission.id])
+        expect(await countSubmissionsWithFilters({ query: marker })).toBe(1)
     })
 
     test('treats % and _ in the search as plain characters', async () => {

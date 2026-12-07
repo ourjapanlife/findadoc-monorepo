@@ -282,13 +282,21 @@ export async function getHealthcareProfessionalById(
     }
 }
 
-/** The romaji family name, then the given name, lower-cased. Every professional has a romaji name. */
-const ROMAJI_NAME_ORDER = sql<string>`(
-    select lower(coalesce(name->>'lastName', '') || ' ' || coalesce(name->>'firstName', ''))
-    from jsonb_array_elements(hps.names) as name
-    where name->>'locale' = 'en_US'
-    limit 1
-)`
+/** One part of the romaji name, lower-cased. Every professional has a romaji name. */
+function romajiNamePart(part: 'lastName' | 'firstName') {
+    return sql<string>`(
+        select lower(coalesce(name->>${part}, ''))
+        from jsonb_array_elements(hps.names) as name
+        where name->>'locale' = 'en_US'
+        limit 1
+    )`
+}
+
+/**
+ * The family name, then the given name, as two keys. One joined string would let a linguistic
+ * collation sort "Li Zhang" after "Lin A".
+ */
+const ROMAJI_NAME_ORDER = [romajiNamePart('lastName'), romajiNamePart('firstName')] as const
 
 /**
  * Searches for a paginated list of HealthcareProfessionals based on various criteria.
@@ -335,7 +343,9 @@ export async function searchProfessionals(
 
         const direction = orderBy?.orderDirection === 'desc' ? 'desc' : 'asc'
         if (orderBy?.fieldToOrder === PROFESSIONAL_NAME_ORDER_FIELD) {
-            hpSelect = hpSelect.orderBy(ROMAJI_NAME_ORDER, direction)
+            for (const namePart of ROMAJI_NAME_ORDER) {
+                hpSelect = hpSelect.orderBy(namePart, direction)
+            }
         } else if (orderColumn !== null) {
             hpSelect = hpSelect.orderBy(sql.ref(`hps.${orderColumn}`), direction)
         } else {
