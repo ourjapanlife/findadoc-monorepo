@@ -3086,6 +3086,11 @@ export type SubmissionSearchFilters = {
   offset?: InputMaybe<Scalars['Int']['input']>;
   /** Ordering rules for the results. */
   orderBy?: InputMaybe<Array<OrderBy>>;
+  /**
+   * One text query matched against the id, the professional's name, or the clinic's English or Japanese name.
+   * Applied before pagination. Blank leaves the list unfiltered.
+   */
+  query?: InputMaybe<Scalars['String']['input']>;
   /** Filter to submissions in any of these queues. Omit or leave empty for every queue. Not with a status flag. */
   queues?: InputMaybe<Array<SubmissionQueue>>;
   /** Filter by spoken languages. */

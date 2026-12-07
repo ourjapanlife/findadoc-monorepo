@@ -26,15 +26,25 @@
             :key="column.id"
             class="px-3 py-2 align-top text-primary-text"
         >
-            <NuxtLink
-                v-if="column.id === row.linkColumn"
-                :to="row.href"
-                :data-testid="row.testId"
-                class="font-semibold text-primary-text hover:underline"
-                @click="emit('open')"
-            >
-                {{ row.cells[column.id] }}
-            </NuxtLink>
+            <template v-if="column.id === row.linkColumn">
+                <NuxtLink
+                    :to="row.href"
+                    :data-testid="row.testId"
+                    class="font-semibold text-primary-text hover:underline"
+                    @click="emit('open')"
+                >
+                    {{ row.cells[column.id] }}
+                </NuxtLink>
+                <span
+                    v-for="badge in row.cellBadges?.[column.id] ?? []"
+                    :key="badge.label"
+                    class="ml-2 inline-block rounded-full px-2 py-0.5 text-xs text-primary-inverted"
+                    :class="badge.className"
+                    :data-testid="badge.testId"
+                >
+                    {{ badge.label }}
+                </span>
+            </template>
             <div
                 v-else-if="column.id === 'status'"
                 class="flex flex-wrap gap-1"
@@ -56,7 +66,18 @@
                     </span>
                 </template>
             </div>
-            <span v-else>{{ row.cells[column.id] }}</span>
+            <template v-else>
+                <span>{{ row.cells[column.id] }}</span>
+                <span
+                    v-for="badge in row.cellBadges?.[column.id] ?? []"
+                    :key="badge.label"
+                    class="ml-2 inline-block rounded-full px-2 py-0.5 text-xs text-primary-inverted"
+                    :class="badge.className"
+                    :data-testid="badge.testId"
+                >
+                    {{ badge.label }}
+                </span>
+            </template>
         </td>
     </tr>
 </template>
