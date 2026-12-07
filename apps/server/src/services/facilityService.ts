@@ -383,12 +383,16 @@ export function applyFacilityFilters<O>(
         ]))
     }
 
-    // A specialty filter needs one linked professional with every requested specialty,
-    // and that same professional must also speak every requested language. Language-only
-    // search is an id subset instead, so a facility language can match when there is no professional.
-    if (matchesThroughProfessional(filters)) {
+    // A specialty or professional-name filter needs one linked active professional who matches
+    // every specialty and name filter. With a specialty, that professional must also speak every
+    // requested language. Language-only search is an id subset instead, so a facility language
+    // can match when there is no professional.
+    const throughProfessional = matchesThroughProfessional(filters)
+    const nameWords = nameQueryWords(listQueryValue(filters.healthcareProfessionalName) ?? '')
+
+    if (throughProfessional || nameWords.length > 0) {
         const specialties = filters.specialties ?? []
-        const spokenLanguages = filters.spokenLanguages ?? []
+        const spokenLanguages = throughProfessional ? filters.spokenLanguages ?? [] : []
 
         filtered = filtered.where(eb => eb.exists(
             eb.selectFrom('hps_facilities')
@@ -396,9 +400,14 @@ export function applyFacilityFilters<O>(
                 .select('hps.id')
                 .whereRef('hps_facilities.facilities_id', '=', 'facilities.id')
                 .where('hps.archived_at', 'is', null)
-                .where('hps.specialties', '@>', asJsonb(specialties))
+                .$if(specialties.length > 0, professionals =>
+                    professionals.where('hps.specialties', '@>', asJsonb(specialties)))
                 .$if(spokenLanguages.length > 0, professionals =>
                     professionals.where('hps.spoken_languages', '@>', asJsonb(spokenLanguages)))
+                .$if(nameWords.length > 0, professionals => professionals.where('hps.id', 'in', eb
+                    .selectFrom('hps')
+                    .select('hps.id')
+                    .where(named => professionalNameMatches(named, nameWords))))
         ))
     }
 
@@ -753,36 +762,11 @@ async function facilityIdSubsetForFilters(
         }
     }
 
-    const nameWords = nameQueryWords(listQueryValue(filters.healthcareProfessionalName) ?? '')
-    if (nameWords.length) {
-        subset = intersectIds(subset, await facilityIdsByProfessionalName(nameWords))
-
-        if (!subset.size) {
-            return []
-        }
-    }
-
     return subset ? Array.from(subset) : null
 }
 
 function intersectIds(subset: Set<string> | null, ids: Set<string>): Set<string> {
     return subset ? new Set([...subset].filter(id => ids.has(id))) : ids
-}
-
-/** Facilities linked to an active professional whose name matches, by the professional search rule. */
-async function facilityIdsByProfessionalName(words: readonly string[]): Promise<Set<string>> {
-    const matchingProfessionals = db
-        .selectFrom('hps')
-        .select('hps.id')
-        .where('hps.archived_at', 'is', null)
-        .where(eb => professionalNameMatches(eb, words))
-    const rows = await db
-        .selectFrom('hps_facilities')
-        .select('hps_facilities.facilities_id')
-        .where('hps_facilities.hps_id', 'in', matchingProfessionals)
-        .execute()
-
-    return new Set(rows.map(row => row.facilities_id))
 }
 
 /**

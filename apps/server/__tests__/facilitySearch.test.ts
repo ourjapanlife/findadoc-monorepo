@@ -214,6 +214,43 @@ describe('searchFacilities', () => {
         expect(nobody.data.facilitiesTotalCount).toBe(0)
     })
 
+    test('requires the same professional to match the name and the specialty', async () => {
+        const facility = await createFacility('NameAndSpecialty', 'Okinawa', '沖縄県')
+        const lastName = `Zq${randomUUID().replace(/[^a-f]/g, '').slice(0, 10)}`
+        const named = await request(gqlApiUrl).post('').send({
+            query: createHealthcareProfessionalMutation,
+            variables: {
+                input: {
+                    ...generateRandomCreateHealthcareProfessionalInput(),
+                    facilityIds: [facility.id],
+                    specialties: [gqlType.Specialty.Dermatology],
+                    names: [
+                        { firstName: 'Hanako', lastName, locale: gqlType.Locale.EnUs },
+                        { firstName: '花子', lastName: '渡辺', locale: gqlType.Locale.JaJp }
+                    ]
+                } satisfies gqlType.CreateHealthcareProfessionalInput
+            }
+        } as gqlMutation<gqlType.CreateHealthcareProfessionalInput>)
+        expect(named.body.errors).toBeUndefined()
+        // A colleague practises the other specialty under another name.
+        await createProfessional(facility.id, [gqlType.Locale.JaJp], [gqlType.Specialty.Pediatrics])
+
+        const split = await search({
+            healthcareProfessionalName: lastName,
+            specialties: [gqlType.Specialty.Pediatrics]
+        })
+        expect(split.errors).toBeUndefined()
+        expect(split.data.facilities).toEqual([])
+        expect(split.data.facilitiesTotalCount).toBe(0)
+
+        const same = await search({
+            healthcareProfessionalName: lastName,
+            specialties: [gqlType.Specialty.Dermatology]
+        })
+        expect((same.data.facilities as gqlType.Facility[]).map(row => row.id)).toEqual([facility.id])
+        expect(same.data.facilitiesTotalCount).toBe(1)
+    })
+
     test('refuses a professional name filter over the length limit', async () => {
         const body = await search({ healthcareProfessionalName: 'a'.repeat(129) })
         const errors = body.errors[0].extensions.errors as Error[]

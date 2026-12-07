@@ -223,7 +223,10 @@ export async function getHealthcareProfessionalById(
         const validationResult = validateIdInput(id)
 
         if (validationResult.hasErrors) {
-            logger.warn('Validation Error: invalid healthcare professional id', { field: 'id', errorCode: ErrorCode.INVALID_ID })
+            logger.warn('Validation Error: invalid healthcare professional id', {
+                field: 'id',
+                errorCode: ErrorCode.INVALID_ID
+            })
 
             return {
                 data: {} as gqlTypes.HealthcareProfessional,

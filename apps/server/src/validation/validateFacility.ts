@@ -332,6 +332,30 @@ export function validateAdditionalInfo(
 }
 
 /**
+ * Checks a facility name as it will be stored, without the spaces around it.
+ * A name that is blank after trimming is REQUIRED: on create always, on update when the edit sends it.
+ */
+function validateFacilityName(
+    field: 'nameEn' | 'nameJa',
+    value: string | null | undefined,
+    required: boolean,
+    validationResults: Result<unknown>
+) {
+    if (value === undefined && !required) {
+        return
+    }
+    const trimmed = (value ?? '').trim()
+
+    if (!trimmed) {
+        validationResults.hasErrors = true
+        validationResults.errors?.push({ field, errorCode: ErrorCode.REQUIRED, httpStatus: 400 })
+    } else if (trimmed.length > 128) {
+        validationResults.hasErrors = true
+        validationResults.errors?.push({ field, errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG, httpStatus: 400 })
+    }
+}
+
+/**
  * Validates the input for updating a facility.
  */
 export function validateUpdateFacilityInput(
@@ -344,23 +368,8 @@ export function validateUpdateFacilityInput(
         errors: []
     }
 
-    if (input.nameEn && input.nameEn.length > 128) {
-        validationResults.hasErrors = true
-        validationResults.errors?.push({
-            field: 'nameEn',
-            errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG,
-            httpStatus: 400
-        })
-    }
-
-    if (input.nameJa && input.nameJa.length > 128) {
-        validationResults.hasErrors = true
-        validationResults.errors?.push({
-            field: 'nameJa',
-            errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG,
-            httpStatus: 400
-        })
-    }
+    validateFacilityName('nameEn', input.nameEn, false, validationResults)
+    validateFacilityName('nameJa', input.nameJa, false, validationResults)
 
     if (input.contact) {
         const legacyPhoneCheckedUnderLock = options.legacyPhoneCheckedUnderLock === true
@@ -413,41 +422,8 @@ export function validateCreateFacilityInput(input: gqlTypes.CreateFacilityInput)
         errors: []
     }
 
-    if (!input.nameEn) {
-        validationResults.hasErrors = true
-        validationResults.errors?.push({
-            field: 'nameEn',
-            errorCode: ErrorCode.REQUIRED,
-            httpStatus: 400
-        })
-    }
-
-    if (input.nameEn && input.nameEn.length > 128) {
-        validationResults.hasErrors = true
-        validationResults.errors?.push({
-            field: 'nameEn',
-            errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG,
-            httpStatus: 400
-        })
-    }
-
-    if (!input.nameJa) {
-        validationResults.hasErrors = true
-        validationResults.errors?.push({
-            field: 'nameJa',
-            errorCode: ErrorCode.REQUIRED,
-            httpStatus: 400
-        })
-    }
-
-    if (input.nameJa && input.nameJa.length > 128) {
-        validationResults.hasErrors = true
-        validationResults.errors?.push({
-            field: 'nameJa',
-            errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG,
-            httpStatus: 400
-        })
-    }
+    validateFacilityName('nameEn', input.nameEn, true, validationResults)
+    validateFacilityName('nameJa', input.nameJa, true, validationResults)
 
     if (input.contact) {
         const contactValidationResults = validateContactInput(input.contact)
