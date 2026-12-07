@@ -13,6 +13,7 @@ import {
     type UserContext
 } from '../src/auth.js'
 import { envVariables } from '../utils/environmentVariables.js'
+import { generateRandomCreateSubmissionInput } from '../src/fakeData/fakeSubmissions.js'
 
 function contextWithScopes(...scopes: Scope[]): UserContext {
     return {
@@ -212,17 +213,33 @@ describe('createSubmission budget', () => {
             info
         ))
 
+    const validCall = (context: UserContext, clientIp: string) => Promise.resolve().then(() =>
+        resolvers.Mutation.createSubmission(
+            {},
+            { input: generateRandomCreateSubmissionInput() },
+            { ...context, clientIp },
+            info
+        ))
+
     it('refuses a signed-out address after five submissions in an hour, and not another address', async () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const address = '198.51.100.21'
 
         for (let attempt = 0; attempt < 5; attempt++) {
+            await expect(validCall(anonymousContext, address)).resolves.toMatchObject({ id: expect.any(String) })
+        }
+        await expect(validCall(anonymousContext, address)).rejects.toMatchObject(tooManyRequests)
+        await expect(validCall(anonymousContext, '198.51.100.22')).resolves.toMatchObject({ id: expect.any(String) })
+    })
+
+    it('does not spend the budget on input that fails validation', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const address = '198.51.100.24'
+
+        for (let attempt = 0; attempt < 7; attempt++) {
             await expect(call(anonymousContext, address)).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
         }
-        await expect(call(anonymousContext, address)).rejects.toMatchObject(tooManyRequests)
-        await expect(call(anonymousContext, '198.51.100.22')).rejects.toMatchObject({
-            extensions: { errors: expect.not.arrayContaining([expect.objectContaining({ errorCode: 'TOO_MANY_REQUESTS' })]) }
-        })
+        await expect(validCall(anonymousContext, address)).resolves.toMatchObject({ id: expect.any(String) })
     })
 
     it('does not budget a moderator', async () => {

@@ -636,14 +636,18 @@ const resolvers = {
             return result.data
         }),
 
-        // Signed-out visitors hold create:submissions, so they spend a per-address budget first.
+        // Signed-out visitors hold create:submissions. Valid input spends a per-address budget before any write.
         createSubmission: withAnyScope([Scope['write:submissions'], Scope['create:submissions']], async (_parent: unknown, args: {
             input: gqlType.CreateSubmissionInput
         }, context: UserContext): Promise<gqlType.Submission> => {
-            if (!holdsScope(context.user, Scope['write:submissions'])) {
-                enforceBookingBudget('submission', context.clientIp)
-            }
-            const createSubmissionResult = await submissionService.createSubmission(args.input, context.user.sub)
+            const allowWrite = holdsScope(context.user, Scope['write:submissions'])
+                ? undefined
+                : () => allowBookingCall('submission', context.clientIp || 'unknown')
+            const createSubmissionResult = await submissionService.createSubmission(
+                args.input,
+                context.user.sub,
+                { allowWrite }
+            )
 
             convertErrorsToGqlErrors(createSubmissionResult)
             return createSubmissionResult.data
