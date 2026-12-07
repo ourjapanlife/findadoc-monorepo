@@ -848,7 +848,7 @@
     "cityListUnavailable": "City list is unavailable",
     "citySuggestionLabel": "Find a city",
     "citySuggestionPlaceholder": "Search cities in Japan",
-    "citySuggestionUnmapped": "This suggestion is not one of our cities. The location stays unverified until you pick a city from the list.",
+    "citySuggestionUnmapped": "This suggestion is not one of our cities, so the city was not changed. Pick a city from the list.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "City suggestions are unavailable",
     "citySuggestionSaveFailed": "The city was selected, but its place id was not saved",
@@ -917,6 +917,11 @@
     "successMessageApproved": "Submission approved successfully",
     "linkedRecordsFailed": "The linked clinic or professional could not be loaded. Approving now would add it as new. Try again.",
     "retryLinkedRecords": "Try again",
+    "confirmLinkButton": "Link",
+    "confirmLinkFacilityTitle": "Link this clinic?",
+    "confirmLinkFacilityMessage": "You typed new-clinic details. While a clinic is linked, they are not used, and the new-clinic name is not saved. If you remove the link before you save, they are still in the form.",
+    "confirmLinkProfessionalTitle": "Link this doctor?",
+    "confirmLinkProfessionalMessage": "You typed new-doctor details. While a doctor is linked, those details are not used. They stay in the form if you remove the link.",
     "linkedFacilityReplacesNew": "The doctor will be added to this facility. A new facility is not created, and the new-facility details are not saved.",
     "approvedReadOnly": "This submission was approved and is read-only.",
     "approvedEditPublished": "To change what was published, edit the clinic or the doctor.",
@@ -932,7 +937,9 @@
     "edit": "Edit",
     "preview": "Preview",
     "previewHint": "Preview. Switch to edit before changing anything.",
-    "editHint": "Editing. Switch back to preview when you only need to read."
+    "editHint": "Editing. Switch back to preview when you only need to read.",
+    "notFoundTitle": "This record could not be loaded",
+    "notFoundMessage": "It may not exist, or the connection failed. Go back and open it from the list. Nothing here can be saved."
   },
   "modInputField": {
     "optional": "Optional"

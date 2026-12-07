@@ -51,7 +51,7 @@
                     <button
                         v-if="selectedIsHidden"
                         type="button"
-                        :disabled="pending"
+                        :disabled="pending || !selectedRecordLoaded"
                         :aria-busy="isPending('unhide')"
                         :class="[buttonBaseClass, actionButtonClass, buttonOutlineClass, buttonPaddingClass]"
                         data-testid="mod-edit-facility-topbar-unhide"
@@ -65,7 +65,7 @@
                         type="button"
                         :class="[buttonBaseClass, actionButtonClass, buttonOutlineClass, buttonPaddingClass]"
                         data-testid="mod-edit-facility-topbar-hide"
-                        :disabled="pending || !selectedId"
+                        :disabled="pending || !selectedRecordLoaded"
                         @click="hideDialogOpen = true"
                     >
                         {{ t('modEditFacilityOrHPTopbar.hide') }}
@@ -74,7 +74,7 @@
                 <button
                     v-if="selectedIsArchived"
                     type="button"
-                    :disabled="pending"
+                    :disabled="pending || !selectedRecordLoaded"
                     :aria-busy="isPending('unarchive')"
                     :class="[buttonBaseClass, actionButtonClass, buttonOutlineClass, buttonPaddingClass]"
                     data-testid="mod-edit-facility-hp-topbar-unarchive"
@@ -88,7 +88,7 @@
                     type="button"
                     :class="[buttonBaseClass, actionButtonClass, buttonDangerClass, buttonPaddingClass]"
                     data-testid="mod-edit-facility-hp-topbar-archive"
-                    :disabled="pending || !selectedId"
+                    :disabled="pending || !selectedRecordLoaded"
                     @click="archiveDialogOpen = true"
                 >
                     {{ t('modEditFacilityOrHPTopbar.archive') }}
@@ -413,6 +413,9 @@ const archiveDialogOpen = ref(false)
 const selectedRecord = computed(() => (moderationScreenStore.editFacilityScreenIsActive()
     ? facilitiesStore.selectedFacilityData
     : healthcareProfessionalsStore.selectedHealthcareProfessionalData))
+
+// Every action waits for the record in the URL. Update also waits for the changes snapshot taken from it.
+const selectedRecordLoaded = computed(() => selectedId.value !== '' && selectedRecord.value?.id === selectedId.value)
 
 const selectedIsArchived = computed(() => isArchived(selectedRecord.value))
 const selectedArchivedReason = computed(() => selectedRecord.value?.archivedReason ?? '')
