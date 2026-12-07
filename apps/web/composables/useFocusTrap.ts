@@ -31,7 +31,10 @@ function focusableWithin(container: HTMLElement): HTMLElement[] {
 export interface FocusTrapOptions {
     /** Called when Escape is pressed while the trap is active. */
     onEscape?: () => void
-    /** Focused when the trap activates. Defaults to the first focusable element. */
+    /**
+     * Focused when the trap activates, unless the opener already focused something inside the
+     * container. Defaults to the first focusable element.
+     */
     initialFocus?: Ref<HTMLElement | null | undefined>
 }
 

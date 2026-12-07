@@ -1,5 +1,6 @@
 import { describe, it } from 'vitest'
 import { expect } from 'chai'
+import { createMemoryHistory, createRouter } from 'vue-router'
 import {
     AUTH0_API_AUDIENCE,
     auth0UiLocale,
@@ -29,6 +30,13 @@ describe('resolveAuthReturnPath', () => {
         expect(resolveAuthReturnPath('/login?returnTo=%2Fmy-page')).to.equal('/my-page')
         expect(resolveAuthReturnPath('/login?returnTo=%2Fmy-page%3Fview%3Dsettings'))
             .to.equal('/my-page?view=settings')
+    })
+
+    it('keeps the query of a return target the router left unescaped', () => {
+        const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:path(.*)*', component: {} }] })
+        const login = router.resolve({ path: '/ja-JP/login', query: { returnTo: '/ja-JP/my-page?view=facilities' } })
+
+        expect(resolveAuthReturnPath(login.fullPath)).to.equal('/ja-JP/my-page?view=facilities')
     })
 
     it('falls back to home when login has no return target', () => {
@@ -105,6 +113,8 @@ describe('Auth0 login language', () => {
         })
         expect(auth0UiLocale('zh-CN')).to.equal('zh-CN')
         expect(auth0UiLocale('pt-BR')).to.equal('pt-BR')
+        // Auth0 has no plain fr: French is fr-FR, and fr-CA is Canadian French.
+        expect(auth0UiLocale('fr-FR')).to.equal('fr-FR')
         expect(auth0UiLocale('en-US')).to.equal('en')
     })
 

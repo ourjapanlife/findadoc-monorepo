@@ -93,9 +93,15 @@ export async function hostedClinicIndex(endpoint = graphqlEndpoint()): Promise<H
     return sites
 }
 
-/** The last list this page loaded for the endpoint, however old, or undefined before the first answer. */
+/**
+ * The list this page loaded for the endpoint in the last 30 seconds, or undefined. An older list
+ * may name a clinic that has gone back to draft, so it is refreshed before anyone is sent away.
+ */
 export function cachedHostedClinicIndex(endpoint = graphqlEndpoint()): HostedClinicRef[] | undefined {
-    return indexCache?.endpoint === endpoint ? indexCache.sites : undefined
+    if (indexCache?.endpoint !== endpoint || Date.now() - indexCache.at >= INDEX_TTL_MS) {
+        return undefined
+    }
+    return indexCache.sites
 }
 
 /** Published clinic pages with the site locales each one exists in. */

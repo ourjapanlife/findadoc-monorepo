@@ -1,16 +1,15 @@
 import { useClinicLandingMode, useRequestHost } from '~/composables/useClinicLanding'
-import { clinicLandingRedirectTarget } from '~/utils/clinicLanding'
+import { clinicLandingRedirectTarget, redirectOnceAt } from '~/utils/clinicLanding'
 import { graphqlEndpoint } from '~/utils/graphqlEndpoint'
 import { cachedHostedClinicIndex, hostedClinicIndex } from '~/utils/hostedClinicIndex'
-
 /**
  * The subdomain is the clinic. The clean path, the breadcrumb, and the
  * shareable `--{id}` address all leave for `{slug}.findadoc.jp`. Returning
  * `navigateTo` from middleware stops the directory page from answering first.
  *
- * The prerender waits for the clinic list. The browser never does: it decides from the last list it
- * loaded, and otherwise lets the page open and redirects once the list arrives, so a slow API does
- * not hold hydration or an in-app link to a clinic.
+ * The prerender waits for the clinic list. The browser never does: it decides from a list it loaded
+ * in the last 30 seconds, and otherwise lets the page open and redirects once the list arrives, so a
+ * slow API does not hold hydration or an in-app link to a clinic.
  */
 export default defineNuxtRouteMiddleware(async to => {
     const mode = useClinicLandingMode()
@@ -30,8 +29,8 @@ export default defineNuxtRouteMiddleware(async to => {
         const router = useRouter()
         void hostedClinicIndex(endpoint).then(sites => {
             const target = clinicLandingRedirectTarget(to.fullPath, mode, sites, host)
-            if (target !== undefined && router.currentRoute.value.fullPath === to.fullPath) {
-                window.location.replace(target)
+            if (target !== undefined) {
+                redirectOnceAt(router, to.fullPath, target)
             }
         })
         return

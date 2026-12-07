@@ -47,14 +47,21 @@ export function parseSearchDirectorySnapshot(value: unknown): SearchDirectorySna
     return { directory: { facilities: file.facilities, professionals: file.professionals }, updatedAt }
 }
 
+/** How long the snapshot may take to download and read before search stops waiting for it. */
+export const SEARCH_DIRECTORY_SNAPSHOT_DEADLINE_MS = 15_000
+
 /**
  * Downloads the snapshot. A missing file (dev, a preview build) or a bad one is null. A download
- * that did not finish, such as offline, is undefined, so a later attempt can try again.
+ * that did not finish, such as offline or past the deadline, is undefined, so a later attempt can
+ * try again. The deadline matters: while the download is pending, search shows no error or Retry.
  */
-export async function fetchSearchDirectorySnapshot(): Promise<SearchDirectorySnapshot | null | undefined> {
+export async function fetchSearchDirectorySnapshot(
+    deadlineMs = SEARCH_DIRECTORY_SNAPSHOT_DEADLINE_MS
+): Promise<SearchDirectorySnapshot | null | undefined> {
+    const signal = AbortSignal.timeout(deadlineMs)
     let response: Response
     try {
-        response = await fetch(SEARCH_DIRECTORY_SNAPSHOT_PATH, { headers: { accept: 'application/json' } })
+        response = await fetch(SEARCH_DIRECTORY_SNAPSHOT_PATH, { headers: { accept: 'application/json' }, signal })
     } catch {
         return undefined
     }

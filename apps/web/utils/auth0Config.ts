@@ -41,7 +41,7 @@ const AUTH0_UI_LOCALES: Readonly<Record<string, string>> = {
     'tl-PH': 'tl',
     'id-ID': 'id',
     'pt-BR': 'pt-BR',
-    'fr-FR': 'fr',
+    'fr-FR': 'fr-FR',
     'ru-RU': 'ru',
     'de-DE': 'de',
     'it-IT': 'it'
@@ -90,7 +90,10 @@ function isLoginPathname(pathname: string): boolean {
  * Elsewhere it uses the current route.
  */
 export function resolveAuthReturnPath(currentFullPath: string): string {
-    const [pathname = '', search = ''] = currentFullPath.split('?')
+    // Vue Router leaves `?` unescaped in a query value, so only the first one starts the query.
+    const queryStart = currentFullPath.indexOf('?')
+    const pathname = queryStart === -1 ? currentFullPath : currentFullPath.slice(0, queryStart)
+    const search = queryStart === -1 ? '' : currentFullPath.slice(queryStart + 1)
 
     if (isLoginPathname(pathname)) {
         if (search) {

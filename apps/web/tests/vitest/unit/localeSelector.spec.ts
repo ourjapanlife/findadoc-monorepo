@@ -68,6 +68,27 @@ describe('LocaleSelector', () => {
         expect(chosenLocale()).toBe('en_US')
     })
 
+    it('switches the language when the option the keys stopped on is then picked with the pointer', async () => {
+        const wrapper = await mountSuspended(LocaleSelector)
+        const select = wrapper.get('select')
+
+        await select.trigger('keydown', { key: 'ArrowDown' })
+        select.element.value = 'ja_JP'
+        await select.trigger('change')
+        await select.trigger('pointerdown')
+
+        // Opening the list puts English back, so choosing Japanese is a change again.
+        expect(select.element.value).toBe('en_US')
+        // A click is not a key: let the arrow key's browsing flag clear first.
+        await new Promise(resolve => setTimeout(resolve, 0))
+        select.element.value = 'ja_JP'
+        await select.trigger('change')
+        await flushPromises()
+
+        expect(chosenLocale()).toBe('ja_JP')
+        await switchedTo('/ja-JP')
+    })
+
     it('switches the language on Enter after an arrow key', async () => {
         const wrapper = await mountSuspended(LocaleSelector)
         const select = wrapper.get('select')

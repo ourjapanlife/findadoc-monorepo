@@ -366,6 +366,15 @@
       --theme-color-info: 19 104 244;
     }
 
+    /*
+     * Inverted text is white. A primary panel keeps its fill on paper, or the fee amounts and
+     * headings on it would print white on white.
+     */
+    .bg-primary {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
     /* A link that opens another site prints its address, since paper cannot be clicked. */
     main a[target="_blank"][href^="https:"]::after {
       content: " (" attr(href) ")";

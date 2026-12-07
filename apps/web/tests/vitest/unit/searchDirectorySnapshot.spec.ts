@@ -18,6 +18,7 @@ vi.mock('~/utils/graphql', () => ({
 const {
     SEARCH_DIRECTORY_SNAPSHOT_PATH,
     SEARCH_DIRECTORY_SNAPSHOT_VERSION,
+    fetchSearchDirectorySnapshot,
     parseSearchDirectorySnapshot,
     searchDirectorySnapshotPending,
     seedSearchDirectoryFromSnapshot
@@ -139,6 +140,22 @@ describe('seedSearchDirectoryFromSnapshot (#242)', () => {
         finish(null)
         await download
         expect(searchDirectorySnapshotPending(queryClient).value).toBe(false)
+    })
+
+    it('stops waiting for a download that hangs, so search can offer Retry', async () => {
+        const queryClient = createAppQueryClient()
+        vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) => new Promise<Response>((resolve, reject) => {
+            init?.signal?.addEventListener('abort', () => reject(init.signal?.reason))
+        })))
+
+        try {
+            await seedSearchDirectoryFromSnapshot(queryClient, () => fetchSearchDirectorySnapshot(20))
+        } finally {
+            vi.unstubAllGlobals()
+        }
+
+        expect(searchDirectorySnapshotPending(queryClient).value).toBe(false)
+        expect(queryClient.getQueryData(queryKeys.searchDirectory())).toBeUndefined()
     })
 })
 

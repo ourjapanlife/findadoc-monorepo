@@ -16,8 +16,9 @@
                 ? 'border-transparent text-primary-text hover:bg-primary-bg'
                 : 'border-border-strong text-primary-text hover:border-primary'"
             @keydown="onKeydown"
+            @pointerdown="onPointerdown"
             @change="onChange"
-            @blur="onBlur"
+            @blur="dropKeyboardChoice"
         >
             <option
                 v-for="localeOption in localeOptions"
@@ -150,11 +151,26 @@ function onChange(event: Event) {
     applyLocale(value)
 }
 
-function onBlur() {
+/**
+ * Puts the current language back when a keyboard choice was never confirmed: on leaving the select,
+ * and before the pointer opens it, so picking the option the keys stopped on still fires a change.
+ */
+function dropKeyboardChoice() {
     if (!keyboardChoicePending.value) {
         return
     }
     keyboardChoicePending.value = false
     selectedLocale.value = toGqlCode(String(locale.value))
+}
+
+function onPointerdown(event: PointerEvent) {
+    if (!keyboardChoicePending.value) {
+        return
+    }
+    dropKeyboardChoice()
+    // Set the element too: the list opens before Vue would patch the bound value.
+    if (event.currentTarget instanceof HTMLSelectElement) {
+        event.currentTarget.value = selectedLocale.value
+    }
 }
 </script>

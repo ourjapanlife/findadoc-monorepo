@@ -9,7 +9,10 @@ import { focusMainContent, shouldFocusMainAfterNavigation } from '~/utils/routeF
 export default defineNuxtPlugin(nuxtApp => {
     let focusPending = false
     useRouter().afterEach((to, from, failure) => {
-        focusPending = failure === undefined && shouldFocusMainAfterNavigation(to, from)
+        // A navigation that does not move focus leaves an earlier request waiting for its page.
+        if (failure === undefined && shouldFocusMainAfterNavigation(to, from)) {
+            focusPending = true
+        }
     })
     nuxtApp.hook('page:finish', () => {
         if (focusPending) {

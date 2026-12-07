@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { RouteLocationNormalized } from 'vue-router'
 import clinicLandingRedirect from '~/middleware/clinic-landing-redirect.global'
+import { redirectOnceAt } from '~/utils/clinicLanding'
 import { cachedHostedClinicIndex, hostedClinicIndex } from '~/utils/hostedClinicIndex'
 
 function route(fullPath: string): RouteLocationNormalized {
@@ -38,5 +39,53 @@ describe('the clinic landing redirect in the browser', () => {
         expect(fetchMock.mock.calls[0]?.[1]?.method).toBe('GET')
         expect(new URL(fetchMock.mock.calls[0]?.[0] ?? '').searchParams.get('query')).toContain('clinicSites')
         expect(cachedHostedClinicIndex('https://api.example.test/')?.map(site => site.slug)).toEqual(['fake-clinic'])
+    })
+})
+
+describe('redirectOnceAt', () => {
+    type AfterEach = (landed: { fullPath: string }, from: unknown, failure?: unknown) => void
+
+    function fakeRouter(current: string) {
+        const hooks: AfterEach[] = []
+        const router = {
+            currentRoute: { value: { fullPath: current } },
+            afterEach: (hook: AfterEach) => {
+                hooks.push(hook)
+                return () => hooks.splice(hooks.indexOf(hook), 1)
+            }
+        }
+        return { router, hooks }
+    }
+
+    it('leaves at once when the visitor is already on the clinic page', () => {
+        const replace = vi.fn()
+        const { router } = fakeRouter('/clinic/fake-clinic')
+
+        redirectOnceAt(router, '/clinic/fake-clinic', 'https://fake-clinic.example.test/', replace)
+
+        expect(replace).toHaveBeenCalledWith('https://fake-clinic.example.test/')
+    })
+
+    it('leaves once the navigation to the clinic page commits, when the list arrived first', () => {
+        const replace = vi.fn()
+        const { router, hooks } = fakeRouter('/search')
+
+        redirectOnceAt(router, '/clinic/fake-clinic', 'https://fake-clinic.example.test/', replace)
+        expect(replace).not.toHaveBeenCalled()
+        hooks[0]?.({ fullPath: '/clinic/fake-clinic' }, undefined, undefined)
+
+        expect(replace).toHaveBeenCalledWith('https://fake-clinic.example.test/')
+        expect(hooks).toHaveLength(0)
+    })
+
+    it('stays when a later navigation went somewhere else', () => {
+        const replace = vi.fn()
+        const { router, hooks } = fakeRouter('/search')
+
+        redirectOnceAt(router, '/clinic/fake-clinic', 'https://fake-clinic.example.test/', replace)
+        hooks[0]?.({ fullPath: '/about' }, undefined, undefined)
+
+        expect(replace).not.toHaveBeenCalled()
+        expect(hooks).toHaveLength(0)
     })
 })
