@@ -7,7 +7,7 @@
     "privacyTitle": "개인정보 처리방침",
     "npoTitle": "NPO 정보공개",
     "insuranceTitle": "일본에서 진료비 내기",
-    "searchTitle": "병원 검색",
+    "searchTitle": "의사·병원 검색",
     "contactTitle": "문의"
   },
   "pageMetaDescription": {
@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan은 일본에 등록된 비영리 법인입니다. 법으로 정해진 공개 서류를 여기에 게시합니다.",
     "search": "일본 전역의 의사와 병원을 사용하는 언어로 검색하세요. 진료과, 도시, 보험, 결제 수단으로 좁힐 수 있습니다."
   },
+  "socialImage": {
+    "siteAlt": "{site}: 내 언어를 하는 일본의 의사 찾기",
+    "aboutAlt": "{site}: 일본의 의료를 내 언어로",
+    "insuranceAlt": "{site}: 일본에서 진료비는 어떻게 내나요? 안내서 읽기",
+    "submitAlt": "{site}: 내 언어를 하는 의사를 알고 계신가요? 의사 추가하기"
+  },
   "contactPage": {
     "heading": "문의",
     "intro": "Find a Doc, Japan은 등록된 비영리단체입니다. 검색만으로 부족하면 사람에게 편지를 보내 주세요.",
@@ -23,14 +29,14 @@
     "whatHeading": "도움을 드릴 수 있는 일",
     "whatBody": "목록에 올라야 할 병원이나 의사, 이미 공개된 페이지의 정정, 사이트를 쓰다가 생긴 문제를 알려 주세요. 단체 자체에 대한 취재, 협력, 공공기관의 질문에도 답합니다. 의학적 조언, 진단, 예약 대행은 하지 않습니다. 진료는 디렉터리에서 병원을 찾은 뒤 그 병원에 직접 연락하세요.",
     "npoHeading": "단체",
-    "npoBody": "등록 명칭은 NPO법인Find a Doc, Japan이고 등록 번호는 9011005010215입니다. 2023년 8월 28일 도쿄도에서 인증받았습니다. 대차대조표를 포함한 제출 서류는 정보공개 페이지에 있습니다. 등록 사무소는 가상 사무실이라 번지는 여기에 적지 않고, 요청하시면 보내 드립니다.",
+    "npoBody": "등록 명칭은 NPO法人Find a Doc Japan이고 법인번호(法人番号)는 9011005010215입니다. 2023년 8월 28일 도쿄도에서 인증받았습니다. 대차대조표를 포함한 제출 서류는 정보공개 페이지에 있습니다. 등록 사무소는 가상 사무실이라 번지는 여기에 적지 않고, 요청하시면 보내 드립니다.",
     "addressNote": "일본 각지에서 원격으로 일합니다."
   },
   "npoPage": {
     "heading": "NPO 정보공개",
     "intro": "Find a Doc, Japan은 일본에 등록된 특정비영리활동법인입니다. 아래 서류는 등록 비영리법인에 요구되는 공고로서 여기에 게시합니다.",
     "entityLabel": "등록 명칭",
-    "numberLabel": "NPO 등록번호",
+    "numberLabel": "법인번호 (法人番号)",
     "documentsHeading": "제출 서류",
     "balanceSheet": "대차대조표",
     "balanceSheetNote": "등록 비영리법인에 요구되는 공고로서 매년 공개합니다.",
@@ -47,9 +53,9 @@
   },
   "insurancePage": {
     "heading": "일본에서 진료비 내기",
-    "intro": "일본의 의원에서 공적 건강보험이 어떻게 작동하는지, 자비 진료가 무엇인지, 해외 보험이나 여행자 보험은 어떻게 해야 하는지 안내합니다.",
+    "intro": "일본의 의원에서 공적 의료보험이 어떻게 작동하는지, 자비 진료가 무엇인지, 해외 보험이나 여행자 보험은 어떻게 해야 하는지 안내합니다.",
     "disclaimer": "Find a Doc은 누구의 보험 적용 여부도 확인하지 않으며 의료나 보험에 관한 조언도 하지 않습니다. 잘 모르겠을 때는 의원, 보험사 또는 거주지 시청 구청 창구에 문의하세요.",
-    "schemesHeading": "공적 건강보험",
+    "schemesHeading": "공적 의료보험",
     "schemesIntro": "일본에 사는 거의 모든 사람은 공적 의료보험에 가입해야 합니다. 주요 예외는 생활보호(生活保護)를 받는 사람으로, 이들의 의료비는 생활보호를 통해 지원됩니다. 민간 생명보험이나 해외 보험은 공적 의료보험을 대신하지 않습니다.",
     "schemeEmployee": "직장 건강보험(健康保険): 직장인과 그가 부양하는 가족이 협회 건보(協会けんぽ), 회사 건강보험조합 또는 공제조합을 통해 가입합니다.",
     "schemeNational": "국민건강보험(国民健康保険): 직장 보험에 가입하지 않은 주민. 재류카드가 있고 3개월 넘게 체류하는 외국인 주민은 보통 이 그룹에 속합니다.",
@@ -93,6 +99,7 @@
     "browseAreaHeading": "지역으로 찾기",
     "browseAreaLead": "현재 등록이 많은 지역입니다.",
     "browseAreaAll": "모든 지역 보기",
+    "allPrefecturesHeading": "도도부현 목록",
     "howHeading": "이용 방법",
     "howStep1Title": "필요한 것을 알려 주세요",
     "howStep1Body": "진료 분야, 언어, 지역 중 하나만 골라도 검색을 시작할 수 있습니다.",
@@ -116,8 +123,6 @@
     "loading": "불러오는 중",
     "menu": "메뉴",
     "siteName": "Find a Doc, Japan",
-    "siteNameLine1": "Find a Doc",
-    "siteNameLine2": "Japan",
     "close": "닫기",
     "cancel": "취소"
   },
@@ -143,7 +148,21 @@
     "involveAdd": "의사 추가",
     "involveLinkedin": "팔로우",
     "involveContribute": "기여하기",
-    "sectionNavLabel": "이 페이지의 내용"
+    "sectionNavLabel": "이 페이지의 내용",
+    "roles": {
+      "boardMember": "이사",
+      "ceo": "최고경영자(CEO)",
+      "coFounder": "공동 창업자",
+      "cto": "최고기술책임자(CTO)",
+      "design": "디자인",
+      "developer": "개발자",
+      "languageSupport": "언어 지원",
+      "medicalSocialWelfareExpert": "의료·사회복지 전문가",
+      "moderationLead": "모더레이션 책임자",
+      "publicHealthExpert": "공중보건 전문가",
+      "representativeDirector": "대표이사",
+      "uiUxDesigner": "UI/UX 디자이너"
+    }
   },
   "localeErrors": {
     "notSpecified": "지정되지 않음",
@@ -291,6 +310,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "이용약관",
+    "subheading": "Find a Doc, Japan을 어떻게 이용할 수 있는지, 그리고 저희에게 무엇을 기대할 수 있는지 안내합니다.",
+    "privacyLink": "개인정보 처리방침",
+    "sections": {
+      "acceptance": {
+        "heading": "1. 약관의 동의",
+        "p1": "Find a Doc, Japan에 접속하거나 이를 이용함으로써 귀하는 본 이용약관을 준수하고 이에 구속되는 것에 동의합니다. 본 약관의 어느 부분에라도 동의하지 않는 경우 웹사이트를 이용하지 마십시오."
+      },
+      "use": {
+        "heading": "2. 웹사이트 이용",
+        "p1": "Find a Doc, Japan은 의료기관을 찾아보는 데, 그리고 원하는 경우 정보의 추가나 수정을 제안하는 데 이용할 수 있습니다. 이러한 이용에는 다음 조건이 적용됩니다.",
+        "eligibility": {
+          "heading": "a. 이용 자격",
+          "p1": "Find a Doc, Japan을 이용하려면 만 18세 이상이어야 합니다."
+        },
+        "accounts": {
+          "heading": "b. 사용자 계정",
+          "p1": "웹사이트의 일부 기능을 이용하려면 사용자 계정을 만들어야 할 수 있습니다. 귀하는 계정 정보의 기밀을 유지할 책임과 귀하의 계정에서 이루어지는 모든 활동에 대한 책임을 집니다."
+        },
+        "accuracy": {
+          "heading": "c. 정보의 정확성",
+          "p1": "새로운 병원과 의사를 웹사이트에 추가하는 것을 포함하여, 제공한 정보의 정확성에 대한 책임은 사용자에게 있습니다. 오해를 일으키거나 허위인 정보를 제공하면 계정이 정지될 수 있습니다."
+        }
+      },
+      "content": {
+        "heading": "3. 사용자가 제공하는 콘텐츠",
+        "directoryInformation": {
+          "heading": "a. 병원 및 의사 정보",
+          "p1": "사용자는 새로운 병원과 의사를 웹사이트에 추가하여 기여할 수 있습니다. 이러한 정보를 제출함으로써 귀하는 그 정보가 정확하고 최신이며 관련된 모든 법령을 준수함을 보증합니다."
+        },
+        "license": {
+          "heading": "b. 사용자가 제공한 콘텐츠에 대한 권리",
+          "p1": "Find a Doc, Japan에 콘텐츠를 제출함으로써 귀하는 웹사이트에 해당 콘텐츠를 사용, 복제, 수정, 배포 및 표시할 수 있는 비독점적이고 무상이며 전 세계적인 라이선스를 부여합니다."
+        }
+      },
+      "privacy": {
+        "heading": "4. 개인정보 보호",
+        "privacyPolicy": {
+          "heading": "a. 개인정보 처리방침",
+          "p1": "Find a Doc, Japan의 이용에는 저희의 {privacyLink}도 적용됩니다. 저희가 정보를 어떻게 다루는지 확인하시려면 이를 검토해 주십시오."
+        }
+      },
+      "liability": {
+        "heading": "5. 책임의 제한",
+        "disclaimer": {
+          "heading": "a. 면책 조항",
+          "p1": "Find a Doc, Japan은 사용자에 대한 서비스로서 병원과 의사에 관한 정보를 제공합니다. 저희는 웹사이트에 제공된 정보를 보증하거나 그 정확성을 보장하지 않습니다. 사용자는 정보를 직접 확인하시기 바랍니다."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. 의료 조언 아님",
+          "p1": "Find a Doc, Japan은 의료 조언을 제공하지 않습니다. 의료 조언과 도움이 필요하면 자격을 갖춘 의료 전문가와 상담하십시오."
+        }
+      },
+      "termination": {
+        "heading": "6. 이용 종료",
+        "p1": "Find a Doc, Japan은 본 약관 위반을 포함한 어떠한 이유로든 언제든지 사전 통지 없이 귀하의 계정과 웹사이트 접근을 종료하거나 정지할 권리를 보유합니다."
+      },
+      "changes": {
+        "heading": "7. 이용약관의 변경",
+        "p1": "Find a Doc, Japan은 사전 통지 없이 언제든지 본 이용약관을 업데이트하거나 변경할 권리를 보유합니다. 사용자는 약관을 정기적으로 확인하시기 바랍니다."
+      },
+      "law": {
+        "heading": "8. 준거법",
+        "p1": "본 이용약관은 일본 법률에 따라 규율되고 해석됩니다.",
+        "p2": "본 이용약관에 대해 질문이나 우려 사항이 있으면 다음으로 연락해 주십시오: {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "이름",
     "firstNameValidation": "이름을 입력해 주세요",
@@ -353,15 +441,13 @@
   },
   "searchResultsList": {
     "loadMore": "더 보기",
-    "remaining": "남음",
     "noResults": "결과를 찾을 수 없습니다",
     "noResultsSubtext": "다른 필터 조합으로 다시 시도해 주세요.",
     "loadMoreCount": "더 보기 ({n}건 남음)"
   },
   "searchResultsDetails": {
-    "speaks": "이 의사가 구사하는 언어",
+    "speaks": "구사 언어",
     "lastUpdate": "최종 업데이트",
-    "healthcareProfessionals": "의료인",
     "callNow": "전화",
     "sourceCredit": "출처: {list}, {openData}(후생노동성), Find a Doc이 가공함.",
     "sourceInstitutionList": "외국인 환자를 받는 의료기관 목록",
@@ -394,42 +480,42 @@
     "unauthorizedline3": "여기"
   },
   "specialties": {
-    "allergyAndImmunology": "알레르기 전문의",
-    "anesthesiology": "마취과 전문의",
-    "cardiology": "심장내과 전문의",
-    "dentistry": "치과의사",
-    "dermatology": "피부과 전문의",
-    "diagnosticRadiology": "영상의학과 전문의",
-    "entSpecialist": "이비인후과 전문의",
-    "emergencyMedicine": "응급의학",
-    "familyMedicine": "가정의학",
+    "allergyAndImmunology": "알레르기·면역내과",
+    "anesthesiology": "마취통증의학과",
+    "cardiology": "심장내과",
+    "dentistry": "치과",
+    "dermatology": "피부과",
+    "diagnosticRadiology": "영상의학과",
+    "entSpecialist": "이비인후과",
+    "emergencyMedicine": "응급의학과",
+    "familyMedicine": "가정의학과",
     "cosmeticSurgery": "미용외과",
     "infectiousDiseases": "감염내과",
     "internalMedicine": "내과",
     "generalMedicine": "일반의학",
-    "medicalGenetics": "의학유전학",
-    "neurology": "신경과 전문의",
-    "nuclearMedicine": "핵의학",
-    "obstetricsAndGynecology": "산부인과 전문의",
-    "ophthalmology": "안과 전문의",
-    "orthopedicSurgery": "정형외과 전문의",
-    "optometry": "검안사",
-    "orthodontics": "치과교정과 전문의",
+    "medicalGenetics": "의학유전학과",
+    "neurology": "신경과",
+    "nuclearMedicine": "핵의학과",
+    "obstetricsAndGynecology": "산부인과",
+    "ophthalmology": "안과",
+    "orthopedicSurgery": "정형외과",
+    "optometry": "검안",
+    "orthodontics": "치과교정과",
     "otolaryngology": "이비인후과",
-    "pathology": "병리과 전문의",
-    "pediatrics": "소아과 전문의",
+    "pathology": "병리과",
+    "pediatrics": "소아청소년과",
     "pharmacy": "약사",
-    "physiotherapy": "물리치료사",
-    "plasticSurgery": "성형외과 전문의",
-    "psychiatry": "정신건강의학과 전문의",
+    "physiotherapy": "재활·물리치료",
+    "plasticSurgery": "성형외과",
+    "psychiatry": "정신건강의학과",
     "preventiveMedicine": "예방의학",
-    "proctology": "항문외과 전문의",
-    "radiationOncology": "방사선종양학과 전문의",
+    "proctology": "항문외과",
+    "radiationOncology": "방사선종양학과",
     "sportsMedicine": "스포츠의학",
     "surgery": "외과",
-    "physicalMedicineAndRehabilitation": "재활의학",
-    "urology": "비뇨의학과 전문의",
-    "traumatology": "외상학 전문의",
+    "physicalMedicineAndRehabilitation": "재활의학과",
+    "urology": "비뇨의학과",
+    "traumatology": "외상외과",
     "breastSurgery": "유방외과",
     "cardiovascularSurgery": "심장혈관외과",
     "childPsychiatry": "소아청소년정신과",
@@ -493,10 +579,7 @@
     "create": "만들기",
     "exit": "나가기",
     "unsavedChangesMessage": "저장하지 않고 나갑니다. 입력한 내용이 모두 사라집니다.",
-    "hasEmptyFieldsFacility": "의료기관의 필수 항목을 입력해 주세요.",
     "facilityCreatedSuccessfully": "의료기관을 만들었습니다",
-    "hasEmptyFieldsHealthcareProfessional": "의료인의 필수 항목을 입력해 주세요.",
-    "healthcareProfessionalEnglishNameRequired": "의료인에게는 영문 이름이 필요합니다",
     "healthcareProfessionalCreatedSuccessfully": "의료인을 만들었습니다"
   },
   "modDashboardLeftNav": {
@@ -656,7 +739,12 @@
     "openOtherReport": "{date} 신고"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "대기 중인 제보가 없습니다"
+    "emptyNew": "새 제출이 없습니다. 대기열이 비었습니다.",
+    "emptyForReview": "검토를 기다리는 제출이 없습니다.",
+    "emptyApproved": "아직 승인된 제출이 없습니다.",
+    "emptyRejected": "거절된 제출이 없습니다.",
+    "emptyUserFeedback": "처리할 사용자 피드백이 없습니다.",
+    "emptyQueues": "선택한 대기열에 제출이 없습니다."
   },
   "modHealthcareProfessionalSection": {
     "errorMessageHealthcareProfessionalId": "의료인 ID를 찾을 수 없습니다",
@@ -670,7 +758,6 @@
     "placeholderTextHealthcareProfessionalLastName": "예: Doe",
     "placeholderTextHealthcareProfessionalMiddleName": "예: Bronson",
     "placeholderAdditionalNotesForPatients": "예: 영어 가능 의사는 14–16시에만 진료",
-    "selectDegrees": "학위",
     "genderLabel": "성별",
     "genderHint": "클리닉 웹사이트, 전화 또는 후생노동성 의사 자격 확인 검색(医師等資格確認検索)으로 확인한 경우에만 설정하세요. 이름이나 사진으로 추측하지 마세요.",
     "genderUnknown": "알 수 없음(아직 확인 안 함)",
@@ -681,7 +768,6 @@
     "selectSpecialties": "전문 과목",
     "facilities": "연결된 의료기관",
     "placeholderTextSpecialties": "전문 과목으로 검색",
-    "placeholderTextDegrees": "학위로 검색",
     "placeholderTextLocales": "언어로 검색",
     "placeholderTextFacilitySearchBar": "의료기관 이름 또는 ID로 검색",
     "removeFacility": "{name} 제거",
@@ -727,8 +813,6 @@
     "inputErrorMessageFacilityAddressLine1Ja": "일본어 주소가 올바르지 않습니다",
     "inputErrorMessageFacilityAddressLine1En": "영어 주소가 올바르지 않습니다",
     "inputErrorMessagePrefectureMismatch": "일본어 또는 영어 도도부현 이름이 일치하지 않습니다",
-    "inputErrorMessageFacilityCityEn": "영어 시·구 이름이 올바르지 않습니다",
-    "inputErrorMessageFacilityCityJa": "일본어 시·구 이름이 올바르지 않습니다",
     "inputErrorMessageFacilityGoogleMapsUrl": "Google 지도 URL이 올바르지 않습니다",
     "inputErrorMessageFacilityMapLatitude": "위도가 올바르지 않습니다",
     "inputErrorMessageFacilityMapLongitude": "경도가 올바르지 않습니다",
@@ -757,16 +841,14 @@
     "placeholderTextFacilityAddressLine2En": "건물, 호실 등",
     "placeholderTextFacilityAddressLine1Ja": "도로명 주소",
     "placeholderTextFacilityAddressLine2Ja": "건물, 호실 등",
-    "placeholderTextFacilityCityEn": "예: Shibuya",
     "placeholderSelectCity": "시·구를 선택",
     "cityListUnavailable": "시·구 목록을 불러올 수 없습니다",
     "citySuggestionLabel": "도시 찾기",
     "citySuggestionPlaceholder": "일본의 시구정촌 검색",
-    "citySuggestionUnmapped": "이 제안은 우리 도시 목록에 없습니다. 목록에서 도시를 고르기 전까지 위치는 미확인으로 남습니다.",
+    "citySuggestionUnmapped": "이 제안은 우리 도시 목록에 없어서 도시를 바꾸지 않았습니다. 목록에서 도시를 고르세요.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "도시 제안을 불러올 수 없습니다",
     "citySuggestionSaveFailed": "도시는 선택되었지만 place id는 저장되지 않았습니다",
-    "placeholderTextFacilityCityJa": "예: 渋谷区",
     "placeholderTextFacilityEmail": "예: example{'@'}mail.com",
     "placeholderTextFacilityGoogleMapsUrl": "예: https://www.google.co.jp/maps/",
     "placeholderTextHealthcareProfessionalSearchbar": "이름 또는 ID로 검색하여 의사 추가",
@@ -781,11 +863,11 @@
     "fillFromMapsHint": "지도 링크에서 비어 있는 이름, 주소, 핀을 채웁니다. 이미 값이 있는 칸은 그대로 둡니다.",
     "fillFromMapsNone": "이 링크로 채울 빈 칸이 없습니다.",
     "fillFromMapsFailed": "이 링크를 읽지 못했습니다. 지도에서 열어 내용을 복사하세요.",
-    "japaneseInsuranceLabel": "일본 공적 건강보험",
+    "japaneseInsuranceLabel": "일본 공적 의료보험",
     "japaneseInsuranceUnknown": "알 수 없음. 이용자에게는 아무것도 표시되지 않습니다.",
-    "japaneseInsuranceAccepted": "일본 공적 건강보험을 취급함.",
+    "japaneseInsuranceAccepted": "일본 공적 의료보험을 취급함.",
     "japaneseInsuranceHint": "클리닉 웹사이트, 지방후생국 목록 또는 전화로 확인될 때까지 '알 수 없음'으로 두세요. 자유진료만 하는 클리닉도 있으니 추측하지 마세요.",
-    "japaneseInsuranceNotAccepted": "일본 공적 건강보험을 취급하지 않음. 진료는 자비입니다.",
+    "japaneseInsuranceNotAccepted": "일본 공적 의료보험을 취급하지 않음. 진료는 자비입니다.",
     "japaneseInsuranceSourceLabel": "출처",
     "japaneseInsuranceSourcePlaceholder": "링크 또는 메모 (예: 2026년 11월 2일 클리닉에 전화로 확인)",
     "paymentLabel": "결제 수단",
@@ -862,6 +944,11 @@
     "useExistingFacility": "이 의료기관 사용",
     "linkedRecordsFailed": "연결된 시설 또는 의료인을 불러오지 못했습니다. 지금 승인하면 새 항목으로 추가됩니다. 다시 시도하세요.",
     "retryLinkedRecords": "다시 시도",
+    "confirmLinkButton": "연결",
+    "confirmLinkFacilityTitle": "이 병원을 연결할까요?",
+    "confirmLinkFacilityMessage": "새 병원 정보를 입력했습니다. 병원이 연결된 동안에는 그 정보가 사용되지 않고 새 병원 이름도 저장되지 않습니다. 저장하기 전에 연결을 해제하면 양식에 그대로 남아 있습니다.",
+    "confirmLinkProfessionalTitle": "이 의사를 연결할까요?",
+    "confirmLinkProfessionalMessage": "새 의사 정보를 입력했습니다. 의사가 연결된 동안에는 그 정보가 사용되지 않습니다. 연결을 해제하면 양식에 그대로 남아 있습니다.",
     "linkedFacilityReplacesNew": "의사가 이 시설에 추가됩니다. 새 시설은 만들어지지 않으며, 새 시설 정보는 저장되지 않습니다.",
     "linkedProfessionalsReplaceNew": "선택한 의사가 시설에 추가됩니다. 새 의사는 만들어지지 않으며, 새 의사 정보는 사용되지 않습니다.",
     "approvedReadOnly": "이 제출은 승인되어 수정할 수 없습니다.",
@@ -944,7 +1031,19 @@
     "sortBy": "{column} 기준 정렬",
     "dragColumn": "{column} 열을 끌어 옮기기",
     "page": "{page}페이지",
-    "working": "선택한 행을 업데이트하는 중"
+    "working": "선택한 행을 업데이트하는 중",
+    "city": "시/구",
+    "unverifiedCity": "시/구 미확인",
+    "specialty": "진료과",
+    "licenseReview": "면허 검토",
+    "licenseNeedsReview": "검토 필요",
+    "licenseConfirmed": "확인됨",
+    "retry": "다시 시도",
+    "clearSearch": "검색 지우기",
+    "noResults": "'{q}'에 대한 결과가 없습니다",
+    "loading": "목록을 불러오는 중",
+    "emptyFacilities": "표시할 시설이 없습니다.",
+    "emptyProfessionals": "표시할 의료 전문가가 없습니다."
   },
   "settingsPage": {
     "heading": "설정",
@@ -1025,7 +1124,7 @@
     "genderFemale": "여성",
     "genderMale": "남성",
     "genderHint": "성별이 등록된 의사만 해당됩니다.",
-    "insuranceLabel": "일본 건강보험",
+    "insuranceLabel": "일본 공적 의료보험",
     "insuranceAccepted": "적용 가능",
     "insuranceSelfPay": "자비 진료만",
     "paymentHint": "이 중 하나라도 받는 의료기관이 해당됩니다.",
@@ -1036,7 +1135,7 @@
     "chipDentists": "치과의사",
     "chipFemaleDoctors": "여성 의사",
     "chipMaleDoctors": "남성 의사",
-    "chipInsuranceAccepted": "일본 건강보험 적용",
+    "chipInsuranceAccepted": "일본 공적 의료보험 적용",
     "chipSelfPay": "자비 진료만",
     "doctorsMatch": "의사 {total}명 중 {n}명이 필터와 일치 | 의사 {total}명 중 {n}명이 필터와 일치",
     "doctorsMatchShort": "{total}명 중 {n}명 일치 | {total}명 중 {n}명 일치",
@@ -1048,7 +1147,6 @@
   },
   "clinicPage": {
     "backToSearch": "검색으로 돌아가기",
-    "locationNav": "위치",
     "metaDescription": "{prefecture} {city}의 {name}. 주소, 전화, 직원이 구사하는 언어.",
     "onlineBreadcrumb": "온라인",
     "onlineMetaDescription": "{name}. 거리 주소가 없는 온라인 의료기관. 전화와 직원이 구사하는 언어.",
@@ -1125,6 +1223,7 @@
   "doctorPage": {
     "backToSearch": "검색으로 돌아가기",
     "metaDescription": "{name} — {specialties}. 구사 언어: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {city} {clinic}, {specialties}. 구사 언어: {languages}.",
     "specialtiesFallback": "의료인",
     "languagesFallback": "프로필에 기재된 언어",
     "specialties": "전문 과목",
@@ -1136,8 +1235,8 @@
     "genderMale": "남성"
   },
   "insuranceNote": {
-    "accepted": "일본 건강보험 적용",
-    "selfPay": "자비 진료: 일본 건강보험 미적용",
+    "accepted": "일본 공적 의료보험 적용",
+    "selfPay": "자비 진료: 일본 공적 의료보험 미적용",
     "guideLink": "일본에서 진료비를 내는 방법"
   },
   "hubPage": {
@@ -1149,7 +1248,6 @@
     "facilitiesHeading": "병원",
     "facilityCount": "병원 없음 | 병원 1곳 | 병원 {n}곳",
     "professionalCount": "의료인 없음 | 의료인 1명 | 의료인 {n}명",
-    "backToPrefecture": "{prefecture}(으)로 돌아가기",
     "backToSearch": "검색으로 돌아가기",
     "specialtiesHeading": "전문 과목",
     "languagesHeading": "언어",
@@ -1181,6 +1279,7 @@
     "introWeekend": "주말 진료 시간을 등록한 병원은 없습니다. | 토요일 또는 일요일에 진료하는 병원은 1곳입니다. | 토요일 또는 일요일에 진료하는 병원은 {n}곳입니다.",
     "introClosing": "아래 각 병원의 지역, 오늘 진료 시간, 사용 언어를 확인하세요. 주소와 전화번호는 병원 페이지에서 볼 수 있습니다. 진료 시간과 보험 적용은 바뀔 수 있으니 방문 전에 병원에 확인하세요.",
     "languageSpecialtyHeading": "{prefecture}의 {language} 진료 가능 {specialty}",
+    "languageSpecialtyShortTitle": "{prefecture}의 {specialty} ({language})",
     "languageSpecialtyMeta": "{prefecture}에서 {language}를 구사하는 의사가 있는 {specialty} 병원을 찾아보세요. 주소, 전화번호, 진료 시간과 의사별 사용 언어를 안내합니다.",
     "introLanguageSpecialty": "Find a Doc에는 {prefecture}의 {clinics}에서 {specialty} 진료를 하며 {language}를 구사하는 {professionals}이 등록되어 있습니다.",
     "relatedLanguageSpecialtiesHeading": "{language} 진료 가능한 다른 진료과",
@@ -1190,8 +1289,8 @@
     "combinationsHeading": "언어·진료과별",
     "languageSpecialtyChip": "{specialty} ({language} 진료)",
     "faqHeading": "이 목록에 대한 자주 묻는 질문",
-    "faqInsuranceQuestion": "이 병원들에서 일본 공적 건강보험을 사용할 수 있나요?",
-    "faqInsuranceAnswer": "일본 공적 건강보험 적용: {accepted}곳. 자비 진료만: {selfPay}곳. 아직 모름: {unknown}곳. 방문 전에 병원에 확인하세요.",
+    "faqInsuranceQuestion": "이 병원들에서 일본 공적 의료보험을 사용할 수 있나요?",
+    "faqInsuranceAnswer": "일본 공적 의료보험 적용: {accepted}곳. 자비 진료만: {selfPay}곳. 아직 모름: {unknown}곳. 방문 전에 병원에 확인하세요.",
     "faqLanguagesQuestion": "이 목록의 의사들은 또 어떤 언어를 구사하나요?",
     "faqLanguagesAnswer": "이 목록의 일부 의사는 {languages}도 구사합니다. 아래 각 병원에 사용 언어가 나와 있습니다.",
     "faqCardQuestion": "신용카드로 결제할 수 있나요?",
@@ -1204,6 +1303,8 @@
     "preview": "미리보기",
     "previewHint": "미리보기입니다. 바꾸기 전에 편집으로 전환하세요.",
     "editHint": "편집 중입니다. 읽기만 할 때는 미리보기로 돌아가세요.",
+    "notFoundTitle": "이 기록을 불러올 수 없습니다",
+    "notFoundMessage": "존재하지 않거나 연결에 실패했을 수 있습니다. 돌아가서 목록에서 여세요. 이 화면에서는 저장할 수 없습니다.",
     "modeLabel": "양식 모드",
     "switchToEdit": "바꾸려면 편집으로 전환하세요",
     "requiredLegend": "\"선택\"으로 표시된 항목을 제외한 모든 항목은 필수입니다.",
@@ -1276,7 +1377,6 @@
       "form": "표시된 항목을 확인하세요",
       "submitFailed": "요청을 보내지 못했습니다. 다시 시도하세요.",
       "slot": "가능한 시간을 선택하세요",
-      "duration": "클리닉이 제공하는 진료 시간을 선택하세요",
       "tooManyRequests": "이 연결에서 요청이 너무 많습니다. 몇 분 후에 다시 시도하세요.",
       "openRequestLimit": "이 이메일로 이 병원에 답변을 기다리는 요청이 이미 있습니다. 병원의 답변을 기다리거나, 이메일의 링크에서 요청 하나를 취소하세요.",
       "confirmations": "요청을 보내기 전에 두 확인란에 모두 체크하세요",
@@ -1286,7 +1386,6 @@
     },
     "slotLabel": "희망 시간",
     "slotLoading": "가능 시간 불러오는 중…",
-    "authRequired": "이 예약 양식을 열려면 로그인하세요…",
     "stepsNav": "예약 단계",
     "stepOf": "{total}단계 중 {current}",
     "next": "다음",
@@ -1379,7 +1478,7 @@
       "certificate": "이름과 보험 정보가 나온 면을 찍어 주세요.",
       "myna": {
         "heading": "マイナポータル에서 보험 정보를 보내 주세요",
-        "step1": "マイナポータル 앱이나 웹사이트를 열고 마이넘버 카드로 로그인합니다.",
+        "step1": "マイナアプリ 앱(이전 マイナポータル 앱)이나 マイナポータル 웹사이트를 열고 마이넘버 카드로 로그인합니다.",
         "step2": "건강보험 정보(健康保険証)를 엽니다.",
         "step3": "보험자와 보험 정보가 나온 화면을 스크린샷으로 찍습니다.",
         "step4": "그 스크린샷을 아래에 올립니다.",
@@ -1777,6 +1876,9 @@
     "disclaimer": "이 안내는 일반적인 정보이며 의료나 법률 조언이 아닙니다. 제도는 바뀔 수 있으니 아래 공식 페이지를 확인하고, 본인 상황은 의사나 약사와 상담하세요.",
     "sourcesHeading": "공식 정보",
     "relatedHeading": "병원 찾기"
+  },
+  "legalPages": {
+    "japaneseGoverns": "이 페이지의 다른 언어 번역은 편의를 위한 것입니다. 번역이 일본어판과 다를 경우 일본어판이 우선합니다."
   },
   "modSearchBar": {
     "searching": "검색 중…",

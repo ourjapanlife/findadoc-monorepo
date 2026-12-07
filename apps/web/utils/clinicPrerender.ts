@@ -110,6 +110,16 @@ export function joinDoctorDirectory(
     return directory
 }
 
+/**
+ * The doctor pages the sitemap lists: those with at least one public clinic. A doctor whose every
+ * clinic is hidden or archived still gets a page, but it is noindex and stays out of the sitemap.
+ */
+export function indexableProfessionalPaths(directory: Record<string, ProfessionalSearchResult>): string[] {
+    return Object.values(directory)
+        .filter(professional => professional.facilities.length > 0)
+        .map(professional => professionalPath(professional))
+}
+
 export function joinClinicDirectory(
     facilities: readonly Facility[],
     professionals: readonly HealthcareProfessional[]

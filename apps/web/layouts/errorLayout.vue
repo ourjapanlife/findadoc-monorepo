@@ -69,18 +69,26 @@ import { useHead } from '#imports'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { notFoundArea } from '~/utils/analyticsEvents'
 import { markClinicHostReady } from '~/utils/clinicLanding'
+import { formatPageTitle } from '~/utils/site'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { track } = useUmami()
 
 // Bound rather than static so the compiler leaves the public URL alone.
 const illustration = '/illustrations/characters-sachi-questioning.svg'
 
-// error.vue renders in place of app.vue, so the route noindex there never runs on the
-// prerendered 404.html. The tag lives here so that file is noindex before JavaScript runs.
-// The key matches app.vue, so a direct /404 visit still has one robots tag.
+// error.vue renders in place of app.vue, so app.vue's noindex, `lang`, title, and description never
+// run on the prerendered 404.html. They live here so that file carries them before JavaScript runs.
+// The keys match app.vue, so each tag replaces the English default instead of adding a second one.
 useHead({
-    meta: [{ name: 'robots', content: 'noindex', key: 'robots' }]
+    htmlAttrs: { lang: () => String(locale.value) },
+    title: () => formatPageTitle(t('errorPage.title')),
+    meta: [
+        { name: 'robots', content: 'noindex', key: 'robots' },
+        { name: 'description', content: () => t('errorPage.description'), key: 'description' },
+        { property: 'og:description', content: () => t('errorPage.description'), key: 'og:description' },
+        { name: 'twitter:description', content: () => t('errorPage.description'), key: 'twitter:description' }
+    ]
 })
 
 onMounted(() => {

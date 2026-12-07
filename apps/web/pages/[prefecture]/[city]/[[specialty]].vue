@@ -92,7 +92,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
@@ -110,6 +110,7 @@ import { facetFaqEntries } from '~/utils/facetFaq'
 import { facetIntroStats } from '~/utils/facetIntro'
 import { loadPrefectureLeaf } from '~/utils/hubDirectory'
 import { useDirectoryRelatedLinks } from '~/composables/useDirectoryLinks'
+import { usePageNoindex } from '~/composables/usePageNoindex'
 import { hubFacetLabel, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
 import { languageFacetPathFromSlugs } from '~/utils/facetPath'
 import { languageName } from '~/utils/languageName'
@@ -118,7 +119,7 @@ import {
     isReservedHubSegment,
     prefectureHubPathFromSlug
 } from '~/utils/hubPath'
-import { formatPageTitle, headingDocumentTitle } from '~/utils/site'
+import { formatPageTitle, headingDocumentTitle, placeKeepingTitle } from '~/utils/site'
 
 const route = useRoute()
 const { t, locale } = useI18n()
@@ -313,7 +314,16 @@ const nearbyItems = computed(() => (related.value?.nearbySame ?? []).map(item =>
     label: hubPlaceName(item.label, item.labelJa, locale.value)
 })))
 // The heading is translated, so the title is too. English titles are unchanged.
-const documentTitle = computed(() => headingDocumentTitle(heading.value))
+// A language and specialty heading names the place last; its title keeps the place when shortened.
+const documentTitle = computed(() => (
+    facet.value?.kind === 'languageSpecialty'
+        ? placeKeepingTitle(heading.value, specialty => t('hubPage.languageSpecialtyShortTitle', {
+            specialty,
+            language: facetLanguage.value,
+            prefecture: displayPrefecture.value
+        }), facetLabel.value)
+        : headingDocumentTitle(heading.value)
+))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 const metaDescription = computed(() => {
     if (facet.value?.kind === 'languageSpecialty') {
@@ -351,6 +361,15 @@ const robots = computed(() => {
         return undefined
     }
     return isIndexableCityHub(city.value.facilities.length) ? undefined : 'noindex'
+})
+// A noindex hub stays out of the hreflang cluster, so no indexed page names it as an alternate.
+const pageNoindex = usePageNoindex()
+pageNoindex.value = robots.value === 'noindex'
+watch(robots, value => {
+    pageNoindex.value = value === 'noindex'
+})
+onBeforeUnmount(() => {
+    pageNoindex.value = false
 })
 
 if (!canonicalPathMatches(route.path, canonicalPath.value)) {

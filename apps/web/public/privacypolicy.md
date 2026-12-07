@@ -1,6 +1,6 @@
 # Privacy policy
 
-This is a short guide for agents and readers. The policy people agree to is https://www.findadoc.jp/privacypolicy, and it wins where this summary is shorter. Effective date published there: December 6, 2026.
+This is a short guide for agents and readers. The policy people agree to is https://www.findadoc.jp/privacypolicy, and it wins where this summary is shorter. The Japanese version, https://www.findadoc.jp/ja-JP/privacypolicy, governs if any version differs. Effective date published there: December 6, 2026.
 
 ## Who we are
 

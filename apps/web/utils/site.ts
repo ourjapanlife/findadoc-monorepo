@@ -48,33 +48,84 @@ export const SITE_SOCIAL_IMAGE_WIDTH = 1200
 
 export const SITE_SOCIAL_IMAGE_HEIGHT = 630
 
+/** English alt for the default head in nuxt.config. Pages use the translated `socialImage.siteAlt`. */
 export const SITE_SOCIAL_IMAGE_ALT = `${SITE_TITLE}: find doctors in Japan who speak your language`
 
+export const SITE_SOCIAL_IMAGE_ALT_KEY = 'socialImage.siteAlt'
+
 /**
- * Pages with their own share card. Every other page uses `SITE_SOCIAL_IMAGE`. The
- * cards are English only; one image serves every locale of the page.
+ * Pages with their own share card. Every other page uses `SITE_SOCIAL_IMAGE`. One image
+ * serves every locale of the page; its alt text is an i18n key with a `{site}` token.
  */
 export const PAGE_SOCIAL_IMAGES = {
     '/about': {
         url: `${SITE_ORIGIN}/findadoc-social-about.jpg`,
-        alt: `${SITE_TITLE}: healthcare in Japan, in your language`
+        altKey: 'socialImage.aboutAlt'
     },
     '/insurance': {
         url: `${SITE_ORIGIN}/findadoc-social-insurance.jpg`,
-        alt: `${SITE_TITLE}: paying for a doctor in Japan? Read the guide`
+        altKey: 'socialImage.insuranceAlt'
     },
     '/submit': {
         url: `${SITE_ORIGIN}/findadoc-social-submit.jpg`,
-        alt: `${SITE_TITLE}: know a doctor who speaks your language? Add a doctor`
+        altKey: 'socialImage.submitAlt'
     }
-} as const satisfies Record<string, { url: string, alt: string }>
+} as const satisfies Record<string, { url: string, altKey: string }>
 
 export const SITE_SITEMAP_URL = `${SITE_ORIGIN}/sitemap.xml`
 
 const BRAND_SUFFIX = ` · ${SITE_TITLE}`
 
-/** Search results show about this many characters of a title. */
+/** Search results show about this many half-width characters of a title (see `titleDisplayWidth`). */
 export const PAGE_TITLE_MAX = 60
+
+// East Asian Wide and Fullwidth blocks: Hangul Jamo, CJK and kana, Hangul syllables, compatibility
+// ideographs, vertical and small forms, full-width forms, and the supplementary ideograph planes.
+const WIDE_RANGES: readonly (readonly [number, number])[] = [
+    [0x1100, 0x115F],
+    [0x2E80, 0xA4CF],
+    [0xAC00, 0xD7A3],
+    [0xF900, 0xFAFF],
+    [0xFE30, 0xFE4F],
+    [0xFF00, 0xFF60],
+    [0xFFE0, 0xFFE6],
+    [0x20000, 0x3FFFD]
+]
+
+function characterWidth(character: string): number {
+    const code = character.codePointAt(0) ?? 0
+    return WIDE_RANGES.some(([start, end]) => code >= start && code <= end) ? 2 : 1
+}
+
+/**
+ * How wide a title shows in a search result, in half-width characters. A Japanese, Chinese, or
+ * Korean character takes about twice the room of a Latin one, so it counts as two.
+ */
+export function titleDisplayWidth(text: string): number {
+    let width = 0
+    for (const character of text) {
+        width += characterWidth(character)
+    }
+    return width
+}
+
+/** The longest start of `text` that is at most `maxWidth` wide, never splitting a character. */
+function cutToWidth(text: string, maxWidth: number): string {
+    let width = 0
+    let cut = ''
+    for (const character of text) {
+        width += characterWidth(character)
+        if (width > maxWidth) {
+            break
+        }
+        cut += character
+    }
+    return cut
+}
+
+function fitsTitle(text: string): boolean {
+    return titleDisplayWidth(text) <= PAGE_TITLE_MAX
+}
 
 /**
  * Builds a document title that always includes the brand, never doubles it, and
@@ -97,7 +148,7 @@ export function formatPageTitle(title?: string | null): string {
 
     // A long title keeps its own words and drops the brand, which the result already shows by its site name.
     const branded = `${trimmed}${BRAND_SUFFIX}`
-    return branded.length <= PAGE_TITLE_MAX ? branded : trimmed
+    return fitsTitle(branded) ? branded : trimmed
 }
 
 /**
@@ -108,19 +159,111 @@ export function formatPageTitle(title?: string | null): string {
  */
 export function headingDocumentTitle(heading: string): string {
     const trimmed = heading.trim()
-    if (trimmed.length <= PAGE_TITLE_MAX) {
+    if (fitsTitle(trimmed)) {
         return trimmed
     }
     const clause = trimmed.split(/[:：]/u)[0]?.trim() ?? ''
-    if (clause.length > 0 && clause.length < trimmed.length && clause.length <= PAGE_TITLE_MAX) {
+    if (clause.length > 0 && clause.length < trimmed.length && fitsTitle(clause)) {
         return clause
     }
-    const cut = trimmed.slice(0, PAGE_TITLE_MAX - 1)
+    const cut = cutToWidth(trimmed, PAGE_TITLE_MAX - 1)
     // Cut at a word, so the title never ends on half a word ("Englis…").
     const lastSpace = cut.lastIndexOf(' ')
     // Text without spaces (Japanese, Chinese) is cut where it stands.
     const words = lastSpace > cut.length / 2 ? cut.slice(0, lastSpace) : cut
     return `${words.replace(/[\s:,·-]+$/u, '')}…`
+}
+
+const FULL_WIDTH_BRACKET_LOCALES = new Set(['ja-JP', 'zh-CN'])
+
+/** Joins the first `head` and last `tail` parts around an ellipsis, or undefined once they meet. */
+function joinAroundCut(parts: readonly string[], head: number, tail: number, spaced: boolean): string | undefined {
+    if (head + tail >= parts.length) {
+        return undefined
+    }
+    const joiner = spaced ? ' ' : ''
+    return `${parts.slice(0, head).join(joiner)}${spaced ? ' … ' : '…'}${parts.slice(parts.length - tail).join(joiner)}`
+}
+
+function cutMiddle(parts: readonly string[], maxWidth: number, spaced: boolean): string | undefined {
+    const fits = (head: number, tail: number) => {
+        const text = joinAroundCut(parts, head, tail, spaced)
+        return text !== undefined && titleDisplayWidth(text) <= maxWidth
+    }
+    if (!fits(1, 1)) {
+        return undefined
+    }
+    let head = 1
+    let tail = 1
+    // The end of a name tells two branches apart, so it gets two parts for each one the start gets.
+    let grew = true
+    while (grew) {
+        grew = false
+        for (const side of ['tail', 'tail', 'head'] as const) {
+            const nextHead = side === 'head' ? head + 1 : head
+            const nextTail = side === 'tail' ? tail + 1 : tail
+            if (fits(nextHead, nextTail)) {
+                head = nextHead
+                tail = nextTail
+                grew = true
+            }
+        }
+    }
+    return joinAroundCut(parts, head, tail, spaced)
+}
+
+/**
+ * Shortens a name to `maxWidth` by cutting its middle ("Japan Association for … Tokai Hospital"),
+ * so the start and the distinctive end both stay. It cuts at words, or between characters when the
+ * name has too few words. Undefined when even that does not fit.
+ */
+function middleCutName(name: string, maxWidth: number): string | undefined {
+    return cutMiddle(name.split(/\s+/u), maxWidth, true) ?? cutMiddle([...name], maxWidth, false)
+}
+
+/**
+ * The title of a clinic or doctor page: the whole name, then its city so that two clinics or doctors
+ * with one name get different titles ("Kojima Dental Clinic, Shinjuku", 「小島歯科（新宿区）」).
+ * A name too long to carry its city loses words from its middle, not its end, so two branches of one
+ * group keep different titles. The brand is added after, only when it fits (`formatPageTitle`).
+ */
+export function directoryDocumentTitle(name: string, place: string, localeCode: string): string {
+    const trimmedName = name.trim()
+    const trimmedPlace = place.trim()
+    const suffix = !trimmedPlace || trimmedPlace === trimmedName
+        ? ''
+        : FULL_WIDTH_BRACKET_LOCALES.has(localeCode) ? `（${trimmedPlace}）` : `, ${trimmedPlace}`
+    if (fitsTitle(`${trimmedName}${suffix}`)) {
+        return `${trimmedName}${suffix}`
+    }
+    const shortName = middleCutName(trimmedName, PAGE_TITLE_MAX - titleDisplayWidth(suffix))
+    return shortName === undefined ? headingDocumentTitle(trimmedName) : `${shortName}${suffix}`
+}
+
+/**
+ * The title of a facet whose heading names a place last, such as a language and specialty page. A heading
+ * that `headingDocumentTitle` would cut loses its place, and pages in different prefectures then share one
+ * title. This tries the shorter form from `shortTitle` instead, and if that is still too long it shortens
+ * the specialty, never the place.
+ */
+export function placeKeepingTitle(
+    heading: string,
+    shortTitle: (specialty: string) => string,
+    specialty: string
+): string {
+    const whole = headingDocumentTitle(heading)
+    if (!whole.endsWith('…')) {
+        return whole
+    }
+    let label = specialty.trim()
+    let candidate = shortTitle(label).trim()
+    while (!fitsTitle(candidate) && label.length > 1) {
+        const lastSpace = label.lastIndexOf(' ')
+        // Text without spaces (Japanese, Chinese) loses one character at a time.
+        label = lastSpace > 0 ? label.slice(0, lastSpace) : label.slice(0, -1)
+        candidate = shortTitle(`${label.replace(/[\s,·-]+$/u, '')}…`).trim()
+    }
+    return candidate
 }
 
 /**
@@ -134,7 +277,7 @@ export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`
 /** Registered name, as published in the footer and on /npo. */
 export const NPO_LEGAL_NAME = 'NPO法人Find a Doc Japan'
 
-/** 東京都 NPO法人台帳 registration number. Shown on /npo. */
+/** The 13-digit corporate number (法人番号) from the National Tax Agency. Shown on /npo. */
 export const NPO_REGISTRATION_NUMBER = '9011005010215'
 
 /** Certified by the Tokyo Metropolitan Government. Shown on /npo as 28 August 2023. */

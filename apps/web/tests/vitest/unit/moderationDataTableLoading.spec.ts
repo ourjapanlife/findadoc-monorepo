@@ -9,7 +9,12 @@ const i18n = createI18n({
     locale: 'en-US',
     missingWarn: false,
     fallbackWarn: false,
-    messages: { 'en-US': { common: { loading: 'Loading' } } }
+    messages: {
+        'en-US': {
+            common: { loading: 'Loading' },
+            moderationTable: { noResults: "No results for '{q}'" }
+        }
+    }
 })
 
 const ROW: ModerationTableRow = {
@@ -21,7 +26,7 @@ const ROW: ModerationTableRow = {
     cells: { name: 'Fake Clinic' }
 }
 
-function mountTable(loading: boolean, rows: ModerationTableRow[]) {
+function mountTable(loading: boolean, rows: ModerationTableRow[], overrides: { error?: string, search?: string } = {}) {
     return mount(ModerationDataTable, {
         props: {
             columnStorageKey: 'test',
@@ -29,7 +34,8 @@ function mountTable(loading: boolean, rows: ModerationTableRow[]) {
             rows,
             emptyLabel: 'No results',
             loading,
-            search: '',
+            error: overrides.error ?? '',
+            search: overrides.search ?? '',
             offset: 0,
             totalItems: rows.length,
             pageSize: 25,
@@ -49,10 +55,11 @@ function mountTable(loading: boolean, rows: ModerationTableRow[]) {
 }
 
 describe('ModerationDataTable loading', () => {
-    it('shows Chiko instead of "no results" while the first page is in flight', () => {
+    it('shows skeleton rows instead of "no results" while the first page is in flight', () => {
         const wrapper = mountTable(true, [])
 
         expect(wrapper.find('[data-testid="mod-table-loading"]').exists()).toBe(true)
+        expect(wrapper.find('[aria-busy="true"]').exists()).toBe(true)
         expect(wrapper.find('[data-testid="mod-table-empty"]').exists()).toBe(false)
         expect(wrapper.text()).not.toContain('No results')
     })
@@ -69,5 +76,22 @@ describe('ModerationDataTable loading', () => {
 
         expect(wrapper.find('[data-testid="mod-table-loading-overlay"]').exists()).toBe(true)
         expect(wrapper.find('[data-testid="mod-table-empty"]').exists()).toBe(false)
+    })
+
+    it('shows the error with Retry instead of an empty list when the load failed', async () => {
+        const wrapper = mountTable(false, [], { error: 'Submissions could not be loaded.' })
+
+        expect(wrapper.find('[data-testid="mod-table-empty"]').exists()).toBe(false)
+        expect(wrapper.find('[role="alert"]').text()).toBe('Submissions could not be loaded.')
+        await wrapper.find('[data-testid="mod-table-retry"]').trigger('click')
+        expect(wrapper.emitted('retry')).toHaveLength(1)
+    })
+
+    it('names the search that found nothing and offers to clear it', async () => {
+        const wrapper = mountTable(false, [], { search: '  Zephyr ' })
+
+        expect(wrapper.find('[data-testid="mod-table-no-results"]').text()).toBe("No results for 'Zephyr'")
+        await wrapper.find('[data-testid="mod-table-clear-search"]').trigger('click')
+        expect(wrapper.emitted('clear-search')).toHaveLength(1)
     })
 })

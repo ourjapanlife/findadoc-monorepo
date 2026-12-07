@@ -4,8 +4,10 @@
             <div class="relative w-full sm:max-w-sm">
                 <input
                     :value="search"
-                    type="text"
+                    type="search"
+                    :maxlength="MODERATION_SEARCH_MAX"
                     :placeholder="t('modDashboardTopbar.placeholderText')"
+                    :aria-label="t('modDashboardTopbar.placeholderText')"
                     class="w-full rounded-lg border border-accent-bg bg-secondary-bg py-2.5 pr-3
                     pl-10 font-sans text-sm font-normal text-primary-text
                     placeholder-primary-text-muted"
@@ -24,6 +26,13 @@
             class="relative z-10 overflow-x-auto md:min-h-0 md:flex-1 md:overflow-auto"
             :aria-busy="loading"
         >
+            <p
+                v-if="loading"
+                class="sr-only"
+                role="status"
+            >
+                {{ t('moderationTable.loading') }}
+            </p>
             <!-- A page change keeps the old rows under Chiko instead of blanking the table. -->
             <div
                 v-if="loading && rows.length > 0"
@@ -84,15 +93,47 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <template v-if="loading && rows.length === 0">
+                        <!-- Skeleton rows in the table's shape, so the page does not jump when rows land. -->
+                        <tr
+                            v-for="skeleton in skeletonRowCount"
+                            :key="`skeleton-${skeleton}`"
+                            class="border-b border-accent-bg"
+                            aria-hidden="true"
+                            :data-testid="skeleton === 1 ? 'mod-table-loading' : undefined"
+                        >
+                            <td
+                                v-for="cell in columnSpan"
+                                :key="cell"
+                                class="p-3"
+                            >
+                                <span class="block h-3 w-3/4 rounded-sm bg-accent-bg motion-safe:animate-pulse" />
+                            </td>
+                        </tr>
+                    </template>
                     <tr
-                        v-if="loading && rows.length === 0"
-                        data-testid="mod-table-loading"
+                        v-else-if="error !== ''"
+                        data-testid="mod-table-error"
                     >
                         <td
                             :colspan="columnSpan"
-                            class="px-4 py-16"
+                            class="px-4 py-16 text-center"
                         >
-                            <ChikoLoader size="lg" />
+                            <p
+                                role="alert"
+                                class="mb-4 text-primary-text"
+                            >
+                                {{ error }}
+                            </p>
+                            <button
+                                type="button"
+                                class="rounded-lg border border-primary bg-secondary-bg px-4 py-2 text-sm font-semibold
+                                text-primary hover:bg-primary/10"
+                                data-testid="mod-table-retry"
+                                @click="emit('retry')"
+                            >
+                                {{ t('moderationTable.retry') }}
+                            </button>
                         </td>
                     </tr>
                     <tr
@@ -112,7 +153,23 @@
                                 decoding="async"
                                 class="mx-auto mb-4 h-32 w-auto object-contain"
                             >
-                            <p>{{ emptyLabel }}</p>
+                            <template v-if="searchText !== ''">
+                                <p data-testid="mod-table-no-results">
+                                    {{ t('moderationTable.noResults', { q: searchText }) }}
+                                </p>
+                                <button
+                                    type="button"
+                                    class="mt-4 rounded-lg border border-accent-bg bg-secondary-bg px-4 py-2 text-sm
+                                    font-semibold text-primary-text hover:bg-accent-bg/30"
+                                    data-testid="mod-table-clear-search"
+                                    @click="emit('clear-search')"
+                                >
+                                    {{ t('moderationTable.clearSearch') }}
+                                </button>
+                            </template>
+                            <p v-else>
+                                {{ emptyLabel }}
+                            </p>
                         </td>
                     </tr>
                     <template v-else>
@@ -219,6 +276,7 @@ import ChikoLoader from '~/components/common/ChikoLoader.vue'
 import SVGLookingGlass from '~/assets/icons/looking-glass.svg'
 import type { ListOrder, ModerationTableColumn, ModerationTableRow, PageSelection } from '~/utils/moderationTable'
 import { MODERATION_PAGE_SIZES, readColumnOrder, reorderColumns, writeColumnOrder } from '~/utils/moderationTable'
+import { MODERATION_SEARCH_MAX } from '~/utils/moderationListQuery'
 
 const emptyStateIllustration = '/illustrations/characters-together-welcomescreen.svg'
 
@@ -228,6 +286,8 @@ const props = defineProps<{
     rows: ModerationTableRow[]
     emptyLabel: string
     loading: boolean
+    /** The translated load error, or '' when the last load worked. */
+    error: string
     search: string
     offset: number
     totalItems: number
@@ -250,6 +310,8 @@ const emit = defineEmits<{
     'toggle-page': []
     open: [row: ModerationTableRow]
     reject: []
+    retry: []
+    'clear-search': []
 }>()
 
 const { t } = useI18n()
@@ -263,6 +325,12 @@ const visibleColumns = computed(() => orderedIds.value.flatMap(id => {
 }))
 
 const columnSpan = computed(() => visibleColumns.value.length + 1 + (props.selectable ? 1 : 0))
+
+/** As many skeleton rows as a page usually shows, without filling a 100-row page. */
+const SKELETON_ROWS_MAX = 10
+const skeletonRowCount = computed(() => Math.max(1, Math.min(props.pageSize, SKELETON_ROWS_MAX)))
+
+const searchText = computed(() => props.search.trim())
 
 watch(() => `${props.columnStorageKey}:${props.columns.map(column => column.id).join('|')}`, () => {
     orderedIds.value = readColumnOrder(props.columnStorageKey, props.columns.map(column => column.id))

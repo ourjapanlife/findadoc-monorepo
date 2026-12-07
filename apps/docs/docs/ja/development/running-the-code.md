@@ -92,7 +92,11 @@ DNSゾーンは Route 53 のままにします。ネームサーバーは変え�
 
 リダイレクトとリライトのルールは Amplify アプリのもので、`infra/lib/webStack.ts` の `siteRules()` にあります。プレビューは本番アプリのルールを使うので、ルールの変更は `Infra` ワークフローが `main` からデプロイして初めて本番に出ます。Amplify は `<*>` をソースの末尾でしか受け付けず、それ以外の位置にあるルールは無視します。`pnpm --filter @findadoc/infra test` はそれとルールの順番を確認します。
 
-ページはスラッシュなしのファイル（`about.html`）です。Amplify はファイルのないスラッシュなしのパスをスラッシュ付きのパスへ301するので、スラッシュ付きのURLをスラッシュなしへリダイレクトするルールはループになり、作れません。代わりに、`Web` ワークフローが Amplify に公開する前に、サイトに対して `pnpm --filter @findadoc/web prerender:slash-redirects` を実行します。これがすべてのページに `about/index.html` を書き出します。`/about` へすぐ移動するページで、canonical は `/about` です（`apps/web/utils/nuxt/slashRedirects.ts`）。generate はこのファイルを書き出しません。ローカルの `serve` は `/about` に `about/index.html` を返すので、ページが自分自身へリダイレクトし続けるためです。`.github/scripts/check-site-urls.sh` はページ、スラッシュ付きのページURL、存在しないパスを確認します。`Web` ワークフローはプルリクエストのプレビューごとと、デプロイ後の www.findadoc.jp に対して実行し、`Infra` ワークフローはインフラのデプロイ後に実行します。
+ページはスラッシュなしのファイル（`about.html`）で、Amplify は `/about` に `about.html` を自分で返すので、ページを書き換えるルールはありません。最後のルールは、ファイルのないパスに `/404.html` をステータス404（`404-200`）で返します。その前に存在しないパスを `/<*>.html` へ書き換えるルールを置いてはいけません。書き換え先もないため、Amplify が空の404を返します。存在しない `.md` のURLには、クライアント用ルートの書き換えより前のルールが `/404.md` をステータス404で返します。マークダウン版を求めるエージェントに、`/login/<*>` の下でもHTMLを返さないためです。Amplify は `<*>` をソースの末尾でしか扱わないので、このルールのソースは正規表現（`</^.*\.md$/>`）です。最初のルールは、ドメインのみのアドレス `findadoc.jp` を `www.findadoc.jp` へ301でリダイレクトします。ドメインのソースにはパスを書けません（書くと Amplify はルールを無視します）。リクエストのパスは Amplify が引き継ぎます。クリニックのホスト名はこのルールに一致しません。Amplify はファイルのないスラッシュなしのパスをスラッシュ付きのパスへ301するので、スラッシュ付きのURLをスラッシュなしへリダイレクトするルールはループになり、作れません。代わりに、`Web` ワークフローが Amplify に公開する前に、サイトに対して `pnpm --filter @findadoc/web prerender:slash-redirects` を実行します。これがすべてのページに `about/index.html` を書き出します。`/about` へすぐ移動するページで、canonical は `/about` です（`apps/web/utils/nuxt/slashRedirects.ts`）。generate はこのファイルを書き出しません。ローカルの `serve` は `/about` に `about/index.html` を返すので、ページが自分自身へリダイレクトし続けるためです。`.github/scripts/check-site-urls.sh` はページ、スラッシュ付きのページURL、存在しないパス、マークダウンの404、ドメインのみのアドレスからのリダイレクトを確認します。`Web` ワークフローはプルリクエストのプレビューごとと、デプロイ後の www.findadoc.jp に対して実行し、`Infra` ワークフローはインフラのデプロイ後に実行します。
+
+クライアント用ルートには、アプリのシェルである `/200.html` をステータス200で返します。対象は `/login`、`/my-page`、`/book`、`/dashboard`、`/clinic-dashboard` と、`/u`、`/login`、`/my-page`、`/book`、`/clinic-dashboard` の下のすべてのパスです。Amplify は順番にかかわらず、200のリライトを404-200のルールより先に適用します。そのため、これらのツリーのルールは `.md` を除く正規表現です。スラッシュのリダイレクトを書き出す手順は、`200.html` に `lang="en-US"` と `noindex` の robots タグも付けます。リダイレクト用の各ページには、そのページの `lang` とサイト名のタイトルが入ります。`robots.txt` はログインが必要なパスを禁止します。このファイルは `apps/web/utils/seo.ts` の `robotsTxt()` から作るので、そちらを変えてからファイルを書き出し直します。
+
+カスタムヘッダーも `webStack.ts` の `headerRules()` にあります。テキストファイルのコンテンツタイプ、`/_nuxt/*.js` と `/_nuxt/*.css` への1年間の `immutable` キャッシュ、すべてのパスへのセキュリティヘッダー（HSTS、`X-Content-Type-Options: nosniff`、`Referrer-Policy`、`X-Frame-Options: SAMEORIGIN`、`Content-Security-Policy: frame-ancestors 'self'`）を設定します。`/_nuxt/builds/latest.json` はデプロイのたびに変わるので、immutable としてキャッシュしません。`HEADERS=1` を付けると `check-site-urls.sh` がヘッダーも確認します。`Infra` ワークフローはこれを付けて実行します。
 
 ### 新しいクリニックと医師のページ
 
@@ -120,7 +124,7 @@ pnpm --filter @findadoc/web build
 
 サイトを `apps/web/.output/public` にプリレンダリングします。
 
-本番ではプリレンダリングを分割します。`Web` ワークフローはディレクトリを1回だけファイルに取得し、同じファイルからクリニック、医師、ハブ、ファセットのページを5つに分けて並列のジョブでプリレンダリングし、最後にまとめて公開します。シャード0は、どのビルドにもあるページ（トップ、概要、サイトマップ）も書き出し、検索用スナップショットも書き出します。ローカルでも同じ手順を実行できます。
+本番ではプリレンダリングを分割します。`Web` ワークフローはディレクトリを1回だけファイルに取得し、同じファイルからクリニック、医師、ハブ、ファセットのページを5つに分けて並列のジョブでプリレンダリングし、最後にまとめて公開します。シャード0は、どのビルドにもあるページ（トップ、概要、サイトマップ）も書き出し、検索用スナップショットも書き出します。サイトマップには、そのファイルから作ったクリニック、医師、ハブ、ファセットのページだけを載せます。ビルドが作っていないページは載りません。ローカルでも同じ手順を実行できます。
 
 ```bash
 pnpm --filter @findadoc/web prerender:directory /tmp/prerender-directory.json

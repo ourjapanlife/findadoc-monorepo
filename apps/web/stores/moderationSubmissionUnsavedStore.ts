@@ -13,9 +13,15 @@ type TryLeaveFn = (onLeave: () => void | Promise<void>) => void
 export const useModerationSubmissionUnsavedStore = defineStore('moderationSubmissionUnsaved', () => {
     const isEditSubmissionFormDirty: Ref<boolean> = ref(false)
     const editFormTryLeave: Ref<TryLeaveFn | null> = ref(null)
+    // True once the submission form has filled its fields. Until then Update and Approve would save empty fields.
+    const isEditSubmissionFormReady: Ref<boolean> = ref(false)
 
     function setEditSubmissionFormDirty(value: boolean) {
         isEditSubmissionFormDirty.value = value
+    }
+
+    function setEditSubmissionFormReady(value: boolean) {
+        isEditSubmissionFormReady.value = value
     }
 
     function registerEditFormTryLeave(fn: TryLeaveFn | null) {
@@ -50,6 +56,8 @@ export const useModerationSubmissionUnsavedStore = defineStore('moderationSubmis
     return {
         isEditSubmissionFormDirty,
         setEditSubmissionFormDirty,
+        isEditSubmissionFormReady,
+        setEditSubmissionFormReady,
         registerEditFormTryLeave,
         registerEditSubmissionTryClose,
         runLeaveOr,

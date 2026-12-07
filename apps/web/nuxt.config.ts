@@ -262,7 +262,7 @@ export default defineNuxtConfig({
     },
 
     /*
-     * Amplify `_redirects` serves `/404.html` for unknown paths. Without this,
+     * The last Amplify rule (`siteRules` in infra/lib/webStack.ts) serves `/404.html` for unknown paths. Without this,
      * Nuxt writes that file as an empty SPA shell, so the not-found page only
      * appears after JS boots (and /404 nested the error layout inside the
      * default chrome). error.vue is SSR'd into 404.html at generate time.

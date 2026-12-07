@@ -3,18 +3,24 @@
     "homeTitle": "Dokter di Jepang menurut bahasa",
     "aboutTitle": "Tentang kami: berobat dalam bahasa Anda",
     "submitTitle": "Tambahkan dokter",
-    "termsTitle": "Ketentuan layanan",
+    "termsTitle": "Syarat dan Ketentuan",
     "privacyTitle": "Kebijakan privasi",
     "npoTitle": "Keterbukaan informasi NPO",
     "insuranceTitle": "Membayar biaya berobat di Jepang",
-    "searchTitle": "Cari klinik",
+    "searchTitle": "Cari dokter dan klinik",
     "contactTitle": "Kontak"
   },
   "pageMetaDescription": {
     "about": "Organisasi nirlaba di Tokyo yang membantu Anda menemukan dokter yang berbahasa sama. Kenali kisah dan tim kami.",
-    "insurance": "Cara kerja asuransi kesehatan Jepang di klinik, arti bayar sendiri, dan apa yang dilakukan dengan asuransi perjalanan.",
+    "insurance": "Cara kerja asuransi kesehatan Jepang di klinik, arti bayar mandiri, dan apa yang dilakukan dengan asuransi perjalanan.",
     "npo": "Find a Doc, Japan adalah organisasi nirlaba terdaftar di Jepang. Dokumen wajib kami diterbitkan di sini.",
     "search": "Cari dokter dan klinik di seluruh Jepang berdasarkan bahasa yang mereka gunakan. Saring menurut spesialisasi, kota, asuransi, dan pembayaran."
+  },
+  "socialImage": {
+    "siteAlt": "{site}: temukan dokter di Jepang yang berbicara dalam bahasa Anda",
+    "aboutAlt": "{site}: layanan kesehatan di Jepang dalam bahasa Anda",
+    "insuranceAlt": "{site}: membayar dokter di Jepang? Baca panduannya",
+    "submitAlt": "{site}: kenal dokter yang berbicara dalam bahasa Anda? Tambahkan dokter"
   },
   "contactPage": {
     "heading": "Kontak",
@@ -23,14 +29,14 @@
     "whatHeading": "Hal yang dapat kami bantu",
     "whatBody": "Beri tahu kami tentang klinik atau dokter yang sebaiknya dicantumkan, koreksi untuk halaman yang sudah ada, atau masalah saat menggunakan situs ini. Kami juga menjawab pertanyaan dari mitra, jurnalis, dan kantor pemerintah tentang organisasi kami. Kami tidak memberikan nasihat medis, diagnosis, atau janji temu. Untuk mendapatkan perawatan, gunakan direktori untuk menemukan klinik, lalu hubungi klinik tersebut secara langsung.",
     "npoHeading": "Organisasi",
-    "npoBody": "Nama terdaftar kami adalah NPO法人Find a Doc Japan, nomor registrasi 9011005010215, disahkan di Tokyo pada 28 Agustus 2023. Dokumen yang telah diajukan, termasuk neraca, dipublikasikan di halaman keterbukaan informasi NPO. Kantor terdaftar kami adalah kantor virtual, sehingga alamat lengkapnya diberikan atas permintaan dan tidak dicantumkan di sini.",
+    "npoBody": "Nama terdaftar kami adalah NPO法人Find a Doc Japan, nomor badan hukum (法人番号) 9011005010215, disahkan di Tokyo pada 28 Agustus 2023. Dokumen yang telah diajukan, termasuk neraca, dipublikasikan di halaman keterbukaan informasi NPO. Kantor terdaftar kami adalah kantor virtual, sehingga alamat lengkapnya diberikan atas permintaan dan tidak dicantumkan di sini.",
     "addressNote": "Kami bekerja secara jarak jauh dari seluruh Jepang."
   },
   "npoPage": {
     "heading": "Keterbukaan informasi NPO",
     "intro": "Find a Doc, Japan adalah badan hukum nirlaba tertentu (NPO法人) yang terdaftar di Jepang. Dokumen di bawah ini dipublikasikan di sini sebagaimana diwajibkan bagi organisasi nirlaba terdaftar.",
     "entityLabel": "Nama terdaftar",
-    "numberLabel": "Nomor registrasi NPO",
+    "numberLabel": "Nomor badan hukum (法人番号)",
     "documentsHeading": "Dokumen yang diajukan",
     "balanceSheet": "Neraca",
     "balanceSheetNote": "Dipublikasikan setiap tahun, sebagaimana diwajibkan bagi badan hukum nirlaba terdaftar.",
@@ -93,6 +99,7 @@
     "browseAreaHeading": "Telusuri berdasarkan wilayah",
     "browseAreaLead": "Wilayah dengan daftar terbanyak saat ini.",
     "browseAreaAll": "Lihat semua wilayah",
+    "allPrefecturesHeading": "Semua prefektur",
     "howHeading": "Cara kerjanya",
     "howStep1Title": "Beri tahu kami apa yang Anda butuhkan",
     "howStep1Body": "Pilih jenis perawatan, bahasa, atau wilayah. Satu pilihan saja sudah cukup untuk mulai.",
@@ -116,8 +123,6 @@
     "loading": "Memuat",
     "menu": "Menu",
     "siteName": "Find a Doc, Japan",
-    "siteNameLine1": "Find a Doc",
-    "siteNameLine2": "Japan",
     "close": "Tutup",
     "cancel": "Batal"
   },
@@ -143,7 +148,21 @@
     "involveAdd": "Tambahkan Dokter",
     "involveLinkedin": "Ikuti Kami",
     "involveContribute": "Berkontribusi",
-    "sectionNavLabel": "Di halaman ini"
+    "sectionNavLabel": "Di halaman ini",
+    "roles": {
+      "boardMember": "Anggota Dewan",
+      "ceo": "Direktur Utama",
+      "coFounder": "Salah Satu Pendiri",
+      "cto": "Direktur Teknologi",
+      "design": "Desain",
+      "developer": "Pengembang",
+      "languageSupport": "Dukungan Bahasa",
+      "medicalSocialWelfareExpert": "Pakar Medis dan Kesejahteraan Sosial",
+      "moderationLead": "Kepala Moderasi",
+      "publicHealthExpert": "Pakar Kesehatan Masyarakat",
+      "representativeDirector": "Direktur Perwakilan",
+      "uiUxDesigner": "Desainer UI/UX"
+    }
   },
   "localeErrors": {
     "notSpecified": "Tidak Ditentukan",
@@ -291,6 +310,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "Syarat dan Ketentuan",
+    "subheading": "Cara Anda dapat menggunakan Find a Doc, Japan, dan apa yang dapat Anda harapkan dari kami.",
+    "privacyLink": "Kebijakan Privasi",
+    "sections": {
+      "acceptance": {
+        "heading": "1. Penerimaan Ketentuan",
+        "p1": "Dengan mengakses atau menggunakan Find a Doc, Japan, Anda setuju untuk mematuhi dan terikat oleh syarat dan ketentuan ini. Jika Anda tidak setuju dengan bagian mana pun dari ketentuan ini, Anda sebaiknya tidak menggunakan situs web ini."
+      },
+      "use": {
+        "heading": "2. Penggunaan Situs Web",
+        "p1": "Anda dapat menggunakan Find a Doc, Japan untuk mencari penyedia layanan kesehatan dan, jika Anda mau, menyarankan penambahan atau koreksi. Ketentuan berikut berlaku untuk penggunaan tersebut.",
+        "eligibility": {
+          "heading": "a. Kelayakan",
+          "p1": "Anda harus berusia minimal 18 tahun untuk menggunakan Find a Doc, Japan."
+        },
+        "accounts": {
+          "heading": "b. Akun Pengguna",
+          "p1": "Untuk mengakses fitur tertentu di situs web, Anda mungkin perlu membuat akun pengguna. Anda bertanggung jawab menjaga kerahasiaan informasi akun Anda dan atas semua aktivitas yang terjadi di akun Anda."
+        },
+        "accuracy": {
+          "heading": "c. Keakuratan Informasi",
+          "p1": "Pengguna bertanggung jawab atas keakuratan informasi yang diberikan, termasuk saat menambahkan rumah sakit dan dokter baru ke situs web. Informasi yang menyesatkan atau palsu dapat mengakibatkan akun Anda ditangguhkan."
+        }
+      },
+      "content": {
+        "heading": "3. Konten dari Pengguna",
+        "directoryInformation": {
+          "heading": "a. Informasi Rumah Sakit dan Dokter",
+          "p1": "Pengguna dapat berkontribusi dengan menambahkan rumah sakit dan dokter baru ke situs web. Dengan mengirimkan informasi tersebut, Anda menjamin bahwa informasi itu akurat, terkini, dan sesuai dengan semua hukum yang berlaku."
+        },
+        "license": {
+          "heading": "b. Hak atas Konten dari Pengguna",
+          "p1": "Dengan mengirimkan konten ke Find a Doc, Japan, Anda memberikan kepada situs web lisensi noneksklusif, bebas royalti, dan berlaku di seluruh dunia untuk menggunakan, memperbanyak, mengubah, mendistribusikan, dan menampilkan konten tersebut."
+        }
+      },
+      "privacy": {
+        "heading": "4. Privasi",
+        "privacyPolicy": {
+          "heading": "a. Kebijakan Privasi",
+          "p1": "Penggunaan Find a Doc, Japan oleh Anda juga diatur oleh {privacyLink} kami. Silakan baca kebijakan tersebut untuk memahami cara kami menangani informasi."
+        }
+      },
+      "liability": {
+        "heading": "5. Batasan Tanggung Jawab",
+        "disclaimer": {
+          "heading": "a. Penafian",
+          "p1": "Find a Doc, Japan menyediakan informasi tentang rumah sakit dan dokter sebagai layanan bagi pengguna. Kami tidak mendukung atau menjamin keakuratan informasi yang tersedia di situs web. Pengguna dianjurkan untuk memverifikasi informasi secara mandiri."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. Bukan Nasihat Medis",
+          "p1": "Find a Doc, Japan tidak memberikan nasihat medis. Pengguna disarankan untuk berkonsultasi dengan tenaga kesehatan yang berkualifikasi untuk mendapatkan nasihat dan bantuan medis."
+        }
+      },
+      "termination": {
+        "heading": "6. Pengakhiran",
+        "p1": "Find a Doc, Japan berhak mengakhiri atau menangguhkan akun Anda dan akses Anda ke situs web kapan saja tanpa pemberitahuan, dengan alasan apa pun, termasuk pelanggaran terhadap ketentuan ini."
+      },
+      "changes": {
+        "heading": "7. Perubahan Syarat dan Ketentuan",
+        "p1": "Find a Doc, Japan berhak memperbarui atau mengubah syarat dan ketentuan ini kapan saja tanpa pemberitahuan sebelumnya. Pengguna dianjurkan untuk meninjau ketentuan ini secara berkala."
+      },
+      "law": {
+        "heading": "8. Hukum yang Berlaku",
+        "p1": "Syarat dan ketentuan ini diatur oleh dan ditafsirkan sesuai dengan hukum Jepang.",
+        "p2": "Jika Anda memiliki pertanyaan atau keluhan tentang syarat dan ketentuan ini, hubungi kami: {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "Nama depan",
     "firstNameValidation": "Masukkan nama depan",
@@ -353,15 +441,13 @@
   },
   "searchResultsList": {
     "loadMore": "Muat Lebih Banyak",
-    "remaining": "tersisa",
     "noResults": "Tidak Ada Hasil",
     "noResultsSubtext": "Silakan coba kombinasi filter yang lain.",
     "loadMoreCount": "Muat lebih banyak ({n} tersisa)"
   },
   "searchResultsDetails": {
-    "speaks": "Dokter ini berbicara",
+    "speaks": "Bahasa yang digunakan",
     "lastUpdate": "Terakhir diperbarui",
-    "healthcareProfessionals": "Tenaga Kesehatan",
     "callNow": "Telepon",
     "sourceCredit": "Sumber: {list} dan {openData} (Kementerian Kesehatan, Tenaga Kerja, dan Kesejahteraan), diolah oleh Find a Doc.",
     "sourceInstitutionList": "Daftar fasilitas medis yang menerima pasien asing",
@@ -493,10 +579,7 @@
     "create": "Buat",
     "exit": "Keluar",
     "unsavedChangesMessage": "Anda akan keluar tanpa menyimpan entri ini. Semua data yang belum disimpan akan hilang.",
-    "hasEmptyFieldsFacility": "Isi kolom fasilitas yang wajib diisi.",
     "facilityCreatedSuccessfully": "Fasilitas berhasil dibuat",
-    "hasEmptyFieldsHealthcareProfessional": "Isi kolom tenaga kesehatan yang wajib diisi.",
-    "healthcareProfessionalEnglishNameRequired": "Tenaga Kesehatan harus memiliki nama dalam bahasa Inggris",
     "healthcareProfessionalCreatedSuccessfully": "Tenaga kesehatan berhasil dibuat"
   },
   "modDashboardLeftNav": {
@@ -656,7 +739,12 @@
     "openOtherReport": "Laporan dari {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Tidak ada pengajuan yang tertunda"
+    "emptyNew": "Tidak ada kiriman baru. Antrean kosong.",
+    "emptyForReview": "Tidak ada kiriman yang menunggu tinjauan.",
+    "emptyApproved": "Belum ada kiriman yang disetujui.",
+    "emptyRejected": "Tidak ada kiriman yang ditolak.",
+    "emptyUserFeedback": "Tidak ada masukan pengguna yang terbuka.",
+    "emptyQueues": "Tidak ada kiriman di antrean yang dipilih."
   },
   "modHealthcareProfessionalSection": {
     "errorMessageHealthcareProfessionalId": "ID Tenaga Kesehatan tidak ditemukan",
@@ -670,7 +758,6 @@
     "placeholderTextHealthcareProfessionalLastName": "mis. Doe",
     "placeholderTextHealthcareProfessionalMiddleName": "mis. Bronson",
     "placeholderAdditionalNotesForPatients": "mis. Dokter berbahasa Inggris hanya tersedia pukul 2-4",
-    "selectDegrees": "Gelar",
     "genderLabel": "Jenis kelamin",
     "genderHint": "Isi hanya dari situs klinik, lewat telepon, atau pencarian lisensi MHLW (医師等資格確認検索). Jangan menebak dari nama atau foto.",
     "genderUnknown": "Tidak diketahui (belum diperiksa)",
@@ -690,7 +777,6 @@
     "selectSpecialties": "Spesialisasi",
     "facilities": "Fasilitas terkait",
     "placeholderTextSpecialties": "Cari berdasarkan spesialisasi",
-    "placeholderTextDegrees": "Cari berdasarkan gelar",
     "placeholderTextLocales": "Cari berdasarkan bahasa",
     "placeholderTextFacilitySearchBar": "Cari berdasarkan nama atau ID Fasilitas",
     "removeFacility": "Hapus {name}",
@@ -731,8 +817,6 @@
     "inputErrorMessageFacilityAddressLine1Ja": "Alamat Jepang Tidak Valid",
     "inputErrorMessageFacilityAddressLine1En": "Alamat Bahasa Inggris Tidak Valid",
     "inputErrorMessagePrefectureMismatch": "Nama Prefektur dalam bahasa Jepang dan/atau Inggris tidak cocok",
-    "inputErrorMessageFacilityCityEn": "Nama Kota Bahasa Inggris Tidak Valid",
-    "inputErrorMessageFacilityCityJa": "Nama Kota Bahasa Jepang Tidak Valid",
     "inputErrorMessageFacilityGoogleMapsUrl": "URL Google Maps Tidak Valid",
     "inputErrorMessageFacilityMapLatitude": "Lintang Tidak Valid",
     "inputErrorMessageFacilityMapLongitude": "Bujur Tidak Valid",
@@ -761,16 +845,14 @@
     "placeholderTextFacilityAddressLine2En": "Apartemen, gedung, kamar...",
     "placeholderTextFacilityAddressLine1Ja": "Alamat jalan",
     "placeholderTextFacilityAddressLine2Ja": "Apartemen, gedung, kamar...",
-    "placeholderTextFacilityCityEn": "mis. Shibuya",
     "placeholderSelectCity": "Pilih kota",
     "cityListUnavailable": "Daftar kota tidak tersedia",
     "citySuggestionLabel": "Cari kota",
     "citySuggestionPlaceholder": "Cari kota di Jepang",
-    "citySuggestionUnmapped": "Saran ini tidak termasuk kota dalam daftar kami. Lokasi tetap belum terverifikasi sampai Anda memilih kota dari daftar.",
+    "citySuggestionUnmapped": "Saran ini tidak termasuk kota dalam daftar kami, jadi kota tidak diubah. Pilih kota dari daftar.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "Saran kota tidak tersedia",
     "citySuggestionSaveFailed": "Kota sudah dipilih, tetapi place id-nya tidak tersimpan",
-    "placeholderTextFacilityCityJa": "mis. 渋谷区",
     "placeholderTextFacilityEmail": "mis. example{'@'}mail.com",
     "placeholderTextFacilityGoogleMapsUrl": "mis. https://www.google.co.jp/maps/",
     "placeholderTextHealthcareProfessionalSearchbar": "Cari berdasarkan nama atau ID untuk menambahkan dokter",
@@ -862,6 +944,11 @@
     "submissionRejected": "Pengajuan ditolak",
     "linkedRecordsFailed": "Fasilitas atau tenaga kesehatan yang tertaut tidak dapat dimuat. Menyetujui sekarang akan menambahkannya sebagai data baru. Coba lagi.",
     "retryLinkedRecords": "Coba lagi",
+    "confirmLinkButton": "Tautkan",
+    "confirmLinkFacilityTitle": "Tautkan klinik ini?",
+    "confirmLinkFacilityMessage": "Anda sudah mengisi data klinik baru. Selama sebuah klinik ditautkan, data itu tidak dipakai dan nama klinik baru tidak disimpan. Jika Anda menghapus tautannya sebelum menyimpan, data masih ada di formulir.",
+    "confirmLinkProfessionalTitle": "Tautkan dokter ini?",
+    "confirmLinkProfessionalMessage": "Anda sudah mengisi data dokter baru. Selama seorang dokter ditautkan, data itu tidak dipakai. Data tetap ada di formulir jika Anda menghapus tautannya.",
     "linkedFacilityReplacesNew": "Dokter akan ditambahkan ke fasilitas ini. Fasilitas baru tidak dibuat, dan detail fasilitas baru tidak disimpan.",
     "linkedProfessionalsReplaceNew": "Dokter yang dipilih akan ditambahkan ke fasilitas. Dokter baru tidak dibuat, dan detail dokter baru tidak digunakan.",
     "approvedReadOnly": "Kiriman ini sudah disetujui dan tidak bisa diubah.",
@@ -901,6 +988,8 @@
     "preview": "Pratinjau",
     "previewHint": "Pratinjau. Beralih ke mode edit sebelum mengubah apa pun.",
     "editHint": "Sedang mengedit. Kembali ke pratinjau jika Anda hanya perlu membaca.",
+    "notFoundTitle": "Data ini tidak dapat dimuat",
+    "notFoundMessage": "Data ini mungkin tidak ada, atau koneksi gagal. Kembali dan buka dari daftar. Tidak ada yang bisa disimpan di sini.",
     "modeLabel": "Mode formulir",
     "switchToEdit": "Beralih ke Edit untuk mengubah",
     "requiredLegend": "Semua kolom wajib diisi kecuali yang ditandai opsional.",
@@ -954,7 +1043,19 @@
     "sortBy": "Urutkan berdasarkan {column}",
     "dragColumn": "Seret untuk memindahkan {column}",
     "page": "Halaman {page}",
-    "working": "Memperbarui baris yang dipilih"
+    "working": "Memperbarui baris yang dipilih",
+    "city": "Kota",
+    "unverifiedCity": "Kota belum diverifikasi",
+    "specialty": "Spesialisasi",
+    "licenseReview": "Tinjauan lisensi",
+    "licenseNeedsReview": "Perlu ditinjau",
+    "licenseConfirmed": "Dikonfirmasi",
+    "retry": "Coba lagi",
+    "clearSearch": "Hapus pencarian",
+    "noResults": "Tidak ada hasil untuk '{q}'",
+    "loading": "Memuat daftar",
+    "emptyFacilities": "Tidak ada fasilitas untuk ditampilkan.",
+    "emptyProfessionals": "Tidak ada tenaga kesehatan untuk ditampilkan."
   },
   "settingsPage": {
     "heading": "Pengaturan",
@@ -1037,7 +1138,7 @@
     "genderHint": "Hanya dokter yang jenis kelaminnya tercatat yang cocok.",
     "insuranceLabel": "Asuransi kesehatan Jepang",
     "insuranceAccepted": "Diterima",
-    "insuranceSelfPay": "Hanya biaya sendiri",
+    "insuranceSelfPay": "Hanya bayar mandiri",
     "paymentHint": "Klinik yang menerima salah satu dari ini akan cocok.",
     "clinicFiltersHint": "Hanya klinik yang sudah kami periksa yang cocok.",
     "activeFilters": "Filter aktif",
@@ -1047,7 +1148,7 @@
     "chipFemaleDoctors": "Dokter perempuan",
     "chipMaleDoctors": "Dokter laki-laki",
     "chipInsuranceAccepted": "Menerima asuransi Jepang",
-    "chipSelfPay": "Hanya biaya sendiri",
+    "chipSelfPay": "Hanya bayar mandiri",
     "doctorsMatch": "{n} dari {total} dokter cocok dengan filter Anda | {n} dari {total} dokter cocok dengan filter Anda",
     "doctorsMatchShort": "{n} dari {total} cocok | {n} dari {total} cocok",
     "matchesTag": "Cocok"
@@ -1058,7 +1159,6 @@
   },
   "clinicPage": {
     "backToSearch": "Kembali ke pencarian",
-    "locationNav": "Lokasi",
     "metaDescription": "{name} di {city}, {prefecture}. Alamat, telepon, dan bahasa yang digunakan oleh staf.",
     "onlineBreadcrumb": "Online",
     "onlineMetaDescription": "{name}. Klinik online tanpa alamat fisik. Telepon dan bahasa yang digunakan oleh staf.",
@@ -1135,6 +1235,7 @@
   "doctorPage": {
     "backToSearch": "Kembali ke pencarian",
     "metaDescription": "{name} — {specialties}. Bahasa yang digunakan: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} di {clinic}, {city}. Bahasa yang digunakan: {languages}.",
     "specialtiesFallback": "tenaga kesehatan",
     "languagesFallback": "bahasa yang tercantum di profil",
     "specialties": "Spesialisasi",
@@ -1159,7 +1260,6 @@
     "facilitiesHeading": "Klinik",
     "facilityCount": "Tidak ada klinik | 1 klinik | {n} klinik",
     "professionalCount": "Tidak ada tenaga kesehatan | 1 tenaga kesehatan | {n} tenaga kesehatan",
-    "backToPrefecture": "Kembali ke {prefecture}",
     "backToSearch": "Kembali ke pencarian",
     "specialtiesHeading": "Spesialisasi",
     "languagesHeading": "Bahasa",
@@ -1191,6 +1291,7 @@
     "introWeekend": "Belum ada klinik yang mencantumkan jam buka akhir pekan. | 1 klinik buka pada hari Sabtu atau Minggu. | {n} klinik buka pada hari Sabtu atau Minggu.",
     "introClosing": "Setiap klinik di bawah menampilkan wilayahnya, jam buka hari ini, dan bahasa yang digunakan di sana. Buka halaman klinik untuk alamat dan teleponnya. Jam buka dan asuransi bisa berubah, jadi tanyakan ke klinik sebelum datang.",
     "languageSpecialtyHeading": "{specialty} di {prefecture} dengan dokter berbahasa {language}",
+    "languageSpecialtyShortTitle": "{specialty} di {prefecture} ({language})",
     "languageSpecialtyMeta": "Temukan klinik {specialty} di {prefecture}, Jepang, dengan dokter yang berbahasa {language}. Alamat, telepon, jam buka, dan bahasa setiap dokter.",
     "introLanguageSpecialty": "Find a Doc mencantumkan {professionals} bidang {specialty} yang berbahasa {language}, di {clinics} di {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Spesialisasi lain dengan dokter berbahasa {language}",
@@ -1201,7 +1302,7 @@
     "languageSpecialtyChip": "{specialty} (berbahasa {language})",
     "faqHeading": "Pertanyaan tentang daftar ini",
     "faqInsuranceQuestion": "Apakah klinik ini menerima asuransi kesehatan publik Jepang?",
-    "faqInsuranceAnswer": "Menerima asuransi kesehatan publik Jepang: {accepted}. Hanya bayar sendiri: {selfPay}. Belum diketahui: {unknown}. Tanyakan ke klinik sebelum datang.",
+    "faqInsuranceAnswer": "Menerima asuransi kesehatan publik Jepang: {accepted}. Hanya bayar mandiri: {selfPay}. Belum diketahui: {unknown}. Tanyakan ke klinik sebelum datang.",
     "faqLanguagesQuestion": "Bahasa apa lagi yang digunakan dokter di daftar ini?",
     "faqLanguagesAnswer": "Sebagian dokter dalam daftar ini juga berbahasa {languages}. Setiap klinik di bawah mencantumkan bahasa yang digunakan di sana.",
     "faqCardQuestion": "Apakah bisa membayar dengan kartu kredit?",
@@ -1276,7 +1377,6 @@
       "form": "Periksa kolom yang ditandai",
       "submitFailed": "Permintaan tidak dapat dikirim. Silakan coba lagi.",
       "slot": "Pilih waktu yang tersedia",
-      "duration": "Pilih durasi kunjungan yang disediakan klinik",
       "tooManyRequests": "Terlalu banyak permintaan dari koneksi ini. Tunggu beberapa menit, lalu coba lagi.",
       "openRequestLimit": "Email ini sudah memiliki permintaan yang menunggu di klinik ini. Tunggu jawaban klinik, atau batalkan salah satunya melalui tautan di email Anda.",
       "confirmations": "Centang kedua kotak sebelum mengirim permintaan",
@@ -1286,7 +1386,6 @@
     },
     "slotLabel": "Waktu yang diinginkan",
     "slotLoading": "Memuat waktu yang tersedia…",
-    "authRequired": "Masuk untuk membuka formulir reservasi ini…",
     "stepsNav": "Langkah reservasi",
     "stepOf": "Langkah {current} dari {total}",
     "next": "Berikutnya",
@@ -1379,7 +1478,7 @@
       "certificate": "Foto halaman yang menampilkan nama dan detail asuransi Anda.",
       "myna": {
         "heading": "Kirim informasi asuransi Anda dari マイナポータル",
-        "step1": "Buka aplikasi atau situs web マイナポータル dan masuk dengan kartu My Number Anda.",
+        "step1": "Buka aplikasi マイナアプリ (dulu aplikasi マイナポータル) atau situs web マイナポータル dan masuk dengan kartu My Number Anda.",
         "step2": "Buka informasi asuransi kesehatan Anda (健康保険証).",
         "step3": "Ambil tangkapan layar halaman yang menampilkan penanggung asuransi dan detail asuransi Anda.",
         "step4": "Unggah tangkapan layar tersebut di bawah ini.",
@@ -1777,6 +1876,9 @@
     "disclaimer": "Panduan ini adalah informasi umum, bukan nasihat medis atau hukum. Aturan bisa berubah, jadi periksa halaman resmi di bawah dan tanyakan kepada dokter atau apoteker tentang kondisi Anda.",
     "sourcesHeading": "Sumber resmi",
     "relatedHeading": "Cari klinik"
+  },
+  "legalPages": {
+    "japaneseGoverns": "Halaman ini juga tersedia dalam bahasa lain untuk kemudahan. Jika terjemahan berbeda dari versi bahasa Jepang, versi bahasa Jepang yang berlaku."
   },
   "modSearchBar": {
     "searching": "Mencari…",

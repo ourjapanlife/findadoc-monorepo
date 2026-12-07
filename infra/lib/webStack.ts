@@ -22,10 +22,24 @@ export const PREFIXED_LOCALES = [
 ]
 // Client routes that `nuxi generate` does not write, in every locale. Same set as apps/web/public/_redirects.
 // `search` is not one: generate writes it in every locale, and a rewrite here would win over that file.
-const CLIENT_PATHS = [
-    'u/<*>', 'login', 'login/<*>', 'my-page', 'my-page/<*>',
-    'book', 'book/<*>', 'dashboard', 'clinic-dashboard', 'clinic-dashboard/<*>'
-]
+// Client-only pages, in every locale. A tree (`login/…`) is one regular expression in `clientTreeRule`.
+const CLIENT_PATHS = ['login', 'my-page', 'book', 'dashboard', 'clinic-dashboard']
+const CLIENT_TREES = ['u', 'login', 'my-page', 'book', 'clinic-dashboard']
+
+/**
+ * The app shell for any path under a client tree, in any locale, except a path that ends in `.md`. Amplify
+ * applies a `200` rewrite before a `404-200` rule whatever their order, so a `<*>` tree rule would serve the
+ * shell for `/login/x.md`. The lookahead is the form AWS's own SPA example uses.
+ */
+function clientTreeRule(): { source: string, target: string, status: string } {
+    const locales = PREFIXED_LOCALES.join('|')
+    const trees = CLIENT_TREES.join('|')
+    return {
+        source: `</^(\\/(${locales}))?\\/(${trees})\\/(?!.*\\.md$).*$/>`,
+        target: '/200.html',
+        status: '200',
+    }
+}
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -47,7 +61,7 @@ export class WebStack extends Stack {
             platform: 'WEB',
             description: 'findadoc.jp site',
             buildSpec: siteBuildSpec(),
-            customRules: siteRules(),
+            customRules: siteRules(props.domainName),
             customHeaders: siteHeaders(),
         })
 
@@ -185,13 +199,20 @@ function siteBuildSpec(): string {
     ].join('\n')
 }
 
+/** Any path that ends in `.md`, in Amplify's `</regex/>` source form. */
+export const MISSING_MARKDOWN_SOURCE = '</^.*\\.md$/>'
+
 /**
  * Amplify rules, first match wins. Exported for `test/siteRules.test.ts`.
  *
- * Amplify ignores a source with anything after `<*>`, so a rule cannot map `/tokyo/` to `tokyo.html`.
- * The Web workflow writes `tokyo/index.html` as a redirect to `/tokyo` instead (`writeSlashRedirects`).
+ * Amplify serves `/tokyo` from `tokyo.html` itself, before any rule, so pages need no rewrite. A path
+ * with no file gets a 301 to the slashed path, which the Web workflow fills with a redirect to `/tokyo`
+ * for every real page (`writeSlashRedirects`). A miss after that reaches the last rules.
+ *
+ * The apex answers with a 301 to `www`. A domain source takes no path: Amplify ignores a rule that has one,
+ * and appends the request path to the target itself. Clinic hostnames (`{slug}.findadoc.jp`) do not match it.
  */
-export function siteRules(): CfnApp.CustomRuleProperty[] {
+export function siteRules(domainName = 'findadoc.jp'): CfnApp.CustomRuleProperty[] {
     const rewrite = (locales: string[], paths: string[]) => ['', ...locales].flatMap(locale => {
         const root = locale === '' ? '' : `/${locale}`
         return paths.map(path => ({
@@ -200,17 +221,25 @@ export function siteRules(): CfnApp.CustomRuleProperty[] {
             status: '200',
         }))
     })
-    const clientRules = rewrite(PREFIXED_LOCALES, CLIENT_PATHS)
+    const clientRules = [...rewrite(PREFIXED_LOCALES, CLIENT_PATHS), clientTreeRule()]
 
     return [
+        { source: `https://${domainName}`, target: `https://www.${domainName}`, status: '301' },
         { source: '/stats.js', target: 'https://cloud.umami.is/script.js', status: '200' },
         { source: '/api/send', target: 'https://gateway.umami.is/api/send', status: '200' },
+        // A missing markdown file gets the markdown 404, so a `.md` URL never returns HTML, even under a
+        // client route such as `/login/<*>`. `<*>` works only at the end of a source, so this one is a regular
+        // expression. Existing twins are served before any rule.
+        { source: MISSING_MARKDOWN_SOURCE, target: '/404.md', status: '404-200' },
         ...clientRules,
-        { source: '/<*>', target: '/<*>.html', status: '404-200' },
-        // A path with no generated file gets the site's 404 page, not Amplify's empty 404.
-        { source: '/<*>', target: '/404.html', status: '404' },
+        // `404-200` serves the 404 page with status 404 at the requested URL. A plain `404` is a redirect.
+        // No rule may rewrite a miss to `/<*>.html` first: that target is missing too, and Amplify then
+        // answers with an empty 404 instead of trying the next rule.
+        { source: '/<*>', target: '/404.html', status: '404-200' },
     ]
 }
+
+type HeaderRule = { pattern: string, headers: Array<{ key: string, value: string }> }
 
 // Text files that agents read. Without a charset, a client may not read the Japanese in them as UTF-8.
 const TEXT_FILE_TYPES = [
@@ -219,15 +248,58 @@ const TEXT_FILE_TYPES = [
     { pattern: '/robots.txt', contentType: 'text/plain; charset=utf-8' },
 ]
 
+/**
+ * Sent with every response. HSTS keeps visitors on HTTPS. The frame rules stop another site from framing the
+ * booking, sign-in, and dashboard pages. A full Content-Security-Policy is a separate change: the pages run
+ * inline scripts, Auth0, Google Maps and analytics.
+ */
+export const SECURITY_HEADERS = [
+    { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+    { key: 'X-Content-Type-Options', value: 'nosniff' },
+    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+    { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+    { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
+]
+
+/**
+ * Hashed build files never change at one URL, so browsers may keep them for a year without asking again.
+ * Only scripts and styles: `/_nuxt/builds/latest.json` changes with every deploy and must stay revalidated.
+ */
+const IMMUTABLE_ASSET_PATTERNS = ['/_nuxt/*.js', '/_nuxt/*.css']
+const IMMUTABLE_CACHE = 'public, max-age=31536000, immutable'
+
+/**
+ * Specific patterns come first and the sitewide security headers last. The Amplify guide does not say whether a
+ * request that matches several patterns gets all of them, so no two patterns set the same key, and the order
+ * keeps the content types and asset cache right either way. `check-site-urls.sh` checks both after a deploy.
+ */
+function headerRules(): HeaderRule[] {
+    return [
+        ...TEXT_FILE_TYPES.map(({ pattern, contentType }) => ({
+            pattern,
+            headers: [{ key: 'Content-Type', value: contentType }],
+        })),
+        ...IMMUTABLE_ASSET_PATTERNS.map(pattern => ({
+            pattern,
+            headers: [{ key: 'Cache-Control', value: IMMUTABLE_CACHE }],
+        })),
+        { pattern: '**', headers: SECURITY_HEADERS },
+    ]
+}
+
 /** Amplify custom headers, as customHttp.yml. Exported for `test/siteRules.test.ts`. */
 export function siteHeaders(): string {
+    // Values are single-quoted YAML, where a quote is written twice.
+    const quoted = (value: string) => `'${value.replaceAll("'", "''")}'`
     return [
         'customHeaders:',
-        ...TEXT_FILE_TYPES.flatMap(({ pattern, contentType }) => [
-            `  - pattern: '${pattern}'`,
+        ...headerRules().flatMap(({ pattern, headers }) => [
+            `  - pattern: ${quoted(pattern)}`,
             '    headers:',
-            "      - key: 'Content-Type'",
-            `        value: '${contentType}'`,
+            ...headers.flatMap(({ key, value }) => [
+                `      - key: ${quoted(key)}`,
+                `        value: ${quoted(value)}`,
+            ]),
         ]),
     ].join('\n')
 }

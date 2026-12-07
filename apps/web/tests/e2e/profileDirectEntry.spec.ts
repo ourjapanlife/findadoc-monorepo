@@ -1,6 +1,7 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
 import { expect, type Page } from '@playwright/test'
 import { test } from './fixtures'
+import { formatPageTitle } from '../../utils/site'
 
 const ROBOTS_META_PATTERN = /<meta\b[^>]*\bname=["']robots["'][^>]*>/gi
 
@@ -37,6 +38,10 @@ test.describe('Direct entry to dynamic routes', () => {
         expect(response?.status()).toBe(404)
         await expect(page.getByRole('heading', { name: enUS.errorPage.title })).toBeVisible()
         await expectOnlyNoindex(page, html)
+        // The served HTML names its language and says it is a missing page, before JavaScript runs.
+        expect(html).toMatch(/<html[^>]*\blang="en/)
+        expect(html).toContain(`<title>${formatPageTitle(enUS.errorPage.title)}</title>`)
+        await expect(page).toHaveTitle(formatPageTitle(enUS.errorPage.title))
         // One chrome only — pages/404 used to nest error-layout inside default.
         await expect(page.getByTestId('top-nav')).toHaveCount(1)
         await expect(page.getByTestId('footer')).toHaveCount(1)

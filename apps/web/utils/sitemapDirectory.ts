@@ -1,4 +1,5 @@
 import { gql, GraphQLClient } from 'graphql-request'
+import generatedDirectoryPaths from '#generated-directory-paths'
 import prerenderCities from '#prerender-cities'
 import { facilityPath } from './clinicPath'
 import { withLocaleAlternates } from './sitemap'
@@ -240,9 +241,26 @@ async function officialCitiesForSitemap(): Promise<CityOption[]> {
     })
 }
 
+/**
+ * Keep only the URLs this generate rendered. The sitemap reads the live API while the pages come
+ * from the prerender snapshot, so without this a clinic, doctor, hub, or facet the two disagree on
+ * would be listed and answer 404. `null` (dev, no generate) keeps every URL.
+ */
+export function keepGeneratedDirectoryUrls(
+    urls: readonly SitemapDirectoryUrl[],
+    generatedPaths: readonly string[] | null
+): SitemapDirectoryUrl[] {
+    if (generatedPaths === null) {
+        return [...urls]
+    }
+    const generated = new Set(generatedPaths)
+    return urls.filter(url => generated.has(url.loc))
+}
+
 export async function loadDirectorySitemapUrls(
     fetcher: DirectoryFetcher = graphqlDirectoryFetcher(),
-    paths: typeof DIRECTORY_SITEMAP_PATHS = DIRECTORY_SITEMAP_PATHS
+    paths: typeof DIRECTORY_SITEMAP_PATHS = DIRECTORY_SITEMAP_PATHS,
+    generatedPaths: readonly string[] | null = generatedDirectoryPaths
 ): Promise<SitemapDirectoryUrl[]> {
     const kinds = directoryKindsToFetch(paths)
     if (kinds.length === 0) {
@@ -287,7 +305,7 @@ export async function loadDirectorySitemapUrls(
             urls.push(...facetSitemapUrls(attachProfessionalsToFacilities(facilityRows, professionalRows)))
         }
 
-        return withLocaleAlternates(urls)
+        return withLocaleAlternates(keepGeneratedDirectoryUrls(urls, generatedPaths))
     } catch (error) {
         // Dev/e2e often have no directory API. A broken sitemap.xml is worse than
         // omitting entity URLs until generate can reach production.

@@ -3,11 +3,11 @@
     "homeTitle": "日本的多语种医生和诊所",
     "aboutTitle": "关于我们：用您的语言获得医疗服务",
     "submitTitle": "添加医师",
-    "termsTitle": "服务条款",
+    "termsTitle": "条款与条件",
     "privacyTitle": "隐私政策",
     "npoTitle": "信息公开",
     "insuranceTitle": "在日本就医付费",
-    "searchTitle": "搜索诊所",
+    "searchTitle": "搜索医生和诊所",
     "contactTitle": "联系我们"
   },
   "pageMetaDescription": {
@@ -23,18 +23,18 @@
     "whatHeading": "我们可以协助的事",
     "whatBody": "请告诉我们应当收录的诊所或医生、已发布页面的更正，或使用网站时遇到的问题。我们也回答合作方、记者和公共机构关于本组织的问题。我们不提供医疗建议、诊断或代为预约。就医时请在名录中找到诊所，并直接联系该诊所。",
     "npoHeading": "组织",
-    "npoBody": "注册名称为 NPO法人Find a Doc Japan，登记号码 9011005010215，于 2023年8月28日 获得东京都认证。包括资产负债表在内的申报文件公布在信息公开页面。注册办事处是虚拟办公室，因此街道地址不印在这里，需要时来信索取。",
+    "npoBody": "注册名称为 NPO法人Find a Doc Japan，法人编号（法人番号）9011005010215，于 2023年8月28日 获得东京都认证。包括资产负债表在内的申报文件公布在信息公开页面。注册办事处是虚拟办公室，因此街道地址不印在这里，需要时来信索取。",
     "addressNote": "我们在日本各地远程工作。"
   },
   "npoPage": {
     "heading": "信息公开",
     "intro": "Find a Doc, Japan 是在日本登记的特定非营利活动法人。以下文件依照对非营利法人的公开要求在此发布。",
     "entityLabel": "法人名称",
-    "numberLabel": "法人编号",
+    "numberLabel": "法人编号（法人番号）",
     "documentsHeading": "提交文件",
     "balanceSheet": "资产负债表",
     "balanceSheetNote": "依照对非营利法人的要求，每年度公开。",
-    "contact": "如需其他提交文件或对以上内容有疑问，请联系我们:",
+    "contact": "如需其他提交文件或对以上内容有疑问，请联系我们：",
     "representativeLabel": "代表人",
     "representativeRole": "代表理事",
     "certifiedLabel": "NPO认证日期",
@@ -75,8 +75,6 @@
   "common": {
     "menu": "菜单",
     "siteName": "Find a Doc, Japan",
-    "siteNameLine1": "Find a Doc",
-    "siteNameLine2": "Japan",
     "loading": "加载中",
     "close": "关闭",
     "cancel": "取消"
@@ -103,7 +101,21 @@
     "involveAdd": "添加医生",
     "involveLinkedin": "关注我们",
     "involveContribute": "贡献",
-    "sectionNavLabel": "本页内容"
+    "sectionNavLabel": "本页内容",
+    "roles": {
+      "boardMember": "理事",
+      "ceo": "首席执行官",
+      "coFounder": "联合创始人",
+      "cto": "首席技术官",
+      "design": "设计",
+      "developer": "开发者",
+      "languageSupport": "语言支持",
+      "medicalSocialWelfareExpert": "医疗与社会福利专家",
+      "moderationLead": "审核负责人",
+      "publicHealthExpert": "公共卫生专家",
+      "representativeDirector": "代表理事",
+      "uiUxDesigner": "UI/UX 设计师"
+    }
   },
   "footer": {
     "poweredBy": "由 {name} 提供技术支持",
@@ -119,7 +131,7 @@
   },
   "hamburgerMenu": {
     "logout": "退出登录",
-    "languageDropdownTitle": "语言:",
+    "languageDropdownTitle": "语言：",
     "copyright": "NPO法人Find a Doc Japan",
     "login": "登录",
     "logoutToast": "已退出登录"
@@ -194,6 +206,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "条款与条件",
+    "subheading": "您可以如何使用 Find a Doc, Japan，以及您可以对我们有哪些期待。",
+    "privacyLink": "隐私政策",
+    "sections": {
+      "acceptance": {
+        "heading": "1. 接受条款",
+        "p1": "访问或使用 Find a Doc, Japan，即表示您同意遵守本条款与条件并受其约束。如果您不同意本条款的任何部分，请不要使用本网站。"
+      },
+      "use": {
+        "heading": "2. 网站的使用",
+        "p1": "您可以使用 Find a Doc, Japan 查找医疗机构，也可以根据自己的意愿建议补充或更正信息。这些使用须遵守以下条件。",
+        "eligibility": {
+          "heading": "a. 使用资格",
+          "p1": "您必须年满 18 岁才能使用 Find a Doc, Japan。"
+        },
+        "accounts": {
+          "heading": "b. 用户账户",
+          "p1": "为使用网站的某些功能，您可能需要创建用户账户。您有责任对账户信息保密，并对在您账户下发生的一切活动负责。"
+        },
+        "accuracy": {
+          "heading": "c. 信息的准确性",
+          "p1": "用户须对所提供信息的准确性负责，包括向网站添加新的医院和医生。提供误导性或虚假的信息可能导致您的账户被暂停。"
+        }
+      },
+      "content": {
+        "heading": "3. 用户提供的内容",
+        "directoryInformation": {
+          "heading": "a. 医院和医生信息",
+          "p1": "用户可以通过向网站添加新的医院和医生来作出贡献。提交此类信息，即表示您保证该信息准确、最新，并符合所有适用的法律。"
+        },
+        "license": {
+          "heading": "b. 用户提供内容的权利",
+          "p1": "向 Find a Doc, Japan 提交内容，即表示您授予本网站非独占、免版税、全球范围的许可，以使用、复制、修改、分发和展示该内容。"
+        }
+      },
+      "privacy": {
+        "heading": "4. 隐私",
+        "privacyPolicy": {
+          "heading": "a. 隐私政策",
+          "p1": "您对 Find a Doc, Japan 的使用还受我们的{privacyLink}约束。请阅读该政策，了解我们的做法。"
+        }
+      },
+      "liability": {
+        "heading": "5. 责任限制",
+        "disclaimer": {
+          "heading": "a. 免责声明",
+          "p1": "Find a Doc, Japan 作为一项面向用户的服务提供有关医院和医生的信息。我们不为网站上提供的信息背书，也不保证其准确性。建议用户自行核实信息。"
+        },
+        "noMedicalAdvice": {
+          "heading": "b. 不提供医疗建议",
+          "p1": "Find a Doc, Japan 不提供医疗建议。如需医疗建议和帮助，请咨询有资质的医疗专业人员。"
+        }
+      },
+      "termination": {
+        "heading": "6. 终止",
+        "p1": "Find a Doc, Japan 保留在任何时候、出于任何理由（包括违反本条款）且无需通知即终止或暂停您的账户及您对网站的访问的权利。"
+      },
+      "changes": {
+        "heading": "7. 条款与条件的变更",
+        "p1": "Find a Doc, Japan 保留在任何时候无需事先通知即更新或修改本条款与条件的权利。建议用户定期查看本条款。"
+      },
+      "law": {
+        "heading": "8. 适用法律",
+        "p1": "本条款与条件受日本法律管辖，并依照日本法律解释。",
+        "p2": "如果您对本条款与条件有任何疑问或顾虑，请联系我们：{email}。"
+      }
+    }
+  },
   "submitPage": {
     "firstName": "名",
     "firstNameValidation": "请输入名字（不含姓）",
@@ -256,15 +337,13 @@
   },
   "searchResultsList": {
     "loadMore": "加载更多",
-    "remaining": "剩余",
     "noResults": "无符合条件的结果",
     "noResultsSubtext": "请使用不同的筛选条件",
     "loadMoreCount": "继续加载（剩余 {n}）"
   },
   "searchResultsDetails": {
-    "speaks": "这位医师可以说",
+    "speaks": "使用语言",
     "lastUpdate": "最近更新",
-    "healthcareProfessionals": "医疗人员",
     "callNow": "拨打",
     "sourceCredit": "来源：{list}、{openData}（日本厚生劳动省），由 Find a Doc 编辑整理。",
     "sourceInstitutionList": "接收外国患者的医疗机构名单",
@@ -301,10 +380,7 @@
     "create": "创建",
     "exit": "退出",
     "unsavedChangesMessage": "将不保存并退出。未保存的内容会丢失。",
-    "hasEmptyFieldsFacility": "请填写医疗机构的必填项。",
     "facilityCreatedSuccessfully": "医疗机构已创建",
-    "hasEmptyFieldsHealthcareProfessional": "请填写医疗人员的必填项。",
-    "healthcareProfessionalEnglishNameRequired": "医疗人员必须有英文姓名",
     "healthcareProfessionalCreatedSuccessfully": "医疗人员已创建"
   },
   "modDashboardLeftNav": {
@@ -324,7 +400,7 @@
     "loading": "正在加载权限…",
     "loadError": "无法从服务器加载权限。",
     "signedInAs": "登录身份",
-    "roles": "角色:",
+    "roles": "角色：",
     "none": "—",
     "sections": {
       "settings": "设置",
@@ -385,7 +461,12 @@
     "openOtherReport": "{date} 的报告"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "暂无待审核的已提交项目"
+    "emptyNew": "没有新提交。队列已清空。",
+    "emptyForReview": "没有等待审核的提交。",
+    "emptyApproved": "还没有已批准的提交。",
+    "emptyRejected": "没有已驳回的提交。",
+    "emptyUserFeedback": "没有未处理的用户反馈。",
+    "emptyQueues": "所选队列中没有提交。"
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "医疗人员详情",
@@ -397,7 +478,6 @@
     "placeholderTextHealthcareProfessionalLastName": "例如 Doe",
     "placeholderTextHealthcareProfessionalMiddleName": "例如 Bronson",
     "selectSpecialties": "专科",
-    "selectDegrees": "学位",
     "genderLabel": "性别",
     "genderHint": "只在通过诊所网站、电话或厚生劳动省的医师资格查询（医師等資格確認検索）确认后设置。不要根据姓名或照片猜测。",
     "genderUnknown": "未知（尚未确认）",
@@ -406,13 +486,12 @@
     "genderUnspecified": "不愿透露",
     "selectLocales": "使用语言",
     "facilities": "关联机构",
-    "placeholderTextFacilitySearchBar": "Search by name or ID to add a Facility",
+    "placeholderTextFacilitySearchBar": "按医疗机构名称或 ID 搜索",
     "removeFacility": "移除{name}",
     "noFacilitiesWereFound": "未找到医疗机构",
     "noFacilitiesLinked": "尚未关联任何机构。请在上方搜索并添加。",
     "errorMessageHealthcareProfessionalId": "未找到医疗人员 ID",
     "placeholderTextSpecialties": "按专科搜索",
-    "placeholderTextDegrees": "按学位搜索",
     "placeholderTextLocales": "按语言搜索",
     "noSpecialtiesWereFound": "未找到专科",
     "noDegreesWereFound": "未找到学位",
@@ -458,6 +537,11 @@
     "useExistingFacility": "使用此医疗机构",
     "linkedRecordsFailed": "无法加载关联的机构或医疗人员。现在批准会将其作为新记录添加。请重试。",
     "retryLinkedRecords": "重试",
+    "confirmLinkButton": "关联",
+    "confirmLinkFacilityTitle": "关联此诊所？",
+    "confirmLinkFacilityMessage": "您已填写新诊所的信息。关联诊所期间，这些信息不会被使用，新诊所的名称也不会被保存。如果在保存前移除关联，这些信息仍保留在表单中。",
+    "confirmLinkProfessionalTitle": "关联此医生？",
+    "confirmLinkProfessionalMessage": "您已填写新医生的信息。关联医生期间，这些信息不会被使用。移除关联后，它们仍保留在表单中。",
     "linkedFacilityReplacesNew": "医生将被添加到此机构。不会创建新机构，新机构的信息也不会保存。",
     "linkedProfessionalsReplaceNew": "所选医生将被添加到该机构。不会创建新医生，新医生的信息也不会被使用。",
     "approvedReadOnly": "此申请已获批准，无法编辑。",
@@ -536,8 +620,6 @@
     "inputErrorMessageFacilityAddressLine1Ja": "日文地址无效",
     "inputErrorMessageFacilityAddressLine1En": "英文地址无效",
     "inputErrorMessagePrefectureMismatch": "日文和英文的都道府县不一致",
-    "inputErrorMessageFacilityCityEn": "英文城市名无效",
-    "inputErrorMessageFacilityCityJa": "日文城市名无效",
     "inputErrorMessageFacilityGoogleMapsUrl": "Google 地图链接无效",
     "inputErrorMessageFacilityMapLatitude": "纬度无效",
     "inputErrorMessageFacilityMapLongitude": "经度无效",
@@ -564,16 +646,14 @@
     "placeholderTextFacilityAddressLine2En": "公寓、楼栋、房间…",
     "placeholderTextFacilityAddressLine1Ja": "街道地址",
     "placeholderTextFacilityAddressLine2Ja": "公寓、楼栋、房间…",
-    "placeholderTextFacilityCityEn": "例如 Shibuya",
     "placeholderSelectCity": "选择城市",
     "cityListUnavailable": "无法加载城市列表",
     "citySuggestionLabel": "查找城市",
     "citySuggestionPlaceholder": "搜索日本的市区町村",
-    "citySuggestionUnmapped": "这个建议不在我们的城市列表中。在从列表中选择之前，地点保持未核实。",
+    "citySuggestionUnmapped": "这个建议不在我们的城市列表中，因此城市未被更改。请从列表中选择城市。",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "无法加载城市建议",
     "citySuggestionSaveFailed": "已选择城市，但未能保存 place id",
-    "placeholderTextFacilityCityJa": "例如 渋谷区",
     "placeholderTextFacilityEmail": "例如 example{'@'}mail.com",
     "placeholderTextFacilityGoogleMapsUrl": "例如 https://www.google.co.jp/maps/",
     "placeholderTextHealthcareProfessionalSearchbar": "按姓名或 ID 搜索以添加医生",
@@ -752,64 +832,64 @@
     "facilityHidden": "此机构已被隐藏。请先取消隐藏，再进行归档。"
   },
   "specialties": {
-    "allergyAndImmunology": "过敏与免疫科医生",
-    "anesthesiology": "麻醉科医生",
-    "cardiology": "心脏科医生",
-    "dentistry": "牙医",
-    "dermatology": "皮肤科医生",
-    "diagnosticRadiology": "放射诊断科医生",
-    "entSpecialist": "耳鼻喉科医生",
-    "emergencyMedicine": "急诊科医生",
+    "allergyAndImmunology": "过敏与免疫科",
+    "anesthesiology": "麻醉科",
+    "cardiology": "心血管内科",
+    "dentistry": "牙科",
+    "dermatology": "皮肤科",
+    "diagnosticRadiology": "放射诊断科",
+    "entSpecialist": "耳鼻喉科",
+    "emergencyMedicine": "急诊科",
     "familyMedicine": "家庭医学",
-    "cosmeticSurgery": "美容外科医生",
-    "infectiousDiseases": "传染病科医生",
-    "internalMedicine": "内科医生",
-    "medicalGenetics": "医学遗传学医生",
-    "neurology": "神经科医生",
-    "nuclearMedicine": "核医学科医生",
-    "obstetricsAndGynecology": "妇产科医生",
-    "ophthalmology": "眼科医生（眼科手术医生）",
-    "orthopedicSurgery": "骨科医生（骨科手术医生）",
-    "optometry": "验光师",
-    "orthodontics": "正畸医生",
+    "cosmeticSurgery": "美容外科",
+    "infectiousDiseases": "感染科",
+    "internalMedicine": "内科",
+    "medicalGenetics": "医学遗传科",
+    "neurology": "神经内科",
+    "nuclearMedicine": "核医学科",
+    "obstetricsAndGynecology": "妇产科",
+    "ophthalmology": "眼科",
+    "orthopedicSurgery": "骨科（日本称整形外科）",
+    "optometry": "验光配镜",
+    "orthodontics": "口腔正畸科",
     "otolaryngology": "耳鼻喉科",
-    "pathology": "病理科医生",
-    "pediatrics": "儿科医生",
+    "pathology": "病理科",
+    "pediatrics": "儿科",
     "pharmacy": "药剂师",
-    "physiotherapy": "物理治疗师",
-    "plasticSurgery": "整形外科医生",
-    "psychiatry": "精神科医生",
+    "physiotherapy": "康复科・物理治疗",
+    "plasticSurgery": "整形外科（日本称形成外科）",
+    "psychiatry": "精神科",
     "preventiveMedicine": "预防医学",
-    "radiationOncology": "放射肿瘤科医生",
-    "sportsMedicine": "运动医学医生",
+    "radiationOncology": "放射肿瘤科",
+    "sportsMedicine": "运动医学科",
     "physicalMedicineAndRehabilitation": "物理医学与康复",
-    "urology": "泌尿科医生",
-    "traumatology": "创伤学",
-    "generalMedicine": "全科医生",
-    "surgery": "外科医生",
-    "proctology": "直肠科医生",
-    "breastSurgery": "乳腺外科医生",
-    "cardiovascularSurgery": "心血管外科医生",
-    "childPsychiatry": "儿童精神科医生",
-    "cosmeticDermatology": "美容皮肤科医生",
+    "urology": "泌尿外科",
+    "traumatology": "创伤科",
+    "generalMedicine": "全科",
+    "surgery": "外科",
+    "proctology": "肛肠科",
+    "breastSurgery": "乳腺外科",
+    "cardiovascularSurgery": "心血管外科",
+    "childPsychiatry": "儿童精神科",
+    "cosmeticDermatology": "美容皮肤科",
     "endocrinologyAndDiabetes": "糖尿病与内分泌科",
-    "gastroenterology": "消化科医生",
+    "gastroenterology": "消化内科",
     "geriatrics": "老年医学科",
-    "hematology": "血液科医生",
-    "hepatology": "肝病科医生",
+    "hematology": "血液科",
+    "hepatology": "肝病科",
     "kampoMedicine": "汉方医学",
-    "medicalOncology": "肿瘤内科医生",
-    "nephrology": "肾内科医生",
-    "neurosurgery": "神经外科医生",
-    "oralSurgery": "口腔外科医生",
+    "medicalOncology": "肿瘤内科",
+    "nephrology": "肾内科",
+    "neurosurgery": "神经外科",
+    "oralSurgery": "口腔外科",
     "painMedicine": "疼痛门诊",
     "palliativeCare": "姑息治疗",
-    "pediatricDentistry": "儿童牙医",
-    "pediatricSurgery": "小儿外科医生",
+    "pediatricDentistry": "儿童牙科",
+    "pediatricSurgery": "小儿外科",
     "psychosomaticMedicine": "心身医学科",
-    "pulmonology": "呼吸科医生",
-    "reproductiveMedicine": "生殖医学专家",
-    "rheumatology": "风湿科医生"
+    "pulmonology": "呼吸科",
+    "reproductiveMedicine": "生殖医学科",
+    "rheumatology": "风湿科"
   },
   "specialtyCategories": {
     "childrensHealth": "儿童健康",
@@ -876,7 +956,19 @@
     "sortBy": "按{column}排序",
     "dragColumn": "拖动以移动{column}列",
     "page": "第{page}页",
-    "working": "正在更新所选的行"
+    "working": "正在更新所选的行",
+    "city": "城市",
+    "unverifiedCity": "城市未核实",
+    "specialty": "专科",
+    "licenseReview": "执照审核",
+    "licenseNeedsReview": "需要审核",
+    "licenseConfirmed": "已确认",
+    "retry": "重试",
+    "clearSearch": "清除搜索",
+    "noResults": "没有“{q}”的结果",
+    "loading": "正在加载列表",
+    "emptyFacilities": "没有可显示的机构。",
+    "emptyProfessionals": "没有可显示的医护人员。"
   },
   "errorPage": {
     "title": "404 - 诊断：页面未找到",
@@ -974,7 +1066,8 @@
     "contributeCta": "添加医生",
     "searchSubspecialtyLabel": "细分专科",
     "popularHeading": "热门搜索",
-    "moreOptions": "更多选项"
+    "moreOptions": "更多选项",
+    "allPrefecturesHeading": "都道府县一览"
   },
   "search": {
     "filters": "筛选",
@@ -1047,7 +1140,6 @@
     "metaDescription": "{prefecture}{city}的{name}。地址、电话，以及工作人员使用的语言。",
     "onlineBreadcrumb": "在线",
     "onlineMetaDescription": "{name}。无街道地址的在线医疗机构。电话以及工作人员使用的语言。",
-    "locationNav": "位置",
     "relatedSpecialtiesHeading": "按专科浏览",
     "relatedLanguagesHeading": "按语言浏览",
     "book": "预约"
@@ -1129,7 +1221,8 @@
     "facilities": "诊所",
     "gender": "性别",
     "genderFemale": "女",
-    "genderMale": "男"
+    "genderMale": "男",
+    "metaDescriptionAtClinic": "{name} — {city}{clinic}，{specialties}。使用语言：{languages}。"
   },
   "insuranceNote": {
     "accepted": "可使用日本公共医疗保险",
@@ -1143,10 +1236,9 @@
     "cityMeta": "查找{prefecture}{city}的医生和诊所，以及各家可使用的语言。每家诊所均附有地址和电话。",
     "citiesHeading": "城市",
     "facilitiesHeading": "诊所",
-    "facilityCount": "暂无诊所 | 1 家诊所 | {n} 家诊所",
-    "backToPrefecture": "返回{prefecture}",
+    "facilityCount": "暂无诊所 | 1家诊所 | {n}家诊所",
     "backToSearch": "返回搜索",
-    "professionalCount": "暂无人员 | 1 位 | {n} 位",
+    "professionalCount": "暂无人员 | 1位 | {n}位",
     "specialtiesHeading": "专科",
     "languagesHeading": "语言",
     "languageChip": "{language}服务",
@@ -1193,7 +1285,8 @@
     "faqCardQuestion": "可以用信用卡付款吗？",
     "faqCardAnswer": "可用信用卡：{card}家。有其他支付方式记录、未列出信用卡：{noCard}家。支付方式尚不清楚：{unknown}家。就诊前请向诊所确认。",
     "faqWeekendQuestion": "有周末营业的诊所吗？",
-    "faqWeekendAnswer": "周六或周日营业：{weekend}家。未列出周末营业时间：{weekday}家。营业时间尚不清楚：{unknown}家。"
+    "faqWeekendAnswer": "周六或周日营业：{weekend}家。未列出周末营业时间：{weekday}家。营业时间尚不清楚：{unknown}家。",
+    "languageSpecialtyShortTitle": "{prefecture}的{specialty}（{language}）"
   },
   "breadcrumbs": {
     "navLabel": "面包屑导航",
@@ -1204,6 +1297,8 @@
     "preview": "预览",
     "previewHint": "当前为预览。修改前请切换到编辑。",
     "editHint": "当前为编辑。只需查看时请切换回预览。",
+    "notFoundTitle": "无法加载此记录",
+    "notFoundMessage": "它可能不存在，或连接失败。请返回并从列表中打开。此处无法保存任何内容。",
     "modeLabel": "表单模式",
     "switchToEdit": "切换到编辑后才能修改",
     "requiredLegend": "除标注“可选”的字段外，其余均为必填。",
@@ -1276,7 +1371,6 @@
       "form": "请检查标出的字段",
       "submitFailed": "无法发送申请，请重试。",
       "slot": "请选择可预约时间",
-      "duration": "请选择诊所提供的就诊时长",
       "tooManyRequests": "来自此网络连接的请求过多。请等待几分钟后重试。",
       "openRequestLimit": "此电子邮箱在这家诊所已有等待回复的申请。请等待诊所回复，或通过邮件中的链接取消其中一个。",
       "confirmations": "发送请求前，请勾选两个复选框",
@@ -1286,7 +1380,6 @@
     },
     "slotLabel": "希望时间",
     "slotLoading": "正在加载可预约时间…",
-    "authRequired": "请登录以打开此预约表单…",
     "stepsNav": "预约步骤",
     "stepOf": "第 {current} 步，共 {total} 步",
     "next": "下一步",
@@ -1379,7 +1472,7 @@
       "certificate": "请拍摄显示您姓名和保险信息的那一页。",
       "myna": {
         "heading": "请从マイナポータル发送您的保险信息",
-        "step1": "打开マイナポータル的应用或网站，用个人编号卡登录。",
+        "step1": "打开マイナアプリ应用（原マイナポータル应用）或マイナポータル网站，用个人编号卡登录。",
         "step2": "打开您的健康保险信息（健康保険証）。",
         "step3": "对显示保险机构和保险信息的页面截图。",
         "step4": "在下方上传该截图。",
@@ -1759,8 +1852,8 @@
       "sunday": "星期日",
       "publicHoliday": "法定节假日"
     },
-    "today": "今天: {times}",
-    "todayHoliday": "今天（法定节假日）: {times}",
+    "today": "今天：{times}",
+    "todayHoliday": "今天（法定节假日）：{times}",
     "closedToday": "今天休诊",
     "closedTodayHoliday": "今天休诊（法定节假日）",
     "todayMarker": "今天"
@@ -1777,6 +1870,15 @@
     "disclaimer": "本指南为一般信息，不构成医疗或法律建议。规定可能变化，请查看下方链接的官方页面，并就您自身的情况咨询医生或药剂师。",
     "sourcesHeading": "官方信息",
     "relatedHeading": "查找诊所"
+  },
+  "legalPages": {
+    "japaneseGoverns": "本页面的其他语言版本仅供参考。如译文与日文版本不一致，以日文版本为准。"
+  },
+  "socialImage": {
+    "siteAlt": "{site}：在日本寻找会说您的语言的医生",
+    "aboutAlt": "{site}：在日本，用您的语言获得医疗服务",
+    "insuranceAlt": "{site}：在日本看医生怎么付费？阅读指南",
+    "submitAlt": "{site}：认识会说您的语言的医生吗？添加医生"
   },
   "modSearchBar": {
     "searching": "正在搜索…",

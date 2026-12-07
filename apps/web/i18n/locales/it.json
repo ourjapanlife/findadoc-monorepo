@@ -3,11 +3,11 @@
     "homeTitle": "Medici in Giappone, per lingua",
     "aboutTitle": "Chi siamo: cure nella tua lingua",
     "submitTitle": "Aggiungi un medico",
-    "termsTitle": "Termini di servizio",
+    "termsTitle": "Termini e condizioni",
     "privacyTitle": "Informativa sulla privacy",
     "npoTitle": "Informazioni NPO",
     "insuranceTitle": "Pagare le cure in Giappone",
-    "searchTitle": "Cerca cliniche",
+    "searchTitle": "Cerca medici e cliniche",
     "contactTitle": "Contatti"
   },
   "pageMetaDescription": {
@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan è un ente non profit registrato in Giappone. Qui pubblichiamo i documenti richiesti dalla legge.",
     "search": "Cerca medici e cliniche in tutto il Giappone in base alle lingue parlate. Filtra per specialità, città, assicurazione e pagamento."
   },
+  "socialImage": {
+    "siteAlt": "{site}: trova medici in Giappone che parlano la tua lingua",
+    "aboutAlt": "{site}: assistenza sanitaria in Giappone, nella tua lingua",
+    "insuranceAlt": "{site}: come pagare il medico in Giappone? Leggi la guida",
+    "submitAlt": "{site}: conosci un medico che parla la tua lingua? Aggiungi un medico"
+  },
   "contactPage": {
     "heading": "Contatti",
     "intro": "Find a Doc, Japan è un'organizzazione non profit registrata. Scriveteci quando vi serve una persona, non solo la ricerca.",
@@ -23,14 +29,14 @@
     "whatHeading": "Per che cosa possiamo aiutare",
     "whatBody": "Segnalate una clinica o un medico da inserire, una correzione a una pagina già pubblicata, o un problema nell'uso del sito. Rispondiamo anche a partner, giornalisti ed enti pubblici sull'organizzazione. Non diamo consigli medici, diagnosi né appuntamenti. Per le cure, trovate una clinica nell'elenco e contattatela direttamente.",
     "npoHeading": "L'organizzazione",
-    "npoBody": "Il nome registrato è NPO法人Find a Doc Japan, numero 9011005010215, certificata a Tokyo il 28 agosto 2023. I documenti depositati, bilancio compreso, sono nella pagina di trasparenza. La sede registrata è un ufficio virtuale: l'indirizzo non è pubblicato qui e si ottiene su richiesta.",
+    "npoBody": "Il nome registrato è NPO法人Find a Doc Japan, numero aziendale (法人番号) 9011005010215, certificata a Tokyo il 28 agosto 2023. I documenti depositati, bilancio compreso, sono nella pagina di trasparenza. La sede registrata è un ufficio virtuale: l'indirizzo non è pubblicato qui e si ottiene su richiesta.",
     "addressNote": "Lavoriamo da remoto in tutto il Giappone."
   },
   "npoPage": {
     "heading": "Informazioni legali dell’ente",
     "intro": "Find a Doc, Japan è un ente non profit registrato in Giappone. I documenti seguenti sono pubblicati qui come richiesto agli enti non profit registrati.",
     "entityLabel": "Denominazione registrata",
-    "numberLabel": "Numero di registrazione",
+    "numberLabel": "Numero aziendale (法人番号)",
     "documentsHeading": "Documenti depositati",
     "balanceSheet": "Bilancio",
     "balanceSheetNote": "Pubblicato ogni anno, come richiesto agli enti non profit registrati.",
@@ -75,8 +81,6 @@
   "common": {
     "menu": "Menu",
     "siteName": "Find a Doc, Japan",
-    "siteNameLine1": "Find a Doc",
-    "siteNameLine2": "Japan",
     "loading": "Caricamento",
     "close": "Chiudi",
     "cancel": "Annulla"
@@ -103,7 +107,21 @@
     "involveAdd": "Aggiungi un medico",
     "involveLinkedin": "Seguici",
     "involveContribute": "Contribuisci",
-    "sectionNavLabel": "In questa pagina"
+    "sectionNavLabel": "In questa pagina",
+    "roles": {
+      "boardMember": "Membro del consiglio",
+      "ceo": "Amministratore delegato",
+      "coFounder": "Cofondatore",
+      "cto": "Direttore tecnico",
+      "design": "Progettazione grafica",
+      "developer": "Sviluppatore",
+      "languageSupport": "Supporto linguistico",
+      "medicalSocialWelfareExpert": "Esperto di medicina e welfare sociale",
+      "moderationLead": "Responsabile della moderazione",
+      "publicHealthExpert": "Esperto di sanità pubblica",
+      "representativeDirector": "Direttore rappresentante",
+      "uiUxDesigner": "Designer UI/UX"
+    }
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Non è stato possibile completare l’operazione. Riprova.",
@@ -241,6 +259,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "Termini e condizioni",
+    "subheading": "Come puoi usare Find a Doc, Japan e cosa puoi aspettarti da noi.",
+    "privacyLink": "Informativa sulla privacy",
+    "sections": {
+      "acceptance": {
+        "heading": "1. Accettazione dei termini",
+        "p1": "Accedendo a Find a Doc, Japan o utilizzandolo, accetti di rispettare questi termini e condizioni e di esserne vincolato. Se non accetti anche solo una parte di questi termini, non devi usare il sito."
+      },
+      "use": {
+        "heading": "2. Uso del sito",
+        "p1": "Puoi usare Find a Doc, Japan per cercare strutture e professionisti sanitari e, se vuoi, per suggerire aggiunte o correzioni. A questo uso si applicano le condizioni seguenti.",
+        "eligibility": {
+          "heading": "a. Requisiti",
+          "p1": "Per usare Find a Doc, Japan devi avere almeno 18 anni."
+        },
+        "accounts": {
+          "heading": "b. Account utente",
+          "p1": "Per accedere ad alcune funzioni del sito potrebbe essere necessario creare un account utente. Sei responsabile della riservatezza dei dati del tuo account e di tutte le attività svolte con il tuo account."
+        },
+        "accuracy": {
+          "heading": "c. Accuratezza delle informazioni",
+          "p1": "Gli utenti sono responsabili dell’accuratezza delle informazioni fornite, anche quando aggiungono nuovi ospedali e medici al sito. Informazioni fuorvianti o false possono comportare la sospensione del tuo account."
+        }
+      },
+      "content": {
+        "heading": "3. Contenuti forniti dagli utenti",
+        "directoryInformation": {
+          "heading": "a. Informazioni su ospedali e medici",
+          "p1": "Gli utenti possono contribuire aggiungendo nuovi ospedali e medici al sito. Inviando queste informazioni, garantisci che sono accurate, aggiornate e conformi a tutte le leggi applicabili."
+        },
+        "license": {
+          "heading": "b. Diritti sui contenuti forniti dagli utenti",
+          "p1": "Inviando contenuti a Find a Doc, Japan, concedi al sito una licenza non esclusiva, gratuita e valida in tutto il mondo per usare, riprodurre, modificare, distribuire e mostrare tali contenuti."
+        }
+      },
+      "privacy": {
+        "heading": "4. Riservatezza",
+        "privacyPolicy": {
+          "heading": "a. Informativa sulla privacy",
+          "p1": "L’uso di Find a Doc, Japan è disciplinato anche dalla nostra {privacyLink}. Ti invitiamo a leggerla per capire come trattiamo le informazioni."
+        }
+      },
+      "liability": {
+        "heading": "5. Limitazione di responsabilità",
+        "disclaimer": {
+          "heading": "a. Esclusione di responsabilità",
+          "p1": "Find a Doc, Japan fornisce informazioni su ospedali e medici come servizio agli utenti. Non avalliamo né garantiamo l’accuratezza delle informazioni presenti sul sito. Invitiamo gli utenti a verificare le informazioni in modo indipendente."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. Nessun consiglio medico",
+          "p1": "Find a Doc, Japan non fornisce consigli medici. Agli utenti si raccomanda di rivolgersi a professionisti sanitari qualificati per consigli e assistenza medica."
+        }
+      },
+      "termination": {
+        "heading": "6. Cessazione",
+        "p1": "Find a Doc, Japan si riserva il diritto di chiudere o sospendere il tuo account e il tuo accesso al sito in qualsiasi momento, senza preavviso e per qualsiasi motivo, compresa la violazione di questi termini."
+      },
+      "changes": {
+        "heading": "7. Modifiche ai termini e condizioni",
+        "p1": "Find a Doc, Japan si riserva il diritto di aggiornare o modificare questi termini e condizioni in qualsiasi momento senza preavviso. Invitiamo gli utenti a rileggere regolarmente i termini."
+      },
+      "law": {
+        "heading": "8. Legge applicabile",
+        "p1": "Questi termini e condizioni sono regolati e interpretati secondo le leggi del Giappone.",
+        "p2": "Per domande o dubbi su questi termini e condizioni, scrivici: {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "Nome",
     "firstNameValidation": "Inserisci un nome",
@@ -303,15 +390,13 @@
   },
   "searchResultsList": {
     "loadMore": "Carica altro",
-    "remaining": "rimanenti",
     "noResults": "Nessun risultato trovato",
     "noResultsSubtext": "Prova con una combinazione di filtri diversa",
     "loadMoreCount": "Mostra altri ({n} rimanenti)"
   },
   "searchResultsDetails": {
-    "speaks": "Questo medico parla",
+    "speaks": "Lingue parlate",
     "lastUpdate": "Ultimo aggiornamento",
-    "healthcareProfessionals": "Professionisti sanitari",
     "callNow": "Chiama",
     "sourceCredit": "Fonte: {list} e {openData} (Ministero della Salute, del Lavoro e del Welfare), dati modificati da Find a Doc.",
     "sourceInstitutionList": "Elenco delle strutture mediche che accolgono pazienti stranieri",
@@ -348,10 +433,7 @@
     "create": "Crea",
     "exit": "Esci",
     "unsavedChangesMessage": "Uscirai senza salvare. I dati non salvati andranno persi.",
-    "hasEmptyFieldsFacility": "Compila i campi obbligatori della struttura.",
     "facilityCreatedSuccessfully": "Struttura creata",
-    "hasEmptyFieldsHealthcareProfessional": "Compila i campi obbligatori del professionista sanitario.",
-    "healthcareProfessionalEnglishNameRequired": "Il professionista sanitario deve avere un nome in inglese",
     "healthcareProfessionalCreatedSuccessfully": "Professionista sanitario creato"
   },
   "modDashboardLeftNav": {
@@ -511,7 +593,12 @@
     "openOtherReport": "Segnalazione del {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Non ci sono richieste in attesa"
+    "emptyNew": "Nessun nuovo invio. La coda è vuota.",
+    "emptyForReview": "Nessun invio in attesa di verifica.",
+    "emptyApproved": "Ancora nessun invio approvato.",
+    "emptyRejected": "Nessun invio rifiutato.",
+    "emptyUserFeedback": "Nessun feedback utente aperto.",
+    "emptyQueues": "Nessun invio nelle code scelte."
   },
   "modHealthcareProfessionalSection": {
     "errorMessageHealthcareProfessionalId": "ID professionista sanitario non trovato",
@@ -523,7 +610,6 @@
     "placeholderTextHealthcareProfessionalFirstName": "es. John",
     "placeholderTextHealthcareProfessionalLastName": "es. Doe",
     "placeholderTextHealthcareProfessionalMiddleName": "es. Bronson",
-    "selectDegrees": "Titoli di studio",
     "genderLabel": "Genere",
     "genderHint": "Impostalo solo dal sito della clinica, dopo una telefonata o dalla ricerca delle licenze del MHLW (医師等資格確認検索). Non indovinare mai da un nome o da una foto.",
     "genderUnknown": "Sconosciuto (non ancora verificato)",
@@ -538,7 +624,6 @@
     "noFacilitiesWereFound": "Nessuna struttura è stata trovata",
     "noFacilitiesLinked": "Nessuna struttura associata. Cerca qui sopra per aggiungerne una.",
     "placeholderTextSpecialties": "Cerca per specialità",
-    "placeholderTextDegrees": "Cerca per titolo",
     "placeholderTextLocales": "Cerca per lingua",
     "noSpecialtiesWereFound": "Nessuna specialità trovata",
     "noDegreesWereFound": "Nessun titolo trovato",
@@ -582,8 +667,6 @@
     "inputErrorMessageFacilityAddressLine1Ja": "Indirizzo giapponese non valido",
     "inputErrorMessageFacilityAddressLine1En": "Indirizzo inglese non valido",
     "inputErrorMessagePrefectureMismatch": "La prefettura in giapponese e in inglese non coincide",
-    "inputErrorMessageFacilityCityEn": "Nome città in inglese non valido",
-    "inputErrorMessageFacilityCityJa": "Nome città in giapponese non valido",
     "inputErrorMessageFacilityGoogleMapsUrl": "URL Google Maps non valido",
     "inputErrorMessageFacilityMapLatitude": "Latitudine non valida",
     "inputErrorMessageFacilityMapLongitude": "Longitudine non valida",
@@ -611,17 +694,15 @@
     "placeholderTextFacilityAddressLine2En": "Appartamento, edificio, stanza...",
     "placeholderTextFacilityAddressLine1Ja": "Indirizzo stradale",
     "placeholderTextFacilityAddressLine2Ja": "Appartamento della strada",
-    "placeholderTextFacilityCityEn": "es. Shibuya",
     "placeholderSelectCity": "Seleziona una città",
     "cityListUnavailable": "Elenco delle città non disponibile",
     "citySuggestionLabel": "Trova una città",
     "citySuggestionPlaceholder": "Cerca città in Giappone",
-    "citySuggestionUnmapped": "Questo suggerimento non è una delle nostre città. La località resta non verificata finché non ne scegli una dall’elenco.",
+    "citySuggestionUnmapped": "Questo suggerimento non è una delle nostre città, quindi la città non è stata cambiata. Scegli una città dall’elenco.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "I suggerimenti di città non sono disponibili",
     "citySuggestionSaveFailed": "La città è stata selezionata, ma il place id non è stato salvato",
-    "placeholderTextFacilityCityJa": "es. 渋谷区",
-    "placeholderTextFacilityEmail": "es. {'@'}mail.com",
+    "placeholderTextFacilityEmail": "es. example{'@'}mail.com",
     "placeholderTextFacilityGoogleMapsUrl": "es. https://www.google.co.jp/maps/",
     "placeholderTextHealthcareProfessionalSearchbar": "Cerca per nome o ID per aggiungere un medico",
     "placeholderTextFacilityMapLatitude": "es. 5.76137",
@@ -708,8 +789,8 @@
     "placeholderTextHealthcareProfessionalSearchbar": "Cerca per nome o ID per aggiungere un medico",
     "rejectSubmissionConfirmationMessage": "Rifiutare questo invio?",
     "rejectSubmissionConfirmationButton": "Sì, rifiuta",
-    "searchExistingFacilities": "Search for existing facility",
-    "searchExistingHealthcareProfessionals": "Search for existing healthcare professionals",
+    "searchExistingFacilities": "Cerca una struttura esistente",
+    "searchExistingHealthcareProfessionals": "Cerca un professionista sanitario esistente",
     "labelModNoteInput": "Note di moderazione",
     "placeholderTextNoteInput": "es. in attesa di una richiamata dalla clinica",
     "successMessageUpdated": "Invio aggiornato",
@@ -717,6 +798,11 @@
     "useExistingFacility": "Usa questa clinica",
     "linkedRecordsFailed": "Impossibile caricare la struttura o il professionista collegato. Approvando ora verrebbe aggiunto come nuovo. Riprova.",
     "retryLinkedRecords": "Riprova",
+    "confirmLinkButton": "Collega",
+    "confirmLinkFacilityTitle": "Collegare questa clinica?",
+    "confirmLinkFacilityMessage": "Hai inserito i dati di una nuova clinica. Finché una clinica è collegata, quei dati non vengono usati e il nome della nuova clinica non viene salvato. Se rimuovi il collegamento prima di salvare, restano nel modulo.",
+    "confirmLinkProfessionalTitle": "Collegare questo medico?",
+    "confirmLinkProfessionalMessage": "Hai inserito i dati di un nuovo medico. Finché un medico è collegato, quei dati non vengono usati. Restano nel modulo se rimuovi il collegamento.",
     "linkedFacilityReplacesNew": "Il medico verrà aggiunto a questa struttura. Non viene creata una nuova struttura e i dati della nuova struttura non vengono salvati.",
     "linkedProfessionalsReplaceNew": "I medici scelti verranno aggiunti alla struttura. Non viene creato un nuovo medico e i dati del nuovo medico non vengono usati.",
     "approvedReadOnly": "Questa segnalazione è stata approvata e non si può più modificare.",
@@ -876,7 +962,19 @@
     "sortBy": "Ordina per {column}",
     "dragColumn": "Trascina per spostare {column}",
     "page": "Pagina {page}",
-    "working": "Aggiornamento delle righe selezionate"
+    "working": "Aggiornamento delle righe selezionate",
+    "city": "Città",
+    "unverifiedCity": "Città non verificata",
+    "specialty": "Specialità",
+    "licenseReview": "Verifica abilitazione",
+    "licenseNeedsReview": "Da verificare",
+    "licenseConfirmed": "Confermato",
+    "retry": "Riprova",
+    "clearSearch": "Cancella ricerca",
+    "noResults": "Nessun risultato per '{q}'",
+    "loading": "Caricamento dell'elenco",
+    "emptyFacilities": "Nessuna struttura da mostrare.",
+    "emptyProfessionals": "Nessun professionista sanitario da mostrare."
   },
   "errorPage": {
     "title": "404 - Diagnosi: Pagina non trovata",
@@ -957,6 +1055,7 @@
     "browseAreaHeading": "Sfoglia per zona",
     "browseAreaLead": "Dove si concentrano oggi le nostre schede.",
     "browseAreaAll": "Vedi tutte le zone",
+    "allPrefecturesHeading": "Tutte le prefetture",
     "howHeading": "Come funziona",
     "howStep1Title": "Dicci di cosa hai bisogno",
     "howStep1Body": "Scegli un tipo di cura, una lingua o una zona. Ne basta uno per iniziare.",
@@ -1047,7 +1146,6 @@
     "metaDescription": "{name} a {city}, {prefecture}. Indirizzo, telefono e lingue parlate dal personale.",
     "onlineBreadcrumb": "Online",
     "onlineMetaDescription": "{name}. Struttura online senza indirizzo. Telefono e lingue parlate dal personale.",
-    "locationNav": "Luogo",
     "relatedSpecialtiesHeading": "Sfoglia per specialità",
     "relatedLanguagesHeading": "Sfoglia per lingua",
     "book": "Prenota"
@@ -1121,6 +1219,7 @@
   "doctorPage": {
     "backToSearch": "Torna alla ricerca",
     "metaDescription": "{name} — {specialties}. Lingue parlate: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} presso {clinic}, {city}. Lingue parlate: {languages}.",
     "specialtiesFallback": "professionista sanitario",
     "languagesFallback": "lingue indicate nel profilo",
     "specialties": "Specialità",
@@ -1144,7 +1243,6 @@
     "citiesHeading": "Città",
     "facilitiesHeading": "Cliniche",
     "facilityCount": "Nessuna clinica | 1 clinica | {n} cliniche",
-    "backToPrefecture": "Torna a {prefecture}",
     "backToSearch": "Torna alla ricerca",
     "professionalCount": "Nessun professionista | 1 professionista | {n} professionisti",
     "specialtiesHeading": "Specialità",
@@ -1177,6 +1275,7 @@
     "introWeekend": "Nessuna clinica indica orari nel fine settimana. | 1 clinica è aperta il sabato o la domenica. | {n} cliniche sono aperte il sabato o la domenica.",
     "introClosing": "Ogni clinica qui sotto mostra la zona, gli orari di oggi e le lingue parlate. Apri la pagina della clinica per indirizzo e telefono. Orari e assicurazione possono cambiare: verifica con la clinica prima di andare.",
     "languageSpecialtyHeading": "{specialty} a {prefecture} con medici che parlano {language}",
+    "languageSpecialtyShortTitle": "{specialty} a {prefecture} ({language})",
     "languageSpecialtyMeta": "Trova cliniche di {specialty} a {prefecture}, in Giappone, dove un medico parla {language}. Indirizzo, telefono, orari e le lingue di ogni medico.",
     "introLanguageSpecialty": "Find a Doc elenca {professionals} di {specialty} che parlano {language}, in {clinics} a {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Altre specialità con medici che parlano {language}",
@@ -1204,6 +1303,8 @@
     "preview": "Anteprima",
     "previewHint": "Anteprima. Passa alla modifica prima di cambiare qualcosa.",
     "editHint": "Modifica in corso. Torna all’anteprima se devi solo leggere.",
+    "notFoundTitle": "Impossibile caricare questo record",
+    "notFoundMessage": "Potrebbe non esistere, oppure la connessione non è riuscita. Torna indietro e aprilo dall’elenco. Qui non si può salvare nulla.",
     "modeLabel": "Modalità del modulo",
     "switchToEdit": "Passa a Modifica per cambiare",
     "requiredLegend": "Tutti i campi sono obbligatori, salvo quelli indicati come facoltativi.",
@@ -1276,7 +1377,6 @@
       "form": "Controlla i campi evidenziati",
       "submitFailed": "Impossibile inviare. Riprova.",
       "slot": "Scegli un orario disponibile",
-      "duration": "Scegli una durata offerta dalla clinica",
       "tooManyRequests": "Troppe richieste da questa connessione. Attendi qualche minuto e riprova.",
       "openRequestLimit": "Questo indirizzo email ha già richieste in attesa presso questa clinica. Attendi la risposta della clinica, oppure annullane una dal link nella tua email.",
       "confirmations": "Spunta entrambe le caselle prima di inviare la richiesta",
@@ -1286,7 +1386,6 @@
     },
     "slotLabel": "Orario preferito",
     "slotLoading": "Caricamento orari…",
-    "authRequired": "Accedi per aprire questo modulo di prenotazione…",
     "stepsNav": "Passaggi della richiesta",
     "stepOf": "Passo {current} di {total}",
     "next": "Avanti",
@@ -1379,7 +1478,7 @@
       "certificate": "Fotografa la pagina con il tuo nome e i dati assicurativi.",
       "myna": {
         "heading": "Invia i dati della tua assicurazione da マイナポータル",
-        "step1": "Apri l'app o il sito マイナポータル e accedi con la carta My Number.",
+        "step1": "Apri l'app マイナアプリ (prima app マイナポータル) o il sito マイナポータル e accedi con la carta My Number.",
         "step2": "Apri i dati della tua assicurazione sanitaria (健康保険証).",
         "step3": "Fai uno screenshot della pagina con l'ente assicurativo e i dati assicurativi.",
         "step4": "Carica lo screenshot qui sotto.",
@@ -1777,6 +1876,9 @@
     "disclaimer": "Questa guida è un'informazione generale, non un parere medico o legale. Le regole cambiano: controlla le pagine ufficiali qui sotto e chiedi a un medico o a un farmacista per la tua situazione.",
     "sourcesHeading": "Fonti ufficiali",
     "relatedHeading": "Trova una clinica"
+  },
+  "legalPages": {
+    "japaneseGoverns": "Questa pagina è offerta anche in altre lingue per comodità. Se una traduzione differisce dalla versione giapponese, prevale la versione giapponese."
   },
   "modSearchBar": {
     "searching": "Ricerca in corso…",

@@ -1,6 +1,7 @@
 import * as gqlTypes from '@findadoc/graphql'
 import { validateGoogleMapsUrlInput } from '@findadoc/utils'
 import { ErrorCode, Result } from '../result.js'
+import { LIST_QUERY_MAX } from '../search/listQuery.js'
 import { licenseColumnsForDegrees } from '../licenses/professionalLicense.js'
 import { hasScriptTags, isInvalidName } from '../../utils/stringUtils.js'
 import { UUID_REGEX, validateContactInput, validateGooglePlaceId, validatePaymentOptions } from './validateFacility.js'
@@ -301,8 +302,23 @@ export function validateSubmissionSearchFilters(filters: gqlTypes.SubmissionSear
     validateSearchOffset(filters, validateSearchResults)
     validateSubmissionStatusFilters(filters, validateSearchResults)
     validateSubmissionFacilityId(filters, validateSearchResults)
+    validateSubmissionQuery(filters, validateSearchResults)
 
     return validateSearchResults
+}
+
+function validateSubmissionQuery(
+    filters: gqlTypes.SubmissionSearchFilters,
+    validateSearchResults: Result<unknown>
+): void {
+    if (typeof filters.query === 'string' && filters.query.length > LIST_QUERY_MAX) {
+        validateSearchResults.hasErrors = true
+        validateSearchResults.errors?.push({
+            field: 'query',
+            errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG,
+            httpStatus: 400
+        })
+    }
 }
 
 const STATUS_FILTER_FLAGS = ['isPending', 'isOpen', 'isUnderReview', 'isApproved', 'isRejected'] as const

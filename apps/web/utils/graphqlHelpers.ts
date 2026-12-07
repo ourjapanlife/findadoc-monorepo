@@ -13,6 +13,15 @@ import {
 } from './graphqlSelection'
 
 /**
+ * One page and the total. A fetcher throws when the server refused or never answered, so a
+ * list shows an error with Retry and a picker says the search failed, never "no match".
+ */
+export interface ListWithCount<T> {
+    filteredSearchResults: T[]
+    totalCount: number
+}
+
+/**
  * Fetches a paginated list of healthcare professionals along with their total count.
  * It uses the generic `graphQLClientRequestWithRetry` function, providing a specific
  * type for the response that includes both the list and the total count.
@@ -23,7 +32,7 @@ import {
  */
 export async function fetchHealthcareProfessionalsWithCount(
     filters: HealthcareProfessionalSearchFilters
-): Promise<{ filteredSearchResults: HealthcareProfessional[], totalCount: number }> {
+): Promise<ListWithCount<HealthcareProfessional>> {
     try {
         // We define the expected type of the GraphQL response here:
         // an object containing the list of professionals and the total count.
@@ -61,7 +70,7 @@ export async function fetchHealthcareProfessionalsWithCount(
  */
 export async function fetchFacilitiesWithCount(
     filters: FacilitySearchFilters
-): Promise<{ filteredSearchResults: Facility[], totalCount: number }> {
+): Promise<ListWithCount<Facility>> {
     try {
         // Object containthe list of facility and the total count.
         const response = await graphQLClientRequestWithRetry<
@@ -128,7 +137,7 @@ export async function fetchHealthcareProfessionalById(id: string): Promise<Healt
  */
 export async function fetchSubmissionsWithCount(
     filters: SubmissionSearchFilters
-): Promise<{ filteredSearchResults: Submission[], totalCount: number }> {
+): Promise<ListWithCount<Submission>> {
     try {
         const response = await graphQLClientRequestWithRetry<
             { submissions: Submission[], submissionsTotalCount: number }
@@ -141,6 +150,10 @@ export async function fetchSubmissionsWithCount(
             },
             { retryAmount: 1, abortAfterMs: 15000 }
         )
+
+        if (response.hasErrors) {
+            throw new Error('The submissions request failed.')
+        }
 
         const filteredSearchResults = response.data?.submissions ?? []
         const totalCount = response.data?.submissionsTotalCount ?? 0

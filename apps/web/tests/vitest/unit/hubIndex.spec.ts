@@ -4,6 +4,7 @@ import {
     buildHubIndex,
     hubPathsFromFacilities,
     hubSitemapUrls,
+    isIndexableCityHubPath,
     listedHubCities,
     prefectureHubPaths,
     type HubLocationSource
@@ -30,6 +31,27 @@ function facility(
         updatedDate
     }
 }
+
+describe('isIndexableCityHubPath', () => {
+    const { byPrefecture } = buildHubIndex([
+        facility('f1', 'Tokyo', 'Shibuya'),
+        facility('f2', 'Tokyo', 'Shibuya'),
+        facility('f3', 'Ibaraki', 'Kasama')
+    ])
+
+    it('links a city hub that lists enough clinics to be indexed', () => {
+        expect(isIndexableCityHubPath(byPrefecture, '/tokyo/shibuya')).to.equal(true)
+    })
+
+    it('skips a one-clinic city hub, which is noindex', () => {
+        expect(isIndexableCityHubPath(byPrefecture, '/ibaraki/kasama')).to.equal(false)
+    })
+
+    it('skips a city the index does not have', () => {
+        expect(isIndexableCityHubPath(byPrefecture, '/tokyo/minato')).to.equal(false)
+        expect(isIndexableCityHubPath(byPrefecture, '/aomori/hirosaki')).to.equal(false)
+    })
+})
 
 describe('buildHubIndex', () => {
     it('groups facilities by the same slugs clinic URLs use', () => {

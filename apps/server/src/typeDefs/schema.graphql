@@ -620,6 +620,11 @@ input UpdateSubmissionInput {
 
 """Search filters for querying submissions. All filters are combined with AND logic."""
 input SubmissionSearchFilters {
+  """
+  One text query matched against the id, the professional's name, or the clinic's English or Japanese name.
+  Applied before pagination. Blank leaves the list unfiltered.
+  """
+  query: String
   """Filter by Google Maps URL."""
   googleMapsUrl: String
   """Filter by healthcare professional name."""

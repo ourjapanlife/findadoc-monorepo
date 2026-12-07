@@ -118,3 +118,6 @@ jobs:
         run: bash .github/scripts/check-site-urls.sh https://www.findadoc.jp
         env:
           SLASHED: '0'
+          NOT_FOUND_PAGE: '1'
+          APEX_URL: https://findadoc.jp
+          HEADERS: '1'

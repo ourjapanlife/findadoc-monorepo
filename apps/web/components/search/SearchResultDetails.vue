@@ -255,15 +255,18 @@
                 class="m-0 flex list-none flex-col gap-3 p-0"
             >
                 <li
-                    v-for="(professional, index) in visibleProfessionals"
+                    v-for="(professional, index) in professionals"
                     :key="professional.id"
                     :ref="element => setProfessionalItem(element, index)"
                     data-testid="search-details-professional"
                     :data-matches="isFiltering ? String(professional.matches) : undefined"
-                    class="card flex flex-col gap-3 p-4 transition-opacity"
-                    :class="isFiltering && !professional.matches
-                        ? 'opacity-70 focus-within:opacity-100 hover:opacity-100'
-                        : ''"
+                    class="card flex-col gap-3 p-4 transition-opacity"
+                    :class="[
+                        index < visibleProfessionalCount ? 'flex' : 'hidden',
+                        isFiltering && !professional.matches
+                            ? 'opacity-70 focus-within:opacity-100 hover:opacity-100'
+                            : '',
+                    ]"
                     tabindex="-1"
                 >
                     <div class="flex flex-col">
@@ -329,7 +332,7 @@
             </ul>
             <!--
                 A clinic can list dozens of doctors. Show a page at a time so the correction prompt
-                below the list stays in reach.
+                below the list stays in reach. Every doctor stays in the HTML, so crawlers find each link.
             -->
             <div
                 v-if="hiddenProfessionalCount"
@@ -428,6 +431,7 @@ import { noteSearchDetailsContact, type EventProps } from '~/utils/analyticsEven
 import { professionalPath } from '~/utils/doctorPath'
 import { formatPaymentOptions } from '~/utils/paymentOptions'
 import { spokenLanguageNames } from '~/utils/languageName'
+import { joinListForLocale, listSeparator } from '~/utils/listJoin'
 import { openingDayOn, openingHoursRows, visitorNote, type OpeningHoursRow } from '~/utils/openingHours'
 import { useJapanToday } from '~/composables/useJapanToday'
 import { facilityEmail,
@@ -524,8 +528,10 @@ const email = computed(() => facilityEmail(props.facility))
 const payment = computed(() => formatPaymentOptions(props.facility.paymentOptions, t))
 
 // Languages the clinic itself supports, with or without a named doctor (#19, #21). Empty shows nothing.
-const facilityLanguages = computed(() => spokenLanguageNames(props.facility.supportedLanguages ?? [], locale.value)
-    .join(', '))
+const facilityLanguages = computed(() => joinListForLocale(
+    spokenLanguageNames(props.facility.supportedLanguages ?? [], locale.value),
+    locale.value
+))
 
 // Unknown hours are an empty list and show nothing. The note follows the reader's language (#294).
 const hoursRows = computed(() => openingHoursRows(props.facility.openingHours, t))
@@ -600,11 +606,11 @@ const professionals = computed(() => orderedProfessionals.value.map(({ professio
     degrees: (professional.degrees ?? []).join(', '),
     specialties: (professional.specialties ?? [])
         .map(code => specialtiesStore.specialtyDisplayOptions.find(option => option.code === code)?.displayText)
-        .filter(Boolean)
-        .join(', '),
+        .filter((name): name is string => !!name)
+        .join(listSeparator(locale.value)),
     languages: spokenLanguageNames(professional.spokenLanguages ?? [], locale.value),
     additionalInfo: professional.additionalInfoForPatients ?? '',
-    updated: professional.updatedDate ? formatToReadableDate(professional.updatedDate) : ''
+    updated: professional.updatedDate ? formatToReadableDate(professional.updatedDate, locale.value) : ''
 })))
 
 // In script rather than the template: i18n/cleanUnusedLocaleKeys.js only sees template t() calls with no second argument.
@@ -618,7 +624,6 @@ const professionalsCountText = computed(() => t('search.professionalsAtFacility'
 const PROFESSIONALS_PAGE_SIZE = 5
 
 const visibleProfessionalCount = ref(PROFESSIONALS_PAGE_SIZE)
-const visibleProfessionals = computed(() => professionals.value.slice(0, visibleProfessionalCount.value))
 const hiddenProfessionalCount = computed(() => Math.max(professionals.value.length - visibleProfessionalCount.value, 0))
 const showMoreText = computed(() => t('search.showMoreProfessionals', {
     n: Math.min(hiddenProfessionalCount.value, PROFESSIONALS_PAGE_SIZE)

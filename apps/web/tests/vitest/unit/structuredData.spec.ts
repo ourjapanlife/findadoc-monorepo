@@ -18,6 +18,7 @@ import {
     medicalSpecialtyValues,
     openingHoursSpecification,
     organizationJsonLd,
+    websiteJsonLd,
     physicianJsonLd,
     serializeJsonLd
 } from '@/utils/structuredData'
@@ -61,6 +62,13 @@ describe('medicalSpecialtyValues', () => {
         expect(japanese).to.deep.equal(english)
     })
 
+    it('leaves out a specialty with no schema.org member instead of writing its label', () => {
+        expect(medicalSpecialtyValues([
+            { code: Specialty.InternalMedicine, label: '内科' },
+            { code: Specialty.Cardiology, label: '循環器内科' }
+        ])).to.deep.equal(['https://schema.org/Cardiovascular'])
+    })
+
     it('uses a schema.org MedicalSpecialty when one corresponds', () => {
         expect(medicalSpecialtyValues([
             { code: Specialty.Dentistry, label: 'Dentist' }
@@ -76,10 +84,10 @@ describe('medicalSpecialtyValues', () => {
         ])
     })
 
-    it('falls back to the label shown on the page', () => {
+    it('writes no free text for a specialty schema.org does not list', () => {
         expect(medicalSpecialtyValues([
             { code: Specialty.AllergyAndImmunology, label: 'Allergist' }
-        ])).to.deep.equal(['Allergist'])
+        ])).to.deep.equal([])
     })
 
     it('skips a specialty the page does not render', () => {
@@ -141,7 +149,7 @@ describe('medicalClinicJsonLd', () => {
                 latitude: 35.66,
                 longitude: 139.7
             },
-            availableLanguage: ['en-US', 'ja-JP']
+            knowsLanguage: ['en-US', 'ja-JP']
         })
     })
 
@@ -177,6 +185,7 @@ describe('medicalClinicJsonLd', () => {
         expect(node).to.not.have.property('sameAs')
         expect(node).to.not.have.property('geo')
         expect(node).to.not.have.property('address')
+        expect(node).to.not.have.property('knowsLanguage')
         expect(node).to.not.have.property('availableLanguage')
         expect(node).to.not.have.property('alternateName')
         expect(node.url).to.equal(`${SITE_ORIGIN}/clinic/tokyo/shibuya/example--abc`)
@@ -227,7 +236,7 @@ describe('medicalClinicJsonLd hours and specialties', () => {
             ]
         })
 
-        expect(node.medicalSpecialty).to.deep.equal(['https://schema.org/Dentistry', 'Kampo medicine'])
+        expect(node.medicalSpecialty).to.deep.equal(['https://schema.org/Dentistry'])
         expect(node.openingHoursSpecification).to.deep.equal([{
             '@type': 'OpeningHoursSpecification',
             dayOfWeek: 'https://schema.org/Saturday',
@@ -268,13 +277,12 @@ describe('physicianJsonLd', () => {
             }]
         })
 
-        expect(node['@type']).to.deep.equal(['Physician', 'Person'])
+        expect(node['@type']).to.deep.equal(['IndividualPhysician', 'Person'])
         expect(node.name).to.equal('Ada Lovelace')
         expect(node.url).to.equal(`${SITE_ORIGIN}/doctor/ada-lovelace--hp1`)
-        expect(node.medicalSpecialty).to.deep.equal([
-            'https://schema.org/Psychiatric',
-            'Internal Medicine'
-        ])
+        // Internal Medicine has no schema.org MedicalSpecialty member, so it is left out, not written as text.
+        expect(node.medicalSpecialty).to.deep.equal(['https://schema.org/Psychiatric'])
+        expect(node.practicesAt).to.deep.equal(node.worksFor)
         expect(node.knowsLanguage).to.deep.equal(['en-US'])
         expect(node.worksFor).to.deep.equal([{
             '@type': 'MedicalClinic',
@@ -397,7 +405,7 @@ describe('organizationJsonLd', () => {
         expect(node.foundingDate).to.equal('2023-08-28')
         expect(node.identifier).to.deep.equal({
             '@type': 'PropertyValue',
-            name: 'NPO registration number',
+            name: 'Corporate number (法人番号)',
             value: NPO_REGISTRATION_NUMBER
         })
         expect(node.sameAs).to.deep.equal([
@@ -430,5 +438,19 @@ describe('serializeJsonLd', () => {
 
         expect(serialized).to.not.include('<')
         expect(JSON.parse(serialized)).to.deep.equal({ name: '</script><script>alert(1)' })
+    })
+})
+
+describe('websiteJsonLd', () => {
+    it('names the site in the page language and links the organization as publisher', () => {
+        expect(websiteJsonLd('ja-JP')).to.deep.equal({
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            '@id': `${SITE_ORIGIN}/#website`,
+            name: 'Find a Doc, Japan',
+            url: `${SITE_ORIGIN}/`,
+            inLanguage: 'ja-JP',
+            publisher: { '@id': `${SITE_ORIGIN}/#organization` }
+        })
     })
 })

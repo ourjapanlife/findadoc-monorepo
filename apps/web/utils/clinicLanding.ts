@@ -81,6 +81,35 @@ export const CLINIC_HOST_BOOTSTRAP = `(function () {
   } catch (e) {}
 })()`
 
+/** JSON-LD a clinic host page keeps: the clinic's own and the organisation's. */
+export const CLINIC_HOST_JSON_LD_KEYS: readonly string[] = ['ld-clinic-landing', 'ld-organization']
+
+/**
+ * Removes the head tags a clinic host inherited from the prerendered Find a Doc page it was served:
+ * hreflang links to another host, and JSON-LD such as the hub's breadcrumb and clinic list. The
+ * clinic page writes its own tags, and these would contradict them.
+ */
+export function removeInheritedHeadTags(doc: Document, clinicHost: string): void {
+    const hostOf = (href: string) => {
+        try {
+            return new URL(href, doc.baseURI).host
+        } catch {
+            return ''
+        }
+    }
+    for (const link of doc.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]')) {
+        if (hostOf(link.href) !== clinicHost) {
+            link.remove()
+        }
+    }
+    // Prerendered tags carry their head key as data-hid.
+    for (const script of doc.querySelectorAll<HTMLScriptElement>('script[type="application/ld+json"][data-hid]')) {
+        if (!CLINIC_HOST_JSON_LD_KEYS.includes(script.dataset.hid ?? '')) {
+            script.remove()
+        }
+    }
+}
+
 /** Show the clinic host page after Vue has replaced the prerendered homepage. */
 export function markClinicHostReady(): void {
     if (!document.documentElement.hasAttribute('data-clinic-host')) {

@@ -3,11 +3,11 @@
     "homeTitle": "Bác sĩ tại Nhật Bản theo ngôn ngữ",
     "aboutTitle": "Giới thiệu: y tế bằng ngôn ngữ của bạn",
     "submitTitle": "Thêm bác sĩ",
-    "termsTitle": "Điều khoản dịch vụ",
+    "termsTitle": "Điều khoản và điều kiện",
     "privacyTitle": "Chính sách bảo mật",
     "npoTitle": "Công bố NPO",
     "insuranceTitle": "Chi trả viện phí tại Nhật Bản",
-    "searchTitle": "Tìm phòng khám",
+    "searchTitle": "Tìm bác sĩ và phòng khám",
     "contactTitle": "Liên hệ"
   },
   "pageMetaDescription": {
@@ -16,6 +16,12 @@
     "npo": "Find a Doc, Japan là tổ chức phi lợi nhuận đã đăng ký tại Nhật Bản. Các tài liệu công khai theo luật được đăng tại đây.",
     "search": "Tìm bác sĩ và phòng khám trên khắp Nhật Bản theo ngôn ngữ họ nói. Lọc theo chuyên khoa, thành phố, bảo hiểm và cách thanh toán."
   },
+  "socialImage": {
+    "siteAlt": "{site}: tìm bác sĩ ở Nhật Bản nói ngôn ngữ của bạn",
+    "aboutAlt": "{site}: chăm sóc sức khỏe tại Nhật Bản bằng ngôn ngữ của bạn",
+    "insuranceAlt": "{site}: trả tiền khám bệnh ở Nhật Bản thế nào? Đọc hướng dẫn",
+    "submitAlt": "{site}: bạn biết bác sĩ nói ngôn ngữ của bạn? Thêm bác sĩ"
+  },
   "contactPage": {
     "heading": "Liên hệ",
     "intro": "Find a Doc, Japan là tổ chức phi lợi nhuận đã đăng ký. Hãy viết cho chúng tôi khi bạn cần một người, không chỉ ô tìm kiếm.",
@@ -23,14 +29,14 @@
     "whatHeading": "Việc chúng tôi có thể giúp",
     "whatBody": "Hãy cho chúng tôi biết phòng khám hoặc bác sĩ cần được liệt kê, chỗ cần sửa trên trang đã đăng, hoặc sự cố khi dùng trang web. Chúng tôi cũng trả lời câu hỏi của đối tác, nhà báo và cơ quan công về chính tổ chức. Chúng tôi không đưa ra lời khuyên y khoa, chẩn đoán hay đặt lịch hộ. Để được khám, hãy tìm phòng khám trong danh bạ và liên hệ trực tiếp phòng khám đó.",
     "npoHeading": "Tổ chức",
-    "npoBody": "Tên đăng ký là NPO法人Find a Doc Japan, số đăng ký 9011005010215, được Tokyo chứng nhận ngày 28 tháng 8 năm 2023. Hồ sơ đã nộp, kể cả bảng cân đối kế toán, được công bố trên trang công bố NPO. Văn phòng đăng ký là văn phòng ảo, nên địa chỉ đường phố không in ở đây mà cung cấp khi được yêu cầu.",
+    "npoBody": "Tên đăng ký là NPO法人Find a Doc Japan, mã số pháp nhân (法人番号) 9011005010215, được Tokyo chứng nhận ngày 28 tháng 8 năm 2023. Hồ sơ đã nộp, kể cả bảng cân đối kế toán, được công bố trên trang công bố NPO. Văn phòng đăng ký là văn phòng ảo, nên địa chỉ đường phố không in ở đây mà cung cấp khi được yêu cầu.",
     "addressNote": "Chúng tôi làm việc từ xa trên khắp Nhật Bản."
   },
   "npoPage": {
     "heading": "Công bố thông tin tổ chức phi lợi nhuận",
     "intro": "Find a Doc, Japan là tổ chức phi lợi nhuận đã đăng ký tại Nhật Bản. Các tài liệu dưới đây được công bố tại đây theo quy định đối với tổ chức phi lợi nhuận đã đăng ký.",
     "entityLabel": "Tên đăng ký",
-    "numberLabel": "Số đăng ký tổ chức",
+    "numberLabel": "Mã số pháp nhân (法人番号)",
     "documentsHeading": "Tài liệu đã nộp",
     "balanceSheet": "Bảng cân đối kế toán",
     "balanceSheetNote": "Được công bố hằng năm theo quy định đối với tổ chức phi lợi nhuận đã đăng ký.",
@@ -75,8 +81,6 @@
   "common": {
     "menu": "Menu",
     "siteName": "Find a Doc, Japan",
-    "siteNameLine1": "Find a Doc",
-    "siteNameLine2": "Japan",
     "loading": "Đang tải",
     "close": "Đóng",
     "cancel": "Hủy"
@@ -103,13 +107,27 @@
     "involveAdd": "Thêm bác sĩ",
     "involveLinkedin": "Theo dõi chúng tôi",
     "involveContribute": "Đóng góp",
-    "sectionNavLabel": "Trên trang này"
+    "sectionNavLabel": "Trên trang này",
+    "roles": {
+      "boardMember": "Thành viên Hội đồng quản trị",
+      "ceo": "Giám đốc điều hành",
+      "coFounder": "Đồng sáng lập",
+      "cto": "Giám đốc công nghệ",
+      "design": "Thiết kế",
+      "developer": "Lập trình viên",
+      "languageSupport": "Hỗ trợ ngôn ngữ",
+      "medicalSocialWelfareExpert": "Chuyên gia y tế và phúc lợi xã hội",
+      "moderationLead": "Trưởng nhóm kiểm duyệt",
+      "publicHealthExpert": "Chuyên gia y tế công cộng",
+      "representativeDirector": "Giám đốc đại diện",
+      "uiUxDesigner": "Nhà thiết kế UI/UX"
+    }
   },
   "footer": {
     "poweredBy": "Được cung cấp bởi {name}",
     "terms": "Điều khoản",
     "npo": "Tổ chức",
-    "privacy": "Chính Sách Bảo Mật",
+    "privacy": "Chính sách bảo mật",
     "contribute": "Đóng góp",
     "contact": "Liên hệ",
     "copyright": "NPO法人Find a Doc Japan",
@@ -125,7 +143,7 @@
     "logoutToast": "Đã đăng xuất"
   },
   "privacyPage": {
-    "heading": "Chính sách quyền riêng tư",
+    "heading": "Chính sách bảo mật",
     "subheading": "Chúng tôi thu thập gì, vì sao, chia sẻ với ai, và cách liên hệ với chúng tôi về thông tin của bạn.",
     "date": "Ngày hiệu lực: 6 tháng 12 năm 2026",
     "sections": {
@@ -194,6 +212,75 @@
       }
     }
   },
+  "termsPage": {
+    "heading": "Điều khoản và điều kiện",
+    "subheading": "Bạn có thể sử dụng Find a Doc, Japan như thế nào và bạn có thể mong đợi gì từ chúng tôi.",
+    "privacyLink": "Chính sách quyền riêng tư",
+    "sections": {
+      "acceptance": {
+        "heading": "1. Chấp nhận điều khoản",
+        "p1": "Khi truy cập hoặc sử dụng Find a Doc, Japan, bạn đồng ý tuân thủ và chịu ràng buộc bởi các điều khoản và điều kiện này. Nếu bạn không đồng ý với bất kỳ phần nào của các điều khoản này, bạn không nên sử dụng trang web."
+      },
+      "use": {
+        "heading": "2. Sử dụng trang web",
+        "p1": "Bạn có thể dùng Find a Doc, Japan để tìm cơ sở y tế và, nếu muốn, đề xuất bổ sung hoặc chỉnh sửa thông tin. Việc sử dụng đó tuân theo các điều kiện dưới đây.",
+        "eligibility": {
+          "heading": "a. Điều kiện sử dụng",
+          "p1": "Bạn phải từ 18 tuổi trở lên để sử dụng Find a Doc, Japan."
+        },
+        "accounts": {
+          "heading": "b. Tài khoản người dùng",
+          "p1": "Để sử dụng một số tính năng của trang web, bạn có thể cần tạo tài khoản người dùng. Bạn chịu trách nhiệm giữ bí mật thông tin tài khoản và chịu trách nhiệm về mọi hoạt động diễn ra trong tài khoản của mình."
+        },
+        "accuracy": {
+          "heading": "c. Tính chính xác của thông tin",
+          "p1": "Người dùng chịu trách nhiệm về tính chính xác của thông tin đã cung cấp, kể cả khi thêm bệnh viện và bác sĩ mới vào trang web. Thông tin gây hiểu lầm hoặc sai sự thật có thể dẫn đến việc tài khoản của bạn bị tạm ngưng."
+        }
+      },
+      "content": {
+        "heading": "3. Nội dung do người dùng cung cấp",
+        "directoryInformation": {
+          "heading": "a. Thông tin bệnh viện và bác sĩ",
+          "p1": "Người dùng có thể đóng góp bằng cách thêm bệnh viện và bác sĩ mới vào trang web. Khi gửi những thông tin này, bạn bảo đảm rằng thông tin đó chính xác, cập nhật và tuân thủ mọi luật hiện hành."
+        },
+        "license": {
+          "heading": "b. Quyền đối với nội dung do người dùng cung cấp",
+          "p1": "Khi gửi nội dung cho Find a Doc, Japan, bạn cấp cho trang web một giấy phép không độc quyền, miễn phí bản quyền, có hiệu lực trên toàn thế giới để sử dụng, sao chép, sửa đổi, phân phối và hiển thị nội dung đó."
+        }
+      },
+      "privacy": {
+        "heading": "4. Quyền riêng tư",
+        "privacyPolicy": {
+          "heading": "a. Chính sách quyền riêng tư",
+          "p1": "Việc bạn sử dụng Find a Doc, Japan cũng chịu sự điều chỉnh của {privacyLink} của chúng tôi. Vui lòng đọc chính sách này để hiểu cách chúng tôi xử lý thông tin."
+        }
+      },
+      "liability": {
+        "heading": "5. Giới hạn trách nhiệm",
+        "disclaimer": {
+          "heading": "a. Tuyên bố miễn trừ",
+          "p1": "Find a Doc, Japan cung cấp thông tin về bệnh viện và bác sĩ như một dịch vụ dành cho người dùng. Chúng tôi không xác nhận hay bảo đảm tính chính xác của thông tin trên trang web. Người dùng nên tự kiểm chứng thông tin."
+        },
+        "noMedicalAdvice": {
+          "heading": "b. Không phải lời khuyên y tế",
+          "p1": "Find a Doc, Japan không đưa ra lời khuyên y tế. Người dùng nên tham khảo ý kiến của chuyên gia y tế có chuyên môn để được tư vấn và hỗ trợ y tế."
+        }
+      },
+      "termination": {
+        "heading": "6. Chấm dứt",
+        "p1": "Find a Doc, Japan có quyền chấm dứt hoặc tạm ngưng tài khoản và quyền truy cập trang web của bạn vào bất kỳ lúc nào mà không cần thông báo, vì bất kỳ lý do gì, kể cả khi bạn vi phạm các điều khoản này."
+      },
+      "changes": {
+        "heading": "7. Thay đổi điều khoản và điều kiện",
+        "p1": "Find a Doc, Japan có quyền cập nhật hoặc sửa đổi các điều khoản và điều kiện này vào bất kỳ lúc nào mà không cần thông báo trước. Người dùng nên thường xuyên xem lại các điều khoản."
+      },
+      "law": {
+        "heading": "8. Luật áp dụng",
+        "p1": "Các điều khoản và điều kiện này được điều chỉnh và giải thích theo pháp luật Nhật Bản.",
+        "p2": "Nếu bạn có câu hỏi hoặc thắc mắc về các điều khoản và điều kiện này, hãy liên hệ: {email}."
+      }
+    }
+  },
   "submitPage": {
     "firstName": "Tên",
     "firstNameValidation": "Nhập tên của bạn",
@@ -256,15 +343,13 @@
   },
   "searchResultsList": {
     "loadMore": "Tải thêm",
-    "remaining": "còn lại",
     "noResults": "Không tìm thấy kết quả",
     "noResultsSubtext": "Vui lòng thử kết hợp bộ lọc khác.",
     "loadMoreCount": "Tải thêm (còn {n})"
   },
   "searchResultsDetails": {
-    "speaks": "Bác sĩ này nói",
+    "speaks": "Ngôn ngữ",
     "lastUpdate": "Cập nhật lần cuối",
-    "healthcareProfessionals": "Nhân viên y tế",
     "callNow": "Gọi",
     "sourceCredit": "Nguồn: {list} và {openData} (Bộ Y tế, Lao động và Phúc lợi), do Find a Doc biên tập.",
     "sourceInstitutionList": "Danh sách cơ sở y tế tiếp nhận bệnh nhân nước ngoài",
@@ -301,10 +386,7 @@
     "create": "Tạo",
     "exit": "Thoát",
     "unsavedChangesMessage": "Bạn sẽ thoát mà không lưu. Mọi dữ liệu chưa lưu sẽ mất.",
-    "hasEmptyFieldsFacility": "Điền các mục bắt buộc của cơ sở.",
     "facilityCreatedSuccessfully": "Đã tạo cơ sở",
-    "hasEmptyFieldsHealthcareProfessional": "Điền các mục bắt buộc của nhân viên y tế.",
-    "healthcareProfessionalEnglishNameRequired": "Nhân viên y tế phải có tên tiếng Anh",
     "healthcareProfessionalCreatedSuccessfully": "Đã tạo nhân viên y tế"
   },
   "modDashboardLeftNav": {
@@ -336,7 +418,7 @@
     "facilityNameUnknown": "Tên cơ sở không xác định",
     "healthcareProfessionalName": "Tên chuyên gia y tế",
     "healthcareProfessionalMedicalInfo": "Thông tin Y tế dành cho Chuyên gia Chăm sóc Sức khỏe",
-    "healthcareProfessionalFacilities": "Healthcare Professional Related Facilities"
+    "healthcareProfessionalFacilities": "Cơ sở của nhân viên y tế"
   },
   "modDashboardTopbar": {
     "addFacility": "Thêm cơ sở",
@@ -464,7 +546,12 @@
     "openOtherReport": "Báo cáo ngày {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Không có bài gửi nào đang chờ xử lý"
+    "emptyNew": "Không có bài gửi mới. Hàng đợi đã trống.",
+    "emptyForReview": "Không có bài gửi nào chờ xét duyệt.",
+    "emptyApproved": "Chưa có bài gửi nào được duyệt.",
+    "emptyRejected": "Không có bài gửi bị từ chối.",
+    "emptyUserFeedback": "Không có phản hồi người dùng đang mở.",
+    "emptyQueues": "Không có bài gửi trong các hàng đợi đã chọn."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Thông tin Y tế của Chuyên gia Chăm sóc Sức khỏe.",
@@ -472,10 +559,9 @@
     "labelHealthcareProfessionalFirstName": "Tên",
     "labelHealthcareProfessionalLastName": "Họ",
     "labelHealthcareProfessionalMiddleName": "Tên đệm",
-    "placeholderTextHealthcareProfessionalFirstName": "Ví.dụ. John",
-    "placeholderTextHealthcareProfessionalLastName": "Ví.dụ. Doe",
-    "placeholderTextHealthcareProfessionalMiddleName": "Ví.dụ. Bronson",
-    "selectDegrees": "Chứng chỉ/ Bằng cấp",
+    "placeholderTextHealthcareProfessionalFirstName": "Ví dụ: John",
+    "placeholderTextHealthcareProfessionalLastName": "Ví dụ: Doe",
+    "placeholderTextHealthcareProfessionalMiddleName": "Ví dụ: Bronson",
     "genderLabel": "Giới tính",
     "genderHint": "Chỉ đặt theo trang web của phòng khám, qua cuộc gọi, hoặc tra cứu giấy phép của MHLW (医師等資格確認検索). Đừng đoán từ tên hay ảnh.",
     "genderUnknown": "Không rõ (chưa kiểm tra)",
@@ -486,12 +572,11 @@
     "selectSpecialties": "Chuyên ngành.",
     "errorMessageHealthcareProfessionalId": "Không tìm thấy ID nhân viên y tế",
     "facilities": "Cơ sở liên kết",
-    "placeholderTextFacilitySearchBar": "Search by name or ID add a Facility",
+    "placeholderTextFacilitySearchBar": "Tìm theo tên hoặc ID cơ sở",
     "removeFacility": "Bỏ {name}",
     "noFacilitiesWereFound": "Không tìm thấy cơ sở",
     "noFacilitiesLinked": "Chưa có cơ sở nào được liên kết. Tìm ở trên để thêm.",
     "placeholderTextSpecialties": "Tìm theo chuyên khoa",
-    "placeholderTextDegrees": "Tìm theo học vị",
     "placeholderTextLocales": "Tìm theo ngôn ngữ",
     "noSpecialtiesWereFound": "Không tìm thấy chuyên khoa",
     "noDegreesWereFound": "Không tìm thấy học vị",
@@ -510,8 +595,8 @@
     "romajiName": "Tên bằng romaji",
     "japaneseName": "Tên bằng tiếng Nhật",
     "japaneseNameHint": "Kanji hoặc kana. Tên không phải tiếng Nhật thì viết bằng katakana.",
-    "placeholderTextJapaneseLastName": "Ví.dụ. 山田",
-    "placeholderTextJapaneseFirstName": "Ví.dụ. 花子",
+    "placeholderTextJapaneseLastName": "Ví dụ: 山田",
+    "placeholderTextJapaneseFirstName": "Ví dụ: 花子",
     "nameNeedsReview": "Hãy kiểm tra các tên này. Một tên được điền tự động hoặc vẫn còn thiếu.",
     "otherLocaleNamesRemoved": "Tên bằng các ngôn ngữ khác sẽ bị xóa khi bạn lưu.",
     "specialtyGroupLabel": "Nhóm chuyên khoa",
@@ -534,8 +619,6 @@
     "inputErrorMessageFacilityAddressLine1Ja": "Địa chỉ Nhật Bản không hợp lệ",
     "inputErrorMessageFacilityAddressLine1En": "Địa chỉ tiếng Anh không hợp lệ",
     "inputErrorMessagePrefectureMismatch": "Tên tỉnh bằng tiếng Nhật và tiếng Anh không khớp",
-    "inputErrorMessageFacilityCityEn": "Tên thành phố tiếng Anh không hợp lệ",
-    "inputErrorMessageFacilityCityJa": "Tên thành phố tiếng Nhật không hợp lệ",
     "inputErrorMessageFacilityGoogleMapsUrl": "URL Google Maps không hợp lệ",
     "inputErrorMessageFacilityMapLatitude": "Vĩ độ không hợp lệ",
     "inputErrorMessageFacilityMapLongitude": "Kinh độ không hợp lệ",
@@ -556,31 +639,29 @@
     "labelFacilityAddressLine2En": "Địa chỉ dòng 2 (Tiếng Anh)",
     "labelFacilityAddressLine1Ja": "Địa chỉ dòng 1 (Tiếng Nhật)",
     "labelFacilityAddressLine2Ja": "Địa chỉ dòng 2 (Tiếng Nhật)",
-    "labelFacilityGoogleMapsUrl": "Google maps URL",
+    "labelFacilityGoogleMapsUrl": "URL Google Maps",
     "labelFacilityMapLatitude": "Vĩ độ bản đồ",
     "labelFacilityMapLongitude": "Kinh độ bản đồ",
     "placeholderTextFacilityAddressLine2En": "Căn hộ, tòa nhà, phòng...",
     "placeholderTextFacilityAddressLine1Ja": "Địa chỉ đường phố",
     "placeholderTextFacilityAddressLine2Ja": "Căn hộ, tòa nhà, phòng...",
-    "placeholderTextFacilityCityEn": "Ví.dụ. Shibuya",
     "placeholderSelectCity": "Chọn thành phố",
     "cityListUnavailable": "Không tải được danh sách thành phố",
     "citySuggestionLabel": "Tìm thành phố",
     "citySuggestionPlaceholder": "Tìm thành phố ở Nhật Bản",
-    "citySuggestionUnmapped": "Gợi ý này không nằm trong danh sách thành phố của chúng tôi. Địa điểm vẫn chưa được xác minh cho đến khi bạn chọn một thành phố trong danh sách.",
+    "citySuggestionUnmapped": "Gợi ý này không nằm trong danh sách thành phố của chúng tôi, nên thành phố không được thay đổi. Hãy chọn thành phố từ danh sách.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "Không tải được gợi ý thành phố",
     "citySuggestionSaveFailed": "Đã chọn thành phố, nhưng không lưu được place id",
-    "placeholderTextFacilityCityJa": "Ví.dụ. 渋谷区",
-    "placeholderTextFacilityEmail": "Ví.dụ. example{'@'}mail.com",
-    "placeholderTextFacilityGoogleMapsUrl": "Ví.dụ. https://www.google.co.jp/maps/",
+    "placeholderTextFacilityEmail": "Ví dụ: example{'@'}mail.com",
+    "placeholderTextFacilityGoogleMapsUrl": "Ví dụ: https://www.google.co.jp/maps/",
     "placeholderTextHealthcareProfessionalSearchbar": "Tìm kiếm theo tên hoặc ID để thêm bác sĩ",
-    "placeholderTextFacilityMapLatitude": "Ví.dụ. 5.76137",
-    "placeholderTextFacilityMapLongitude": "Ví.dụ. 178.45229",
-    "placeholderTextFacilityNameEn": "Ví.dụ. Tachikawa Central Hospital",
-    "placeholderTextFacilityNameJa": "Ví.dụ. 立川中央病院",
-    "placeholderTextFacilityPhoneNumber": "Ví.dụ. 08xxxxxxxxx",
-    "placeholderTextFacilityPostalCode": "Ví.dụ. 186-0000",
+    "placeholderTextFacilityMapLatitude": "Ví dụ: 5.76137",
+    "placeholderTextFacilityMapLongitude": "Ví dụ: 178.45229",
+    "placeholderTextFacilityNameEn": "Ví dụ: Tachikawa Central Hospital",
+    "placeholderTextFacilityNameJa": "Ví dụ: 立川中央病院",
+    "placeholderTextFacilityPhoneNumber": "Ví dụ: 08xxxxxxxxx",
+    "placeholderTextFacilityPostalCode": "Ví dụ: 186-0000",
     "placeholderTextFacilityWebsite": "Ví.dụ http://www.example.com/",
     "errorMessageFacilityId": "Không tìm thấy ID cơ sở",
     "placeholderTextFacilityAddressLine1En": "Địa chỉ đường",
@@ -670,6 +751,11 @@
     "useExistingFacility": "Dùng cơ sở này",
     "linkedRecordsFailed": "Không thể tải cơ sở hoặc chuyên gia được liên kết. Nếu duyệt bây giờ, mục này sẽ được thêm như mới. Hãy thử lại.",
     "retryLinkedRecords": "Thử lại",
+    "confirmLinkButton": "Liên kết",
+    "confirmLinkFacilityTitle": "Liên kết phòng khám này?",
+    "confirmLinkFacilityMessage": "Bạn đã nhập thông tin phòng khám mới. Khi đang liên kết một phòng khám, thông tin đó không được dùng và tên phòng khám mới không được lưu. Nếu bạn gỡ liên kết trước khi lưu, thông tin vẫn còn trong biểu mẫu.",
+    "confirmLinkProfessionalTitle": "Liên kết bác sĩ này?",
+    "confirmLinkProfessionalMessage": "Bạn đã nhập thông tin bác sĩ mới. Khi đang liên kết một bác sĩ, thông tin đó không được dùng. Thông tin vẫn còn trong biểu mẫu nếu bạn gỡ liên kết.",
     "linkedFacilityReplacesNew": "Bác sĩ sẽ được thêm vào cơ sở này. Không tạo cơ sở mới và thông tin cơ sở mới sẽ không được lưu.",
     "linkedProfessionalsReplaceNew": "Các bác sĩ đã chọn sẽ được thêm vào cơ sở. Không tạo bác sĩ mới và thông tin bác sĩ mới sẽ không được dùng.",
     "approvedReadOnly": "Bài gửi này đã được duyệt và không thể chỉnh sửa.",
@@ -752,64 +838,64 @@
     "facilityHidden": "Cơ sở này đang bị ẩn. Hãy hiện lại trước khi lưu trữ."
   },
   "specialties": {
-    "allergyAndImmunology": "Bác sĩ Dị ứng và Miễn dịch học",
-    "anesthesiology": "Bác sĩ Gây mê",
-    "cardiology": "Bác sĩ Tim mạch",
-    "dentistry": "Nha sĩ",
-    "dermatology": "Bác sĩ Da liễu",
-    "diagnosticRadiology": "Bác sĩ Chẩn đoán hình ảnh",
-    "entSpecialist": "Bác sĩ Tai Mũi Họng",
-    "emergencyMedicine": "Bác sĩ Cấp cứu",
-    "familyMedicine": "Bác sĩ Gia đình",
-    "cosmeticSurgery": "Bác sĩ phẫu thuật thẩm mỹ",
-    "generalMedicine": "Bác sĩ Đa khoa",
-    "infectiousDiseases": "Bác sĩ Truyền nhiễm",
-    "internalMedicine": "Bác sĩ Nội khoa",
-    "medicalGenetics": "Bác sĩ Di truyền y học",
-    "neurology": "Bác sĩ Thần kinh",
-    "nuclearMedicine": "Bác sĩ Y học hạt nhân",
-    "obstetricsAndGynecology": "Bác sĩ Sản phụ khoa",
-    "ophthalmology": "Bác sĩ Nhãn khoa (Phẫu thuật mắt)",
-    "orthopedicSurgery": "Bác sĩ Chấn thương chỉnh hình",
-    "optometry": "Bác sĩ Khúc xạ",
-    "orthodontics": "Bác sĩ Chỉnh nha",
+    "allergyAndImmunology": "Dị ứng và Miễn dịch học",
+    "anesthesiology": "Gây mê hồi sức",
+    "cardiology": "Tim mạch",
+    "dentistry": "Nha khoa",
+    "dermatology": "Da liễu",
+    "diagnosticRadiology": "Chẩn đoán hình ảnh",
+    "entSpecialist": "Tai Mũi Họng",
+    "emergencyMedicine": "Cấp cứu",
+    "familyMedicine": "Y học gia đình",
+    "cosmeticSurgery": "Phẫu thuật thẩm mỹ",
+    "generalMedicine": "Đa khoa",
+    "infectiousDiseases": "Truyền nhiễm",
+    "internalMedicine": "Nội khoa",
+    "medicalGenetics": "Di truyền y học",
+    "neurology": "Thần kinh",
+    "nuclearMedicine": "Y học hạt nhân",
+    "obstetricsAndGynecology": "Sản phụ khoa",
+    "ophthalmology": "Nhãn khoa (Phẫu thuật mắt)",
+    "orthopedicSurgery": "Chấn thương chỉnh hình",
+    "optometry": "Đo thị lực và khúc xạ",
+    "orthodontics": "Chỉnh nha",
     "otolaryngology": "Tai mũi họng",
-    "pathology": "Bác sĩ Giải phẫu bệnh",
-    "pediatrics": "Bác sĩ Nhi khoa",
+    "pathology": "Giải phẫu bệnh",
+    "pediatrics": "Nhi khoa",
     "pharmacy": "Dược sĩ",
-    "physiotherapy": "Bác sĩ Vật lý trị liệu",
-    "plasticSurgery": "Bác sĩ Phẫu thuật tạo hình",
-    "psychiatry": "Bác sĩ Tâm thần",
+    "physiotherapy": "Vật lý trị liệu",
+    "plasticSurgery": "Phẫu thuật tạo hình",
+    "psychiatry": "Tâm thần",
     "preventiveMedicine": "Y học dự phòng",
-    "radiationOncology": "Bác sĩ Xạ trị ung thư",
-    "sportsMedicine": "Bác sĩ Y học thể thao",
-    "surgery": "Bác sĩ Chấn thương",
+    "radiationOncology": "Xạ trị ung thư",
+    "sportsMedicine": "Y học thể thao",
+    "surgery": "Ngoại khoa",
     "physicalMedicineAndRehabilitation": "Y học vật lý và phục hồi chức năng",
-    "urology": "Bác sĩ Tiết niệu",
+    "urology": "Tiết niệu",
     "traumatology": "Chấn thương học",
-    "proctology": "Bác sĩ chuyên khoa hậu môn",
-    "breastSurgery": "Bác sĩ phẫu thuật vú",
-    "cardiovascularSurgery": "Bác sĩ phẫu thuật tim mạch",
-    "childPsychiatry": "Bác sĩ tâm thần nhi",
-    "cosmeticDermatology": "Bác sĩ da liễu thẩm mỹ",
+    "proctology": "Hậu môn trực tràng",
+    "breastSurgery": "Phẫu thuật vú",
+    "cardiovascularSurgery": "Phẫu thuật tim mạch",
+    "childPsychiatry": "Tâm thần nhi",
+    "cosmeticDermatology": "Da liễu thẩm mỹ",
     "endocrinologyAndDiabetes": "Đái tháo đường và Nội tiết",
-    "gastroenterology": "Bác sĩ tiêu hóa",
+    "gastroenterology": "Tiêu hóa",
     "geriatrics": "Lão khoa",
-    "hematology": "Bác sĩ huyết học",
-    "hepatology": "Bác sĩ gan",
+    "hematology": "Huyết học",
+    "hepatology": "Gan mật",
     "kampoMedicine": "Y học Kampo",
-    "medicalOncology": "Bác sĩ ung bướu",
-    "nephrology": "Bác sĩ thận",
-    "neurosurgery": "Bác sĩ phẫu thuật thần kinh",
-    "oralSurgery": "Bác sĩ phẫu thuật răng miệng",
+    "medicalOncology": "Ung bướu",
+    "nephrology": "Thận",
+    "neurosurgery": "Phẫu thuật thần kinh",
+    "oralSurgery": "Phẫu thuật răng miệng",
     "painMedicine": "Phòng khám giảm đau",
     "palliativeCare": "Chăm sóc giảm nhẹ",
-    "pediatricDentistry": "Nha sĩ nhi khoa",
-    "pediatricSurgery": "Bác sĩ phẫu thuật nhi",
+    "pediatricDentistry": "Nha khoa nhi",
+    "pediatricSurgery": "Phẫu thuật nhi",
     "psychosomaticMedicine": "Y học tâm thể",
-    "pulmonology": "Bác sĩ hô hấp",
-    "reproductiveMedicine": "Bác sĩ hiếm muộn",
-    "rheumatology": "Bác sĩ cơ xương khớp"
+    "pulmonology": "Hô hấp",
+    "reproductiveMedicine": "Hiếm muộn",
+    "rheumatology": "Cơ xương khớp"
   },
   "specialtyCategories": {
     "childrensHealth": "Sức khỏe trẻ em",
@@ -876,7 +962,19 @@
     "sortBy": "Sắp xếp theo {column}",
     "dragColumn": "Kéo để đổi chỗ cột {column}",
     "page": "Trang {page}",
-    "working": "Đang cập nhật các dòng đã chọn"
+    "working": "Đang cập nhật các dòng đã chọn",
+    "city": "Thành phố",
+    "unverifiedCity": "Thành phố chưa xác minh",
+    "specialty": "Chuyên khoa",
+    "licenseReview": "Xét duyệt giấy phép",
+    "licenseNeedsReview": "Cần xét duyệt",
+    "licenseConfirmed": "Đã xác nhận",
+    "retry": "Thử lại",
+    "clearSearch": "Xóa tìm kiếm",
+    "noResults": "Không có kết quả cho '{q}'",
+    "loading": "Đang tải danh sách",
+    "emptyFacilities": "Không có cơ sở nào để hiển thị.",
+    "emptyProfessionals": "Không có nhân viên y tế nào để hiển thị."
   },
   "errorPage": {
     "title": "404 - Chẩn đoán: Không tìm thấy trang",
@@ -957,6 +1055,7 @@
     "browseAreaHeading": "Tìm theo khu vực",
     "browseAreaLead": "Nơi có nhiều cơ sở nhất hiện nay.",
     "browseAreaAll": "Xem tất cả khu vực",
+    "allPrefecturesHeading": "Tất cả các tỉnh",
     "howHeading": "Cách hoạt động",
     "howStep1Title": "Cho chúng tôi biết bạn cần gì",
     "howStep1Body": "Chọn loại hình chăm sóc, ngôn ngữ hoặc khu vực. Chỉ cần một trong số đó là đủ để bắt đầu.",
@@ -1047,7 +1146,6 @@
     "metaDescription": "{name} tại {city}, {prefecture}. Địa chỉ, điện thoại và ngôn ngữ của nhân viên.",
     "onlineBreadcrumb": "Trực tuyến",
     "onlineMetaDescription": "{name}. Cơ sở trực tuyến không có địa chỉ đường phố. Điện thoại và ngôn ngữ của nhân viên.",
-    "locationNav": "Địa điểm",
     "relatedSpecialtiesHeading": "Duyệt theo chuyên khoa",
     "relatedLanguagesHeading": "Duyệt theo ngôn ngữ",
     "book": "Đặt lịch"
@@ -1121,6 +1219,7 @@
   "doctorPage": {
     "backToSearch": "Về tìm kiếm",
     "metaDescription": "{name} — {specialties}. Ngôn ngữ: {languages}.",
+    "metaDescriptionAtClinic": "{name} — {specialties} tại {clinic}, {city}. Ngôn ngữ: {languages}.",
     "specialtiesFallback": "nhân viên y tế",
     "languagesFallback": "ngôn ngữ ghi trên hồ sơ",
     "specialties": "Chuyên khoa",
@@ -1144,16 +1243,15 @@
     "citiesHeading": "Thành phố",
     "facilitiesHeading": "Phòng khám",
     "facilityCount": "Không có phòng khám | 1 phòng khám | {n} phòng khám",
-    "backToPrefecture": "Về {prefecture}",
     "backToSearch": "Về tìm kiếm",
-    "professionalCount": "Không có nhân viên | 1 nhân viên | {n} nhân viên",
+    "professionalCount": "Không có nhân viên y tế | 1 nhân viên y tế | {n} nhân viên y tế",
     "specialtiesHeading": "Chuyên khoa",
     "languagesHeading": "Ngôn ngữ",
     "languageChip": "{language}",
     "specialtyHeading": "{specialty} tại {prefecture}: phòng khám có bác sĩ nói ngoại ngữ",
     "languageHeading": "Bác sĩ và phòng khám nói {language} tại {prefecture}",
-    "specialtyMeta": "Tìm phòng khám {specialty} tại {prefecture}, Nhật Bản, có bác sĩ nói ngôn ngữ của bạn. Địa chỉ, điện thoại, giờ làm việc và ngôn ngữ bác sĩ sử dụng.",
-    "languageMeta": "Tìm bác sĩ, nha sĩ và phòng khám nói {language} tại {prefecture}, Nhật Bản. Địa chỉ, điện thoại, giờ làm việc và ngôn ngữ bác sĩ sử dụng.",
+    "specialtyMeta": "Tìm phòng khám {specialty} tại {prefecture}, Nhật Bản, có bác sĩ nói ngôn ngữ của bạn. Địa chỉ, điện thoại, giờ làm việc và ngôn ngữ.",
+    "languageMeta": "Tìm bác sĩ, nha sĩ và phòng khám nói {language} tại {prefecture}, Nhật Bản. Địa chỉ, điện thoại, giờ làm việc và ngôn ngữ.",
     "relatedSpecialtiesHeading": "Các chuyên khoa khác trong tỉnh này",
     "relatedLanguagesHeading": "Các ngôn ngữ khác trong tỉnh này",
     "nearbySpecialtyHeading": "{specialty} ở tỉnh khác",
@@ -1176,9 +1274,10 @@
     "introFemale": "Không có nhân viên y tế nào được ghi nhận là nữ. | Có 1 nhân viên y tế là nữ. | Có {n} nhân viên y tế là nữ.",
     "introWeekend": "Chưa có phòng khám nào ghi giờ làm việc cuối tuần. | 1 phòng khám mở cửa vào thứ Bảy hoặc Chủ nhật. | {n} phòng khám mở cửa vào thứ Bảy hoặc Chủ nhật.",
     "introClosing": "Mỗi phòng khám bên dưới có khu vực, giờ làm việc hôm nay và các ngôn ngữ được sử dụng tại đó. Mở trang phòng khám để xem địa chỉ và điện thoại. Giờ làm việc và bảo hiểm có thể thay đổi, hãy hỏi phòng khám trước khi đến.",
-    "languageSpecialtyHeading": "{specialty} tại {prefecture} có bác sĩ nói {language}",
-    "languageSpecialtyMeta": "Tìm phòng khám {specialty} tại {prefecture}, Nhật Bản, có bác sĩ nói {language}. Địa chỉ, điện thoại, giờ mở cửa và ngôn ngữ của từng bác sĩ.",
-    "introLanguageSpecialty": "Find a Doc có {professionals} làm {specialty} và nói {language}, tại {clinics} ở {prefecture}.",
+    "languageSpecialtyHeading": "{specialty} có bác sĩ nói {language} tại {prefecture}",
+    "languageSpecialtyShortTitle": "{specialty} tại {prefecture} ({language})",
+    "languageSpecialtyMeta": "Tìm phòng khám {specialty} tại {prefecture}, Nhật Bản, có bác sĩ nói {language}. Địa chỉ, điện thoại, giờ làm việc và ngôn ngữ.",
+    "introLanguageSpecialty": "Find a Doc có {professionals} chuyên khoa {specialty} và nói {language}, tại {clinics} ở {prefecture}.",
     "relatedLanguageSpecialtiesHeading": "Chuyên khoa khác có bác sĩ nói {language}",
     "nearbyLanguageSpecialtyHeading": "{specialty} có bác sĩ nói {language} ở tỉnh khác",
     "languageSpecialtiesHeading": "Bác sĩ nói {language} theo chuyên khoa",
@@ -1204,6 +1303,8 @@
     "preview": "Xem trước",
     "previewHint": "Đang xem trước. Hãy chuyển sang sửa trước khi thay đổi.",
     "editHint": "Đang sửa. Hãy quay lại xem trước nếu bạn chỉ cần đọc.",
+    "notFoundTitle": "Không thể tải bản ghi này",
+    "notFoundMessage": "Có thể bản ghi không tồn tại, hoặc kết nối bị lỗi. Hãy quay lại và mở từ danh sách. Không thể lưu gì ở đây.",
     "modeLabel": "Chế độ biểu mẫu",
     "switchToEdit": "Chuyển sang Sửa để thay đổi",
     "requiredLegend": "Tất cả các trường đều bắt buộc, trừ khi được đánh dấu là không bắt buộc.",
@@ -1276,7 +1377,6 @@
       "form": "Kiểm tra các trường được tô sáng",
       "submitFailed": "Không gửi được yêu cầu. Thử lại.",
       "slot": "Chọn một giờ còn trống",
-      "duration": "Chọn thời lượng phòng khám cung cấp",
       "tooManyRequests": "Có quá nhiều yêu cầu từ kết nối này. Đợi vài phút rồi thử lại.",
       "openRequestLimit": "Email này đã có yêu cầu đang chờ tại phòng khám này. Hãy đợi phòng khám trả lời, hoặc hủy một yêu cầu bằng liên kết trong email của bạn.",
       "confirmations": "Hãy đánh dấu cả hai ô trước khi gửi yêu cầu",
@@ -1286,7 +1386,6 @@
     },
     "slotLabel": "Giờ mong muốn",
     "slotLoading": "Đang tải giờ trống…",
-    "authRequired": "Đăng nhập để mở biểu mẫu đặt lịch này…",
     "stepsNav": "Các bước đặt lịch",
     "stepOf": "Bước {current} / {total}",
     "next": "Tiếp",
@@ -1379,7 +1478,7 @@
       "certificate": "Chụp trang có tên bạn và thông tin bảo hiểm.",
       "myna": {
         "heading": "Gửi thông tin bảo hiểm của bạn từ マイナポータル",
-        "step1": "Mở ứng dụng hoặc trang web マイナポータル và đăng nhập bằng thẻ My Number.",
+        "step1": "Mở ứng dụng マイナアプリ (trước đây là ứng dụng マイナポータル) hoặc trang web マイナポータル và đăng nhập bằng thẻ My Number.",
         "step2": "Mở thông tin bảo hiểm y tế của bạn (健康保険証).",
         "step3": "Chụp màn hình trang hiển thị đơn vị bảo hiểm và thông tin bảo hiểm.",
         "step4": "Tải ảnh chụp màn hình đó lên bên dưới.",
@@ -1777,6 +1876,9 @@
     "disclaimer": "Hướng dẫn này là thông tin chung, không phải lời khuyên y tế hay pháp lý. Quy định có thể thay đổi, hãy xem các trang chính thức bên dưới và hỏi bác sĩ hoặc dược sĩ về trường hợp của bạn.",
     "sourcesHeading": "Nguồn chính thức",
     "relatedHeading": "Tìm phòng khám"
+  },
+  "legalPages": {
+    "japaneseGoverns": "Trang này cũng có bằng các ngôn ngữ khác để tiện theo dõi. Nếu bản dịch khác với bản tiếng Nhật, bản tiếng Nhật được ưu tiên áp dụng."
   },
   "modSearchBar": {
     "searching": "Đang tìm…",

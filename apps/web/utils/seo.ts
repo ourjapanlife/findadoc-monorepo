@@ -1,14 +1,13 @@
 import {
     DEFAULT_LOCALE_CODE,
     LOCALE_CODES,
-    localeCodeFromPath,
     localizedPath,
     unlocalizedPath
 } from './localePath'
 import { directoryLocaleCodesForPath, isPrerenderedDirectoryPath } from './directoryLocales'
 import { CLINIC_LANDING_MODE, clinicLandingMode, isClinicLandingPath } from './clinicLanding'
 import { isEntityRoute } from './pageTitles'
-import { PAGE_SOCIAL_IMAGES, SITE_ORIGIN, SITE_SITEMAP_URL, SITE_SOCIAL_IMAGE, SITE_SOCIAL_IMAGE_ALT } from './site'
+import { PAGE_SOCIAL_IMAGES, SITE_ORIGIN, SITE_SITEMAP_URL, SITE_SOCIAL_IMAGE, SITE_SOCIAL_IMAGE_ALT_KEY } from './site'
 
 /**
  * Paths crawlers must not index. `public/robots.txt` Disallow lines are kept in
@@ -17,20 +16,11 @@ import { PAGE_SOCIAL_IMAGES, SITE_ORIGIN, SITE_SITEMAP_URL, SITE_SOCIAL_IMAGE, S
  *
  * `/u` is a public profile and is intentionally not here.
  */
-export const ROBOTS_DISALLOW_PATHS = ['/moderation', '/my-page', '/login', '/book'] as const
+export const ROBOTS_DISALLOW_PATHS = [
+    '/moderation', '/my-page', '/login', '/book', '/dashboard', '/clinic-dashboard'
+] as const
 
 export const DEFAULT_OG_LOCALE = 'en_US'
-
-/**
- * Marketing pages whose body is still English only. They render in every locale, so a
- * translated header and footer keep their links, but only the English URL is indexed.
- */
-export const ENGLISH_ONLY_PAGE_PATHS = ['/terms'] as const
-
-function isEnglishOnlyPage(path: string): boolean {
-    const bare = unlocalizedPath(normalisePagePath(path))
-    return ENGLISH_ONLY_PAGE_PATHS.some(page => page === bare)
-}
 
 function normalisePagePath(path: string): string {
     const withoutQuery = path.split('?')[0]?.split('#')[0] ?? ''
@@ -57,7 +47,8 @@ export function canonicalUrl(path: string): string {
 
 export type SocialImage = {
     url: string
-    alt: string
+    /** i18n key of the alt text, translated with `{ site: SITE_TITLE }`. */
+    altKey: string
 }
 
 /**
@@ -67,7 +58,7 @@ export type SocialImage = {
 export function socialImageForPath(path: string): SocialImage {
     const page = unlocalizedPath(normalisePagePath(path))
     const pageImages: Partial<Record<string, SocialImage>> = PAGE_SOCIAL_IMAGES
-    return pageImages[page] ?? { url: SITE_SOCIAL_IMAGE, alt: SITE_SOCIAL_IMAGE_ALT }
+    return pageImages[page] ?? { url: SITE_SOCIAL_IMAGE, altKey: SITE_SOCIAL_IMAGE_ALT_KEY }
 }
 
 /** Open Graph wants `en_US`; vue-i18n ships `en-US`. */
@@ -87,9 +78,6 @@ export type HreflangAlternate = {
 export function indexableLocaleCodes(path: string): readonly string[] {
     if (isClinicLandingPath(path)) {
         return LOCALE_CODES
-    }
-    if (isEnglishOnlyPage(path)) {
-        return [DEFAULT_LOCALE_CODE]
     }
     return isEntityRoute(path) ? directoryLocaleCodesForPath(path) : LOCALE_CODES
 }
@@ -229,10 +217,6 @@ export function isNoindexRoute(
     }
 
     if (normalised === '/404') {
-        return true
-    }
-
-    if (isEnglishOnlyPage(normalised) && localeCodeFromPath(path) !== DEFAULT_LOCALE_CODE) {
         return true
     }
 
