@@ -697,7 +697,7 @@
     "retryLinkedRecords": "Riprova",
     "confirmLinkButton": "Collega",
     "confirmLinkFacilityTitle": "Collegare questa clinica?",
-    "confirmLinkFacilityMessage": "Hai inserito i dati di una nuova clinica. Finché una clinica è collegata, quei dati non vengono usati. Restano nel modulo se rimuovi il collegamento.",
+    "confirmLinkFacilityMessage": "Hai inserito i dati di una nuova clinica. Finché una clinica è collegata, quei dati non vengono usati e il nome della nuova clinica non viene salvato. Se rimuovi il collegamento prima di salvare, restano nel modulo.",
     "confirmLinkProfessionalTitle": "Collegare questo medico?",
     "confirmLinkProfessionalMessage": "Hai inserito i dati di un nuovo medico. Finché un medico è collegato, quei dati non vengono usati. Restano nel modulo se rimuovi il collegamento.",
     "linkedFacilityReplacesNew": "Il medico verrà aggiunto a questa struttura. Non viene creata una nuova struttura e i dati della nuova struttura non vengono salvati.",

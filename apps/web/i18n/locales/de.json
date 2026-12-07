@@ -555,7 +555,7 @@
     "retryLinkedRecords": "Erneut versuchen",
     "confirmLinkButton": "Verknüpfen",
     "confirmLinkFacilityTitle": "Diese Klinik verknüpfen?",
-    "confirmLinkFacilityMessage": "Sie haben Angaben für eine neue Klinik eingegeben. Solange eine Klinik verknüpft ist, werden diese Angaben nicht verwendet. Sie bleiben im Formular, wenn Sie die Verknüpfung entfernen.",
+    "confirmLinkFacilityMessage": "Sie haben Angaben für eine neue Klinik eingegeben. Solange eine Klinik verknüpft ist, werden diese Angaben nicht verwendet, und der Name der neuen Klinik wird nicht gespeichert. Wenn Sie die Verknüpfung vor dem Speichern entfernen, sind sie noch im Formular.",
     "confirmLinkProfessionalTitle": "Diesen Arzt verknüpfen?",
     "confirmLinkProfessionalMessage": "Sie haben Angaben für einen neuen Arzt eingegeben. Solange ein Arzt verknüpft ist, werden diese Angaben nicht verwendet. Sie bleiben im Formular, wenn Sie die Verknüpfung entfernen.",
     "linkedFacilityReplacesNew": "Die Ärztin oder der Arzt wird dieser Einrichtung hinzugefügt. Es wird keine neue Einrichtung angelegt, und die Angaben zur neuen Einrichtung werden nicht gespeichert.",

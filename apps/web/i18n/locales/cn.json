@@ -460,7 +460,7 @@
     "retryLinkedRecords": "重试",
     "confirmLinkButton": "关联",
     "confirmLinkFacilityTitle": "关联此诊所？",
-    "confirmLinkFacilityMessage": "您已填写新诊所的信息。关联诊所期间，这些信息不会被使用。移除关联后，它们仍保留在表单中。",
+    "confirmLinkFacilityMessage": "您已填写新诊所的信息。关联诊所期间，这些信息不会被使用，新诊所的名称也不会被保存。如果在保存前移除关联，这些信息仍保留在表单中。",
     "confirmLinkProfessionalTitle": "关联此医生？",
     "confirmLinkProfessionalMessage": "您已填写新医生的信息。关联医生期间，这些信息不会被使用。移除关联后，它们仍保留在表单中。",
     "linkedFacilityReplacesNew": "医生将被添加到此机构。不会创建新机构，新机构的信息也不会保存。",

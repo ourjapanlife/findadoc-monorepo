@@ -650,7 +650,7 @@
     "retryLinkedRecords": "Thử lại",
     "confirmLinkButton": "Liên kết",
     "confirmLinkFacilityTitle": "Liên kết phòng khám này?",
-    "confirmLinkFacilityMessage": "Bạn đã nhập thông tin phòng khám mới. Khi đang liên kết một phòng khám, thông tin đó không được dùng. Thông tin vẫn còn trong biểu mẫu nếu bạn gỡ liên kết.",
+    "confirmLinkFacilityMessage": "Bạn đã nhập thông tin phòng khám mới. Khi đang liên kết một phòng khám, thông tin đó không được dùng và tên phòng khám mới không được lưu. Nếu bạn gỡ liên kết trước khi lưu, thông tin vẫn còn trong biểu mẫu.",
     "confirmLinkProfessionalTitle": "Liên kết bác sĩ này?",
     "confirmLinkProfessionalMessage": "Bạn đã nhập thông tin bác sĩ mới. Khi đang liên kết một bác sĩ, thông tin đó không được dùng. Thông tin vẫn còn trong biểu mẫu nếu bạn gỡ liên kết.",
     "linkedFacilityReplacesNew": "Bác sĩ sẽ được thêm vào cơ sở này. Không tạo cơ sở mới và thông tin cơ sở mới sẽ không được lưu.",

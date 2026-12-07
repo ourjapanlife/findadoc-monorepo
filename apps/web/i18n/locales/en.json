@@ -842,7 +842,7 @@
     "retryLinkedRecords": "Try again",
     "confirmLinkButton": "Link",
     "confirmLinkFacilityTitle": "Link this clinic?",
-    "confirmLinkFacilityMessage": "You typed new-clinic details. While a clinic is linked, those details are not used. They stay in the form if you remove the link.",
+    "confirmLinkFacilityMessage": "You typed new-clinic details. While a clinic is linked, they are not used, and the new-clinic name is not saved. If you remove the link before you save, they are still in the form.",
     "confirmLinkProfessionalTitle": "Link this doctor?",
     "confirmLinkProfessionalMessage": "You typed new-doctor details. While a doctor is linked, those details are not used. They stay in the form if you remove the link.",
     "linkedFacilityReplacesNew": "The doctor will be added to this facility. A new facility is not created, and the new-facility details are not saved.",

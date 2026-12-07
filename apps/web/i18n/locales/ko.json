@@ -842,7 +842,7 @@
     "retryLinkedRecords": "다시 시도",
     "confirmLinkButton": "연결",
     "confirmLinkFacilityTitle": "이 병원을 연결할까요?",
-    "confirmLinkFacilityMessage": "새 병원 정보를 입력했습니다. 병원이 연결된 동안에는 그 정보가 사용되지 않습니다. 연결을 해제하면 양식에 그대로 남아 있습니다.",
+    "confirmLinkFacilityMessage": "새 병원 정보를 입력했습니다. 병원이 연결된 동안에는 그 정보가 사용되지 않고 새 병원 이름도 저장되지 않습니다. 저장하기 전에 연결을 해제하면 양식에 그대로 남아 있습니다.",
     "confirmLinkProfessionalTitle": "이 의사를 연결할까요?",
     "confirmLinkProfessionalMessage": "새 의사 정보를 입력했습니다. 의사가 연결된 동안에는 그 정보가 사용되지 않습니다. 연결을 해제하면 양식에 그대로 남아 있습니다.",
     "linkedFacilityReplacesNew": "의사가 이 시설에 추가됩니다. 새 시설은 만들어지지 않으며, 새 시설 정보는 저장되지 않습니다.",

@@ -598,7 +598,7 @@
     "retryLinkedRecords": "Subukang muli",
     "confirmLinkButton": "I-link",
     "confirmLinkFacilityTitle": "I-link ang klinikang ito?",
-    "confirmLinkFacilityMessage": "May tinype kang detalye ng bagong klinika. Habang may naka-link na klinika, hindi ginagamit ang mga detalyeng iyon. Mananatili ang mga ito sa form kapag inalis mo ang link.",
+    "confirmLinkFacilityMessage": "May tinype kang detalye ng bagong klinika. Habang may naka-link na klinika, hindi ginagamit ang mga detalyeng iyon at hindi nase-save ang pangalan ng bagong klinika. Kapag inalis mo ang link bago mag-save, nasa form pa rin ang mga ito.",
     "confirmLinkProfessionalTitle": "I-link ang doktor na ito?",
     "confirmLinkProfessionalMessage": "May tinype kang detalye ng bagong doktor. Habang may naka-link na doktor, hindi ginagamit ang mga detalyeng iyon. Mananatili ang mga ito sa form kapag inalis mo ang link.",
     "linkedFacilityReplacesNew": "Idaragdag ang doktor sa pasilidad na ito. Walang bagong pasilidad na gagawin, at hindi ise-save ang mga detalye ng bagong pasilidad.",

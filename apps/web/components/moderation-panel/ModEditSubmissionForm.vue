@@ -158,7 +158,12 @@ import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '~/uti
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
 import { mapIdsToEntities } from '~/utils/moderationSearchUtils'
-import { linkNeedsConfirmation, sectionSnapshotWithoutLinks } from '~/utils/moderationSubmissionLinks'
+import {
+    FACILITY_LINK_KEYS,
+    FACILITY_MATCH_LINK_KEYS,
+    linkNeedsConfirmation,
+    sectionSnapshotWithout
+} from '~/utils/moderationSubmissionLinks'
 import { fetchFacilityById, fetchHealthcareProfessionalsWithCount } from '~/utils/graphqlHelpers'
 import { useDirectoryPickerSearch } from '~/composables/useDirectoryPickerSearch'
 import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch'
@@ -233,12 +238,21 @@ const linkedHealthcareProfessionalLabels = computed(() =>
         [healthcareProfessional.names[0]?.lastName, healthcareProfessional.names[0]?.firstName]
             .filter(Boolean)
             .join(' ')))
-// The new-facility and new-professional sections as they were last loaded or saved, without their links.
-const cleanFacilitySection: Ref<string | null> = ref(null)
+type FacilitySectionFields = typeof facilitySectionFields.value
+// The new-facility and new-professional sections as they were last loaded or saved.
+const cleanFacilitySection: Ref<FacilitySectionFields | null> = ref(null)
 const cleanHealthcareProfessionalSection: Ref<string | null> = ref(null)
-const facilitySectionSnapshot = () => sectionSnapshotWithoutLinks(facilitySectionFields.value, 'healthcareProfessionalIds')
 const healthcareProfessionalSectionSnapshot = () =>
-    sectionSnapshotWithoutLinks(healthcareProfessionalSectionFields.value, 'facilityIds')
+    sectionSnapshotWithout(healthcareProfessionalSectionFields.value, ['facilityIds'])
+
+/** The facility section now and when it was last loaded or saved, both without the ignored keys. */
+function facilitySectionChange(ignoredKeys: readonly (keyof FacilitySectionFields)[]) {
+    const clean = cleanFacilitySection.value
+    return {
+        current: sectionSnapshotWithout(facilitySectionFields.value, ignoredKeys),
+        clean: clean === null ? null : sectionSnapshotWithout(clean, ignoredKeys)
+    }
+}
 
 /** Runs a link change, asking first when the first link would hide new-record details the moderator typed. */
 function changeLinks(
@@ -260,25 +274,27 @@ function changeLinks(
     })
 }
 
+function linkFacilities(newValue: Facility[], ignoredKeys: readonly (keyof FacilitySectionFields)[]) {
+    changeLinks(
+        currentFacilityRelations.value.length,
+        newValue.length,
+        facilitySectionChange(ignoredKeys),
+        {
+            title: t('modSubmissionForm.confirmLinkFacilityTitle'),
+            message: t('modSubmissionForm.confirmLinkFacilityMessage')
+        },
+        () => {
+            currentFacilityRelations.value = newValue
+            if (isEditSubmissionFormInitialized.value) {
+                healthcareProfessionalSectionFields.value.facilityIds = newValue.map(facility => facility.id)
+            }
+        }
+    )
+}
+
 const selectedFacilityRelationsModel = computed({
     get: () => currentFacilityRelations.value,
-    set: (newValue: Facility[]) => {
-        changeLinks(
-            currentFacilityRelations.value.length,
-            newValue.length,
-            { current: facilitySectionSnapshot(), clean: cleanFacilitySection.value },
-            {
-                title: t('modSubmissionForm.confirmLinkFacilityTitle'),
-                message: t('modSubmissionForm.confirmLinkFacilityMessage')
-            },
-            () => {
-                currentFacilityRelations.value = newValue
-                if (isEditSubmissionFormInitialized.value) {
-                    healthcareProfessionalSectionFields.value.facilityIds = newValue.map(facility => facility.id)
-                }
-            }
-        )
-    }
+    set: (newValue: Facility[]) => linkFacilities(newValue, FACILITY_LINK_KEYS)
 })
 const selectedHealthcareProfessionalsModel = computed({
     get: () => currentExistingHealthcareProfessionals.value,
@@ -308,7 +324,7 @@ function markFormSaved() {
     makeNonDirty()
     facilitiesStore.markSectionFieldsSaved()
     healthcareProfessionalsStore.markSectionFieldsSaved()
-    cleanFacilitySection.value = facilitySectionSnapshot()
+    cleanFacilitySection.value = JSON.parse(stableStringify(facilitySectionFields.value)) as FacilitySectionFields
     cleanHealthcareProfessionalSection.value = healthcareProfessionalSectionSnapshot()
 }
 
@@ -320,11 +336,11 @@ function useMatchedFacility() {
     const match = matchedFacility.value
     if (!match) return
     const known = facilitiesStore.facilityData.find(facility => facility.id === match.id)
-    selectedFacilityRelationsModel.value = [known ?? {
+    linkFacilities([known ?? {
         id: match.id,
         nameEn: match.nameEn,
         nameJa: match.nameJa
-    } as Facility]
+    } as Facility], FACILITY_MATCH_LINK_KEYS)
 }
 
 const applyFacilitySearch = useDirectoryPickerSearch(
@@ -806,7 +822,9 @@ watch(
 
         lastHandledActionId.value = action.id
 
-        // A half-loaded form would save or approve empty fields.
+        // A half-loaded form would save or approve empty fields. The topbar stays disabled until the form
+        // is ready, so this only drops a stray action. It is not replayed after load: the last action is
+        // shared state, and replaying it could rerun an action from a submission opened earlier.
         if (!isEditSubmissionFormInitialized.value) {
             return
         }

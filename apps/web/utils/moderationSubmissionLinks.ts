@@ -1,11 +1,18 @@
 import { stableStringify } from '~/utils/stableStringify'
 
+/** The facility section keys that linking a clinic changes by itself: only the link list. */
+export const FACILITY_LINK_KEYS = ['healthcareProfessionalIds'] as const
+
 /**
- * A snapshot of a form section without its link list, to compare against later. Linking a record
- * changes only the link list, so that key is left out.
+ * The facility section keys ignored when the moderator links the clinic the Maps link matched.
+ * The Maps URL found that match, so it is not a new-clinic detail the link would hide.
  */
-export function sectionSnapshotWithoutLinks<T extends object>(fields: T, linkKey: keyof T): string {
-    return stableStringify(Object.fromEntries(Object.entries(fields).filter(([key]) => key !== linkKey)))
+export const FACILITY_MATCH_LINK_KEYS = ['healthcareProfessionalIds', 'googlemapsURL'] as const
+
+/** A snapshot of a form section without the given keys, to compare against later. */
+export function sectionSnapshotWithout<T extends object>(fields: T, ignoredKeys: readonly (keyof T)[]): string {
+    return stableStringify(Object.fromEntries(Object.entries(fields)
+        .filter(([key]) => !ignoredKeys.some(ignoredKey => ignoredKey === key))))
 }
 
 /**

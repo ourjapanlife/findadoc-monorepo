@@ -453,7 +453,7 @@
     "retryLinkedRecords": "Tentar novamente",
     "confirmLinkButton": "Vincular",
     "confirmLinkFacilityTitle": "Vincular esta clínica?",
-    "confirmLinkFacilityMessage": "Você digitou dados de uma nova clínica. Enquanto uma clínica estiver vinculada, esses dados não são usados. Eles ficam no formulário se você remover o vínculo.",
+    "confirmLinkFacilityMessage": "Você digitou dados de uma nova clínica. Enquanto uma clínica estiver vinculada, esses dados não são usados e o nome da nova clínica não é salvo. Se você remover o vínculo antes de salvar, eles continuam no formulário.",
     "confirmLinkProfessionalTitle": "Vincular este médico?",
     "confirmLinkProfessionalMessage": "Você digitou dados de um novo médico. Enquanto um médico estiver vinculado, esses dados não são usados. Eles ficam no formulário se você remover o vínculo.",
     "linkedFacilityReplacesNew": "O médico será adicionado a este estabelecimento. Nenhum novo estabelecimento é criado e os dados do novo estabelecimento não são salvos.",

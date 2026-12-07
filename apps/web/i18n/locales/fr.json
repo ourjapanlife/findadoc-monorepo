@@ -401,7 +401,7 @@
     "retryLinkedRecords": "Réessayer",
     "confirmLinkButton": "Lier",
     "confirmLinkFacilityTitle": "Lier cette clinique ?",
-    "confirmLinkFacilityMessage": "Vous avez saisi les informations d’une nouvelle clinique. Tant qu’une clinique est liée, elles ne sont pas utilisées. Elles restent dans le formulaire si vous retirez le lien.",
+    "confirmLinkFacilityMessage": "Vous avez saisi les informations d’une nouvelle clinique. Tant qu’une clinique est liée, elles ne sont pas utilisées et le nom de la nouvelle clinique n’est pas enregistré. Si vous retirez le lien avant d’enregistrer, elles sont toujours dans le formulaire.",
     "confirmLinkProfessionalTitle": "Lier ce médecin ?",
     "confirmLinkProfessionalMessage": "Vous avez saisi les informations d’un nouveau médecin. Tant qu’un médecin est lié, elles ne sont pas utilisées. Elles restent dans le formulaire si vous retirez le lien.",
     "linkedFacilityReplacesNew": "Le médecin sera ajouté à cet établissement. Aucun nouvel établissement n'est créé et les informations du nouvel établissement ne sont pas enregistrées.",

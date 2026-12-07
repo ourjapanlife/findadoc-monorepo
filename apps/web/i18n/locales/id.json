@@ -842,7 +842,7 @@
     "retryLinkedRecords": "Coba lagi",
     "confirmLinkButton": "Tautkan",
     "confirmLinkFacilityTitle": "Tautkan klinik ini?",
-    "confirmLinkFacilityMessage": "Anda sudah mengisi data klinik baru. Selama sebuah klinik ditautkan, data itu tidak dipakai. Data tetap ada di formulir jika Anda menghapus tautannya.",
+    "confirmLinkFacilityMessage": "Anda sudah mengisi data klinik baru. Selama sebuah klinik ditautkan, data itu tidak dipakai dan nama klinik baru tidak disimpan. Jika Anda menghapus tautannya sebelum menyimpan, data masih ada di formulir.",
     "confirmLinkProfessionalTitle": "Tautkan dokter ini?",
     "confirmLinkProfessionalMessage": "Anda sudah mengisi data dokter baru. Selama seorang dokter ditautkan, data itu tidak dipakai. Data tetap ada di formulir jika Anda menghapus tautannya.",
     "linkedFacilityReplacesNew": "Dokter akan ditambahkan ke fasilitas ini. Fasilitas baru tidak dibuat, dan detail fasilitas baru tidak disimpan.",

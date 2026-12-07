@@ -460,7 +460,7 @@
     "retryLinkedRecords": "もう一度試す",
     "confirmLinkButton": "紐付ける",
     "confirmLinkFacilityTitle": "このクリニックを紐付けますか？",
-    "confirmLinkFacilityMessage": "新しいクリニックの情報が入力されています。クリニックを紐付けている間、その情報は使われません。紐付けを外すとフォームに残っています。",
+    "confirmLinkFacilityMessage": "新しいクリニックの情報が入力されています。クリニックを紐付けている間、その情報は使われず、新しいクリニック名は保存されません。保存する前に紐付けを外せば、情報はフォームに残っています。",
     "confirmLinkProfessionalTitle": "この医師を紐付けますか？",
     "confirmLinkProfessionalMessage": "新しい医師の情報が入力されています。医師を紐付けている間、その情報は使われません。紐付けを外すとフォームに残っています。",
     "linkedFacilityReplacesNew": "医師はこの医療機関に追加されます。新しい医療機関は作成されず、新規医療機関の入力内容は保存されません。",
