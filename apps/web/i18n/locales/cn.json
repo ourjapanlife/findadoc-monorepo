@@ -453,7 +453,12 @@
     "openOtherReport": "{date} 的报告"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "暂无待审核的已提交项目"
+    "emptyNew": "没有新提交。队列已清空。",
+    "emptyForReview": "没有等待审核的提交。",
+    "emptyApproved": "还没有已批准的提交。",
+    "emptyRejected": "没有已驳回的提交。",
+    "emptyUserFeedback": "没有未处理的用户反馈。",
+    "emptyQueues": "所选队列中没有提交。"
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "医疗人员详情",
@@ -896,7 +901,19 @@
     "sortBy": "按{column}排序",
     "dragColumn": "拖动以移动{column}列",
     "page": "第{page}页",
-    "working": "正在更新所选的行"
+    "working": "正在更新所选的行",
+    "city": "城市",
+    "unverifiedCity": "城市未核实",
+    "specialty": "专科",
+    "licenseReview": "执照审核",
+    "licenseNeedsReview": "需要审核",
+    "licenseConfirmed": "已确认",
+    "retry": "重试",
+    "clearSearch": "清除搜索",
+    "noResults": "没有“{q}”的结果",
+    "loading": "正在加载列表",
+    "emptyFacilities": "没有可显示的机构。",
+    "emptyProfessionals": "没有可显示的医护人员。"
   },
   "errorPage": {
     "title": "404 - 诊断：页面未找到",

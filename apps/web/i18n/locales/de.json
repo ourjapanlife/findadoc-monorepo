@@ -548,7 +548,12 @@
     "openOtherReport": "Meldung vom {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Es gibt keine ausstehenden Einreichungen"
+    "emptyNew": "Keine neuen Einreichungen. Die Warteschlange ist leer.",
+    "emptyForReview": "Keine Einreichungen warten auf Prüfung.",
+    "emptyApproved": "Noch keine genehmigten Einreichungen.",
+    "emptyRejected": "Keine abgelehnten Einreichungen.",
+    "emptyUserFeedback": "Kein offenes Nutzerfeedback.",
+    "emptyQueues": "Keine Einreichungen in den gewählten Warteschlangen."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Angaben zur Gesundheitsfachkraft",
@@ -896,7 +901,19 @@
     "sortBy": "Nach {column} sortieren",
     "dragColumn": "{column} ziehen, um die Spalte zu verschieben",
     "page": "Seite {page}",
-    "working": "Ausgewählte Zeilen werden aktualisiert"
+    "working": "Ausgewählte Zeilen werden aktualisiert",
+    "city": "Stadt",
+    "unverifiedCity": "Stadt nicht bestätigt",
+    "specialty": "Fachrichtung",
+    "licenseReview": "Zulassungsprüfung",
+    "licenseNeedsReview": "Prüfung nötig",
+    "licenseConfirmed": "Bestätigt",
+    "retry": "Erneut versuchen",
+    "clearSearch": "Suche löschen",
+    "noResults": "Keine Ergebnisse für '{q}'",
+    "loading": "Liste wird geladen",
+    "emptyFacilities": "Keine Einrichtungen vorhanden.",
+    "emptyProfessionals": "Keine Gesundheitsfachkräfte vorhanden."
   },
   "errorPage": {
     "title": "404 - Diagnose: Seite nicht gefunden",

@@ -32,6 +32,7 @@ import { canonicalMapsFields } from '../places/mapsLink.js'
 import { googlePlaceIdOrNull } from '../validation/validateFacility.js'
 import { isPublishedLocale, uniqueLocales } from '../languages/publishedLocales.js'
 import { databaseOrderColumn, SUBMISSION_ORDER_COLUMNS } from '../search/orderColumn.js'
+import { likeContainsPattern, listQueryValue } from '../search/listQuery.js'
 import { contactForStorage, facilityPartialForStorage } from './facilityService.js'
 import { approveCorrectionInTransaction, CorrectionApprovalRejected } from './facilityCorrectionService.js'
 import { cityExists } from './cityService.js'
@@ -319,6 +320,11 @@ function applySubmissionQueryFilters<O>(
         query = query.where('facilities_id', '=', filters.facilityId)
     }
 
+    const text = listQueryValue(filters.query)
+    if (text !== null) {
+        query = applySubmissionTextQuery(query, likeContainsPattern(text))
+    }
+
     for (const { flag, column } of SUBMISSION_EQ_QUERY_FILTERS) {
         const value = filters[flag]
 
@@ -328,6 +334,29 @@ function applySubmissionQueryFilters<O>(
     }
 
     return query
+}
+
+/**
+ * The moderation search box. Matches the id, the submitted professional name, the submitted clinic
+ * names, and the name of the clinic the row is linked to, which is how a correction names its clinic.
+ */
+function applySubmissionTextQuery<O>(
+    queryBuilder: SelectQueryBuilder<Database, 'submissions', O>,
+    pattern: string
+): SelectQueryBuilder<Database, 'submissions', O> {
+    return queryBuilder.where(eb => eb.or([
+        eb(sql<string>`submissions.id::text`, 'ilike', pattern),
+        eb('submissions.healthcare_professional_name', 'ilike', pattern),
+        eb(sql<string>`submissions.facility_partial->>'nameEn'`, 'ilike', pattern),
+        eb(sql<string>`submissions.facility_partial->>'nameJa'`, 'ilike', pattern),
+        eb.exists(eb.selectFrom('facilities')
+            .select('facilities.id')
+            .whereRef('facilities.id', '=', 'submissions.facilities_id')
+            .where(inner => inner.or([
+                inner('facilities.name_en', 'ilike', pattern),
+                inner('facilities.name_ja', 'ilike', pattern)
+            ])))
+    ]))
 }
 
 /** A submission nobody has decided yet: new, or under review. */
@@ -528,6 +557,8 @@ export async function searchSubmissions(
         } else {
             base = base.orderBy('created_date', 'desc')
         }
+        // Rows created together share a timestamp, so the id keeps every page stable.
+        base = base.orderBy('id', 'asc')
 
         // Apply pagination
         const rows = await base.limit(limit).offset(offset).execute()

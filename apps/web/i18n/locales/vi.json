@@ -537,7 +537,12 @@
     "openOtherReport": "Báo cáo ngày {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Không có bài gửi nào đang chờ xử lý"
+    "emptyNew": "Không có bài gửi mới. Hàng đợi đã trống.",
+    "emptyForReview": "Không có bài gửi nào chờ xét duyệt.",
+    "emptyApproved": "Chưa có bài gửi nào được duyệt.",
+    "emptyRejected": "Không có bài gửi bị từ chối.",
+    "emptyUserFeedback": "Không có phản hồi người dùng đang mở.",
+    "emptyQueues": "Không có bài gửi trong các hàng đợi đã chọn."
   },
   "modHealthcareProfessionalSection": {
     "healthcareProfessionalMedicalInfoHeading": "Thông tin Y tế của Chuyên gia Chăm sóc Sức khỏe.",
@@ -902,7 +907,19 @@
     "sortBy": "Sắp xếp theo {column}",
     "dragColumn": "Kéo để đổi chỗ cột {column}",
     "page": "Trang {page}",
-    "working": "Đang cập nhật các dòng đã chọn"
+    "working": "Đang cập nhật các dòng đã chọn",
+    "city": "Thành phố",
+    "unverifiedCity": "Thành phố chưa xác minh",
+    "specialty": "Chuyên khoa",
+    "licenseReview": "Xét duyệt giấy phép",
+    "licenseNeedsReview": "Cần xét duyệt",
+    "licenseConfirmed": "Đã xác nhận",
+    "retry": "Thử lại",
+    "clearSearch": "Xóa tìm kiếm",
+    "noResults": "Không có kết quả cho '{q}'",
+    "loading": "Đang tải danh sách",
+    "emptyFacilities": "Không có cơ sở nào để hiển thị.",
+    "emptyProfessionals": "Không có nhân viên y tế nào để hiển thị."
   },
   "errorPage": {
     "title": "404 - Chẩn đoán: Không tìm thấy trang",

@@ -25,12 +25,14 @@ import { stableStringify } from '~/utils/stableStringify'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
 import {
     DEFAULT_MODERATION_PAGE_SIZE,
+    LIST_SEARCH_DEBOUNCE_MS,
     loadPageInRange,
     MODERATION_PAGE_SIZES,
     nextListOrder,
     orderByInput,
     type ListOrder
 } from '~/utils/moderationTable'
+import type { ModerationListState } from '~/utils/moderationListQuery'
 import { useLocaleStore } from '~/stores/localeStore'
 import type { ServerResponse } from '~/typedefs/serverResponse'
 import { useTranslation } from '~/composables/useTranslation'
@@ -109,7 +111,8 @@ export const useHealthcareProfessionalsStore = defineStore(
         // Used for store the total number of healthcare professionals found by the current search query.
         const totalHealthcareProfessionalsCount: Ref<number> = ref(0)
         // Used for store the starting index (offset) for the current page of results.
-        const currentOffset = usePersistentFilters('professionals', 'offset', 0)
+        // The page lives in the URL (?page=), not in storage. The dashboard restores it from there.
+        const currentOffset: Ref<number> = ref(0)
         const itemsPerPage = usePersistentFilters(
             'professionals',
             'pageSize',
@@ -131,8 +134,10 @@ export const useHealthcareProfessionalsStore = defineStore(
         let professionalListRequest = 0
         // Names of the clinics linked to professionals on the moderation list, by facility id.
         const linkedFacilityNames: Ref<Record<string, CorrectionFacilityName>> = ref({})
-        /** True while the latest list request is in flight, so the table shows Chiko instead of "no results". */
+        /** True while the latest list request is in flight, so the table shows skeleton rows instead of "no results". */
         const isListLoading: Ref<boolean> = ref(false)
+        /** True when the latest list request failed. The table shows an error with Retry. */
+        const listError: Ref<boolean> = ref(false)
         const hasNextPage = computed(() => currentOffset.value + itemsPerPage.value < totalHealthcareProfessionalsCount.value)
         const hasPrevPage = computed(() => currentOffset.value > 0)
         const healthcareProfessionalSectionFields = reactive<HealthcareProfessional>({
@@ -306,6 +311,7 @@ export const useHealthcareProfessionalsStore = defineStore(
         async function loadHealthcareProfessionalList() {
             const request = ++professionalListRequest
             isListLoading.value = true
+            listError.value = false
             const query = listSearchQuery.value.trim()
             const orderBy = orderByInput(listOrder.value)
             try {
@@ -322,7 +328,10 @@ export const useHealthcareProfessionalsStore = defineStore(
                             ...(licenseReviewFilter.value ? { licenseReview: licenseReviewFilter.value } : {}),
                             ...(nameReviewFilter.value ? { nameReview: nameReviewFilter.value } : {})
                         }
-                        const { filteredSearchResults, totalCount } = await fetchHealthcareProfessionalsWithCount(filters)
+                        const { filteredSearchResults, totalCount, failed } = await fetchHealthcareProfessionalsWithCount(filters)
+                        if (failed) {
+                            throw new Error('The professional list request failed.')
+                        }
                         return { rows: filteredSearchResults, totalCount }
                     }
                 )
@@ -333,7 +342,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             } catch (error) {
                 if (request !== professionalListRequest) return
                 console.error(`Error fetching healthcare professionals: ${JSON.stringify(error)}`)
-                toastModerationLoadError('moderationListErrors.professionals')
+                listError.value = true
                 healthcareProfessionalList.value = []
                 totalHealthcareProfessionalsCount.value = 0
             } finally {
@@ -567,8 +576,21 @@ export const useHealthcareProfessionalsStore = defineStore(
             currentOffset.value = 0
             if (professionalSearchTimer) clearTimeout(professionalSearchTimer)
             professionalSearchTimer = setTimeout(() => {
+                professionalSearchTimer = undefined
                 loadHealthcareProfessionalList()
-            }, 300)
+            }, LIST_SEARCH_DEBOUNCE_MS)
+        }
+
+        /** Takes the list state from the URL without loading. A pending search is dropped. */
+        function restoreListState(state: ModerationListState) {
+            if (professionalSearchTimer) {
+                clearTimeout(professionalSearchTimer)
+                professionalSearchTimer = undefined
+            }
+            itemsPerPage.value = state.pageSize
+            currentOffset.value = state.offset
+            listSearchQuery.value = state.search
+            listOrder.value = state.order
         }
 
         /** The review chip's choice: one review queue, or null for every professional. */
@@ -592,6 +614,8 @@ export const useHealthcareProfessionalsStore = defineStore(
             searchHealthcareProfessionals,
             loadHealthcareProfessionalList,
             isListLoading,
+            listError,
+            restoreListState,
             healthcareProfessionalsData,
             filteredHealthcareProfessionalsData,
             listSearchQuery,
