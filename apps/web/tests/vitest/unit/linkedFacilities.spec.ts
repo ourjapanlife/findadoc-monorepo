@@ -2,6 +2,8 @@
 import { defineComponent, ref } from 'vue'
 import { mount, flushPromises } from '@vue/test-utils'
 import { expect } from 'chai'
+import { createI18n } from 'vue-i18n'
+import enUS from '~/i18n/locales/en.json'
 import ModLinkedFacilities from '~/components/moderation-panel/ModLinkedFacilities.vue'
 import {
     addFacilityLink,
@@ -9,6 +11,8 @@ import {
     facilityLinkLabel,
     removeFacilityLink
 } from '~/utils/linkedFacilities'
+
+const i18n = createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': enUS }, missingWarn: false })
 
 describe('linked facilities', () => {
     it('keeps a clinic that is not on the current page and labels it by name', () => {
@@ -72,7 +76,7 @@ describe('linked facilities', () => {
             }
         })
 
-        const wrapper = mount(Host)
+        const wrapper = mount(Host, { global: { plugins: [i18n] } })
         await flushPromises()
 
         expect(wrapper.get('[data-testid="linked-facilities"]').text()).to.include('Harbor Clinic')
@@ -110,7 +114,7 @@ describe('linked facilities', () => {
                 loadFacilities: async () => []
             }
         })
-        const wrapper = mount(Host, { attachTo: document.body })
+        const wrapper = mount(Host, { attachTo: document.body, global: { plugins: [i18n] } })
         const result = () => document.body.querySelector<HTMLElement>('[data-testid="mod-search-bar-search-result"]')
 
         await wrapper.get('input').trigger('focus')

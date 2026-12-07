@@ -1438,9 +1438,14 @@ export enum FacilitySource {
 /** Facility data embedded within a submission. */
 export type FacilitySubmission = {
   __typename?: 'FacilitySubmission';
+  /** City a moderator chose for this facility, from the city vocabulary. Null until one is chosen. */
+  cityId?: Maybe<Scalars['ID']['output']>;
   /** Submitted contact information. */
   contact?: Maybe<Contact>;
-  /** IDs of healthcare professionals associated with this facility. */
+  /**
+   * Existing healthcare professionals the moderator chose for this listing. Approval links them to
+   * the facility and creates no new professional.
+   */
   healthcareProfessionalIds: Array<Scalars['ID']['output']>;
   /** ID of an existing facility, if this submission updates one. */
   id?: Maybe<Scalars['ID']['output']>;
@@ -3012,7 +3017,10 @@ export type Submission = {
   facilityId?: Maybe<Scalars['ID']['output']>;
   /** Google Maps URL for the facility associated with this submission. */
   googleMapsUrl: Scalars['String']['output'];
-  /** The healthcare professional approval created from this listing. Null until then. */
+  /**
+   * The healthcare professional approval created from this listing, or the first existing one the
+   * moderator chose and approval linked. Null until then.
+   */
   healthcareProfessionalId?: Maybe<Scalars['ID']['output']>;
   /** Name of the healthcare professional being submitted. */
   healthcareProfessionalName: Scalars['String']['output'];
@@ -4228,6 +4236,7 @@ export type FacilityPlaceCandidateResolvers<ContextType = any, ParentType extend
 };
 
 export type FacilitySubmissionResolvers<ContextType = any, ParentType extends ResolversParentTypes['FacilitySubmission'] = ResolversParentTypes['FacilitySubmission']> = {
+  cityId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
   contact?: Resolver<Maybe<ResolversTypes['Contact']>, ParentType, ContextType>;
   healthcareProfessionalIds?: Resolver<Array<ResolversTypes['ID']>, ParentType, ContextType>;
   id?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;

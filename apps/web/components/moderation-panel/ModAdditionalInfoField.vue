@@ -5,6 +5,7 @@
     >
         <legend class="mb-2 text-sm font-medium text-primary-text">
             {{ t('modFacilitySection.additionalInfoLabel') }}
+            <ModOptionalMark />
         </legend>
         <p class="m-0 text-sm text-primary-text-muted">
             {{ t('modFacilitySection.additionalInfoHint') }}
@@ -19,7 +20,6 @@
                 data-testid="mod-facility-section-additional-info-en"
                 :maxlength="ADDITIONAL_INFO_MAX_LENGTH"
                 :readonly="!isEditing"
-                :tabindex="isEditing ? undefined : -1"
             />
         </label>
         <label class="field-label flex flex-col gap-1">
@@ -32,7 +32,6 @@
                 data-testid="mod-facility-section-additional-info-ja"
                 :maxlength="ADDITIONAL_INFO_MAX_LENGTH"
                 :readonly="!isEditing"
-                :tabindex="isEditing ? undefined : -1"
             />
         </label>
         <p

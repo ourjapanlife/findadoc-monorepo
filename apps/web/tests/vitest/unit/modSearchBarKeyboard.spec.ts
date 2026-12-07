@@ -1,5 +1,5 @@
 /// <reference types="vitest/globals" />
-import { defineComponent, ref, type Ref } from 'vue'
+import { defineComponent, isRef, ref, type Ref } from 'vue'
 import { mount, flushPromises } from '@vue/test-utils'
 import { expect } from 'chai'
 import { createI18n } from 'vue-i18n'
@@ -10,29 +10,47 @@ import ModInputField from '~/components/moderation-panel/ModInputField.vue'
 const i18n = createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': enUS }, missingWarn: false })
 const LANGUAGES = ['en_US', 'ja_JP', 'fr_FR']
 
-function mountLanguagePicker() {
+function mountLanguagePicker(options: { searchFailed?: boolean, searching?: boolean, onParentEscape?: () => void } = {}) {
     const selected = ref<string[]>([])
     const Host = defineComponent({
         components: { ModSearchBar },
         setup() {
-            return { selected, languages: LANGUAGES, display: (code: string) => [code] }
+            return {
+                selected,
+                languages: LANGUAGES,
+                searchFailed: options.searchFailed ?? false,
+                searching: options.searching ?? false,
+                display: (code: string) => [code],
+                // Stands in for a dialog that closes on Escape
+                onParentKeydown: (event: KeyboardEvent) => {
+                    if (event.key === 'Escape') {
+                        options.onParentEscape?.()
+                    }
+                }
+            }
         },
         template: `
-            <div>
+            <div @keydown="onParentKeydown">
                 <label for="locales">Spoken languages</label>
                 <ModSearchBar
                     v-model="selected"
                     input-id="locales"
                     place-holder-text="Search languages"
                     no-match-text="None"
+                    :search-failed="searchFailed"
+                    :searching="searching"
                     :fields-to-display-callback="display"
                     :default-suggestions="languages"
                 />
             </div>
         `
     })
-    const wrapper = mount(Host, { attachTo: document.body })
+    const wrapper = mount(Host, { attachTo: document.body, global: { plugins: [i18n] } })
     return { wrapper, selected }
+}
+
+function visibleOptions() {
+    return document.body.querySelectorAll('[data-testid="mod-search-bar-search-result"]')
 }
 
 describe('moderation search picker keyboard use', () => {
@@ -116,7 +134,7 @@ describe('moderation search picker keyboard use', () => {
                 />
             `
         })
-        const wrapper = mount(Host, { attachTo: document.body })
+        const wrapper = mount(Host, { attachTo: document.body, global: { plugins: [i18n] } })
         const input = wrapper.get('input')
 
         await input.trigger('focus')
@@ -133,6 +151,108 @@ describe('moderation search picker keyboard use', () => {
         const activeId = input.attributes('aria-activedescendant')
         const active = activeId === undefined ? null : document.getElementById(activeId)
         expect(active?.textContent).to.include('en_US')
+        wrapper.unmount()
+    })
+
+    it('closes the list on Escape without closing the dialog around it', async () => {
+        let parentEscapes = 0
+        const { wrapper } = mountLanguagePicker({ onParentEscape: () => { parentEscapes += 1 } })
+        const input = wrapper.get('input')
+
+        await input.trigger('focus')
+        await input.trigger('keydown', { key: 'Escape' })
+
+        expect(input.attributes('aria-expanded')).to.equal('false')
+        expect(visibleOptions()).to.have.length(0)
+        expect(parentEscapes).to.equal(0)
+
+        // With the list already closed, the next Escape belongs to the page.
+        await input.trigger('keydown', { key: 'Escape' })
+        expect(parentEscapes).to.equal(1)
+        wrapper.unmount()
+    })
+
+    it('does nothing on Enter after Escape', async () => {
+        const { wrapper, selected } = mountLanguagePicker()
+        const input = wrapper.get('input')
+
+        await input.trigger('focus')
+        await input.trigger('keydown', { key: 'Escape' })
+        await input.trigger('keydown', { key: 'Enter' })
+
+        expect(selected.value).to.deep.equal([])
+        expect(input.attributes('aria-expanded')).to.equal('false')
+        wrapper.unmount()
+    })
+
+    it('opens the list again on ArrowDown after Escape, without moving the highlight', async () => {
+        const { wrapper } = mountLanguagePicker()
+        const input = wrapper.get('input')
+
+        await input.trigger('focus')
+        await input.trigger('keydown', { key: 'Escape' })
+        await input.trigger('keydown', { key: 'ArrowDown' })
+
+        expect(input.attributes('aria-expanded')).to.equal('true')
+        expect(visibleOptions()).to.have.length(LANGUAGES.length)
+        const activeId = input.attributes('aria-activedescendant')
+        const active = activeId === undefined ? null : document.getElementById(activeId)
+        expect(active?.textContent).to.include('en_US')
+        wrapper.unmount()
+    })
+
+    it('opens the list again when the moderator types after Escape', async () => {
+        const { wrapper } = mountLanguagePicker()
+        const input = wrapper.get('input')
+
+        await input.trigger('focus')
+        await input.trigger('keydown', { key: 'Escape' })
+        await input.setValue('fr')
+
+        expect(input.attributes('aria-expanded')).to.equal('true')
+        wrapper.unmount()
+    })
+
+    it('announces the number of results in a polite live region', async () => {
+        const { wrapper } = mountLanguagePicker()
+        const status = wrapper.get('[data-testid="mod-search-bar-status"]')
+
+        expect(status.attributes('aria-live')).to.equal('polite')
+        expect(status.text()).to.equal('')
+
+        await wrapper.get('input').trigger('focus')
+
+        expect(status.text()).to.equal(`${LANGUAGES.length} results`)
+        wrapper.unmount()
+    })
+
+    it('says it is searching while a search runs, even with earlier results listed', async () => {
+        const { wrapper } = mountLanguagePicker({ searching: true })
+
+        await wrapper.get('input').trigger('focus')
+
+        expect(visibleOptions().length).to.equal(LANGUAGES.length)
+        expect(wrapper.get('[data-testid="mod-search-bar-status"]').text()).to.equal('Searching…')
+        wrapper.unmount()
+    })
+
+    it('says the search failed instead of "no match" when a search errors', async () => {
+        const { wrapper } = mountLanguagePicker({ searchFailed: true })
+        const input = wrapper.get('input')
+
+        await input.trigger('focus')
+        await input.setValue('zz')
+        const handedOver = wrapper.findComponent(ModSearchBar).emitted('searchInputChange')?.at(-1)?.[0]
+        if (!isRef(handedOver)) {
+            throw new Error('expected the search bar to hand over its results')
+        }
+        handedOver.value = []
+        await flushPromises()
+
+        const failed = document.body.querySelector('[data-testid="mod-search-bar-search-failed"]')
+        expect(failed?.textContent).to.include('Search failed. Try again.')
+        expect(document.body.querySelector('[data-testid="mod-search-bar-search-no-match"]')).to.equal(null)
+        expect(wrapper.get('[data-testid="mod-search-bar-status"]').text()).to.equal('Search failed. Try again.')
         wrapper.unmount()
     })
 })

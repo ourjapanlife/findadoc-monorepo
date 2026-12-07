@@ -50,19 +50,19 @@ describe('withProfessionalNameField', () => {
 
 describe('namesFromSubmittedName', () => {
     it('puts a Latin name under romaji, with a middle name when there are three parts', () => {
-        expect(namesFromSubmittedName(['Hanako', 'Rose', 'Tanaka'])).toEqual([
+        expect(namesFromSubmittedName('Hanako Rose Tanaka')).toEqual([
             { firstName: 'Hanako', middleName: 'Rose', lastName: 'Tanaka', locale: Locale.EnUs }
         ])
     })
 
     it('reads a Japanese name family name first', () => {
-        expect(namesFromSubmittedName(['田中', '花子'])).toEqual([
+        expect(namesFromSubmittedName('田中 花子')).toEqual([
             { lastName: '田中', firstName: '花子', locale: Locale.JaJp }
         ])
     })
 
     it('leaves a mixed or one-word name for the moderator', () => {
-        expect(namesFromSubmittedName(['Hanako', '田中'])).toEqual([])
-        expect(namesFromSubmittedName(['Hanako'])).toEqual([])
+        expect(namesFromSubmittedName('Hanako 田中')).toEqual([])
+        expect(namesFromSubmittedName('Hanako')).toEqual([])
     })
 })

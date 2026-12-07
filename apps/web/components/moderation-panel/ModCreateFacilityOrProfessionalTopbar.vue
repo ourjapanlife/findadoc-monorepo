@@ -38,10 +38,11 @@ import { useModerationScreenStore } from '~/stores/moderationScreenStore'
 import { useModalStore } from '~/stores/modalStore'
 import { handleModerationResponseErrors, toastUnexpectedModerationError } from '~/composables/useModerationResponseHandling'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
-import { guardWithErrorToast } from '~/composables/useModerationGuardFeedback'
+import { guardWithFieldErrors } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey } from '~/utils/formErrorMessage'
 import { hasBothProfessionalNames } from '~/utils/professionalNames'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
+import { useModerationFormValidation } from '~/composables/useModerationFormValidation'
 import {
     hasRequiredHealthcareProfessionalSelections,
     validateModerationFacilityFields
@@ -57,6 +58,7 @@ const modalStore = useModalStore()
 
 const toast = useAppToast()
 const { pending, run } = usePendingAction()
+const moderationForm = useModerationFormValidation()
 
 const { t, te } = useI18n()
 const buttonBaseClass = 'inline-flex min-h-11 w-full min-w-0 max-w-full flex-1 basis-[calc(50%-0.25rem)]'
@@ -92,8 +94,9 @@ const createFacilityOrHealthcareProfessionalUnchecked = async () => {
 
         const hasAllRequiredFields = validateHealthcareProfessionalFields()
 
-        if (guardWithErrorToast(
+        if (await guardWithFieldErrors(
             !hasBothNames,
+            moderationForm,
             toast,
             t,
             formErrorKey.professionalNamesRequired
@@ -101,8 +104,9 @@ const createFacilityOrHealthcareProfessionalUnchecked = async () => {
             return
         }
 
-        if (guardWithErrorToast(
+        if (await guardWithFieldErrors(
             !hasAllRequiredFields,
+            moderationForm,
             toast,
             t,
             formErrorKey.healthcareProfessionalFieldsIncomplete
@@ -129,8 +133,9 @@ const createFacilityOrHealthcareProfessionalUnchecked = async () => {
 
     if (moderationScreenStore.createFacilityScreenIsActive()) {
         const validateCreateFacilityFields = validateFacilityFields()
-        if (guardWithErrorToast(
+        if (await guardWithFieldErrors(
             !validateCreateFacilityFields,
+            moderationForm,
             toast,
             t,
             formErrorKey.facilityFieldsIncomplete

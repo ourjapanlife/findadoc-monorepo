@@ -1,5 +1,5 @@
 import { Locale, type LocalizedNameInput } from '@findadoc/graphql'
-import { hasJapaneseCharacters, hasLatinCharacters } from '~/utils/stringUtils'
+import { splitPersonName } from '@findadoc/utils'
 
 /**
  * A professional has two names: romaji (en_US) and Japanese script (ja_JP) (#282).
@@ -60,25 +60,15 @@ export function hasOtherLocaleNames(names: readonly LocalizedNameInput[]): boole
 }
 
 /**
- * A submitter types one free-text name. Put it under the locale its script belongs to, so the
- * moderator only fills the other one. Mixed or unknown text goes nowhere.
+ * A submitter types one free-text name. Put it under the locale its script belongs to with the
+ * shared `splitPersonName` rule, so the moderator only fills the other one. A name the rule cannot
+ * split goes nowhere.
  */
-export function namesFromSubmittedName(parts: readonly string[]): LocalizedNameInput[] {
-    const text = parts.join(' ')
-    const japanese = hasJapaneseCharacters(text)
-    const latin = hasLatinCharacters(text)
-
-    if (parts.length < 2 || parts.length > 3 || japanese === latin) {
+export function namesFromSubmittedName(raw: string): LocalizedNameInput[] {
+    const split = splitPersonName(raw)
+    if (split === null) {
         return []
     }
-    if (japanese) {
-        // Japanese is written family name first: 山田 花子.
-        return [{ lastName: parts[0] ?? '', firstName: parts.slice(1).join('・'), locale: Locale.JaJp }]
-    }
-    return [{
-        firstName: parts[0] ?? '',
-        ...(parts.length === 3 ? { middleName: parts[1] ?? '' } : {}),
-        lastName: parts[parts.length - 1] ?? '',
-        locale: Locale.EnUs
-    }]
+    const { locale, firstName, middleName, lastName } = split
+    return [{ firstName, ...(middleName === undefined ? {} : { middleName }), lastName, locale }]
 }

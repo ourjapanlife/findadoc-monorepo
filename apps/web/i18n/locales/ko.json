@@ -683,13 +683,16 @@
     "copy": "복사",
     "copied": "복사됨",
     "copyFailed": "ID를 복사할 수 없습니다. 선택해서 직접 복사하세요.",
-    "copyLabel": "{label} {id} 복사"
+    "copyLabel": "{label} {id} 복사",
+    "submissionId": "제출 ID"
   },
   "modEditSubmissionTopNav": {
     "update": "업데이트",
     "updateAndExit": "업데이트 후 나가기",
     "approve": "승인",
-    "reject": "거절"
+    "reject": "거절",
+    "approveAndNext": "승인 후 다음",
+    "rejectAndNext": "거절 후 다음"
   },
   "modCorrectionReview": {
     "reportedOn": "{date}에 신고됨",
@@ -795,23 +798,18 @@
   },
   "modFacilitySection": {
     "addresses": "주소",
-    "onlineLabel": "온라인 의료기관",
-    "onlineHint": "선택 사항입니다. 거리 주소가 없는 의료기관일 때만 선택하세요. 선택하면 주소, 도시, 지도가 필요하지 않습니다.",
-    "contactInformation": "연락처",
+    "onlineHint": "도로명 주소가 없는 병원은 ‘온라인 전용’을 선택하세요. 그러면 주소, 시구정촌, 지도 핀이 필요 없습니다.",
+    "contactInformation": "이름 및 연락처",
     "errorMessageFacilityId": "의료기관 ID를 찾을 수 없습니다",
-    "existingHPHeading": "이 기관의 현재 의료인",
     "facilityHeading": "의료기관 정보",
-    "googleMapsInformation": "Google 지도 정보",
     "placeMatchHeading": "Google 장소",
     "placeMatchFind": "일치하는 장소 찾기",
-    "placeMatchSave": "이 장소 ID 저장",
+    "placeMatchSave": "이 장소 연결",
     "placeMatchSaved": "장소 ID를 저장했습니다",
     "placeMatchLow": "신뢰도 낮음",
     "placeMatchHigh": "명확한 일치",
     "placeMatchEmpty": "이 클리닉과 일치하는 장소가 없습니다.",
-    "placeMatchCurrent": "저장된 장소 ID",
     "placeMatchError": "이 장소 ID를 저장할 수 없습니다.",
-    "addHealthcareProfessional": "기존 의료인 추가",
     "inputErrorMessageFacilityAddressLine1Ja": "일본어 주소가 올바르지 않습니다",
     "inputErrorMessageFacilityAddressLine1En": "영어 주소가 올바르지 않습니다",
     "inputErrorMessagePrefectureMismatch": "일본어 또는 영어 도도부현 이름이 일치하지 않습니다",
@@ -838,7 +836,6 @@
     "labelFacilityGoogleMapsUrl": "Google 지도 URL",
     "labelFacilityMapLatitude": "지도 위도",
     "labelFacilityMapLongitude": "지도 경도",
-    "noHPSelected": "선택한 의료인이 없습니다",
     "noHealthcareProfessionalFound": "일치하는 의료인을 찾을 수 없습니다",
     "placeholderTextFacilityAddressLine1En": "도로명 주소",
     "placeholderTextFacilityAddressLine2En": "건물, 호실 등",
@@ -864,7 +861,6 @@
     "placeholderTextFacilityWebsite": "예: http://www.example.com/",
     "fillFromMaps": "이 링크로 빈 칸 채우기",
     "fillFromMapsHint": "지도 링크에서 비어 있는 이름, 주소, 핀을 채웁니다. 이미 값이 있는 칸은 그대로 둡니다.",
-    "fillFromMapsDone": "지도 링크에서 빈 칸 {count}개를 채웠습니다.",
     "fillFromMapsNone": "이 링크로 채울 빈 칸이 없습니다.",
     "fillFromMapsFailed": "이 링크를 읽지 못했습니다. 지도에서 열어 내용을 복사하세요.",
     "japaneseInsuranceLabel": "일본 공적 의료보험",
@@ -899,7 +895,35 @@
     "verificationHint": "병원 웹사이트나 전화로 이름, 주소, 전화번호가 맞는지 확인한 뒤에만 확인됨으로 바꾸세요. 확인된 병원에는 작은 \"오류를 발견하셨나요?\" 링크가 표시됩니다. 다른 병원에는 확인을 도와 달라는 안내가 표시됩니다.",
     "verificationUnverified": "미확인",
     "verificationConfirmed": "확인됨",
-    "verificationNeedsCity": "이 병원을 확인하기 전에 도시를 설정하세요."
+    "verificationNeedsCity": "이 병원을 확인하기 전에 도시를 설정하세요.",
+    "locationHeading": "위치",
+    "locationKindLabel": "대면 또는 온라인 전용",
+    "locationInPerson": "대면 진료 병원",
+    "locationOnline": "온라인 전용",
+    "mapPinHeading": "지도 핀",
+    "labelFacilityPrefecture": "도도부현",
+    "placeholderSelectPrefecture": "도도부현 선택",
+    "labelFacilityCity": "시구정촌 (도쿄: 구)",
+    "citySearchPlaceholder": "입력해서 목록 검색",
+    "cityChoosePrefectureFirst": "먼저 도도부현을 선택하세요",
+    "cityWardHint": "도쿄에서는 구를 선택하세요. 그 밖의 지역에서는 정령지정도시의 구가 그 시에 속합니다. 후쿠오카의 하카타구는 후쿠오카시입니다.",
+    "cityNoMatch": "이 도도부현에 일치하는 시구정촌이 없습니다.",
+    "cityClear": "시구정촌 지우기",
+    "cityCantFind": "찾을 수 없나요? Google에서 시구정촌 검색",
+    "cityUnverified": "저장된 시구정촌 “{city}”은(는) 공식 목록에 없습니다. 해당하는 시구정촌을 선택하세요.",
+    "fillFromMapsFilled": "지도에서 입력함: {fields}. 저장하기 전에 강조 표시된 항목을 확인하세요.",
+    "fillFromMapsPickCity": "지도의 시구정촌이 공식 목록에 없습니다. 시구정촌을 선택하세요.",
+    "placeMatchLinked": "Google 장소에 연결됨",
+    "placeMatchSavesNow": "바로 저장",
+    "placeMatchSavesNowHint": "장소를 연결하면 바로 저장됩니다. ‘업데이트’를 기다리지 않습니다.",
+    "professionalsHeading": "이 병원의 의료인",
+    "professionalsEmpty": "이 병원에 연결된 의료인이 아직 없습니다.",
+    "professionalsSearchLabel": "의료인 추가",
+    "professionalNew": "신규",
+    "professionalRemoving": "업데이트 시 삭제",
+    "professionalRemove": "{name} 삭제",
+    "professionalUndo": "실행 취소",
+    "professionalUndoLabel": "{name} 유지"
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "의료기관을 업데이트하려면 의료기관 ID가 필요합니다",
@@ -913,8 +937,6 @@
     "placeholderTextNoteInput": "예: 병원 회신 대기 중",
     "searchExistingFacilities": "기존 의료기관 검색",
     "searchExistingHealthcareProfessionals": "기존 의료인 검색",
-    "submissionConfirmationAcceptanceButton": "예, 제출합니다",
-    "submissionConfirmationMessage": "이 양식을 제출하시겠습니까?",
     "rejectSubmissionConfirmationMessage": "이 제보를 거절하시겠습니까?",
     "rejectSubmissionConfirmationButton": "예, 제보를 거절합니다",
     "successMessageUpdated": "제보가 업데이트되었습니다",
@@ -928,18 +950,45 @@
     "confirmLinkProfessionalTitle": "이 의사를 연결할까요?",
     "confirmLinkProfessionalMessage": "새 의사 정보를 입력했습니다. 의사가 연결된 동안에는 그 정보가 사용되지 않습니다. 연결을 해제하면 양식에 그대로 남아 있습니다.",
     "linkedFacilityReplacesNew": "의사가 이 시설에 추가됩니다. 새 시설은 만들어지지 않으며, 새 시설 정보는 저장되지 않습니다.",
+    "linkedProfessionalsReplaceNew": "선택한 의사가 시설에 추가됩니다. 새 의사는 만들어지지 않으며, 새 의사 정보는 사용되지 않습니다.",
     "approvedReadOnly": "이 제출은 승인되어 수정할 수 없습니다.",
     "approvedEditPublished": "게시된 내용을 바꾸려면 클리닉이나 의사를 수정하세요.",
     "openApprovedFacility": "클리닉 수정",
-    "openApprovedProfessional": "의사 수정"
-  },
-  "modDashboardHealthcareProfessionalCard": {
-    "spokenLanguages": "구사 언어",
-    "editName": "이 이름 편집",
-    "closeEditName": "이 이름 편집 종료"
+    "openApprovedProfessional": "의사 수정",
+    "approveConfirmButton": "승인",
+    "approveOutcome": {
+      "createBoth": "의료기관 {clinic}과(와) 의사 {doctor}을(를) 새로 만들고 서로 연결합니다.",
+      "newDoctorExistingClinic": "의사 {doctor}을(를) 새로 만들고 기존 의료기관 {clinic}에 연결합니다.",
+      "newClinicExistingDoctor": "의료기관 {clinic}을(를) 새로 만들고 기존 의사 {doctor}을(를) 연결합니다.",
+      "linkExisting": "기존 의사 {doctor}을(를) 기존 의료기관 {clinic}에 연결합니다. 새로 만드는 항목은 없습니다."
+    },
+    "submittedOn": "{date}에 제출됨",
+    "approveProblemsHeading": "승인하려면 다음이 필요합니다. 수정한 뒤 다시 승인하세요:",
+    "approveProblemInsuranceSource": "자비 진료 출처 메모",
+    "approveProblemSpecialties": "진료과",
+    "approveWarningMapsMatch": "먼저 확인: 지도 링크가 등록된 의료기관 {clinic}과(와) 일치합니다.",
+    "approveWarningClinicDuplicates": "먼저 확인: 이름이나 전화번호가 같은 등록된 의료기관: {clinics}.",
+    "approveWarningDoctorDuplicates": "먼저 확인: 이름이 같은 등록된 의사: {doctors}.",
+    "queueEmpty": "이 대기열의 마지막 제출이었습니다.",
+    "submittedName": "제출된 이름",
+    "submittedNameReadAsRomaji": "로마자 이름으로 입력함: {name}",
+    "submittedNameReadAsJapanese": "일본어 이름으로 입력함: {name}",
+    "submittedNameNotSplit": "자동으로 나누지 못했습니다. 아래에 두 이름을 모두 입력하세요.",
+    "submittedNameFamily": "성 {name}",
+    "submittedNameGiven": "이름 {name}",
+    "submittedNameMiddle": "중간 이름 {name}",
+    "possibleDuplicateClinics": "같은 곳일 수 있는 등록된 의료기관",
+    "possibleDuplicateDoctors": "이름이 같은 등록된 의사",
+    "useExistingDoctor": "이 의사 사용",
+    "duplicateReasonName": "같은 이름",
+    "duplicateReasonPhone": "같은 전화번호"
   },
   "modInputField": {
-    "optional": "선택"
+    "optional": "선택",
+    "required": "필수 항목입니다.",
+    "invalid": "이 값을 확인하세요.",
+    "chooseOne": "하나를 선택하세요.",
+    "chooseAtLeastOne": "하나 이상 선택하세요."
   },
   "modListContainerItem": {
     "newSubmission": "신규",
@@ -1255,7 +1304,11 @@
     "previewHint": "미리보기입니다. 바꾸기 전에 편집으로 전환하세요.",
     "editHint": "편집 중입니다. 읽기만 할 때는 미리보기로 돌아가세요.",
     "notFoundTitle": "이 기록을 불러올 수 없습니다",
-    "notFoundMessage": "존재하지 않거나 연결에 실패했을 수 있습니다. 돌아가서 목록에서 여세요. 이 화면에서는 저장할 수 없습니다."
+    "notFoundMessage": "존재하지 않거나 연결에 실패했을 수 있습니다. 돌아가서 목록에서 여세요. 이 화면에서는 저장할 수 없습니다.",
+    "modeLabel": "양식 모드",
+    "switchToEdit": "바꾸려면 편집으로 전환하세요",
+    "requiredLegend": "\"선택\"으로 표시된 항목을 제외한 모든 항목은 필수입니다.",
+    "errorSummaryHeading": "저장하기 전에 다음 항목을 고치세요:"
   },
   "toast": {
     "successTitle": "완료",
@@ -1768,7 +1821,8 @@
   "moderationListErrors": {
     "submissions": "제출 목록을 불러오지 못했습니다. 다시 시도해 주세요.",
     "facilities": "의료기관을 불러오지 못했습니다. 다시 시도해 주세요.",
-    "professionals": "의료인을 불러오지 못했습니다. 다시 시도해 주세요."
+    "professionals": "의료인을 불러오지 못했습니다. 다시 시도해 주세요.",
+    "linkedProfessionals": "이 시설의 의료인을 불러오지 못했습니다. 페이지를 새로 고친 후 다시 시도하세요."
   },
   "paymentOptions": {
     "types": {
@@ -1825,5 +1879,36 @@
   },
   "legalPages": {
     "japaneseGoverns": "이 페이지의 다른 언어 번역은 편의를 위한 것입니다. 번역이 일본어판과 다를 경우 일본어판이 우선합니다."
+  },
+  "modSearchBar": {
+    "searching": "검색 중…",
+    "searchFailed": "검색에 실패했습니다. 다시 시도해 주세요.",
+    "resultCount": "결과 없음 | 결과 {count}개 | 결과 {count}개"
+  },
+  "modTokenList": {
+    "noneSelected": "선택 안 함",
+    "remove": "{name} 삭제"
+  },
+  "degreeNames": {
+    "CNM": "공인 간호조산사",
+    "DC": "카이로프랙틱 박사",
+    "DDS": "치과외과 박사",
+    "DMD": "치의학 박사",
+    "DNP": "간호실무 박사",
+    "DO": "정골의학 박사",
+    "DPM": "족부의학 박사",
+    "DPT": "물리치료 박사",
+    "DSW": "사회복지 박사",
+    "DSc": "이학 박사",
+    "DVM": "수의학 박사",
+    "EdD": "교육학 박사",
+    "MD": "의학 박사",
+    "MPH": "보건학 석사",
+    "NP": "전문간호사",
+    "OD": "검안학 박사",
+    "PA": "의사 보조인",
+    "PhD": "철학 박사",
+    "PharmD": "약학 박사",
+    "PsyD": "심리학 박사"
   }
 }

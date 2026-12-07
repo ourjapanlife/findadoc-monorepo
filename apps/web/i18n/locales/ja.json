@@ -418,7 +418,9 @@
     "updateAndExit": "更新して終了",
     "approve": "承認",
     "reject": "見送る",
-    "update": "更新"
+    "update": "更新",
+    "approveAndNext": "承認して次へ",
+    "rejectAndNext": "見送って次へ"
   },
   "modCorrectionReview": {
     "reportedOn": "{date}に報告",
@@ -528,8 +530,6 @@
     "labelHealthcareProfessionalFirstName": "名",
     "labelHealthcareProfessionalLastName": "姓",
     "labelHealthcareProfessionalMiddleName": "ミドルネーム",
-    "submissionConfirmationAcceptanceButton": "送信する",
-    "submissionConfirmationMessage": "このフォームを送信しますか？",
     "errorMessageFacilityId": "医療機関を更新するには ID が必要です",
     "submissionRejected": "申請を却下しました",
     "rejectSubmissionConfirmationMessage": "この投稿を却下しますか？",
@@ -549,10 +549,38 @@
     "confirmLinkProfessionalTitle": "この医師を紐付けますか？",
     "confirmLinkProfessionalMessage": "新しい医師の情報が入力されています。医師を紐付けている間、その情報は使われません。紐付けを外すとフォームに残っています。",
     "linkedFacilityReplacesNew": "医師はこの医療機関に追加されます。新しい医療機関は作成されず、新規医療機関の入力内容は保存されません。",
+    "linkedProfessionalsReplaceNew": "選んだ医師がこの医療機関に追加されます。新しい医師は作成されず、新規医師の入力内容は使われません。",
     "approvedReadOnly": "この申請は承認済みのため、編集できません。",
     "approvedEditPublished": "公開した内容を変えるには、医療機関または医師を編集してください。",
     "openApprovedFacility": "医療機関を編集",
-    "openApprovedProfessional": "医師を編集"
+    "openApprovedProfessional": "医師を編集",
+    "approveConfirmButton": "承認",
+    "approveOutcome": {
+      "createBoth": "医療機関「{clinic}」と医師「{doctor}」を新しく作成し、互いにリンクします。",
+      "newDoctorExistingClinic": "医師「{doctor}」を新しく作成し、登録済みの医療機関「{clinic}」にリンクします。",
+      "newClinicExistingDoctor": "医療機関「{clinic}」を新しく作成し、登録済みの医師「{doctor}」をリンクします。",
+      "linkExisting": "登録済みの医師「{doctor}」を登録済みの医療機関「{clinic}」にリンクします。新しい登録は作成しません。"
+    },
+    "submittedOn": "{date}に投稿",
+    "approveProblemsHeading": "承認するには次の項目が必要です。直してから、もう一度承認してください:",
+    "approveProblemInsuranceSource": "自費診療の情報源メモ",
+    "approveProblemSpecialties": "診療科",
+    "approveWarningMapsMatch": "先に確認: マップのリンクが登録済みの医療機関「{clinic}」と一致します。",
+    "approveWarningClinicDuplicates": "先に確認: 名前または電話番号が同じ登録済みの医療機関: {clinics}",
+    "approveWarningDoctorDuplicates": "先に確認: 名前が同じ登録済みの医師: {doctors}",
+    "queueEmpty": "このキューの最後の投稿でした。",
+    "submittedName": "投稿された名前",
+    "submittedNameReadAsRomaji": "ローマ字の名前として入力しました: {name}",
+    "submittedNameReadAsJapanese": "日本語の名前として入力しました: {name}",
+    "submittedNameNotSplit": "自動では分けられませんでした。下に両方の名前を入力してください。",
+    "submittedNameFamily": "姓 {name}",
+    "submittedNameGiven": "名 {name}",
+    "submittedNameMiddle": "ミドルネーム {name}",
+    "possibleDuplicateClinics": "同じ医療機関かもしれない登録済みの医療機関",
+    "possibleDuplicateDoctors": "名前が同じ登録済みの医師",
+    "useExistingDoctor": "この医師を使う",
+    "duplicateReasonName": "名前が同じ",
+    "duplicateReasonPhone": "電話番号が同じ"
   },
   "modPanelSubmissionLeftNavbar": {
     "facilityNameUnknown": "医療機関名が不明",
@@ -584,24 +612,20 @@
   },
   "modFacilitySection": {
     "addresses": "住所",
-    "onlineLabel": "オンラインの医療機関",
-    "onlineHint": "任意です。番地のない医療機関のときだけ選んでください。選ぶと住所・市区町村・地図は不要になります。",
-    "contactInformation": "連絡先",
+    "onlineHint": "住所のないクリニックは「オンラインのみ」を選んでください。住所、市区町村、地図のピンは不要になります。",
+    "contactInformation": "名称と連絡先",
     "facilityHeading": "医療機関の情報",
-    "googleMapsInformation": "Google マップの情報",
     "fillFromMaps": "空の欄をこのリンクから入力",
     "fillFromMapsHint": "空の名称、住所、ピンを Maps のリンクから入れます。すでに入っている欄はそのままです。",
-    "fillFromMapsDone": "Maps のリンクから空の欄を {count} 件入力しました。",
     "fillFromMapsNone": "このリンクから入れる空の欄はありませんでした。",
     "fillFromMapsFailed": "このリンクを読めませんでした。Maps で開いて内容を写してください。",
     "placeMatchHeading": "Google の場所",
     "placeMatchFind": "一致する場所を探す",
-    "placeMatchSave": "この場所 ID を保存",
+    "placeMatchSave": "この場所をリンク",
     "placeMatchSaved": "場所 ID を保存しました",
     "placeMatchLow": "一致の確度が低い",
     "placeMatchHigh": "一致の確度が高い",
     "placeMatchEmpty": "このクリニックに一致する場所はありません。",
-    "placeMatchCurrent": "保存済みの場所 ID",
     "placeMatchError": "この場所 ID は保存できませんでした。",
     "inputErrorMessageFacilityAddressLine1Ja": "日本語の住所が無効です",
     "inputErrorMessageFacilityAddressLine1En": "英語の住所が無効です",
@@ -652,9 +676,6 @@
     "placeholderTextFacilityWebsite": "例：http://www.example.com/",
     "placeholderTextFacilityAddressLine1En": "番地以降",
     "errorMessageFacilityId": "医療機関の ID が見つかりません",
-    "existingHPHeading": "この医療機関の医療従事者",
-    "addHealthcareProfessional": "既存の医療従事者を追加",
-    "noHPSelected": "医療従事者が選択されていません",
     "noHealthcareProfessionalFound": "一致する医療従事者はいません",
     "japaneseInsuranceLabel": "公的医療保険",
     "japaneseInsuranceUnknown": "不明。利用者には何も表示されない。",
@@ -688,7 +709,35 @@
     "verificationHint": "名前・住所・電話番号がクリニックのウェブサイトか電話で確認できたときだけ「確認済み」にしてください。確認済みのクリニックには「誤りを見つけましたか？」の小さなリンクが表示されます。それ以外のクリニックには、確認への協力を読者にお願いするカードが表示されます。",
     "verificationUnverified": "未確認",
     "verificationConfirmed": "確認済み",
-    "verificationNeedsCity": "確認済みにする前に市区町村を設定してください。"
+    "verificationNeedsCity": "確認済みにする前に市区町村を設定してください。",
+    "locationHeading": "所在地",
+    "locationKindLabel": "実店舗かオンラインのみか",
+    "locationInPerson": "実店舗のクリニック",
+    "locationOnline": "オンラインのみ",
+    "mapPinHeading": "地図のピン",
+    "labelFacilityPrefecture": "都道府県",
+    "placeholderSelectPrefecture": "都道府県を選択",
+    "labelFacilityCity": "市区町村（東京都は区）",
+    "citySearchPlaceholder": "入力して一覧を検索",
+    "cityChoosePrefectureFirst": "先に都道府県を選んでください",
+    "cityWardHint": "東京都では区を選びます。それ以外では、政令指定都市の区はその市に含まれます。福岡市博多区は福岡市です。",
+    "cityNoMatch": "この都道府県に一致する市区町村はありません。",
+    "cityClear": "市区町村をクリア",
+    "cityCantFind": "見つからない場合は Google で市区町村を検索",
+    "cityUnverified": "保存されている市区町村「{city}」は公式の一覧にありません。該当する市区町村を選んでください。",
+    "fillFromMapsFilled": "マップから入力しました：{fields}。保存する前に、強調表示された項目を確認してください。",
+    "fillFromMapsPickCity": "マップの市区町村は公式の一覧にありません。市区町村を選んでください。",
+    "placeMatchLinked": "Google の場所にリンク済み",
+    "placeMatchSavesNow": "すぐに保存",
+    "placeMatchSavesNowHint": "場所をリンクすると、すぐに保存されます。「更新」を待ちません。",
+    "professionalsHeading": "このクリニックの医療従事者",
+    "professionalsEmpty": "このクリニックにリンクされた医療従事者はまだいません。",
+    "professionalsSearchLabel": "医療従事者を追加",
+    "professionalNew": "新規",
+    "professionalRemoving": "「更新」で削除",
+    "professionalRemove": "{name} を削除",
+    "professionalUndo": "元に戻す",
+    "professionalUndoLabel": "{name} を残す"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "更新して終了",
@@ -738,7 +787,8 @@
     "copy": "コピー",
     "copied": "コピーしました",
     "copyFailed": "IDをコピーできませんでした。選択して手動でコピーしてください。",
-    "copyLabel": "{label} {id} をコピー"
+    "copyLabel": "{label} {id} をコピー",
+    "submissionId": "投稿ID"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "うまくいきませんでした。もう一度お試しください。",
@@ -786,11 +836,6 @@
     "alreadyHidden": "この施設はすでに非表示です。ページを再読み込みして確認してください。",
     "notHidden": "この施設は非表示ではありません。ページを再読み込みして確認してください。",
     "facilityHidden": "この施設は非表示です。アーカイブする前に表示に戻してください。"
-  },
-  "modDashboardHealthcareProfessionalCard": {
-    "spokenLanguages": "対応言語",
-    "editName": "この名前を編集",
-    "closeEditName": "この名前の編集をやめる"
   },
   "specialties": {
     "allergyAndImmunology": "アレルギー科・免疫科",
@@ -893,10 +938,18 @@
     "previewHint": "プレビューです。変更する前に編集に切り替えてください。",
     "editHint": "編集中です。読むだけならプレビューに戻してください。",
     "notFoundTitle": "このレコードを読み込めませんでした",
-    "notFoundMessage": "存在しないか、接続に失敗した可能性があります。戻って一覧から開いてください。この画面では保存できません。"
+    "notFoundMessage": "存在しないか、接続に失敗した可能性があります。戻って一覧から開いてください。この画面では保存できません。",
+    "modeLabel": "フォームのモード",
+    "switchToEdit": "変更するには編集に切り替えてください",
+    "requiredLegend": "「任意」と書かれた項目以外はすべて必須です。",
+    "errorSummaryHeading": "保存する前に次の項目を直してください:"
   },
   "modInputField": {
-    "optional": "任意"
+    "optional": "任意",
+    "required": "この項目は必須です。",
+    "invalid": "この値を確認してください。",
+    "chooseOne": "1つ選んでください。",
+    "chooseAtLeastOne": "1つ以上選んでください。"
   },
   "pagination": {
     "of": "/",
@@ -1768,7 +1821,8 @@
   "moderationListErrors": {
     "submissions": "申請を読み込めませんでした。もう一度お試しください。",
     "facilities": "医療機関を読み込めませんでした。もう一度お試しください。",
-    "professionals": "医療従事者を読み込めませんでした。もう一度お試しください。"
+    "professionals": "医療従事者を読み込めませんでした。もう一度お試しください。",
+    "linkedProfessionals": "この医療機関の医療従事者を読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
   },
   "paymentOptions": {
     "types": {
@@ -1825,5 +1879,36 @@
   },
   "legalPages": {
     "japaneseGoverns": "このページは日本語版が正本です。各言語の翻訳は参考のためのもので、内容が異なる場合は日本語版が優先します。"
+  },
+  "modSearchBar": {
+    "searching": "検索中…",
+    "searchFailed": "検索できませんでした。もう一度お試しください。",
+    "resultCount": "結果なし | {count}件の結果 | {count}件の結果"
+  },
+  "modTokenList": {
+    "noneSelected": "未選択",
+    "remove": "{name}を削除"
+  },
+  "degreeNames": {
+    "CNM": "認定看護助産師",
+    "DC": "カイロプラクティック博士",
+    "DDS": "歯科外科学博士",
+    "DMD": "歯科医学博士",
+    "DNP": "看護実践博士",
+    "DO": "オステオパシー医学博士",
+    "DPM": "足病医学博士",
+    "DPT": "理学療法博士",
+    "DSW": "ソーシャルワーク博士",
+    "DSc": "理学博士",
+    "DVM": "獣医学博士",
+    "EdD": "教育学博士",
+    "MD": "医師",
+    "MPH": "公衆衛生学修士",
+    "NP": "ナース・プラクティショナー",
+    "OD": "検眼医",
+    "PA": "フィジシャン・アシスタント",
+    "PhD": "博士（PhD）",
+    "PharmD": "薬学博士",
+    "PsyD": "心理学博士"
   }
 }

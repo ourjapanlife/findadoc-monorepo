@@ -411,7 +411,9 @@
     "updateAndExit": "Сохранить и выцйи",
     "approve": "Одобрить",
     "reject": "Отклонить",
-    "update": "Обновить"
+    "update": "Обновить",
+    "approveAndNext": "Одобрить и далее",
+    "rejectAndNext": "Отклонить и далее"
   },
   "modCorrectionReview": {
     "reportedOn": "Сообщено {date}",
@@ -521,8 +523,6 @@
     "labelHealthcareProfessionalFirstName": "Имя",
     "labelHealthcareProfessionalLastName": "Фамилия",
     "labelHealthcareProfessionalMiddleName": "Отчество или второе имя",
-    "submissionConfirmationAcceptanceButton": "Да, отправить",
-    "submissionConfirmationMessage": "Отправить эту форму?",
     "errorMessageFacilityId": "Для обновления учреждения нужен ID",
     "submissionRejected": "Заявка отклонена",
     "rejectSubmissionConfirmationMessage": "Отклонить эту заявку?",
@@ -542,10 +542,38 @@
     "confirmLinkProfessionalTitle": "Связать этого врача?",
     "confirmLinkProfessionalMessage": "Вы ввели данные нового врача. Пока врач связан, эти данные не используются. Они останутся в форме, если вы удалите связь.",
     "linkedFacilityReplacesNew": "Врач будет добавлен в это учреждение. Новое учреждение не создаётся, а данные нового учреждения не сохраняются.",
+    "linkedProfessionalsReplaceNew": "Выбранные врачи будут добавлены в учреждение. Новый врач не создаётся, а данные нового врача не используются.",
     "approvedReadOnly": "Эта заявка одобрена, и изменить её нельзя.",
     "approvedEditPublished": "Чтобы изменить опубликованное, отредактируйте клинику или врача.",
     "openApprovedFacility": "Изменить клинику",
-    "openApprovedProfessional": "Изменить врача"
+    "openApprovedProfessional": "Изменить врача",
+    "approveConfirmButton": "Одобрить",
+    "approveOutcome": {
+      "createBoth": "Создаёт клинику {clinic} и врача {doctor} и связывает их.",
+      "newDoctorExistingClinic": "Создаёт врача {doctor} и связывает его с существующей клиникой {clinic}.",
+      "newClinicExistingDoctor": "Создаёт клинику {clinic} и связывает с ней существующего врача {doctor}.",
+      "linkExisting": "Связывает существующего врача {doctor} с существующей клиникой {clinic}. Ничего нового не создаётся."
+    },
+    "submittedOn": "Отправлено {date}",
+    "approveProblemsHeading": "Для одобрения не хватает этого. Исправьте и одобрите снова:",
+    "approveProblemInsuranceSource": "Заметка об источнике (только платно)",
+    "approveProblemSpecialties": "Специальности",
+    "approveWarningMapsMatch": "Сначала проверьте: ссылка на Карты совпадает с клиникой из каталога {clinic}.",
+    "approveWarningClinicDuplicates": "Сначала проверьте: клиники из каталога с тем же названием или телефоном: {clinics}.",
+    "approveWarningDoctorDuplicates": "Сначала проверьте: врачи из каталога с тем же именем: {doctors}.",
+    "queueEmpty": "Это была последняя заявка в этой очереди.",
+    "submittedName": "Указанное имя",
+    "submittedNameReadAsRomaji": "Вписано как имя ромадзи: {name}",
+    "submittedNameReadAsJapanese": "Вписано как японское имя: {name}",
+    "submittedNameNotSplit": "Не удалось разделить автоматически. Введите оба имени ниже.",
+    "submittedNameFamily": "фамилия {name}",
+    "submittedNameGiven": "имя {name}",
+    "submittedNameMiddle": "второе имя {name}",
+    "possibleDuplicateClinics": "Клиники из каталога, которые могут быть той же",
+    "possibleDuplicateDoctors": "Врачи из каталога с тем же именем",
+    "useExistingDoctor": "Выбрать этого врача",
+    "duplicateReasonName": "то же название",
+    "duplicateReasonPhone": "тот же телефон"
   },
   "login": {
     "checkingauth": "Проверка входа…",
@@ -584,19 +612,16 @@
   },
   "modFacilitySection": {
     "addresses": "Адреса",
-    "onlineLabel": "Онлайн-учреждение",
-    "onlineHint": "Необязательно. Отметьте только если у учреждения нет уличного адреса. Тогда адрес, город и карта не нужны.",
-    "contactInformation": "Контакты",
+    "onlineHint": "Выберите «Только онлайн» для клиники без почтового адреса. Тогда адрес, город и метка на карте не нужны.",
+    "contactInformation": "Название и контакты",
     "facilityHeading": "Сведения об учреждении",
-    "googleMapsInformation": "Сведения Google Maps",
     "placeMatchHeading": "Место Google",
     "placeMatchFind": "Найти подходящие места",
-    "placeMatchSave": "Сохранить этот place ID",
+    "placeMatchSave": "Привязать это место",
     "placeMatchSaved": "Place ID сохранён",
     "placeMatchLow": "Низкая уверенность",
     "placeMatchHigh": "Явное совпадение",
     "placeMatchEmpty": "Ни одно место не совпало с этой клиникой.",
-    "placeMatchCurrent": "Сохранённый place ID",
     "placeMatchError": "Не удалось сохранить этот place ID.",
     "inputErrorMessageFacilityAddressLine1Ja": "Неверный адрес на японском",
     "inputErrorMessageFacilityAddressLine1En": "Неверный адрес на английском",
@@ -647,13 +672,9 @@
     "placeholderTextFacilityWebsite": "напр. http://www.example.com/",
     "placeholderTextFacilityAddressLine1En": "Улица и дом",
     "errorMessageFacilityId": "ID учреждения не найден",
-    "existingHPHeading": "Текущие специалисты в учреждении",
-    "addHealthcareProfessional": "Добавить существующего специалиста",
-    "noHPSelected": "Специалист не выбран",
     "noHealthcareProfessionalFound": "Подходящие специалисты не найдены",
     "fillFromMaps": "Заполнить пустые поля по этой ссылке",
     "fillFromMapsHint": "Заполняет пустые название, адрес и метку из ссылки Maps. Поля, в которых уже есть значение, не меняются.",
-    "fillFromMapsDone": "Из ссылки Maps заполнено пустых полей: {count}.",
     "fillFromMapsNone": "Пустых полей для заполнения по этой ссылке не осталось.",
     "fillFromMapsFailed": "Не удалось прочитать эту ссылку. Откройте её в Maps и скопируйте данные.",
     "japaneseInsuranceLabel": "Японская государственная медицинская страховка",
@@ -688,7 +709,35 @@
     "verificationHint": "Подтверждайте клинику только после того, как её сайт или звонок подтвердят указанные здесь название, адрес и телефон. У подтверждённой клиники есть небольшая ссылка «Нашли ошибку?». Для остальных читателей просят помочь с подтверждением.",
     "verificationUnverified": "Не проверена",
     "verificationConfirmed": "Подтверждена",
-    "verificationNeedsCity": "Укажите город, прежде чем подтверждать эту клинику."
+    "verificationNeedsCity": "Укажите город, прежде чем подтверждать эту клинику.",
+    "locationHeading": "Местоположение",
+    "locationKindLabel": "Очно или только онлайн",
+    "locationInPerson": "Очная клиника",
+    "locationOnline": "Только онлайн",
+    "mapPinHeading": "Метка на карте",
+    "labelFacilityPrefecture": "Префектура",
+    "placeholderSelectPrefecture": "Выберите префектуру",
+    "labelFacilityCity": "Город (Токио: район)",
+    "citySearchPlaceholder": "Введите текст для поиска по списку",
+    "cityChoosePrefectureFirst": "Сначала выберите префектуру",
+    "cityWardHint": "В Токио выберите район. В других местах район города, определённого указом, относится к этому городу: район Хаката в Фукуоке — это Фукуока.",
+    "cityNoMatch": "В этой префектуре нет подходящего города.",
+    "cityClear": "Очистить город",
+    "cityCantFind": "Не нашли? Найдите город в Google",
+    "cityUnverified": "Сохранённого города «{city}» нет в официальном списке. Выберите город, к которому он относится.",
+    "fillFromMapsFilled": "Заполнено из Карт: {fields}. Проверьте выделенные поля перед сохранением.",
+    "fillFromMapsPickCity": "Карты указали город, которого нет в официальном списке. Выберите город.",
+    "placeMatchLinked": "Привязано к месту Google",
+    "placeMatchSavesNow": "Сохраняется сразу",
+    "placeMatchSavesNowHint": "Привязка места сохраняется сразу и не ждёт кнопки «Обновить».",
+    "professionalsHeading": "Специалисты этой клиники",
+    "professionalsEmpty": "К этой клинике пока не привязан ни один специалист.",
+    "professionalsSearchLabel": "Добавить специалиста",
+    "professionalNew": "Новый",
+    "professionalRemoving": "Будет удалён при обновлении",
+    "professionalRemove": "Удалить {name}",
+    "professionalUndo": "Отменить",
+    "professionalUndoLabel": "Оставить {name}"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "Обновить и выйти",
@@ -738,7 +787,8 @@
     "copy": "Копировать",
     "copied": "Скопировано",
     "copyFailed": "Не удалось скопировать ID. Выделите и скопируйте его вручную.",
-    "copyLabel": "Копировать {label} {id}"
+    "copyLabel": "Копировать {label} {id}",
+    "submissionId": "ID заявки"
   },
   "serverErrorMessages": {
     "genericErrorMessage": "Не удалось выполнить действие. Попробуйте ещё раз.",
@@ -786,11 +836,6 @@
     "alreadyHidden": "Это учреждение уже скрыто. Обновите страницу, чтобы увидеть это.",
     "notHidden": "Это учреждение не скрыто. Обновите страницу, чтобы увидеть это.",
     "facilityHidden": "Это учреждение скрыто. Покажите его снова, прежде чем архивировать."
-  },
-  "modDashboardHealthcareProfessionalCard": {
-    "spokenLanguages": "Языки общения",
-    "editName": "Изменить это имя",
-    "closeEditName": "Закончить изменение имени"
   },
   "specialties": {
     "allergyAndImmunology": "Аллергология и иммунология",
@@ -888,7 +933,11 @@
     "kyushu": "Кюсю и Окинава"
   },
   "modInputField": {
-    "optional": "Необязательно"
+    "optional": "Необязательно",
+    "required": "Это поле обязательно.",
+    "invalid": "Проверьте это значение.",
+    "chooseOne": "Выберите вариант.",
+    "chooseAtLeastOne": "Выберите хотя бы один вариант."
   },
   "pagination": {
     "of": "из",
@@ -1255,7 +1304,11 @@
     "previewHint": "Просмотр. Переключитесь на изменение, прежде чем что-либо править.",
     "editHint": "Изменение. Вернитесь к просмотру, если нужно только читать.",
     "notFoundTitle": "Не удалось загрузить эту запись",
-    "notFoundMessage": "Возможно, её нет, или соединение не удалось. Вернитесь и откройте её из списка. Здесь ничего нельзя сохранить."
+    "notFoundMessage": "Возможно, её нет, или соединение не удалось. Вернитесь и откройте её из списка. Здесь ничего нельзя сохранить.",
+    "modeLabel": "Режим формы",
+    "switchToEdit": "Чтобы изменить, переключитесь на изменение",
+    "requiredLegend": "Все поля обязательны, кроме отмеченных как необязательные.",
+    "errorSummaryHeading": "Исправьте эти поля перед сохранением:"
   },
   "toast": {
     "successTitle": "Готово",
@@ -1768,7 +1821,8 @@
   "moderationListErrors": {
     "submissions": "Не удалось загрузить заявки. Попробуйте снова.",
     "facilities": "Не удалось загрузить клиники. Попробуйте снова.",
-    "professionals": "Не удалось загрузить медицинских специалистов. Попробуйте снова."
+    "professionals": "Не удалось загрузить медицинских специалистов. Попробуйте снова.",
+    "linkedProfessionals": "Не удалось загрузить специалистов этого учреждения. Перезагрузите страницу и попробуйте снова."
   },
   "paymentOptions": {
     "types": {
@@ -1825,5 +1879,36 @@
   },
   "legalPages": {
     "japaneseGoverns": "Эта страница доступна и на других языках для удобства. Если перевод расходится с японской версией, действует японская версия."
+  },
+  "modSearchBar": {
+    "searching": "Поиск…",
+    "searchFailed": "Не удалось выполнить поиск. Попробуйте ещё раз.",
+    "resultCount": "Нет результатов | {count} результат | Результатов: {count}"
+  },
+  "modTokenList": {
+    "noneSelected": "Ничего не выбрано",
+    "remove": "Удалить {name}"
+  },
+  "degreeNames": {
+    "CNM": "Сертифицированная медсестра-акушерка",
+    "DC": "Доктор хиропрактики",
+    "DDS": "Доктор стоматологической хирургии",
+    "DMD": "Доктор стоматологии",
+    "DNP": "Доктор сестринской практики",
+    "DO": "Доктор остеопатической медицины",
+    "DPM": "Доктор подиатрии",
+    "DPT": "Доктор физиотерапии",
+    "DSW": "Доктор социальной работы",
+    "DSc": "Доктор наук",
+    "DVM": "Доктор ветеринарной медицины",
+    "EdD": "Доктор педагогики",
+    "MD": "Доктор медицины",
+    "MPH": "Магистр общественного здравоохранения",
+    "NP": "Практикующая медсестра",
+    "OD": "Доктор оптометрии",
+    "PA": "Помощник врача",
+    "PhD": "Доктор философии",
+    "PharmD": "Доктор фармации",
+    "PsyD": "Доктор психологии"
   }
 }

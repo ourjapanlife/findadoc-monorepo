@@ -5,6 +5,7 @@
     >
         <legend class="mb-2 text-sm font-medium text-primary-text">
             {{ t('modHealthcareProfessionalSection.genderLabel') }}
+            <ModOptionalMark />
         </legend>
         <p
             v-if="isEditing"

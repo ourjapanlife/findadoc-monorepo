@@ -13,13 +13,12 @@ import {
 } from './graphqlSelection'
 
 /**
- * One page and the total. `failed` is true when the server refused or never answered: the
- * moderation lists then show an error with Retry instead of an empty list.
+ * One page and the total. A fetcher throws when the server refused or never answered, so a
+ * list shows an error with Retry and a picker says the search failed, never "no match".
  */
 export interface ListWithCount<T> {
     filteredSearchResults: T[]
     totalCount: number
-    failed: boolean
 }
 
 /**
@@ -49,11 +48,16 @@ export async function fetchHealthcareProfessionalsWithCount(
             { retryAmount: 1, abortAfterMs: 15000 }
         )
 
+        // A failed request is not an empty directory: the caller shows an error, not "no match".
+        if (response.hasErrors) {
+            throw new Error('The healthcare professionals request failed.')
+        }
+
         // Extract the list of professionals and the total count from the response data.
         const filteredSearchResults = response.data?.healthcareProfessionals ?? []
         const totalCount = response.data?.healthcareProfessionalsTotalCount ?? 0
 
-        return { filteredSearchResults, totalCount, failed: response.hasErrors === true }
+        return { filteredSearchResults, totalCount }
     } catch (error) {
         console.error(`Error retrieving healthcare professionals: ${JSON.stringify(error)}`)
         throw new Error('Failed to retrieve healthcare professional data.', { cause: error })
@@ -81,10 +85,14 @@ export async function fetchFacilitiesWithCount(
             { retryAmount: 1, abortAfterMs: 15000 }
         )
 
+        if (response.hasErrors) {
+            throw new Error('The facilities request failed.')
+        }
+
         const filteredSearchResults = response.data?.facilities ?? []
         const totalCount = response.data?.facilitiesTotalCount ?? 0
 
-        return { filteredSearchResults, totalCount, failed: response.hasErrors === true }
+        return { filteredSearchResults, totalCount }
     } catch (error) {
         console.error(`Error retrieving facilities with count: ${JSON.stringify(error)}`)
         throw new Error('Failed to retrieve facility data.', { cause: error })
@@ -143,10 +151,14 @@ export async function fetchSubmissionsWithCount(
             { retryAmount: 1, abortAfterMs: 15000 }
         )
 
+        if (response.hasErrors) {
+            throw new Error('The submissions request failed.')
+        }
+
         const filteredSearchResults = response.data?.submissions ?? []
         const totalCount = response.data?.submissionsTotalCount ?? 0
 
-        return { filteredSearchResults, totalCount, failed: response.hasErrors === true }
+        return { filteredSearchResults, totalCount }
     } catch (error) {
         console.error(`Error retrieving submissions with count: ${JSON.stringify(error)}`)
         throw new Error('Failed to retrieve submission data.', { cause: error })
