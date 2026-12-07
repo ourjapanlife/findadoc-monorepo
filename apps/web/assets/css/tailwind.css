@@ -542,9 +542,9 @@
    * utilities-layer `display: flex` beats a components-layer `display: none` no matter
    * which selector is more specific. Preview then leaves the search typed-into.
    */
+  /* Preview fields are read-only, not inert: the moderator can select and copy their text. */
   [data-mod-mode='preview'] .field,
   [data-mod-mode='preview'] textarea.field {
-    pointer-events: none;
     height: auto;
     min-height: 1.75rem;
     border-color: transparent;

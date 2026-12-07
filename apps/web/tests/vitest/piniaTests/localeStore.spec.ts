@@ -112,4 +112,11 @@ describe('LocalStore', () => {
         expect(localeStore.activeLocale.code).to.equal(Locale.KoKr)
         expect(localeStore.activeLocale.simpleText).to.equal('한국어')
     })
+
+    it('names every spoken language a professional can have', () => {
+        const named = new Set<string>(spokenLanguageOptions.map(option => option.code))
+        const unnamed = Object.values(Locale).filter(locale => locale !== Locale.Und && !named.has(locale))
+
+        expect(unnamed).to.deep.equal([])
+    })
 })

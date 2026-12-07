@@ -104,3 +104,4 @@ export {
     openingMinutes,
     type OpeningHoursProblem
 } from './openingHours.js'
+export { splitPersonName, type SplitPersonName } from './personName.js'

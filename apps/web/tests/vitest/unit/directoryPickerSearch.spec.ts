@@ -76,6 +76,32 @@ describe('useDirectoryPickerSearch', () => {
         scope.stop()
     })
 
+    it('marks a failed search and empties the menu, so it does not read as "no match"', async () => {
+        vi.useFakeTimers()
+        vi.spyOn(console, 'error').mockImplementation(() => undefined)
+        const scope = effectScope()
+        const search = scope.run(() => useDirectoryPickerSearch<{ id: string }>(
+            () => Promise.reject(new Error('offline'))
+        ))
+        if (search === undefined) {
+            throw new Error('picker search did not start')
+        }
+        const items = ref<{ id: string }[]>([{ id: 'first-page' }])
+
+        search(items, 'aya')
+        await vi.advanceTimersByTimeAsync(300)
+
+        expect(search.failed.value).toBe(true)
+        expect(search.pending.value).toBe(false)
+        expect(items.value).toEqual([])
+
+        // The next keystroke tries again and is no longer failed.
+        search(items, 'ayan')
+        expect(search.failed.value).toBe(false)
+        scope.stop()
+        vi.restoreAllMocks()
+    })
+
     it('is not pending once the field is cleared', () => {
         vi.useFakeTimers()
         const scope = effectScope()

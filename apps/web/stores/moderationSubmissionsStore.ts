@@ -184,10 +184,7 @@ export const useModerationSubmissionsStore = defineStore(
                             ...(query === '' ? {} : { query }),
                             ...(orderBy === null ? {} : { orderBy })
                         }
-                        const { filteredSearchResults, totalCount, failed } = await fetchSubmissionsWithCount(filters)
-                        if (failed) {
-                            throw new Error('The submission list request failed.')
-                        }
+                        const { filteredSearchResults, totalCount } = await fetchSubmissionsWithCount(filters)
                         return { rows: filteredSearchResults, totalCount }
                     }
                 )

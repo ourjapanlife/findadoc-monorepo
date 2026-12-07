@@ -328,10 +328,7 @@ export const useHealthcareProfessionalsStore = defineStore(
                             ...(licenseReviewFilter.value ? { licenseReview: licenseReviewFilter.value } : {}),
                             ...(nameReviewFilter.value ? { nameReview: nameReviewFilter.value } : {})
                         }
-                        const { filteredSearchResults, totalCount, failed } = await fetchHealthcareProfessionalsWithCount(filters)
-                        if (failed) {
-                            throw new Error('The professional list request failed.')
-                        }
+                        const { filteredSearchResults, totalCount } = await fetchHealthcareProfessionalsWithCount(filters)
                         return { rows: filteredSearchResults, totalCount }
                     }
                 )
