@@ -88,7 +88,7 @@ test.describe('Moderation review a submission', () => {
         if (!listing) throw new Error('No listing was created.')
         await openListing(page, listing)
 
-        await page.getByTestId('mod-form-mode-toggle').click()
+        await page.getByTestId('mod-form-mode-edit').click()
         await page.getByTestId('mod-facility-section-nameEn').locator('input').fill('')
         await page.getByTestId('mod-facility-section-phone').locator('input').fill('')
         await page.getByTestId('mod-edit-submission-approve-button').click()

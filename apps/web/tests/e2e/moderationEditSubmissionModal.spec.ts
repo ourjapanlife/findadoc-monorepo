@@ -29,7 +29,7 @@ test.describe('Moderation edit submission topbar modals', () => {
     test('opens approve confirmation modal from topbar action', async ({ page }) => {
         await navigateToFirstSubmissionEditPage(page)
 
-        await page.getByRole('button', { name: new RegExp(enUS.modEditSubmissionTopNav.approve, 'i') }).click()
+        await page.getByTestId('mod-edit-submission-approve-button').click()
         await expect(page.getByRole('dialog')).toBeVisible()
         // The seed listing is complete, so the dialog opens and says what Approve writes.
         await expect(page.getByRole('dialog')).toContainText(enUS.modSubmissionForm.approveOutcome.createBoth.split('{')[0] ?? '')

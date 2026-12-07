@@ -43,7 +43,7 @@
             <button
                 v-if="!isCorrectionSelected"
                 data-testid="mod-edit-submission-reject-next-button"
-                :disabled="actionPending"
+                :disabled="actionsDisabled"
                 :aria-busy="isActionPending(ModerationSubmissionActionType.RejectAndNext)"
                 type="button"
                 :class="[buttonBaseClass, actionButtonClass, buttonDangerClass, buttonPaddingClass]"
@@ -78,7 +78,7 @@
                 v-if="!isCorrectionSelected"
                 type="button"
                 data-testid="mod-edit-submission-approve-next-button"
-                :disabled="actionPending"
+                :disabled="actionsDisabled"
                 :aria-busy="isActionPending(ModerationSubmissionActionType.ApproveAndNext)"
                 :class="[buttonBaseClass, actionButtonClass, buttonPrimaryClass, buttonPaddingClass]"
                 @click="emitModerationSubmissionAction(ModerationSubmissionActionType.ApproveAndNext)"

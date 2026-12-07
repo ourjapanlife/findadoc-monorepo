@@ -79,13 +79,17 @@ test.describe('Moderation picker keyboard and labels', () => {
         await expect(page.getByRole('listbox')).toBeVisible()
         await expect(status).toHaveText(/\d+ results/)
 
+        // A new professional starts with Japanese chosen.
+        const tokens = picker.getByTestId('mod-token')
+        const chosenBefore = await tokens.count()
+
         await input.press('Escape')
         await expect(input).toHaveAttribute('aria-expanded', 'false')
         await expect(page.getByRole('listbox')).toHaveCount(0)
         await expect(input).toBeFocused()
 
         await input.press('Enter')
-        await expect(picker.getByTestId('mod-token-list-empty')).toHaveText(enUS.modTokenList.noneSelected)
+        await expect(tokens).toHaveCount(chosenBefore)
 
         await input.press('ArrowDown')
         await expect(input).toHaveAttribute('aria-expanded', 'true')
@@ -100,17 +104,25 @@ test.describe('Moderation picker keyboard and labels', () => {
     test('a chosen language has a × that removes it', async ({ page }) => {
         const picker = languagePicker(page)
         const input = page.getByTestId(LANGUAGES_TEST_ID).locator('input')
+        const tokens = picker.getByTestId('mod-token')
         await input.scrollIntoViewIfNeeded()
+        // A new professional starts with Japanese chosen. Remove everything to reach the empty state.
+        const chosenBefore = await tokens.count()
         await input.fill('French')
         await expect(page.getByTestId('mod-search-bar-search-result').first()).toBeVisible()
         await input.press('Enter')
 
-        await expect(picker.getByTestId('mod-token')).toHaveCount(1)
-        const remove = picker.getByTestId('mod-token-remove')
+        const french = tokens.filter({ hasText: 'French' })
+        await expect(tokens).toHaveCount(chosenBefore + 1)
+        const remove = french.getByTestId('mod-token-remove')
         await expect(remove).toHaveAttribute('aria-label', /^Remove /)
         await remove.click()
+        await expect(french).toHaveCount(0)
 
-        await expect(picker.getByTestId('mod-token')).toHaveCount(0)
+        for (let left = chosenBefore; left > 0; left -= 1) {
+            await tokens.first().getByTestId('mod-token-remove').click()
+            await expect(tokens).toHaveCount(left - 1)
+        }
         await expect(picker.getByTestId('mod-token-list-empty')).toHaveText(enUS.modTokenList.noneSelected)
     })
 

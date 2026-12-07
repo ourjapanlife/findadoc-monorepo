@@ -168,7 +168,7 @@ test.describe('Moderation facility form', () => {
         const firstFacility = page.locator('[data-testid^="mod-facility-list-item-"]').first()
         await expect(firstFacility).toBeVisible({ timeout: 30_000 })
         await firstFacility.click()
-        await expect(page.getByText(text.professionalsHeading)).toBeVisible({ timeout: 30_000 })
+        await expect(page.getByRole('group', { name: text.professionalsHeading })).toBeVisible({ timeout: 30_000 })
         await page.getByTestId('mod-form-mode-edit').click()
 
         // Every seeded facility has a professional.
