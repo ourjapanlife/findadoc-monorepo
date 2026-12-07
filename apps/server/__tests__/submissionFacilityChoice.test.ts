@@ -10,6 +10,9 @@ import { gqlApiUrl, sharedFacilityIds } from './testSetup.test.js'
 import { generateRandomCreateFacilityInput } from '../src/fakeData/fakeFacilities.js'
 import * as facilityService from '../src/services/facilityService.js'
 import * as facilityVisibilityService from '../src/services/facilityVisibilityService.js'
+import * as healthcareProfessionalService from '../src/services/healthcareProfessionalService.js'
+import * as archiveService from '../src/services/archiveService.js'
+import { db } from '../src/kyselyClient.js'
 
 const MODERATOR = 'test|moderator'
 
@@ -19,6 +22,16 @@ async function hiddenFacilityId(): Promise<string> {
     expect(created.hasErrors).toBe(false)
     const hidden = await facilityVisibilityService.hideFacility(created.data.id, 'Testing booking', MODERATOR)
     expect(hidden.hasErrors).toBe(false)
+    return created.data.id
+}
+
+/** A professional in the directory, linked to one facility. */
+async function professionalId(facilityId: string): Promise<string> {
+    const created = await healthcareProfessionalService.createHealthcareProfessional(
+        generateRandomCreateHealthcareProfessionalInput({ facilityIds: [facilityId] }),
+        MODERATOR
+    )
+    expect(created.hasErrors).toBe(false)
     return created.data.id
 }
 
@@ -202,6 +215,62 @@ describe('approveSubmission with a directory facility', () => {
             field: 'facility.healthcareProfessionalIds',
             errorCode: ErrorCode.NOT_FOUND
         }))
+    })
+
+    test('refuses to approve onto a chosen professional that is archived', async () => {
+        const facilityId = sharedFacilityIds[0] ?? ''
+        const archivedId = await professionalId(facilityId)
+        const archived = await archiveService.archiveHealthcareProfessional(archivedId, 'Retired', MODERATOR)
+        expect(archived.hasErrors).toBe(false)
+        const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
+        const submissionId = (created.body.data.createSubmission as Submission).id
+        const update = (input: Record<string, unknown>) => request(gqlApiUrl).post('')
+            .send({ query: updateSubmissionMutation, variables: { id: submissionId, input } })
+
+        const professional = generateRandomCreateHealthcareProfessionalInput()
+        const saved = await update({
+            facility: { ...generateRandomCreateFacilityInput(), healthcareProfessionalIds: [archivedId] },
+            healthcareProfessionals: [{ ...professional, facilityIds: [facilityId] }]
+        })
+        expect(saved.body.errors).toBeUndefined()
+
+        const approved = await update({ isApproved: true })
+
+        expect(errorsOf(approved.body)).toContainEqual(expect.objectContaining({
+            field: 'facility.healthcareProfessionalIds',
+            errorCode: ErrorCode.NOT_FOUND
+        }))
+    })
+
+    test('links every chosen professional and records the first one', async () => {
+        // A new facility, so its links are only the ones this approval writes.
+        const facility = await facilityService.createFacility(generateRandomCreateFacilityInput(), MODERATOR)
+        expect(facility.hasErrors).toBe(false)
+        const facilityId = facility.data.id
+        const otherFacilityId = sharedFacilityIds[0] ?? ''
+        const firstId = await professionalId(otherFacilityId)
+        const secondId = await professionalId(otherFacilityId)
+        const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
+        const submissionId = (created.body.data.createSubmission as Submission).id
+        const update = (input: Record<string, unknown>) => request(gqlApiUrl).post('')
+            .send({ query: updateSubmissionMutation, variables: { id: submissionId, input } })
+
+        const professional = generateRandomCreateHealthcareProfessionalInput()
+        const saved = await update({
+            facility: { ...generateRandomCreateFacilityInput(), healthcareProfessionalIds: [firstId, secondId] },
+            healthcareProfessionals: [{ ...professional, facilityIds: [facilityId] }]
+        })
+        expect(saved.body.errors).toBeUndefined()
+
+        const approved = await update({ isApproved: true })
+
+        expect(approved.body.errors).toBeUndefined()
+        expect(approved.body.data.updateSubmission.healthcareProfessionalId).toBe(firstId)
+        const links = await db.selectFrom('hps_facilities')
+            .select('hps_id')
+            .where('facilities_id', '=', facilityId)
+            .execute()
+        expect(new Set(links.map(link => link.hps_id))).toEqual(new Set([firstId, secondId]))
     })
 
     test('keeps the city a moderator chose on the submission', async () => {
