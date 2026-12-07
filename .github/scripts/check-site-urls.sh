@@ -65,7 +65,7 @@ check_slashed() {
 # A miss ends on the site's 404 page, not an empty body.
 check_not_found_page() {
     local body
-    if body=$(curl -s -L --max-redirs 5 "${BASE_URL}$1") && grep -qF 'Page not Found' <<< "$body"; then
+    if body=$(curl -s -L --max-redirs 5 "${BASE_URL}$1") && grep -qi 'Page not Found' <<< "$body"; then
         echo "ok   $1 shows the 404 page"
     else
         echo "FAIL $1 does not show the 404 page"
