@@ -40,7 +40,9 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { useI18n } from '#imports'
+import { moderationFacilityPath, moderationHealthcareProfessionalPath } from '~/utils/moderationUtils'
 import type { ClinicDuplicateReason } from '~/utils/submissionApproveReview'
 
 /**
@@ -57,6 +59,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const router = useRouter()
 
 const isClinic = computed(() => props.kind === 'clinic')
 const heading = computed(() => isClinic.value
@@ -66,8 +69,8 @@ const useLabel = computed(() => isClinic.value
     ? t('modSubmissionForm.useExistingFacility')
     : t('modSubmissionForm.useExistingDoctor'))
 const editPath = (id: string) => isClinic.value
-    ? `/my-page/edit-facility/${id}`
-    : `/my-page/edit-healthcare-professional/${id}`
+    ? moderationFacilityPath(router, id)
+    : moderationHealthcareProfessionalPath(router, id)
 
 const REASON_KEYS: Readonly<Record<ClinicDuplicateReason, string>> = {
     name: 'modSubmissionForm.duplicateReasonName',

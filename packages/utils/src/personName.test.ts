@@ -43,4 +43,12 @@ describe('splitPersonName', () => {
         expect(splitPersonName('')).toBeNull()
         expect(splitPersonName('Tanaka, Hanako, MD')).toBeNull()
     })
+
+    it('leaves a name with a degree or a dot for the moderator instead of guessing', () => {
+        expect(splitPersonName('Hanako Tanaka MD')).toBeNull()
+        expect(splitPersonName('Hanako Tanaka PhD')).toBeNull()
+        expect(splitPersonName('Tanaka, Hanako MD')).toBeNull()
+        expect(splitPersonName('Dr.Hanako Tanaka')).toBeNull()
+        expect(splitPersonName('Hanako Q. Tanaka')).toBeNull()
+    })
 })

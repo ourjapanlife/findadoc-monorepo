@@ -554,6 +554,7 @@
     "linkedRecordsFailed": "Die verknüpfte Einrichtung oder Fachkraft konnte nicht geladen werden. Eine Freigabe würde sie jetzt neu anlegen. Versuchen Sie es erneut.",
     "retryLinkedRecords": "Erneut versuchen",
     "linkedFacilityReplacesNew": "Die Ärztin oder der Arzt wird dieser Einrichtung hinzugefügt. Es wird keine neue Einrichtung angelegt, und die Angaben zur neuen Einrichtung werden nicht gespeichert.",
+    "linkedProfessionalsReplaceNew": "Die ausgewählten Ärztinnen und Ärzte werden der Einrichtung hinzugefügt. Es wird keine neue Ärztin bzw. kein neuer Arzt angelegt, und die Angaben zur neuen Person werden nicht verwendet.",
     "approvedReadOnly": "Diese Einreichung wurde genehmigt und kann nicht mehr bearbeitet werden.",
     "approvedEditPublished": "Um Veröffentlichtes zu ändern, bearbeiten Sie die Klinik oder die Ärztin bzw. den Arzt.",
     "openApprovedFacility": "Klinik bearbeiten",

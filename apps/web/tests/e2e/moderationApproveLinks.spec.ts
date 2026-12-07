@@ -62,6 +62,9 @@ test.describe('Moderation approve links the chosen records', () => {
         await page.waitForLoadState('domcontentloaded')
 
         await expect(page.getByTestId('mod-edit-submission-approve-button')).toBeVisible({ timeout: 30_000 })
+        // The typed draft professional is not used, and the form says so.
+        await expect(page.getByTestId('mod-submission-linked-professionals-note'))
+            .toHaveText(enUS.modSubmissionForm.linkedProfessionalsReplaceNew)
         await page.getByTestId('mod-edit-submission-approve-button').click()
         // Both records exist, so the confirmation says nothing new is created.
         await expect(page.getByRole('dialog'))

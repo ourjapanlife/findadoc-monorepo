@@ -863,6 +863,7 @@
     "linkedRecordsFailed": "The linked clinic or professional could not be loaded. Approving now would add it as new. Try again.",
     "retryLinkedRecords": "Try again",
     "linkedFacilityReplacesNew": "The doctor will be added to this facility. A new facility is not created, and the new-facility details are not saved.",
+    "linkedProfessionalsReplaceNew": "The chosen doctors will be added to the facility. A new doctor is not created, and the new-doctor details are not used.",
     "approvedReadOnly": "This submission was approved and is read-only.",
     "approvedEditPublished": "To change what was published, edit the clinic or the doctor.",
     "openApprovedFacility": "Edit the clinic",

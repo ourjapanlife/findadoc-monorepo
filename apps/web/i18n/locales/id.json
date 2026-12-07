@@ -863,6 +863,7 @@
     "linkedRecordsFailed": "Fasilitas atau tenaga kesehatan yang tertaut tidak dapat dimuat. Menyetujui sekarang akan menambahkannya sebagai data baru. Coba lagi.",
     "retryLinkedRecords": "Coba lagi",
     "linkedFacilityReplacesNew": "Dokter akan ditambahkan ke fasilitas ini. Fasilitas baru tidak dibuat, dan detail fasilitas baru tidak disimpan.",
+    "linkedProfessionalsReplaceNew": "Dokter yang dipilih akan ditambahkan ke fasilitas. Dokter baru tidak dibuat, dan detail dokter baru tidak digunakan.",
     "approvedReadOnly": "Kiriman ini sudah disetujui dan tidak bisa diubah.",
     "approvedEditPublished": "Untuk mengubah yang sudah diterbitkan, edit klinik atau dokternya.",
     "openApprovedFacility": "Edit klinik",

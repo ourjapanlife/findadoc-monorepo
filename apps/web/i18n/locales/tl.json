@@ -619,6 +619,7 @@
     "linkedRecordsFailed": "Hindi ma-load ang naka-link na pasilidad o propesyonal. Kapag inaprubahan ngayon, idaragdag ito bilang bago. Subukang muli.",
     "retryLinkedRecords": "Subukang muli",
     "linkedFacilityReplacesNew": "Idaragdag ang doktor sa pasilidad na ito. Walang bagong pasilidad na gagawin, at hindi ise-save ang mga detalye ng bagong pasilidad.",
+    "linkedProfessionalsReplaceNew": "Idaragdag sa pasilidad ang mga napiling doktor. Walang bagong doktor na gagawin, at hindi gagamitin ang mga detalye ng bagong doktor.",
     "approvedReadOnly": "Naaprubahan na ang submission na ito at hindi na ito mae-edit.",
     "approvedEditPublished": "Para baguhin ang nailathala, i-edit ang klinika o ang doktor.",
     "openApprovedFacility": "I-edit ang klinika",

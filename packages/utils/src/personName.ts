@@ -11,6 +11,16 @@ export type SplitPersonName = {
 
 const LEADING_TITLE = /^(?:dr\.?|doctor)\s+/i
 const JAPANESE_HONORIFIC = /(?:先生|医師|様|さん)$/u
+/** Degrees and credentials people write after a name. Such a part is not a name. */
+const CREDENTIALS = new Set([
+    'md', 'do', 'phd', 'dds', 'dmd', 'mph', 'dsc', 'mbbs', 'mbchb', 'rn', 'dvm', 'edd', 'dsw', 'msc', 'facp', 'facs',
+    'jr', 'sr', 'iii'
+])
+
+/** A part that is a credential or carries a dot (`Dr.Hanako`, `Q.`) leaves the split to the moderator. */
+function isUncertainPart(part: string): boolean {
+    return part.includes('.') || CREDENTIALS.has(part.toLowerCase())
+}
 
 /** Collapses every space, the full-width one included, and drops a title or honorific. */
 function cleanName(raw: string): string {
@@ -23,6 +33,9 @@ function cleanName(raw: string): string {
 }
 
 function splitLatin(text: string): SplitPersonName | null {
+    if (text.split(/[\s,]+/u).some(isUncertainPart)) {
+        return null
+    }
     const comma = text.split(',').map(part => part.trim())
     // "Tanaka, Hanako" is family name first.
     if (comma.length === 2 && comma[0] && comma[1]) {
@@ -65,7 +78,8 @@ function splitJapanese(text: string): SplitPersonName | null {
 /**
  * Reads a submitter's one-line name. The script picks the locale: Latin is romaji (`en_US`), kana
  * or kanji is Japanese (`ja_JP`). Returns null when the name mixes scripts, has no space to split
- * on, or has too many parts, so the moderator fills it in instead of fixing a wrong guess.
+ * on, has too many parts, or carries a credential or a dot, so the moderator fills it in instead of
+ * fixing a wrong guess.
  */
 export function splitPersonName(raw: string): SplitPersonName | null {
     const text = cleanName(raw)

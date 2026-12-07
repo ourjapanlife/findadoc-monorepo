@@ -671,6 +671,7 @@
     "linkedRecordsFailed": "Không thể tải cơ sở hoặc chuyên gia được liên kết. Nếu duyệt bây giờ, mục này sẽ được thêm như mới. Hãy thử lại.",
     "retryLinkedRecords": "Thử lại",
     "linkedFacilityReplacesNew": "Bác sĩ sẽ được thêm vào cơ sở này. Không tạo cơ sở mới và thông tin cơ sở mới sẽ không được lưu.",
+    "linkedProfessionalsReplaceNew": "Các bác sĩ đã chọn sẽ được thêm vào cơ sở. Không tạo bác sĩ mới và thông tin bác sĩ mới sẽ không được dùng.",
     "approvedReadOnly": "Bài gửi này đã được duyệt và không thể chỉnh sửa.",
     "approvedEditPublished": "Để thay đổi nội dung đã đăng, hãy chỉnh sửa phòng khám hoặc bác sĩ.",
     "openApprovedFacility": "Chỉnh sửa phòng khám",

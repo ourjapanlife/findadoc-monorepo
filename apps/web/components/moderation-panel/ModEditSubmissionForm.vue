@@ -78,7 +78,7 @@
                     </p>
                 </div>
                 <ModPossibleDuplicates
-                    v-if="!currentFacilityRelations.length && clinicDuplicates.length"
+                    v-if="!approvedSubmission && !currentFacilityRelations.length && clinicDuplicates.length"
                     kind="clinic"
                     :items="clinicDuplicateItems"
                     @use="useDuplicateClinic"
@@ -88,7 +88,7 @@
                     class="mod-edit-facility-section"
                 >
                     <ModEditFacilitySection
-                        :existing-facility="currentFacilityRelations.length ? null : matchedFacility"
+                        :existing-facility="approvedSubmission || currentFacilityRelations.length ? null : matchedFacility"
                         @use-existing-facility="useMatchedFacility"
                     />
                 </div>
@@ -123,9 +123,16 @@
                         removable
                         @remove="removeLinkedHealthcareProfessional"
                     />
+                    <p
+                        v-if="currentExistingHealthcareProfessionals.length"
+                        class="mt-2 text-sm text-primary-text-muted"
+                        data-testid="mod-submission-linked-professionals-note"
+                    >
+                        {{ t('modSubmissionForm.linkedProfessionalsReplaceNew') }}
+                    </p>
                 </div>
                 <ModPossibleDuplicates
-                    v-if="!currentExistingHealthcareProfessionals.length && doctorDuplicates.length"
+                    v-if="!approvedSubmission && !currentExistingHealthcareProfessionals.length && doctorDuplicates.length"
                     kind="doctor"
                     :items="doctorDuplicateItems"
                     @use="useDuplicateDoctor"
@@ -259,11 +266,12 @@ const currentExistingHealthcareProfessionals: Ref<HealthcareProfessional[]> = re
 const linkedFacilityLabels = computed(() =>
     currentFacilityRelations.value.map(facility =>
         [facility.nameEn, facility.nameJa].filter(Boolean).join(' · ')))
+// A professional with no name on record still gets a chip, labelled by id.
 const linkedHealthcareProfessionalLabels = computed(() =>
     currentExistingHealthcareProfessionals.value.map(healthcareProfessional =>
         [healthcareProfessional.names[0]?.lastName, healthcareProfessional.names[0]?.firstName]
             .filter(Boolean)
-            .join(' ')))
+            .join(' ') || healthcareProfessional.id))
 const selectedFacilityRelationsModel = computed({
     get: () => currentFacilityRelations.value,
     set: (newValue: Facility[]) => {
@@ -399,7 +407,9 @@ async function checkBeforeApprove(): Promise<boolean> {
 
 const submittedName = computed(() => shownSubmission.value?.healthcareProfessionalName.trim() ?? '')
 
-const clinicDuplicates = computed(() => isEditSubmissionFormInitialized.value
+// An approved listing is published, so it matches itself in the directory. It offers no duplicates.
+const reviewsDuplicates = computed(() => isEditSubmissionFormInitialized.value && !approvedSubmission.value)
+const clinicDuplicates = computed(() => reviewsDuplicates.value
     ? possibleClinicDuplicates(facilitySectionFields.value, directory.data.value?.facilities ?? [])
         .filter(duplicate => duplicate.facility.id !== matchedFacility.value?.id)
     : [])
@@ -408,7 +418,7 @@ const clinicDuplicateItems = computed(() => clinicDuplicates.value.map(duplicate
     label: displayClinicName(duplicate.facility),
     reasons: duplicate.reasons
 })))
-const doctorDuplicates = computed(() => isEditSubmissionFormInitialized.value
+const doctorDuplicates = computed(() => reviewsDuplicates.value
     ? possibleDoctorDuplicates(healthcareProfessionalSectionFields.value.names, directory.data.value?.professionals ?? [])
     : [])
 const doctorDuplicateItems = computed(() => doctorDuplicates.value.map(professional => ({
@@ -418,13 +428,11 @@ const doctorDuplicateItems = computed(() => doctorDuplicates.value.map(professio
 })))
 
 function useDuplicateClinic(id: string) {
-    const duplicate = clinicDuplicates.value.find(candidate => candidate.facility.id === id)
-    if (!duplicate) {
-        return
-    }
     const known = facilitiesStore.facilityData.find(facility => facility.id === id)
       ?? directory.data.value?.facilities.find(facility => facility.id === id)
-    selectedFacilityRelationsModel.value = [known ?? { ...duplicate.facility } as Facility]
+    if (known) {
+        selectedFacilityRelationsModel.value = [known]
+    }
 }
 
 function useDuplicateDoctor(id: string) {
