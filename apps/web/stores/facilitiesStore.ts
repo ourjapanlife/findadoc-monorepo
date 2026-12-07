@@ -16,10 +16,12 @@ import type {
     PhysicalAddressInput,
     UpdateFacilityInput,
     MutationCreateFacilityArgs,
+    CreateFacilityInput,
     OpeningHours,
     PaymentOption,
     Locale
 } from '@findadoc/graphql'
+import { addedProfessionalIds } from '~/utils/facilityProfessionalLinks'
 import { gqlClient, graphQLClientRequestWithRetry } from '~/utils/graphql'
 import type { ServerResponse } from '~/typedefs/serverResponse'
 import { arraysAreEqual } from '~/utils/arrayUtils'
@@ -125,6 +127,107 @@ function mapFacilityContactToInput(contact: Contact): ContactInput {
 function coordinateOrZero(value: string): number {
     const parsed = Number(value)
     return Number.isFinite(parsed) ? parsed : 0
+}
+
+/** An empty facility form. Create and edit hold the same fields, so one form component serves both. */
+export function emptyFacilitySectionFields(): FacilitySectionFields {
+    return {
+        nameEn: '',
+        nameJa: '',
+        phone: '',
+        website: '',
+        email: '',
+        postalCode: '',
+        prefectureEn: '',
+        cityEn: '',
+        addressLine1En: '',
+        addressLine2En: '',
+        prefectureJa: '',
+        cityJa: '',
+        cityId: '',
+        addressLine1Ja: '',
+        addressLine2Ja: '',
+        googlemapsURL: '',
+        mapLatitude: '',
+        mapLongitude: '',
+        online: false,
+        japaneseInsurance: '',
+        japaneseInsuranceSource: '',
+        paymentOptions: [],
+        openingHours: [],
+        additionalInfoEn: '',
+        additionalInfoJa: '',
+        supportedLanguages: [],
+        verificationStatus: FacilityVerificationStatus.Unverified,
+        healthcareProfessionalIds: [],
+        healthProfessionalsRelations: []
+    }
+}
+
+function createFacilityLocation(fields: FacilitySectionFields): Partial<CreateFacilityInput> {
+    // Online is opt-in: only sent when the moderator chose it. An online clinic has no address, pin, or city.
+    if (fields.online) {
+        return { online: true }
+    }
+    return {
+        mapLatitude: coordinateOrZero(fields.mapLatitude),
+        mapLongitude: coordinateOrZero(fields.mapLongitude),
+        ...(fields.cityId ? { cityId: fields.cityId } : {})
+    }
+}
+
+function createFacilityContact(fields: FacilitySectionFields): ContactInput {
+    const contact: ContactInput = {
+        email: fields.email,
+        phone: fields.phone,
+        website: fields.website
+    }
+    if (fields.online) {
+        return contact
+    }
+    return {
+        ...contact,
+        googleMapsUrl: fields.googlemapsURL,
+        address: {
+            addressLine1En: fields.addressLine1En,
+            addressLine1Ja: fields.addressLine1Ja,
+            addressLine2En: fields.addressLine2En,
+            addressLine2Ja: fields.addressLine2Ja,
+            cityEn: fields.cityEn,
+            cityJa: fields.cityJa,
+            postalCode: fields.postalCode,
+            prefectureEn: fields.prefectureEn,
+            prefectureJa: fields.prefectureJa
+        }
+    }
+}
+
+/** Facts that stay unknown until the moderator answers them. Each is sent only when known. */
+function createFacilityFacts(fields: FacilitySectionFields): Partial<CreateFacilityInput> {
+    const additionalInfoEn = fields.additionalInfoEn.trim()
+    const additionalInfoJa = fields.additionalInfoJa.trim()
+    return {
+        ...(fields.japaneseInsurance
+            ? japaneseInsuranceInput(fields.japaneseInsurance, fields.japaneseInsuranceSource)
+            : {}),
+        ...(fields.paymentOptions.length ? { paymentOptions: paymentOptionsInput(fields.paymentOptions) } : {}),
+        ...(fields.openingHours.length ? { openingHours: openingHoursInput(fields.openingHours) } : {}),
+        // Both notes or neither. The API names the missing one.
+        ...(additionalInfoEn || additionalInfoJa ? { additionalInfoEn, additionalInfoJa } : {}),
+        ...(fields.supportedLanguages.length ? { supportedLanguages: [...fields.supportedLanguages] } : {})
+    }
+}
+
+/** The create mutation input for a filled facility form. */
+export function createFacilityInputFromFields(fields: FacilitySectionFields): CreateFacilityInput {
+    return {
+        nameEn: fields.nameEn,
+        nameJa: fields.nameJa,
+        contact: createFacilityContact(fields),
+        healthcareProfessionalIds: addedProfessionalIds(fields.healthProfessionalsRelations),
+        ...createFacilityFacts(fields),
+        ...createFacilityLocation(fields)
+    }
 }
 
 /** Changed opening hours and visitor note (#294). The API takes the two notes together, so a change to either sends both. */
@@ -299,78 +402,10 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     const hasNextPage = computed(() => currentOffset.value + itemsPerPage.value < totalFacilitiesCount.value)
     const hasPrevPage = computed(() => currentOffset.value > 0)
     // This reactive object is used to share data changes of the updated facility or submission across the components
-    const facilitySectionFields = ref<FacilitySectionFields>({
-        // contactFields
-        nameEn: '',
-        nameJa: '',
-        phone: '',
-        website: '' as string | undefined,
-        email: '' as string | undefined,
-        // addressesFields
-        postalCode: '',
-        prefectureEn: '',
-        cityEn: '',
-        addressLine1En: '',
-        addressLine2En: '',
-        prefectureJa: '',
-        cityJa: '',
-        cityId: '',
-        addressLine1Ja: '',
-        addressLine2Ja: '',
-        // googleMapsFields
-        googlemapsURL: '',
-        mapLatitude: '',
-        mapLongitude: '',
-        online: false,
-        japaneseInsurance: '' as JapaneseInsuranceChoice,
-        japaneseInsuranceSource: '',
-        paymentOptions: [] as PaymentOption[],
-        openingHours: [] as OpeningHours[],
-        additionalInfoEn: '',
-        additionalInfoJa: '',
-        supportedLanguages: [] as Locale[],
-        verificationStatus: FacilityVerificationStatus.Unverified as FacilityVerificationChoice,
-        healthcareProfessionalIds: [] as string[],
-        healthProfessionalsRelations: [] as Relationship[]
-    })
+    const facilitySectionFields = ref<FacilitySectionFields>(emptyFacilitySectionFields())
 
-    const createFacilityFields = reactive({
-        nameEn: '',
-        nameJa: '',
-        contact: {
-            address: {
-                postalCode: '',
-                prefectureEn: '',
-                cityEn: '',
-                addressLine1En: '',
-                addressLine2En: '',
-                prefectureJa: '',
-                cityJa: '',
-                addressLine1Ja: '',
-                addressLine2Ja: ''
-            },
-            email: '' as string | undefined,
-            googleMapsUrl: '',
-            phone: '',
-            website: '' as string | undefined
-        },
-        mapLatitude: '',
-        mapLongitude: '',
-        healthcareProfessionalIds: [] as string[],
-        cityId: '',
-        online: false,
-        // Unknown until the moderator chooses an answer (#18). Private-only clinics exist.
-        japaneseInsurance: '' as JapaneseInsuranceChoice,
-        japaneseInsuranceSource: '',
-        // Unknown until the moderator checks a payment type (#20).
-        paymentOptions: [] as PaymentOption[],
-        // Unknown until the moderator enters hours or a note (#294).
-        openingHours: [] as OpeningHours[],
-        additionalInfoEn: '',
-        additionalInfoJa: '',
-        // Languages the facility supports with no named professional (#21).
-        supportedLanguages: [] as Locale[]
-    })
+    // The create form holds the same fields as the edit form.
+    const createFacilityFields = reactive<FacilitySectionFields>(emptyFacilitySectionFields())
 
     /** Bumped after a successful moderation edit save so useUnsavedChanges can call makeNonDirty before router navigation. */
     const unsavedChangesResetTick: Ref<number> = ref(0)
@@ -454,37 +489,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     }
 
     function resetFacilitySectionFields() {
-        facilitySectionFields.value = {
-            nameEn: '',
-            nameJa: '',
-            phone: '',
-            website: '' as string | undefined,
-            email: '' as string | undefined,
-            postalCode: '',
-            prefectureEn: '',
-            cityEn: '',
-            addressLine1En: '',
-            addressLine2En: '',
-            prefectureJa: '',
-            cityJa: '',
-            cityId: '',
-            addressLine1Ja: '',
-            addressLine2Ja: '',
-            googlemapsURL: '',
-            mapLatitude: '',
-            mapLongitude: '',
-            online: false,
-            japaneseInsurance: '' as JapaneseInsuranceChoice,
-            japaneseInsuranceSource: '',
-            paymentOptions: [] as PaymentOption[],
-            openingHours: [] as OpeningHours[],
-            additionalInfoEn: '',
-            additionalInfoJa: '',
-            supportedLanguages: [] as Locale[],
-            verificationStatus: FacilityVerificationStatus.Unverified as FacilityVerificationChoice,
-            healthcareProfessionalIds: [] as string[],
-            healthProfessionalsRelations: [] as Relationship[]
-        }
+        facilitySectionFields.value = emptyFacilitySectionFields()
     }
 
     async function searchFacilities(query: string): Promise<Facility[]> {
@@ -556,66 +561,8 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     }
 
     async function createFacility(): Promise<ServerResponse<Facility>> {
-        const isOnline = createFacilityFields.online === true
-        const { prefectureEn, prefectureJa } = createFacilityFields.contact.address
-
         const CreateFacilityInput: MutationCreateFacilityArgs = {
-            input: {
-                nameEn: createFacilityFields.nameEn,
-                nameJa: createFacilityFields.nameJa,
-                contact: {
-                    email: createFacilityFields.contact.email,
-                    phone: createFacilityFields.contact.phone,
-                    website: createFacilityFields.contact.website,
-                    ...(isOnline
-                        ? {}
-                        : {
-                            googleMapsUrl: createFacilityFields.contact.googleMapsUrl,
-                            address: {
-                                addressLine1En: createFacilityFields.contact.address.addressLine1En,
-                                addressLine1Ja: createFacilityFields.contact.address.addressLine1Ja,
-                                addressLine2En: createFacilityFields.contact.address.addressLine2En,
-                                addressLine2Ja: createFacilityFields.contact.address.addressLine2Ja,
-                                cityEn: createFacilityFields.contact.address.cityEn,
-                                cityJa: createFacilityFields.contact.address.cityJa,
-                                postalCode: createFacilityFields.contact.address.postalCode,
-                                prefectureEn,
-                                prefectureJa
-                            }
-                        })
-                },
-                healthcareProfessionalIds: createFacilityFields.healthcareProfessionalIds,
-                // Sent only when the moderator chose an answer. Otherwise the clinic stays unknown.
-                ...(createFacilityFields.japaneseInsurance
-                    ? japaneseInsuranceInput(createFacilityFields.japaneseInsurance, createFacilityFields.japaneseInsuranceSource)
-                    : {}),
-                // Sent only when known. An empty list stays unknown.
-                ...(createFacilityFields.paymentOptions.length
-                    ? { paymentOptions: paymentOptionsInput(createFacilityFields.paymentOptions) }
-                    : {}),
-                ...(createFacilityFields.openingHours.length
-                    ? { openingHours: openingHoursInput(createFacilityFields.openingHours) }
-                    : {}),
-                // Both notes or neither (#294). The API names the missing one.
-                ...(createFacilityFields.additionalInfoEn.trim() || createFacilityFields.additionalInfoJa.trim()
-                    ? {
-                        additionalInfoEn: createFacilityFields.additionalInfoEn.trim(),
-                        additionalInfoJa: createFacilityFields.additionalInfoJa.trim()
-                    }
-                    : {}),
-                ...(createFacilityFields.supportedLanguages.length
-                    ? { supportedLanguages: [...createFacilityFields.supportedLanguages] }
-                    : {}),
-                // Online is opt-in: only send when the moderator checked it.
-                ...(isOnline ? { online: true } : {}),
-                ...(isOnline
-                    ? {}
-                    : {
-                        mapLatitude: coordinateOrZero(createFacilityFields.mapLatitude),
-                        mapLongitude: coordinateOrZero(createFacilityFields.mapLongitude),
-                        ...(createFacilityFields.cityId ? { cityId: createFacilityFields.cityId } : {})
-                    })
-            }
+            input: createFacilityInputFromFields(createFacilityFields)
         }
 
         /**
@@ -711,37 +658,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     }
 
     function resetCreateFacilityFields() {
-        createFacilityFields.nameEn = ''
-        createFacilityFields.nameJa = ''
-        createFacilityFields.contact = {
-            address: {
-                addressLine1En: '',
-                addressLine1Ja: '',
-                addressLine2En: '',
-                addressLine2Ja: '',
-                postalCode: '',
-                prefectureEn: '',
-                prefectureJa: '',
-                cityEn: '',
-                cityJa: ''
-            },
-            email: '',
-            googleMapsUrl: '',
-            phone: '',
-            website: ''
-        }
-        createFacilityFields.mapLatitude = ''
-        createFacilityFields.mapLongitude = ''
-        createFacilityFields.healthcareProfessionalIds = []
-        createFacilityFields.cityId = ''
-        createFacilityFields.online = false
-        createFacilityFields.japaneseInsurance = ''
-        createFacilityFields.japaneseInsuranceSource = ''
-        createFacilityFields.paymentOptions = []
-        createFacilityFields.openingHours = []
-        createFacilityFields.additionalInfoEn = ''
-        createFacilityFields.additionalInfoJa = ''
-        createFacilityFields.supportedLanguages = []
+        Object.assign(createFacilityFields, emptyFacilitySectionFields())
     }
 
     /**

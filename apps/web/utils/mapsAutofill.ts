@@ -75,10 +75,14 @@ export function fillEmptyFacilityFields(
         assignScripted(current.cityJa, source.cityEn, 'cityJa', patch)
     }
 
-    assignStreet(current.addressLine1En, source.streetEn, 'addressLine1En', patch)
-    assignStreet(current.addressLine1Ja, source.streetJa, 'addressLine1Ja', patch)
-    assignStreet(current.addressLine1En, source.streetJa, 'addressLine1En', patch)
-    assignStreet(current.addressLine1Ja, source.streetEn, 'addressLine1Ja', patch)
+    // The address line holds the street only. The city, prefecture, and country have their own fields.
+    const placeNames = [source.cityEn, source.cityJa, source.prefectureEn, source.prefectureJa, prefectureEn, prefectureJa]
+    const streetEn = streetOnly(source.streetEn, placeNames)
+    const streetJa = streetOnly(source.streetJa, placeNames)
+    assignStreet(current.addressLine1En, streetEn, 'addressLine1En', patch)
+    assignStreet(current.addressLine1Ja, streetJa, 'addressLine1Ja', patch)
+    assignStreet(current.addressLine1En, streetJa, 'addressLine1En', patch)
+    assignStreet(current.addressLine1Ja, streetEn, 'addressLine1Ja', patch)
 
     if (!current.mapLatitude.trim() && !current.mapLongitude.trim() && usablePin(source)) {
         patch.mapLatitude = String(source.latitude)
@@ -129,7 +133,10 @@ export function withoutFilledFields(
     return next
 }
 
-/** Replace a Places city spelling with the official municipality when one row matches. */
+/**
+ * Pick the official municipality for a Places city when exactly one row matches.
+ * With no match the Places spelling is dropped, and the moderator picks the city from the list.
+ */
 export function officialCityPatch(
     current: FacilityMapsFillTarget,
     patch: Partial<FacilityMapsFillTarget>,
@@ -142,7 +149,7 @@ export function officialCityPatch(
     const prefectureEn = patch.prefectureEn ?? current.prefectureEn
     const match = matchOfficialCity(cities, prefectureEn, patch.cityEn, patch.cityJa)
     if (!match) {
-        return patch
+        return withoutCity(patch)
     }
 
     return {
@@ -151,6 +158,88 @@ export function officialCityPatch(
         cityEn: match.nameEn,
         cityJa: match.nameJa
     }
+}
+
+/** The patch without its city, for when the official list cannot confirm one. */
+export function withoutCity(patch: Partial<FacilityMapsFillTarget>): Partial<FacilityMapsFillTarget> {
+    const rest = { ...patch }
+    delete rest.cityId
+    delete rest.cityEn
+    delete rest.cityJa
+    return rest
+}
+
+/** The form fields Fill from Maps can write, in form order. Prefecture, city, and pin are one field each. */
+export const MAPS_FILL_FIELDS = [
+    'nameEn',
+    'nameJa',
+    'postalCode',
+    'prefecture',
+    'city',
+    'addressLine1En',
+    'addressLine1Ja',
+    'pin'
+] as const
+
+export type MapsFillField = typeof MAPS_FILL_FIELDS[number]
+
+const MAPS_FILL_FIELD_KEYS: Record<MapsFillField, readonly (keyof FacilityMapsFillTarget)[]> = {
+    nameEn: ['nameEn'],
+    nameJa: ['nameJa'],
+    postalCode: ['postalCode'],
+    prefecture: ['prefectureEn', 'prefectureJa'],
+    city: ['cityId'],
+    addressLine1En: ['addressLine1En'],
+    addressLine1Ja: ['addressLine1Ja'],
+    pin: ['mapLatitude', 'mapLongitude']
+}
+
+/** The form fields a patch fills, in form order, so the moderator is told which ones to check. */
+export function mapsFilledFields(patch: Partial<FacilityMapsFillTarget>): MapsFillField[] {
+    return MAPS_FILL_FIELDS.filter(field => MAPS_FILL_FIELD_KEYS[field].some(key => patch[key] !== undefined))
+}
+
+/**
+ * The filled fields that still hold the value Maps wrote. A field the moderator has since
+ * changed is no longer highlighted, because it is now their answer.
+ */
+export function mapsFilledFieldsUnchanged(
+    filled: Partial<FacilityMapsFillTarget>,
+    current: FacilityMapsFillTarget
+): MapsFillField[] {
+    return mapsFilledFields(filled).filter(field =>
+        MAPS_FILL_FIELD_KEYS[field].every(key => filled[key] === undefined || filled[key] === current[key]))
+}
+
+const COUNTRY_NAMES = ['Japan', '日本']
+
+/**
+ * A Places street line without the place names that have their own fields: the city,
+ * the prefecture, the country, and a postal code. Null when nothing is left.
+ */
+export function streetOnly(street: string | null, placeNames: readonly (string | null | undefined)[]): string | null {
+    const names = placeNames
+        .map(name => name?.trim() ?? '')
+        .filter(name => name.length > 0)
+        .sort((left, right) => right.length - left.length)
+
+    let text = (street ?? '').replace(/〒?\s*(?<!\d)\d{3}-?\d{4}(?!\d)/g, ' ')
+    // The country goes only as a whole part, so 日本橋 and a "Japan ..." building name stay.
+    for (const country of COUNTRY_NAMES) {
+        text = text.replace(new RegExp(`(^|[\\s,、])${country}(?=\\s*(?:$|[,、]))`, 'gi'), '$1')
+    }
+    // Japanese names keep 区, 市, or 都, so they are removed wherever they appear: 港区芝公園 is 芝公園.
+    for (const name of names.filter(placeName => JAPANESE_SCRIPT.test(placeName))) {
+        text = text.split(name).join(' ')
+    }
+    // An English name goes only when it is a whole part: "Nakano" in "1-2-3 Nakano" is the town, not the city.
+    const englishNames = names.filter(name => !JAPANESE_SCRIPT.test(name)).map(name => name.toLowerCase())
+    const parts = text
+        .split(/[,、]/)
+        .map(part => part.replace(/\s+/g, ' ').trim())
+        .filter(part => part.length > 0 && !englishNames.includes(part.toLowerCase()))
+    const cleaned = parts.join(', ')
+    return cleaned || null
 }
 
 /** Format a Japanese postal code as 123-4567, or null when it does not have seven digits. */

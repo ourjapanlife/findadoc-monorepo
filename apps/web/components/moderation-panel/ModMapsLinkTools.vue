@@ -32,6 +32,13 @@
         >
             {{ status }}
         </p>
+        <p
+            v-if="cityToPick"
+            class="text-sm text-primary-text"
+            data-testid="mod-fill-from-maps-pick-city"
+        >
+            {{ t('modFacilitySection.fillFromMapsPickCity') }}
+        </p>
     </div>
 </template>
 
@@ -44,9 +51,12 @@ import { fetchCities } from '~/utils/cityOptions'
 import { parseMapsPlace, validateGoogleMapsUrlInput } from '~/utils/formValidations'
 import {
     fillEmptyFacilityFields,
+    mapsFilledFields,
     officialCityPatch,
+    withoutCity,
     withoutFilledFields,
-    type FacilityMapsFillTarget
+    type FacilityMapsFillTarget,
+    type MapsFillField
 } from '~/utils/mapsAutofill'
 import { fetchMapsPlaceDetails, type MapsPlaceDetails } from '~/utils/mapsPlaceDetails'
 
@@ -59,14 +69,28 @@ const emit = defineEmits<{
     apply: [patch: Partial<FacilityMapsFillTarget>]
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const filling = ref(false)
 const status = ref('')
+const cityToPick = ref(false)
+
+// Literal keys, so the unused-key cleaner sees them.
+const MAPS_FILL_FIELD_LABELS: Record<MapsFillField, string> = {
+    nameEn: 'modFacilitySection.labelFacilityNameEn',
+    nameJa: 'modFacilitySection.labelFacilityNameJa',
+    postalCode: 'modFacilitySection.labelFacilityPostalCode',
+    prefecture: 'modFacilitySection.labelFacilityPrefecture',
+    city: 'modFacilitySection.labelFacilityCity',
+    addressLine1En: 'modFacilitySection.labelFacilityAddressLine1En',
+    addressLine1Ja: 'modFacilitySection.labelFacilityAddressLine1Ja',
+    pin: 'modFacilitySection.mapPinHeading'
+}
 const urlIsValid = computed(() => validateGoogleMapsUrlInput(props.url))
 
 async function fillEmptyFields() {
     filling.value = true
     status.value = ''
+    cityToPick.value = false
     const parsed = parseMapsPlace(props.url)
     let english: MapsPlaceDetails | null = null
     let japanese: MapsPlaceDetails | null = null
@@ -102,21 +126,27 @@ async function fillEmptyFields() {
         latitude: pin?.latitude ?? null,
         longitude: pin?.longitude ?? null
     })
+    const placesCity = Boolean(patch.cityEn ?? patch.cityJa)
     patch = await matchOfficialCity(patch)
 
     filling.value = false
-    const filled = Object.keys(patch).length
-    if (filled > 0) {
-        emit('apply', patch)
-    }
+    reportFill(patch, failed, placesCity && patch.cityId === undefined)
+}
 
-    if (filled > 0) {
-        status.value = t('modFacilitySection.fillFromMapsDone', { count: filled })
+/** Applies the patch and names the fields it filled, so the moderator knows which ones to check. */
+function reportFill(patch: Partial<FacilityMapsFillTarget>, failed: boolean, cityNotMatched: boolean) {
+    const fields = mapsFilledFields(patch)
+    cityToPick.value = cityNotMatched
+    if (fields.length === 0) {
+        status.value = failed
+            ? t('modFacilitySection.fillFromMapsFailed')
+            : t('modFacilitySection.fillFromMapsNone')
         return
     }
-    status.value = failed
-        ? t('modFacilitySection.fillFromMapsFailed')
-        : t('modFacilitySection.fillFromMapsNone')
+    emit('apply', patch)
+    const names = new Intl.ListFormat(String(locale.value), { type: 'conjunction' })
+        .format(fields.map(field => t(MAPS_FILL_FIELD_LABELS[field])))
+    status.value = t('modFacilitySection.fillFromMapsFilled', { fields: names })
 }
 
 function pinFrom(place: MapsPlaceDetails | null): { latitude: number, longitude: number } | null {
@@ -141,7 +171,7 @@ async function matchOfficialCity(patch: Partial<FacilityMapsFillTarget>): Promis
         return officialCityPatch(current, withoutFilledFields(current, patch), cities)
     } catch (error) {
         console.error('Matching a Maps city failed', error)
-        return withoutFilledFields(props.current, patch)
+        return withoutCity(withoutFilledFields(props.current, patch))
     }
 }
 </script>
