@@ -19,31 +19,15 @@ let indexCache: { at: number, endpoint: string, sites: HostedClinicRef[] } | und
 
 let indexLoad: { endpoint: string, sites: Promise<HostedClinicRef[]> } | undefined
 
-/**
- * The browser asks with a GET, which the CDN can cache like the other public reads. A server
- * (the prerender and the sitemap route) keeps POST, so it reads the API and not an edge copy.
- */
-function indexRequest(endpoint: string): { url: string, init: RequestInit } {
-    const signal = AbortSignal.timeout(INDEX_TIMEOUT_MS)
-    if (import.meta.client) {
-        const url = new URL(endpoint)
-        url.searchParams.set('query', INDEX_QUERY.replace(/\s+/g, ' ').trim())
-        return { url: url.toString(), init: { method: 'GET', headers: { accept: 'application/json' }, signal } }
-    }
-    return {
-        url: endpoint,
-        init: {
-            method: 'POST',
-            headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ query: INDEX_QUERY }),
-            signal
-        }
-    }
-}
-
 async function fetchHostedClinicIndex(endpoint: string): Promise<HostedClinicRef[] | undefined> {
-    const { url, init } = indexRequest(endpoint)
-    const response = await fetch(url, init)
+    // POST, not a GET the CDN could cache: an edge copy may be minutes old and still name a clinic
+    // that went back to draft, and the redirect would land on its 404.
+    const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ query: INDEX_QUERY }),
+        signal: AbortSignal.timeout(INDEX_TIMEOUT_MS)
+    })
     if (!response.ok) {
         return undefined
     }

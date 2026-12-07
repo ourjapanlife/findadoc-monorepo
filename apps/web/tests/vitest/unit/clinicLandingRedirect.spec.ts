@@ -26,18 +26,22 @@ describe('the clinic landing redirect in the browser', () => {
         expect(fetchMock).toHaveBeenCalledTimes(1)
     })
 
-    it('asks for the clinic list with a cacheable GET', async () => {
-        const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => new Response(
-            JSON.stringify({ data: { clinicSites: [{ slug: 'fake-clinic', facilityId: 'fake-id', status: 'PREVIEW' }] } }),
-            { status: 200 }
-        ))
+    it('asks the API for the current clinic list, not a cacheable edge copy', async () => {
+        const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+            expect(url).toBe('https://api.example.test/')
+            expect(init?.method).toBe('POST')
+            return new Response(
+                JSON.stringify({ data: { clinicSites: [{ slug: 'fake-clinic', facilityId: 'fake-id', status: 'PREVIEW' }] } }),
+                { status: 200 }
+            )
+        })
         vi.stubGlobal('fetch', fetchMock)
 
         const sites = await hostedClinicIndex('https://api.example.test/')
 
         expect(sites.map(site => site.slug)).toEqual(['fake-clinic'])
-        expect(fetchMock.mock.calls[0]?.[1]?.method).toBe('GET')
-        expect(new URL(fetchMock.mock.calls[0]?.[0] ?? '').searchParams.get('query')).toContain('clinicSites')
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+        expect(String(fetchMock.mock.calls[0]?.[1]?.body)).toContain('clinicSites')
         expect(cachedHostedClinicIndex('https://api.example.test/')?.map(site => site.slug)).toEqual(['fake-clinic'])
     })
 })
