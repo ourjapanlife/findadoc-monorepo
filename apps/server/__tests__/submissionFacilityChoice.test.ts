@@ -290,9 +290,12 @@ describe('approveSubmission with a directory facility', () => {
     })
 
     test('keeps an approved listing read-only: no edit, no reopen, no decline', async () => {
-        const listed = await request(gqlApiUrl).post('')
-            .send({ query: 'query { facilities(filters: { limit: 2 }) { id } }' })
-        const [firstFacilityId, otherFacilityId] = (listed.body.data.facilities as { id: string }[]).map(row => row.id)
+        // Facilities this run owns: deleting a facility deletes its submissions, and other test files
+        // delete the facilities they made while this runs.
+        const firstFacilityId = sharedFacilityIds[0] ?? ''
+        const other = await facilityService.createFacility(generateRandomCreateFacilityInput(), MODERATOR)
+        expect(other.hasErrors).toBe(false)
+        const otherFacilityId = other.data.id
         const created = await createSubmission(submissionWithoutMapsUrl({ facilityId: firstFacilityId }))
         const submissionId = (created.body.data.createSubmission as Submission).id
         const update = (input: Record<string, unknown>) => request(gqlApiUrl).post('')
