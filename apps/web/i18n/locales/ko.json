@@ -737,7 +737,12 @@
     "openOtherReport": "{date} 신고"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "대기 중인 제보가 없습니다"
+    "emptyNew": "새 제출이 없습니다. 대기열이 비었습니다.",
+    "emptyForReview": "검토를 기다리는 제출이 없습니다.",
+    "emptyApproved": "아직 승인된 제출이 없습니다.",
+    "emptyRejected": "거절된 제출이 없습니다.",
+    "emptyUserFeedback": "처리할 사용자 피드백이 없습니다.",
+    "emptyQueues": "선택한 대기열에 제출이 없습니다."
   },
   "modHealthcareProfessionalSection": {
     "errorMessageHealthcareProfessionalId": "의료인 ID를 찾을 수 없습니다",
@@ -978,7 +983,19 @@
     "sortBy": "{column} 기준 정렬",
     "dragColumn": "{column} 열을 끌어 옮기기",
     "page": "{page}페이지",
-    "working": "선택한 행을 업데이트하는 중"
+    "working": "선택한 행을 업데이트하는 중",
+    "city": "시/구",
+    "unverifiedCity": "시/구 미확인",
+    "specialty": "진료과",
+    "licenseReview": "면허 검토",
+    "licenseNeedsReview": "검토 필요",
+    "licenseConfirmed": "확인됨",
+    "retry": "다시 시도",
+    "clearSearch": "검색 지우기",
+    "noResults": "'{q}'에 대한 결과가 없습니다",
+    "loading": "목록을 불러오는 중",
+    "emptyFacilities": "표시할 시설이 없습니다.",
+    "emptyProfessionals": "표시할 의료 전문가가 없습니다."
   },
   "settingsPage": {
     "heading": "설정",

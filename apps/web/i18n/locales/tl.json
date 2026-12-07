@@ -544,7 +544,12 @@
     "openOtherReport": "Ulat mula {date}"
   },
   "modPanelSubmissionList": {
-    "noSubmissions": "Walang nakabinbing mga isinumite."
+    "emptyNew": "Walang bagong submission. Malinis ang pila.",
+    "emptyForReview": "Walang submission na naghihintay ng pagsusuri.",
+    "emptyApproved": "Wala pang naaprubahang submission.",
+    "emptyRejected": "Walang hindi na-aprubahang submission.",
+    "emptyUserFeedback": "Walang bukas na feedback ng user.",
+    "emptyQueues": "Walang submission sa mga napiling pila."
   },
   "modFacilitySection": {
     "addresses": "Mga Address",
@@ -909,7 +914,19 @@
     "sortBy": "Ayusin ayon sa {column}",
     "dragColumn": "I-drag para ilipat ang {column}",
     "page": "Pahina {page}",
-    "working": "Ina-update ang mga napiling hilera"
+    "working": "Ina-update ang mga napiling hilera",
+    "city": "Lungsod",
+    "unverifiedCity": "Hindi pa beripikado ang lungsod",
+    "specialty": "Espesyalidad",
+    "licenseReview": "Pagsusuri ng lisensya",
+    "licenseNeedsReview": "Kailangang suriin",
+    "licenseConfirmed": "Kumpirmado",
+    "retry": "Subukan muli",
+    "clearSearch": "I-clear ang paghahanap",
+    "noResults": "Walang resulta para sa '{q}'",
+    "loading": "Nilo-load ang listahan",
+    "emptyFacilities": "Walang pasilidad na maipapakita.",
+    "emptyProfessionals": "Walang healthcare professional na maipapakita."
   },
   "errorPage": {
     "title": "404 - Diagnosis: Hindi Nahanap ang Pahina",

@@ -10,6 +10,7 @@ import {
     Facility,
     HealthcareProfessional,
     Locale,
+    OrderDirection,
     RelationshipAction,
     Specialty,
     UpdateFacilityInput
@@ -233,6 +234,77 @@ describe('searchHealthcareProfessionals: name query', () => {
 
     test('needs every word to match', async () => {
         expect(await foundIds('Quillon Zzyzxwq')).toEqual([])
+    })
+
+    test('sorts by the romaji family name, then the given name', async () => {
+        const sortedIds = async (orderDirection: OrderDirection) => {
+            const result = await request(gqlApiUrl).post('').send({
+                query: searchHealthcareProfessionalsWithCount,
+                variables: {
+                    filters: {
+                        facilityIds: [facility.id],
+                        limit: 20,
+                        orderBy: [{ fieldToOrder: 'name', orderDirection }]
+                    }
+                }
+            } as gqlRequest)
+
+            expect(result.body.errors).toBeUndefined()
+            return (result.body.data.healthcareProfessionals as HealthcareProfessional[]).map(p => p.id)
+        }
+
+        expect(await sortedIds(OrderDirection.Asc)).toEqual([nearby.id, exact.id])
+        expect(await sortedIds(OrderDirection.Desc)).toEqual([exact.id, nearby.id])
+    })
+})
+
+describe('searchHealthcareProfessionals: name order', () => {
+    let facility: Facility
+
+    const createNamed = async (lastName: string, firstName: string, japaneseLastName: string) => {
+        const input = generateCreateProfessionalInput({ facilityIds: [facility.id] })
+
+        input.names = [
+            { firstName, lastName, locale: Locale.EnUs },
+            { firstName: 'テスト', lastName: japaneseLastName, locale: Locale.JaJp }
+        ]
+        const result = await request(gqlApiUrl).post('').send({
+            query: createHealthcareProfessionalMutation,
+            variables: { input }
+        } as gqlMutation<CreateHealthcareProfessionalInput>)
+
+        expect(result.body?.errors).toBeUndefined()
+        return result.body.data.createHealthcareProfessional as HealthcareProfessional
+    }
+
+    const sortedIds = async (orderDirection: OrderDirection) => {
+        const result = await request(gqlApiUrl).post('').send({
+            query: searchHealthcareProfessionalsWithCount,
+            variables: {
+                filters: { facilityIds: [facility.id], limit: 20, orderBy: [{ fieldToOrder: 'name', orderDirection }] }
+            }
+        } as gqlRequest)
+
+        expect(result.body.errors).toBeUndefined()
+        return (result.body.data.healthcareProfessionals as HealthcareProfessional[]).map(p => p.id)
+    }
+
+    beforeAll(async () => {
+        const facilityResult = await request(gqlApiUrl).post('').send({
+            query: createFacilityMutation,
+            variables: { input: generateRandomCreateFacilityInput() }
+        } as gqlMutation<CreateFacilityInput>)
+
+        expect(facilityResult.body?.errors).toBeUndefined()
+        facility = facilityResult.body.data.createFacility as Facility
+    })
+
+    test('puts a shorter family name first, whatever the given names', async () => {
+        const lin = await createNamed('Lin', 'A', 'リン')
+        const li = await createNamed('Li', 'Zhang', 'リ')
+
+        expect(await sortedIds(OrderDirection.Asc)).toEqual([li.id, lin.id])
+        expect(await sortedIds(OrderDirection.Desc)).toEqual([lin.id, li.id])
     })
 })
 

@@ -11,6 +11,7 @@ export interface ModerationTableBadge {
     className: string
     /** A submission status shown as ModStatusPill: an icon and a word, not color alone (#22). */
     pill?: ModerationPill
+    testId?: string
 }
 
 export interface ModerationTableColumn {
@@ -26,6 +27,8 @@ export interface ModerationTableRow {
     linkColumn: string
     cells: Record<string, string>
     badges: ModerationTableBadge[]
+    /** Badges shown after one cell's text, by column id, such as an unverified city. */
+    cellBadges?: Record<string, ModerationTableBadge[]>
     /** False leaves the row out of bulk selection. A correction is always decided on its own. */
     selectable?: boolean
 }
@@ -57,9 +60,12 @@ export type PaginationItem = number | 'ellipsis'
 
 export const PAGINATION_COMPACT_BELOW = 640
 
-export const MODERATION_PAGE_SIZES = [10, 25, 50] as const
+export const MODERATION_PAGE_SIZES = [10, 25, 50, 100] as const
 
 export const DEFAULT_MODERATION_PAGE_SIZE = 25
+
+/** A list searches once typing pauses this long. */
+export const LIST_SEARCH_DEBOUNCE_MS = 300
 
 /** The stored page, aligned to the page size, or the first page when that page is gone. */
 export function pageOffsetInRange(offset: number, pageSize: number, totalCount: number): number {
