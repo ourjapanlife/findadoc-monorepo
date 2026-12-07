@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import {
+    MARKDOWN_NOINDEX,
     MISSING_MARKDOWN_SOURCE,
     PREFIXED_LOCALES,
     SECURITY_HEADERS,
@@ -163,5 +164,15 @@ describe('siteHeaders', () => {
         assert.match(headers, /- pattern: '\*\*\/\*\.md'\n {4}headers:\n {6}- key: 'Content-Type'\n {8}value: 'text\/markdown; charset=utf-8'/)
         assert.match(headers, /- pattern: '\/llms\.txt'\n {4}headers:\n {6}- key: 'Content-Type'\n {8}value: 'text\/plain; charset=utf-8'/)
         assert.match(headers, /- pattern: '\/robots\.txt'/)
+    })
+
+    it('keeps markdown twins out of search results, and only them', () => {
+        const headers = siteHeaders()
+        const start = headers.indexOf("- pattern: '**/*.md'")
+        const markdownRule = headers.slice(start, headers.indexOf('- pattern:', start + 1))
+        const noindex = `- key: '${MARKDOWN_NOINDEX.key}'\n        value: '${MARKDOWN_NOINDEX.value}'`
+        assert.ok(start >= 0, 'a rule for **/*.md')
+        assert.ok(markdownRule.includes(noindex), markdownRule)
+        assert.equal([...headers.matchAll(/- key: 'X-Robots-Tag'/g)].length, 1, 'no page gets noindex')
     })
 })
