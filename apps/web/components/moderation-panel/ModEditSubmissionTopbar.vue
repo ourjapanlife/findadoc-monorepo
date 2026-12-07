@@ -41,6 +41,18 @@
                 </button>
             </template>
             <button
+                v-if="!isCorrectionSelected"
+                data-testid="mod-edit-submission-reject-next-button"
+                :disabled="actionsDisabled"
+                :aria-busy="isActionPending(ModerationSubmissionActionType.RejectAndNext)"
+                type="button"
+                :class="[buttonBaseClass, actionButtonClass, buttonDangerClass, buttonPaddingClass]"
+                @click="emitModerationSubmissionAction(ModerationSubmissionActionType.RejectAndNext)"
+            >
+                <ButtonSpinner v-if="isActionPending(ModerationSubmissionActionType.RejectAndNext)" />
+                {{ t('modEditSubmissionTopNav.rejectAndNext') }}
+            </button>
+            <button
                 data-testid="mod-edit-submission-reject-button"
                 :disabled="actionsDisabled"
                 :aria-busy="isActionPending(ModerationSubmissionActionType.Reject)"
@@ -61,6 +73,18 @@
             >
                 <ButtonSpinner v-if="isActionPending(ModerationSubmissionActionType.Approve)" />
                 {{ t('modEditSubmissionTopNav.approve') }}
+            </button>
+            <button
+                v-if="!isCorrectionSelected"
+                type="button"
+                data-testid="mod-edit-submission-approve-next-button"
+                :disabled="actionsDisabled"
+                :aria-busy="isActionPending(ModerationSubmissionActionType.ApproveAndNext)"
+                :class="[buttonBaseClass, actionButtonClass, buttonPrimaryClass, buttonPaddingClass]"
+                @click="emitModerationSubmissionAction(ModerationSubmissionActionType.ApproveAndNext)"
+            >
+                <ButtonSpinner v-if="isActionPending(ModerationSubmissionActionType.ApproveAndNext)" />
+                {{ t('modEditSubmissionTopNav.approveAndNext') }}
             </button>
         </div>
     </div>

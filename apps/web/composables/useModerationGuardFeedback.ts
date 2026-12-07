@@ -1,5 +1,6 @@
 import type { AppToast } from '~/composables/useAppToast'
 import { translatedFormError } from '~/utils/formErrorMessage'
+import type { ModerationFormContext } from '~/composables/useModerationFormValidation'
 
 /** Toasts the translated sentence and returns true when the action should stop. */
 export function guardWithErrorToast(
@@ -29,5 +30,25 @@ export async function guardWithErrorToastAndEffect(
     }
 
     await onBlocked()
+    return true
+}
+
+/**
+ * Stops a submit whose fields are invalid. The form lists and focuses them; the toast says why only
+ * when no visible field shows the problem, so it does not repeat the summary.
+ */
+export async function guardWithFieldErrors(
+    shouldBlock: boolean,
+    form: ModerationFormContext,
+    toast: AppToast,
+    t: (translatableString: string) => string | undefined,
+    translationKey: string
+): Promise<boolean> {
+    if (!shouldBlock) {
+        return false
+    }
+    if (!await form.showErrors()) {
+        toast.error(translatedFormError(t, translationKey))
+    }
     return true
 }

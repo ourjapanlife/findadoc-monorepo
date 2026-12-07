@@ -94,6 +94,7 @@ export const localeDisplayOptions = [
     { code: Locale.LagTz, simpleText: 'Langi', displayText: 'Langi (Tanzania)' },
     { code: Locale.LgUg, simpleText: 'Ganda', displayText: 'Ganda (Uganda)' },
     { code: Locale.LvLv, simpleText: 'Latvian', displayText: 'Latvian (Latvia)' },
+    { code: Locale.MnMn, simpleText: 'Mongolian', displayText: 'Mongolian (Mongolia)' },
     { code: Locale.NbNo, simpleText: 'Norwegian', displayText: 'Norwegian Bokmål (Norway)' },
     { code: Locale.NeNp, simpleText: 'Nepali', displayText: 'Nepali (Nepal)' },
     { code: Locale.NlBe, simpleText: 'Dutch', displayText: 'Dutch (Belgium)' },

@@ -22,7 +22,7 @@ function facilityNameInput(page: Page) {
 }
 
 async function switchToEdit(page: Page) {
-    await page.getByTestId('mod-form-mode-toggle').click()
+    await page.getByTestId('mod-form-mode-edit').click()
     await expect(facilityNameInput(page)).toBeEditable()
 }
 

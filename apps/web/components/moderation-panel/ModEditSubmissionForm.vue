@@ -21,48 +21,38 @@
         v-else
         :data-mod-mode="isEditing ? 'edit' : 'preview'"
     >
+        <ModSubmissionHeader
+            v-if="shownSubmission"
+            :submission="shownSubmission"
+        />
+        <ModApproveProblems
+            v-if="visibleApproveProblems.length"
+            :problems="visibleApproveProblems"
+            @focus-problem="focusApproveProblem"
+        />
         <ModApprovedSubmissionNotice
             v-if="approvedSubmission"
             :facility-id="approvedSubmission.facilityId"
             :healthcare-professional-id="approvedSubmission.healthcareProfessionalId"
         />
-        <div
+        <ModFormModeToggle
             v-else
-            class="mb-4 flex flex-wrap items-center justify-between gap-3"
-        >
-            <p class="text-sm text-primary-text-muted">
-                {{ isEditing ? t('modForm.editHint') : t('modForm.previewHint') }}
-            </p>
-            <ModFormModeToggle />
-        </div>
+            class="mb-4"
+        />
         <div class="grid items-start gap-6 landscape:grid-cols-2">
             <section class="mod-sheet">
                 <div
-                    v-if="!currentExistingHealthcareProfessionals.length"
+                    v-if="!currentExistingHealthcareProfessionals.length || currentFacilityRelations.length"
                     class="mod-picker"
-                    :class="{ 'mod-edit-only': !linkedFacilityLabels.length && !matchedFacility }"
+                    :class="{ 'mod-edit-only': !linkedFacilityLabels.length }"
                 >
                     <label
                         for="mod-edit-submission-form-facilities"
                         class="field-label mod-edit-only"
                     >
                         {{ t('modSubmissionForm.searchExistingFacilities') }}
+                        <ModOptionalMark />
                     </label>
-                    <ExistingFacilityNotice
-                        v-if="matchedFacility && !currentFacilityRelations.length"
-                        :facility="matchedFacility"
-                        test-id="mod-existing-place"
-                        possible
-                    >
-                        <button
-                            type="button"
-                            class="btn btn-secondary btn-sm mod-edit-only w-fit"
-                            data-testid="mod-use-existing-facility"
-                            @click="useMatchedFacility"
-                        >
-                            {{ t('modSubmissionForm.useExistingFacility') }}
-                        </button>
-                    </ExistingFacilityNotice>
                     <ModSearchBar
                         v-model="selectedFacilityRelationsModel"
                         input-id="mod-edit-submission-form-facilities"
@@ -71,10 +61,16 @@
                         :fields-to-display-callback="facilitiesFieldsToDisplayCallback"
                         :default-suggestions="facilitiesStore.facilityData"
                         :searching="applyFacilitySearch.pending.value"
+                        :search-failed="applyFacilitySearch.failed.value"
                         @search-input-blur="applyFacilitySearch.cancel"
                         @search-input-change="handleFacilitySearchInputChange"
                     />
-                    <ModTokenList :labels="linkedFacilityLabels" />
+                    <ModTokenList
+                        :labels="linkedFacilityLabels"
+                        removable
+                        input-id="mod-edit-submission-form-facilities"
+                        @remove="removeLinkedFacility"
+                    />
                     <p
                         v-if="currentFacilityRelations.length"
                         class="mt-2 text-sm text-primary-text-muted"
@@ -83,16 +79,25 @@
                         {{ t('modSubmissionForm.linkedFacilityReplacesNew') }}
                     </p>
                 </div>
+                <ModPossibleDuplicates
+                    v-if="!approvedSubmission && !currentFacilityRelations.length && clinicDuplicates.length"
+                    kind="clinic"
+                    :items="clinicDuplicateItems"
+                    @use="useDuplicateClinic"
+                />
                 <div
                     v-show="!currentFacilityRelations.length"
                     class="mod-edit-facility-section"
                 >
-                    <ModEditFacilitySection />
+                    <ModEditFacilitySection
+                        :existing-facility="approvedSubmission || currentFacilityRelations.length ? null : matchedFacility"
+                        @use-existing-facility="useMatchedFacility"
+                    />
                 </div>
             </section>
             <section class="mod-sheet">
                 <div
-                    v-if="!currentFacilityRelations.length"
+                    v-if="!currentFacilityRelations.length || currentExistingHealthcareProfessionals.length"
                     class="mod-picker"
                     :class="{ 'mod-edit-only': !linkedHealthcareProfessionalLabels.length }"
                 >
@@ -101,6 +106,7 @@
                         class="field-label mod-edit-only"
                     >
                         {{ t('modSubmissionForm.searchExistingHealthcareProfessionals') }}
+                        <ModOptionalMark />
                     </label>
                     <ModSearchBar
                         v-model="selectedHealthcareProfessionalsModel"
@@ -111,11 +117,34 @@
                         :fields-to-display-callback="healthcareProfessionalsToDisplayCallback"
                         :default-suggestions="healthcareProfessionalsStore.healthcareProfessionalsData"
                         :searching="applyHealthcareProfessionalSearch.pending.value"
+                        :search-failed="applyHealthcareProfessionalSearch.failed.value"
                         @search-input-blur="applyHealthcareProfessionalSearch.cancel"
                         @search-input-change="handleHealthcareProfessionalsInputChange"
                     />
-                    <ModTokenList :labels="linkedHealthcareProfessionalLabels" />
+                    <ModTokenList
+                        :labels="linkedHealthcareProfessionalLabels"
+                        removable
+                        input-id="mod-edit-submission-form-healthcare-professionals"
+                        @remove="removeLinkedHealthcareProfessional"
+                    />
+                    <p
+                        v-if="currentExistingHealthcareProfessionals.length"
+                        class="mt-2 text-sm text-primary-text-muted"
+                        data-testid="mod-submission-linked-professionals-note"
+                    >
+                        {{ t('modSubmissionForm.linkedProfessionalsReplaceNew') }}
+                    </p>
                 </div>
+                <ModPossibleDuplicates
+                    v-if="!approvedSubmission && !currentExistingHealthcareProfessionals.length && doctorDuplicates.length"
+                    kind="doctor"
+                    :items="doctorDuplicateItems"
+                    @use="useDuplicateDoctor"
+                />
+                <ModSubmittedName
+                    v-if="submittedName && !currentExistingHealthcareProfessionals.length"
+                    :raw="submittedName"
+                />
                 <div
                     v-show="!currentExistingHealthcareProfessionals.length"
                     class="mod-edit-healthcare-professional-section"
@@ -153,11 +182,10 @@ import { Gender } from '@findadoc/graphql'
 import { useI18n } from '#imports'
 import { stableStringify } from '~/utils/stableStringify'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
-import { guardWithErrorToastAndEffect } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '~/utils/formErrorMessage'
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
-import { mapIdsToEntities } from '~/utils/moderationSearchUtils'
+import { mapIdsToEntities, withoutIndex } from '~/utils/moderationSearchUtils'
 import {
     FACILITY_LINK_KEYS,
     FACILITY_MATCH_LINK_KEYS,
@@ -168,14 +196,22 @@ import { fetchFacilityById, fetchHealthcareProfessionalsWithCount } from '~/util
 import { useDirectoryPickerSearch } from '~/composables/useDirectoryPickerSearch'
 import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch'
 import { formatFirstLocalizedFullName } from '~/utils/nameUtils'
-import { hasBothProfessionalNames, namesFromSubmittedName } from '~/utils/professionalNames'
-import { leaveToModerationDashboard } from '~/utils/moderationUtils'
+import { namesFromSubmittedName } from '~/utils/professionalNames'
+import { leaveToModerationDashboard, moderationFacilityPath, openSubmissionForReview } from '~/utils/moderationUtils'
 import { leaveIfAlreadyApproved, onlyAlreadyApproved, statusFlagsForUpdate } from '~/utils/moderationSubmissionStatus'
 import { provideModerationFormEditing } from '~/composables/useModerationFormMode'
+import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
+import { useModerationFormValidation } from '~/composables/useModerationFormValidation'
 import {
-    hasRequiredHealthcareProfessionalSelections,
-    validateModerationFacilityFields
-} from '~/utils/moderationFormValidationUtils'
+    approveOutcomeKind,
+    displayClinicName,
+    displayPersonName,
+    nextSubmissionId,
+    possibleClinicDuplicates,
+    possibleDoctorDuplicates,
+    submissionApproveProblems,
+    type ApproveProblem
+} from '~/utils/submissionApproveReview'
 
 const toast = useAppToast()
 const { t, te } = useI18n()
@@ -193,7 +229,14 @@ const { healthcareProfessionalSectionFields } = storeToRefs(healthcareProfession
 
 const currentSubmissionNotes = ref('')
 const editing = provideModerationFormEditing(false)
+const moderationForm = useModerationFormValidation()
 const isEditing = computed(() => editing.value)
+
+// The submission on screen, once the store holds the one in the route.
+const shownSubmission = computed(() => {
+    const selected = moderationSubmissionStore.selectedSubmissionData
+    return selected?.id === moderationSubmissionStore.selectedSubmissionId ? selected : undefined
+})
 
 // An approved submission is read-only (the API refuses changes), so it stays in preview.
 const approvedSubmission = computed(() => {
@@ -233,11 +276,12 @@ const currentExistingHealthcareProfessionals: Ref<HealthcareProfessional[]> = re
 const linkedFacilityLabels = computed(() =>
     currentFacilityRelations.value.map(facility =>
         [facility.nameEn, facility.nameJa].filter(Boolean).join(' · ')))
+// A professional with no name on record still gets a chip, labelled by id.
 const linkedHealthcareProfessionalLabels = computed(() =>
     currentExistingHealthcareProfessionals.value.map(healthcareProfessional =>
         [healthcareProfessional.names[0]?.lastName, healthcareProfessional.names[0]?.firstName]
             .filter(Boolean)
-            .join(' ')))
+            .join(' ') || healthcareProfessional.id))
 type FacilitySectionFields = typeof facilitySectionFields.value
 // The new-facility and new-professional sections as they were last loaded or saved.
 const cleanFacilitySection: Ref<FacilitySectionFields | null> = ref(null)
@@ -319,6 +363,14 @@ const selectedHealthcareProfessionalsModel = computed({
     }
 })
 
+function removeLinkedFacility(index: number) {
+    selectedFacilityRelationsModel.value = withoutIndex(currentFacilityRelations.value, index)
+}
+
+function removeLinkedHealthcareProfessional(index: number) {
+    selectedHealthcareProfessionalsModel.value = withoutIndex(currentExistingHealthcareProfessionals.value, index)
+}
+
 /** The form now matches the saved submission: Back and leaving stay quiet until something changes. */
 function markFormSaved() {
     makeNonDirty()
@@ -362,25 +414,113 @@ const handleHealthcareProfessionalsInputChange = (filteredItems: Ref<HealthcareP
 const healthcareProfessionalsToDisplayCallback = (healthcareProfessional: HealthcareProfessional) =>
     [formatFirstLocalizedFullName(healthcareProfessional.names)]
 
-const validateFacilityFields = () =>
-    validateModerationFacilityFields(facilitiesStore.facilitySectionFields)
+const directory = useSearchDirectoryQuery()
 
-const validateHealthcareProfessionalFields = () => {
-    const healthcareProfessionalFields = healthcareProfessionalsStore.healthcareProfessionalSectionFields
-    const facilitySectionFields = facilitiesStore.facilitySectionFields
+const facilityLinked = computed(() => currentFacilityRelations.value.length > 0)
+const professionalsLinked = computed(() => currentExistingHealthcareProfessionals.value.length > 0)
 
-    const areNamesSelectedToFacility: boolean
-        = healthcareProfessionalFields.names.length > 0
-          || facilitySectionFields.healthcareProfessionalIds.length > 0
-    return areNamesSelectedToFacility
-      && hasRequiredHealthcareProfessionalSelections(healthcareProfessionalFields)
+/** What Approve would refuse right now. */
+const approveProblems = computed(() => submissionApproveProblems({
+    facility: facilitySectionFields.value,
+    facilityLinked: facilityLinked.value,
+    professional: healthcareProfessionalSectionFields.value,
+    professionalsLinked: professionalsLinked.value
+}))
+// The summary shows after a blocked Approve and updates as each field is fixed.
+const approveAttempted = ref(false)
+const visibleApproveProblems = computed(() => approveAttempted.value ? approveProblems.value : [])
+
+async function focusApproveProblem(problem: ApproveProblem) {
+    editing.value = true
+    await nextTick()
+    const target = document.querySelector<HTMLElement>(problem.selector)
+    if (!target) {
+        return
+    }
+    target.closest('details')?.setAttribute('open', '')
+    const control = target.matches('input, select, textarea, button')
+        ? target
+        : target.querySelector<HTMLElement>('input:not([disabled]), select, textarea, button')
+    target.scrollIntoView({ block: 'center' })
+    control?.focus({ preventScroll: true })
 }
 
-// Approval needs the romaji name and the Japanese name (#282).
-const validateHealthcareProfessionalNames = () => {
-    const healthcareProfessionalFields = healthcareProfessionalsStore.healthcareProfessionalSectionFields
-    return hasBothProfessionalNames(healthcareProfessionalFields.names)
+/** Shows every problem at once in Edit, with the first field focused. Returns true when Approve may go on. */
+async function checkBeforeApprove(): Promise<boolean> {
+    const first = approveProblems.value[0]
+    if (!first) {
+        return true
+    }
+    // Fields on screen show their own errors. The list below the header covers what no field shows.
+    approveAttempted.value = !await moderationForm.showErrors()
+    if (approveAttempted.value) {
+        await focusApproveProblem(first)
+    }
+    return false
 }
+
+const submittedName = computed(() => shownSubmission.value?.healthcareProfessionalName.trim() ?? '')
+
+// An approved listing is published, so it matches itself in the directory. It offers no duplicates.
+const reviewsDuplicates = computed(() => isEditSubmissionFormInitialized.value && !approvedSubmission.value)
+const clinicDuplicates = computed(() => reviewsDuplicates.value
+    ? possibleClinicDuplicates(facilitySectionFields.value, directory.data.value?.facilities ?? [])
+        .filter(duplicate => duplicate.facility.id !== matchedFacility.value?.id)
+    : [])
+const clinicDuplicateItems = computed(() => clinicDuplicates.value.map(duplicate => ({
+    id: duplicate.facility.id,
+    label: displayClinicName(duplicate.facility),
+    reasons: duplicate.reasons
+})))
+const doctorDuplicates = computed(() => reviewsDuplicates.value
+    ? possibleDoctorDuplicates(healthcareProfessionalSectionFields.value.names, directory.data.value?.professionals ?? [])
+    : [])
+const doctorDuplicateItems = computed(() => doctorDuplicates.value.map(professional => ({
+    id: professional.id,
+    label: displayPersonName(professional.names),
+    reasons: ['name' as const]
+})))
+
+function useDuplicateClinic(id: string) {
+    const known = facilitiesStore.facilityData.find(facility => facility.id === id)
+      ?? directory.data.value?.facilities.find(facility => facility.id === id)
+    if (known) {
+        selectedFacilityRelationsModel.value = [known]
+    }
+}
+
+function useDuplicateDoctor(id: string) {
+    const professional = doctorDuplicates.value.find(candidate => candidate.id === id)
+    if (professional) {
+        selectedHealthcareProfessionalsModel.value = [professional]
+    }
+}
+
+/** The confirmation names what Approve writes, then anything that looks like a duplicate. */
+const approveConfirmationMessage = computed(() => {
+    const clinic = facilityLinked.value
+        ? linkedFacilityLabels.value.join(', ')
+        : displayClinicName(facilitySectionFields.value)
+    const doctor = professionalsLinked.value
+        ? currentExistingHealthcareProfessionals.value.map(professional => displayPersonName(professional.names)).join(', ')
+        : displayPersonName(healthcareProfessionalSectionFields.value.names)
+    const kind = approveOutcomeKind(facilityLinked.value, professionalsLinked.value)
+    const lines = [t(`modSubmissionForm.approveOutcome.${kind}`, { clinic, doctor })]
+    if (!facilityLinked.value && matchedFacility.value) {
+        lines.push(t('modSubmissionForm.approveWarningMapsMatch', { clinic: displayClinicName(matchedFacility.value) }))
+    }
+    if (!facilityLinked.value && clinicDuplicates.value.length) {
+        lines.push(t('modSubmissionForm.approveWarningClinicDuplicates', {
+            clinics: clinicDuplicateItems.value.map(item => item.label).join(', ')
+        }))
+    }
+    if (!professionalsLinked.value && doctorDuplicates.value.length) {
+        lines.push(t('modSubmissionForm.approveWarningDoctorDuplicates', {
+            doctors: doctorDuplicateItems.value.map(item => item.label).join(', ')
+        }))
+    }
+    return lines.join('\n\n')
+})
 
 // Manual deep copy function for submission data
 function createSubmissionDeepCopy(submissionData: Submission): Submission {
@@ -476,9 +616,6 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
         submissionBeforeChanges.value = createSubmissionDeepCopy(submissionData)
     }
 
-    const submittedHealthcareProfessionalName
-        = submissionData?.healthcareProfessionalName?.split(' ') ?? []
-
     if (submissionData && submissionData.notes) {
         currentSubmissionNotes.value = submissionData.notes
     }
@@ -507,7 +644,7 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
         = submissionData?.facility?.contact?.address?.prefectureJa ?? ''
     facilitySectionFields.cityJa
         = submissionData?.facility?.contact?.address?.cityJa ?? ''
-    facilitySectionFields.cityId = ''
+    facilitySectionFields.cityId = submissionData?.facility?.cityId ?? ''
     facilitySectionFields.addressLine1Ja
         = submissionData?.facility?.contact?.address?.addressLine1Ja ?? ''
     facilitySectionFields.addressLine2Ja
@@ -536,9 +673,9 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
     // Healthcare Professionals fields
     const hp = submissionData?.healthcareProfessionals?.[0]
 
-    // The submitter's free-text name goes under the locale its script belongs to (#282).
+    // The submitter's free-text name goes under the locale its script belongs to.
     healthcareProfessionalSections.names
-        = hp?.names ?? namesFromSubmittedName(submittedHealthcareProfessionalName)
+        = hp?.names ?? namesFromSubmittedName(submissionData?.healthcareProfessionalName ?? '')
 
     healthcareProfessionalSections.facilityIds
         = initialSubmissionFacilityIds(
@@ -703,10 +840,41 @@ async function saveSubmissionDraft(
     return true
 }
 
-async function confirmAndApproveSubmission(e?: Event) {
-    // stop the form submitting before we validate
-    e?.preventDefault()
+/** The submission ids in the current queue, in the order the list shows them. */
+const queueOrder = () => moderationSubmissionStore.filteredSubmissionDataForListComponent.map(submission => submission.id)
 
+/**
+ * After Approve or Decline: the next submission in the same queue when asked for, else the list.
+ * The store has already reloaded the queue, so a submission someone else decided is skipped.
+ */
+async function leaveAfterDecision(goToNext: boolean, previousOrder: readonly string[]) {
+    if (goToNext) {
+        const nextId = nextSubmissionId(previousOrder, moderationSubmissionStore.selectedSubmissionId, queueOrder())
+        if (nextId !== null) {
+            await openSubmissionForReview(router, nextId, modalStore)
+            return
+        }
+        toast.info(t('modSubmissionForm.queueEmpty'))
+    }
+    await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+}
+
+function toastApproved(facilityId: string | null | undefined) {
+    toast.success(t('modSubmissionForm.successMessageApproved'), facilityId
+        ? {
+            action: {
+                label: t('modSubmissionForm.openApprovedFacility'),
+                altText: t('modSubmissionForm.openApprovedFacility'),
+                onClick: () => {
+                    void router.push(moderationFacilityPath(router, facilityId))
+                }
+            }
+        }
+        : undefined)
+}
+
+async function confirmAndApproveSubmission(goToNext: boolean) {
+    const previousOrder = queueOrder()
     const selectedSubmissionData = moderationSubmissionStore.selectedSubmissionData
     // This prevents submission of an already approved submission the backend does this but as an extra visual and check
     if (selectedSubmissionData && selectedSubmissionData.isApproved) {
@@ -715,44 +883,10 @@ async function confirmAndApproveSubmission(e?: Event) {
         return
     }
 
-    const faciliyAlreadyExistsInOurDatabase = currentFacilityRelations.value.length
-    const healthcareProfessionalAlreadyExistsInOurDatabase = currentExistingHealthcareProfessionals.value.length
-
-    // This shows a toast and returns if the facility fields arent valid
-    if (!faciliyAlreadyExistsInOurDatabase) {
-        const isValidFacility = validateFacilityFields()
-        if (await guardWithErrorToastAndEffect(
-            !isValidFacility,
-            toast,
-            t,
-            formErrorKey.facilityFieldsIncomplete,
-            resetModalRefs
-        )) {
-            return
-        }
-    }
-
-    if (!healthcareProfessionalAlreadyExistsInOurDatabase) {
-        const isValidHealthcareProfessional = validateHealthcareProfessionalFields()
-        if (await guardWithErrorToastAndEffect(
-            !isValidHealthcareProfessional,
-            toast,
-            t,
-            formErrorKey.healthcareProfessionalFieldsIncomplete,
-            resetModalRefs
-        )) {
-            return
-        }
-        const hasBothNames = validateHealthcareProfessionalNames()
-        if (await guardWithErrorToastAndEffect(
-            !hasBothNames,
-            toast,
-            t,
-            formErrorKey.professionalNamesRequired,
-            resetModalRefs
-        )) {
-            return
-        }
+    // Checked before the dialog opened. A field changed since then is caught here.
+    if (!await checkBeforeApprove()) {
+        await resetModalRefs()
+        return
     }
 
     try {
@@ -771,19 +905,20 @@ async function confirmAndApproveSubmission(e?: Event) {
             return
         }
         if (onlyAlreadyApproved(result)) {
-            returnWithSuccessToast(result, toast, t, 'modSubmissionForm.successMessageApproved')
-            await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+            toastApproved(null)
+            await leaveAfterDecision(goToNext, previousOrder)
             return
         }
         if (handleModerationResponseErrors(result, toast, t, te)) {
             return
         }
-        if (!result.data?.updateSubmission) {
+        const approved = result.data?.updateSubmission
+        if (!approved) {
             toast.error(translatedFormError(t, GENERIC_FORM_ERROR_KEY))
             return
         }
-        returnWithSuccessToast(result, toast, t, 'modSubmissionForm.successMessageApproved')
-        await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+        toastApproved(approved.facilityId)
+        await leaveAfterDecision(goToNext, previousOrder)
     } catch {
         toast.error(translatedFormError(t, GENERIC_FORM_ERROR_KEY))
         await resetModalRefs()
@@ -795,7 +930,8 @@ const resetModalRefs = async () => {
     modalStore.hideModal()
 }
 
-const rejectSubmission = async () => {
+const rejectSubmission = async (goToNext: boolean) => {
+    const previousOrder = queueOrder()
     const result = await moderationSubmissionStore.rejectSubmission()
     await resetModalRefs()
     if (!result) {
@@ -810,8 +946,42 @@ const rejectSubmission = async () => {
         return
     }
     toast.success(t('modSubmissionForm.submissionRejected'))
-    await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+    await leaveAfterDecision(goToNext, previousOrder)
 }
+
+/** Validates first, then asks with the outcome spelled out. Nothing opens while a field is missing. */
+async function requestApprove(type: ModerationSubmissionActionType) {
+    if (!await checkBeforeApprove()) {
+        return
+    }
+    const goToNext = type === ModerationSubmissionActionType.ApproveAndNext
+    useNuxtApp().$withConfirmation(async () => {
+        // Awaited so the dialog keeps its spinner until the request finishes.
+        await runModerationSubmissionAction(type, () => confirmAndApproveSubmission(goToNext))
+    }, {
+        title: t('modEditSubmissionTopNav.approve'),
+        message: approveConfirmationMessage.value,
+        textConfirm: t('modSubmissionForm.approveConfirmButton'),
+        textCancel: t('common.cancel')
+    })
+}
+
+function requestReject(type: ModerationSubmissionActionType) {
+    const goToNext = type === ModerationSubmissionActionType.RejectAndNext
+    useNuxtApp().$withConfirmation(async () => {
+        // Awaited so the dialog keeps its spinner until the request finishes.
+        await runModerationSubmissionAction(type, () => rejectSubmission(goToNext))
+    }, {
+        title: t('modEditSubmissionTopNav.reject'),
+        message: t('modSubmissionForm.rejectSubmissionConfirmationMessage'),
+        textConfirm: t('modSubmissionForm.rejectSubmissionConfirmationButton'),
+        textCancel: t('common.cancel'),
+        destructive: true
+    })
+}
+
+const isApproveAction = (type: ModerationSubmissionActionType) =>
+    type === ModerationSubmissionActionType.Approve || type === ModerationSubmissionActionType.ApproveAndNext
 
 watch(
     moderationSubmissionAction,
@@ -834,34 +1004,19 @@ watch(
             return
         }
 
-        if (linkedRecordsFailed.value && action.type === ModerationSubmissionActionType.Approve) {
+        if (linkedRecordsFailed.value && isApproveAction(action.type)) {
             toast.error(t('modSubmissionForm.linkedRecordsFailed'))
             return
         }
 
         switch (action.type) {
             case ModerationSubmissionActionType.Approve:
-                useNuxtApp().$withConfirmation(async () => {
-                    // Awaited so the dialog keeps its spinner until the request finishes.
-                    await runModerationSubmissionAction(action.type, confirmAndApproveSubmission)
-                }, {
-                    title: t('modEditSubmissionTopNav.approve'),
-                    message: t('modSubmissionForm.submissionConfirmationMessage'),
-                    textConfirm: t('modSubmissionForm.submissionConfirmationAcceptanceButton'),
-                    textCancel: t('common.cancel')
-                })
+            case ModerationSubmissionActionType.ApproveAndNext:
+                void requestApprove(action.type)
                 return
             case ModerationSubmissionActionType.Reject:
-                useNuxtApp().$withConfirmation(async () => {
-                    // Awaited so the dialog keeps its spinner until the request finishes.
-                    await runModerationSubmissionAction(action.type, rejectSubmission)
-                }, {
-                    title: t('modEditSubmissionTopNav.reject'),
-                    message: t('modSubmissionForm.rejectSubmissionConfirmationMessage'),
-                    textConfirm: t('modSubmissionForm.rejectSubmissionConfirmationButton'),
-                    textCancel: t('common.cancel'),
-                    destructive: true
-                })
+            case ModerationSubmissionActionType.RejectAndNext:
+                requestReject(action.type)
                 return
             case ModerationSubmissionActionType.UpdateAndExit:
                 void runModerationSubmissionAction(action.type, () => saveSubmissionDraft(

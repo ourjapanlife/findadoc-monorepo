@@ -4,11 +4,14 @@ import { resolve } from 'node:path'
 import { defineComponent, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import { expect } from 'chai'
+import { createI18n } from 'vue-i18n'
+import enUS from '~/i18n/locales/en.json'
 import ModSearchBar from '~/components/moderation-panel/ModSearchBar.vue'
 import { provideModerationFormEditing } from '~/composables/useModerationFormMode'
 import { searchResultMenuBox } from '~/utils/searchResultMenu'
 
 const viewport = { width: 1200, height: 800 }
+const i18n = createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': enUS }, missingWarn: false })
 
 describe('searchResultMenuBox', () => {
     it('opens below a field that has room, at the field width', () => {
@@ -63,7 +66,8 @@ describe('ModSearchBar results', () => {
                 fieldsToDisplayCallback: (item: { name: string }) => [item.name],
                 defaultSuggestions: [{ id: 'clinic-1', name: 'Minato Dental' }]
             },
-            attachTo: parent
+            attachTo: parent,
+            global: { plugins: [i18n] }
         })
 
         await wrapper.find('input').trigger('focus')
@@ -96,7 +100,7 @@ describe('ModSearchBar results', () => {
                 :default-suggestions="suggestions"
             />`
         })
-        const wrapper = mount(PreviewHost, { attachTo: document.body })
+        const wrapper = mount(PreviewHost, { attachTo: document.body, global: { plugins: [i18n] } })
         const input = wrapper.get('input')
         expect((input.element as HTMLInputElement).disabled).to.equal(true)
         await input.trigger('focus')
@@ -122,7 +126,7 @@ describe('ModSearchBar results', () => {
                 :default-suggestions="suggestions"
             />`
         })
-        const wrapper = mount(Host, { attachTo: document.body })
+        const wrapper = mount(Host, { attachTo: document.body, global: { plugins: [i18n] } })
         const result = () => document.body.querySelector<HTMLElement>('[data-testid="mod-search-bar-search-result"]')
 
         await wrapper.find('input').trigger('focus')

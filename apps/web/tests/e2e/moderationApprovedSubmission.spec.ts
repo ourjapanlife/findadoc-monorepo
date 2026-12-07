@@ -27,6 +27,10 @@ test.describe('Moderation approved submission', () => {
         await expect(page.getByTestId('submission-topNav-update')).toHaveCount(0)
         await expect(page.getByTestId('mod-edit-submission-approve-button')).toHaveCount(0)
         await expect(page.getByTestId('mod-edit-submission-reject-button')).toHaveCount(0)
+        // The published records match the listing itself, so it offers no duplicates to use.
+        await expect(page.getByTestId('mod-possible-duplicates-clinic')).toHaveCount(0)
+        await expect(page.getByTestId('mod-possible-duplicates-doctor')).toHaveCount(0)
+        await expect(page.getByTestId('mod-use-existing-facility')).toHaveCount(0)
 
         await expect(page.getByTestId('mod-approved-submission-facility'))
             .toHaveAttribute('href', /\/my-page\/edit-facility\/[0-9a-f-]+$/)
