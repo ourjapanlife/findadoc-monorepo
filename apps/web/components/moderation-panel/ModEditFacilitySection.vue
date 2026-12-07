@@ -1,5 +1,6 @@
 <template>
     <Loader v-if="moderationScreenStore.editFacilityScreenIsActive()" />
+    <ModRecordNotFound v-if="facilityNotFound" />
     <div
         v-if="isFacilitySectionInitialized"
         class="mod-sheet"
@@ -411,6 +412,8 @@ const facilityStore = useFacilitiesStore()
 const { facilitySectionFields } = storeToRefs(facilityStore)
 const healthcareProfessionalsStore = useHealthcareProfessionalsStore()
 const isFacilitySectionInitialized: Ref<boolean> = ref(false)
+// Set when the facility in the URL did not load, so the screen says so instead of showing an empty form.
+const facilityNotFound: Ref<boolean> = ref(false)
 const ownsFormMode = moderationScreenStore.editFacilityScreenIsActive()
   && !moderationScreenStore.editSubmissionScreenIsActive()
 const ownedEditing = ownsFormMode ? provideModerationFormEditing(false) : null
@@ -560,15 +563,7 @@ function clearEditCity() {
     facilityStore.facilitySectionFields.cityJa = ''
 }
 
-function applySuggestedEditCity(city: (CityOption & { prefectureJa: string }) | null) {
-    if (!city) {
-        const fields = facilityStore.facilitySectionFields
-        fields.cityId = ''
-        fields.cityEn = ''
-        fields.cityJa = ''
-        return
-    }
-
+function applySuggestedEditCity(city: CityOption & { prefectureJa: string }) {
     const fields = facilityStore.facilitySectionFields
     fields.prefectureEn = city.prefectureEn
     fields.prefectureJa = city.prefectureJa
@@ -601,6 +596,7 @@ let facilitySectionLoads = 0
 async function initializeFacilitySection(id: string) {
     const load = ++facilitySectionLoads
     isFacilitySectionInitialized.value = false
+    facilityNotFound.value = false
     // Leaving the edit route clears the id before this section unmounts. There is nothing to load.
     if (!id) {
         return
@@ -618,6 +614,7 @@ async function initializeFacilitySection(id: string) {
     }
     loadingStore.setIsLoading(false)
     if (facility === undefined) {
+        facilityNotFound.value = true
         toast.error(t('modFacilitySection.errorMessageFacilityId'))
         return
     }

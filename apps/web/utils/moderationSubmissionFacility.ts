@@ -9,8 +9,8 @@ import { SubmissionKind, type Submission } from '@findadoc/graphql'
  * facility instead of creating a second one.
  *
  * `currentIds` is the form's list before a refill, or null on the first load. The form refills
- * itself while the moderator searches: a facility they unlinked must not come back then, and one
- * that is still linked stays linked even when its record did not load and the picker shows none.
+ * itself after each Update: a facility they unlinked must not come back then, and one that is
+ * still linked stays linked even when its record did not load and the picker shows none.
  */
 export function initialSubmissionFacilityIds(
     submission: Submission | undefined,

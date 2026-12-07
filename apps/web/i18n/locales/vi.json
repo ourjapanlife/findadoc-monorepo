@@ -645,7 +645,7 @@
     "cityListUnavailable": "Không tải được danh sách thành phố",
     "citySuggestionLabel": "Tìm thành phố",
     "citySuggestionPlaceholder": "Tìm thành phố ở Nhật Bản",
-    "citySuggestionUnmapped": "Gợi ý này không nằm trong danh sách thành phố của chúng tôi. Địa điểm vẫn chưa được xác minh cho đến khi bạn chọn một thành phố trong danh sách.",
+    "citySuggestionUnmapped": "Gợi ý này không nằm trong danh sách thành phố của chúng tôi, nên thành phố không được thay đổi. Hãy chọn thành phố từ danh sách.",
     "citySuggestionAttribution": "Powered by Google",
     "citySuggestionUnavailable": "Không tải được gợi ý thành phố",
     "citySuggestionSaveFailed": "Đã chọn thành phố, nhưng không lưu được place id",
@@ -725,6 +725,11 @@
     "useExistingFacility": "Dùng cơ sở này",
     "linkedRecordsFailed": "Không thể tải cơ sở hoặc chuyên gia được liên kết. Nếu duyệt bây giờ, mục này sẽ được thêm như mới. Hãy thử lại.",
     "retryLinkedRecords": "Thử lại",
+    "confirmLinkButton": "Liên kết",
+    "confirmLinkFacilityTitle": "Liên kết phòng khám này?",
+    "confirmLinkFacilityMessage": "Bạn đã nhập thông tin phòng khám mới. Khi đang liên kết một phòng khám, thông tin đó không được dùng và tên phòng khám mới không được lưu. Nếu bạn gỡ liên kết trước khi lưu, thông tin vẫn còn trong biểu mẫu.",
+    "confirmLinkProfessionalTitle": "Liên kết bác sĩ này?",
+    "confirmLinkProfessionalMessage": "Bạn đã nhập thông tin bác sĩ mới. Khi đang liên kết một bác sĩ, thông tin đó không được dùng. Thông tin vẫn còn trong biểu mẫu nếu bạn gỡ liên kết.",
     "linkedFacilityReplacesNew": "Bác sĩ sẽ được thêm vào cơ sở này. Không tạo cơ sở mới và thông tin cơ sở mới sẽ không được lưu.",
     "approvedReadOnly": "Bài gửi này đã được duyệt và không thể chỉnh sửa.",
     "approvedEditPublished": "Để thay đổi nội dung đã đăng, hãy chỉnh sửa phòng khám hoặc bác sĩ.",
@@ -1232,7 +1237,9 @@
     "edit": "Sửa",
     "preview": "Xem trước",
     "previewHint": "Đang xem trước. Hãy chuyển sang sửa trước khi thay đổi.",
-    "editHint": "Đang sửa. Hãy quay lại xem trước nếu bạn chỉ cần đọc."
+    "editHint": "Đang sửa. Hãy quay lại xem trước nếu bạn chỉ cần đọc.",
+    "notFoundTitle": "Không thể tải bản ghi này",
+    "notFoundMessage": "Có thể bản ghi không tồn tại, hoặc kết nối bị lỗi. Hãy quay lại và mở từ danh sách. Không thể lưu gì ở đây."
   },
   "toast": {
     "successTitle": "Xong",
