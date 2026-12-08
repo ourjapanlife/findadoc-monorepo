@@ -1129,7 +1129,15 @@
     "chipSelfPay": "Self-pay only",
     "doctorsMatch": "{n} of {total} doctors matches your filters | {n} of {total} doctors match your filters",
     "doctorsMatchShort": "{n} of {total} matches | {n} of {total} match",
-    "matchesTag": "Matches"
+    "matchesTag": "Matches",
+    "openTimeLabel": "Open",
+    "openNow": "Open now",
+    "openWeekends": "Weekends",
+    "openHolidays": "Public holidays",
+    "openAll": "All clinics",
+    "openTimeHint": "Open clinics come first. The rest stay in the list, grayed out.",
+    "openWeekendsChip": "Open weekends",
+    "openHolidaysChip": "Open public holidays"
   },
   "breadcrumbs": {
     "navLabel": "Breadcrumb",

@@ -436,7 +436,13 @@ import {
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel } from '~/utils/homeDirectory'
 import { hubPlaceName } from '~/utils/hubLabels'
 import { hasActiveFilters } from '~/utils/searchDirectory'
-import { genderChipLabel, insuranceChipLabel, professionalTypeChipLabel } from '~/utils/searchMoreFilterLabels'
+import {
+    genderChipLabel,
+    insuranceChipLabel,
+    openTimeChipLabel,
+    professionalTypeChipLabel
+} from '~/utils/searchMoreFilterLabels'
+import { DEFAULT_OPEN_TIME } from '~/utils/searchOpenTime'
 import { paymentTypeLabel } from '~/utils/paymentOptions'
 import {
     REGION_LABEL_KEYS,
@@ -729,6 +735,7 @@ const CHIP = {
     TYPE: 'type',
     GENDER: 'gender',
     INSURANCE: 'insurance',
+    OPEN: 'open',
     PAYMENT: 'payment-'
 } as const
 
@@ -766,6 +773,7 @@ const activeChips = computed(() => {
         },
         { key: CHIP.GENDER, label: store.selectedGender ? genderChipLabel(store.selectedGender, t) : undefined },
         { key: CHIP.INSURANCE, label: store.selectedInsurance ? insuranceChipLabel(store.selectedInsurance, t) : undefined },
+        { key: CHIP.OPEN, label: openTimeChipLabel(store.selectedOpenTime, t) },
         ...(store.selectedPayments ?? []).map(type => ({ key: `${CHIP.PAYMENT}${type}`, label: paymentTypeLabel(type, t) }))
     ]
     return chips.filter((chip): chip is { key: string, label: string } => !!chip.label)
@@ -813,6 +821,9 @@ function removeChipFilter(key: string) {
         case CHIP.INSURANCE:
             trackFilterClicked(segmentFilterClickedProps('insurance', store.selectedInsurance, undefined, 'filter_chips'))
             store.selectedInsurance = undefined
+            break
+        case CHIP.OPEN:
+            store.selectedOpenTime = DEFAULT_OPEN_TIME
             break
         default:
             removePaymentChip(key)

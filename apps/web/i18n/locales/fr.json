@@ -1117,7 +1117,15 @@
     "chipSelfPay": "Paiement intégral uniquement",
     "doctorsMatch": "{n} médecin sur {total} correspond à vos filtres | {n} médecins sur {total} correspondent à vos filtres",
     "doctorsMatchShort": "{n} sur {total} correspond | {n} sur {total} correspondent",
-    "matchesTag": "Correspond"
+    "matchesTag": "Correspond",
+    "openTimeLabel": "Horaires",
+    "openNow": "Ouvert maintenant",
+    "openWeekends": "Week-ends",
+    "openHolidays": "Jours fériés",
+    "openAll": "Toutes les cliniques",
+    "openTimeHint": "Les cliniques ouvertes s'affichent en premier. Les autres restent dans la liste, grisées.",
+    "openWeekendsChip": "Ouvert le week-end",
+    "openHolidaysChip": "Ouvert les jours fériés"
   },
   "clinicPage": {
     "backToSearch": "Retour à la recherche",

@@ -1129,7 +1129,15 @@
     "chipSelfPay": "आफैँ भुक्तानी मात्र",
     "doctorsMatch": "{total} जना डाक्टरमध्ये {n} जना तपाईंको फिल्टरसँग मिल्छन् | {total} जना डाक्टरमध्ये {n} जना तपाईंको फिल्टरसँग मिल्छन्",
     "doctorsMatchShort": "{total} मध्ये {n} मिल्छन् | {total} मध्ये {n} मिल्छन्",
-    "matchesTag": "मिल्छ"
+    "matchesTag": "मिल्छ",
+    "openTimeLabel": "खुल्ने समय",
+    "openNow": "अहिले खुला",
+    "openWeekends": "सप्ताहन्त",
+    "openHolidays": "सार्वजनिक बिदा",
+    "openAll": "सबै क्लिनिक",
+    "openTimeHint": "खुला क्लिनिकहरू पहिले देखिन्छन्। अरू पनि सूचीमै रहन्छन्, धमिलो देखिन्छन्।",
+    "openWeekendsChip": "सप्ताहन्तमा खुला",
+    "openHolidaysChip": "सार्वजनिक बिदामा खुला"
   },
   "breadcrumbs": {
     "navLabel": "ब्रेडक्रम्ब",

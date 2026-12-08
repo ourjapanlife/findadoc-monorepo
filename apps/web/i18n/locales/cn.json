@@ -1111,7 +1111,15 @@
     "chipSelfPay": "仅限自费",
     "doctorsMatch": "{total} 位医生中有 {n} 位符合筛选条件 | {total} 位医生中有 {n} 位符合筛选条件",
     "doctorsMatchShort": "{total} 位中 {n} 位符合 | {total} 位中 {n} 位符合",
-    "matchesTag": "符合"
+    "matchesTag": "符合",
+    "openTimeLabel": "营业时间",
+    "openNow": "正在营业",
+    "openWeekends": "周末",
+    "openHolidays": "法定节假日",
+    "openAll": "所有诊所",
+    "openTimeHint": "营业中的诊所排在前面，其余诊所以灰色显示，不会从列表中消失。",
+    "openWeekendsChip": "周末营业",
+    "openHolidaysChip": "节假日营业"
   },
   "clinicPage": {
     "backToSearch": "返回搜索",

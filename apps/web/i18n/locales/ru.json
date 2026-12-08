@@ -1117,7 +1117,15 @@
     "chipSelfPay": "Только за свой счёт",
     "doctorsMatch": "Подходят под фильтры: {n} из {total} врачей | Подходят под фильтры: {n} из {total} врачей",
     "doctorsMatchShort": "Подходят: {n} из {total} | Подходят: {n} из {total}",
-    "matchesTag": "Подходит"
+    "matchesTag": "Подходит",
+    "openTimeLabel": "Часы работы",
+    "openNow": "Открыто сейчас",
+    "openWeekends": "Выходные",
+    "openHolidays": "Праздники",
+    "openAll": "Все клиники",
+    "openTimeHint": "Открытые клиники идут первыми. Остальные остаются в списке, но выделены серым.",
+    "openWeekendsChip": "Работает в выходные",
+    "openHolidaysChip": "Работает в праздники"
   },
   "clinicPage": {
     "backToSearch": "К поиску",

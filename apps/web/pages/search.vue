@@ -48,6 +48,7 @@ import { useSearchResultsStore } from '~/stores/searchResultsStore'
 import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import { resetSearchDetailsContact, takeSearchDetailsActed, track } from '~/utils/analyticsEvents'
 import { buildSearchQuery, parseSearchQuery, sameSearchQueryState } from '~/utils/searchDirectory'
+import { DEFAULT_OPEN_TIME } from '~/utils/searchOpenTime'
 
 const { t } = useI18n()
 const route = useRoute()
@@ -115,6 +116,10 @@ function applyQuery(query: LocationQuery) {
     if (searchResultsStore.sort !== state.sort) {
         searchResultsStore.sort = state.sort
     }
+    const openTime = state.openTime ?? DEFAULT_OPEN_TIME
+    if (searchResultsStore.selectedOpenTime !== openTime) {
+        searchResultsStore.selectedOpenTime = openTime
+    }
     searchResultsStore.activeFacilityId = state.facilityId
 
     // After filters and sort: the store resets the page to 1 whenever they change.
@@ -129,7 +134,8 @@ function queryFromStore(): LocationQueryRaw {
         ...searchResultsStore.filters,
         facilityId: searchResultsStore.activeFacilityId,
         page: searchResultsStore.currentPage,
-        sort: searchResultsStore.sort
+        sort: searchResultsStore.sort,
+        openTime: searchResultsStore.selectedOpenTime
     })
 }
 

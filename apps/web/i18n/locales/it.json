@@ -1117,7 +1117,15 @@
     "chipSelfPay": "Non accetta l’assicurazione giapponese (solo a proprie spese)",
     "doctorsMatch": "{n} medico su {total} corrisponde ai tuoi filtri | {n} medici su {total} corrispondono ai tuoi filtri",
     "doctorsMatchShort": "{n} su {total} corrisponde | {n} su {total} corrispondono",
-    "matchesTag": "Corrisponde"
+    "matchesTag": "Corrisponde",
+    "openTimeLabel": "Orari",
+    "openNow": "Aperto ora",
+    "openWeekends": "Fine settimana",
+    "openHolidays": "Festivi",
+    "openAll": "Tutte le cliniche",
+    "openTimeHint": "Le cliniche aperte compaiono per prime. Le altre restano nell'elenco, in grigio.",
+    "openWeekendsChip": "Aperto nel fine settimana",
+    "openHolidaysChip": "Aperto nei festivi"
   },
   "clinicPage": {
     "backToSearch": "Torna alla ricerca",

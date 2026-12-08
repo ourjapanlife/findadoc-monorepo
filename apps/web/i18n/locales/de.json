@@ -1111,7 +1111,15 @@
     "chipSelfPay": "Nur Selbstzahler",
     "doctorsMatch": "{n} von {total} Ärztinnen und Ärzten passt zu Ihren Filtern | {n} von {total} Ärztinnen und Ärzten passen zu Ihren Filtern",
     "doctorsMatchShort": "{n} von {total} passt | {n} von {total} passen",
-    "matchesTag": "Passt"
+    "matchesTag": "Passt",
+    "openTimeLabel": "Öffnungszeiten",
+    "openNow": "Jetzt geöffnet",
+    "openWeekends": "Wochenende",
+    "openHolidays": "Feiertage",
+    "openAll": "Alle Praxen",
+    "openTimeHint": "Geöffnete Praxen stehen oben. Die anderen bleiben ausgegraut in der Liste.",
+    "openWeekendsChip": "Am Wochenende geöffnet",
+    "openHolidaysChip": "An Feiertagen geöffnet"
   },
   "clinicPage": {
     "backToSearch": "Zurück zur Suche",

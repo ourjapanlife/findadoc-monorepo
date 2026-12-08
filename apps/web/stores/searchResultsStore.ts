@@ -3,6 +3,7 @@ import { computed, ref, watch, type Ref } from 'vue'
 import type { SearchFilters } from '~/utils/searchDirectory'
 import type { JapanRegion } from '~/utils/japanRegions'
 import type { SearchSort } from '~/utils/nearMe'
+import { DEFAULT_OPEN_TIME, type OpenTime } from '~/utils/searchOpenTime'
 import type { DoctorGender, InsuranceFilter, ProfessionalType } from '~/utils/searchMoreFilters'
 import type { CareService, Locale, PaymentType, Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
@@ -48,13 +49,19 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
      */
     const sort: Ref<SearchSort | undefined> = ref()
 
+    /*
+     * The "Open" pills in More filters. They order the clinics and hide none: open clinics first,
+     * closed ones dimmed at the end. Open now is the default.
+     */
+    const selectedOpenTime: Ref<OpenTime> = ref(DEFAULT_OPEN_TIME)
+
     const currentPage = ref(1)
 
     /*
      * A new filter combination or order starts from the first page. Sync, so the reset lands
      * before search.vue restores `page` from a link; a queued reset would undo `?page=2`.
      */
-    watch([filters, sort], () => {
+    watch([filters, sort, selectedOpenTime], () => {
         currentPage.value = 1
     }, { flush: 'sync' })
 
@@ -85,6 +92,7 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         selectedGender.value = undefined
         selectedInsurance.value = undefined
         selectedPayments.value = undefined
+        selectedOpenTime.value = DEFAULT_OPEN_TIME
     }
 
     return {
@@ -103,6 +111,7 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         clearFilters,
         clearMoreFilters,
         sort,
+        selectedOpenTime,
         currentPage,
         activeFacilityId,
         setActiveFacility,

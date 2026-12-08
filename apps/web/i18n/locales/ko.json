@@ -1117,7 +1117,15 @@
     "chipSelfPay": "자비 진료만",
     "doctorsMatch": "의사 {total}명 중 {n}명이 필터와 일치 | 의사 {total}명 중 {n}명이 필터와 일치",
     "doctorsMatchShort": "{total}명 중 {n}명 일치 | {total}명 중 {n}명 일치",
-    "matchesTag": "일치"
+    "matchesTag": "일치",
+    "openTimeLabel": "진료 시간",
+    "openNow": "현재 진료 중",
+    "openWeekends": "주말",
+    "openHolidays": "공휴일",
+    "openAll": "모든 클리닉",
+    "openTimeHint": "진료 중인 클리닉이 먼저 표시됩니다. 나머지도 흐리게 목록에 남습니다.",
+    "openWeekendsChip": "주말 진료",
+    "openHolidaysChip": "공휴일 진료"
   },
   "breadcrumbs": {
     "navLabel": "탐색 경로",

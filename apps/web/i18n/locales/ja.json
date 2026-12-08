@@ -1129,7 +1129,15 @@
     "chipSelfPay": "自費のみ",
     "doctorsMatch": "{total}人中{n}人の医師が条件に一致 | {total}人中{n}人の医師が条件に一致",
     "doctorsMatchShort": "{total}人中{n}人が一致 | {total}人中{n}人が一致",
-    "matchesTag": "一致"
+    "matchesTag": "一致",
+    "openTimeLabel": "診療時間",
+    "openNow": "現在診療中",
+    "openWeekends": "土日",
+    "openHolidays": "祝日",
+    "openAll": "すべてのクリニック",
+    "openTimeHint": "診療中のクリニックが先頭に表示されます。それ以外も薄く表示され、一覧から消えません。",
+    "openWeekendsChip": "土日診療",
+    "openHolidaysChip": "祝日診療"
   },
   "clinicPage": {
     "backToSearch": "検索に戻る",

@@ -1,8 +1,13 @@
 <template>
     <article
         data-testid="search-result-card"
-        class="card relative flex flex-col gap-3 p-5 transition-colors"
-        :class="active ? 'border-primary bg-primary/5' : 'hover:border-primary hover:bg-primary/5'"
+        :data-open-status="result.openStatus"
+        class="card relative flex flex-col gap-3 p-5 transition"
+        :class="[
+            active ? 'border-primary bg-primary/5' : 'hover:border-primary hover:bg-primary/5',
+            /* Closed for the picked time: still listed, dimmed like a doctor who does not match. */
+            result.openStatus === 'closed' && !active ? 'opacity-70 focus-within:opacity-100 hover:opacity-100' : '',
+        ]"
     >
         <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">

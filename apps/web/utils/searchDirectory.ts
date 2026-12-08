@@ -15,6 +15,7 @@ import {
     toJapanE164
 } from '@findadoc/utils'
 import { isSearchSort, type SearchSort } from './nearMe'
+import { openTimeSearchParam, parseOpenTime, type OpenStatus, type OpenTime } from './searchOpenTime'
 import { parseRegion, regionFromAreaValue, regionOfPrefecture, regionSearchParam, type JapanRegion } from './japanRegions'
 import {
     buildPaymentParam,
@@ -51,6 +52,8 @@ export type FacilitySearchResult = Facility & {
      * match". Set by `filterDirectory`.
      */
     listedProfessionalCount?: number
+    /** Open, unknown, or closed for the "Open" pill. Set by the open-time sort; closed cards are dimmed. */
+    openStatus?: OpenStatus
 }
 
 export interface SearchFilters {
@@ -112,6 +115,8 @@ export interface SearchQueryState extends SearchFilters {
      * position: a shared link sorts for the person who opens it, from where they are.
      */
     sort?: SearchSort
+    /** The "Open" pill. Omitted from the URL when it is the default, open now. */
+    openTime?: OpenTime
     /** 1-based load-more page. Omitted from the URL when it is 1. */
     page?: number
 }
@@ -414,7 +419,8 @@ export function parseSearchQuery(query: SearchLocationQuery): SearchQueryState {
         payments: parsePaymentParam(firstString(query.payment)),
         facilityId: firstString(query.facility),
         page: parsePage(firstString(query.page)),
-        sort: parseSort(firstString(query.sort))
+        sort: parseSort(firstString(query.sort)),
+        openTime: parseOpenTime(firstString(query.open))
     }
 }
 
@@ -434,6 +440,8 @@ export function buildSearchQuery(state: SearchQueryState): Record<string, string
     if (state.insurance) query.insurance = state.insurance
     if (state.payments?.length) query.payment = buildPaymentParam(state.payments)
     if (state.sort) query.sort = state.sort
+    const open = openTimeSearchParam(state.openTime)
+    if (open) query.open = open
     if ((state.page ?? 1) > 1) query.page = String(state.page)
     if (state.facilityId) query.facility = state.facilityId
 
@@ -457,6 +465,7 @@ export function sameSearchQueryState(left: SearchLocationQuery, right: SearchLoc
       && buildPaymentParam(a.payments ?? []) === buildPaymentParam(b.payments ?? [])
       && a.facilityId === b.facilityId
       && a.sort === b.sort
+      && a.openTime === b.openTime
       && (a.page ?? 1) === (b.page ?? 1)
 }
 

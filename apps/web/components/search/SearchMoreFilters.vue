@@ -47,6 +47,14 @@
                 {{ t('search.moreFiltersClinic') }}
             </h2>
             <FilterSegments
+                v-model="openTime"
+                :legend="t('search.openTimeLabel')"
+                :options="openTimeOptions(t)"
+                :hint="t('search.openTimeHint')"
+                test-id="search-filter-open"
+                @update:model-value="emit('change')"
+            />
+            <FilterSegments
                 v-model="insurance"
                 :legend="t('search.insuranceLabel')"
                 :options="insuranceOptions(t)"
@@ -78,10 +86,12 @@ import { useSearchResultsStore } from '~/stores/searchResultsStore'
 import {
     genderOptions,
     insuranceOptions,
+    openTimeOptions,
     paymentFilterOptions,
     professionalTypeOptions
 } from '~/utils/searchMoreFilterLabels'
 import { isDoctorGender, isInsuranceFilter, isProfessionalType } from '~/utils/searchMoreFilters'
+import { DEFAULT_OPEN_TIME, isOpenTime } from '~/utils/searchOpenTime'
 import {
     paymentFilterClickedProps,
     segmentFilterClickedProps,
@@ -123,6 +133,14 @@ const insurance = computed({
         const before = store.selectedInsurance
         store.selectedInsurance = isInsuranceFilter(value) ? value : undefined
         trackFilterClicked(segmentFilterClickedProps('insurance', before, store.selectedInsurance, 'filter_sheet'))
+    }
+})
+
+/* A sort, not a filter: no click event, and every clinic stays in the list. */
+const openTime = computed({
+    get: () => store.selectedOpenTime,
+    set: value => {
+        store.selectedOpenTime = isOpenTime(value) ? value : DEFAULT_OPEN_TIME
     }
 })
 

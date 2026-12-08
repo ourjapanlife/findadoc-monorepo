@@ -1129,7 +1129,15 @@
     "chipSelfPay": "Hanya bayar mandiri",
     "doctorsMatch": "{n} dari {total} dokter cocok dengan filter Anda | {n} dari {total} dokter cocok dengan filter Anda",
     "doctorsMatchShort": "{n} dari {total} cocok | {n} dari {total} cocok",
-    "matchesTag": "Cocok"
+    "matchesTag": "Cocok",
+    "openTimeLabel": "Jam buka",
+    "openNow": "Buka sekarang",
+    "openWeekends": "Akhir pekan",
+    "openHolidays": "Hari libur nasional",
+    "openAll": "Semua klinik",
+    "openTimeHint": "Klinik yang buka tampil lebih dulu. Klinik lain tetap ada di daftar, berwarna abu-abu.",
+    "openWeekendsChip": "Buka akhir pekan",
+    "openHolidaysChip": "Buka hari libur nasional"
   },
   "breadcrumbs": {
     "navLabel": "Navigasi jalur",

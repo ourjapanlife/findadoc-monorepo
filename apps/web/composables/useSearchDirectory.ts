@@ -5,6 +5,8 @@ import { SEARCH_RESULTS_PER_PAGE, useSearchResultsStore } from '~/stores/searchR
 import { NEAR_ME_SORT, sortByDistance } from '~/utils/nearMe'
 import { filterDirectory, type FacilitySearchResult } from '~/utils/searchDirectory'
 import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
+import { useJapanNow } from '~/composables/useJapanNow'
+import { sortByOpenTime } from '~/utils/searchOpenTime'
 
 /**
  * The /search directory and the results built from it (#242).
@@ -44,11 +46,18 @@ export function useSearchDirectory() {
      * "Near me" orders the filtered results and removes none, so it combines with every filter.
      * Without a position yet (a shared `?sort=near` link), the directory order stands.
      */
+    const japanNow = useJapanNow()
+
+    /*
+     * Then the "Open" pill orders them into open, unknown, and closed, keeping the order inside each
+     * group, so a distance sort still holds. It removes nobody.
+     */
     const searchResultsList = computed<FacilitySearchResult[]>(() => {
         const origin = nearMe.position
-        return isSortedByDistance.value && origin
+        const ordered = isSortedByDistance.value && origin
             ? sortByDistance(filteredResults.value, origin)
             : filteredResults.value
+        return sortByOpenTime(ordered, store.selectedOpenTime, japanNow.value)
     })
 
     const totalResults = computed(() => searchResultsList.value.length)

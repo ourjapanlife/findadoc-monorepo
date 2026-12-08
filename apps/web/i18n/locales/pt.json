@@ -1117,7 +1117,15 @@
     "chipSelfPay": "Sem seguro japonês",
     "doctorsMatch": "{n} de {total} médicos corresponde aos seus filtros | {n} de {total} médicos correspondem aos seus filtros",
     "doctorsMatchShort": "{n} de {total} corresponde | {n} de {total} correspondem",
-    "matchesTag": "Corresponde"
+    "matchesTag": "Corresponde",
+    "openTimeLabel": "Horário",
+    "openNow": "Aberto agora",
+    "openWeekends": "Fins de semana",
+    "openHolidays": "Feriados",
+    "openAll": "Todas as clínicas",
+    "openTimeHint": "As clínicas abertas aparecem primeiro. As demais continuam na lista, em cinza.",
+    "openWeekendsChip": "Aberto nos fins de semana",
+    "openHolidaysChip": "Aberto nos feriados"
   },
   "clinicPage": {
     "backToSearch": "Voltar à pesquisa",

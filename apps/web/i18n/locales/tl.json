@@ -1117,7 +1117,15 @@
     "chipSelfPay": "Sariling bayad lang",
     "doctorsMatch": "{n} sa {total} doktor ang tugma sa iyong mga filter | {n} sa {total} doktor ang tugma sa iyong mga filter",
     "doctorsMatchShort": "{n} sa {total} ang tugma | {n} sa {total} ang tugma",
-    "matchesTag": "Tugma"
+    "matchesTag": "Tugma",
+    "openTimeLabel": "Oras ng bukas",
+    "openNow": "Bukas ngayon",
+    "openWeekends": "Sabado at Linggo",
+    "openHolidays": "Mga pista opisyal",
+    "openAll": "Lahat ng klinika",
+    "openTimeHint": "Nauuna ang mga klinikang bukas. Nananatili sa listahan ang iba, naka-gray.",
+    "openWeekendsChip": "Bukas tuwing Sabado at Linggo",
+    "openHolidaysChip": "Bukas sa pista opisyal"
   },
   "clinicPage": {
     "backToSearch": "Bumalik sa paghahanap",

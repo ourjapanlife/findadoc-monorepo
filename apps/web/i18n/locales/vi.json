@@ -1117,7 +1117,15 @@
     "chipSelfPay": "Chỉ tự chi trả",
     "doctorsMatch": "{n}/{total} bác sĩ phù hợp với bộ lọc | {n}/{total} bác sĩ phù hợp với bộ lọc",
     "doctorsMatchShort": "{n}/{total} phù hợp | {n}/{total} phù hợp",
-    "matchesTag": "Phù hợp"
+    "matchesTag": "Phù hợp",
+    "openTimeLabel": "Giờ mở cửa",
+    "openNow": "Đang mở cửa",
+    "openWeekends": "Cuối tuần",
+    "openHolidays": "Ngày lễ",
+    "openAll": "Tất cả phòng khám",
+    "openTimeHint": "Phòng khám đang mở cửa hiện lên trước. Các phòng khám khác vẫn ở trong danh sách, hiển thị mờ.",
+    "openWeekendsChip": "Mở cửa cuối tuần",
+    "openHolidaysChip": "Mở cửa ngày lễ"
   },
   "clinicPage": {
     "backToSearch": "Về tìm kiếm",
