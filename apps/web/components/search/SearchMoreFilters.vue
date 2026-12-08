@@ -49,7 +49,7 @@
             <FilterSegments
                 v-model="openTime"
                 :legend="t('search.openTimeLabel')"
-                :options="openTimeOptions(t)"
+                :options="openTimeChoices"
                 :hint="t('search.openTimeHint')"
                 test-id="search-filter-open"
                 @update:model-value="emit('change')"
@@ -83,6 +83,7 @@ import { PAYMENT_TYPES } from '@findadoc/utils'
 import FilterCheckChips from '~/components/search/FilterCheckChips.vue'
 import FilterSegments from '~/components/search/FilterSegments.vue'
 import { useSearchResultsStore } from '~/stores/searchResultsStore'
+import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import {
     genderOptions,
     insuranceOptions,
@@ -91,7 +92,7 @@ import {
     professionalTypeOptions
 } from '~/utils/searchMoreFilterLabels'
 import { isDoctorGender, isInsuranceFilter, isProfessionalType } from '~/utils/searchMoreFilters'
-import { DEFAULT_OPEN_TIME, isOpenTime } from '~/utils/searchOpenTime'
+import { DEFAULT_OPEN_TIME, isOpenTime, type OpenTime } from '~/utils/searchOpenTime'
 import {
     paymentFilterClickedProps,
     segmentFilterClickedProps,
@@ -135,6 +136,12 @@ const insurance = computed({
         trackFilterClicked(segmentFilterClickedProps('insurance', before, store.selectedInsurance, 'filter_sheet'))
     }
 })
+
+const { availableOpenTimes } = useSearchDirectory()
+
+/* A pill no clinic here is open for is left out, unless it is the one picked. */
+const openTimeChoices = computed(() => openTimeOptions(t)
+    .filter(option => availableOpenTimes.value.has(option.value as OpenTime) || option.value === store.selectedOpenTime))
 
 /* A sort, not a filter: no click event, and every clinic stays in the list. */
 const openTime = computed({

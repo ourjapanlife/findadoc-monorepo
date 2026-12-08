@@ -102,6 +102,22 @@ export function sortByOpenTime<T extends { openingHours?: readonly OpeningHours[
         .map(entry => entry.result)
 }
 
+/**
+ * The pills worth offering for these results: Open now and All clinics always, Weekends and Public
+ * holidays only when a clinic in the results is open then, so a pill never leads to an empty top.
+ */
+export function availableOpenTimesFor(
+    results: readonly { openingHours?: readonly OpeningHours[] | null }[]
+): Set<OpenTime> {
+    const available = new Set<OpenTime>([OPEN_TIME.OPEN_NOW, OPEN_TIME.ALL])
+    for (const openTime of [OPEN_TIME.WEEKENDS, OPEN_TIME.HOLIDAYS]) {
+        if (results.some(result => openStatus(result.openingHours, openTime, null) === OPEN_STATUS.OPEN)) {
+            available.add(openTime)
+        }
+    }
+    return available
+}
+
 /** The URL word, or undefined for the default so a plain search keeps a clean URL. */
 export function openTimeSearchParam(openTime: OpenTime | undefined): string | undefined {
     return openTime && openTime !== DEFAULT_OPEN_TIME ? openTime : undefined

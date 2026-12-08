@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { OpeningDay, type OpeningHours } from '@findadoc/graphql'
 import { buildSearchQuery, parseSearchQuery } from '~/utils/searchDirectory'
 import {
+    availableOpenTimesFor,
     japanMoment,
     OPEN_STATUS,
     OPEN_TIME,
@@ -82,5 +83,14 @@ describe('open time in the URL', () => {
         expect(buildSearchQuery({ openTime: OPEN_TIME.WEEKENDS })).toEqual({ open: 'weekends' })
         expect(parseSearchQuery({ open: 'holidays' }).openTime).toBe(OPEN_TIME.HOLIDAYS)
         expect(parseSearchQuery({ open: 'midnight' }).openTime).toBeUndefined()
+    })
+})
+
+describe('availableOpenTimesFor', () => {
+    it('offers weekends and public holidays only when a clinic in the results is open then', () => {
+        expect([...availableOpenTimesFor([{ openingHours: weekdayClinic }, { openingHours: [] }])])
+            .toEqual([OPEN_TIME.OPEN_NOW, OPEN_TIME.ALL])
+        expect([...availableOpenTimesFor([{ openingHours: saturdayClinic }, { openingHours: holidayClinic }])])
+            .toEqual([OPEN_TIME.OPEN_NOW, OPEN_TIME.ALL, OPEN_TIME.WEEKENDS, OPEN_TIME.HOLIDAYS])
     })
 })

@@ -6,7 +6,7 @@ import { NEAR_ME_SORT, sortByDistance } from '~/utils/nearMe'
 import { filterDirectory, type FacilitySearchResult } from '~/utils/searchDirectory'
 import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
 import { useJapanNow } from '~/composables/useJapanNow'
-import { sortByOpenTime } from '~/utils/searchOpenTime'
+import { availableOpenTimesFor, sortByOpenTime } from '~/utils/searchOpenTime'
 
 /**
  * The /search directory and the results built from it (#242).
@@ -26,9 +26,6 @@ export function useSearchDirectory() {
     const professionals = computed(() => query.data.value?.professionals ?? [])
     const hasDirectory = computed(() => query.data.value !== undefined)
 
-    /** Every care service some listed facility offers, so the picker hides areas nobody can match (#430). */
-    const offeredCareServices = computed(() => new Set(facilities.value.flatMap(facility => facility.careServices ?? [])))
-
     /*
      * A failed background refresh keeps the results on screen. Only a directory that never
      * loaded shows the error. A retry after an error shows the skeleton again while it runs.
@@ -38,6 +35,20 @@ export function useSearchDirectory() {
 
     const filteredResults = computed<FacilitySearchResult[]>(() =>
         filterDirectory(facilities.value, professionals.value, store.filters))
+
+    /*
+     * The care services offered by clinics that match everything else in the search (place,
+     * language, more filters), so the picker hides a care area or service that would show nothing.
+     * New areas stay out of the picker until moderators record a service in that place.
+     */
+    const offeredCareServices = computed(() => {
+        const withoutCare = { ...store.filters, specialtyGroup: undefined, specialties: undefined, careServices: undefined }
+        return new Set(filterDirectory(facilities.value, professionals.value, withoutCare)
+            .flatMap(facility => facility.careServices ?? []))
+    })
+
+    /** The open times at least one matching clinic is open for. Open now and All clinics always show. */
+    const availableOpenTimes = computed(() => availableOpenTimesFor(filteredResults.value))
 
     /** True while results are in distance order: the visitor chose it and a position is known. */
     const isSortedByDistance = computed(() => store.sort === NEAR_ME_SORT && nearMe.position !== undefined)
@@ -112,6 +123,7 @@ export function useSearchDirectory() {
         hasMore,
         loadMore,
         activeFacility,
-        offeredCareServices
+        offeredCareServices,
+        availableOpenTimes
     }
 }
