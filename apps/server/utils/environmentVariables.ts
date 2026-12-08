@@ -14,6 +14,11 @@ const envVariables = {
     serverPort: () => process.env.SERVER_PORT as string,
     apiURL: () => process.env.API_URL as string,
     websiteURL: () => process.env.WEBSITE_URL as string,
+    /** Our Amplify app ids, comma-separated. The API allows their `main` and `pr-<n>` origins only. */
+    amplifyAppIds: (): string[] => (process.env.AMPLIFY_APP_IDS ?? '')
+        .split(',')
+        .map(id => id.trim())
+        .filter(id => id !== ''),
     logLevel: () => process.env.LOG_LEVEL,
     authAuth0APIKey: () => process.env.AUTH_AUTH0_API_KEY as string,
     authAuth0URL: () => process.env.AUTH_AUTH0_URL as string,

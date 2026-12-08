@@ -49,7 +49,8 @@ export const buildApiServer = async (): Promise<FastifyInstance> => {
         origin: (origin: string | undefined, cb: (err: Error | null, allow: boolean) => void): void => {
             cb(null, isAllowedApiOrigin(origin, {
                 isLocal: envVariables.isLocal(),
-                websiteURL: envVariables.websiteURL()
+                websiteURL: envVariables.websiteURL(),
+                amplifyAppIds: envVariables.amplifyAppIds()
             }))
         },
         allowedHeaders: ['content-type', 'authorization', ...PREFLIGHT_HEADERS],
