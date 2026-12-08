@@ -35,6 +35,8 @@ export interface ApiStackProps extends StackProps {
     // https://… for API_URL, such as https://api-staging.findadoc.jp
     apiUrl: string
     hostnames: Record<string, HostnameState>
+    // Amplify app ids whose main and pr-<n> origins the API allows with CORS
+    amplifyAppIds: readonly string[]
     // staging, then production once api.findadoc.jp is attached
     sentryEnvironment: string
     alerts: AlertsStack
@@ -140,6 +142,7 @@ export class ApiStack extends Stack {
             environment: {
                 NODE_ENV: 'production',
                 API_URL: props.apiUrl,
+                AMPLIFY_APP_IDS: props.amplifyAppIds.join(','),
                 PGHOST: props.database.dbInstanceEndpointAddress,
                 PGPORT: props.database.dbInstanceEndpointPort,
                 PGUSER: props.apiDatabaseUser,

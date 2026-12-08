@@ -88,7 +88,7 @@ pnpm dev:seeded
 
 ### Amplify と Route 53
 
-DNSゾーンは Route 53 のままにします。ネームサーバーは変えません。Amplify は本番ブランチで `*.findadoc.jp` を既に配信しているので、クリニックのホスト名はそのワイルドカードです。プルリクエストのプレビューは別の Amplify ホストです。`{slug}.findadoc.jp` ではありません。そのホストで `/clinic/multilingual-online-clinic?preview=1` を開きます。ビルドがそのパスにアプリのシェルを置き、クエリが30日間のCookieを保存し、ページは `https://api.findadoc.jp` からクリニックを読みます。ショーケースの行がそのデータベースにある必要があります。`*` は `findadoc.jp` そのものを含みません。`www`、`api`、`mcp`、`docs` に既にあるレコードは `*` より具体的なので、そのままです。クリニックのスラッグは変わりません。
+DNSゾーンは Route 53 のままにします。ネームサーバーは変えません。Amplify は本番ブランチで `*.findadoc.jp` を既に配信しているので、クリニックのホスト名はそのワイルドカードです。プルリクエストのプレビューは別の Amplify ホストです。`{slug}.findadoc.jp` ではありません。そのホストで `/clinic/multilingual-online-clinic?preview=1` を開きます。ビルドがそのパスにアプリのシェルを置き、クエリが30日間のCookieを保存し、ページは `https://api.findadoc.jp` からクリニックを読みます。API が `main` と `pr-<number>` を許可するのは、自分たちの Amplify アプリだけです。そのアプリ id は `infra/lib/environment.ts` の `API_AMPLIFY_APP_IDS` にあり、API スタックが `AMPLIFY_APP_IDS` として Lambda に渡します。新しいウェブアプリはそこに自分の id を足します。足さないと、そのプレビューは API を呼べません。ショーケースの行がそのデータベースにある必要があります。`*` は `findadoc.jp` そのものを含みません。`www`、`api`、`mcp`、`docs` に既にあるレコードは `*` より具体的なので、そのままです。クリニックのスラッグは変わりません。
 
 リダイレクトとリライトのルールは Amplify アプリのもので、`infra/lib/webStack.ts` の `siteRules()` にあります。プレビューは本番アプリのルールを使うので、ルールの変更は `Infra` ワークフローが `main` からデプロイして初めて本番に出ます。Amplify は `<*>` をソースの末尾でしか受け付けず、それ以外の位置にあるルールは無視します。`pnpm --filter @findadoc/infra test` はそれとルールの順番を確認します。
 
