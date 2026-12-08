@@ -3,7 +3,7 @@ import { flushPromises } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { BookingAppointmentStatus, type PatientBookingView } from '@findadoc/graphql'
 import { bookingRefusal } from '~/utils/booking/formQuery'
-import { ErrorCode } from '~/typedefs/serverResponse'
+import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 import ManagePage from '~/pages/book/manage.vue'
 
 const fetchPatientBooking = vi.fn()
