@@ -1,0 +1,59 @@
+{
+    "name": "@findadoc/web-base",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "description": "Nuxt layer every Find a Doc web app extends: theme, fonts, i18n, the GraphQL client, Sentry, and shared components.",
+    "main": "./nuxt.config.ts",
+    "exports": {
+        ".": "./nuxt.config.ts",
+        "./package.json": "./package.json",
+        "./eslint.shared.js": "./eslint.shared.js",
+        "./utils/*": "./utils/*.ts",
+        "./composables/*": "./composables/*.ts",
+        "./typedefs/*": "./typedefs/*.ts",
+        "./components/*": "./components/*",
+        "./i18n/localeList": "./i18n/localeList.ts",
+        "./i18n/*": "./i18n/*",
+        "./assets/*": "./assets/*"
+    },
+    "scripts": {
+        "lint": "nuxi prepare && eslint . -c eslint.config.js",
+        "lint:fix": "nuxi prepare && eslint . -c eslint.config.js --fix",
+        "lint:locales": "node i18n/checkLocaleKeys.js",
+        "typecheck": "node i18n/checkLocaleKeys.js && nuxi prepare && vue-tsc --noEmit -p tsconfig.typecheck.json"
+    },
+    "dependencies": {
+        "@findadoc/graphql": "workspace:*",
+        "@findadoc/utils": "workspace:*",
+        "@fontsource/noto-sans": "5.3.0",
+        "@fontsource/noto-sans-jp": "^5.3.0",
+        "@fontsource/noto-sans-kr": "^5.3.0",
+        "@nuxtjs/i18n": "^10.2.1",
+        "@pinia/nuxt": "^0.11.3",
+        "@sentry/vue": "^10.58.0",
+        "@tailwindcss/vite": "^4.3.3",
+        "@tanstack/vue-query": "5.104.5",
+        "graphql": "catalog:",
+        "graphql-request": "^7.4.0",
+        "pinia": "^3.0.4",
+        "reka-ui": "^2.11.0",
+        "tailwindcss": "^4.3.3",
+        "vue": "^3.5.26"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.39.2",
+        "@nuxt/eslint": "^1.12.1",
+        "@stylistic/eslint-plugin": "^5.6.1",
+        "@vitest/eslint-plugin": "^1.6.5",
+        "eslint": "^9.39.2",
+        "eslint-plugin-better-tailwindcss": "4.9.1",
+        "eslint-plugin-vue": "^10.6.2",
+        "eslint-plugin-vuejs-accessibility": "^2.5.0",
+        "globals": "^17.13.0",
+        "nuxt": "^4.6.4",
+        "typescript": "catalog:",
+        "typescript-eslint": "^8.51.0",
+        "vue-tsc": "^3.3.11"
+    }
+}

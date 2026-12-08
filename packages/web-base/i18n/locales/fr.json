@@ -1,0 +1,38 @@
+{
+  "common": {
+    "menu": "Menu",
+    "siteName": "Find a Doc, Japan",
+    "loading": "Chargement",
+    "close": "Fermer",
+    "cancel": "Annuler"
+  },
+  "themeManager": {
+    "label": "Apparence",
+    "light": "Clair",
+    "dark": "Sombre",
+    "auto": "Automatique"
+  },
+  "unsavedChanges": {
+    "create": {
+      "title": "Quitter sans créer ?",
+      "message": "Cela n'a pas encore été créé. Si vous quittez maintenant, toutes les informations saisies seront perdues.",
+      "cancel": "Rester",
+      "confirm": "Quitter"
+    },
+    "update": {
+      "title": "Ignorer les modifications ?",
+      "message": "Vos modifications n'ont pas été enregistrées. Si vous quittez maintenant, elles seront perdues.",
+      "cancel": "Continuer la modification",
+      "confirm": "Ignorer les modifications"
+    }
+  },
+  "toast": {
+    "successTitle": "Terminé",
+    "warningTitle": "À vérifier",
+    "dangerTitle": "Un problème est survenu",
+    "infoTitle": "Remarque",
+    "dismiss": "Fermer",
+    "announceLabel": "Message",
+    "viewportLabel": "Messages ({hotkey})"
+  }
+}

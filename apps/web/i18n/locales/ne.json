@@ -119,13 +119,6 @@
     "popularHeading": "लोकप्रिय खोजहरू",
     "moreOptions": "थप विकल्पहरू"
   },
-  "common": {
-    "loading": "लोड हुँदैछ",
-    "menu": "मेनु",
-    "siteName": "Find a Doc, Japan",
-    "close": "बन्द गर्नुहोस्",
-    "cancel": "रद्द गर्नुहोस्"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "तपाईंलाई चाहिएको स्वास्थ्य सेवासँग तपाईंकै भाषामा जोड्दै",
@@ -233,12 +226,6 @@
     "copyright": "NPO法人Find a Doc Japan",
     "login": "लग इन",
     "logoutToast": "सफलतापूर्वक लग आउट भयो"
-  },
-  "themeManager": {
-    "label": "रूप",
-    "light": "उज्यालो",
-    "dark": "अँध्यारो",
-    "auto": "स्वचालित"
   },
   "privacyPage": {
     "heading": "गोपनीयता नीति",
@@ -1074,20 +1061,6 @@
     "updatedSuccessfully": "प्रोफाइल सफलतापूर्वक अद्यावधिक भयो",
     "updateFailed": "प्रोफाइल अद्यावधिक गर्न सकिएन"
   },
-  "unsavedChanges": {
-    "create": {
-      "title": "नबनाई जाने हो?",
-      "message": "यो अझै बनाइएको छैन। अहिले जानुभयो भने, लेखिएका सबै जानकारी हराउनेछन्।",
-      "cancel": "यहीँ बस्नुहोस्",
-      "confirm": "जानुहोस्"
-    },
-    "update": {
-      "title": "परिवर्तनहरू हटाउने हो?",
-      "message": "तपाईंका परिवर्तनहरू सेभ भएका छैनन्। अहिले जानुभयो भने, ती हराउनेछन्।",
-      "cancel": "सम्पादन जारी राख्नुहोस्",
-      "confirm": "परिवर्तनहरू हटाउनुहोस्"
-    }
-  },
   "search": {
     "filters": "फिल्टरहरू",
     "clearFilters": "फिल्टरहरू हटाउनुहोस्",
@@ -1310,15 +1283,6 @@
     "faqCardAnswer": "क्रेडिट कार्ड लिने: {card}। अरू भुक्तानी विधि रेकर्डमा, क्रेडिट कार्ड उल्लेख नभएको: {noCard}। भुक्तानी अझै थाहा नभएको: {unknown}। जानुअघि क्लिनिकसँग सोध्नुहोस्।",
     "faqWeekendQuestion": "के कुनै क्लिनिक सप्ताहन्तमा खुल्छ?",
     "faqWeekendAnswer": "शनिबार वा आइतबार खुल्ने: {weekend}। सप्ताहन्तको समय उल्लेख नभएको: {weekday}। खुल्ने समय अझै थाहा नभएको: {unknown}।"
-  },
-  "toast": {
-    "successTitle": "सम्पन्न",
-    "warningTitle": "यो जाँच गर्नुहोस्",
-    "dangerTitle": "केही गडबड भयो",
-    "infoTitle": "सूचना",
-    "dismiss": "हटाउनुहोस्",
-    "announceLabel": "सूचना",
-    "viewportLabel": "सूचनाहरू ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "बुकिङ · {clinic}",

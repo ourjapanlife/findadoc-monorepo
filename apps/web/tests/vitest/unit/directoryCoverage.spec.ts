@@ -11,7 +11,7 @@ import {
 
 const publicGetRequest = vi.fn()
 
-vi.mock('~/utils/graphql', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     publicGetRequest: (...args: unknown[]) => publicGetRequest(...args)
 }))
 

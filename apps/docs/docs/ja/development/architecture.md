@@ -55,6 +55,7 @@ Find a Docは1つのモノレポにある3つのアプリで構成され、1つ�
 | `packages/graphql` | `@findadoc/graphql`。スキーマから生成したTypeScript型。`pnpm generate`で再生成 |
 | `packages/utils` | `@findadoc/utils`。サイトとAPIで共有するチェック、ヘルパー、診療科と言語の語彙 |
 | `packages/tsconfig` | 共有TypeScript設定 |
+| `packages/web-base` | `@findadoc/web-base`。すべてのウェブアプリが継承するNuxtレイヤー。テーマとフォント、共通メッセージを含むi18n、GraphQLクライアントとセレクション、vue-query、Sentry、トースト、確認ダイアログを持ちます。サインイン、アナリティクス、同意管理は含みません。サインインするアプリはトークンの提供元を登録します（`utils/authToken.ts`の`setAuthTokenProvider`） |
 
 ## ウェブサイトのディレクトリ構成
 
@@ -80,14 +81,14 @@ Find a Docは1つのモノレポにある3つのアプリで構成され、1つ�
 
 ウェブアプリの読み込みはTanStack Queryに移行中です（#242）。今は検索ページが使っています。ほかのページは、移行するまでPiniaストアでデータを読み込みます。
 
-- 読み込みはコンポーザブルの中の`useQuery`です（例：`apps/web/composables/useSearchDirectory.ts`）。`queryFn`は`apps/web/utils/queryClient.ts`の`requestQueryData`を呼びます。これは`graphQLClientRequestWithRetry`でリクエストを送り、vue-queryの中断シグナルを渡します。ページを離れると、そのリクエストは取り消されます。
+- 読み込みはコンポーザブルの中の`useQuery`です（例：`apps/web/composables/useSearchDirectory.ts`）。`queryFn`は`packages/web-base/utils/queryClient.ts`の`requestQueryData`を呼びます。これは`graphQLClientRequestWithRetry`でリクエストを送り、vue-queryの中断シグナルを渡します。ページを離れると、そのリクエストは取り消されます。
 - キーは`apps/web/utils/queryKeys.ts`で作ります。コンポーネントにキーの配列を直接書かないでください。書き込みは、変更したキーを無効にします。
 - 既定値は`createAppQueryClient`にあります。クエリの再試行は1回だけで、タイムアウト、接続の切断、502/503/504のときに限ります。ミューテーションは再試行しません。
 - ディレクトリの読み込みは5分間新しいものとして扱います（`DIRECTORY_STALE_TIME_MS`）。それ以外の読み込みはすぐに古くなるので、モデレーションと予約は毎回サーバーに問い合わせます。
 - サインアウトするとキャッシュをすべて消します。サーバーデータはメモリにだけ置き、`localStorage`や`sessionStorage`には書きません。
 - 読み込みはブラウザでだけ行います。プリレンダーされたページは読み込み中の状態で届き、そのあと読み込みます。
 - `nuxi generate`は、すでに取得したディレクトリを`/_directory/search.json`に書き出します。すべてのページを取得できたときだけです。/searchは、APIが先に答えていなければ、このファイルをビルド時刻つきでクエリキャッシュに入れ、APIの答えで置き換えます。APIを待たずに結果が表示され、APIが止まっていても表示されます。ファイルの形を変えたら、`apps/web/utils/searchDirectorySnapshot.ts`の`SEARCH_DIRECTORY_SNAPSHOT_VERSION`を上げてください。
-- APIの公開リスト（`PUBLIC_CACHEABLE_QUERY_FIELDS`）にある読み込みは、`apps/web/utils/graphql.ts`の`publicReadRequest()`か、`requestQueryData`の`publicRead: true`で送ります。ブラウザでは、トークンもカスタムヘッダーも付けないGETになり、CloudFrontとブラウザが60秒キャッシュできます。プリレンダーはPOSTのままなので、生成されるHTMLは新しいデータから作られます。ほかの操作をこの方法で送ると、APIは拒否します。
+- APIの公開リスト（`PUBLIC_CACHEABLE_QUERY_FIELDS`）にある読み込みは、`packages/web-base/utils/graphql.ts`の`publicReadRequest()`か、`requestQueryData`の`publicRead: true`で送ります。ブラウザでは、トークンもカスタムヘッダーも付けないGETになり、CloudFrontとブラウザが60秒キャッシュできます。プリレンダーはPOSTのままなので、生成されるHTMLは新しいデータから作られます。ほかの操作をこの方法で送ると、APIは拒否します。
 
 ## 関連資料
 

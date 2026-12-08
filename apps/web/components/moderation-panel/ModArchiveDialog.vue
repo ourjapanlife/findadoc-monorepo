@@ -79,8 +79,8 @@
 <script setup lang="ts">
 import { computed, ref, toRef, useId, watch } from 'vue'
 import { useI18n } from '#imports'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
-import { useFocusTrap } from '~/composables/useFocusTrap'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
 import { ARCHIVE_REASON_MAX, archiveReasonForSubmit } from '~/utils/archive'
 
 /*

@@ -3,8 +3,8 @@ import type { Facility,
     FacilitySearchFilters,
     HealthcareProfessional,
     HealthcareProfessionalSearchFilters } from '@findadoc/graphql'
-import { facilitySelection, professionalSelection } from '~/utils/graphqlSelection'
-import { requestQueryData } from '~/utils/queryClient'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
+import { requestQueryData } from '@findadoc/web-base/utils/queryClient'
 
 /**
  * 100 rows a page for both tables.

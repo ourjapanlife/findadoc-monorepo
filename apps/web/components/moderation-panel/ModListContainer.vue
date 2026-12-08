@@ -76,7 +76,7 @@ import {
 } from '~/utils/moderationSubmissionStatus'
 import { CORRECTION_REASON_OPTIONS } from '~/utils/facilityCorrection'
 import { isBulkRejectable, runBulkSubmissionAction } from '~/utils/moderationTable'
-import { sentenceKeyForServerCode, translatedFormError } from '~/utils/formErrorMessage'
+import { sentenceKeyForServerCode, translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
 import { isArchived, isHidden } from '~/utils/archive'
 
 const { t } = useI18n()

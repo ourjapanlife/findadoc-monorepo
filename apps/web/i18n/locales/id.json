@@ -119,13 +119,6 @@
     "popularHeading": "Pencarian populer",
     "moreOptions": "Opsi lainnya"
   },
-  "common": {
-    "loading": "Memuat",
-    "menu": "Menu",
-    "siteName": "Find a Doc, Japan",
-    "close": "Tutup",
-    "cancel": "Batal"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "Menghubungkan Anda dengan layanan kesehatan yang Anda butuhkan, dalam bahasa Anda",
@@ -233,12 +226,6 @@
     "copyright": "NPO法人Find a Doc Japan",
     "login": "Masuk",
     "logoutToast": "Berhasil keluar"
-  },
-  "themeManager": {
-    "label": "Tampilan",
-    "light": "Terang",
-    "dark": "Gelap",
-    "auto": "Otomatis"
   },
   "privacyPage": {
     "heading": "Kebijakan Privasi",
@@ -1074,20 +1061,6 @@
     "updatedSuccessfully": "Profil berhasil diperbarui",
     "updateFailed": "Gagal memperbarui profil"
   },
-  "unsavedChanges": {
-    "create": {
-      "title": "Keluar tanpa membuat?",
-      "message": "Data ini belum dibuat. Jika Anda keluar sekarang, semua informasi yang telah dimasukkan akan hilang.",
-      "cancel": "Tetap di sini",
-      "confirm": "Keluar"
-    },
-    "update": {
-      "title": "Buang perubahan?",
-      "message": "Perubahan Anda belum disimpan. Jika Anda keluar sekarang, perubahan tersebut akan hilang.",
-      "cancel": "Lanjutkan mengedit",
-      "confirm": "Buang perubahan"
-    }
-  },
   "search": {
     "filters": "Filter",
     "clearFilters": "Hapus filter",
@@ -1310,15 +1283,6 @@
     "faqCardAnswer": "Menerima kartu kredit: {card}. Ada cara bayar lain tercatat, kartu kredit tidak tercantum: {noCard}. Cara bayar belum diketahui: {unknown}. Tanyakan ke klinik sebelum datang.",
     "faqWeekendQuestion": "Apakah ada klinik yang buka di akhir pekan?",
     "faqWeekendAnswer": "Buka hari Sabtu atau Minggu: {weekend}. Tidak ada jam akhir pekan yang tercantum: {weekday}. Jam buka belum diketahui: {unknown}."
-  },
-  "toast": {
-    "successTitle": "Selesai",
-    "warningTitle": "Periksa ini",
-    "dangerTitle": "Terjadi kesalahan",
-    "infoTitle": "Catatan",
-    "dismiss": "Tutup",
-    "announceLabel": "Notifikasi",
-    "viewportLabel": "Notifikasi ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "Reservasi · {clinic}",

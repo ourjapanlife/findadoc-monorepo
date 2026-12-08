@@ -104,7 +104,7 @@
 </template>
 
 <script lang="ts" setup>
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import OpenMapsButton from '~/components/common/OpenMapsButton.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from '#imports'

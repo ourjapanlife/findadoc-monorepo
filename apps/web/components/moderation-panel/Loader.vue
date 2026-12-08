@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-import ChikoLoader from '~/components/common/ChikoLoader.vue'
+import ChikoLoader from '@findadoc/web-base/components/common/ChikoLoader.vue'
 import { useLoadingStore } from '~/stores/loadingStore'
 
 const loadingStore = useLoadingStore()

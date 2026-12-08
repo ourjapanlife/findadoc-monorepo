@@ -1,7 +1,7 @@
 import { gql } from 'graphql-request'
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { gqlClient, graphQLClientRequestWithRetry } from '~/utils/graphql.js'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 
 const currentUserAccessQuery = gql`
     query CurrentUserAccessQuery {

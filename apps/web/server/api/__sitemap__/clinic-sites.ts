@@ -1,6 +1,6 @@
 import { defineEventHandler } from 'h3'
 import { clinicLandingsArePublic } from '~/utils/clinicLanding'
-import { graphqlEndpoint } from '~/utils/graphqlEndpoint'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { hostedClinicIndex, publishedClinicPages } from '~/utils/hostedClinicIndex'
 import { withLocaleAlternates } from '~/utils/sitemap'
 

@@ -1,4 +1,4 @@
-import i18nLocales from '../i18n'
+import i18nLocales from '@findadoc/web-base/i18n/localeList'
 
 /** Unprefixed locale. Matches `i18n.defaultLocale` in `nuxt.config.ts`. */
 export const DEFAULT_LOCALE_CODE = 'en-US'
@@ -16,7 +16,7 @@ export const DIRECTORY_PRERENDER_LOCALE_CODES = [DEFAULT_LOCALE_CODE, 'ja-JP'] a
  * Locales whose hub and facet HTML (`/tokyo`, `/tokyo/minato`, `/tokyo/dentistry`) is
  * written at generate time. Those pages are template text, so a translation is a real
  * page in that language. Beyond English and Japanese, these are the three largest
- * foreign-resident languages (see `i18n/index.ts`). Add a locale here when search
+ * foreign-resident languages (see `@findadoc/web-base/i18n/localeList.ts`). Add a locale here when search
  * demand shows it, not all at once: each one is indexed, in the sitemap, and in hreflang.
  */
 export const HUB_PRERENDER_LOCALE_CODES = [...DIRECTORY_PRERENDER_LOCALE_CODES, 'zh-CN', 'vi-VN', 'ko-KR'] as const
@@ -25,7 +25,7 @@ export function isDirectoryPrerenderLocale(code: string): boolean {
     return (DIRECTORY_PRERENDER_LOCALE_CODES as readonly string[]).includes(code)
 }
 
-/** vue-i18n codes, English first. Same order as `i18n/index.ts`. */
+/** vue-i18n codes, English first. Same order as `@findadoc/web-base/i18n/localeList.ts`. */
 export const LOCALE_CODES = i18nLocales.map(locale => locale.code)
 
 /** Locales that do not get static directory HTML. */

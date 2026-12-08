@@ -1,5 +1,5 @@
 import prerenderCities from '#prerender-cities'
-import { graphqlEndpoint } from './graphqlEndpoint'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { buildFacetIndex, emptyFacetBucket, type FacetBucket, type FacetPage } from './facetIndex'
 import type { FacetIndexByPrefecture } from './directoryLinks'
 import { parseLanguageSpecialtySegments, parsePrefectureSecondSegment } from './facetPath'
@@ -8,7 +8,7 @@ import { cityHubSlugToLoad } from './legacyCityHubs'
 import { fetchCities, type CityOption } from './cityOptions'
 import type { FacilitySearchResult } from './searchDirectory'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
-import { facilitySelection, professionalSelection } from './graphqlSelection'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 
 const PAGE_SIZE = 100
 const LIVE_FETCH_TIMEOUT_MS = 10000

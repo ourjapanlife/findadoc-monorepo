@@ -72,13 +72,6 @@
     "sourceCertificate": "资格确认书（数字厅）",
     "sourceFacilitySearch": "医疗机构查询（厚生劳动省）"
   },
-  "common": {
-    "menu": "菜单",
-    "siteName": "Find a Doc, Japan",
-    "loading": "加载中",
-    "close": "关闭",
-    "cancel": "取消"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "用您的语言连接您与所需的医疗服务",
@@ -1009,26 +1002,6 @@
     "notSpecified": "未指定",
     "notFound": "未知语言"
   },
-  "themeManager": {
-    "label": "外观",
-    "light": "浅色",
-    "dark": "深色",
-    "auto": "自动"
-  },
-  "unsavedChanges": {
-    "create": {
-      "title": "未创建就离开吗？",
-      "message": "尚未创建完成。如果现在离开，已输入的所有信息将会丢失。",
-      "cancel": "继续",
-      "confirm": "离开"
-    },
-    "update": {
-      "title": "要放弃更改吗？",
-      "message": "你的更改尚未保存。如果现在离开，它们将会丢失。",
-      "cancel": "继续编辑",
-      "confirm": "放弃更改"
-    }
-  },
   "home": {
     "heroHeading": "寻找会说您语言的医生",
     "heroImageAlt": "四位来自不同背景的医护人员",
@@ -1304,15 +1277,6 @@
     "switchToEdit": "切换到编辑后才能修改",
     "requiredLegend": "除标注“可选”的字段外，其余均为必填。",
     "errorSummaryHeading": "保存前请修正以下字段："
-  },
-  "toast": {
-    "successTitle": "完成",
-    "warningTitle": "请检查",
-    "dangerTitle": "出了点问题",
-    "infoTitle": "提示",
-    "dismiss": "关闭",
-    "announceLabel": "通知",
-    "viewportLabel": "通知（{hotkey}）"
   },
   "bookingPage": {
     "documentTitle": "预约 · {clinic}",

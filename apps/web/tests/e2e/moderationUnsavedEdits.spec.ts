@@ -1,4 +1,5 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
+import sharedEnUS from '@findadoc/web-base/i18n/locales/en.json' with { type: 'json' }
 import { expect, type Page } from '@playwright/test'
 import { moderationSuccessToastPattern, test } from './fixtures'
 import { showOnlySubmissionQueue, submissionStatusChip } from './moderationFilters'
@@ -79,7 +80,7 @@ test.describe('Moderation keeps moderator edits', () => {
         const dialog = page.getByTestId('confirmation-modal')
         await expect(dialog).toBeVisible()
         await expect(dialog).toContainText(enUS.modSubmissionForm.confirmLinkFacilityTitle)
-        await dialog.getByRole('button', { name: enUS.common.cancel }).click()
+        await dialog.getByRole('button', { name: sharedEnUS.common.cancel }).click()
         await expect(dialog).toBeHidden()
         await expect(facilityNameInput(page)).toHaveValue(typedName)
         await expect(page.getByTestId('mod-submission-linked-facility-note')).toHaveCount(0)

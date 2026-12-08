@@ -1,9 +1,10 @@
 import { GraphQLClient, type RequestDocument } from 'graphql-request'
 import { print, type DocumentNode } from 'graphql'
 import { useRuntimeConfig } from '#imports'
-import { ErrorCode, type ServerError, type ServerResponse } from '~/typedefs/serverResponse'
-import { serverErrorsFromGraphQL } from '~/utils/formErrorMessage'
-import { clientGraphqlEndpoint } from './graphqlEndpoint'
+import { ErrorCode, type ServerError, type ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
+import { serverErrorsFromGraphQL } from '@findadoc/web-base/utils/formErrorMessage'
+import { clientGraphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
+import { authBearerToken } from '@findadoc/web-base/utils/authToken'
 
 // eslint-disable-next-line
 export let gqlClient: GraphQLClient
@@ -269,13 +270,12 @@ export const graphQLClientRequestWithRetry = async <T>(
     const executeGQLClientRequest = async (): Promise<ServerResponse<T>> => {
         try {
             /*
-             * Public reads skip the token lookup entirely. getAuthBearerToken() awaits Auth0
-             * initialisation (up to 10 s), which used to sit in front of every anonymous search
-             * request — the whole waterfall serialised behind an SDK the visitor never uses.
+             * Public reads skip the token lookup entirely. A sign-in provider can wait for its SDK
+             * (Auth0 waits up to 10 s), and that wait must not sit in front of an anonymous read.
              */
             const authToken = retryOptions?.skipAuth
                 ? undefined
-                : await useAuthStore().getAuthBearerToken()
+                : await authBearerToken()
             // Set the auth token in the request headers. This is used to authenticate the user with the API
             const requestHeaders = {
                 authorization: authToken ? `Bearer ${authToken}` : ''
@@ -332,7 +332,7 @@ export interface graphQLClientRequestWithRetryOptions {
     requestTimeoutInMilliseconds?: number
     /** Retries after a timeout, a dropped connection, or a 502/503/504. Default 0. Ignored for a mutation. */
     retryAmount?: number
-    /** Send no bearer token and do not wait for Auth0. For operations the API serves without a session. */
+    /** Send no bearer token and do not wait for sign-in. For operations the API serves without a session. */
     skipAuth?: boolean
     /** Abort an attempt that has not responded in this long. Default `DEFAULT_ABORT_AFTER_MS`. */
     abortAfterMs?: number

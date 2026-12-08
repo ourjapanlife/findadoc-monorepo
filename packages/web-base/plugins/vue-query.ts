@@ -1,6 +1,6 @@
 import { VueQueryPlugin } from '@tanstack/vue-query'
 import { defineNuxtPlugin } from '#app'
-import { createAppQueryClient } from '~/utils/queryClient'
+import { createAppQueryClient } from '@findadoc/web-base/utils/queryClient'
 
 /**
  * Installs vue-query with the app's defaults (#242). One client per Nuxt app, so a prerender

@@ -4,7 +4,7 @@ import { reactive, ref, type Ref, computed } from 'vue'
 import { gql } from 'graphql-request'
 import { fetchHealthcareProfessionalById, fetchHealthcareProfessionalsWithCount } from '../utils/graphqlHelpers'
 import { DIRECTORY_PICKER_LIMIT } from '../utils/moderationSearchUtils'
-import { professionalSelection } from '../utils/graphqlSelection'
+import { professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import { ArchiveFilter,
     type Degree,
     Gender,
@@ -20,7 +20,7 @@ import { ArchiveFilter,
     type CreateHealthcareProfessionalInput,
     type MutationCreateHealthcareProfessionalArgs,
     type UpdateHealthcareProfessionalInput } from '@findadoc/graphql'
-import { gqlClient, graphQLClientRequestWithRetry } from '~/utils/graphql'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 import { stableStringify } from '~/utils/stableStringify'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
 import {
@@ -34,7 +34,7 @@ import {
 } from '~/utils/moderationTable'
 import type { ModerationListState } from '~/utils/moderationListQuery'
 import { useLocaleStore } from '~/stores/localeStore'
-import type { ServerResponse } from '~/typedefs/serverResponse'
+import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 import { useTranslation } from '~/composables/useTranslation'
 import { toastModerationLoadError } from '~/utils/moderationListToast'
 import { fetchCorrectionFacilityNames, type CorrectionFacilityName } from '~/utils/moderationCorrections'

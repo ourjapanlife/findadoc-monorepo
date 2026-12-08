@@ -1,5 +1,5 @@
 import { gql } from 'graphql-request'
-import { gqlClient, graphQLClientRequestWithRetry } from './graphql'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 import type { HealthcareProfessional,
     HealthcareProfessionalSearchFilters,
     Facility,
@@ -10,7 +10,7 @@ import {
     facilitySelection,
     professionalSelection,
     submissionSelection
-} from './graphqlSelection'
+} from '@findadoc/web-base/utils/graphqlSelection'
 
 /**
  * One page and the total. A fetcher throws when the server refused or never answered, so a

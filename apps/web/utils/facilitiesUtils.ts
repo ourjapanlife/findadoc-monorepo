@@ -1,7 +1,7 @@
 import { prefectureLanguageMatch } from '~/stores/locationsStore'
 import type { CreateFacilityInput, UpdateFacilityInput, PhysicalAddressInput } from '@findadoc/graphql'
 import type { FacilitySectionFields } from '~/stores/facilitiesStore'
-import { translatedFormError } from '~/utils/formErrorMessage'
+import { translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
 import { visitorInfoProblems } from '~/utils/openingHours'
 
 const REQUIRED_FIELD = 'serverErrorMessages.requiredFieldEmpty'

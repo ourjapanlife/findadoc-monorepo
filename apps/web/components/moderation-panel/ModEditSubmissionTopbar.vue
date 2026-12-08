@@ -94,7 +94,7 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
 import { isCorrection } from '~/utils/moderationSubmissionStatus'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'

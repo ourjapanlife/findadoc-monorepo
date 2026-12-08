@@ -171,8 +171,8 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookingExportColumnGroup, BookingExportFormat, type BookingExportColumn } from '@findadoc/graphql'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
-import { ErrorCode } from '~/typedefs/serverResponse'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 import {
     EXPORT_COLUMN_GROUPS,
     defaultExportColumnIds,

@@ -49,7 +49,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from '#imports'
-import { useAppToast } from '~/composables/useAppToast'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import type { ClinicBrandedChrome } from '~/composables/useClinicBranding'
 import { useAuthStore } from '~/stores/authStore'
 import { clinicLogoSrc, clinicWordmark } from '~/utils/booking/clinicBranding'

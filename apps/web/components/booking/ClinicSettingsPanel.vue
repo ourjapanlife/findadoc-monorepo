@@ -204,8 +204,8 @@ import ClinicInterpretersEditor from '~/components/booking/ClinicInterpretersEdi
 import ClinicPaymentSettings from '~/components/booking/ClinicPaymentSettings.vue'
 import ClinicSmsSwitch from '~/components/booking/ClinicSmsSwitch.vue'
 import ClinicWeeklyHoursEditor from '~/components/booking/ClinicWeeklyHoursEditor.vue'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
-import { useAppToast } from '~/composables/useAppToast'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { ALLOWED_APPOINTMENT_DURATIONS, resolveDuration } from '~/utils/booking/durations'
 import { fetchClinicAdmin, updateBookingSettings } from '~/utils/booking/staffQuery'
 

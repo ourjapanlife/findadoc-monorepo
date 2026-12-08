@@ -21,7 +21,7 @@ import {
     moderationStatus,
     MODERATION_STATUS
 } from '@/utils/moderationSubmissionStatus'
-import { sentenceKeyForServerCode } from '@/utils/formErrorMessage'
+import { sentenceKeyForServerCode } from '@findadoc/web-base/utils/formErrorMessage'
 
 // Fake clinic only.
 const ADDRESS = {

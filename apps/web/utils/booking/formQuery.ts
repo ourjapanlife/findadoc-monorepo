@@ -6,9 +6,9 @@ import type {
     Locale,
     PatientBookingView
 } from '@findadoc/graphql'
-import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '~/utils/graphql'
+import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '@findadoc/web-base/utils/graphql'
 import { CLINIC_BRANDING_FIELDS } from '~/utils/booking/clinicBranding'
-import { ErrorCode, type ServerResponse } from '~/typedefs/serverResponse'
+import { ErrorCode, type ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 
 /**
  * Why a public booking call failed. `rateLimited` and `openRequestLimit` have their own

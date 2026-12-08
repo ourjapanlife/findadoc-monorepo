@@ -5,7 +5,7 @@ import {
     useModerationSubmissionsStore
 } from '~/stores/moderationSubmissionsStore'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
-import type { ServerError } from '~/typedefs/serverResponse'
+import type { ServerError } from '@findadoc/web-base/typedefs/serverResponse'
 import { localeCodeFromPath, localizedPath, unlocalizedPath } from './localePath'
 
 export type ModerationDashboardView
