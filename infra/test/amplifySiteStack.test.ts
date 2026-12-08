@@ -1,0 +1,93 @@
+import assert from 'node:assert/strict'
+import { describe, it } from 'node:test'
+import { App } from 'aws-cdk-lib'
+import { Template } from 'aws-cdk-lib/assertions'
+import { AmplifySiteStack, amplifyCustomHeaders, SECURITY_HEADERS } from '../lib/amplifySiteStack.js'
+
+type Statement = { Action: string | string[], Resource: unknown }
+
+function secondApp() {
+    const stack = new AmplifySiteStack(new App(), 'TestSite', {
+        env: { account: '111111111111', region: 'ap-northeast-1' },
+        appName: 'findadoc-test',
+        appDescription: 'test app',
+        branchDescription: 'test branch',
+        domainName: 'example.test',
+        subdomainPrefixes: ['test'],
+        branchName: 'main',
+        packageName: '@findadoc/test',
+        outputDirectory: 'apps/test/.output/public',
+        customRules: [],
+        headerRules: [{ pattern: '/x', headers: [{ key: 'Cache-Control', value: 'no-store' }] }],
+        repository: 'owner/repo',
+        subjectPrefix: 'repo:owner/repo',
+        deployRoleName: 'test-deploy',
+        previewRoleName: 'test-preview'
+    })
+    return Template.fromStack(stack)
+}
+
+function policyStatements(template: Template, roleId: string): Statement[] {
+    const policies = Object.values(template.findResources('AWS::IAM::Policy')) as Array<{
+        Properties: { Roles: Array<{ Ref: string }>, PolicyDocument: { Statement: Statement[] } }
+    }>
+    const policy = policies.find(candidate => candidate.Properties.Roles.some(role => role.Ref.startsWith(roleId)))
+    assert.ok(policy, `no policy for ${roleId}`)
+    return policy.Properties.PolicyDocument.Statement
+}
+
+describe('AmplifySiteStack', () => {
+    it('scopes the deploy and preview roles to its own app, not every Amplify app', () => {
+        const template = secondApp()
+        for (const roleId of ['DeployRole', 'PreviewRole']) {
+            for (const statement of policyStatements(template, roleId)) {
+                const resource = JSON.stringify(statement.Resource)
+                if (statement.Action === 'amplify:ListApps') {
+                    assert.equal(statement.Resource, '*')
+                    continue
+                }
+                assert.ok(!resource.includes('apps/*'), `${roleId} reaches every app: ${resource}`)
+                assert.ok(resource.includes('"WebApp","AppId"'), `${roleId} is not scoped to its app: ${resource}`)
+            }
+        }
+    })
+
+    it('lets only the preview role create and delete branches, and only pr-* branches', () => {
+        const template = secondApp()
+        const manages = (roleId: string) => policyStatements(template, roleId)
+            .filter(statement => [statement.Action].flat().includes('amplify:DeleteBranch'))
+        assert.equal(manages('DeployRole').length, 0)
+        const [previewBranches] = manages('PreviewRole')
+        assert.ok(JSON.stringify(previewBranches.Resource).includes('/branches/pr-*'))
+    })
+
+    it('sends the security headers on every path of every app', () => {
+        const template = secondApp()
+        const app = Object.values(template.findResources('AWS::Amplify::App'))[0] as {
+            Properties: { Name: string, CustomHeaders: string }
+        }
+        assert.equal(app.Properties.Name, 'findadoc-test')
+        for (const { key } of SECURITY_HEADERS) {
+            assert.ok(app.Properties.CustomHeaders.includes(`- key: '${key}'`), key)
+        }
+    })
+
+    it('builds only its own package', () => {
+        const template = secondApp()
+        const app = Object.values(template.findResources('AWS::Amplify::App'))[0] as {
+            Properties: { BuildSpec: string }
+        }
+        assert.match(app.Properties.BuildSpec, /pnpm --filter @findadoc\/test build/)
+        assert.match(app.Properties.BuildSpec, /baseDirectory: apps\/test\/\.output\/public/)
+        assert.doesNotMatch(app.Properties.BuildSpec, /@findadoc\/web build/)
+    })
+})
+
+describe('amplifyCustomHeaders', () => {
+    it('puts the app rules first and the security headers last, on **', () => {
+        const headers = amplifyCustomHeaders([{ pattern: '/a', headers: [{ key: 'X-A', value: "it's" }] }])
+        assert.ok(headers.indexOf("pattern: '/a'") < headers.indexOf("pattern: '**'"))
+        assert.ok(headers.includes("value: 'it''s'"))
+        assert.ok(headers.trimEnd().endsWith(`value: '${SECURITY_HEADERS.at(-1)?.value.replaceAll("'", "''")}'`))
+    })
+})

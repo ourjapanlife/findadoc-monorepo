@@ -149,7 +149,9 @@ The site is hosted on Amplify. `FindadocWeb` associates `findadoc.jp` and `*.fin
 
 A pull request that changes the site publishes an Amplify branch named `pr-<number>`. The URL is `https://pr-<number>.<default-domain>`, on `amplifyapp.com`. It is not a `findadoc.jp` name: `*.findadoc.jp` serves the production branch, and a preview hostname there would be the live site. The API allows that preview origin, and `https://main.<app-id>.amplifyapp.com`, so the page can read `https://api.findadoc.jp`.
 
-The preview role can publish and delete only `pr-*` branches. Closing the pull request deletes that branch. Deploy `FindadocWeb` once so `findadoc-github-web-preview` exists; until then the Web workflow cannot assume it.
+The preview role can publish and delete only `pr-*` branches of this app, and the deploy role can publish only its `main`. Closing the pull request deletes that branch. Deploy `FindadocWeb` once so `findadoc-github-web-preview` exists; until then the Web workflow cannot assume it.
+
+`FindadocWeb` is a `WebStack`, which extends `AmplifySiteStack` (`lib/amplifySiteStack.ts`). A second web app is another stack from that class, with its own app name, subdomain prefixes, package, output directory, rules, and role names. It gets the same security headers, and its roles reach only its own app. Its workflow builds only its package and runs `.github/scripts/amplify-hosting.sh deploy <app-name> <branch> <publish-dir>`; the cleanup workflow runs `delete <app-name> pr-<number>`.
 
 The pull request comment is replaced on each publish. It shows the preview URL, then mobile Lighthouse scores for the homepage: performance, accessibility, best practices, and SEO. Under those it shows first contentful paint, largest contentful paint, total blocking time, cumulative layout shift, and speed index, each beside the same run of `https://www.findadoc.jp`. A lower timing is the faster one. The three largest savings opportunities are listed, and the HTML reports are attached to the workflow run.
 

@@ -29,4 +29,4 @@ jobs:
       - name: Delete Amplify preview
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: bash .github/scripts/amplify-hosting.sh delete "pr-${PR_NUMBER}"
+        run: bash .github/scripts/amplify-hosting.sh delete findadoc-web "pr-${PR_NUMBER}"
