@@ -26,7 +26,7 @@ Compare values with `===` and `!==`. Do not use `==` or `!=`. That includes `== 
 
 ## Code style
 
-ESLint is the style guide. Each app has its own `eslint.config.js` (`apps/server`, `apps/web`, `apps/mcp`), and `.husky/pre-push` runs `turbo lint typecheck`. Run `pnpm lint` and `pnpm typecheck` before you push. Do not turn off a rule for a whole file, and do not loosen a config to get a change through. A one-line `eslint-disable-next-line <rule>` needs a reason on the same line or the line above.
+ESLint is the style guide. Each app has its own `eslint.config.js` (`apps/server`, `apps/web`, `apps/mcp`); web apps and `packages/web-base` build theirs from `packages/web-base/eslint.shared.js`, and `.husky/pre-push` runs `turbo lint typecheck`. Run `pnpm lint` and `pnpm typecheck` before you push. Do not turn off a rule for a whole file, and do not loosen a config to get a change through. A one-line `eslint-disable-next-line <rule>` needs a reason on the same line or the line above.
 
 - 4-space indent, LF, UTF-8, final newline (`.editorconfig`). CSS uses 2 spaces.
 - Single quotes, no semicolons, no trailing commas, `1tbs` braces, `curly` on every block.
@@ -47,7 +47,7 @@ Every package extends `@findadoc/tsconfig/base.json` with `strict: true`. Do not
 - No non-null `!` on data from a request, the database, or an external API. Check it.
 - Prefer `satisfies` over `as` when building a typed object. An `as` cast on external data needs a check first.
 - Use `??` for defaults. `||` also replaces `0`, `''`, and `false`; use it only when that is what you mean.
-- Server and MCP imports are ESM with a `.js` extension (`'./logger.js'`). Web imports use the `~/` alias.
+- Server and MCP imports are ESM with a `.js` extension (`'./logger.js'`). Web imports use the `~/` alias, and the shared layer by package name (`'@findadoc/web-base/utils/graphql'`).
 - Use `import type` for type-only imports.
 - Fixed string sets are `as const` objects or string enums with a type guard, like `MEMBERSHIP_ROLE` and `isMembershipRole` in `apps/server/src/booking/access.ts`.
 - Exported functions that are not obvious get a short `/** */` comment that says what they do and why. Keep comments short. They explain what the code does, how to use it, and the rule or decision behind it. They do not carry issue numbers or history: those belong in the commit and the pull request. GraphQL schema descriptions are not affected. Shorten an existing comment when you touch its file. Do not leave commented-out code or a commented-out import.
@@ -139,10 +139,11 @@ Find a Doc holds patient booking requests, insurance documents, and health infor
 - Components use `<script setup lang="ts">` and `defineProps<{ ... }>()`. Template first, then script, then any scoped style.
 - Shared state goes in a Pinia store in `apps/web/stores/` named `<thing>Store.ts`. Reusable logic goes in a composable in `apps/web/composables/` named `use<Thing>.ts`. Plain functions go in `apps/web/utils/`.
 - Every user-facing string uses `t()` with a key in `apps/web/i18n/locales/en.json`, and every locale gets the key (see Locale files above). No hard-coded English in a template.
-- Style with Tailwind classes and the theme tokens in `apps/web/assets/css/tailwind.css`. ESLint enforces class order and names. Do not add a hex color in a component.
+- Code every web app needs lives in the Nuxt layer `packages/web-base`, which `apps/web` extends: the theme, fonts, i18n setup and shared messages, the GraphQL client, vue-query, Sentry, toasts, and the confirmation dialog. Sign-in, analytics, and consent stay in each app; the GraphQL client gets a token only from a provider the app registers (`setAuthTokenProvider`). Layer code never imports an app file.
+- Style with Tailwind classes and the theme tokens in `packages/web-base/assets/css/tailwind.css`. ESLint enforces class order and names. Do not add a hex color in a component.
 - Accessibility is required. Interactive elements are `<button>` or `<a>`, not a clickable `<div>`. Images have `alt`. Inputs have a label. Clickable things work from the keyboard. Fix `vuejs-accessibility` warnings in code you touch.
 - Add `data-testid` to anything a Playwright spec selects.
-- GraphQL calls go through `apps/web/utils/graphql.ts` and the selections in `graphqlSelection.ts` (see GraphQL types above).
+- GraphQL calls go through `packages/web-base/utils/graphql.ts` and the selections in `graphqlSelection.ts` (see GraphQL types above).
 
 ## MCP server
 
@@ -272,7 +273,7 @@ The web Auth0 client keeps its cache in memory on the production site. A reload 
 
 ## Locale files
 
-`apps/web/i18n/checkLocaleKeys.js` compares every file in `apps/web/i18n/locales` with `en.json`. Web typecheck runs it, and it does not write the locale files. A missing key, an extra key, or a `{token}` that does not match English fails the check. A value that is still the English sentence also fails, unless that key is listed in `apps/web/i18n/sameAsEnglish.json` because it is a brand name, a person's name, or a word that is the same in that language. Add the translation. Do not copy the English sentence in to make the check pass. Translate new keys in the same pull request, with an assistant if you like (#372). Use `apps/web/i18n/healthGlossary.json` for health terms, change only keys that are missing or still English, and never put directory data or anything a user typed into a prompt. The site never calls a model at runtime.
+`packages/web-base/i18n/checkLocaleKeys.js` compares every file in `apps/web/i18n/locales` and `packages/web-base/i18n/locales` with that directory's `en.json`, and fails when a top-level group is in both. The layer holds the shared groups (`common`, `toast`, `themeManager`, `unsavedChanges`). Web typecheck runs it, and it does not write the locale files. A missing key, an extra key, or a `{token}` that does not match English fails the check. A value that is still the English sentence also fails, unless that key is listed in that directory's `sameAsEnglish.json` because it is a brand name, a person's name, or a word that is the same in that language. Add the translation. Do not copy the English sentence in to make the check pass. Translate new keys in the same pull request, with an assistant if you like (#372). Use `apps/web/i18n/healthGlossary.json` for health terms, change only keys that are missing or still English, and never put directory data or anything a user typed into a prompt. The site never calls a model at runtime.
 
 ## Developer docs
 
@@ -312,7 +313,7 @@ pnpm --filter @findadoc/graphql build
 
 Commit `packages/graphql/src/index.ts` with the schema change. `pnpm generate` rewrites that file. The build compiles it so the rest of the workspace can import the new types.
 
-Every web read of a facility, professional, or submission uses `apps/web/utils/graphqlSelection.ts`. That includes moderation, search, clinic, doctor, hub, sitemap, prerender, and the directory Playwright specs. A new field on one of those types fails web typecheck until that file names it. Do not paste a shorter field list into another query. Maps previews, city suggestions, and delete results are different types. They stay on their own selections.
+Every web read of a facility, professional, or submission uses `packages/web-base/utils/graphqlSelection.ts`. That includes moderation, search, clinic, doctor, hub, sitemap, prerender, and the directory Playwright specs. A new field on one of those types fails web typecheck until that file names it. Do not paste a shorter field list into another query. Maps previews, city suggestions, and delete results are different types. They stay on their own selections.
 
 The API reads whole rows with Kysely. It does not turn requested GraphQL fields into a column list. `Facility.healthcareProfessionalIds` and `HealthcareProfessional.facilityIds` are field resolvers. They load through the per-request DataLoaders in `apps/server/src/loaders.ts`, so a list runs one junction query, not one per row. A mutation that already returns those ids keeps them. A facility list that does not ask for `healthcareProfessionalIds` may return up to 1000 rows. Otherwise the limit is 100 (`apps/server/utils/requestedFields.ts`). A renamed column fails server typecheck through the Kysely table types in `apps/server/src/typeDefs/kyselyTypes.ts`. The text filters use `search_text`. That column is generated, so the seed does not insert it. `payment_options` may come back as a JSON string. The facility mapper parses that string, or uses the array, and otherwise returns `[]`.
 

@@ -119,15 +119,6 @@
     "popularHeading": "인기 검색",
     "moreOptions": "추가 옵션"
   },
-  "common": {
-    "loading": "불러오는 중",
-    "menu": "메뉴",
-    "siteName": "Find a Doc, Japan",
-    "skipToContent": "본문으로 건너뛰기",
-    "close": "닫기",
-    "cancel": "취소",
-    "opensInNewTab": "(새 탭에서 열림)"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "필요한 의료 서비스를, 당신이 쓰는 말로 연결합니다",
@@ -235,12 +226,6 @@
     "copyright": "NPO法人Find a Doc Japan",
     "login": "로그인",
     "logoutToast": "로그아웃되었습니다"
-  },
-  "themeManager": {
-    "label": "화면 모드",
-    "light": "라이트",
-    "dark": "다크",
-    "auto": "자동"
   },
   "privacyPage": {
     "heading": "개인정보 처리방침",
@@ -1062,20 +1047,6 @@
     "updatedSuccessfully": "프로필이 업데이트되었습니다",
     "updateFailed": "프로필 업데이트에 실패했습니다"
   },
-  "unsavedChanges": {
-    "create": {
-      "title": "만들지 않고 나가시겠습니까?",
-      "message": "아직 만들어지지 않았습니다. 지금 나가면 입력한 정보가 모두 사라집니다.",
-      "cancel": "머무르기",
-      "confirm": "나가기"
-    },
-    "update": {
-      "title": "변경 사항을 버리시겠습니까?",
-      "message": "변경 사항이 저장되지 않았습니다. 지금 나가면 사라집니다.",
-      "cancel": "계속 편집",
-      "confirm": "변경 사항 버리기"
-    }
-  },
   "search": {
     "filters": "필터",
     "clearFilters": "필터 지우기",
@@ -1312,15 +1283,6 @@
     "switchToEdit": "바꾸려면 편집으로 전환하세요",
     "requiredLegend": "\"선택\"으로 표시된 항목을 제외한 모든 항목은 필수입니다.",
     "errorSummaryHeading": "저장하기 전에 다음 항목을 고치세요:"
-  },
-  "toast": {
-    "successTitle": "완료",
-    "warningTitle": "확인해 주세요",
-    "dangerTitle": "문제가 발생했습니다",
-    "infoTitle": "안내",
-    "dismiss": "닫기",
-    "announceLabel": "알림",
-    "viewportLabel": "알림 ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "예약 · {clinic}",

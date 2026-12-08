@@ -28,9 +28,9 @@
 </template>
 
 <script setup lang="ts">
-import { useAppToast } from '~/composables/useAppToast'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { usePendingAction } from '~/composables/usePendingAction'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from '#imports'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
@@ -39,7 +39,7 @@ import { useModalStore } from '~/stores/modalStore'
 import { handleModerationResponseErrors, toastUnexpectedModerationError } from '~/composables/useModerationResponseHandling'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
 import { guardWithFieldErrors } from '~/composables/useModerationGuardFeedback'
-import { formErrorKey } from '~/utils/formErrorMessage'
+import { formErrorKey } from '@findadoc/web-base/utils/formErrorMessage'
 import { hasBothProfessionalNames } from '~/utils/professionalNames'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
 import { useModerationFormValidation } from '~/composables/useModerationFormValidation'

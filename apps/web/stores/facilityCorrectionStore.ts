@@ -1,9 +1,9 @@
 import { gql } from 'graphql-request'
 import { defineStore } from 'pinia'
 import type { Facility, FacilityCorrectionInput, FacilityCorrectionResult } from '@findadoc/graphql'
-import { gqlClient, graphQLClientRequestWithRetry } from '~/utils/graphql'
-import { facilitySelection } from '~/utils/graphqlSelection'
-import type { ServerResponse } from '~/typedefs/serverResponse'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
+import { facilitySelection } from '@findadoc/web-base/utils/graphqlSelection'
+import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 
 /** A visitor is signed out, and a slow answer should fail rather than hang the form. */
 const PUBLIC_REQUEST_OPTIONS = {

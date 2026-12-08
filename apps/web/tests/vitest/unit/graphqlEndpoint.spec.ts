@@ -6,7 +6,7 @@ import {
     graphqlEndpoint,
     LOCAL_GRAPHQL_URL,
     PRODUCTION_GRAPHQL_URL
-} from '@/utils/graphqlEndpoint'
+} from '@findadoc/web-base/utils/graphqlEndpoint'
 
 describe('graphqlEndpoint', () => {
     // The Nuxt test environment runs the endpoint plugin. Pin both flags off so a runner with

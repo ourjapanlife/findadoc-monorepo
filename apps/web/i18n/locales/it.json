@@ -78,15 +78,6 @@
     "sourceCertificate": "Certificato di idoneità (Agenzia digitale)",
     "sourceFacilitySearch": "Ricerca delle strutture mediche (Ministero della Salute, del Lavoro e del Welfare)"
   },
-  "common": {
-    "menu": "Menu",
-    "siteName": "Find a Doc, Japan",
-    "skipToContent": "Vai al contenuto principale",
-    "loading": "Caricamento",
-    "close": "Chiudi",
-    "cancel": "Annulla",
-    "opensInNewTab": "(si apre in una nuova scheda)"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "Ti mettiamo in contatto con i servizi sanitari di cui hai bisogno, nella tua lingua",
@@ -1015,26 +1006,6 @@
     "notSpecified": "Non specificato",
     "notFound": "Lingua sconosciuta"
   },
-  "themeManager": {
-    "label": "Aspetto",
-    "light": "Chiaro",
-    "dark": "Scuro",
-    "auto": "Automatico"
-  },
-  "unsavedChanges": {
-    "create": {
-      "title": "Uscire senza creare?",
-      "message": "Non è stato ancora creato. Se esci ora, tutte le informazioni inserite andranno perse.",
-      "cancel": "Resta",
-      "confirm": "Esci"
-    },
-    "update": {
-      "title": "Eliminare le modifiche?",
-      "message": "Le tue modifiche non sono state salvate. Se esci ora, andranno perse.",
-      "cancel": "Continua a modificare",
-      "confirm": "Elimina modifiche"
-    }
-  },
   "home": {
     "heroHeading": "Trova un medico che parla la tua lingua",
     "heroImageAlt": "Quattro operatori sanitari di origini diverse affiancati",
@@ -1312,15 +1283,6 @@
     "switchToEdit": "Passa a Modifica per cambiare",
     "requiredLegend": "Tutti i campi sono obbligatori, salvo quelli indicati come facoltativi.",
     "errorSummaryHeading": "Correggi questi campi prima di salvare:"
-  },
-  "toast": {
-    "successTitle": "Fatto",
-    "warningTitle": "Controlla",
-    "dangerTitle": "Qualcosa è andato storto",
-    "infoTitle": "Nota",
-    "dismiss": "Chiudi",
-    "announceLabel": "Notifica",
-    "viewportLabel": "Notifiche ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "Prenota · {clinic}",

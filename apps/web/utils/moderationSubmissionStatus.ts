@@ -1,6 +1,6 @@
 import { SubmissionKind, type Submission } from '@findadoc/graphql'
-import { ErrorCode } from '~/typedefs/serverResponse'
-import { formErrorKey, translatedFormError, type Translate } from '~/utils/formErrorMessage'
+import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
+import { formErrorKey, translatedFormError, type Translate } from '@findadoc/web-base/utils/formErrorMessage'
 
 /**
  * Where a submission sits in moderation (#22). The database keeps `pending`, `under_review`,

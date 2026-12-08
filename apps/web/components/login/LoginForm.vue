@@ -16,7 +16,7 @@
 
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
-import ChikoLoader from '~/components/common/ChikoLoader.vue'
+import ChikoLoader from '@findadoc/web-base/components/common/ChikoLoader.vue'
 import { useAuthStore } from '~/stores/authStore'
 import { resolveAuthReturnPath } from '~/utils/auth0Config'
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { leaveIfAlreadyApproved, statusFlagsForUpdate } from '~/utils/moderationSubmissionStatus'
-import { ErrorCode } from '~/typedefs/serverResponse'
+import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 
 const NEW = { isApproved: false, isRejected: false, isUnderReview: false }
 

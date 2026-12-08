@@ -1,6 +1,6 @@
 import type { NitroConfig } from 'nitropack'
 import { clinicLandingsArePublic } from '../clinicLanding'
-import { graphqlEndpoint } from '../graphqlEndpoint'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { hostedClinicIndex, publishedClinicPages } from '../hostedClinicIndex'
 import { withLocales } from '../localePath'
 

@@ -137,7 +137,7 @@ import allLocales from '@fullcalendar/core/locales-all'
 import { gql } from 'graphql-request'
 import FullCalendar from '@fullcalendar/vue3'
 import BookingScheduleSelect from '~/components/booking/BookingScheduleSelect.vue'
-import { useAppToast } from '~/composables/useAppToast'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import {
     createClinicAvailabilityClosure,
     createClinicAvailabilityWindow,
@@ -151,7 +151,7 @@ import { expandWeeklyHours, JAPAN_TIME_ZONE, jstMidnight, subtractRanges } from 
 import { appointmentStatusLabelKey } from '~/utils/booking/appointmentStatus'
 import { repeatLabel } from '~/utils/booking/weeklyHoursBlocks'
 import { intlLocale } from '~/utils/intlLocale'
-import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '~/utils/graphql'
+import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '@findadoc/web-base/utils/graphql'
 
 /**
  * Weekly hours (from Settings) and painted extra windows are open time. Staff close

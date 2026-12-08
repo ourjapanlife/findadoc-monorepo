@@ -9,7 +9,7 @@
 # the markdown 404. Previews use the production app's rules, so only the check after an infra deploy sets
 # it until those rules are live everywhere.
 # APEX_URL=https://findadoc.jp also checks that the apex answers with a 301 to the same path on www.
-# HEADERS=1 also checks the custom headers: security headers on pages, markdown content type, asset cache.
+# HEADERS=1 also checks the custom headers: security headers on pages, markdown content type and noindex, asset cache.
 set -euo pipefail
 
 BASE_URL="${1:?base URL}"
@@ -65,7 +65,7 @@ check_slashed() {
 # A miss ends on the site's 404 page, not an empty body.
 check_not_found_page() {
     local body
-    if body=$(curl -s -L --max-redirs 5 "${BASE_URL}$1") && grep -qF 'Page not Found' <<< "$body"; then
+    if body=$(curl -s -L --max-redirs 5 "${BASE_URL}$1") && grep -qi 'Page not Found' <<< "$body"; then
         echo "ok   $1 shows the 404 page"
     else
         echo "FAIL $1 does not show the 404 page"
@@ -116,6 +116,7 @@ check_headers() {
         check_header "$page" "content-security-policy: frame-ancestors 'self'" || failed=1
     done
     check_header /insurance.md 'content-type: text/markdown; charset=utf-8' || failed=1
+    check_header /insurance.md 'x-robots-tag: noindex' || failed=1
     check_header /llms.txt 'content-type: text/plain; charset=utf-8' || failed=1
     # One hashed script the home page loads.
     asset=$(curl -s "${BASE_URL}/" | grep -oE '/_nuxt/[A-Za-z0-9_-]+\.js' | head -n 1 || true)

@@ -7,8 +7,8 @@ import { professionalPath } from './doctorPath'
 import { hubSitemapUrls } from './hubIndex'
 import { fetchCities, type CityOption } from './cityOptions'
 import { attachProfessionalsToFacilities, facetSitemapUrls } from './facetIndex'
-import { graphqlEndpoint } from './graphqlEndpoint'
-import { facilitySelection, professionalSelection } from './graphqlSelection'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import type { FacilitySearchFilters, HealthcareProfessionalSearchFilters,
     Locale, LocalizedName, Specialty } from '@findadoc/graphql'
 

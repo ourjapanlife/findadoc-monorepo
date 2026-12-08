@@ -1,0 +1,40 @@
+{
+  "common": {
+    "loading": "लोड हुँदैछ",
+    "menu": "मेनु",
+    "siteName": "Find a Doc, Japan",
+    "skipToContent": "मुख्य सामग्रीमा जानुहोस्",
+    "close": "बन्द गर्नुहोस्",
+    "cancel": "रद्द गर्नुहोस्",
+    "opensInNewTab": "(नयाँ ट्याबमा खुल्छ)"
+  },
+  "themeManager": {
+    "label": "रूप",
+    "light": "उज्यालो",
+    "dark": "अँध्यारो",
+    "auto": "स्वचालित"
+  },
+  "unsavedChanges": {
+    "create": {
+      "title": "नबनाई जाने हो?",
+      "message": "यो अझै बनाइएको छैन। अहिले जानुभयो भने, लेखिएका सबै जानकारी हराउनेछन्।",
+      "cancel": "यहीँ बस्नुहोस्",
+      "confirm": "जानुहोस्"
+    },
+    "update": {
+      "title": "परिवर्तनहरू हटाउने हो?",
+      "message": "तपाईंका परिवर्तनहरू सेभ भएका छैनन्। अहिले जानुभयो भने, ती हराउनेछन्।",
+      "cancel": "सम्पादन जारी राख्नुहोस्",
+      "confirm": "परिवर्तनहरू हटाउनुहोस्"
+    }
+  },
+  "toast": {
+    "successTitle": "सम्पन्न",
+    "warningTitle": "यो जाँच गर्नुहोस्",
+    "dangerTitle": "केही गडबड भयो",
+    "infoTitle": "सूचना",
+    "dismiss": "हटाउनुहोस्",
+    "announceLabel": "सूचना",
+    "viewportLabel": "सूचनाहरू ({hotkey})"
+  }
+}

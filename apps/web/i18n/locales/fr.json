@@ -78,15 +78,6 @@
     "sourceCertificate": "Attestation d'éligibilité (Agence du numérique)",
     "sourceFacilitySearch": "Recherche d'établissements de santé (ministère de la Santé, du Travail et des Affaires sociales)"
   },
-  "common": {
-    "menu": "Menu",
-    "siteName": "Find a Doc, Japan",
-    "skipToContent": "Aller au contenu principal",
-    "loading": "Chargement",
-    "close": "Fermer",
-    "cancel": "Annuler",
-    "opensInNewTab": "(s’ouvre dans un nouvel onglet)"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "Nous vous connectons aux services de santé dont vous avez besoin, dans votre langue",
@@ -1015,26 +1006,6 @@
     "notSpecified": "Non précisé",
     "notFound": "Langue inconnue"
   },
-  "themeManager": {
-    "label": "Apparence",
-    "light": "Clair",
-    "dark": "Sombre",
-    "auto": "Automatique"
-  },
-  "unsavedChanges": {
-    "create": {
-      "title": "Quitter sans créer ?",
-      "message": "Cela n'a pas encore été créé. Si vous quittez maintenant, toutes les informations saisies seront perdues.",
-      "cancel": "Rester",
-      "confirm": "Quitter"
-    },
-    "update": {
-      "title": "Ignorer les modifications ?",
-      "message": "Vos modifications n'ont pas été enregistrées. Si vous quittez maintenant, elles seront perdues.",
-      "cancel": "Continuer la modification",
-      "confirm": "Ignorer les modifications"
-    }
-  },
   "home": {
     "heroHeading": "Trouvez un médecin qui parle votre langue",
     "heroImageAlt": "Quatre professionnels de santé d’origines différentes côte à côte",
@@ -1312,15 +1283,6 @@
     "switchToEdit": "Passez en Modifier pour changer",
     "requiredLegend": "Tous les champs sont obligatoires, sauf ceux marqués facultatifs.",
     "errorSummaryHeading": "Corrigez ces champs avant d’enregistrer :"
-  },
-  "toast": {
-    "successTitle": "Terminé",
-    "warningTitle": "À vérifier",
-    "dangerTitle": "Un problème est survenu",
-    "infoTitle": "Remarque",
-    "dismiss": "Fermer",
-    "announceLabel": "Message",
-    "viewportLabel": "Messages ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "Réserver · {clinic}",

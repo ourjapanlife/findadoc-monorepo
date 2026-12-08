@@ -1,0 +1,40 @@
+{
+  "common": {
+    "loading": "Loading",
+    "menu": "Menu",
+    "siteName": "Find a Doc, Japan",
+    "skipToContent": "Skip to main content",
+    "close": "Close",
+    "cancel": "Cancel",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "themeManager": {
+    "label": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "auto": "Auto"
+  },
+  "unsavedChanges": {
+    "create": {
+      "title": "Leave without creating?",
+      "message": "This hasn't been created yet. If you leave now, all entered information will be lost.",
+      "cancel": "Stay",
+      "confirm": "Leave"
+    },
+    "update": {
+      "title": "Discard changes?",
+      "message": "Your changes haven't been saved. If you leave now, they will be lost.",
+      "cancel": "Continue editing",
+      "confirm": "Discard changes"
+    }
+  },
+  "toast": {
+    "successTitle": "Done",
+    "warningTitle": "Check this",
+    "dangerTitle": "Something went wrong",
+    "infoTitle": "Note",
+    "dismiss": "Dismiss",
+    "announceLabel": "Notification",
+    "viewportLabel": "Notifications ({hotkey})"
+  }
+}

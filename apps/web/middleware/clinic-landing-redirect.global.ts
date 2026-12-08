@@ -1,7 +1,8 @@
 import { useClinicLandingMode, useRequestHost } from '~/composables/useClinicLanding'
 import { clinicLandingRedirectTarget, redirectOnceAt } from '~/utils/clinicLanding'
-import { graphqlEndpoint } from '~/utils/graphqlEndpoint'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { cachedHostedClinicIndex, hostedClinicIndex } from '~/utils/hostedClinicIndex'
+
 /**
  * The subdomain is the clinic. The clean path, the breadcrumb, and the
  * shareable `--{id}` address all leave for `{slug}.findadoc.jp`. Returning

@@ -421,7 +421,7 @@ import {
     trackFilterClicked
 } from '~/utils/analyticsEvents'
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel } from '~/utils/homeDirectory'
-import { useFocusTrap } from '~/composables/useFocusTrap'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
 import { hubPlaceName } from '~/utils/hubLabels'
 import { hasActiveFilters } from '~/utils/searchDirectory'
 import { genderChipLabel, insuranceChipLabel, professionalTypeChipLabel } from '~/utils/searchMoreFilterLabels'

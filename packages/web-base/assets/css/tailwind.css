@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* The app that imports this file is scanned for classes. The layer's own components are not, so name them. */
+@source "../..";
+
 /*
  * Orientation variants instead of screen sizes. Screen sizes are inconsistent across devices;
  * "is this wider than it is tall" is the question the layouts actually ask.

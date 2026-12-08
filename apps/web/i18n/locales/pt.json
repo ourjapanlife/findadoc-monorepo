@@ -78,15 +78,6 @@
     "sourceCertificate": "Certificado de elegibilidade (Agência Digital)",
     "sourceFacilitySearch": "Busca de estabelecimentos de saúde (Ministério da Saúde, Trabalho e Bem-Estar)"
   },
-  "common": {
-    "menu": "Menu",
-    "siteName": "Find a Doc, Japan",
-    "skipToContent": "Ir para o conteúdo principal",
-    "loading": "Carregando",
-    "close": "Fechar",
-    "cancel": "Cancelar",
-    "opensInNewTab": "(abre em uma nova aba)"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "Conectando você aos serviços de saúde de que precisa, no seu idioma",
@@ -1015,26 +1006,6 @@
     "notSpecified": "Não especificado",
     "notFound": "Idioma desconhecido"
   },
-  "themeManager": {
-    "label": "Aparência",
-    "light": "Claro",
-    "dark": "Escuro",
-    "auto": "Automático"
-  },
-  "unsavedChanges": {
-    "create": {
-      "title": "Sair sem criar?",
-      "message": "Isso ainda não foi criado. Se você sair agora, todas as informações inseridas serão perdidas.",
-      "cancel": "Ficar",
-      "confirm": "Sair"
-    },
-    "update": {
-      "title": "Descartar alterações?",
-      "message": "Suas alterações ainda não foram salvas. Se você sair agora, elas serão perdidas.",
-      "cancel": "Continuar editando",
-      "confirm": "Descartar alterações"
-    }
-  },
   "home": {
     "heroHeading": "Encontre um médico que fala a sua língua",
     "heroImageAlt": "Quatro profissionais de saúde de diferentes origens lado a lado",
@@ -1312,15 +1283,6 @@
     "switchToEdit": "Mude para Editar para alterar",
     "requiredLegend": "Todos os campos são obrigatórios, exceto os marcados como opcionais.",
     "errorSummaryHeading": "Corrija estes campos antes de salvar:"
-  },
-  "toast": {
-    "successTitle": "Concluído",
-    "warningTitle": "Verifique isto",
-    "dangerTitle": "Algo correu mal",
-    "infoTitle": "Nota",
-    "dismiss": "Fechar",
-    "announceLabel": "Notificação",
-    "viewportLabel": "Notificações ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "Agendar · {clinic}",

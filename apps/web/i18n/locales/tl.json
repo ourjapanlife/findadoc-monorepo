@@ -78,15 +78,6 @@
     "sourceCertificate": "Sertipiko ng pagiging karapat-dapat (Digital Agency)",
     "sourceFacilitySearch": "Paghahanap ng pasilidad medikal (Ministry of Health, Labour and Welfare)"
   },
-  "common": {
-    "menu": "Menu",
-    "siteName": "Find a Doc, Japan",
-    "skipToContent": "Lumaktaw sa pangunahing nilalaman",
-    "loading": "Naglo-load",
-    "close": "Isara",
-    "cancel": "Kanselahin",
-    "opensInNewTab": "(magbubukas sa bagong tab)"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "Ikokonekta ka namin sa mga serbisyong pangkalusugan na kailangan mo, sa iyong wika",
@@ -1015,26 +1006,6 @@
     "notSpecified": "Hindi tinukoy",
     "notFound": "Hindi kilalang wika"
   },
-  "themeManager": {
-    "label": "Hitsura",
-    "light": "Maliwanag",
-    "dark": "Madilim",
-    "auto": "Awtomatiko"
-  },
-  "unsavedChanges": {
-    "create": {
-      "title": "Umalis nang hindi gumagawa?",
-      "message": "Hindi pa ito nagagawa. Kapag umalis ka ngayon, mawawala ang lahat ng impormasyong inilagay mo.",
-      "cancel": "Manatili",
-      "confirm": "Umalis"
-    },
-    "update": {
-      "title": "Itapon ang mga pagbabago?",
-      "message": "Hindi pa nase-save ang mga pagbabago mo. Kapag umalis ka ngayon, mawawala ang mga ito.",
-      "cancel": "Magpatuloy sa pag-edit",
-      "confirm": "Itapon ang mga pagbabago"
-    }
-  },
   "home": {
     "heroHeading": "Maghanap ng doktor na marunong ng wika mo",
     "heroImageAlt": "Apat na manggagawang pangkalusugan mula sa iba’t ibang pinagmulan",
@@ -1312,15 +1283,6 @@
     "switchToEdit": "Lumipat sa Edit para magbago",
     "requiredLegend": "Kailangan ang lahat ng field maliban sa may markang opsyonal.",
     "errorSummaryHeading": "Ayusin ang mga field na ito bago mag-save:"
-  },
-  "toast": {
-    "successTitle": "Tapos na",
-    "warningTitle": "Pakisuri",
-    "dangerTitle": "May nangyaring mali",
-    "infoTitle": "Paalala",
-    "dismiss": "Isara",
-    "announceLabel": "Abiso",
-    "viewportLabel": "Mga abiso ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "Mag-book · {clinic}",

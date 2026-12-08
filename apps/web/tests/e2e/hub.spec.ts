@@ -1,5 +1,5 @@
 import { cityHubPath, prefectureHubPath } from '../../utils/hubPath'
-import { facilitySelection } from '../../utils/graphqlSelection'
+import { facilitySelection } from '@findadoc/web-base/utils/graphqlSelection'
 import { expect } from '@playwright/test'
 import { test } from './fixtures'
 import { jsonLdBlocks } from './jsonLd'

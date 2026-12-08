@@ -43,7 +43,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import type { BookingClinic } from '@findadoc/graphql'
 import { navigateTo, useI18n } from '#imports'
-import ChikoLoader from '~/components/common/ChikoLoader.vue'
+import ChikoLoader from '@findadoc/web-base/components/common/ChikoLoader.vue'
 import { fetchAllBookingClinics } from '~/utils/booking/staffQuery'
 import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 

@@ -231,14 +231,14 @@
 </template>
 
 <script setup lang="ts">
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { computed, onMounted, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { FacilityCorrectionReason } from '@findadoc/graphql'
 import { FIELD_LIMITS } from '@findadoc/utils'
 import SvgHeartIcon from '~/assets/icons/heart-icon.svg'
-import { useFocusTrap } from '~/composables/useFocusTrap'
-import { useScrollLock } from '~/composables/useScrollLock'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
+import { useScrollLock } from '@findadoc/web-base/composables/useScrollLock'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { useFacilityCorrectionStore } from '~/stores/facilityCorrectionStore'
 import { isJapaneseLocale } from '~/utils/activeLocale'

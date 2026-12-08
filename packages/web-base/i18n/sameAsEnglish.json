@@ -1,0 +1,23 @@
+{
+  "all": [
+    "common.siteName"
+  ],
+  "fr": [
+    "common.menu"
+  ],
+  "it": [
+    "common.menu"
+  ],
+  "pt": [
+    "common.menu"
+  ],
+  "tl": [
+    "common.menu"
+  ],
+  "vi": [
+    "common.menu"
+  ],
+  "id": [
+    "common.menu"
+  ]
+}
