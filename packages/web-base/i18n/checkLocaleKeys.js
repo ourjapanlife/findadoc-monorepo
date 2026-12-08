@@ -3,7 +3,7 @@ import path from 'path'
 import { fileURLToPath } from 'url'
 import { duplicateMessageKeys, localeMessageProblems } from './localeMessages.js'
 
-const localesDirectory = path.join(path.dirname(fileURLToPath(import.meta.url)), 'locales')
+const layerI18nDirectory = path.dirname(fileURLToPath(import.meta.url))
 
 export function allowedSameAsEnglishKeys(allowlist, filename) {
     const shared = Array.isArray(allowlist.all) ? allowlist.all : []
@@ -53,11 +53,40 @@ function reportProblems(problems) {
     process.stderr.write(report)
 }
 
+/**
+ * Top-level message groups found in more than one i18n directory. The layer's messages and an
+ * app's messages merge at runtime, so a group lives in exactly one of them.
+ */
+export function overlappingGroups(i18nDirectories) {
+    const owners = new Map()
+    for (const directory of i18nDirectories) {
+        const english = JSON.parse(fs.readFileSync(path.join(directory, 'locales', 'en.json'), 'utf8'))
+        for (const group of Object.keys(english)) {
+            owners.set(group, [...(owners.get(group) ?? []), directory])
+        }
+    }
+    return [...owners].filter(([, directories]) => directories.length > 1)
+        .map(([group, directories]) => `en.json: ${group}: defined in ${directories.join(' and ')}`)
+}
+
+/**
+ * Checks each i18n directory: every locale file against that directory's `en.json`, with its
+ * `sameAsEnglish.json`. An app passes the layer's directory and its own.
+ */
+export function i18nDirectoryProblems(i18nDirectories) {
+    const problems = i18nDirectories.flatMap(directory => {
+        const allowlistPath = path.join(directory, 'sameAsEnglish.json')
+        const allowlist = fs.existsSync(allowlistPath) ? JSON.parse(fs.readFileSync(allowlistPath, 'utf8')) : {}
+        return localeFileProblems(path.join(directory, 'locales'), allowlist)
+    })
+    return [...problems, ...overlappingGroups(i18nDirectories)]
+}
+
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 
 if (isDirectRun) {
-    const allowlist = JSON.parse(fs.readFileSync(new URL('./sameAsEnglish.json', import.meta.url), 'utf8'))
-    const problems = localeFileProblems(localesDirectory, allowlist)
+    const requested = process.argv.slice(2).map(directory => path.resolve(directory))
+    const problems = i18nDirectoryProblems(requested.length > 0 ? requested : [layerI18nDirectory])
     if (problems.length > 0) {
         reportProblems(problems)
         process.exit(1)

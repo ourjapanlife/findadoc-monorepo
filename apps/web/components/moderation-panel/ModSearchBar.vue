@@ -154,7 +154,7 @@
 */
 import { computed, nextTick, onUnmounted, ref, useId, watch, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ChikoLoader from '~/components/common/ChikoLoader.vue'
+import ChikoLoader from '@findadoc/web-base/components/common/ChikoLoader.vue'
 import SVGCheckMark from '~/assets/icons/check-mark.svg'
 import SVGLookingGlass from '~/assets/icons/looking-glass.svg'
 import { searchResultMenuBox } from '~/utils/searchResultMenu'

@@ -11,7 +11,7 @@ import {
 } from '@findadoc/graphql'
 import { fitsFieldLimit, isValidWebsite, PUBLISHED_LOCALE_VALUES } from '@findadoc/utils'
 import { pairedPrefectureEn, pairedPrefectureJa } from '~/stores/locationsStore'
-import { ErrorCode, type ServerError } from '~/typedefs/serverResponse'
+import { ErrorCode, type ServerError } from '@findadoc/web-base/typedefs/serverResponse'
 import { validatePhoneNumber } from '~/utils/formValidations'
 
 /**

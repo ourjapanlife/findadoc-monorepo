@@ -1,5 +1,5 @@
 import { gql } from 'graphql-request'
-import { gqlClient, graphQLClientRequestWithRetry } from './graphql'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 
 export type MapsPlaceDetails = {
     placeId: string | null

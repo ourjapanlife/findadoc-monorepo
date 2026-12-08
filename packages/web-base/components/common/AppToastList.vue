@@ -39,7 +39,7 @@
 import { computed } from 'vue'
 import { ToastAction, ToastClose, ToastDescription, ToastRoot, ToastTitle, ToastViewport, useToastManager } from 'reka-ui'
 import { useI18n } from 'vue-i18n'
-import { toastStatusTitleKey, type AppToastData, type ToastStatus } from '~/composables/useAppToast'
+import { toastStatusTitleKey, type AppToastData, type ToastStatus } from '@findadoc/web-base/composables/useAppToast'
 
 const toastClass = [
     'app-toast relative w-full rounded-xl border border-accent-bg border-l-4',

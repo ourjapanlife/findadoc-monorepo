@@ -96,7 +96,7 @@ DNSゾーンは Route 53 のままにします。ネームサーバーは変え�
 
 クライアント用ルートには、アプリのシェルである `/200.html` をステータス200で返します。対象は `/login`、`/my-page`、`/book`、`/dashboard`、`/clinic-dashboard` と、`/u`、`/login`、`/my-page`、`/book`、`/clinic-dashboard` の下のすべてのパスです。Amplify は順番にかかわらず、200のリライトを404-200のルールより先に適用します。そのため、これらのツリーのルールは `.md` を除く正規表現です。スラッシュのリダイレクトを書き出す手順は、`200.html` に `lang="en-US"` と `noindex` の robots タグも付けます。リダイレクト用の各ページには、そのページの `lang` とサイト名のタイトルが入ります。`robots.txt` はログインが必要なパスを禁止します。このファイルは `apps/web/utils/seo.ts` の `robotsTxt()` から作るので、そちらを変えてからファイルを書き出し直します。
 
-カスタムヘッダーも `webStack.ts` の `headerRules()` にあります。テキストファイルのコンテンツタイプ、`/_nuxt/*.js` と `/_nuxt/*.css` への1年間の `immutable` キャッシュ、すべてのパスへのセキュリティヘッダー（HSTS、`X-Content-Type-Options: nosniff`、`Referrer-Policy`、`X-Frame-Options: SAMEORIGIN`、`Content-Security-Policy: frame-ancestors 'self'`）を設定します。`/_nuxt/builds/latest.json` はデプロイのたびに変わるので、immutable としてキャッシュしません。`HEADERS=1` を付けると `check-site-urls.sh` がヘッダーも確認します。`Infra` ワークフローはこれを付けて実行します。
+カスタムヘッダーも `webStack.ts` の `headerRules()` にあります。テキストファイルのコンテンツタイプ、`.md` の対になるファイルへの `X-Robots-Tag: noindex`（検索エンジンがコピーではなく HTML ページを登録するため）、`/_nuxt/*.js` と `/_nuxt/*.css` への1年間の `immutable` キャッシュ、すべてのパスへのセキュリティヘッダー（HSTS、`X-Content-Type-Options: nosniff`、`Referrer-Policy`、`X-Frame-Options: SAMEORIGIN`、`Content-Security-Policy: frame-ancestors 'self'`）を設定します。`/_nuxt/builds/latest.json` はデプロイのたびに変わるので、immutable としてキャッシュしません。`HEADERS=1` を付けると `check-site-urls.sh` がヘッダーも確認します。Amplify は新しいカスタムヘッダーを次のサイト公開で初めて反映します。そのため `Infra` ワークフローはデプロイ後に main で `Web` ワークフローを起動してサイトを公開し直します。続いて `Check the live headers` ジョブが、デプロイ後の公開でヘッダーが反映されるまで最大1時間確認を繰り返します。待機中の `Web` の実行は main への新しい push で置き換わることがありますが、その場合は新しい実行が公開します。
 
 ### 新しいクリニックと医師のページ
 
@@ -221,7 +221,7 @@ pnpm test:e2e            # ウェブサイトのPlaywright
 
 Playwright はモデレーター権限を持つ Auth0 テストユーザーでサインインし、モデレーションのスペックは実際に編集を保存します。接続先はローカル API だけにしてください。テストモード（`NUXT_IS_TESTING_MODE`）では、サイトのクエリは常に `http://127.0.0.1:4000` に送られます。すべてのスペックは `apps/web/tests/e2e/fixtures.ts` から `test` を読み込み、これが `api.findadoc.jp` への通信をブロックして、呼び出したテストを失敗させます。ページのモックは `api.findadoc.jp` に一致させないでください。その `route.continue()` がこのブロックを飛ばしてしまいます。
 
-ウェブサイトのリントは、`eslint-plugin-better-tailwindcss` で Tailwind のクラスを `apps/web/assets/css/tailwind.css` と照合します。Tailwind v4 の正規の書き方があるクラス（`h-5 w-5` は `size-5`）、非推奨や不明なクラス、矛盾・重複するクラス、余分な空白、Tailwind の順序に沿わないクラス（`btn` などのコンポーネントクラスが先頭）があると失敗します。ほとんどは `pnpm lint:fix` で直ります。Tailwind ではないフック用のクラスは、`apps/web/eslint.config.js` のルールの `ignore` に加えます。
+ウェブサイトのリントは、`eslint-plugin-better-tailwindcss` で Tailwind のクラスを `packages/web-base/assets/css/tailwind.css` と照合します。Tailwind v4 の正規の書き方があるクラス（`h-5 w-5` は `size-5`）、非推奨や不明なクラス、矛盾・重複するクラス、余分な空白、Tailwind の順序に沿わないクラス（`btn` などのコンポーネントクラスが先頭）があると失敗します。ほとんどは `pnpm lint:fix` で直ります。Tailwind ではないフック用のクラスは、`apps/web/eslint.config.js` のルールの `ignore` に加えます。
 
 ユニットテストはカバレッジ報告を出し、パッケージの Vitest しきい値を下回ると失敗します。API と MCP のしきい値はウェブサイトより高く、`@findadoc/utils` も対象です。
 

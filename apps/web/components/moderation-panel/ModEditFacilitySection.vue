@@ -24,7 +24,7 @@
 <script lang="ts" setup>
 import { type Ref, ref, computed, onUnmounted, nextTick, watch } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useAppToast } from '~/composables/useAppToast'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { useRoute } from 'vue-router'
 import { useModerationScreenStore } from '~/stores/moderationScreenStore'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'

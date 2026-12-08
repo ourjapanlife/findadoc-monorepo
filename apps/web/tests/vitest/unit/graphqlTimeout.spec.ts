@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { gql } from 'graphql-request'
-import { DEFAULT_ABORT_AFTER_MS, graphQLClientRequestWithRetry } from '~/utils/graphql'
+import { DEFAULT_ABORT_AFTER_MS, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 
 /*
  * The retry loop only fires on rejection, so before `abortAfterMs` a connection the server

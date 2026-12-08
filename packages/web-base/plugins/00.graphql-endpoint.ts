@@ -1,4 +1,4 @@
-import { configureGraphqlEndpoint } from '~/utils/graphqlEndpoint'
+import { configureGraphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 
 /**
  * Runs before the other plugins and the stores, so every `graphqlEndpoint()` call, on the

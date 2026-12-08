@@ -261,8 +261,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookingBankAccountType, BookingCardPaymentMode, type BookingPaymentSettings } from '@findadoc/graphql'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
-import { useAppToast } from '~/composables/useAppToast'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { putBookingFile } from '~/utils/booking/formQuery'
 import { isAcceptedQrFile, isHttpsLink, parseFeeJpy } from '~/utils/booking/paymentSettings'
 import {

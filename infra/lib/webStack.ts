@@ -16,7 +16,8 @@ export interface WebStackProps extends StackProps {
     previewRoleName: string
 }
 
-// Every site locale but the default, as in apps/web/i18n/index.ts. `test/siteRules.test.ts` checks the two match.
+// Every site locale but the default, as in packages/web-base/i18n/localeList.ts.
+// `test/siteRules.test.ts` checks the two match.
 export const PREFIXED_LOCALES = [
     'ja-JP', 'zh-CN', 'vi-VN', 'ko-KR', 'tl-PH', 'ne-NP', 'id-ID', 'pt-BR', 'fr-FR', 'ru-RU', 'de-DE', 'it-IT'
 ]
@@ -241,6 +242,12 @@ export function siteRules(domainName = 'findadoc.jp'): CfnApp.CustomRuleProperty
 
 type HeaderRule = { pattern: string, headers: Array<{ key: string, value: string }> }
 
+/**
+ * Markdown twins are copies of pages for agents, listed in `llms.txt`. Search engines index the HTML page
+ * instead: `noindex` keeps a twin from competing with its page. Agents that fetch a twin still read it.
+ */
+export const MARKDOWN_NOINDEX = { key: 'X-Robots-Tag', value: 'noindex' }
+
 // Text files that agents read. Without a charset, a client may not read the Japanese in them as UTF-8.
 const TEXT_FILE_TYPES = [
     { pattern: '**/*.md', contentType: 'text/markdown; charset=utf-8' },
@@ -277,7 +284,10 @@ function headerRules(): HeaderRule[] {
     return [
         ...TEXT_FILE_TYPES.map(({ pattern, contentType }) => ({
             pattern,
-            headers: [{ key: 'Content-Type', value: contentType }],
+            headers: [
+                { key: 'Content-Type', value: contentType },
+                ...(pattern === '**/*.md' ? [MARKDOWN_NOINDEX] : []),
+            ],
         })),
         ...IMMUTABLE_ASSET_PATTERNS.map(pattern => ({
             pattern,

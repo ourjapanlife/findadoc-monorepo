@@ -1,9 +1,9 @@
 import { gql } from 'graphql-request'
-import { submissionSelection } from '~/utils/graphqlSelection'
+import { submissionSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import { defineStore } from 'pinia'
 import { type Ref, ref } from 'vue'
-import { gqlClient, graphQLClientRequestWithRetry } from '../utils/graphql.js'
-import type { ServerResponse } from '~/typedefs/serverResponse.js'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
+import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 import type { Mutation, MutationCreateSubmissionArgs } from '@findadoc/graphql'
 
 export const useSubmissionStore = defineStore('submissionStore', () => {

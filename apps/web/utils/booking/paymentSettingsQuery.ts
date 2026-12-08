@@ -4,7 +4,7 @@ import type {
     PaymentQrUploadUrl,
     UpdateBookingPaymentSettingsInput
 } from '@findadoc/graphql'
-import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '~/utils/graphql'
+import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '@findadoc/web-base/utils/graphql'
 
 /**
  * Clinic payment settings for the pending-payment email (online consult v2 §3.3).

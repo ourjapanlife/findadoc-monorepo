@@ -37,7 +37,7 @@
 <script setup lang="ts">
 import { computed, onErrorCaptured, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { initializeGqlClient } from './utils/graphql.js'
+import { initializeGqlClient } from '@findadoc/web-base/utils/graphql'
 import ClinicLanding from '~/components/clinic/ClinicLanding.vue'
 import RouteLoading from '~/components/common/RouteLoading.vue'
 import { useClinicLandingMode, useRequestHost } from '~/composables/useClinicLanding'

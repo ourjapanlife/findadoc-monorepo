@@ -5,7 +5,7 @@ import { createI18n } from 'vue-i18n'
 import { SubmissionKind, type Submission } from '@findadoc/graphql'
 import enUS from '~/i18n/locales/en.json'
 
-vi.mock('~/utils/graphql', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     gqlClient: { request: vi.fn() },
     graphQLClientRequestWithRetry: vi.fn(() => Promise.resolve({ data: {} }))
 }))

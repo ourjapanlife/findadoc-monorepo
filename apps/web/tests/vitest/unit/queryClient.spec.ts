@@ -1,10 +1,10 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { MutationObserver } from '@tanstack/vue-query'
-import { ErrorCode } from '~/typedefs/serverResponse'
+import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 
 const graphQLClientRequestWithRetry = vi.fn()
 
-vi.mock('~/utils/graphql', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     gqlClient: { request: vi.fn() },
     publicReadRequest: () => vi.fn(),
     graphQLClientRequestWithRetry: (...args: unknown[]) => graphQLClientRequestWithRetry(...args)
@@ -17,7 +17,7 @@ const {
     queryRetryDelay,
     requestQueryData,
     shouldRetryQuery
-} = await import('~/utils/queryClient')
+} = await import('@findadoc/web-base/utils/queryClient')
 const { queryKeys } = await import('~/utils/queryKeys')
 
 const networkErrors = [{ message: 'Request timed out', code: ErrorCode.NETWORK, field: undefined }]

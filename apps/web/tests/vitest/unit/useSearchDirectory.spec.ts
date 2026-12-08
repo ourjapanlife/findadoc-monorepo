@@ -7,7 +7,7 @@ import { Locale, Specialty, type Facility, type HealthcareProfessional } from '@
 
 const graphQLClientRequestWithRetry = vi.fn()
 
-vi.mock('~/utils/graphql', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     gqlClient: { request: vi.fn() },
     publicReadRequest: () => vi.fn(),
     graphQLClientRequestWithRetry: (...args: unknown[]) => graphQLClientRequestWithRetry(...args)
@@ -15,7 +15,7 @@ vi.mock('~/utils/graphql', () => ({
 
 const { useSearchDirectory } = await import('~/composables/useSearchDirectory')
 const { useSearchResultsStore } = await import('~/stores/searchResultsStore')
-const { createAppQueryClient } = await import('~/utils/queryClient')
+const { createAppQueryClient } = await import('@findadoc/web-base/utils/queryClient')
 
 const TOTAL_FACILITIES = 250
 const TARGET_CITY = 'Meguro'

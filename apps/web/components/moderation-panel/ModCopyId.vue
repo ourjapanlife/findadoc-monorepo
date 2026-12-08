@@ -48,7 +48,7 @@ import { onUnmounted, ref, watch } from 'vue'
 import { useI18n } from '#imports'
 import SVGCopy from '~/assets/icons/copy-icon.svg'
 import SVGCheckMark from '~/assets/icons/check-mark.svg'
-import { useAppToast } from '~/composables/useAppToast'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 
 const props = defineProps<{
     id: string

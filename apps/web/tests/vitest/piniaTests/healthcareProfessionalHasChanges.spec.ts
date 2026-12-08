@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { Degree, Gender, LicenseReviewStatus, Locale, type HealthcareProfessional } from '@findadoc/graphql'
 
-vi.mock('~/utils/graphql', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     gqlClient: { request: vi.fn() },
     graphQLClientRequestWithRetry: vi.fn()
 }))

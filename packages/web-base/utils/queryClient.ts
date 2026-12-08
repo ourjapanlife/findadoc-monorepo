@@ -1,7 +1,7 @@
 import { QueryClient } from '@tanstack/vue-query'
 import type { RequestDocument } from 'graphql-request'
-import type { ServerError } from '~/typedefs/serverResponse'
-import { gqlClient, graphQLClientRequestWithRetry, publicReadRequest } from '~/utils/graphql'
+import type { ServerError } from '@findadoc/web-base/typedefs/serverResponse'
+import { gqlClient, graphQLClientRequestWithRetry, publicReadRequest } from '@findadoc/web-base/utils/graphql'
 
 /**
  * Directory data changes when a moderator approves something, a few times a week (#242).

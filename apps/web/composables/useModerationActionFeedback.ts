@@ -1,4 +1,4 @@
-import type { AppToast, ToastSentenceOptions } from '~/composables/useAppToast'
+import type { AppToast, ToastSentenceOptions } from '@findadoc/web-base/composables/useAppToast'
 
 export function returnWithSuccessToast<T>(
     response: T,

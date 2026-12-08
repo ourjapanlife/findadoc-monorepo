@@ -1,5 +1,5 @@
-import type { AppToast } from '~/composables/useAppToast'
-import { translatedFormError } from '~/utils/formErrorMessage'
+import type { AppToast } from '@findadoc/web-base/composables/useAppToast'
+import { translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
 import type { ModerationFormContext } from '~/composables/useModerationFormValidation'
 
 /** Toasts the translated sentence and returns true when the action should stop. */

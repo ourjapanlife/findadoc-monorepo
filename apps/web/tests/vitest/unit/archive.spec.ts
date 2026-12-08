@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ARCHIVE_REASON_MAX, archiveReasonForSubmit, isArchived, isHidden } from '~/utils/archive'
-import { sentenceKeyForServerCode } from '~/utils/formErrorMessage'
+import { sentenceKeyForServerCode } from '@findadoc/web-base/utils/formErrorMessage'
 
 describe('archiveReasonForSubmit', () => {
     it('refuses an empty or blank reason', () => {

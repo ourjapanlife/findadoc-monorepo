@@ -1,5 +1,5 @@
 import { facilityDocumentTitle, facilityPath } from '../../utils/clinicPath'
-import { facilitySelection } from '../../utils/graphqlSelection'
+import { facilitySelection } from '@findadoc/web-base/utils/graphqlSelection'
 import { canonicalUrl } from '../../utils/seo'
 import { formatPageTitle } from '../../utils/site'
 import { expect } from '@playwright/test'

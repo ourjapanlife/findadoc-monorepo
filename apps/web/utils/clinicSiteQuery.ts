@@ -1,6 +1,6 @@
 import { gql } from 'graphql-request'
 import type { ClinicSite } from '@findadoc/graphql'
-import { graphQLClientRequestWithRetry, initializeGqlClient, publicReadRequest } from './graphql'
+import { graphQLClientRequestWithRetry, initializeGqlClient, publicReadRequest } from '@findadoc/web-base/utils/graphql'
 
 const LOCALE_FIELDS = `
   locale

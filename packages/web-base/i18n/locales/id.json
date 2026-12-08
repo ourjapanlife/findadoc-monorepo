@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "Memuat",
+    "menu": "Menu",
+    "siteName": "Find a Doc, Japan",
+    "close": "Tutup",
+    "cancel": "Batal"
+  },
+  "themeManager": {
+    "label": "Tampilan",
+    "light": "Terang",
+    "dark": "Gelap",
+    "auto": "Otomatis"
+  },
+  "unsavedChanges": {
+    "create": {
+      "title": "Keluar tanpa membuat?",
+      "message": "Data ini belum dibuat. Jika Anda keluar sekarang, semua informasi yang telah dimasukkan akan hilang.",
+      "cancel": "Tetap di sini",
+      "confirm": "Keluar"
+    },
+    "update": {
+      "title": "Buang perubahan?",
+      "message": "Perubahan Anda belum disimpan. Jika Anda keluar sekarang, perubahan tersebut akan hilang.",
+      "cancel": "Lanjutkan mengedit",
+      "confirm": "Buang perubahan"
+    }
+  },
+  "toast": {
+    "successTitle": "Selesai",
+    "warningTitle": "Periksa ini",
+    "dangerTitle": "Terjadi kesalahan",
+    "infoTitle": "Catatan",
+    "dismiss": "Tutup",
+    "announceLabel": "Notifikasi",
+    "viewportLabel": "Notifikasi ({hotkey})"
+  }
+}

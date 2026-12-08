@@ -99,7 +99,7 @@
 <script lang="ts" setup>
 import { computed, nextTick, onUnmounted, ref, watch, type Ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { useAppToast } from '~/composables/useAppToast'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import { useModerationScreenStore } from '~/stores/moderationScreenStore'

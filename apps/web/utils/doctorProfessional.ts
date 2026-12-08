@@ -1,8 +1,8 @@
 import { gql } from 'graphql-request'
-import { graphQLClientRequestWithRetry, publicReadRequest } from './graphql'
+import { graphQLClientRequestWithRetry, publicReadRequest } from '@findadoc/web-base/utils/graphql'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
 import type { ProfessionalSearchResult } from './clinicPrerender'
-import { facilitySelection, professionalSelection } from './graphqlSelection'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 
 const PUBLIC_REQUEST_OPTIONS = {
     skipAuth: true,

@@ -1,5 +1,5 @@
 import { gql } from 'graphql-request'
-import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from './graphql'
+import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '@findadoc/web-base/utils/graphql'
 import type { CityOption } from './cityOptions'
 
 /** A live Places suggestion. `label` is shown on this screen and is not stored. */
