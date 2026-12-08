@@ -21,7 +21,7 @@ vi.mock('~/utils/existingFacility', () => ({
 vi.mock('~/composables/useUmamiTracking', () => ({
     useUmami: () => ({ track: vi.fn() })
 }))
-vi.mock('~/composables/useAppToast', () => ({
+vi.mock('@findadoc/web-base/composables/useAppToast', () => ({
     useAppToast: () => ({ success: vi.fn(), error: vi.fn() })
 }))
 
