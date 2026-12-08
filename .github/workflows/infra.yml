@@ -9,6 +9,7 @@ on:
       - apps/mcp/**
       - packages/graphql/**
       - packages/utils/**
+      - packages/web-base/i18n/localeList.ts
       - .github/workflows/infra.yml
       - .github/scripts/check-site-urls.sh
       - pnpm-lock.yaml
@@ -21,6 +22,7 @@ on:
       - apps/mcp/**
       - packages/graphql/**
       - packages/utils/**
+      - packages/web-base/i18n/localeList.ts
       - .github/workflows/infra.yml
       - .github/scripts/check-site-urls.sh
       - pnpm-lock.yaml
