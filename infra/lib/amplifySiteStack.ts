@@ -55,6 +55,11 @@ export class AmplifySiteStack extends Stack {
     constructor(scope: Construct, id: string, props: AmplifySiteStackProps) {
         super(scope, id, props)
 
+        // The preview role may publish and delete every pr-* branch, so production must not be one.
+        if (props.branchName.startsWith('pr-')) {
+            throw new Error(`branchName ${props.branchName} is reserved for pull request previews`)
+        }
+
         // Construct ids are the CloudFormation logical ids. Changing one replaces the live resource.
         const app = new CfnApp(this, 'WebApp', {
             name: props.appName,
@@ -108,8 +113,19 @@ export class AmplifySiteStack extends Stack {
 
         new CfnOutput(this, 'AmplifyAppId', { value: app.attrAppId })
         new CfnOutput(this, 'AmplifyDefaultDomain', { value: app.attrDefaultDomain })
-        new CfnOutput(this, 'ApexUrl', { value: `https://${domain.attrDomainName}` })
-        new CfnOutput(this, 'WildcardName', { value: `*.${domain.attrDomainName}` })
+        // Output ids are kept for FindadocWeb, which maps the apex and the wildcard.
+        if (props.subdomainPrefixes.includes('')) {
+            new CfnOutput(this, 'ApexUrl', { value: `https://${domain.attrDomainName}` })
+        }
+        if (props.subdomainPrefixes.includes('*')) {
+            new CfnOutput(this, 'WildcardName', { value: `*.${domain.attrDomainName}` })
+        }
+        const namedPrefixes = props.subdomainPrefixes.filter(prefix => prefix !== '' && prefix !== '*')
+        if (namedPrefixes.length > 0) {
+            new CfnOutput(this, 'SubdomainUrls', {
+                value: namedPrefixes.map(prefix => `https://${prefix}.${domain.attrDomainName}`).join(',')
+            })
+        }
         new CfnOutput(this, 'CertificateRecord', { value: domain.attrCertificateRecord })
         new CfnOutput(this, 'WebDeployRoleArn', { value: deployRole.roleArn })
         new CfnOutput(this, 'WebPreviewRoleArn', { value: previewRole.roleArn })

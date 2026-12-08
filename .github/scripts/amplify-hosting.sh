@@ -23,8 +23,9 @@ if [[ "$ACTION" == "deploy" && -z "$PUBLISH_DIR" ]]; then
     exit 1
 fi
 
-APP_ID="$(aws amplify list-apps --region "$REGION" --query "apps[?name=='${APP_NAME}'].appId | [0]" --output text)"
-if [[ -z "$APP_ID" || "$APP_ID" == "None" ]]; then
+# The name is compared as data, so a quote in it cannot break the lookup.
+APP_ID="$(aws amplify list-apps --region "$REGION" --output json     | jq -r --arg name "$APP_NAME" '[.apps[] | select(.name == $name) | .appId][0] // empty')"
+if [[ -z "$APP_ID" ]]; then
     if [[ "$ACTION" == "delete" ]]; then
         echo "${APP_NAME} is not deployed; nothing to delete"
         exit 0

@@ -2,11 +2,16 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { App } from 'aws-cdk-lib'
 import { Template } from 'aws-cdk-lib/assertions'
-import { AmplifySiteStack, amplifyCustomHeaders, SECURITY_HEADERS } from '../lib/amplifySiteStack.js'
+import {
+    AmplifySiteStack,
+    type AmplifySiteStackProps,
+    amplifyCustomHeaders,
+    SECURITY_HEADERS
+} from '../lib/amplifySiteStack.js'
 
 type Statement = { Action: string | string[], Resource: unknown }
 
-function secondApp() {
+function secondApp(overrides: Partial<AmplifySiteStackProps> = {}) {
     const stack = new AmplifySiteStack(new App(), 'TestSite', {
         env: { account: '111111111111', region: 'ap-northeast-1' },
         appName: 'findadoc-test',
@@ -22,7 +27,8 @@ function secondApp() {
         repository: 'owner/repo',
         subjectPrefix: 'repo:owner/repo',
         deployRoleName: 'test-deploy',
-        previewRoleName: 'test-preview'
+        previewRoleName: 'test-preview',
+        ...overrides
     })
     return Template.fromStack(stack)
 }
@@ -54,11 +60,25 @@ describe('AmplifySiteStack', () => {
 
     it('lets only the preview role create and delete branches, and only pr-* branches', () => {
         const template = secondApp()
-        const manages = (roleId: string) => policyStatements(template, roleId)
-            .filter(statement => [statement.Action].flat().includes('amplify:DeleteBranch'))
-        assert.equal(manages('DeployRole').length, 0)
-        const [previewBranches] = manages('PreviewRole')
-        assert.ok(JSON.stringify(previewBranches.Resource).includes('/branches/pr-*'))
+        for (const action of ['amplify:CreateBranch', 'amplify:DeleteBranch']) {
+            const granting = (roleId: string) => policyStatements(template, roleId)
+                .filter(statement => [statement.Action].flat().includes(action))
+            assert.equal(granting('DeployRole').length, 0, `deploy role has ${action}`)
+            const previewStatements = granting('PreviewRole')
+            assert.equal(previewStatements.length, 1, `preview role lacks ${action}`)
+            assert.ok(JSON.stringify(previewStatements[0].Resource).includes('/branches/pr-*'), action)
+        }
+    })
+
+    it('refuses a production branch named like a preview', () => {
+        assert.throws(() => secondApp({ branchName: 'pr-42' }), /reserved for pull request previews/)
+    })
+
+    it('outputs only the hostnames it maps', () => {
+        const outputs = Object.keys(secondApp().toJSON().Outputs as Record<string, unknown>)
+        assert.ok(outputs.includes('SubdomainUrls'))
+        assert.ok(!outputs.includes('ApexUrl'))
+        assert.ok(!outputs.includes('WildcardName'))
     })
 
     it('sends the security headers on every path of every app', () => {
