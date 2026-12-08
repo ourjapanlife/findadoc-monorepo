@@ -4,7 +4,7 @@ import type { SearchFilters } from '~/utils/searchDirectory'
 import type { JapanRegion } from '~/utils/japanRegions'
 import type { SearchSort } from '~/utils/nearMe'
 import type { DoctorGender, InsuranceFilter, ProfessionalType } from '~/utils/searchMoreFilters'
-import type { Locale, PaymentType, Specialty, SpecialtyCategory } from '@findadoc/graphql'
+import type { CareService, Locale, PaymentType, Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
 /** Results shown per "load more" step. */
 export const SEARCH_RESULTS_PER_PAGE = 25
@@ -19,6 +19,8 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
     const selectedRegion: Ref<JapanRegion | undefined> = ref()
     const selectedSpecialtyGroup: Ref<SpecialtyCategory | undefined> = ref()
     const selectedSpecialties: Ref<Specialty[] | undefined> = ref()
+    // A service under the care area (#430), picked instead of a specialty.
+    const selectedCareServices: Ref<CareService[] | undefined> = ref()
     const selectedLanguages: Ref<Locale[] | undefined> = ref()
     // "More filters" (#336). Undefined is "Any".
     const selectedProfessionalType: Ref<ProfessionalType | undefined> = ref()
@@ -32,6 +34,7 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         region: selectedRegion.value,
         specialtyGroup: selectedSpecialtyGroup.value,
         specialties: selectedSpecialties.value,
+        careServices: selectedCareServices.value,
         languages: selectedLanguages.value,
         professionalType: selectedProfessionalType.value,
         gender: selectedGender.value,
@@ -71,6 +74,7 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         selectedRegion.value = undefined
         selectedSpecialtyGroup.value = undefined
         selectedSpecialties.value = undefined
+        selectedCareServices.value = undefined
         selectedLanguages.value = undefined
         clearMoreFilters()
     }
@@ -89,6 +93,7 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         selectedRegion,
         selectedSpecialtyGroup,
         selectedSpecialties,
+        selectedCareServices,
         selectedLanguages,
         selectedProfessionalType,
         selectedGender,

@@ -3,7 +3,12 @@ import { SUBMISSION_KIND, SUBMISSION_STATUS, type HpsTable, type FacilitiesTable
 import { facilityCorrectionFromColumns } from '../corrections/facilityCorrection.js'
 import { isPublishedLocale, uniqueLocales } from '../languages/publishedLocales.js'
 import type { Insertable, Selectable } from 'kysely'
-import { cleanAdditionalInfo, normalizeOpeningHours, normalizePaymentOptions } from '@findadoc/utils'
+import {
+    cleanAdditionalInfo,
+    normalizeCareServices,
+    normalizeOpeningHours,
+    normalizePaymentOptions
+} from '@findadoc/utils'
 import type { FacilityParent, ProfessionalParent } from '../typeDefs/resolverParents.js'
 import { isGender } from '../validation/validationHealthcareProfessional.js'
 
@@ -90,6 +95,7 @@ export function facilityFromRow(row: Selectable<FacilitiesTable>): FacilityParen
         updatedDate: row.updated_date,
         ...paymentOptionFields(row),
         ...supportedLanguageFields(row),
+        careServices: normalizeCareServices(row.care_services),
         ...japaneseInsuranceFields(row),
         ...visitorInfoFields(row),
         ...facilityLocationFields(row),

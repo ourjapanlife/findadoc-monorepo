@@ -94,6 +94,9 @@ function applyQuery(query: LocationQuery) {
     if (!sameList(searchResultsStore.selectedSpecialties, state.specialties)) {
         searchResultsStore.selectedSpecialties = state.specialties
     }
+    if (!sameList(searchResultsStore.selectedCareServices, state.careServices)) {
+        searchResultsStore.selectedCareServices = state.careServices
+    }
     if (!sameList(searchResultsStore.selectedLanguages, state.languages)) {
         searchResultsStore.selectedLanguages = state.languages
     }

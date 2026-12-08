@@ -326,7 +326,8 @@
   "searchBar": {
     "allSpecialties": "所有专科",
     "resultsFound": "无结果 | 1 条结果 | {n} 条结果",
-    "allSubspecialties": "全部细分专科"
+    "allSubspecialties": "全部细分专科",
+    "careServicesGroup": "服务"
   },
   "searchResultsList": {
     "loadMore": "加载更多",
@@ -724,7 +725,9 @@
     "professionalRemoving": "更新时移除",
     "professionalRemove": "移除 {name}",
     "professionalUndo": "撤销",
-    "professionalUndoLabel": "保留 {name}"
+    "professionalUndoLabel": "保留 {name}",
+    "careServicesLabel": "提供的服务",
+    "careServicesHint": "只勾选经诊所网站或电话确认的服务。未勾选表示不明。人工流产仅在诊所注明有母体保护法指定医时勾选。"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "更新并退出",
@@ -906,7 +909,9 @@
     "heartAndCirculation": "心脏与循环",
     "lungsAndBreathing": "呼吸系统",
     "pharmacyAndGenetics": "药房与遗传",
-    "surgeryAndAnesthesia": "外科与麻醉"
+    "surgeryAndAnesthesia": "外科与麻醉",
+    "sexualAndReproductiveHealth": "性与生殖健康",
+    "lgbtqCare": "LGBTQ+医疗"
   },
   "regions": {
     "hokkaido": "北海道",
@@ -1874,5 +1879,17 @@
     "PhD": "哲学博士",
     "PharmD": "药学博士",
     "PsyD": "心理学博士"
+  },
+  "careServices": {
+    "listLabel": "提供的服务",
+    "stiTesting": "性传播感染检测",
+    "hivCare": "HIV诊疗",
+    "prep": "PrEP（HIV暴露前预防）",
+    "pep": "PEP（HIV暴露后预防）",
+    "doxyPep": "Doxy-PEP（性传播感染预防）",
+    "contraception": "避孕",
+    "emergencyContraception": "紧急避孕",
+    "abortion": "人工流产",
+    "genderAffirmingCare": "性别肯定医疗"
   }
 }

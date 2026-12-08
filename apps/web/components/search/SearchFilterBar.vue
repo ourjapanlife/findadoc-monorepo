@@ -224,7 +224,7 @@
                             >{{ t('home.searchSubspecialtyLabel') }}</label>
                             <select
                                 id="search-specialty"
-                                v-model="specialty"
+                                v-model="careDetail"
                                 data-testid="search-specialty"
                                 class="field"
                                 :disabled="!specialtyGroup"
@@ -240,6 +240,19 @@
                                 >
                                     {{ option.displayText }}
                                 </option>
+                                <optgroup
+                                    v-if="careServiceOptions.length"
+                                    :label="t('searchBar.careServicesGroup')"
+                                >
+                                    <option
+                                        v-for="option in careServiceOptions"
+                                        :key="option.code"
+                                        :value="option.code"
+                                        :data-testid="`search-care-service-${option.code}`"
+                                    >
+                                        {{ option.displayText }}
+                                    </option>
+                                </optgroup>
                             </select>
                             <!-- As with the city list: a disabled select takes no clicks, so this records the attempt. -->
                             <button
@@ -433,9 +446,11 @@ import {
     regionsWithPrefectures
 } from '~/utils/japanRegions'
 import { availableSpecialtyOptions } from '~/utils/directoryCoverage'
-import { groupOfSpecialty, groupOptions, specialtiesForGroup } from '~/utils/specialtyPicker'
+import { careAreaOptions, careServicesForArea, groupOfSpecialty, specialtiesForGroup } from '~/utils/specialtyPicker'
 import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
+import { CARE_SERVICE_LABEL_KEYS } from '~/utils/careServices'
 import { useDirectoryCoverage } from '~/composables/useDirectoryCoverage'
+import { isCareService } from '@findadoc/utils'
 import type { Locale, Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
 const props = defineProps<{ showMap: boolean }>()
@@ -443,7 +458,7 @@ const emit = defineEmits<{ (e: 'update:showMap', value: boolean): void }>()
 
 const { t, locale } = useI18n()
 const searchResultsStore = useSearchResultsStore()
-const { isLoading, hasLoadError, totalResults, isSortedByDistance } = useSearchDirectory()
+const { isLoading, hasLoadError, totalResults, isSortedByDistance, offeredCareServices } = useSearchDirectory()
 const nearMe = useNearMeStore()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
@@ -514,10 +529,19 @@ onMounted(async () => {
  * bound straight to the store. Results are derived from the filters, so a change applies as
  * soon as it is made — no Search button.
  */
-const specialty = computed({
-    get: () => searchResultsStore.selectedSpecialties?.[0] ?? '',
-    set: value => {
-        searchResultsStore.selectedSpecialties = value ? [value as Specialty] : undefined
+const specialty = computed(() => searchResultsStore.selectedSpecialties?.[0] ?? '')
+
+const careService = computed(() => searchResultsStore.selectedCareServices?.[0])
+
+/*
+ * The second step answers the care area with a specialty or a service (#430). They never collide as
+ * codes, so one select holds both, and picking one clears the other.
+ */
+const careDetail = computed({
+    get: () => specialty.value || careService.value || '',
+    set: (value: string) => {
+        searchResultsStore.selectedCareServices = isCareService(value) ? [value] : undefined
+        searchResultsStore.selectedSpecialties = value && !isCareService(value) ? [value as Specialty] : undefined
     }
 })
 
@@ -530,6 +554,7 @@ const specialtyGroup = computed({
     set: value => {
         searchResultsStore.selectedSpecialtyGroup = (value || undefined) as SpecialtyCategory | undefined
         searchResultsStore.selectedSpecialties = undefined
+        searchResultsStore.selectedCareServices = undefined
     }
 })
 
@@ -583,11 +608,18 @@ const regionOptions = computed(() => regionsWithPrefectures(prefectures.value, r
 
 const prefectureOptions = computed(() => prefecturesInRegion(prefectures.value, region.value || undefined))
 
-const specialtyGroupOptions = computed(() => groupOptions(
+const specialtyGroupOptions = computed(() => careAreaOptions(
     code => t(CATEGORY_LABEL_KEYS[code]),
     availableSpecialties.value,
+    offeredCareServices.value,
     specialtyGroup.value || undefined
 ))
+
+const careServiceOptions = computed(() => careServicesForArea(
+    (specialtyGroup.value || undefined) as SpecialtyCategory | undefined,
+    offeredCareServices.value,
+    careService.value
+).map(code => ({ code, displayText: t(CARE_SERVICE_LABEL_KEYS[code]) })))
 
 const specialtyOptions = computed(() => specialtiesForGroup(
     availableSpecialtyOptions(
@@ -706,6 +738,7 @@ function mainChips(): { key: string, label: string | undefined }[] {
     const cityEntry = cityOptions.value.find(option => option.slug === city.value)
     // A specialty names its group already, so the group is shown only on its own.
     const specialtyOption = specialtyOptions.value.find(option => option.code === specialty.value)
+      ?? careServiceOptions.value.find(option => option.code === careService.value)
     const groupOption = specialtyGroupOptions.value.find(option => option.code === specialtyGroup.value)
     // Likewise a prefecture names its region, so the region is shown only on its own.
     const prefectureLabel = prefectureEntry && hubPlaceName(prefectureEntry.name, prefectureEntry.nameJa, locale.value)
@@ -756,6 +789,7 @@ function removeChipFilter(key: string) {
         case CHIP.SPECIALTY:
             store.selectedSpecialtyGroup = undefined
             store.selectedSpecialties = undefined
+            store.selectedCareServices = undefined
             break
         case CHIP.LANGUAGE:
             store.selectedLanguages = undefined

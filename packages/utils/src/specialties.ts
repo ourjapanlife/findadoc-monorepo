@@ -88,6 +88,8 @@ export const SPECIALTY_CATEGORY_DISPLAY_ORDER: readonly SpecialtyCategory[] = [
     SpecialtyCategory.Dental,
     SpecialtyCategory.ChildrensHealth,
     SpecialtyCategory.WomensHealth,
+    SpecialtyCategory.SexualAndReproductiveHealth,
+    SpecialtyCategory.LgbtqCare,
     SpecialtyCategory.MentalHealth,
     SpecialtyCategory.Dermatology,
     SpecialtyCategory.EyeAndVision,
@@ -144,6 +146,9 @@ export const SPECIALTY_CATEGORY_MEMBERS: Readonly<Record<SpecialtyCategory, read
     [SpecialtyCategory.Dental]: membersOf(SpecialtyCategory.Dental),
     [SpecialtyCategory.ChildrensHealth]: membersOf(SpecialtyCategory.ChildrensHealth),
     [SpecialtyCategory.WomensHealth]: membersOf(SpecialtyCategory.WomensHealth),
+    // Service-only care areas: facilities match through `care_services`, not a doctor's specialty.
+    [SpecialtyCategory.SexualAndReproductiveHealth]: membersOf(SpecialtyCategory.SexualAndReproductiveHealth),
+    [SpecialtyCategory.LgbtqCare]: membersOf(SpecialtyCategory.LgbtqCare),
     [SpecialtyCategory.MentalHealth]: membersOf(SpecialtyCategory.MentalHealth),
     [SpecialtyCategory.Dermatology]: membersOf(SpecialtyCategory.Dermatology),
     [SpecialtyCategory.EyeAndVision]: membersOf(SpecialtyCategory.EyeAndVision),
@@ -337,12 +342,17 @@ export const SPECIALTY_CATEGORY_LABELS: Readonly<Record<SpecialtyCategory, Vocab
     [SpecialtyCategory.Ent]: { nameEn: 'ENT (Ears, Nose, and Throat)', nameJa: '耳鼻咽喉科' },
     [SpecialtyCategory.EyeAndVision]: { nameEn: 'Eye and Vision', nameJa: '眼科・視力' },
     [SpecialtyCategory.HeartAndCirculation]: { nameEn: 'Heart and Circulation', nameJa: '心臓・循環器' },
+    [SpecialtyCategory.LgbtqCare]: { nameEn: 'LGBTQ+ Care', nameJa: 'LGBTQ+の医療' },
     [SpecialtyCategory.LungsAndBreathing]: { nameEn: 'Lungs and Breathing', nameJa: '呼吸器' },
     [SpecialtyCategory.MensHealth]: { nameEn: 'Men\'s Health', nameJa: '男性医療' },
     [SpecialtyCategory.MentalHealth]: { nameEn: 'Mental Health', nameJa: 'メンタルヘルス' },
     [SpecialtyCategory.PharmacyAndGenetics]: { nameEn: 'Pharmacy and Genetics', nameJa: '薬局・遺伝' },
     [SpecialtyCategory.PhysicalTherapy]: { nameEn: 'Physical Therapy', nameJa: '理学療法' },
     [SpecialtyCategory.PrimaryCare]: { nameEn: 'Primary Care', nameJa: '一般診療' },
+    [SpecialtyCategory.SexualAndReproductiveHealth]: {
+        nameEn: 'Sexual and Reproductive Health',
+        nameJa: '性と生殖の健康'
+    },
     [SpecialtyCategory.SportsAndRehab]: { nameEn: 'Sports and Rehab', nameJa: 'スポーツ・リハビリ' },
     [SpecialtyCategory.SurgeryAndAnesthesia]: { nameEn: 'Surgery and Anesthesia', nameJa: '外科・麻酔科' },
     [SpecialtyCategory.WomensHealth]: { nameEn: 'Women\'s Health', nameJa: '女性医療' }

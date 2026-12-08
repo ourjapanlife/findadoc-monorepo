@@ -82,6 +82,18 @@ export {
     type HoursRepeatRule
 } from './hoursRepeat.js'
 export {
+    CARE_SERVICE_AREAS,
+    CARE_SERVICE_LABELS,
+    CARE_SERVICES,
+    CARE_SERVICES_MAX,
+    careAreasWithChoices,
+    careServicesInArea,
+    careServicesProblem,
+    isCareService,
+    normalizeCareServices,
+    type CareServicesProblem
+} from './careServices.js'
+export {
     isPaymentBrand,
     isPaymentType,
     normalizePaymentOptions,

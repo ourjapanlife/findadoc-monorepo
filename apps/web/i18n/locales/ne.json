@@ -424,7 +424,8 @@
   "searchBar": {
     "allSpecialties": "सबै विशेषज्ञता",
     "resultsFound": "कुनै नतिजा छैन | 1 नतिजा भेटियो | {n} नतिजा भेटिए",
-    "allSubspecialties": "सबै उप-विशेषज्ञता"
+    "allSubspecialties": "सबै उप-विशेषज्ञता",
+    "careServicesGroup": "सेवाहरू"
   },
   "searchResultsList": {
     "loadMore": "थप लोड गर्नुहोस्",
@@ -548,7 +549,9 @@
     "heartAndCirculation": "मुटु र रक्तसञ्चार",
     "lungsAndBreathing": "फोक्सो र श्वासप्रश्वास",
     "pharmacyAndGenetics": "फार्मेसी र आनुवंशिकी",
-    "surgeryAndAnesthesia": "शल्यक्रिया र एनेस्थेसिया"
+    "surgeryAndAnesthesia": "शल्यक्रिया र एनेस्थेसिया",
+    "sexualAndReproductiveHealth": "यौन तथा प्रजनन स्वास्थ्य",
+    "lgbtqCare": "LGBTQ+ स्वास्थ्य सेवा"
   },
   "regions": {
     "hokkaido": "होक्काइडो",
@@ -910,7 +913,9 @@
     "professionalRemoving": "अपडेटमा हटाइन्छ",
     "professionalRemove": "{name} हटाउनुहोस्",
     "professionalUndo": "पूर्ववत् गर्नुहोस्",
-    "professionalUndoLabel": "{name} राख्नुहोस्"
+    "professionalUndoLabel": "{name} राख्नुहोस्",
+    "careServicesLabel": "उपलब्ध सेवाहरू",
+    "careServicesHint": "क्लिनिकको वेबसाइट वा फोनले पुष्टि गरेका सेवाहरूमा मात्र चिन्ह लगाउनुहोस्। चिन्ह नलगाएको भए अज्ञात हो। गर्भपतनमा क्लिनिकले मातृ स्वास्थ्य ऐनअन्तर्गत तोकिएका चिकित्सक (母体保護法指定医) को नाम दिएमा मात्र चिन्ह लगाउनुहोस्।"
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "संस्था अद्यावधिक गर्न संस्थाको ID आवश्यक छ",
@@ -1874,5 +1879,17 @@
     "PhD": "विद्यावारिधि",
     "PharmD": "फार्मेसी डाक्टर",
     "PsyD": "मनोविज्ञान डाक्टर"
+  },
+  "careServices": {
+    "listLabel": "सेवाहरू",
+    "stiTesting": "यौन संक्रमण (STI) परीक्षण",
+    "hivCare": "HIV उपचार",
+    "prep": "PrEP (HIV रोकथाम)",
+    "pep": "PEP (HIV सम्पर्कपछिको रोकथाम)",
+    "doxyPep": "Doxy-PEP (यौन संक्रमण रोकथाम)",
+    "contraception": "गर्भनिरोध",
+    "emergencyContraception": "आपतकालीन गर्भनिरोध",
+    "abortion": "गर्भपतन",
+    "genderAffirmingCare": "लैङ्गिक पुष्टि उपचार"
   }
 }

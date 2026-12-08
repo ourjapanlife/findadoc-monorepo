@@ -332,7 +332,8 @@
   "searchBar": {
     "allSpecialties": "Todas as especialidades",
     "resultsFound": "Nenhum resultado | 1 resultado encontrado | {n} resultados encontrados",
-    "allSubspecialties": "Todas as subespecialidades"
+    "allSubspecialties": "Todas as subespecialidades",
+    "careServicesGroup": "Serviços"
   },
   "searchResultsList": {
     "loadMore": "Carregar mais",
@@ -730,7 +731,9 @@
     "professionalRemoving": "Removido ao atualizar",
     "professionalRemove": "Remover {name}",
     "professionalUndo": "Desfazer",
-    "professionalUndoLabel": "Manter {name}"
+    "professionalUndoLabel": "Manter {name}",
+    "careServicesLabel": "Serviços oferecidos",
+    "careServicesHint": "Marque apenas serviços confirmados pelo site da clínica ou por telefone. Sem marcação significa desconhecido. Marque aborto só quando a clínica indicar um médico designado pela Lei de Saúde Materna (母体保護法指定医)."
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "Atualizar e sair",
@@ -912,7 +915,9 @@
     "heartAndCirculation": "Coração e circulação",
     "lungsAndBreathing": "Pulmões e respiração",
     "pharmacyAndGenetics": "Farmácia e genética",
-    "surgeryAndAnesthesia": "Cirurgia e anestesia"
+    "surgeryAndAnesthesia": "Cirurgia e anestesia",
+    "sexualAndReproductiveHealth": "Saúde Sexual e Reprodutiva",
+    "lgbtqCare": "Cuidado LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1874,5 +1879,17 @@
     "PhD": "Doutor em filosofia",
     "PharmD": "Doutor em farmácia",
     "PsyD": "Doutor em psicologia"
+  },
+  "careServices": {
+    "listLabel": "Serviços",
+    "stiTesting": "Testagem de IST",
+    "hivCare": "Cuidado do HIV",
+    "prep": "PrEP (prevenção do HIV)",
+    "pep": "PEP (após possível exposição ao HIV)",
+    "doxyPep": "Doxy-PEP (prevenção de IST)",
+    "contraception": "Contracepção",
+    "emergencyContraception": "Contracepção de emergência",
+    "abortion": "Aborto",
+    "genderAffirmingCare": "Cuidado de afirmação de gênero"
   }
 }

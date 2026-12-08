@@ -424,7 +424,8 @@
   "searchBar": {
     "allSpecialties": "Semua Spesialisasi",
     "resultsFound": "Tidak ada hasil | 1 hasil ditemukan | {n} hasil ditemukan",
-    "allSubspecialties": "Semua subspesialis"
+    "allSubspecialties": "Semua subspesialis",
+    "careServicesGroup": "Layanan"
   },
   "searchResultsList": {
     "loadMore": "Muat Lebih Banyak",
@@ -548,7 +549,9 @@
     "heartAndCirculation": "Jantung dan Pembuluh Darah",
     "lungsAndBreathing": "Paru dan Pernapasan",
     "pharmacyAndGenetics": "Farmasi dan Genetika",
-    "surgeryAndAnesthesia": "Bedah dan Anestesi"
+    "surgeryAndAnesthesia": "Bedah dan Anestesi",
+    "sexualAndReproductiveHealth": "Kesehatan Seksual dan Reproduksi",
+    "lgbtqCare": "Layanan Kesehatan LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -910,7 +913,9 @@
     "professionalRemoving": "Dihapus saat Perbarui",
     "professionalRemove": "Hapus {name}",
     "professionalUndo": "Batalkan",
-    "professionalUndoLabel": "Pertahankan {name}"
+    "professionalUndoLabel": "Pertahankan {name}",
+    "careServicesLabel": "Layanan yang tersedia",
+    "careServicesHint": "Centang hanya layanan yang dikonfirmasi oleh situs web klinik atau telepon. Tidak dicentang berarti tidak diketahui. Centang aborsi hanya jika klinik menyebut dokter yang ditunjuk berdasarkan Undang-Undang Kesehatan Ibu (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "ID Fasilitas diperlukan untuk memperbarui Fasilitas",
@@ -1874,5 +1879,17 @@
     "PhD": "Doktor filsafat",
     "PharmD": "Doktor farmasi",
     "PsyD": "Doktor psikologi"
+  },
+  "careServices": {
+    "listLabel": "Layanan",
+    "stiTesting": "Tes IMS",
+    "hivCare": "Perawatan HIV",
+    "prep": "PrEP (pencegahan HIV)",
+    "pep": "PEP (setelah kemungkinan paparan HIV)",
+    "doxyPep": "Doxy-PEP (pencegahan IMS)",
+    "contraception": "Kontrasepsi",
+    "emergencyContraception": "Kontrasepsi darurat",
+    "abortion": "Aborsi",
+    "genderAffirmingCare": "Perawatan afirmasi gender"
   }
 }

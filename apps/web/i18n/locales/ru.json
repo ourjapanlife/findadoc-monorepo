@@ -332,7 +332,8 @@
   "searchBar": {
     "allSpecialties": "Все специальности",
     "resultsFound": "Ничего не найдено | Найден {n} результат | Найдено {n} результата | Найдено {n} результатов",
-    "allSubspecialties": "Все направления"
+    "allSubspecialties": "Все направления",
+    "careServicesGroup": "Услуги"
   },
   "searchResultsList": {
     "loadMore": "Загрузить еще",
@@ -730,7 +731,9 @@
     "professionalRemoving": "Будет удалён при обновлении",
     "professionalRemove": "Удалить {name}",
     "professionalUndo": "Отменить",
-    "professionalUndoLabel": "Оставить {name}"
+    "professionalUndoLabel": "Оставить {name}",
+    "careServicesLabel": "Оказываемые услуги",
+    "careServicesHint": "Отмечайте только услуги, подтверждённые сайтом клиники или звонком. Без отметки — неизвестно. Аборт отмечайте, только если клиника называет врача, назначенного по Закону об охране материнства (母体保護法指定医)."
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "Обновить и выйти",
@@ -912,7 +915,9 @@
     "heartAndCirculation": "Сердце и сосуды",
     "lungsAndBreathing": "Лёгкие и дыхание",
     "pharmacyAndGenetics": "Аптека и генетика",
-    "surgeryAndAnesthesia": "Хирургия и анестезия"
+    "surgeryAndAnesthesia": "Хирургия и анестезия",
+    "sexualAndReproductiveHealth": "Сексуальное и репродуктивное здоровье",
+    "lgbtqCare": "Помощь ЛГБТК+"
   },
   "regions": {
     "hokkaido": "Хоккайдо",
@@ -1874,5 +1879,17 @@
     "PhD": "Доктор философии",
     "PharmD": "Доктор фармации",
     "PsyD": "Доктор психологии"
+  },
+  "careServices": {
+    "listLabel": "Услуги",
+    "stiTesting": "Анализы на ИППП",
+    "hivCare": "Лечение ВИЧ",
+    "prep": "ДКП (PrEP, профилактика ВИЧ)",
+    "pep": "ПКП (PEP, после возможного контакта с ВИЧ)",
+    "doxyPep": "Doxy-PEP (профилактика ИППП)",
+    "contraception": "Контрацепция",
+    "emergencyContraception": "Экстренная контрацепция",
+    "abortion": "Аборт",
+    "genderAffirmingCare": "Гендерно-аффирмативная помощь"
   }
 }

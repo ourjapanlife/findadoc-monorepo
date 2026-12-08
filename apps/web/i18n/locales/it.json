@@ -379,7 +379,8 @@
   "searchBar": {
     "allSpecialties": "Tutte le specialità",
     "resultsFound": "Nessun risultato | 1 risultato trovato | {n} risultati trovati",
-    "allSubspecialties": "Tutte le sottospecialità"
+    "allSubspecialties": "Tutte le sottospecialità",
+    "careServicesGroup": "Servizi"
   },
   "searchResultsList": {
     "loadMore": "Carica altro",
@@ -770,7 +771,9 @@
     "professionalRemoving": "Rimosso con Aggiorna",
     "professionalRemove": "Rimuovi {name}",
     "professionalUndo": "Annulla",
-    "professionalUndoLabel": "Mantieni {name}"
+    "professionalUndoLabel": "Mantieni {name}",
+    "careServicesLabel": "Servizi offerti",
+    "careServicesHint": "Seleziona solo i servizi confermati dal sito della clinica o da una telefonata. Senza selezione significa sconosciuto. Seleziona l'aborto solo se la clinica indica un medico designato ai sensi della Legge sulla salute materna (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "L'ID della struttura è obbligatiorio per aggiornare la struttura",
@@ -912,7 +915,9 @@
     "heartAndCirculation": "Cuore e circolazione",
     "lungsAndBreathing": "Polmoni e respirazione",
     "pharmacyAndGenetics": "Farmacia e genetica",
-    "surgeryAndAnesthesia": "Chirurgia e anestesia"
+    "surgeryAndAnesthesia": "Chirurgia e anestesia",
+    "sexualAndReproductiveHealth": "Salute sessuale e riproduttiva",
+    "lgbtqCare": "Cure LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1874,5 +1879,17 @@
     "PhD": "Dottorato di ricerca",
     "PharmD": "Dottore in farmacia",
     "PsyD": "Dottore in psicologia"
+  },
+  "careServices": {
+    "listLabel": "Servizi",
+    "stiTesting": "Test per le IST",
+    "hivCare": "Cura dell'HIV",
+    "prep": "PrEP (prevenzione dell'HIV)",
+    "pep": "PEP (dopo una possibile esposizione all'HIV)",
+    "doxyPep": "Doxy-PEP (prevenzione delle IST)",
+    "contraception": "Contraccezione",
+    "emergencyContraception": "Contraccezione d'emergenza",
+    "abortion": "Aborto",
+    "genderAffirmingCare": "Cure di affermazione di genere"
   }
 }

@@ -332,7 +332,8 @@
   "searchBar": {
     "allSpecialties": "Tất cả chuyên khoa",
     "resultsFound": "Không có kết quả | 1 kết quả | {n} kết quả",
-    "allSubspecialties": "Tất cả chuyên khoa sâu"
+    "allSubspecialties": "Tất cả chuyên khoa sâu",
+    "careServicesGroup": "Dịch vụ"
   },
   "searchResultsList": {
     "loadMore": "Tải thêm",
@@ -723,7 +724,9 @@
     "professionalRemoving": "Sẽ xóa khi Cập nhật",
     "professionalRemove": "Xóa {name}",
     "professionalUndo": "Hoàn tác",
-    "professionalUndoLabel": "Giữ {name}"
+    "professionalUndoLabel": "Giữ {name}",
+    "careServicesLabel": "Dịch vụ cung cấp",
+    "careServicesHint": "Chỉ đánh dấu các dịch vụ được xác nhận qua trang web của phòng khám hoặc qua điện thoại. Không đánh dấu nghĩa là chưa rõ. Chỉ đánh dấu phá thai khi phòng khám nêu tên bác sĩ được chỉ định theo Luật Bảo vệ Sức khỏe Bà mẹ (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "Mã cơ sở vật chất là bắt buộc để cập nhật cơ sở vật chất.",
@@ -912,7 +915,9 @@
     "heartAndCirculation": "Tim mạch",
     "lungsAndBreathing": "Phổi và hô hấp",
     "pharmacyAndGenetics": "Dược và di truyền",
-    "surgeryAndAnesthesia": "Phẫu thuật và gây mê"
+    "surgeryAndAnesthesia": "Phẫu thuật và gây mê",
+    "sexualAndReproductiveHealth": "Sức khỏe tình dục và sinh sản",
+    "lgbtqCare": "Chăm sóc sức khỏe LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1874,5 +1879,17 @@
     "PhD": "Tiến sĩ triết học",
     "PharmD": "Tiến sĩ dược",
     "PsyD": "Tiến sĩ tâm lý học"
+  },
+  "careServices": {
+    "listLabel": "Dịch vụ",
+    "stiTesting": "Xét nghiệm bệnh lây truyền qua đường tình dục",
+    "hivCare": "Điều trị HIV",
+    "prep": "PrEP (dự phòng HIV trước phơi nhiễm)",
+    "pep": "PEP (dự phòng HIV sau phơi nhiễm)",
+    "doxyPep": "Doxy-PEP (dự phòng bệnh lây truyền qua đường tình dục)",
+    "contraception": "Tránh thai",
+    "emergencyContraception": "Tránh thai khẩn cấp",
+    "abortion": "Phá thai",
+    "genderAffirmingCare": "Chăm sóc khẳng định giới"
   }
 }

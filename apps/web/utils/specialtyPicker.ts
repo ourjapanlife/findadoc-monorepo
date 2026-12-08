@@ -1,5 +1,7 @@
-import type { Specialty, SpecialtyCategory } from '@findadoc/graphql'
+import type { CareService, Specialty, SpecialtyCategory } from '@findadoc/graphql'
 import {
+    careAreasWithChoices,
+    careServicesInArea,
     HIDDEN_SPECIALTIES,
     SPECIALTY_GROUP,
     SPECIALTY_JA_ALIASES,
@@ -71,4 +73,35 @@ export function specialtyMatchesQuery(code: Specialty, label: string, query: str
 export function bilingualSpecialtyLabel(code: Specialty, label: string): string {
     const japanese = SPECIALTY_LABELS[code].nameJa
     return label === japanese ? label : `${label} · ${japanese}`
+}
+
+/**
+ * The care areas `/search` offers (#430): an area with a specialty some professional practises, or a
+ * service some facility lists, plus the one already selected so a shared link still shows it. A
+ * service-only area such as sexual & reproductive health appears once one clinic lists a service.
+ */
+export function careAreaOptions(
+    label: (code: SpecialtyCategory) => string,
+    available: readonly Specialty[] | undefined,
+    offeredServices: ReadonlySet<CareService>,
+    selected: SpecialtyCategory | undefined
+): LabeledOption<SpecialtyCategory>[] {
+    const offered = available ? new Set(available.map(code => SPECIALTY_GROUP[code])) : undefined
+    return careAreasWithChoices()
+        .filter(area => area === selected
+          || (specialtiesInGroup(area).length > 0 && (!offered || offered.has(area)))
+          || careServicesInArea(area).some(service => offeredServices.has(service)))
+        .map(code => ({ code, displayText: label(code) }))
+}
+
+/** The services to offer under one care area: those some facility lists, plus the one selected. */
+export function careServicesForArea(
+    area: SpecialtyCategory | undefined,
+    offeredServices: ReadonlySet<CareService>,
+    selected: CareService | undefined
+): CareService[] {
+    if (!area) {
+        return []
+    }
+    return careServicesInArea(area).filter(service => service === selected || offeredServices.has(service))
 }

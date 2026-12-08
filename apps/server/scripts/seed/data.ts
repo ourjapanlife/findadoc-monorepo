@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { Faker, en, ja } from '@faker-js/faker'
 import {
+    CareService,
     Degree,
     FacilitySource,
     FacilityVerificationStatus,
@@ -125,6 +126,16 @@ const insuranceAnswers = [
  * by type and gender, and a search shows "2 of 6 doctors match" (#336).
  */
 const TEAM_CLINIC_DOCTOR_COUNT = 6
+
+// Care services (#430). Most rows stay unknown; a few fill the sexual health and LGBTQ+ care areas.
+const careServiceSets: Array<SeedFile['facilities'][number]['care_services']> = [
+    [],
+    [CareService.StiTesting, CareService.HivCare, CareService.Prep, CareService.Pep],
+    [],
+    [CareService.Contraception, CareService.EmergencyContraception],
+    [],
+    [CareService.GenderAffirmingCare, CareService.Prep]
+]
 
 // Payment from the controlled list (#20). Most rows stay unknown, as most real clinics do.
 const paymentSets: Array<SeedFile['facilities'][number]['payment_options']> = [
@@ -320,6 +331,7 @@ function buildSeed(): SeedFile {
             source: FacilitySource.Manual,
             verification_status: FacilityVerificationStatus.Confirmed,
             supported_languages: index % 3 === 0 ? [] : [Locale.EnUs, Locale.JaJp],
+            care_services: careServiceSets[index % careServiceSets.length] ?? [],
             opening_hours: hoursSets[index % hoursSets.length] ?? [],
             additional_info_en: visitorNotes[index % visitorNotes.length]?.en ?? null,
             additional_info_ja: visitorNotes[index % visitorNotes.length]?.ja ?? null

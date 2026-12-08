@@ -424,7 +424,8 @@
   "searchBar": {
     "allSpecialties": "All Specialties",
     "resultsFound": "No results | 1 result found | {n} results found",
-    "allSubspecialties": "All subspecialties"
+    "allSubspecialties": "All subspecialties",
+    "careServicesGroup": "Services"
   },
   "searchResultsList": {
     "loadMore": "Load More",
@@ -548,7 +549,9 @@
     "heartAndCirculation": "Heart and Circulation",
     "lungsAndBreathing": "Lungs and Breathing",
     "pharmacyAndGenetics": "Pharmacy and Genetics",
-    "surgeryAndAnesthesia": "Surgery and Anesthesia"
+    "surgeryAndAnesthesia": "Surgery and Anesthesia",
+    "sexualAndReproductiveHealth": "Sexual and Reproductive Health",
+    "lgbtqCare": "LGBTQ+ Care"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -910,7 +913,9 @@
     "professionalRemoving": "Removed on Update",
     "professionalRemove": "Remove {name}",
     "professionalUndo": "Undo",
-    "professionalUndoLabel": "Keep {name}"
+    "professionalUndoLabel": "Keep {name}",
+    "careServicesLabel": "Services offered",
+    "careServicesHint": "Check only services the clinic's website or a call confirms. Unchecked means unknown. Check abortion only when the clinic names a doctor designated under the Maternal Health Act (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "Facility ID is required for updating the Facility",
@@ -1874,5 +1879,17 @@
     "PhD": "Doctor of Philosophy",
     "PharmD": "Doctor of Pharmacy",
     "PsyD": "Doctor of Psychology"
+  },
+  "careServices": {
+    "listLabel": "Services",
+    "stiTesting": "STI testing",
+    "hivCare": "HIV care",
+    "prep": "PrEP (HIV prevention)",
+    "pep": "PEP (after possible HIV exposure)",
+    "doxyPep": "Doxy-PEP (STI prevention)",
+    "contraception": "Contraception",
+    "emergencyContraception": "Emergency contraception",
+    "abortion": "Abortion",
+    "genderAffirmingCare": "Gender-affirming care"
   }
 }

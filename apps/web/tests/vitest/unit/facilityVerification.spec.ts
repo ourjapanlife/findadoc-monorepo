@@ -119,6 +119,7 @@ describe('facility update with verification', () => {
             additionalInfoEn: '',
             additionalInfoJa: '',
             supportedLanguages: [],
+            careServices: [],
             verificationStatus,
             healthcareProfessionalIds: [],
             healthProfessionalsRelations: []

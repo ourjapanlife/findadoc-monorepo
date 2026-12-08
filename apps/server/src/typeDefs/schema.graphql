@@ -37,6 +37,10 @@ type Facility {
   Only values from the published language list. Storing these does not create a healthcare professional.
   """
   supportedLanguages: [Locale!]!
+  """
+  Services this facility offers, from the controlled list. An empty list is unknown, and readers see nothing.
+  """
+  careServices: [CareService!]!
   """ISO 8601 timestamp of when this facility was created."""
   createdDate: String!
   """ISO 8601 timestamp of the last update to this facility."""
@@ -129,6 +133,8 @@ input CreateFacilityInput {
   healthcareProfessionalIds: [ID!]
   """Published languages this facility advertises. Does not create a professional."""
   supportedLanguages: [Locale!]
+  """Services from the controlled list, each once. Omit or send [] for unknown."""
+  careServices: [CareService!]
   """Payment types and brands from the controlled list. Each type once. An empty list is unknown."""
   paymentOptions: [PaymentOptionsInput!]
   """Id of a city in the vocabulary. Publishing under a city requires this."""
@@ -172,6 +178,8 @@ input UpdateFacilityInput {
   healthcareProfessionalIds: [Relationship!]
   """Replacement published language list. An empty list clears it. Does not create a professional."""
   supportedLanguages: [Locale!]
+  """Replacement service list, each once. An empty list clears it back to unknown."""
+  careServices: [CareService!]
   """Payment types and brands from the controlled list. Each type once. An empty list is unknown."""
   paymentOptions: [PaymentOptionsInput!]
   """Id of a city in the vocabulary. Null clears the city and marks the row unresolved."""
@@ -1159,6 +1167,8 @@ enum SpecialtyCategory {
   EYE_AND_VISION
   """Heart and circulation specialties."""
   HEART_AND_CIRCULATION
+  """LGBTQ+ care: named services such as gender-affirming care. Matched by facility care services."""
+  LGBTQ_CARE
   """Lung and breathing specialties."""
   LUNGS_AND_BREATHING
   """Men's health specialties."""
@@ -1171,12 +1181,39 @@ enum SpecialtyCategory {
   PHYSICAL_THERAPY
   """Primary care specialties."""
   PRIMARY_CARE
+  """Sexual and reproductive health: STI and HIV care, PrEP and PEP, contraception, and abortion. Matched by facility care services."""
+  SEXUAL_AND_REPRODUCTIVE_HEALTH
   """Sports medicine and rehabilitation specialties."""
   SPORTS_AND_REHAB
   """General surgery and anesthesia."""
   SURGERY_AND_ANESTHESIA
   """Women's health specialties."""
   WOMENS_HEALTH
+}
+
+"""
+A service a facility offers that is not a medical department. A moderator records one only from the
+clinic's own site or a call. Each service counts toward one or more SpecialtyCategory care areas.
+"""
+enum CareService {
+  """Testing for sexually transmitted infections."""
+  STI_TESTING
+  """Ongoing HIV care and treatment."""
+  HIV_CARE
+  """HIV pre-exposure prophylaxis (PrEP)."""
+  PREP
+  """Post-exposure prophylaxis (PEP)."""
+  PEP
+  """Doxycycline post-exposure prophylaxis for bacterial STIs (doxy-PEP)."""
+  DOXY_PEP
+  """Contraception, such as the pill or an IUD."""
+  CONTRACEPTION
+  """Emergency contraception."""
+  EMERGENCY_CONTRACEPTION
+  """Abortion, performed by a doctor designated under the Maternal Health Act (母体保護法指定医)."""
+  ABORTION
+  """Gender-affirming care."""
+  GENDER_AFFIRMING_CARE
 }
 
 """Academic or professional degrees held by healthcare professionals."""

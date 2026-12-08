@@ -332,7 +332,8 @@
   "searchBar": {
     "allSpecialties": "Lahat ng Espesyalidad",
     "resultsFound": "Walang resulta | 1 resulta | {n} resulta",
-    "allSubspecialties": "Lahat ng subespesyalidad"
+    "allSubspecialties": "Lahat ng subespesyalidad",
+    "careServicesGroup": "Mga serbisyo"
   },
   "searchResultsList": {
     "loadMore": "โหลดเพิ่มเติม",
@@ -673,7 +674,9 @@
     "professionalRemoving": "Aalisin sa Update",
     "professionalRemove": "Alisin si {name}",
     "professionalUndo": "I-undo",
-    "professionalUndoLabel": "Panatilihin si {name}"
+    "professionalUndoLabel": "Panatilihin si {name}",
+    "careServicesLabel": "Mga serbisyong inaalok",
+    "careServicesHint": "Lagyan ng check lamang ang mga serbisyong kinumpirma ng website ng klinika o ng tawag. Ang walang check ay hindi pa alam. Para sa aborsyon, kailangang pangalanan ng klinika ang doktor na itinalaga sa ilalim ng Maternal Health Act (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "Kinakailangan ang ID ng Pasilidad upang ma-update ang pasilidad.",
@@ -912,7 +915,9 @@
     "heartAndCirculation": "Puso at Sirkulasyon",
     "lungsAndBreathing": "Baga at Paghinga",
     "pharmacyAndGenetics": "Parmasya at Henetika",
-    "surgeryAndAnesthesia": "Operasyon at Anestisya"
+    "surgeryAndAnesthesia": "Operasyon at Anestisya",
+    "sexualAndReproductiveHealth": "Kalusugang Sekswal at Reproduktibo",
+    "lgbtqCare": "Pangangalaga para sa LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1874,5 +1879,17 @@
     "PhD": "Doktor ng pilosopiya",
     "PharmD": "Doktor ng parmasya",
     "PsyD": "Doktor ng sikolohiya"
+  },
+  "careServices": {
+    "listLabel": "Mga serbisyo",
+    "stiTesting": "Pagsusuri para sa STI",
+    "hivCare": "Pangangalaga sa HIV",
+    "prep": "PrEP (pag-iwas sa HIV bago ma-expose)",
+    "pep": "PEP (pag-iwas sa HIV pagkatapos ma-expose)",
+    "doxyPep": "Doxy-PEP (pag-iwas sa STI)",
+    "contraception": "Kontrasepsyon",
+    "emergencyContraception": "Emergency na kontrasepsyon",
+    "abortion": "Aborsyon",
+    "genderAffirmingCare": "Gender-affirming na pangangalaga"
   }
 }

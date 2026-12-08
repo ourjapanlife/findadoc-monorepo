@@ -245,6 +245,7 @@ export function resultsShownProps(
 export function searchFilterFlags(filters: {
     specialtyGroup?: string
     specialties?: readonly unknown[]
+    careServices?: readonly unknown[]
     languages?: readonly unknown[]
     region?: string
     prefecture?: string
@@ -255,8 +256,9 @@ export function searchFilterFlags(filters: {
     payments?: readonly unknown[]
 }): EventProps['Filters changed'] {
     return {
-        // A specialty group alone is still a specialty filter (#277).
-        has_specialty: yesNo(Boolean(filters.specialties?.length || filters.specialtyGroup)),
+        // A care area alone is still a specialty filter (#277). Which area or service is never sent (#430).
+        has_specialty: yesNo(Boolean(filters.specialties?.length || filters.careServices?.length
+          || filters.specialtyGroup)),
         has_language: yesNo(Boolean(filters.languages?.length)),
         has_region: yesNo(Boolean(filters.region)),
         has_prefecture: yesNo(Boolean(filters.prefecture)),

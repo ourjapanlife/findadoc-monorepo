@@ -19,6 +19,7 @@ import type {
     CreateFacilityInput,
     OpeningHours,
     PaymentOption,
+    CareService,
     Locale
 } from '@findadoc/graphql'
 import { addedProfessionalIds } from '~/utils/facilityProfessionalLinks'
@@ -45,6 +46,7 @@ import {
     type JapaneseInsuranceChoice
 } from '~/utils/japaneseInsurance'
 import { changedPaymentOptions, paymentOptionsInput } from '~/utils/paymentOptions'
+import { changedCareServices } from '~/utils/careServices'
 import { changedOpeningHours, openingHoursInput } from '~/utils/openingHours'
 import { changedSupportedLanguages } from '~/utils/facilityLanguages'
 import { ArchiveFilter, FacilityVerificationStatus } from '@findadoc/graphql'
@@ -93,6 +95,8 @@ export type FacilitySectionFields = {
     additionalInfoJa: string
     // Languages the facility supports with no named professional (#21). Empty is none listed.
     supportedLanguages: Locale[]
+    // Services such as STI testing or PrEP (#430). Empty is unknown.
+    careServices: CareService[]
     // Unverified or confirmed. Confirmed needs a city; without one the API keeps UNVERIFIED_LOCATION.
     verificationStatus: FacilityVerificationChoice
 
@@ -160,6 +164,7 @@ export function emptyFacilitySectionFields(): FacilitySectionFields {
         additionalInfoEn: '',
         additionalInfoJa: '',
         supportedLanguages: [],
+        careServices: [],
         verificationStatus: FacilityVerificationStatus.Unverified,
         healthcareProfessionalIds: [],
         healthProfessionalsRelations: []
@@ -216,7 +221,8 @@ function createFacilityFacts(fields: FacilitySectionFields): Partial<CreateFacil
         ...(fields.openingHours.length ? { openingHours: openingHoursInput(fields.openingHours) } : {}),
         // Both notes or neither. The API names the missing one.
         ...(additionalInfoEn || additionalInfoJa ? { additionalInfoEn, additionalInfoJa } : {}),
-        ...(fields.supportedLanguages.length ? { supportedLanguages: [...fields.supportedLanguages] } : {})
+        ...(fields.supportedLanguages.length ? { supportedLanguages: [...fields.supportedLanguages] } : {}),
+        ...(fields.careServices.length ? { careServices: [...fields.careServices] } : {})
     }
 }
 
@@ -285,6 +291,11 @@ export function getChangedFacilityFieldsForUpdate(
     const nextLanguages = changedSupportedLanguages(current.supportedLanguages, original.supportedLanguages)
     if (nextLanguages) {
         updatedFields.supportedLanguages = nextLanguages
+    }
+
+    const nextServices = changedCareServices(current.careServices, original.careServices)
+    if (nextServices) {
+        updatedFields.careServices = nextServices
     }
 
     const nextVerification = changedVerificationStatus(current.verificationStatus, current.cityId, original)
@@ -495,6 +506,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         facilitySectionFields.value.additionalInfoEn = data.additionalInfoEn ?? ''
         facilitySectionFields.value.additionalInfoJa = data.additionalInfoJa ?? ''
         facilitySectionFields.value.supportedLanguages = [...(data.supportedLanguages ?? [])]
+        facilitySectionFields.value.careServices = [...(data.careServices ?? [])]
         facilitySectionFields.value.verificationStatus = facilityVerificationChoice(data.verificationStatus)
     }
 

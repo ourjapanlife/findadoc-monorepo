@@ -24,6 +24,9 @@ export function useSearchDirectory() {
     const professionals = computed(() => query.data.value?.professionals ?? [])
     const hasDirectory = computed(() => query.data.value !== undefined)
 
+    /** Every care service some listed facility offers, so the picker hides areas nobody can match (#430). */
+    const offeredCareServices = computed(() => new Set(facilities.value.flatMap(facility => facility.careServices ?? [])))
+
     /*
      * A failed background refresh keeps the results on screen. Only a directory that never
      * loaded shows the error. A retry after an error shows the skeleton again while it runs.
@@ -99,6 +102,7 @@ export function useSearchDirectory() {
         totalResults,
         hasMore,
         loadMore,
-        activeFacility
+        activeFacility,
+        offeredCareServices
     }
 }

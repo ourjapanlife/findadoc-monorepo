@@ -332,7 +332,8 @@
   "searchBar": {
     "allSpecialties": "すべての専門分野",
     "resultsFound": "結果なし | 1件の結果 | {n}件の結果",
-    "allSubspecialties": "すべての詳細"
+    "allSubspecialties": "すべての詳細",
+    "careServicesGroup": "対応している診療"
   },
   "searchResultsList": {
     "loadMore": "さらに読み込む",
@@ -730,7 +731,9 @@
     "professionalRemoving": "「更新」で削除",
     "professionalRemove": "{name} を削除",
     "professionalUndo": "元に戻す",
-    "professionalUndoLabel": "{name} を残す"
+    "professionalUndoLabel": "{name} を残す",
+    "careServicesLabel": "対応している診療",
+    "careServicesHint": "クリニックのウェブサイトまたは電話で確認できたものだけにチェックしてください。チェックなしは「不明」です。人工妊娠中絶は、クリニックが母体保護法指定医を明示している場合のみチェックしてください。"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "更新して終了",
@@ -912,7 +915,9 @@
     "heartAndCirculation": "心臓・循環器",
     "lungsAndBreathing": "呼吸器",
     "pharmacyAndGenetics": "薬局・遺伝",
-    "surgeryAndAnesthesia": "外科・麻酔科"
+    "surgeryAndAnesthesia": "外科・麻酔科",
+    "sexualAndReproductiveHealth": "性と生殖の健康",
+    "lgbtqCare": "LGBTQ+の医療"
   },
   "regions": {
     "hokkaido": "北海道",
@@ -1874,5 +1879,17 @@
     "PhD": "博士（PhD）",
     "PharmD": "薬学博士",
     "PsyD": "心理学博士"
+  },
+  "careServices": {
+    "listLabel": "対応している診療",
+    "stiTesting": "性感染症検査",
+    "hivCare": "HIV診療",
+    "prep": "PrEP（HIV曝露前予防）",
+    "pep": "PEP（HIV曝露後予防）",
+    "doxyPep": "ドキシペップ（性感染症予防）",
+    "contraception": "避妊（低用量ピルなど）",
+    "emergencyContraception": "緊急避妊",
+    "abortion": "人工妊娠中絶",
+    "genderAffirmingCare": "性別違和・性別不合の医療"
   }
 }

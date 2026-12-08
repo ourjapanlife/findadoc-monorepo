@@ -424,7 +424,8 @@
   "searchBar": {
     "allSpecialties": "모든 진료 과목",
     "resultsFound": "결과 없음 | 결과 1건 | 결과 {n}건",
-    "allSubspecialties": "모든 세부 진료과"
+    "allSubspecialties": "모든 세부 진료과",
+    "careServicesGroup": "서비스"
   },
   "searchResultsList": {
     "loadMore": "더 보기",
@@ -548,7 +549,9 @@
     "heartAndCirculation": "심장·순환기",
     "lungsAndBreathing": "호흡기",
     "pharmacyAndGenetics": "약국·유전",
-    "surgeryAndAnesthesia": "외과·마취과"
+    "surgeryAndAnesthesia": "외과·마취과",
+    "sexualAndReproductiveHealth": "성·생식 건강",
+    "lgbtqCare": "LGBTQ+ 의료"
   },
   "regions": {
     "hokkaido": "홋카이도",
@@ -910,7 +913,9 @@
     "professionalRemoving": "업데이트 시 삭제",
     "professionalRemove": "{name} 삭제",
     "professionalUndo": "실행 취소",
-    "professionalUndoLabel": "{name} 유지"
+    "professionalUndoLabel": "{name} 유지",
+    "careServicesLabel": "제공 서비스",
+    "careServicesHint": "클리닉 웹사이트나 전화로 확인된 서비스만 체크하세요. 체크하지 않으면 '알 수 없음'입니다. 임신 중절은 클리닉이 모체보호법 지정의(母体保護法指定医)를 밝힌 경우에만 체크하세요."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "의료기관을 업데이트하려면 의료기관 ID가 필요합니다",
@@ -1874,5 +1879,17 @@
     "PhD": "철학 박사",
     "PharmD": "약학 박사",
     "PsyD": "심리학 박사"
+  },
+  "careServices": {
+    "listLabel": "제공 서비스",
+    "stiTesting": "성병 검사",
+    "hivCare": "HIV 진료",
+    "prep": "PrEP(HIV 노출 전 예방)",
+    "pep": "PEP(HIV 노출 후 예방)",
+    "doxyPep": "Doxy-PEP(성병 예방)",
+    "contraception": "피임",
+    "emergencyContraception": "응급 피임",
+    "abortion": "임신 중절",
+    "genderAffirmingCare": "성별 확정 의료"
   }
 }
