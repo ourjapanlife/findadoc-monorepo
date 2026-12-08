@@ -78,13 +78,6 @@
     "sourceCertificate": "資格確認書（デジタル庁）",
     "sourceFacilitySearch": "医療情報ネット（厚生労働省）"
   },
-  "common": {
-    "menu": "メニュー",
-    "siteName": "Find a Doc, Japan",
-    "loading": "読み込み中",
-    "close": "閉じる",
-    "cancel": "キャンセル"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "必要な医療サービスを、あなたの言語でつなげます",
@@ -1026,26 +1019,6 @@
     "notSpecified": "未指定",
     "notFound": "不明な言語"
   },
-  "themeManager": {
-    "label": "表示テーマ",
-    "light": "ライト",
-    "dark": "ダーク",
-    "auto": "自動"
-  },
-  "unsavedChanges": {
-    "create": {
-      "title": "作成せずに終了しますか？",
-      "message": "まだ作成は完了していません。このまま終了すると、入力した内容はすべて失われます。",
-      "cancel": "続ける",
-      "confirm": "終了する"
-    },
-    "update": {
-      "title": "変更内容を破棄しますか？",
-      "message": "変更内容はまだ保存されていません。このまま終了すると、変更内容はすべて失われます。",
-      "cancel": "編集を続ける",
-      "confirm": "変更を破棄する"
-    }
-  },
   "home": {
     "heroHeading": "あなたの言語で診てくれる医師を探す",
     "heroImageAlt": "さまざまな背景を持つ4人の医療従事者",
@@ -1309,15 +1282,6 @@
   "breadcrumbs": {
     "navLabel": "パンくず",
     "home": "ホーム"
-  },
-  "toast": {
-    "successTitle": "完了",
-    "warningTitle": "確認してください",
-    "dangerTitle": "問題が起きました",
-    "infoTitle": "お知らせ",
-    "dismiss": "閉じる",
-    "announceLabel": "通知",
-    "viewportLabel": "通知（{hotkey}）"
   },
   "bookingPage": {
     "documentTitle": "予約 · {clinic}",

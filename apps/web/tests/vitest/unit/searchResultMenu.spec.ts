@@ -145,7 +145,7 @@ describe('ModSearchBar results', () => {
 
 describe('preview edit controls', () => {
     it('hides edit-only controls from the utilities layer so flex cannot keep them visible', () => {
-        const css = readFileSync(resolve(process.cwd(), 'assets/css/tailwind.css'), 'utf8')
+        const css = readFileSync(resolve(process.cwd(), '../../packages/web-base/assets/css/tailwind.css'), 'utf8')
         const utilities = css.slice(css.indexOf('@layer utilities'))
         expect(utilities).to.include("[data-mod-mode='preview'] .mod-edit-only")
         expect(utilities).to.include('display: none')

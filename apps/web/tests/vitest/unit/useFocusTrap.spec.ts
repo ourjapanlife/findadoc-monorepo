@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { effectScope, nextTick, ref } from 'vue'
-import { useFocusTrap } from '~/composables/useFocusTrap'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
 
 function openTrap(onEscape: () => void) {
     const panel = document.createElement('div')

@@ -1,4 +1,4 @@
-import { graphqlEndpoint } from './graphqlEndpoint.ts'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { clinicLandingPath, clinicPageLocaleCodes, type HostedClinicRef } from './clinicLanding.ts'
 
 const INDEX_QUERY = `query ClinicSites {

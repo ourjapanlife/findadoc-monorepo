@@ -403,9 +403,10 @@ export function physicianJsonLd(input: PhysicianInput): JsonLdNode {
 
     return {
         '@context': 'https://schema.org',
-        // IndividualPhysician is one practitioner, and practicesAt names the clinic. Person adds
-        // knowsLanguage and worksFor for consumers that do not know the newer type.
-        '@type': ['IndividualPhysician', 'Person'],
+        // One type only. schema.org files IndividualPhysician under Organization, so adding Person
+        // makes the node both. IndividualPhysician carries medicalSpecialty, practicesAt, and
+        // knowsLanguage; Person carries neither of the first two.
+        '@type': 'IndividualPhysician',
         '@id': pageUrl,
         name: input.name.trim(),
         url: pageUrl,
@@ -413,8 +414,7 @@ export function physicianJsonLd(input: PhysicianInput): JsonLdNode {
             alternateName: distinctText(input.alternateName, input.name),
             medicalSpecialty: specialties.length > 0 ? specialties : undefined,
             knowsLanguage: languages.length > 0 ? [...languages] : undefined,
-            practicesAt: worksFor.length > 0 ? worksFor : undefined,
-            worksFor: worksFor.length > 0 ? worksFor : undefined
+            practicesAt: worksFor.length > 0 ? worksFor : undefined
         })
     }
 }

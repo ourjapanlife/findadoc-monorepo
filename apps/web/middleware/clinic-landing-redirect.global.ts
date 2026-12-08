@@ -1,6 +1,6 @@
 import { useClinicLandingMode, useRequestHost } from '~/composables/useClinicLanding'
 import { clinicLandingRedirectTarget } from '~/utils/clinicLanding'
-import { graphqlEndpoint } from '~/utils/graphqlEndpoint'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { hostedClinicIndex } from '~/utils/hostedClinicIndex'
 
 /**

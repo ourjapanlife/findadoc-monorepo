@@ -4,7 +4,7 @@ import {
     specialtyFacetPathFromSlugs
 } from '../../utils/facetPath'
 import { prefectureHubPath } from '../../utils/hubPath'
-import { facilitySelection, professionalSelection } from '../../utils/graphqlSelection'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import { expect } from '@playwright/test'
 import { test } from './fixtures'
 import { Locale, Specialty } from '@findadoc/graphql'

@@ -62,9 +62,9 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
-import { vCloseOnOutsideClick } from '~/composables/closeOnOutsideClick'
-import { useFocusTrap } from '~/composables/useFocusTrap'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { vCloseOnOutsideClick } from '@findadoc/web-base/composables/closeOnOutsideClick'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
 
 const modal = ref<HTMLElement | null>(null)
 const cancelButton = ref<HTMLElement | null>(null)

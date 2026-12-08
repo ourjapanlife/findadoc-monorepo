@@ -72,13 +72,6 @@
     "sourceCertificate": "Anspruchsbescheinigung (Digitalagentur)",
     "sourceFacilitySearch": "Suche nach medizinischen Einrichtungen (Ministerium für Gesundheit, Arbeit und Soziales)"
   },
-  "common": {
-    "menu": "Menü",
-    "siteName": "Find a Doc, Japan",
-    "loading": "Wird geladen",
-    "close": "Schließen",
-    "cancel": "Abbrechen"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "Wir verbinden Sie mit den Gesundheitsdiensten, die Sie in Ihrer Sprache benötigen",
@@ -1008,26 +1001,6 @@
     "notSpecified": "Nicht angegeben",
     "notFound": "Unbekannte Sprache"
   },
-  "themeManager": {
-    "label": "Darstellung",
-    "light": "Hell",
-    "dark": "Dunkel",
-    "auto": "Automatisch"
-  },
-  "unsavedChanges": {
-    "create": {
-      "title": "Ohne Erstellung verlassen?",
-      "message": "Dies wurde noch nicht erstellt. Wenn Sie die Seite jetzt verlassen, gehen alle eingegebenen Informationen verloren.",
-      "cancel": "Bleiben",
-      "confirm": "Verlassen"
-    },
-    "update": {
-      "title": "Änderungen verwerfen?",
-      "message": "Ihre Änderungen wurden noch nicht gespeichert. Wenn Sie die Seite jetzt verlassen, gehen sie verloren.",
-      "cancel": "Weiter bearbeiten",
-      "confirm": "Änderungen verwerfen"
-    }
-  },
   "home": {
     "heroHeading": "Finden Sie eine Ärztin oder einen Arzt, die Ihre Sprache sprechen",
     "heroImageAlt": "Vier medizinische Fachkräfte unterschiedlicher Herkunft nebeneinander",
@@ -1303,15 +1276,6 @@
     "switchToEdit": "Zum Ändern auf Bearbeiten wechseln",
     "requiredLegend": "Alle Felder sind Pflichtfelder, sofern sie nicht als freiwillig markiert sind.",
     "errorSummaryHeading": "Korrigieren Sie vor dem Speichern diese Felder:"
-  },
-  "toast": {
-    "successTitle": "Erledigt",
-    "warningTitle": "Bitte prüfen",
-    "dangerTitle": "Etwas ist schiefgelaufen",
-    "infoTitle": "Hinweis",
-    "dismiss": "Schließen",
-    "announceLabel": "Meldung",
-    "viewportLabel": "Hinweise ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "Termin · {clinic}",

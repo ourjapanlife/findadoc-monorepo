@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { ref } from 'vue'
 import { createError, definePageMeta, navigateTo, useHead, useRoute } from '#imports'
 import { useI18n } from 'vue-i18n'

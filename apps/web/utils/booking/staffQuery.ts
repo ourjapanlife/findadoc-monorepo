@@ -29,8 +29,8 @@ import type {
     SetClinicWeeklyHoursInput,
     UpdateBookingSettingsInput
 } from '@findadoc/graphql'
-import type { ErrorCode } from '~/typedefs/serverResponse'
-import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '~/utils/graphql'
+import type { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
+import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '@findadoc/web-base/utils/graphql'
 import { CLINIC_BRANDING_FIELDS } from '~/utils/booking/clinicBranding'
 
 /**

@@ -51,6 +51,11 @@ describe('publicSitemapUrls', () => {
         expect(urls.map(entry => entry.loc)).to.include(localizedPath('/about', 'ja-JP'))
     })
 
+    it('dates every marketing page in every locale', () => {
+        const undated = publicSitemapUrls().filter(entry => !/^\d{4}-\d{2}-\d{2}$/u.test(entry.lastmod ?? ''))
+        expect(undated.map(entry => entry.loc)).to.deep.equal([])
+    })
+
     it('lists the translated terms page in every locale', () => {
         const terms = publicSitemapUrls().filter(entry => unlocalizedPath(entry.loc) === '/terms')
         expect(terms.map(entry => entry.loc).sort())

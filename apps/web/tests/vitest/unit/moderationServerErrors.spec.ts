@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ErrorCode } from '~/typedefs/serverResponse'
+import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 import { hasServerErrors } from '~/utils/moderationUtils'
 
 describe('hasServerErrors', () => {

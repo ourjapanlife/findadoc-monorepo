@@ -1,7 +1,7 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
+import { COLOR_SCHEME_BOOTSTRAP } from '@findadoc/web-base/utils/colorSchemeBootstrap'
 import {
-    COLOR_SCHEME_BOOTSTRAP,
     isUmamiExcludedPath,
     UMAMI_BEFORE_SEND,
     UMAMI_BEFORE_SEND_BOOTSTRAP,
