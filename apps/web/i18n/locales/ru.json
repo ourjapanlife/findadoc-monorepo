@@ -1123,9 +1123,15 @@
     "openWeekends": "Выходные",
     "openHolidays": "Праздники",
     "openAll": "Все клиники",
-    "openTimeHint": "Открытые клиники идут первыми. Остальные остаются в списке, но выделены серым.",
+    "openTimeHint": "Сначала идут открытые клиники, затем клиники без указанных часов работы. Закрытые клиники остаются в конце списка с пометкой «закрыто».",
     "openWeekendsChip": "Работает в выходные",
-    "openHolidaysChip": "Работает в праздники"
+    "openHolidaysChip": "Работает в праздники",
+    "cardOpenNow": "Открыто сейчас",
+    "cardClosedNow": "Сейчас закрыто",
+    "cardOpenWeekends": "Работает в выходные",
+    "cardClosedWeekends": "Не работает в выходные",
+    "cardOpenHolidays": "Работает в праздники",
+    "cardClosedHolidays": "Не работает в праздники"
   },
   "clinicPage": {
     "backToSearch": "К поиску",

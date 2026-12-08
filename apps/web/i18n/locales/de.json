@@ -1117,9 +1117,15 @@
     "openWeekends": "Wochenende",
     "openHolidays": "Feiertage",
     "openAll": "Alle Praxen",
-    "openTimeHint": "Geöffnete Praxen stehen oben. Die anderen bleiben ausgegraut in der Liste.",
+    "openTimeHint": "Geöffnete Praxen stehen oben, danach Praxen ohne angegebene Öffnungszeiten. Geschlossene Praxen bleiben am Ende, als geschlossen markiert.",
     "openWeekendsChip": "Am Wochenende geöffnet",
-    "openHolidaysChip": "An Feiertagen geöffnet"
+    "openHolidaysChip": "An Feiertagen geöffnet",
+    "cardOpenNow": "Jetzt geöffnet",
+    "cardClosedNow": "Jetzt geschlossen",
+    "cardOpenWeekends": "Am Wochenende geöffnet",
+    "cardClosedWeekends": "Am Wochenende geschlossen",
+    "cardOpenHolidays": "An Feiertagen geöffnet",
+    "cardClosedHolidays": "An Feiertagen geschlossen"
   },
   "clinicPage": {
     "backToSearch": "Zurück zur Suche",

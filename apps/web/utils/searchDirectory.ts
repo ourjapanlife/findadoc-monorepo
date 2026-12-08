@@ -8,6 +8,7 @@ import {
     type PaymentType
 } from '@findadoc/graphql'
 import {
+    CARE_SERVICE_AREAS,
     careServicesInArea,
     formatJapanPhone,
     PHONE_DISPLAY,
@@ -388,6 +389,15 @@ function parsePage(raw: string | undefined): number | undefined {
 }
 
 /**
+ * The care area a picked service sits under: the linked area when it holds the service, else the
+ * service's first area. A `?service=prep` link then shows its area and service in the picker.
+ */
+function careAreaForService(service: CareService, linked: SpecialtyCategory | undefined): SpecialtyCategory {
+    const areas = CARE_SERVICE_AREAS[service]
+    return linked && areas.includes(linked) ? linked : areas[0] ?? SpecialtyCategory.SexualAndReproductiveHealth
+}
+
+/**
  * Reads the search state out of the URL, dropping anything that is not a real specialty or
  * language so a mistyped or stale link degrades to a broader search rather than an empty one.
  *
@@ -399,6 +409,7 @@ export function parseSearchQuery(query: SearchLocationQuery): SearchQueryState {
     const specialty = parseSpecialty(firstString(query.specialty))
     // A specialty and a service are two answers to the same question; the specialty wins.
     const service = specialty ? undefined : parseCareService(firstString(query.service))
+    const group = parseSpecialtyGroup(firstString(query.group))
     const language = parseLanguage(firstString(query.language))
     const placeParam = parsePlace(firstString(query.prefecture))
     // `?prefecture=kanto` is the homepage's whole-region option submitted before hydration.
@@ -409,7 +420,7 @@ export function parseSearchQuery(query: SearchLocationQuery): SearchQueryState {
         city: parsePlace(firstString(query.city)),
         prefecture,
         region: parseRegionFor(firstString(query.region), prefecture) ?? regionFromPlace,
-        specialtyGroup: parseSpecialtyGroup(firstString(query.group)),
+        specialtyGroup: service ? careAreaForService(service, group) : group,
         specialties: specialty ? [specialty] : undefined,
         careServices: service ? [service] : undefined,
         languages: language ? [language] : undefined,

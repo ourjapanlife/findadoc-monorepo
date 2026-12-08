@@ -94,6 +94,17 @@ describe('care service URL', () => {
         expect(parseSearchQuery({ service: 'something-else' }).careServices).toBeUndefined()
         expect(parseSearchQuery({ specialty: 'pediatrics', service: 'prep' }).careServices).toBeUndefined()
     })
+
+    it('puts a service-only link under an area that holds the service', () => {
+        expect(parseSearchQuery({ service: 'gender-affirming-care' }).specialtyGroup)
+            .toBe(SpecialtyCategory.LgbtqCare)
+        expect(parseSearchQuery({ service: 'prep' }).specialtyGroup)
+            .toBe(SpecialtyCategory.SexualAndReproductiveHealth)
+        expect(parseSearchQuery({ group: 'lgbtq-care', service: 'prep' }).specialtyGroup)
+            .toBe(SpecialtyCategory.LgbtqCare)
+        expect(parseSearchQuery({ group: 'dental', service: 'abortion' }).specialtyGroup)
+            .toBe(SpecialtyCategory.SexualAndReproductiveHealth)
+    })
 })
 
 describe('care area picker', () => {

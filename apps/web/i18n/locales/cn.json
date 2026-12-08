@@ -1117,9 +1117,15 @@
     "openWeekends": "周末",
     "openHolidays": "法定节假日",
     "openAll": "所有诊所",
-    "openTimeHint": "营业中的诊所排在前面，其余诊所以灰色显示，不会从列表中消失。",
+    "openTimeHint": "营业中的诊所排在最前，其次是未登记营业时间的诊所。未营业的诊所会标明未营业，留在列表末尾。",
     "openWeekendsChip": "周末营业",
-    "openHolidaysChip": "节假日营业"
+    "openHolidaysChip": "节假日营业",
+    "cardOpenNow": "营业中",
+    "cardClosedNow": "现在未营业",
+    "cardOpenWeekends": "周末营业",
+    "cardClosedWeekends": "周末休息",
+    "cardOpenHolidays": "节假日营业",
+    "cardClosedHolidays": "节假日休息"
   },
   "clinicPage": {
     "backToSearch": "返回搜索",

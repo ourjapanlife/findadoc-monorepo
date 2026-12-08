@@ -203,7 +203,8 @@ export function validatePaymentOptions(
  */
 export function validateCareServices(
     services: readonly gqlTypes.CareService[] | null | undefined,
-    validationResults: Result<unknown>
+    validationResults: Result<unknown>,
+    field = 'careServices'
 ): void {
     if (!services) {
         return
@@ -214,7 +215,7 @@ export function validateCareServices(
     if (problem) {
         validationResults.hasErrors = true
         validationResults.errors?.push({
-            field: 'careServices',
+            field,
             errorCode: problem === 'too_many' ? ErrorCode.INVALID_LENGTH_TOO_LONG : ErrorCode.INVALID_INPUT,
             httpStatus: 400
         })

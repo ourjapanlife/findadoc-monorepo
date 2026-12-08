@@ -1135,9 +1135,15 @@
     "openWeekends": "Akhir pekan",
     "openHolidays": "Hari libur nasional",
     "openAll": "Semua klinik",
-    "openTimeHint": "Klinik yang buka tampil lebih dulu. Klinik lain tetap ada di daftar, berwarna abu-abu.",
+    "openTimeHint": "Klinik yang buka tampil lebih dulu, lalu klinik tanpa jam buka tercatat. Klinik yang tutup tetap ada di akhir daftar, ditandai tutup.",
     "openWeekendsChip": "Buka akhir pekan",
-    "openHolidaysChip": "Buka hari libur nasional"
+    "openHolidaysChip": "Buka hari libur nasional",
+    "cardOpenNow": "Buka sekarang",
+    "cardClosedNow": "Tutup sekarang",
+    "cardOpenWeekends": "Buka akhir pekan",
+    "cardClosedWeekends": "Tutup akhir pekan",
+    "cardOpenHolidays": "Buka hari libur nasional",
+    "cardClosedHolidays": "Tutup hari libur nasional"
   },
   "breadcrumbs": {
     "navLabel": "Navigasi jalur",

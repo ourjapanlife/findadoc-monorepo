@@ -20,7 +20,7 @@
                     :data-testid="`mod-facility-section-care-service-${service}`"
                     type="checkbox"
                     :checked="services.includes(service)"
-                    :disabled="!isEditing"
+                    :disabled="!isEditing || saving"
                     @change="onServiceChange(service, $event)"
                 >
                 <span>{{ t(CARE_SERVICE_LABEL_KEYS[service]) }}</span>
@@ -30,11 +30,13 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useI18n } from '#imports'
 import type { CareService } from '@findadoc/graphql'
 import { CARE_SERVICES } from '@findadoc/utils'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { CARE_SERVICE_LABEL_KEYS, toggleCareService } from '~/utils/careServices'
+import { useFacilitiesStore } from '~/stores/facilitiesStore'
 
 /**
  * Services the facility offers that are not departments (#430). Unchecked is unknown, not "does not
@@ -42,6 +44,9 @@ import { CARE_SERVICE_LABEL_KEYS, toggleCareService } from '~/utils/careServices
  */
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()
+const facilitiesStore = useFacilitiesStore()
+// Locked while an update is in flight: the refill from its response would drop a later tick.
+const saving = computed(() => facilitiesStore.facilityUpdateInFlight)
 
 const services = defineModel<CareService[]>({ required: true })
 

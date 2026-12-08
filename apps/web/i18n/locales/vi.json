@@ -1123,9 +1123,15 @@
     "openWeekends": "Cuối tuần",
     "openHolidays": "Ngày lễ",
     "openAll": "Tất cả phòng khám",
-    "openTimeHint": "Phòng khám đang mở cửa hiện lên trước. Các phòng khám khác vẫn ở trong danh sách, hiển thị mờ.",
+    "openTimeHint": "Phòng khám đang mở cửa hiện lên trước, sau đó là phòng khám chưa có giờ làm việc. Phòng khám đóng cửa vẫn ở cuối danh sách, có ghi là đóng cửa.",
     "openWeekendsChip": "Mở cửa cuối tuần",
-    "openHolidaysChip": "Mở cửa ngày lễ"
+    "openHolidaysChip": "Mở cửa ngày lễ",
+    "cardOpenNow": "Đang mở cửa",
+    "cardClosedNow": "Hiện đã đóng cửa",
+    "cardOpenWeekends": "Mở cửa cuối tuần",
+    "cardClosedWeekends": "Đóng cửa cuối tuần",
+    "cardOpenHolidays": "Mở cửa ngày lễ",
+    "cardClosedHolidays": "Đóng cửa ngày lễ"
   },
   "clinicPage": {
     "backToSearch": "Về tìm kiếm",

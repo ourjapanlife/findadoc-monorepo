@@ -419,6 +419,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     const hasPrevPage = computed(() => currentOffset.value > 0)
     // This reactive object is used to share data changes of the updated facility or submission across the components
     const facilitySectionFields = ref<FacilitySectionFields>(emptyFacilitySectionFields())
+    const facilityUpdateInFlight = ref(false)
 
     // The create form holds the same fields as the edit form.
     const createFacilityFields = reactive<FacilitySectionFields>(emptyFacilitySectionFields())
@@ -645,6 +646,20 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
             input: updatedFields
         }
 
+        // Fields that read this stay locked until the refill from the response, so an edit made while
+        // the request is in flight is not overwritten by the older answer.
+        facilityUpdateInFlight.value = true
+        try {
+            return await sendFacilityUpdate(updateFacilityInput, sentRelations)
+        } finally {
+            facilityUpdateInFlight.value = false
+        }
+    }
+
+    async function sendFacilityUpdate(
+        updateFacilityInput: MutationUpdateFacilityArgs,
+        sentRelations: FacilitySectionFields['healthProfessionalsRelations']
+    ): Promise<ServerResponse<Facility>> {
         const serverResponse = await graphQLClientRequestWithRetry<Mutation>(
             gqlClient.request.bind(gqlClient),
             updateExistingFacilityGqlMutation,
@@ -793,6 +808,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         setListSearchQuery,
         totalFacilitiesCount,
         updateFacility,
+        facilityUpdateInFlight,
         facilitySectionFields,
         unsavedChangesResetTick,
         markSectionFieldsSaved,

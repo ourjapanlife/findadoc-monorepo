@@ -1120,12 +1120,18 @@
     "matchesTag": "Tugma",
     "openTimeLabel": "Oras ng bukas",
     "openNow": "Bukas ngayon",
-    "openWeekends": "Sabado at Linggo",
+    "openWeekends": "Sabado o Linggo",
     "openHolidays": "Mga pista opisyal",
     "openAll": "Lahat ng klinika",
-    "openTimeHint": "Nauuna ang mga klinikang bukas. Nananatili sa listahan ang iba, naka-gray.",
-    "openWeekendsChip": "Bukas tuwing Sabado at Linggo",
-    "openHolidaysChip": "Bukas sa pista opisyal"
+    "openTimeHint": "Nauuna ang mga klinikang bukas, kasunod ang mga walang nakalistang oras. Nasa dulo ng listahan ang mga saradong klinika, may markang sarado.",
+    "openWeekendsChip": "Bukas tuwing Sabado o Linggo",
+    "openHolidaysChip": "Bukas sa pista opisyal",
+    "cardOpenNow": "Bukas ngayon",
+    "cardClosedNow": "Sarado ngayon",
+    "cardOpenWeekends": "Bukas tuwing Sabado o Linggo",
+    "cardClosedWeekends": "Sarado tuwing Sabado at Linggo",
+    "cardOpenHolidays": "Bukas sa pista opisyal",
+    "cardClosedHolidays": "Sarado sa pista opisyal"
   },
   "clinicPage": {
     "backToSearch": "Bumalik sa paghahanap",

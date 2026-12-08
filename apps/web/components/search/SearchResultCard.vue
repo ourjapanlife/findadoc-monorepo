@@ -5,8 +5,8 @@
         class="card relative flex flex-col gap-3 p-5 transition"
         :class="[
             active ? 'border-primary bg-primary/5' : 'hover:border-primary hover:bg-primary/5',
-            /* Closed for the picked time: still listed, dimmed like a doctor who does not match. */
-            result.openStatus === 'closed' && !active ? 'opacity-70 focus-within:opacity-100 hover:opacity-100' : '',
+            /* Closed for the picked time: still listed, on a dashed card. No opacity, so the text keeps its contrast. */
+            result.openStatus === 'closed' && !active ? 'border-dashed border-border-strong bg-primary-bg' : '',
         ]"
     >
         <div class="flex items-start justify-between gap-3">
@@ -50,6 +50,14 @@
             </svg>
         </div>
 
+        <p
+            v-if="openStatusLabelKey"
+            data-testid="search-result-open-status"
+            class="m-0 text-sm font-semibold"
+            :class="result.openStatus === 'open' ? 'text-success' : 'text-primary-text-muted'"
+        >
+            {{ t(openStatusLabelKey) }}
+        </p>
         <OpeningToday :hours="result.openingHours" />
         <JapaneseInsuranceNote
             :value="result.japaneseInsurance"
@@ -139,6 +147,8 @@ import { cardAddressSummary } from '~/utils/hubLabels'
 import { professionalPath } from '~/utils/doctorPath'
 import { useUmami } from '~/composables/useUmamiTracking'
 import type { FacilitySearchResult } from '~/utils/searchDirectory'
+import { openStatusLabelKey as statusLabelKey } from '~/utils/searchOpenTime'
+import { useSearchResultsStore } from '~/stores/searchResultsStore'
 
 const { linkTo } = useLocaleLink()
 
@@ -156,6 +166,10 @@ const MAX_VISIBLE_PROFESSIONALS = 3
 
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
+const searchResultsStore = useSearchResultsStore()
+
+// Says in words what the gray card shows, so the status reaches screen readers too.
+const openStatusLabelKey = computed(() => statusLabelKey(searchResultsStore.selectedOpenTime, props.result.openStatus))
 
 // Keyed off vue-i18n, not localeStore: the store lags behind a cookie-driven locale.
 const isJapanese = computed(() => isJapaneseLocale(locale.value))

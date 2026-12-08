@@ -6,6 +6,7 @@ import {
     validateCreateFacilityInput,
     validateUpdateFacilityInput
 } from '../src/validation/validateFacility.js'
+import { validateUpdateSubmissionInput } from '../src/validation/validateSubmissions.js'
 import { facilityFromRow } from '../src/services/mappersEntityService.js'
 import { buildFacilityUpdatePatch } from '../src/services/facilityService.js'
 import type { FacilitiesTable } from '../src/typeDefs/kyselyTypes.js'
@@ -49,6 +50,23 @@ describe('validateCareServices', () => {
         }))).toEqual([ErrorCode.INVALID_INPUT])
         expect(serviceErrors(validateUpdateFacilityInput({ careServices: repeated })))
             .toEqual([ErrorCode.INVALID_INPUT])
+    })
+
+    it('checks services on the facility a submission saves', () => {
+        const facility = {
+            nameEn: 'Fake Clinic',
+            nameJa: 'フェイククリニック',
+            contact: { phone: '', email: '', website: '' },
+            healthcareProfessionalIds: []
+        }
+        const fieldErrors = (careServices: CareService[]) =>
+            (validateUpdateSubmissionInput({ facility: { ...facility, careServices } }).errors ?? [])
+                .filter(error => error.field === 'facility.careServices')
+                .map(error => error.errorCode)
+
+        expect(fieldErrors([CareService.Prep, CareService.Prep])).toEqual([ErrorCode.INVALID_INPUT])
+        expect(fieldErrors([CareService.Prep])).toEqual([])
+        expect(fieldErrors([])).toEqual([])
     })
 })
 

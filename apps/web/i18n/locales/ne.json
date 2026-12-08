@@ -1135,9 +1135,15 @@
     "openWeekends": "सप्ताहन्त",
     "openHolidays": "सार्वजनिक बिदा",
     "openAll": "सबै क्लिनिक",
-    "openTimeHint": "खुला क्लिनिकहरू पहिले देखिन्छन्। अरू पनि सूचीमै रहन्छन्, धमिलो देखिन्छन्।",
+    "openTimeHint": "खुला क्लिनिकहरू पहिले, त्यसपछि समय नलेखिएका क्लिनिकहरू देखिन्छन्। बन्द क्लिनिकहरू बन्द भनी चिन्ह लगाएर सूचीको अन्त्यमा रहन्छन्।",
     "openWeekendsChip": "सप्ताहन्तमा खुला",
-    "openHolidaysChip": "सार्वजनिक बिदामा खुला"
+    "openHolidaysChip": "सार्वजनिक बिदामा खुला",
+    "cardOpenNow": "अहिले खुला",
+    "cardClosedNow": "अहिले बन्द",
+    "cardOpenWeekends": "सप्ताहन्तमा खुला",
+    "cardClosedWeekends": "सप्ताहन्तमा बन्द",
+    "cardOpenHolidays": "सार्वजनिक बिदामा खुला",
+    "cardClosedHolidays": "सार्वजनिक बिदामा बन्द"
   },
   "breadcrumbs": {
     "navLabel": "ब्रेडक्रम्ब",

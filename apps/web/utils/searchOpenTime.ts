@@ -85,6 +85,20 @@ export function openStatus(
     return open ? OPEN_STATUS.OPEN : OPEN_STATUS.CLOSED
 }
 
+const STATUS_LABEL_KEYS: Readonly<Record<Exclude<OpenTime, 'all'>, Record<'open' | 'closed', string>>> = {
+    'open-now': { open: 'search.cardOpenNow', closed: 'search.cardClosedNow' },
+    weekends: { open: 'search.cardOpenWeekends', closed: 'search.cardClosedWeekends' },
+    holidays: { open: 'search.cardOpenHolidays', closed: 'search.cardClosedHolidays' }
+}
+
+/** The message key that says on a result card whether the clinic is open for the picked time. */
+export function openStatusLabelKey(openTime: OpenTime, status: OpenStatus | undefined): string | undefined {
+    if (openTime === OPEN_TIME.ALL || status === undefined || status === OPEN_STATUS.UNKNOWN) {
+        return undefined
+    }
+    return STATUS_LABEL_KEYS[openTime][status]
+}
+
 const STATUS_RANK: Readonly<Record<OpenStatus, number>> = { open: 0, unknown: 1, closed: 2 }
 
 /**

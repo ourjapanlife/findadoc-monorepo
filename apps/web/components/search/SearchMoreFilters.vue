@@ -50,7 +50,7 @@
                 v-model="openTime"
                 :legend="t('search.openTimeLabel')"
                 :options="openTimeChoices"
-                :hint="t('search.openTimeHint')"
+                :hint="openTime === OPEN_TIME.ALL ? undefined : t('search.openTimeHint')"
                 test-id="search-filter-open"
                 @update:model-value="emit('change')"
             />
@@ -92,7 +92,7 @@ import {
     professionalTypeOptions
 } from '~/utils/searchMoreFilterLabels'
 import { isDoctorGender, isInsuranceFilter, isProfessionalType } from '~/utils/searchMoreFilters'
-import { DEFAULT_OPEN_TIME, isOpenTime, type OpenTime } from '~/utils/searchOpenTime'
+import { DEFAULT_OPEN_TIME, isOpenTime, OPEN_TIME, type OpenTime } from '~/utils/searchOpenTime'
 import {
     paymentFilterClickedProps,
     segmentFilterClickedProps,

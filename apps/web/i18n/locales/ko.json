@@ -1123,9 +1123,15 @@
     "openWeekends": "주말",
     "openHolidays": "공휴일",
     "openAll": "모든 클리닉",
-    "openTimeHint": "진료 중인 클리닉이 먼저 표시됩니다. 나머지도 흐리게 목록에 남습니다.",
+    "openTimeHint": "진료 중인 클리닉이 먼저, 그다음 진료 시간이 등록되지 않은 클리닉이 표시됩니다. 진료하지 않는 클리닉도 휴진으로 표시되어 목록 끝에 남습니다.",
     "openWeekendsChip": "주말 진료",
-    "openHolidaysChip": "공휴일 진료"
+    "openHolidaysChip": "공휴일 진료",
+    "cardOpenNow": "진료 중",
+    "cardClosedNow": "지금은 진료 시간이 아님",
+    "cardOpenWeekends": "주말 진료",
+    "cardClosedWeekends": "주말 휴진",
+    "cardOpenHolidays": "공휴일 진료",
+    "cardClosedHolidays": "공휴일 휴진"
   },
   "breadcrumbs": {
     "navLabel": "탐색 경로",

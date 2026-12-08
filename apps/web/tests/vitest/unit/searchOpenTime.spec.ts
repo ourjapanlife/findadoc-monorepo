@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { OpeningDay, type OpeningHours } from '@findadoc/graphql'
 import { buildSearchQuery, parseSearchQuery } from '~/utils/searchDirectory'
 import {
+    openStatusLabelKey,
     availableOpenTimesFor,
     japanMoment,
     OPEN_STATUS,
@@ -92,5 +93,19 @@ describe('availableOpenTimesFor', () => {
             .toEqual([OPEN_TIME.OPEN_NOW, OPEN_TIME.ALL])
         expect([...availableOpenTimesFor([{ openingHours: saturdayClinic }, { openingHours: holidayClinic }])])
             .toEqual([OPEN_TIME.OPEN_NOW, OPEN_TIME.ALL, OPEN_TIME.WEEKENDS, OPEN_TIME.HOLIDAYS])
+    })
+})
+
+describe('openStatusLabelKey', () => {
+    it('names the status for the picked time', () => {
+        expect(openStatusLabelKey(OPEN_TIME.OPEN_NOW, 'closed')).toBe('search.cardClosedNow')
+        expect(openStatusLabelKey(OPEN_TIME.WEEKENDS, 'open')).toBe('search.cardOpenWeekends')
+        expect(openStatusLabelKey(OPEN_TIME.HOLIDAYS, 'closed')).toBe('search.cardClosedHolidays')
+    })
+
+    it('says nothing for unknown hours or all clinics', () => {
+        expect(openStatusLabelKey(OPEN_TIME.OPEN_NOW, 'unknown')).toBeUndefined()
+        expect(openStatusLabelKey(OPEN_TIME.OPEN_NOW, undefined)).toBeUndefined()
+        expect(openStatusLabelKey(OPEN_TIME.ALL, 'closed')).toBeUndefined()
     })
 })

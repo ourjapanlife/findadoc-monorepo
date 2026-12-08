@@ -1123,9 +1123,15 @@
     "openWeekends": "Fine settimana",
     "openHolidays": "Festivi",
     "openAll": "Tutte le cliniche",
-    "openTimeHint": "Le cliniche aperte compaiono per prime. Le altre restano nell'elenco, in grigio.",
+    "openTimeHint": "Le cliniche aperte compaiono per prime, poi quelle senza orari indicati. Le cliniche chiuse restano in fondo all'elenco, segnate come chiuse.",
     "openWeekendsChip": "Aperto nel fine settimana",
-    "openHolidaysChip": "Aperto nei festivi"
+    "openHolidaysChip": "Aperto nei festivi",
+    "cardOpenNow": "Aperto ora",
+    "cardClosedNow": "Chiuso ora",
+    "cardOpenWeekends": "Aperto nel fine settimana",
+    "cardClosedWeekends": "Chiuso nel fine settimana",
+    "cardOpenHolidays": "Aperto nei festivi",
+    "cardClosedHolidays": "Chiuso nei festivi"
   },
   "clinicPage": {
     "backToSearch": "Torna alla ricerca",

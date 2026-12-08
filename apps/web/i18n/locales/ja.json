@@ -1135,9 +1135,15 @@
     "openWeekends": "土日",
     "openHolidays": "祝日",
     "openAll": "すべてのクリニック",
-    "openTimeHint": "診療中のクリニックが先頭に表示されます。それ以外も薄く表示され、一覧から消えません。",
+    "openTimeHint": "診療中のクリニックが先頭、次に診療時間が未登録のクリニックが表示されます。診療時間外のクリニックも「休診」と表示して最後に残ります。",
     "openWeekendsChip": "土日診療",
-    "openHolidaysChip": "祝日診療"
+    "openHolidaysChip": "祝日診療",
+    "cardOpenNow": "診療中",
+    "cardClosedNow": "現在は診療時間外",
+    "cardOpenWeekends": "土日に診療",
+    "cardClosedWeekends": "土日は休診",
+    "cardOpenHolidays": "祝日に診療",
+    "cardClosedHolidays": "祝日は休診"
   },
   "clinicPage": {
     "backToSearch": "検索に戻る",
