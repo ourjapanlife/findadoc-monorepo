@@ -1,6 +1,6 @@
-import { appToastManager, TOAST_DURATION_MS } from '~/composables/useAppToast'
+import { appToastManager, TOAST_DURATION_MS } from '@findadoc/web-base/composables/useAppToast'
 import { useTranslation } from '~/composables/useTranslation'
-import { translatedFormError } from '~/utils/formErrorMessage'
+import { translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
 
 /** A list load failed. The sentence is translated, and a missing key stays off the screen. */
 export function toastModerationLoadError(messageKey: string) {

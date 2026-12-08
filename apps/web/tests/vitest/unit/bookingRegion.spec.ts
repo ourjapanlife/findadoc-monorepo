@@ -1,6 +1,6 @@
 import { expect } from 'chai'
 import { bookingAvailability, bookingConfirmationsComplete, bookingRefusal } from '@/utils/booking/formQuery'
-import { ErrorCode } from '@/typedefs/serverResponse'
+import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 
 // Booking is offered only to people in Japan (#173).
 describe('booking region and confirmations', () => {

@@ -1,5 +1,5 @@
 import { defineI18nConfig } from '#imports'
-import { PLURAL_RULES } from '~/utils/pluralRules'
+import { PLURAL_RULES } from '@findadoc/web-base/utils/pluralRules'
 
 /**
  * Message-level fallback.

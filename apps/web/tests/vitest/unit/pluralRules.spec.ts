@@ -2,7 +2,7 @@
 import { expect } from 'chai'
 import { createI18n } from 'vue-i18n'
 import ruRU from '~/i18n/locales/ru.json'
-import { PLURAL_RULES, russianPluralIndex } from '@/utils/pluralRules'
+import { PLURAL_RULES, russianPluralIndex } from '@findadoc/web-base/utils/pluralRules'
 
 describe('russianPluralIndex', () => {
     it('picks zero, one, few, or many for a four-choice message', () => {

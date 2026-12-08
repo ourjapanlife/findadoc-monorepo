@@ -16,7 +16,8 @@ export interface WebStackProps extends StackProps {
     previewRoleName: string
 }
 
-// Every site locale but the default, as in apps/web/i18n/index.ts. `test/siteRules.test.ts` checks the two match.
+// Every site locale but the default, as in packages/web-base/i18n/localeList.ts.
+// `test/siteRules.test.ts` checks the two match.
 export const PREFIXED_LOCALES = [
     'ja-JP', 'zh-CN', 'vi-VN', 'ko-KR', 'tl-PH', 'ne-NP', 'id-ID', 'pt-BR', 'fr-FR', 'ru-RU', 'de-DE', 'it-IT'
 ]

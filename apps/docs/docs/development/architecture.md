@@ -19,7 +19,7 @@ Find a Doc is three apps in one monorepo, sharing the types generated from one G
 
 ### Website (`apps/web`)
 
-- **Framework**: Nuxt 4, prerendered with `nuxi generate` and hosted on AWS Amplify
+- **Framework**: Nuxt 4, prerendered with `nuxi generate` and hosted on AWS Amplify. It extends the shared layer `packages/web-base`
 - **UI**: Vue 3 Composition API with Tailwind CSS
 - **State**: Pinia stores for UI state only (filters, modals, unsaved edits)
 - **Server data**: TanStack Query (`@tanstack/vue-query`). See [Fetching data in the web app](#fetching-data-in-the-web-app)
@@ -54,6 +54,7 @@ Find a Doc is three apps in one monorepo, sharing the types generated from one G
 | `packages/graphql` | `@findadoc/graphql`, TypeScript types generated from the schema. Regenerate with `pnpm generate` |
 | `packages/utils` | `@findadoc/utils`, checks, helpers, and the specialty and language vocabulary shared by the site and the API |
 | `packages/tsconfig` | Shared TypeScript config |
+| `packages/web-base` | `@findadoc/web-base`, the Nuxt layer every web app extends: the theme and fonts, i18n with the shared messages, the GraphQL client and selections, vue-query, Sentry, toasts, and the confirmation dialog. Sign-in, analytics, and consent are not in it. An app that signs people in registers a token provider (`setAuthTokenProvider` in `utils/authToken.ts`) |
 
 ## Website Directory Structure
 
@@ -78,14 +79,14 @@ Find a Doc is three apps in one monorepo, sharing the types generated from one G
 
 The web app is moving its reads to TanStack Query (#242). The search page uses it now. Other pages still load data in their Pinia stores until they move over.
 
-- A read is a `useQuery` in a composable, such as `apps/web/composables/useSearchDirectory.ts`. Its `queryFn` calls `requestQueryData` in `apps/web/utils/queryClient.ts`, which sends the request through `graphQLClientRequestWithRetry` and passes vue-query's abort signal. A page that is gone cancels its requests.
+- A read is a `useQuery` in a composable, such as `apps/web/composables/useSearchDirectory.ts`. Its `queryFn` calls `requestQueryData` in `packages/web-base/utils/queryClient.ts`, which sends the request through `graphQLClientRequestWithRetry` and passes vue-query's abort signal. A page that is gone cancels its requests.
 - Build keys with `apps/web/utils/queryKeys.ts`. Do not write a key array in a component. A write invalidates the keys it changes.
 - The defaults are in `createAppQueryClient`. A query is retried once, and only after a timeout, a dropped connection, or a 502/503/504. A mutation is never retried.
 - Directory reads stay fresh for 5 minutes (`DIRECTORY_STALE_TIME_MS`). Every other read is stale at once, so moderation and booking always ask the server again.
 - Sign-out clears the whole cache. Server data stays in memory. It is never written to `localStorage` or `sessionStorage`.
 - Reads run in the browser only. A prerendered page ships its loading state, then loads.
 - `nuxi generate` writes the directory it already fetched to `/_directory/search.json`, only when it got every page. /search puts that file in the query cache with the build's time, unless the API answered first, and the API answer replaces it. Results show without waiting for the API, and they still show when the API is down. Change the file's shape and you bump `SEARCH_DIRECTORY_SNAPSHOT_VERSION` in `apps/web/utils/searchDirectorySnapshot.ts`.
-- A read on the API's public list (`PUBLIC_CACHEABLE_QUERY_FIELDS`) goes through `publicReadRequest()` in `apps/web/utils/graphql.ts`, or `publicRead: true` for `requestQueryData`. In the browser that is a GET with no token and no custom header, which CloudFront and the browser may cache for 60 seconds. A prerender keeps POST, so generated HTML is built from fresh data. Any other operation sent this way is refused by the API.
+- A read on the API's public list (`PUBLIC_CACHEABLE_QUERY_FIELDS`) goes through `publicReadRequest()` in `packages/web-base/utils/graphql.ts`, or `publicRead: true` for `requestQueryData`. In the browser that is a GET with no token and no custom header, which CloudFront and the browser may cache for 60 seconds. A prerender keeps POST, so generated HTML is built from fresh data. Any other operation sent this way is refused by the API.
 
 ## Further Reading
 

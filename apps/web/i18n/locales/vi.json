@@ -78,13 +78,6 @@
     "sourceCertificate": "Giấy xác nhận tư cách (Cơ quan Kỹ thuật số)",
     "sourceFacilitySearch": "Tra cứu cơ sở y tế (Bộ Y tế, Lao động và Phúc lợi Nhật Bản)"
   },
-  "common": {
-    "menu": "Menu",
-    "siteName": "Find a Doc, Japan",
-    "loading": "Đang tải",
-    "close": "Đóng",
-    "cancel": "Hủy"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "Kết nối bạn với các dịch vụ chăm sóc sức khỏe bạn cần, bằng ngôn ngữ của bạn",
@@ -1014,26 +1007,6 @@
     "notSpecified": "Chưa ghi",
     "notFound": "Ngôn ngữ không xác định"
   },
-  "themeManager": {
-    "label": "Giao diện",
-    "light": "Sáng",
-    "dark": "Tối",
-    "auto": "Tự động"
-  },
-  "unsavedChanges": {
-    "create": {
-      "title": "Rời đi mà không tạo?",
-      "message": "Chưa được tạo. Nếu bạn rời đi bây giờ, tất cả thông tin đã nhập sẽ bị mất.",
-      "cancel": "Ở lại",
-      "confirm": "Rời đi"
-    },
-    "update": {
-      "title": "Hủy các thay đổi?",
-      "message": "Các thay đổi của bạn chưa được lưu. Nếu bạn rời đi bây giờ, chúng sẽ bị mất.",
-      "cancel": "Tiếp tục chỉnh sửa",
-      "confirm": "Hủy thay đổi"
-    }
-  },
   "home": {
     "heroHeading": "Tìm bác sĩ nói ngôn ngữ của bạn",
     "heroImageAlt": "Bốn nhân viên y tế với xuất thân khác nhau đứng cạnh nhau",
@@ -1309,15 +1282,6 @@
     "switchToEdit": "Chuyển sang Sửa để thay đổi",
     "requiredLegend": "Tất cả các trường đều bắt buộc, trừ khi được đánh dấu là không bắt buộc.",
     "errorSummaryHeading": "Hãy sửa các trường này trước khi lưu:"
-  },
-  "toast": {
-    "successTitle": "Xong",
-    "warningTitle": "Hãy kiểm tra",
-    "dangerTitle": "Đã xảy ra lỗi",
-    "infoTitle": "Lưu ý",
-    "dismiss": "Đóng",
-    "announceLabel": "Thông báo",
-    "viewportLabel": "Thông báo ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "Đặt lịch · {clinic}",

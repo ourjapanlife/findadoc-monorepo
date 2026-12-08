@@ -125,8 +125,8 @@ import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ClinicMemberRole, type BookingSettings, type ClinicMember } from '@findadoc/graphql'
 import ClinicInterpretationSwitch from '~/components/booking/ClinicInterpretationSwitch.vue'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
-import { useAppToast } from '~/composables/useAppToast'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { fetchClinicAdmin, inviteClinicMember, removeClinicMember } from '~/utils/booking/staffQuery'
 
 /**

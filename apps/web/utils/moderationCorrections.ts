@@ -1,7 +1,7 @@
 import { gql } from 'graphql-request'
 import { OrderDirection, SubmissionKind, type Facility, type OpenCorrectionCount, type Submission } from '@findadoc/graphql'
-import { gqlClient, graphQLClientRequestWithRetry } from '~/utils/graphql'
-import { facilitySelection, submissionSelection } from '~/utils/graphqlSelection'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
+import { facilitySelection, submissionSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import { fetchSubmissionsWithCount } from '~/utils/graphqlHelpers'
 
 /**

@@ -99,9 +99,9 @@ describe('siteRules', () => {
     })
 
     it('lists every site locale but the default', () => {
-        const i18n = readFileSync(new URL('../../apps/web/i18n/index.ts', import.meta.url), 'utf8')
+        const i18n = readFileSync(new URL('../../packages/web-base/i18n/localeList.ts', import.meta.url), 'utf8')
         const siteLocales = [...i18n.matchAll(/^\s+\w+: '([a-z]{2}-[A-Z]{2})',?$/gm)].map(match => match[1])
-        assert.ok(siteLocales.length > 1, 'no locales read from apps/web/i18n/index.ts')
+        assert.ok(siteLocales.length > 1, 'no locales read from packages/web-base/i18n/localeList.ts')
         assert.deepEqual([...PREFIXED_LOCALES].sort(), siteLocales.filter(code => code !== 'en-US').sort())
     })
 
