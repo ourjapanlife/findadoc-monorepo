@@ -1,4 +1,4 @@
-import type { ErrorCode, ServerError } from '~/typedefs/serverResponse'
+import type { ErrorCode, ServerError } from '@findadoc/web-base/typedefs/serverResponse'
 
 /** Shown when a code has no sentence, or the sentence for that code is missing. */
 export const GENERIC_FORM_ERROR_KEY = 'serverErrorMessages.genericErrorMessage'

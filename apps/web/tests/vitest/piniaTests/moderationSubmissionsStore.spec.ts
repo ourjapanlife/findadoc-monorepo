@@ -11,12 +11,12 @@ import {
 
 const graphQLClientRequestWithRetry = vi.fn()
 
-vi.mock('~/utils/graphql', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     gqlClient: { request: vi.fn() },
     graphQLClientRequestWithRetry: (...args: unknown[]) => graphQLClientRequestWithRetry(...args)
 }))
 
-vi.mock('~/utils/graphql.js', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     gqlClient: { request: vi.fn() },
     graphQLClientRequestWithRetry: (...args: unknown[]) => graphQLClientRequestWithRetry(...args)
 }))

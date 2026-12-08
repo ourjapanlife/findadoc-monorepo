@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from 'vitest'
 import { handleServerErrorMessaging } from '~/composables/handleServerErrorMessaging'
-import { ErrorCode, type ServerError } from '~/typedefs/serverResponse'
+import { ErrorCode, type ServerError } from '@findadoc/web-base/typedefs/serverResponse'
 import {
     formErrorKey,
     GENERIC_FORM_ERROR_KEY,
     sentenceKeyForServerCode,
     serverErrorsFromGraphQL,
     translatedFormError
-} from '~/utils/formErrorMessage'
+} from '@findadoc/web-base/utils/formErrorMessage'
 
 function catalog(messages: Record<string, string>) {
     return (key: string) => messages[key] ?? key

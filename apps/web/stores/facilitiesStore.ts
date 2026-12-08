@@ -3,7 +3,7 @@ import { computed, ref, type Ref, reactive } from 'vue'
 import { gql } from 'graphql-request'
 import { fetchFacilitiesWithCount, fetchFacilityById } from '../utils/graphqlHelpers'
 import { DIRECTORY_PICKER_LIMIT } from '../utils/moderationSearchUtils'
-import { facilitySelection } from '../utils/graphqlSelection'
+import { facilitySelection } from '@findadoc/web-base/utils/graphqlSelection'
 import type {
     Facility,
     Mutation,
@@ -22,8 +22,8 @@ import type {
     Locale
 } from '@findadoc/graphql'
 import { addedProfessionalIds } from '~/utils/facilityProfessionalLinks'
-import { gqlClient, graphQLClientRequestWithRetry } from '~/utils/graphql'
-import type { ServerResponse } from '~/typedefs/serverResponse'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
+import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 import { arraysAreEqual } from '~/utils/arrayUtils'
 import { FacilityFieldError, validateCreateFacility, validateUpdateFacility } from '~/utils/facilitiesUtils'
 import { hasServerErrors } from '~/utils/moderationUtils'

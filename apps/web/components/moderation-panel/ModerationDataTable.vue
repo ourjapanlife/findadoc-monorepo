@@ -270,9 +270,9 @@
 </template>
 
 <script setup lang="ts">
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { computed, ref, watch, watchEffect } from 'vue'
-import ChikoLoader from '~/components/common/ChikoLoader.vue'
+import ChikoLoader from '@findadoc/web-base/components/common/ChikoLoader.vue'
 import SVGLookingGlass from '~/assets/icons/looking-glass.svg'
 import type { ListOrder, ModerationTableColumn, ModerationTableRow, PageSelection } from '~/utils/moderationTable'
 import { MODERATION_PAGE_SIZES, readColumnOrder, reorderColumns, writeColumnOrder } from '~/utils/moderationTable'

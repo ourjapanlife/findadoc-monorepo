@@ -1,4 +1,4 @@
-import enUS from '../../i18n/locales/en.json' with { type: 'json' }
+import sharedEnUS from '@findadoc/web-base/i18n/locales/en.json' with { type: 'json' }
 import { expect } from '@playwright/test'
 import { test } from './fixtures'
 import { showOnlySubmissionQueue } from './moderationFilters'
@@ -31,7 +31,7 @@ test.describe('Moderation bulk reject', () => {
         const dialog = page.getByTestId('confirmation-modal')
         await expect(dialog).toBeVisible()
         await expect(dialog).toContainText('Reject 1 selected submission?')
-        await dialog.getByRole('button', { name: enUS.common.cancel }).click()
+        await dialog.getByRole('button', { name: sharedEnUS.common.cancel }).click()
 
         await expect(dialog).toBeHidden()
         await expect(firstRow).toBeChecked()

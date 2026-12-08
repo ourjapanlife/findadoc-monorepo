@@ -1,6 +1,6 @@
 import { computed, ref, watch } from 'vue'
 import { gql } from 'graphql-request'
-import { gqlClient, graphQLClientRequestWithRetry } from '~/utils/graphql'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 import {
     facilitiesForIds,
     linkedFacilityIds,

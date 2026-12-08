@@ -10,7 +10,7 @@ import ModCityPicker from '~/components/moderation-panel/ModCityPicker.vue'
 import ModPrefectureSelect from '~/components/moderation-panel/ModPrefectureSelect.vue'
 import { provideModerationFormEditing } from '~/composables/useModerationFormMode'
 import { guardWithFieldErrors } from '~/composables/useModerationGuardFeedback'
-import type { AppToast } from '~/composables/useAppToast'
+import type { AppToast } from '@findadoc/web-base/composables/useAppToast'
 import {
     MODERATION_FORM_SUMMARY_ID,
     provideModerationFormValidation,

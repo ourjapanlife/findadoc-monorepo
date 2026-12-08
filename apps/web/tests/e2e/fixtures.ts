@@ -1,6 +1,6 @@
 import { test as base, expect, type BrowserContext, type Page, type Request } from '@playwright/test'
 
-import { PRODUCTION_GRAPHQL_URL } from '../../utils/graphqlEndpoint'
+import { PRODUCTION_GRAPHQL_URL } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { graphqlOperation } from './graphqlRequest'
 
 /**

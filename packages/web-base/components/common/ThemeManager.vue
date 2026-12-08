@@ -30,7 +30,7 @@
 <script setup lang="ts">
 import { computed, h, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { initColorScheme, useColorScheme, type ColorScheme } from '~/composables/useColorScheme'
+import { initColorScheme, useColorScheme, type ColorScheme } from '@findadoc/web-base/composables/useColorScheme'
 
 const { t } = useI18n()
 const { scheme, setScheme } = useColorScheme()

@@ -1,0 +1,38 @@
+{
+  "common": {
+    "loading": "불러오는 중",
+    "menu": "메뉴",
+    "siteName": "Find a Doc, Japan",
+    "close": "닫기",
+    "cancel": "취소"
+  },
+  "themeManager": {
+    "label": "화면 모드",
+    "light": "라이트",
+    "dark": "다크",
+    "auto": "자동"
+  },
+  "unsavedChanges": {
+    "create": {
+      "title": "만들지 않고 나가시겠습니까?",
+      "message": "아직 만들어지지 않았습니다. 지금 나가면 입력한 정보가 모두 사라집니다.",
+      "cancel": "머무르기",
+      "confirm": "나가기"
+    },
+    "update": {
+      "title": "변경 사항을 버리시겠습니까?",
+      "message": "변경 사항이 저장되지 않았습니다. 지금 나가면 사라집니다.",
+      "cancel": "계속 편집",
+      "confirm": "변경 사항 버리기"
+    }
+  },
+  "toast": {
+    "successTitle": "완료",
+    "warningTitle": "확인해 주세요",
+    "dangerTitle": "문제가 발생했습니다",
+    "infoTitle": "안내",
+    "dismiss": "닫기",
+    "announceLabel": "알림",
+    "viewportLabel": "알림 ({hotkey})"
+  }
+}
