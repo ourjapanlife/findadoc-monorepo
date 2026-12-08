@@ -82,7 +82,7 @@
     "heroHeading": "Temukan dokter yang berbicara dalam bahasa Anda",
     "heroImageAlt": "Empat tenaga kesehatan dari latar belakang yang berbeda berdiri bersama",
     "heroLead": "Cari klinik dan tenaga kesehatan di seluruh Jepang, disaring berdasarkan bahasa yang benar-benar dikuasai oleh stafnya.",
-    "searchSpecialtyLabel": "Apa yang Anda butuhkan?",
+    "searchSpecialtyLabel": "Perawatan apa yang Anda cari?",
     "searchLanguageLabel": "Dalam bahasa apa?",
     "searchAreaLabel": "Di mana?",
     "searchAnyArea": "Di mana saja di Jepang",
@@ -115,7 +115,7 @@
     "contributeHeading": "Tahu klinik yang belum ada di daftar kami?",
     "contributeBody": "Siapa pun dapat mengusulkan klinik atau dokter. Moderator kami memeriksa setiap pengajuan sebelum ditayangkan.",
     "contributeCta": "Tambahkan dokter",
-    "searchSubspecialtyLabel": "Subspesialis",
+    "searchSubspecialtyLabel": "Perawatan khusus",
     "popularHeading": "Pencarian populer",
     "moreOptions": "Opsi lainnya"
   },
@@ -422,10 +422,11 @@
     "facilityRetry": "Coba lagi"
   },
   "searchBar": {
-    "allSpecialties": "Semua Spesialisasi",
+    "allSpecialties": "Semua perawatan",
     "resultsFound": "Tidak ada hasil | 1 hasil ditemukan | {n} hasil ditemukan",
-    "allSubspecialties": "Semua subspesialis",
-    "careServicesGroup": "Layanan"
+    "allSubspecialties": "Semua di bidang ini",
+    "careServicesGroup": "Layanan klinik",
+    "specialtiesGroup": "Spesialisasi dokter"
   },
   "searchResultsList": {
     "loadMore": "Muat Lebih Banyak",

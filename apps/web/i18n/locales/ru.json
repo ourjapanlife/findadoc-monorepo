@@ -330,10 +330,11 @@
     "facilityRetry": "Повторить"
   },
   "searchBar": {
-    "allSpecialties": "Все специальности",
+    "allSpecialties": "Любая помощь",
     "resultsFound": "Ничего не найдено | Найден {n} результат | Найдено {n} результата | Найдено {n} результатов",
-    "allSubspecialties": "Все направления",
-    "careServicesGroup": "Услуги"
+    "allSubspecialties": "Всё в этой области",
+    "careServicesGroup": "Услуги клиники",
+    "specialtiesGroup": "Специальности врачей"
   },
   "searchResultsList": {
     "loadMore": "Загрузить еще",
@@ -1016,7 +1017,7 @@
     "heroHeading": "Найдите врача, говорящего на вашем языке",
     "heroImageAlt": "Четверо медицинских работников разного происхождения",
     "heroLead": "Ищите клиники и медицинских специалистов по всей Японии с фильтром по языкам, на которых действительно говорит персонал.",
-    "searchSpecialtyLabel": "Что вам нужно?",
+    "searchSpecialtyLabel": "Какая помощь вам нужна?",
     "searchLanguageLabel": "На каком языке?",
     "searchAreaLabel": "Где?",
     "searchAnyArea": "По всей Японии",
@@ -1049,7 +1050,7 @@
     "contributeHeading": "Знаете клинику, которой у нас нет?",
     "contributeBody": "Любой может предложить клинику или врача. Наши модераторы проверяют каждую заявку перед публикацией.",
     "contributeCta": "Добавить врача",
-    "searchSubspecialtyLabel": "Направление",
+    "searchSubspecialtyLabel": "Конкретная помощь",
     "popularHeading": "Популярные запросы",
     "moreOptions": "Дополнительно"
   },

@@ -233,13 +233,19 @@
                                 <option value="">
                                     {{ t('searchBar.allSubspecialties') }}
                                 </option>
-                                <option
-                                    v-for="option in specialtyOptions"
-                                    :key="option.code"
-                                    :value="option.code"
+                                <!-- Care is a doctor's specialty or a clinic's service: either one matches. -->
+                                <optgroup
+                                    v-if="specialtyOptions.length"
+                                    :label="t('searchBar.specialtiesGroup')"
                                 >
-                                    {{ option.displayText }}
-                                </option>
+                                    <option
+                                        v-for="option in specialtyOptions"
+                                        :key="option.code"
+                                        :value="option.code"
+                                    >
+                                        {{ option.displayText }}
+                                    </option>
+                                </optgroup>
                                 <optgroup
                                     v-if="careServiceOptions.length"
                                     :label="t('searchBar.careServicesGroup')"

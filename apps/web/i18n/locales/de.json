@@ -324,10 +324,11 @@
     "facilityRetry": "Erneut versuchen"
   },
   "searchBar": {
-    "allSpecialties": "Alle Fachgebiete",
+    "allSpecialties": "Jede Versorgung",
     "resultsFound": "Keine Ergebnisse | 1 Ergebnis gefunden | {n} Ergebnisse gefunden",
-    "allSubspecialties": "Alle Fachgebiete",
-    "careServicesGroup": "Leistungen"
+    "allSubspecialties": "Alles in diesem Bereich",
+    "careServicesGroup": "Leistungen der Praxis",
+    "specialtiesGroup": "Fachgebiete der Ärzte"
   },
   "searchResultsList": {
     "loadMore": "Mehr laden",
@@ -1010,7 +1011,7 @@
     "heroHeading": "Finden Sie eine Ärztin oder einen Arzt, die Ihre Sprache sprechen",
     "heroImageAlt": "Vier medizinische Fachkräfte unterschiedlicher Herkunft nebeneinander",
     "heroLead": "Durchsuchen Sie Praxen und medizinisches Fachpersonal in ganz Japan, gefiltert nach den Sprachen, die das Personal tatsächlich spricht.",
-    "searchSpecialtyLabel": "Was brauchen Sie?",
+    "searchSpecialtyLabel": "Welche Versorgung suchen Sie?",
     "searchLanguageLabel": "In welcher Sprache?",
     "searchAreaLabel": "Wo?",
     "searchAnyArea": "Überall in Japan",
@@ -1042,7 +1043,7 @@
     "contributeHeading": "Kennen Sie eine Praxis, die uns fehlt?",
     "contributeBody": "Jede und jeder kann eine Praxis oder eine Ärztin bzw. einen Arzt vorschlagen. Unser Moderationsteam prüft jede Einreichung vor der Veröffentlichung.",
     "contributeCta": "Arzt hinzufügen",
-    "searchSubspecialtyLabel": "Fachgebiet",
+    "searchSubspecialtyLabel": "Genauer",
     "popularHeading": "Beliebte Suchen",
     "moreOptions": "Weitere Optionen",
     "allPrefecturesHeading": "Alle Präfekturen"

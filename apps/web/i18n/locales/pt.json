@@ -330,10 +330,11 @@
     "facilityRetry": "Tentar novamente"
   },
   "searchBar": {
-    "allSpecialties": "Todas as especialidades",
+    "allSpecialties": "Qualquer cuidado",
     "resultsFound": "Nenhum resultado | 1 resultado encontrado | {n} resultados encontrados",
-    "allSubspecialties": "Todas as subespecialidades",
-    "careServicesGroup": "Serviços"
+    "allSubspecialties": "Tudo nesta área",
+    "careServicesGroup": "Serviços da clínica",
+    "specialtiesGroup": "Especialidades dos médicos"
   },
   "searchResultsList": {
     "loadMore": "Carregar mais",
@@ -1016,7 +1017,7 @@
     "heroHeading": "Encontre um médico que fala a sua língua",
     "heroImageAlt": "Quatro profissionais de saúde de diferentes origens lado a lado",
     "heroLead": "Pesquise clínicas e profissionais de saúde em todo o Japão, filtrando pelas línguas que a equipe realmente fala.",
-    "searchSpecialtyLabel": "Do que precisa?",
+    "searchSpecialtyLabel": "Que tipo de cuidado você procura?",
     "searchLanguageLabel": "Em que língua?",
     "searchAreaLabel": "Onde?",
     "searchAnyArea": "Em todo o Japão",
@@ -1049,7 +1050,7 @@
     "contributeHeading": "Conhece uma clínica que nos falta?",
     "contributeBody": "Qualquer pessoa pode sugerir uma clínica ou um médico. Os nossos moderadores verificam cada submissão antes de ser publicada.",
     "contributeCta": "Adicionar um médico",
-    "searchSubspecialtyLabel": "Subespecialidade",
+    "searchSubspecialtyLabel": "Cuidado específico",
     "popularHeading": "Buscas frequentes",
     "moreOptions": "Mais opções"
   },

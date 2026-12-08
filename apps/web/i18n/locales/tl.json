@@ -330,10 +330,11 @@
     "facilityRetry": "Subukang muli"
   },
   "searchBar": {
-    "allSpecialties": "Lahat ng Espesyalidad",
+    "allSpecialties": "Anumang pangangalaga",
     "resultsFound": "Walang resulta | 1 resulta | {n} resulta",
-    "allSubspecialties": "Lahat ng subespesyalidad",
-    "careServicesGroup": "Mga serbisyo"
+    "allSubspecialties": "Lahat sa larangang ito",
+    "careServicesGroup": "Mga serbisyo ng klinika",
+    "specialtiesGroup": "Mga espesyalidad ng doktor"
   },
   "searchResultsList": {
     "loadMore": "โหลดเพิ่มเติม",
@@ -1016,7 +1017,7 @@
     "heroHeading": "Maghanap ng doktor na marunong ng wika mo",
     "heroImageAlt": "Apat na manggagawang pangkalusugan mula sa iba’t ibang pinagmulan",
     "heroLead": "Maghanap ng mga klinika at propesyonal sa kalusugan sa buong Japan, sinasala ayon sa mga wikang talagang sinasalita ng kanilang mga tauhan.",
-    "searchSpecialtyLabel": "Ano ang kailangan mo?",
+    "searchSpecialtyLabel": "Anong uri ng pangangalaga ang hinahanap mo?",
     "searchLanguageLabel": "Sa anong wika?",
     "searchAreaLabel": "Saan?",
     "searchAnyArea": "Kahit saan sa Japan",
@@ -1049,7 +1050,7 @@
     "contributeHeading": "May alam ka bang klinikang wala pa sa amin?",
     "contributeBody": "Sinuman ay maaaring magmungkahi ng klinika o doktor. Sinusuri ng aming mga moderator ang bawat isinumite bago ito mailathala.",
     "contributeCta": "Magdagdag ng doktor",
-    "searchSubspecialtyLabel": "Subespesyalidad",
+    "searchSubspecialtyLabel": "Tiyak na pangangalaga",
     "popularHeading": "Mga sikat na paghahanap",
     "moreOptions": "Iba pang opsyon"
   },

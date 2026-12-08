@@ -82,7 +82,7 @@
     "heroHeading": "Find a doctor who speaks your language",
     "heroImageAlt": "Four healthcare workers of different backgrounds standing together",
     "heroLead": "Search clinics and healthcare professionals across Japan, filtered by the languages their staff actually speak.",
-    "searchSpecialtyLabel": "What do you need?",
+    "searchSpecialtyLabel": "What care are you looking for?",
     "searchLanguageLabel": "In which language?",
     "searchAreaLabel": "Where?",
     "searchAnyArea": "Anywhere in Japan",
@@ -115,7 +115,7 @@
     "contributeHeading": "Know a clinic we are missing?",
     "contributeBody": "Anyone can suggest a clinic or a doctor. Our moderators check every submission before it goes live.",
     "contributeCta": "Add a doctor",
-    "searchSubspecialtyLabel": "Subspecialty",
+    "searchSubspecialtyLabel": "Specific care",
     "popularHeading": "Popular searches",
     "moreOptions": "More options"
   },
@@ -422,10 +422,11 @@
     "facilityRetry": "Try again"
   },
   "searchBar": {
-    "allSpecialties": "All Specialties",
+    "allSpecialties": "Any care",
     "resultsFound": "No results | 1 result found | {n} results found",
-    "allSubspecialties": "All subspecialties",
-    "careServicesGroup": "Services"
+    "allSubspecialties": "Any care in this area",
+    "careServicesGroup": "Clinic services",
+    "specialtiesGroup": "Doctor specialties"
   },
   "searchResultsList": {
     "loadMore": "Load More",

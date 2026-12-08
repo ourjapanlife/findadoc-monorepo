@@ -330,10 +330,11 @@
     "facilityRetry": "Thử lại"
   },
   "searchBar": {
-    "allSpecialties": "Tất cả chuyên khoa",
+    "allSpecialties": "Mọi loại chăm sóc",
     "resultsFound": "Không có kết quả | 1 kết quả | {n} kết quả",
-    "allSubspecialties": "Tất cả chuyên khoa sâu",
-    "careServicesGroup": "Dịch vụ"
+    "allSubspecialties": "Tất cả trong lĩnh vực này",
+    "careServicesGroup": "Dịch vụ của phòng khám",
+    "specialtiesGroup": "Chuyên khoa của bác sĩ"
   },
   "searchResultsList": {
     "loadMore": "Tải thêm",
@@ -1016,7 +1017,7 @@
     "heroHeading": "Tìm bác sĩ nói ngôn ngữ của bạn",
     "heroImageAlt": "Bốn nhân viên y tế với xuất thân khác nhau đứng cạnh nhau",
     "heroLead": "Tìm kiếm phòng khám và nhân viên y tế trên khắp Nhật Bản, lọc theo những ngôn ngữ mà nhân viên thực sự nói được.",
-    "searchSpecialtyLabel": "Bạn cần gì?",
+    "searchSpecialtyLabel": "Bạn đang tìm loại chăm sóc nào?",
     "searchLanguageLabel": "Bằng ngôn ngữ nào?",
     "searchAreaLabel": "Ở đâu?",
     "searchAnyArea": "Toàn Nhật Bản",
@@ -1049,7 +1050,7 @@
     "contributeHeading": "Bạn biết phòng khám nào chúng tôi còn thiếu?",
     "contributeBody": "Bất kỳ ai cũng có thể đề xuất một phòng khám hoặc bác sĩ. Người kiểm duyệt của chúng tôi xem xét mọi đề xuất trước khi đăng.",
     "contributeCta": "Thêm bác sĩ",
-    "searchSubspecialtyLabel": "Chuyên khoa sâu",
+    "searchSubspecialtyLabel": "Chăm sóc cụ thể",
     "popularHeading": "Tìm kiếm phổ biến",
     "moreOptions": "Tùy chọn khác"
   },

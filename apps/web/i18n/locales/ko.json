@@ -82,7 +82,7 @@
     "heroHeading": "당신이 쓰는 말로 진료하는 의사를 찾으세요",
     "heroImageAlt": "다양한 배경의 의료인 네 명이 함께 서 있는 모습",
     "heroLead": "일본 전역의 병원과 의료인을, 직원이 실제로 구사하는 언어로 검색하세요.",
-    "searchSpecialtyLabel": "어떤 진료가 필요하신가요?",
+    "searchSpecialtyLabel": "어떤 진료를 찾고 계신가요?",
     "searchLanguageLabel": "어떤 언어로 진료받으시겠어요?",
     "searchAreaLabel": "어느 지역인가요?",
     "searchAnyArea": "일본 전역",
@@ -115,7 +115,7 @@
     "contributeHeading": "아직 없는 병원을 알고 계신가요?",
     "contributeBody": "누구나 병원이나 의사를 제안할 수 있습니다. 공개 전에 모더레이터가 모든 제보를 확인합니다.",
     "contributeCta": "의사 추가",
-    "searchSubspecialtyLabel": "세부 진료과",
+    "searchSubspecialtyLabel": "세부 진료",
     "popularHeading": "인기 검색",
     "moreOptions": "추가 옵션"
   },
@@ -422,10 +422,11 @@
     "facilityRetry": "다시 시도"
   },
   "searchBar": {
-    "allSpecialties": "모든 진료 과목",
+    "allSpecialties": "모든 진료",
     "resultsFound": "결과 없음 | 결과 1건 | 결과 {n}건",
-    "allSubspecialties": "모든 세부 진료과",
-    "careServicesGroup": "서비스"
+    "allSubspecialties": "이 분야 전체",
+    "careServicesGroup": "클리닉 서비스",
+    "specialtiesGroup": "의사 전문 분야"
   },
   "searchResultsList": {
     "loadMore": "더 보기",

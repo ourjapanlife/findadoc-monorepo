@@ -324,10 +324,11 @@
     "facilityRetry": "重试"
   },
   "searchBar": {
-    "allSpecialties": "所有专科",
+    "allSpecialties": "所有医疗",
     "resultsFound": "无结果 | 1 条结果 | {n} 条结果",
-    "allSubspecialties": "全部细分专科",
-    "careServicesGroup": "服务"
+    "allSubspecialties": "此类别全部",
+    "careServicesGroup": "诊所服务",
+    "specialtiesGroup": "医生专科"
   },
   "searchResultsList": {
     "loadMore": "加载更多",
@@ -1010,7 +1011,7 @@
     "heroHeading": "寻找会说您语言的医生",
     "heroImageAlt": "四位来自不同背景的医护人员",
     "heroLead": "搜索日本各地的诊所和医疗专业人员，按其工作人员实际使用的语言筛选。",
-    "searchSpecialtyLabel": "您需要什么？",
+    "searchSpecialtyLabel": "您在找哪类医疗？",
     "searchLanguageLabel": "使用哪种语言？",
     "searchAreaLabel": "在哪里？",
     "searchAnyArea": "日本全国",
@@ -1042,7 +1043,7 @@
     "contributeHeading": "有我们遗漏的诊所吗？",
     "contributeBody": "任何人都可以提交诊所或医生信息。我们的审核人员会在发布前逐一核实。",
     "contributeCta": "添加医生",
-    "searchSubspecialtyLabel": "细分专科",
+    "searchSubspecialtyLabel": "具体医疗",
     "popularHeading": "热门搜索",
     "moreOptions": "更多选项",
     "allPrefecturesHeading": "都道府县一览"

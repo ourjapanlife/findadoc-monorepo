@@ -330,10 +330,11 @@
     "facilityRetry": "再試行"
   },
   "searchBar": {
-    "allSpecialties": "すべての専門分野",
+    "allSpecialties": "すべての医療",
     "resultsFound": "結果なし | 1件の結果 | {n}件の結果",
-    "allSubspecialties": "すべての詳細",
-    "careServicesGroup": "対応している診療"
+    "allSubspecialties": "この分野のすべて",
+    "careServicesGroup": "クリニックのサービス",
+    "specialtiesGroup": "医師の専門"
   },
   "searchResultsList": {
     "loadMore": "さらに読み込む",
@@ -1028,7 +1029,7 @@
     "heroHeading": "あなたの言語で診てくれる医師を探す",
     "heroImageAlt": "さまざまな背景を持つ4人の医療従事者",
     "heroLead": "日本全国のクリニックと医療従事者を、スタッフが実際に話せる言語で絞り込んで検索できます。",
-    "searchSpecialtyLabel": "どのような診療をお探しですか？",
+    "searchSpecialtyLabel": "どんな医療をお探しですか？",
     "searchLanguageLabel": "希望する言語は？",
     "searchAreaLabel": "エリアは？",
     "searchAnyArea": "日本全国",
@@ -1061,7 +1062,7 @@
     "contributeHeading": "掲載されていないクリニックをご存じですか？",
     "contributeBody": "どなたでもクリニックや医師の情報をお寄せいただけます。公開前にモデレーターがすべて確認します。",
     "contributeCta": "医師情報を追加する",
-    "searchSubspecialtyLabel": "診療科の詳細",
+    "searchSubspecialtyLabel": "具体的な医療",
     "popularHeading": "よく使われる検索",
     "moreOptions": "その他の条件"
   },
