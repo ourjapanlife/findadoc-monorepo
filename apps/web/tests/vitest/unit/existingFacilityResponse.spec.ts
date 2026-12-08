@@ -1,7 +1,7 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
 import { FacilityMatchCheckLimitedError, facilityMatchFromResponse } from '@/utils/existingFacility'
-import { ErrorCode } from '@/typedefs/serverResponse'
+import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 
 describe('facilityMatchFromResponse', () => {
     it('refuses to read a rate-limited check as no match', () => {

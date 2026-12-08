@@ -1,6 +1,6 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
-import { isValidSentryDsn } from '@/utils/sentryDsn'
+import { isValidSentryDsn } from '@findadoc/web-base/utils/sentryDsn'
 
 describe('isValidSentryDsn', () => {
     it('accepts a DSN with a key, a host, and a numeric project id', () => {

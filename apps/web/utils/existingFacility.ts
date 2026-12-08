@@ -2,7 +2,7 @@ import { gql } from 'graphql-request'
 import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 import { facilitySelection } from '@findadoc/web-base/utils/graphqlSelection'
 import type { Facility } from '@findadoc/graphql'
-import { ErrorCode, type ServerResponse } from '~/typedefs/serverResponse'
+import { ErrorCode, type ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 
 export type ExistingFacilityMatch = {
     id: string

@@ -1,6 +1,6 @@
 import * as Sentry from '@sentry/vue'
 import { defineNuxtPlugin, useRuntimeConfig, useRouter } from '#app'
-import { isValidSentryDsn } from '~/utils/sentryDsn'
+import { isValidSentryDsn } from '@findadoc/web-base/utils/sentryDsn'
 
 function withoutUrlFragment(url: string): string {
     const hashAt = url.indexOf('#')
