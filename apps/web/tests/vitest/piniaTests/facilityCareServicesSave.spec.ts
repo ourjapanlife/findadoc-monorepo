@@ -19,7 +19,10 @@ const { useFacilitiesStore } = await import('~/stores/facilitiesStore')
 const { default: ModCareServicesField } = await import('~/components/moderation-panel/ModCareServicesField.vue')
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
-const en = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8')) as Record<string, unknown>
+const en = JSON.parse(readFileSync(join(rootDir, 'i18n/locales/en.json'), 'utf8')) as {
+    modFacilitySection: Record<string, string>
+    careServices: Record<string, string>
+}
 const i18n = createI18n({
     legacy: false,
     locale: 'en-US',
