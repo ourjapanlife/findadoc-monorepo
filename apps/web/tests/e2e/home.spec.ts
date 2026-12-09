@@ -90,7 +90,7 @@ test.describe('Home page', () => {
             expect(url.searchParams.get('prefecture')).toBe('tokyo')
         })
 
-        test('typed care, typo and all, reaches /search with the other fields, and the text does not (#431)', async ({ page }) => {
+        test('typed care, typo and all, reaches /search with the other fields, but the text does not', async ({ page }) => {
             // The page is prerendered: the box exists once the script has hydrated the switch.
             await expect(async () => {
                 await page.getByTestId('home-care-mode-search').click()
