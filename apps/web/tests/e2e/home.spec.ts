@@ -110,6 +110,21 @@ test.describe('Home page', () => {
             expect(url.search).not.toContain('dentst')
         })
 
+        test('keeps the list choice when the visitor tries the box and comes back', async ({ page }) => {
+            await expect(async () => {
+                await page.getByTestId('home-care-mode-search').click()
+                await expect(page.getByTestId('home-care-text')).toBeVisible({ timeout: 1000 })
+            }).toPass()
+            await page.getByTestId('home-care-mode-list').click()
+            await page.getByTestId('home-specialty').selectOption('dentistry')
+            await page.getByTestId('home-care-mode-search').click()
+            await page.getByTestId('home-care-mode-list').click()
+
+            await expect(page.getByTestId('home-specialty')).toHaveValue('dentistry')
+            await page.getByTestId('home-search-submit').click()
+            await expect(page).toHaveURL(/specialty=dentistry/)
+        })
+
         test('keeps typed care when the visitor looks at the list and comes back', async ({ page }) => {
             await expect(async () => {
                 await page.getByTestId('home-care-mode-search').click()

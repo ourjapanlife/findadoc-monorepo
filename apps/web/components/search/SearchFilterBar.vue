@@ -205,8 +205,10 @@
                             :choices="careSearchChoices"
                             :facilities="searchResultsList"
                             :directory-loading="isLoading"
+                            :directory-error="hasLoadError"
                             test-id-prefix="search"
                             @pick="pickCare"
+                            @retry="reloadDirectory"
                         />
                         <div
                             v-if="careMode !== CARE_MODE.SEARCH"
@@ -505,6 +507,7 @@ const searchResultsStore = useSearchResultsStore()
 const {
     isLoading,
     hasLoadError,
+    reloadDirectory,
     totalResults,
     isSortedByDistance,
     offeredSpecialties,

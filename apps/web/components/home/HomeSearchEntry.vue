@@ -28,8 +28,9 @@
             v-model:picked="pickedCare"
             :available-specialties="availableSpecialties"
         />
+        <!-- Hidden, not removed, while the box is chosen: switching back keeps the list's choice. Disabled, it is not sent. -->
         <div
-            v-else
+            v-show="careMode !== CARE_MODE.SEARCH"
             class="flex min-w-0 flex-1 flex-col gap-1.5"
         >
             <label
@@ -41,6 +42,7 @@
                 name="specialty"
                 data-testid="home-specialty"
                 class="field"
+                :disabled="careMode === CARE_MODE.SEARCH"
             >
                 <option value="">
                     {{ t('searchBar.allSpecialties') }}

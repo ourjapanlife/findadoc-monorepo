@@ -103,7 +103,16 @@
             :data-testid="`${testIdPrefix}-care-no-match`"
             class="field-hint"
         >
-            {{ directoryLoading ? t('search.careSearchLoading') : t('search.careSearchNoMatch') }}
+            {{ emptyMessage }}
+            <button
+                v-if="directoryError"
+                type="button"
+                :data-testid="`${testIdPrefix}-care-retry`"
+                class="font-medium text-primary underline-offset-2 hover:underline"
+                @click="emit('retry')"
+            >
+                {{ t('search.retry') }}
+            </button>
         </p>
     </div>
 </template>
@@ -126,11 +135,13 @@ const props = defineProps<{
     choices: CareSearchChoices
     facilities: readonly Facility[]
     directoryLoading: boolean
+    /** The directory failed to load: clinic names cannot be matched until a retry. */
+    directoryError?: boolean
     /** `search` on /search, `home` on the homepage: the test ids start with it. */
     testIdPrefix: string
 }>()
 
-const emit = defineEmits<{ (e: 'pick', suggestion: CareSuggestion): void }>()
+const emit = defineEmits<{ (e: 'pick', suggestion: CareSuggestion): void, (e: 'retry'): void }>()
 
 const { t, locale } = useI18n()
 const inputId = `search-care-text-${useId()}`
@@ -186,6 +197,9 @@ const suggestions = computed(() => grouped.value.flatMap(group => group.suggesti
 
 watch(text, () => {
     dismissed.value = false
+})
+// New suggestions (new text, or filters that changed underneath) start with no row highlighted.
+watch(suggestions, () => {
     activeIndex.value = -1
 })
 
@@ -236,11 +250,16 @@ const groups = computed(() => {
     }))
 })
 
+const emptyMessage = computed(() => {
+    if (props.directoryError) return t('search.loadError')
+    return props.directoryLoading ? t('search.careSearchLoading') : t('search.careSearchNoMatch')
+})
+
 const announcement = computed(() => {
     if (!searching.value) return ''
     if (result.value.emergency) return t('search.careSearchEmergency')
     if (suggestions.value.length) return t('search.careSearchCount', suggestions.value.length)
-    return props.directoryLoading ? t('search.careSearchLoading') : t('search.careSearchNoMatch')
+    return emptyMessage.value
 })
 
 function move(step: number) {
@@ -269,7 +288,7 @@ function onKeydown(event: KeyboardEvent) {
             // With no list open, Enter reaches the form, which the homepage submits.
             if (!listOpen.value) break
             event.preventDefault()
-            pick(Math.max(activeIndex.value, 0))
+            pick(activeIndex.value >= 0 && activeIndex.value < suggestions.value.length ? activeIndex.value : 0)
             break
         case 'Escape':
             // The first Escape closes the list; the next one reaches the sheet and closes it.

@@ -7,9 +7,11 @@
         <SearchCareSearch
             :choices="careSearchChoices"
             :facilities="directory.data.value?.facilities ?? []"
-            :directory-loading="directory.data.value === undefined"
+            :directory-loading="directoryLoading"
+            :directory-error="directoryError"
             test-id-prefix="home"
             @pick="pickCare"
+            @retry="directory.refetch()"
         />
         <!-- The picked care goes to /search with the rest of the form. -->
         <div
@@ -74,6 +76,10 @@ const specialtiesStore = useSpecialtiesStore()
 
 // Mounted only once the box is chosen, so the directory loads for those visitors only.
 const directory = useSearchDirectoryQuery()
+// The same rule as /search: loading while there is no directory and a request runs, failed once retries stop.
+const hasDirectory = computed(() => directory.data.value !== undefined)
+const directoryLoading = computed(() => !hasDirectory.value && (directory.isPending.value || directory.isFetching.value))
+const directoryError = computed(() => !hasDirectory.value && directory.isError.value && !directory.isFetching.value)
 const offered = computed(() => {
     const data = directory.data.value
     return data ? offeredCare(data.facilities, data.professionals, {}) : undefined

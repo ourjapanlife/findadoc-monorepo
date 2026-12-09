@@ -760,6 +760,20 @@ test.describe('Search page', () => {
             await expect(page.getByTestId('search-result-card')).toHaveCount(3)
             await expect(error).toBeHidden()
         })
+
+        test('the typed search says the directory failed, with a retry, instead of loading forever', async ({ page }) => {
+            await page.unrouteAll()
+            await mockSnapshot(page)
+            await mockApi(page, { fail: true })
+            await page.goto('/search')
+            await expect(page.getByTestId('search-load-error')).toBeVisible({ timeout: 20000 })
+
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('zzzz')
+            await expect(page.getByTestId('search-care-no-match')).toContainText(enUS.search.loadError)
+            await expect(page.getByTestId('search-care-retry')).toBeVisible()
+        })
     })
 
     test.describe('Portrait mode', () => {
