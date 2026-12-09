@@ -278,6 +278,32 @@ export function filterDirectory(
     return [...withDoctors, ...withoutDoctors]
 }
 
+/**
+ * The care a search can still match once its care filter is dropped: the specialties of the matching
+ * doctors and the services of the matching clinics. The picker offers only these, so a choice never
+ * leads to an empty list.
+ */
+export function offeredCare(
+    facilities: readonly Facility[],
+    professionals: readonly HealthcareProfessional[],
+    filters: SearchFilters
+): { specialties: Specialty[], services: Set<CareService> } {
+    const withoutCare = { ...filters, specialtyGroup: undefined, specialties: undefined, careServices: undefined }
+    const specialties = new Set<Specialty>()
+    const services = new Set<CareService>()
+    for (const facility of filterDirectory(facilities, professionals, withoutCare)) {
+        for (const service of facility.careServices ?? []) {
+            services.add(service)
+        }
+        for (const professional of facility.healthcareProfessionals) {
+            for (const specialty of professional.specialties ?? []) {
+                specialties.add(specialty)
+            }
+        }
+    }
+    return { specialties: [...specialties], services }
+}
+
 const SPECIALTY_VALUES = Object.values(Specialty) as Specialty[]
 const SPECIALTY_SET = new Set<string>(SPECIALTY_VALUES)
 const LOCALE_VALUES = Object.values(Locale) as Locale[]

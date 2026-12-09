@@ -470,7 +470,14 @@ const emit = defineEmits<{ (e: 'update:showMap', value: boolean): void }>()
 
 const { t, locale } = useI18n()
 const searchResultsStore = useSearchResultsStore()
-const { isLoading, hasLoadError, totalResults, isSortedByDistance, offeredCareServices } = useSearchDirectory()
+const {
+    isLoading,
+    hasLoadError,
+    totalResults,
+    isSortedByDistance,
+    offeredSpecialties,
+    offeredCareServices
+} = useSearchDirectory()
 const nearMe = useNearMeStore()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
@@ -613,8 +620,11 @@ const city = computed({
 const {
     prefectures,
     cities: cityOptions,
-    specialties: availableSpecialties
+    specialties: coverageSpecialties
 } = useDirectoryCoverage(prefecture)
+
+// The doctors that match every other filter; the prefecture coverage until the directory loads.
+const availableSpecialties = computed(() => offeredSpecialties.value ?? coverageSpecialties.value)
 
 const regionOptions = computed(() => regionsWithPrefectures(prefectures.value, region.value || undefined))
 

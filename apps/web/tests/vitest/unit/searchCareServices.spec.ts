@@ -7,7 +7,7 @@ import {
     type Facility,
     type HealthcareProfessional
 } from '@findadoc/graphql'
-import { buildSearchQuery, filterDirectory, parseSearchQuery } from '~/utils/searchDirectory'
+import { buildSearchQuery, filterDirectory, offeredCare, parseSearchQuery } from '~/utils/searchDirectory'
 import { careAreaOptions, careServicesForArea } from '~/utils/specialtyPicker'
 import { changedCareServices, toggleCareService } from '~/utils/careServices'
 
@@ -104,6 +104,25 @@ describe('care service URL', () => {
             .toBe(SpecialtyCategory.LgbtqCare)
         expect(parseSearchQuery({ group: 'dental', service: 'abortion' }).specialtyGroup)
             .toBe(SpecialtyCategory.SexualAndReproductiveHealth)
+    })
+})
+
+describe('offeredCare', () => {
+    it('offers the specialties and services of everything the search matches', () => {
+        const offered = offeredCare(facilities, professionals, {})
+        expect(offered.specialties.sort()).toEqual([Specialty.InternalMedicine, Specialty.ObstetricsAndGynecology].sort())
+        expect([...offered.services].sort())
+            .toEqual([CareService.Contraception, CareService.Prep, CareService.StiTesting].sort())
+    })
+
+    it('drops a specialty no doctor matching the other filters has', () => {
+        const japaneseOnly = offeredCare(facilities, professionals, { languages: [Locale.JaJp] })
+        expect(japaneseOnly.specialties).toEqual([])
+    })
+
+    it('ignores the care filter already picked', () => {
+        const picked = offeredCare(facilities, professionals, { specialties: [Specialty.InternalMedicine] })
+        expect(picked.specialties).toContain(Specialty.ObstetricsAndGynecology)
     })
 })
 

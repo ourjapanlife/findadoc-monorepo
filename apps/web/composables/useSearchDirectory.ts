@@ -1,9 +1,9 @@
 import { computed } from 'vue'
-import type { HealthcareProfessional } from '@findadoc/graphql'
+import type { CareService, HealthcareProfessional } from '@findadoc/graphql'
 import { useNearMeStore } from '~/stores/nearMeStore'
 import { SEARCH_RESULTS_PER_PAGE, useSearchResultsStore } from '~/stores/searchResultsStore'
 import { NEAR_ME_SORT, sortByDistance } from '~/utils/nearMe'
-import { filterDirectory, type FacilitySearchResult } from '~/utils/searchDirectory'
+import { filterDirectory, offeredCare, type FacilitySearchResult } from '~/utils/searchDirectory'
 import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
 import { useJapanNow } from '~/composables/useJapanNow'
 import { availableOpenTimesFor, sortByOpenTime } from '~/utils/searchOpenTime'
@@ -37,15 +37,15 @@ export function useSearchDirectory() {
         filterDirectory(facilities.value, professionals.value, store.filters))
 
     /*
-     * The care services offered by clinics that match everything else in the search (place,
-     * language, more filters), so the picker hides a care area or service that would show nothing.
-     * New areas stay out of the picker until moderators record a service in that place.
+     * The specialties and services that clinics matching everything else in the search (place, language,
+     * more filters) still offer, so the picker hides a choice that would show nothing. New care areas stay
+     * out of the picker until moderators record a service there. Undefined until the directory loads.
      */
-    const offeredCareServices = computed(() => {
-        const withoutCare = { ...store.filters, specialtyGroup: undefined, specialties: undefined, careServices: undefined }
-        return new Set(filterDirectory(facilities.value, professionals.value, withoutCare)
-            .flatMap(facility => facility.careServices ?? []))
-    })
+    const offered = computed(() => hasDirectory.value
+        ? offeredCare(facilities.value, professionals.value, store.filters)
+        : undefined)
+    const offeredSpecialties = computed(() => offered.value?.specialties)
+    const offeredCareServices = computed(() => offered.value?.services ?? new Set<CareService>())
 
     /** The open times at least one matching clinic is open for. Open now and All clinics always show. */
     const availableOpenTimes = computed(() => availableOpenTimesFor(filteredResults.value))
@@ -123,6 +123,7 @@ export function useSearchDirectory() {
         hasMore,
         loadMore,
         activeFacility,
+        offeredSpecialties,
         offeredCareServices,
         availableOpenTimes
     }
