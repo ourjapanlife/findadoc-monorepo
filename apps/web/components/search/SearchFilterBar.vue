@@ -203,7 +203,7 @@
                             v-if="careMode === CARE_MODE.SEARCH"
                             class="landscape:col-span-2"
                             :choices="careSearchChoices"
-                            :facilities="clinicsForCareSearch"
+                            :facilities="searchResultsList"
                             :directory-loading="isLoading"
                             test-id-prefix="search"
                             @pick="pickCare"
@@ -509,7 +509,8 @@ const {
     isSortedByDistance,
     offeredSpecialties,
     offeredCareServices,
-    clinicsForCareSearch
+    // Clinic names come from the results on screen, every filter applied, so a pick is a clinic listed there.
+    searchResultsList
 } = useSearchDirectory()
 const nearMe = useNearMeStore()
 const specialtiesStore = useSpecialtiesStore()

@@ -576,6 +576,25 @@ test.describe('Search page', () => {
             await expect(page).toHaveURL(/\/clinic\/.*--f2$/)
         })
 
+        test('suggests only clinics the current filters show (#431)', async ({ page }) => {
+            await page.goto('/search?specialty=dermatology')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(1)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('clinic')
+
+            await expect(page.getByTestId('search-care-option-clinic-f3')).toBeVisible()
+            await expect(page.getByTestId('search-care-option-clinic-f1')).toHaveCount(0)
+
+            await page.goto('/search?prefecture=tokyo')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(1)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('osaka den')
+            await expect(page.getByTestId('search-care-no-match')).toBeVisible()
+            await expect(page.getByTestId('search-care-option-clinic-f2')).toHaveCount(0)
+        })
+
         test('filtered search URLs are noindex so they do not compete with facet pages', async ({ page }) => {
             await page.goto('/search')
             await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(0)
