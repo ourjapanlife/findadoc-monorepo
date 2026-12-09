@@ -110,6 +110,21 @@ test.describe('Home page', () => {
             expect(url.search).not.toContain('dentst')
         })
 
+        test('keeps typed care when the visitor looks at the list and comes back', async ({ page }) => {
+            await expect(async () => {
+                await page.getByTestId('home-care-mode-search').click()
+                await expect(page.getByTestId('home-care-text')).toBeVisible({ timeout: 1000 })
+            }).toPass()
+            await page.getByTestId('home-care-text').fill('dentist')
+            await page.getByTestId('home-care-option-DENTISTRY').click()
+            await page.getByTestId('home-care-mode-list').click()
+            await page.getByTestId('home-care-mode-search').click()
+
+            await expect(page.getByTestId('home-care-picked')).toBeVisible()
+            await page.getByTestId('home-search-submit').click()
+            await expect(page).toHaveURL(/specialty=dentistry/)
+        })
+
         test('the search entry can search a whole region', async ({ page }) => {
             const area = page.getByTestId('home-area')
             await expect(area.locator('optgroup').filter({ has: page.locator('option[value="tokyo"]') })

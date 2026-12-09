@@ -40,8 +40,8 @@ export const SYMPTOMS: readonly SymptomEntry[] = [
         key: 'troubleBreathing',
         specialties: [Specialty.Pulmonology, Specialty.EmergencyMedicine],
         emergency: true,
-        aliases: ['trouble breathing', 'cant breathe', 'can not breathe', 'short of breath', 'shortness of breath',
-            '息苦しい', '呼吸困難', '息ができない']
+        aliases: ['trouble breathing', 'cant breathe', 'can\'t breathe', 'cannot breathe', 'can not breathe',
+            'short of breath', 'shortness of breath', '息苦しい', '呼吸困難', '息ができない']
     },
     {
         key: 'strokeSigns',
@@ -63,7 +63,7 @@ export const SYMPTOMS: readonly SymptomEntry[] = [
     {
         key: 'cough',
         specialties: [Specialty.InternalMedicine, Specialty.Pulmonology, Specialty.Pediatrics],
-        aliases: ['cough', 'coughing', '咳', 'せき']
+        aliases: ['cough', 'coughing', '咳', '咳が', 'せき']
     },
     {
         key: 'soreThroat',

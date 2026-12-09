@@ -253,6 +253,9 @@ function move(step: number) {
 }
 
 function onKeydown(event: KeyboardEvent) {
+    // A Japanese, Chinese, or Korean IME confirms a conversion with Enter: that is not a pick. Safari ends the
+    // composition first and marks that Enter only with key code 229.
+    if (event.isComposing || event.keyCode === 229) return
     switch (event.key) {
         case 'ArrowDown':
             event.preventDefault()

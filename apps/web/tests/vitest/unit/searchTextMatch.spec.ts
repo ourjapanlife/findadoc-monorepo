@@ -29,6 +29,26 @@ describe('matchRank', () => {
         expect(rank(['flu'], 'flo')).to.equal(undefined)
     })
 
+    it('forgives no typo when the typed word is under four letters', () => {
+        expect(rank(['rash'], 'ash')).to.equal(undefined)
+        expect(rank(['flu'], 'i have flu')).to.equal(MATCH_RANK.PHRASE)
+    })
+
+    it('allows one word between the words of a name', () => {
+        expect(rank(['chest hurts'], 'my chest really hurts')).to.equal(MATCH_RANK.PHRASE)
+        expect(rank(['chest hurts'], 'chest is fine but my leg hurts')).to.equal(undefined)
+        expect(rank(['सास फेर्न गाह्रो'], 'सास फेर्न धेरै गाह्रो छ')).to.equal(MATCH_RANK.PHRASE)
+    })
+
+    it('keeps Devanagari vowel signs, which tell words apart', () => {
+        expect(rank(['छाती'], 'छाता')).to.equal(undefined)
+        expect(rank(['छाती'], 'छाती')).to.equal(MATCH_RANK.START)
+    })
+
+    it('reads an apostrophe as a word break, the same in the name and the text', () => {
+        expect(rank(['can\'t breathe'], 'I can\'t breathe')).to.equal(MATCH_RANK.PHRASE)
+    })
+
     it('needs every word of a longer name in the text', () => {
         expect(rank(['chest pain'], 'my chest hurts')).to.equal(undefined)
         expect(rank(['chest pain'], 'bad chest pian today')).to.equal(MATCH_RANK.TYPO)

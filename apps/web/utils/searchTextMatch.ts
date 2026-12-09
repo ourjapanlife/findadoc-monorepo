@@ -21,7 +21,7 @@ export type PreparedText = {
     readonly folded: string
     /** Folded words. */
     readonly words: readonly string[]
-    /** Has letters outside ASCII (Japanese, Chinese, Korean...), which have no spaces between words. */
+    /** Japanese, Chinese, or Korean, where a word can sit inside a longer run with no space. */
     readonly wide: boolean
 }
 
@@ -29,17 +29,27 @@ function stripAccents(value: string): string {
     return value.normalize('NFKD').replace(/[̀-ͯ]/g, '').normalize('NFC')
 }
 
+// Marks stay: Devanagari vowel signs tell words apart (छाता, umbrella; छाती, chest). Latin accents are gone already.
 function foldedWords(value: string): string[] {
-    return stripAccents(value.normalize('NFKC').toLowerCase()).split(/[^\p{Letter}\p{Number}]+/u).filter(Boolean)
+    return stripAccents(value.normalize('NFKC').toLowerCase())
+        .split(/[^\p{Letter}\p{Mark}\p{Number}]+/u)
+        .filter(Boolean)
 }
+
+const UNSPACED_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u
 
 export function prepareText(value: string): PreparedText {
     const words = foldedWords(value)
     const folded = words.join('')
-    return { folded, words, wide: /[^\p{ASCII}]/u.test(folded) }
+    return { folded, words, wide: UNSPACED_SCRIPT.test(folded) }
 }
 
-/** How many typos a word of this length may have: none under 4 letters, one up to 7, then two. */
+/** Letters in a word, not counting vowel signs and other marks: छाती is two. */
+function letterCount(word: string): number {
+    return word.replace(/\p{Mark}/gu, '').length
+}
+
+/** How many typos a word of this many letters may have: none under 4, one up to 7, then two. */
 function typoBudget(length: number): number {
     if (length < 4) return 0
     return length <= 7 ? 1 : 2
@@ -68,9 +78,9 @@ export function editDistance(a: string, b: string): number {
 
 /** Whether a typed word is a name word, or the start of one, with at most its typo budget. */
 function closeTo(typed: string, word: string): boolean {
-    const budget = typoBudget(typed.length)
+    const budget = typoBudget(letterCount(typed))
     // A short name ("ent") is one edit from too many words ("dent") to forgive a typo in it.
-    if (budget === 0 || word.length < 4) return typed === word
+    if (budget === 0 || letterCount(word) < 4) return typed === word
     // Compare with the name word cut near the typed length, so a half-typed word with a typo still counts.
     for (const length of [typed.length - 1, typed.length, typed.length + 1]) {
         if (length > 0 && length <= word.length && editDistance(typed, word.slice(0, length)) <= budget) return true
@@ -78,18 +88,39 @@ function closeTo(typed: string, word: string): boolean {
     return false
 }
 
+/** The most typed words allowed between two words of a name: "chest really hurts" finds "chest hurts". */
+const MAX_WORDS_BETWEEN = 1
+
+function sameWord(typed: string, word: string, allowTypos: boolean): boolean {
+    if (typed === word) return true
+    // A short typed word ("ash") is one edit from too many words ("rash") to forgive.
+    return allowTypos && letterCount(typed) >= 4 && letterCount(word) >= 4
+      && editDistance(typed, word) <= typoBudget(letterCount(word))
+}
+
+/** Where the rest of the name's words follow `from` in order, with at most one other word between each. */
+function restFollows(nameWords: readonly string[], typedWords: readonly string[], from: number, allowTypos: boolean) {
+    let at = from
+    for (const word of nameWords.slice(1)) {
+        let next = -1
+        for (let index = at + 1; index <= at + 1 + MAX_WORDS_BETWEEN && index < typedWords.length; index++) {
+            if (sameWord(typedWords[index] ?? '', word, allowTypos)) {
+                next = index
+                break
+            }
+        }
+        if (next === -1) return false
+        at = next
+    }
+    return true
+}
+
 /** Whether the name's words appear in order in the typed words, each exactly or with a typo. */
 function wordsInside(nameWords: readonly string[], typedWords: readonly string[], allowTypos: boolean): boolean {
-    if (!nameWords.length || nameWords.length > typedWords.length) return false
-    for (let start = 0; start + nameWords.length <= typedWords.length; start++) {
-        const found = nameWords.every((word, offset) => {
-            const typed = typedWords[start + offset] ?? ''
-            return typed === word || (allowTypos && word.length >= 4 && typoBudget(word.length) > 0
-              && editDistance(typed, word) <= typoBudget(word.length))
-        })
-        if (found) return true
-    }
-    return false
+    const first = nameWords[0]
+    if (first === undefined || nameWords.length > typedWords.length) return false
+    return typedWords.some((typed, start) => sameWord(typed, first, allowTypos)
+      && restFollows(nameWords, typedWords, start, allowTypos))
 }
 
 function rankOne(name: string, text: PreparedText): number | undefined {

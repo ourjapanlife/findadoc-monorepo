@@ -25,6 +25,7 @@
         />
         <LazyHomeCareSearch
             v-if="careMode === CARE_MODE.SEARCH"
+            v-model:picked="pickedCare"
             :available-specialties="availableSpecialties"
         />
         <div
@@ -182,6 +183,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import type { PrefectureEntry } from '~/utils/homeDirectory'
+import type { PickedCare } from '~/utils/careSearch'
 import { useI18n } from 'vue-i18n'
 import { navigateTo } from '#imports'
 import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
@@ -279,6 +281,8 @@ onMounted(() => {
     const typed = document.querySelector<HTMLInputElement>('[data-testid="home-care-mode-search"] input')
     if (typed?.checked) careMode.value = CARE_MODE.SEARCH
 })
+/** Care picked in the box. Sent only while the box is chosen; kept while the list is, for switching back. */
+const pickedCare = ref<PickedCare>()
 const careModeOptions = computed(() => [
     { value: CARE_MODE.LIST, label: t('search.careSearchModeBrowse') },
     { value: CARE_MODE.SEARCH, label: t('search.careSearchModeSearch') }

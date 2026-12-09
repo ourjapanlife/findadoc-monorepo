@@ -203,7 +203,7 @@
                             v-if="careMode === CARE_MODE.SEARCH"
                             class="landscape:col-span-2"
                             :choices="careSearchChoices"
-                            :facilities="directory.data.value?.facilities ?? []"
+                            :facilities="clinicsForCareSearch"
                             :directory-loading="isLoading"
                             test-id-prefix="search"
                             @pick="pickCare"
@@ -449,7 +449,6 @@ import SearchActiveFilterChips from '~/components/search/SearchActiveFilterChips
 import SearchMoreFilters from '~/components/search/SearchMoreFilters.vue'
 import SearchCareSearch from '~/components/search/SearchCareSearch.vue'
 import FilterSegments from '~/components/search/FilterSegments.vue'
-import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
 import { useLocaleLink } from '~/composables/useLocaleLink'
 import { facilityPath } from '~/utils/clinicPath'
 import {
@@ -509,7 +508,8 @@ const {
     totalResults,
     isSortedByDistance,
     offeredSpecialties,
-    offeredCareServices
+    offeredCareServices,
+    clinicsForCareSearch
 } = useSearchDirectory()
 const nearMe = useNearMeStore()
 const specialtiesStore = useSpecialtiesStore()
@@ -707,8 +707,6 @@ const careModeOptions = computed(() => [
     { value: CARE_MODE.BROWSE, label: t('search.careSearchModeBrowse') },
     { value: CARE_MODE.SEARCH, label: t('search.careSearchModeSearch') }
 ])
-// The directory /search already loaded: clinic names are matched in the browser.
-const directory = useSearchDirectoryQuery()
 const { linkTo } = useLocaleLink()
 
 /* The box suggests only the care the Browse lists offer, so a pick never empties the results. */

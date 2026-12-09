@@ -3,7 +3,7 @@ import type { CareService, HealthcareProfessional } from '@findadoc/graphql'
 import { useNearMeStore } from '~/stores/nearMeStore'
 import { SEARCH_RESULTS_PER_PAGE, useSearchResultsStore } from '~/stores/searchResultsStore'
 import { NEAR_ME_SORT, sortByDistance } from '~/utils/nearMe'
-import { filterDirectory, offeredCare, type FacilitySearchResult } from '~/utils/searchDirectory'
+import { filterDirectory, offeredCare, type FacilitySearchResult, type SearchFilters } from '~/utils/searchDirectory'
 import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
 import { useJapanNow } from '~/composables/useJapanNow'
 import { availableOpenTimesFor, sortByOpenTime } from '~/utils/searchOpenTime'
@@ -46,6 +46,12 @@ export function useSearchDirectory() {
         : undefined)
     const offeredSpecialties = computed(() => offered.value?.specialties)
     const offeredCareServices = computed(() => offered.value?.services ?? new Set<CareService>())
+
+    /** Clinics matching everything but care, for the typed search's clinic names: the box picks the care. */
+    const withoutCare = computed((): SearchFilters =>
+        ({ ...store.filters, specialtyGroup: undefined, specialties: undefined, careServices: undefined }))
+    const clinicsForCareSearch = computed(() =>
+        filterDirectory(facilities.value, professionals.value, withoutCare.value))
 
     /** The open times at least one matching clinic is open for. Open now and All clinics always show. */
     const availableOpenTimes = computed(() => availableOpenTimesFor(filteredResults.value))
@@ -125,6 +131,7 @@ export function useSearchDirectory() {
         activeFacility,
         offeredSpecialties,
         offeredCareServices,
+        clinicsForCareSearch,
         availableOpenTimes
     }
 }

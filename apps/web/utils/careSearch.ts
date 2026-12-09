@@ -223,3 +223,6 @@ export function careFilterForSuggestion(
         }
     }
 }
+
+/** Care picked in the homepage box: its label and the /search query it adds. */
+export type PickedCare = { label: string, query: Record<string, string> }

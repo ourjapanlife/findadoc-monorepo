@@ -38,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { navigateTo } from '#imports'
 import type { Specialty } from '@findadoc/graphql'
@@ -58,6 +58,7 @@ import {
     CARE_SUGGESTION_KIND,
     careFilterForSuggestion,
     type CareSearchChoices,
+    type PickedCare,
     type CareSuggestion
 } from '~/utils/careSearch'
 
@@ -93,7 +94,8 @@ const careSearchChoices = computed((): CareSearchChoices => {
     }
 })
 
-const pickedCare = ref<{ label: string, query: Record<string, string> }>()
+// Held by the card, so switching to the list and back keeps the pick.
+const pickedCare = defineModel<PickedCare | undefined>('picked')
 
 /** Care waits for the Search button with the other fields; a clinic opens its page. */
 function pickCare(suggestion: CareSuggestion) {

@@ -109,6 +109,7 @@ describe('careSearchSuggestions', () => {
 
     it('finds a symptom by its Japanese name inside a sentence', () => {
         expect(codes(careSearchSuggestions('熱があります、発熱です', CHOICES, [], label))).to.include(Specialty.InternalMedicine)
+        expect(codes(careSearchSuggestions('咳が出る', CHOICES, [], label))).to.include(Specialty.InternalMedicine)
     })
 
     it('forgives a typo in a specialty or a symptom', () => {
@@ -120,6 +121,9 @@ describe('careSearchSuggestions', () => {
         expect(careSearch('chest pain', CHOICES, [], label).emergency).to.equal(true)
         expect(careSearch('my chest pian', CHOICES, [], label).emergency).to.equal(true)
         expect(careSearch('fever', CHOICES, [], label).emergency).to.equal(false)
+        expect(careSearch('I can\'t breathe', CHOICES, [], label).emergency).to.equal(true)
+        expect(careSearch('I cannot breathe', CHOICES, [], label).emergency).to.equal(true)
+        expect(careSearch('I cant breathe', CHOICES, [], label).emergency).to.equal(true)
     })
 
     it('suggests nothing for text too short to search', () => {
