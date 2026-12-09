@@ -167,3 +167,42 @@ describe('careFilterForSuggestion', () => {
         })
     })
 })
+
+describe('everyday sexual-health and pregnancy phrases', () => {
+    const SEXUAL_HEALTH: CareSearchChoices = {
+        areas: [],
+        specialties: [Specialty.ObstetricsAndGynecology, Specialty.Urology, Specialty.InfectiousDiseases]
+            .map(code => ({ code, label: code })),
+        services: [CareService.EmergencyContraception, CareService.Pep, CareService.StiTesting, CareService.Abortion]
+            .map(code => ({ code, label: code })),
+        symptomLabel: key => key
+    }
+    const first = (text: string) => careSearchSuggestions(text, SEXUAL_HEALTH, [], label)
+
+    it('puts the care that cannot wait first after unprotected sex', () => {
+        for (const text of ['I had unprotected sex', 'had sex without a condom', 'we didn\'t use a condom', '避妊しなかった']) {
+            expect(codes(first(text)).slice(0, 3), text).to.deep.equal([
+                CareService.EmergencyContraception, CareService.Pep, CareService.StiTesting
+            ])
+        }
+    })
+
+    it('finds emergency contraception when a condom fails or a pill is missed', () => {
+        for (const text of ['the condom slipped off', 'condom came off', 'ゴムが破れた', 'forgot my pill', 'plan b']) {
+            expect(codes(first(text))[0], text).to.equal(CareService.EmergencyContraception)
+        }
+    })
+
+    it('finds a gynecologist for a possible pregnancy', () => {
+        for (const text of ['I think I am pregnant', 'positive pregnancy test', '妊娠したかも', 'つわり']) {
+            expect(codes(first(text)), text).to.include(Specialty.ObstetricsAndGynecology)
+        }
+    })
+
+    it('finds testing and PEP by the words people use', () => {
+        expect(codes(first('hiv test'))).to.include(CareService.StiTesting)
+        expect(codes(first('I think I was exposed to hiv'))).to.include(CareService.Pep)
+        expect(codes(first('chlamydia'))).to.include(CareService.StiTesting)
+        expect(codes(first('unwanted pregnancy'))).to.include(CareService.Abortion)
+    })
+})
