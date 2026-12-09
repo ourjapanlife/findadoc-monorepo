@@ -23,41 +23,10 @@
             :options="careModeOptions"
             test-id="home-care-mode"
         />
-        <div
+        <LazyHomeCareSearch
             v-if="careMode === CARE_MODE.SEARCH"
-            class="flex min-w-0 flex-col gap-2"
-        >
-            <SearchCareSearch
-                :choices="careSearchChoices"
-                :facilities="directory.data.value?.facilities ?? []"
-                :directory-loading="directory.data.value === undefined"
-                test-id-prefix="home"
-                @pick="pickCare"
-            />
-            <!-- The picked care goes to /search with the rest of the form. -->
-            <div
-                v-if="pickedCare"
-                data-testid="home-care-picked"
-                class="flex flex-wrap items-center gap-2 text-sm"
-            >
-                <span class="text-primary-text">{{ t('search.careSearchPicked', { care: pickedCare.label }) }}</span>
-                <button
-                    type="button"
-                    data-testid="home-care-picked-remove"
-                    class="font-medium text-primary underline-offset-2 hover:underline"
-                    @click="pickedCare = undefined"
-                >
-                    {{ t('search.careSearchRemove') }}
-                </button>
-                <input
-                    v-for="(value, key) in pickedCare.query"
-                    :key="key"
-                    type="hidden"
-                    :name="key"
-                    :value="value"
-                >
-            </div>
-        </div>
+            :available-specialties="availableSpecialties"
+        />
         <div
             v-else
             class="flex min-w-0 flex-1 flex-col gap-1.5"
@@ -217,18 +186,6 @@ import { useI18n } from 'vue-i18n'
 import { navigateTo } from '#imports'
 import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
 import FilterSegments from '~/components/search/FilterSegments.vue'
-import SearchCareSearch from '~/components/search/SearchCareSearch.vue'
-import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
-import { facilityPath } from '~/utils/clinicPath'
-import { CARE_SERVICE_LABEL_KEYS } from '~/utils/careServices'
-import { buildSearchQuery, offeredCare } from '~/utils/searchDirectory'
-import {
-    CARE_SUGGESTION_KIND,
-    careFilterForSuggestion,
-    type CareSearchChoices,
-    type CareSuggestion
-} from '~/utils/careSearch'
-import { CARE_SERVICES } from '@findadoc/utils'
 import { genderOptions, insuranceOptions, professionalTypeOptions } from '~/utils/searchMoreFilterLabels'
 import { useLocaleLink } from '~/composables/useLocaleLink'
 import { useUmami } from '~/composables/useUmamiTracking'
@@ -238,7 +195,7 @@ import { localeDisplayOptions } from '~/stores/localeStore'
 import { languageName } from '~/utils/languageName'
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel, totalFacilities } from '~/utils/homeDirectory'
 import { availableSpecialtyOptions } from '~/utils/directoryCoverage'
-import { careAreaOptions, groupOptions, specialtiesForGroup } from '~/utils/specialtyPicker'
+import { groupOptions, specialtiesForGroup } from '~/utils/specialtyPicker'
 import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
 import { useDirectoryCoverage } from '~/composables/useDirectoryCoverage'
 import {
@@ -253,7 +210,7 @@ import {
 
 // The template compares vue-i18n's locale, not localeStore: the store only updates when someone
 // uses the language picker, so a direct Japanese load would still read en-US. i18n says "ja-JP".
-const { linkRoute, linkTo } = useLocaleLink()
+const { linkRoute } = useLocaleLink()
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
@@ -326,40 +283,6 @@ const careModeOptions = computed(() => [
     { value: CARE_MODE.LIST, label: t('search.careSearchModeBrowse') },
     { value: CARE_MODE.SEARCH, label: t('search.careSearchModeSearch') }
 ])
-
-// The directory loads once the box is chosen, so a visitor who uses the list downloads nothing more.
-const directory = useSearchDirectoryQuery({ enabled: () => careMode.value === CARE_MODE.SEARCH })
-const offered = computed(() => {
-    const data = directory.data.value
-    return data ? offeredCare(data.facilities, data.professionals, {}) : undefined
-})
-
-/* The care the whole directory offers, so a pick on the homepage never leads to an empty list. */
-const careSearchChoices = computed((): CareSearchChoices => {
-    const specialties = offered.value?.specialties ?? availableSpecialties.value
-    const services = offered.value?.services ?? new Set()
-    return {
-        areas: careAreaOptions(code => t(CATEGORY_LABEL_KEYS[code]), specialties, services, undefined)
-            .map(option => ({ code: option.code, label: option.displayText })),
-        specialties: availableSpecialtyOptions(specialtiesStore.specialtyDisplayOptions, specialties, '')
-            .map(option => ({ code: option.code, label: option.displayText })),
-        services: CARE_SERVICES.filter(code => services.has(code))
-            .map(code => ({ code, label: t(CARE_SERVICE_LABEL_KEYS[code]) })),
-        symptomLabel: key => t(`symptoms.${key}`)
-    }
-})
-
-const pickedCare = ref<{ label: string, query: Record<string, string> }>()
-
-/** Care waits for the Search button with the other fields; a clinic opens its page. */
-function pickCare(suggestion: CareSuggestion) {
-    track('Care search picked', { kind: suggestion.kind })
-    if (suggestion.kind === CARE_SUGGESTION_KIND.CLINIC) {
-        void navigateTo(linkTo(facilityPath(suggestion.facility)))
-        return
-    }
-    pickedCare.value = { label: suggestion.label, query: buildSearchQuery(careFilterForSuggestion(suggestion, undefined)) }
-}
 
 const languageOptions = computed(() =>
     SEARCHABLE_LANGUAGES
