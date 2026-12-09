@@ -1,0 +1,136 @@
+import { describe, expect, it } from 'vitest'
+import { CareService, Specialty, SpecialtyCategory, type Facility } from '@findadoc/graphql'
+import {
+    CARE_SEARCH_LIMIT,
+    careFilterForSuggestion,
+    careSearchSuggestions,
+    isCareSearchText,
+    type CareSearchChoices,
+    type CareSuggestion
+} from '~/utils/careSearch'
+
+function facility(id: string, nameEn: string, nameJa = nameEn): Facility {
+    return { id, nameEn, nameJa } as unknown as Facility
+}
+
+const CHOICES: CareSearchChoices = {
+    areas: [
+        { code: SpecialtyCategory.Dental, label: 'Dental' },
+        { code: SpecialtyCategory.SexualAndReproductiveHealth, label: 'Sexual and Reproductive Health' },
+        { code: SpecialtyCategory.WomensHealth, label: 'Women\'s Health' }
+    ],
+    specialties: [
+        { code: Specialty.Dentistry, label: 'Dentist' },
+        { code: Specialty.ObstetricsAndGynecology, label: 'Gynecologist (Ob-Gyn)' },
+        { code: Specialty.Otolaryngology, label: 'ENT Specialist (Otolaryngology)' },
+        { code: Specialty.EntSpecialist, label: 'ENT Specialist' },
+        { code: Specialty.Dermatology, label: 'Dermatologist' }
+    ],
+    services: [
+        { code: CareService.Prep, label: 'PrEP (HIV prevention)' },
+        { code: CareService.EmergencyContraception, label: 'Emergency contraception' }
+    ]
+}
+
+const label = (value: Facility) => value.nameEn
+
+function codes(suggestions: CareSuggestion[]): string[] {
+    return suggestions.map(suggestion => (suggestion.kind === 'clinic' ? `clinic:${suggestion.facility.id}` : suggestion.code))
+}
+
+describe('careSearchSuggestions', () => {
+    it('finds a specialty by an everyday English name', () => {
+        expect(codes(careSearchSuggestions('skin doctor', CHOICES, [], label))).to.deep.equal([Specialty.Dermatology])
+        expect(codes(careSearchSuggestions('ob/gyn', CHOICES, [], label))).to.deep.equal([Specialty.ObstetricsAndGynecology])
+    })
+
+    it('finds a specialty by its Japanese department name, in any width', () => {
+        expect(codes(careSearchSuggestions('耳鼻いんこう科', CHOICES, [], label))).to.deep.equal([Specialty.Otolaryngology])
+        expect(codes(careSearchSuggestions('ＥＮＴ', CHOICES, [], label))).to.deep.equal([Specialty.Otolaryngology])
+    })
+
+    it('searches one kanji, which can already name a department', () => {
+        expect(isCareSearchText('歯')).to.equal(true)
+        expect(isCareSearchText('d')).to.equal(false)
+        expect(codes(careSearchSuggestions('歯', CHOICES, [], label))).to.include(Specialty.Dentistry)
+    })
+
+    it('finds a service by another word for it, and files it under its first area', () => {
+        const [first] = careSearchSuggestions('morning after pill', CHOICES, [], label)
+        expect(first).to.deep.include({
+            kind: 'service',
+            code: CareService.EmergencyContraception,
+            area: SpecialtyCategory.SexualAndReproductiveHealth
+        })
+    })
+
+    it('puts names that start with the text before names that contain it', () => {
+        // "Dent" starts Dental and Dentist; nothing else contains it.
+        expect(codes(careSearchSuggestions('dent', CHOICES, [], label)))
+            .to.deep.equal([SpecialtyCategory.Dental, Specialty.Dentistry])
+    })
+
+    it('never suggests a hidden specialty', () => {
+        expect(codes(careSearchSuggestions('ent specialist', CHOICES, [], label))).to.not.include(Specialty.EntSpecialist)
+    })
+
+    it('suggests only care the current results offer', () => {
+        // Contraception is a real service, but no clinic in these choices lists it.
+        expect(codes(careSearchSuggestions('birth control', CHOICES, [], label))).to.deep.equal([])
+    })
+
+    it('lists clinics by name after care', () => {
+        const clinics = [facility('f1', 'Dental Office Ebisu'), facility('f2', 'Sakura Clinic', 'さくらクリニック')]
+        expect(codes(careSearchSuggestions('dental', CHOICES, clinics, label)))
+            .to.deep.equal([SpecialtyCategory.Dental, Specialty.Dentistry, 'clinic:f1'])
+        expect(codes(careSearchSuggestions('さくら', CHOICES, clinics, label))).to.deep.equal(['clinic:f2'])
+    })
+
+    it('keeps the list short and leaves room for clinics', () => {
+        const clinics = Array.from({ length: 10 }, (_, index) => facility(`f${index}`, `Clinic ${index}`))
+        const suggestions = careSearchSuggestions('clinic', CHOICES, clinics, label)
+        expect(suggestions).to.have.length(CARE_SEARCH_LIMIT)
+        expect(suggestions.every(suggestion => suggestion.kind === 'clinic')).to.equal(true)
+    })
+
+    it('suggests nothing for text too short to search', () => {
+        expect(careSearchSuggestions(' d ', CHOICES, [facility('f1', 'Dental')], label)).to.deep.equal([])
+    })
+})
+
+describe('careFilterForSuggestion', () => {
+    it('sets an area on its own', () => {
+        expect(careFilterForSuggestion({ kind: 'area', code: SpecialtyCategory.Dental, label: 'Dental' }, undefined))
+            .to.deep.equal({ specialtyGroup: SpecialtyCategory.Dental, specialties: undefined, careServices: undefined })
+    })
+
+    it('keeps the picked area when it holds the service', () => {
+        const suggestion = {
+            kind: 'service',
+            code: CareService.EmergencyContraception,
+            label: 'Emergency contraception',
+            area: SpecialtyCategory.SexualAndReproductiveHealth
+        } as const
+        expect(careFilterForSuggestion(suggestion, SpecialtyCategory.WomensHealth)).to.deep.equal({
+            specialtyGroup: SpecialtyCategory.WomensHealth,
+            specialties: undefined,
+            careServices: [CareService.EmergencyContraception]
+        })
+        expect(careFilterForSuggestion(suggestion, SpecialtyCategory.Dental).specialtyGroup)
+            .to.equal(SpecialtyCategory.SexualAndReproductiveHealth)
+    })
+
+    it('moves a specialty to its own area when the picked one does not hold it', () => {
+        const suggestion = {
+            kind: 'specialty',
+            code: Specialty.Dentistry,
+            label: 'Dentist',
+            area: SpecialtyCategory.Dental
+        } as const
+        expect(careFilterForSuggestion(suggestion, SpecialtyCategory.WomensHealth)).to.deep.equal({
+            specialtyGroup: SpecialtyCategory.Dental,
+            specialties: [Specialty.Dentistry],
+            careServices: undefined
+        })
+    })
+})

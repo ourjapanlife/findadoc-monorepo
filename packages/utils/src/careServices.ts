@@ -65,6 +65,22 @@ export const CARE_SERVICE_LABELS: Readonly<Record<CareService, VocabularyLabels>
 }
 
 /** The most services one facility may list: every value once. */
+/**
+ * Other words for each service, in English and Japanese, that people type into search. A Record, so a new
+ * service fails typecheck until it has some. Search help only.
+ */
+export const CARE_SERVICE_SEARCH_ALIASES: Readonly<Record<CareService, readonly string[]>> = {
+    [CareService.StiTesting]: ['std test', 'sti test', 'std', 'sti', 'chlamydia', 'gonorrhea', 'syphilis', '性病検査', '性病'],
+    [CareService.HivCare]: ['hiv test', 'hiv treatment', 'エイズ', 'HIV検査'],
+    [CareService.Prep]: ['pre-exposure prophylaxis', 'hiv prevention', 'プレップ'],
+    [CareService.Pep]: ['post-exposure prophylaxis', 'ペップ'],
+    [CareService.DoxyPep]: ['doxypep', 'doxycycline'],
+    [CareService.Contraception]: ['birth control', 'the pill', 'pill', 'iud', 'ピル', '低用量ピル', '避妊'],
+    [CareService.EmergencyContraception]: ['morning-after pill', 'morning after pill', 'plan b', 'アフターピル', '緊急避妊薬'],
+    [CareService.Abortion]: ['termination', 'pregnancy termination', '中絶'],
+    [CareService.GenderAffirmingCare]: ['hrt', 'hormone therapy', 'trans care', 'transition', 'gender identity', 'ホルモン療法']
+}
+
 export const CARE_SERVICES_MAX = CARE_SERVICES.length
 
 /** Why a service list is refused, or null when it is valid. */

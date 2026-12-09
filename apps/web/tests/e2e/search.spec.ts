@@ -527,6 +527,41 @@ test.describe('Search page', () => {
             await expect(page.getByRole('link', { name: 'Tokyo Family Clinic' })).toBeVisible()
         })
 
+        test('typing care sets the same filter as the lists, and the text stays on the page (#431)', async ({ page }) => {
+            await page.goto('/search')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(3)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+
+            const apiRequests: string[] = []
+            page.on('request', request => {
+                if (isApiRequest(new URL(request.url()))) apiRequests.push(request.url())
+            })
+            await page.getByTestId('search-care-text').fill('skin doctor')
+            await expect(page.getByTestId('search-care-option-DERMATOLOGY')).toBeVisible()
+            await page.getByTestId('search-care-text').press('ArrowDown')
+            await page.getByTestId('search-care-text').press('Enter')
+
+            await expect(page).toHaveURL(/specialty=dermatology/)
+            await expect(page).not.toHaveURL(/skin/)
+            await expect(page.getByTestId('search-specialty')).toHaveValue('DERMATOLOGY')
+            await expect(page.getByTestId('search-specialty')).toBeFocused()
+            await expect(cardNames(page)).toHaveText(['Sapporo Skin Clinic'])
+            expect(apiRequests).toEqual([])
+        })
+
+        test('a clinic picked by name in the search box opens its page (#431)', async ({ page }) => {
+            await page.goto('/search')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(3)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('osaka den')
+
+            await page.getByTestId('search-care-option-clinic-f2').click()
+
+            await expect(page).toHaveURL(/\/clinic\/.*--f2$/)
+        })
+
         test('filtered search URLs are noindex so they do not compete with facet pages', async ({ page }) => {
             await page.goto('/search')
             await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(0)

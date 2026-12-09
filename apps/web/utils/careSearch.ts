@@ -1,0 +1,165 @@
+import type { CareService, Facility, Specialty, SpecialtyCategory } from '@findadoc/graphql'
+import {
+    CARE_SERVICE_AREAS,
+    CARE_SERVICE_LABELS,
+    CARE_SERVICE_SEARCH_ALIASES,
+    HIDDEN_SPECIALTIES,
+    SPECIALTY_CATEGORY_LABELS,
+    SPECIALTY_CATEGORY_SEARCH_ALIASES,
+    SPECIALTY_GROUP,
+    SPECIALTY_JA_ALIASES,
+    SPECIALTY_LABELS,
+    SPECIALTY_SEARCH_ALIASES,
+    specialtiesInGroup
+} from '@findadoc/utils'
+import { matchDirectoryFacilities, normalizeFacilitySearchText } from '~/utils/directoryFacilityMatch'
+
+/**
+ * The /search text box (#431): one box that finds a care area, a doctor specialty, a clinic service, or a
+ * clinic by name. It runs on what the browser already holds, so typing sends no request, and the text
+ * never leaves the page. Picking care sets the same filter the Browse selects set.
+ */
+
+export const CARE_SUGGESTION_KIND = {
+    AREA: 'area',
+    SPECIALTY: 'specialty',
+    SERVICE: 'service',
+    CLINIC: 'clinic'
+} as const
+
+export type CareSuggestion
+    = | { kind: typeof CARE_SUGGESTION_KIND.AREA, code: SpecialtyCategory, label: string }
+      | { kind: typeof CARE_SUGGESTION_KIND.SPECIALTY, code: Specialty, label: string, area: SpecialtyCategory }
+      | { kind: typeof CARE_SUGGESTION_KIND.SERVICE, code: CareService, label: string, area: SpecialtyCategory }
+      | { kind: typeof CARE_SUGGESTION_KIND.CLINIC, facility: Facility, label: string }
+
+/** At most this many rows in all, care first. */
+export const CARE_SEARCH_LIMIT = 8
+/** Care takes up to this many rows when clinics match too, so a clinic name is never pushed off the list. */
+const CARE_ROWS_WITH_CLINICS = 5
+
+/** The care the current results offer, already labelled in the reader's language. */
+export type CareSearchChoices = {
+    areas: readonly { code: SpecialtyCategory, label: string }[]
+    specialties: readonly { code: Specialty, label: string }[]
+    services: readonly { code: CareService, label: string }[]
+}
+
+/**
+ * Whether the text is long enough to search. One letter matches most of the list; one kanji or kana
+ * (歯, 目) can already name a department.
+ */
+export function isCareSearchText(text: string): boolean {
+    const needle = normalizeFacilitySearchText(text)
+    return needle.length >= 2 || /[^\p{ASCII}]/u.test(needle)
+}
+
+/**
+ * 0 when a name starts with the text, 1 when a later word in it does, undefined otherwise. "ent" finds
+ * "ENT Specialist" but not "dental". Japanese and Chinese have no spaces, so there any part of a name counts.
+ */
+function rank(names: readonly string[], needle: string): number | undefined {
+    const anywhere = /[^\p{ASCII}]/u.test(needle)
+    let best: number | undefined
+    for (const name of names) {
+        const words = name.normalize('NFKC').split(/[^\p{Letter}\p{Number}]+/u).filter(Boolean)
+        if (normalizeFacilitySearchText(name).startsWith(needle)) return 0
+        const fromWord = words.some((_, index) => index > 0
+          && normalizeFacilitySearchText(words.slice(index).join('')).startsWith(needle))
+        if (fromWord || (anywhere && normalizeFacilitySearchText(name).includes(needle))) best = 1
+    }
+    return best
+}
+
+function areaNames(code: SpecialtyCategory, label: string): string[] {
+    const labels = SPECIALTY_CATEGORY_LABELS[code]
+    return [label, labels.nameEn, labels.nameJa, ...SPECIALTY_CATEGORY_SEARCH_ALIASES[code] ?? []]
+}
+
+function specialtyNames(code: Specialty, label: string): string[] {
+    const labels = SPECIALTY_LABELS[code]
+    return [label, labels.nameEn, labels.nameJa, ...SPECIALTY_JA_ALIASES[code], ...SPECIALTY_SEARCH_ALIASES[code] ?? []]
+}
+
+function serviceNames(code: CareService, label: string): string[] {
+    const labels = CARE_SERVICE_LABELS[code]
+    return [label, labels.nameEn, labels.nameJa, ...CARE_SERVICE_SEARCH_ALIASES[code]]
+}
+
+/** Care suggestions in rank order: starts-with first, then areas, services, and specialties, each in list order. */
+function matchCare(choices: CareSearchChoices, needle: string): CareSuggestion[] {
+    const ranked: { rank: number, suggestion: CareSuggestion }[] = []
+    for (const { code, label } of choices.areas) {
+        const found = rank(areaNames(code, label), needle)
+        if (found !== undefined) ranked.push({ rank: found, suggestion: { kind: CARE_SUGGESTION_KIND.AREA, code, label } })
+    }
+    for (const { code, label } of choices.services) {
+        const found = rank(serviceNames(code, label), needle)
+        const area = CARE_SERVICE_AREAS[code][0]
+        if (found !== undefined && area !== undefined) {
+            ranked.push({ rank: found, suggestion: { kind: CARE_SUGGESTION_KIND.SERVICE, code, label, area } })
+        }
+    }
+    for (const { code, label } of choices.specialties) {
+        const found = HIDDEN_SPECIALTIES.has(code) ? undefined : rank(specialtyNames(code, label), needle)
+        if (found !== undefined) {
+            const suggestion = { kind: CARE_SUGGESTION_KIND.SPECIALTY, code, label, area: SPECIALTY_GROUP[code] }
+            ranked.push({ rank: found, suggestion })
+        }
+    }
+    // A stable sort keeps areas, services, and specialties in that order within a rank.
+    return ranked.sort((a, b) => a.rank - b.rank).map(entry => entry.suggestion)
+}
+
+/**
+ * Care and clinics that match the text: care first, then clinics, at most `CARE_SEARCH_LIMIT` rows. Only
+ * care the current results offer is suggested, so a pick never leads to an empty list.
+ */
+export function careSearchSuggestions(
+    text: string,
+    choices: CareSearchChoices,
+    facilities: readonly Facility[],
+    clinicLabel: (facility: Facility) => string
+): CareSuggestion[] {
+    if (!isCareSearchText(text)) {
+        return []
+    }
+    const needle = normalizeFacilitySearchText(text)
+    const care = matchCare(choices, needle)
+    const clinics = matchDirectoryFacilities(facilities, text, CARE_SEARCH_LIMIT)
+        .map(facility => ({ kind: CARE_SUGGESTION_KIND.CLINIC, facility, label: clinicLabel(facility) }) as const)
+    const careRows = clinics.length ? Math.max(CARE_ROWS_WITH_CLINICS, CARE_SEARCH_LIMIT - clinics.length) : CARE_SEARCH_LIMIT
+    const shownCare = care.slice(0, careRows)
+    return [...shownCare, ...clinics.slice(0, CARE_SEARCH_LIMIT - shownCare.length)]
+}
+
+/** The care filter a picked suggestion sets, the same values the Browse selects hold. */
+export type CareFilter = {
+    specialtyGroup: SpecialtyCategory
+    specialties: Specialty[] | undefined
+    careServices: CareService[] | undefined
+}
+
+/**
+ * The filter for a picked area, specialty, or service. A specialty or service keeps the area already picked
+ * when that area holds it (contraception under Women's Health stays there), and otherwise takes its own.
+ */
+export function careFilterForSuggestion(
+    suggestion: Exclude<CareSuggestion, { kind: typeof CARE_SUGGESTION_KIND.CLINIC }>,
+    currentArea: SpecialtyCategory | undefined
+): CareFilter {
+    switch (suggestion.kind) {
+        case CARE_SUGGESTION_KIND.AREA:
+            return { specialtyGroup: suggestion.code, specialties: undefined, careServices: undefined }
+        case CARE_SUGGESTION_KIND.SPECIALTY: {
+            const keep = currentArea !== undefined && specialtiesInGroup(currentArea).includes(suggestion.code)
+            const specialtyGroup = keep ? currentArea : suggestion.area
+            return { specialtyGroup, specialties: [suggestion.code], careServices: undefined }
+        }
+        default: {
+            const keep = currentArea !== undefined && CARE_SERVICE_AREAS[suggestion.code].includes(currentArea)
+            const specialtyGroup = keep ? currentArea : suggestion.area
+            return { specialtyGroup, specialties: undefined, careServices: [suggestion.code] }
+        }
+    }
+}

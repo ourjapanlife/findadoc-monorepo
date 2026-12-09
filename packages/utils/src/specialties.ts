@@ -358,6 +358,45 @@ export const SPECIALTY_CATEGORY_LABELS: Readonly<Record<SpecialtyCategory, Vocab
     [SpecialtyCategory.WomensHealth]: { nameEn: 'Women\'s Health', nameJa: '女性医療' }
 }
 
+/**
+ * Everyday English names people type for a specialty, on top of its labels and Japanese department names.
+ * Search help only: a word here never files a professional under a specialty.
+ */
+export const SPECIALTY_SEARCH_ALIASES: Readonly<Partial<Record<Specialty, readonly string[]>>> = {
+    [Specialty.AllergyAndImmunology]: ['allergy', 'hay fever', 'kafunsho'],
+    [Specialty.Cardiology]: ['heart doctor', 'cardio'],
+    [Specialty.Dentistry]: ['dental', 'teeth', 'tooth', 'cavity'],
+    [Specialty.Dermatology]: ['skin doctor', 'skin', 'derm', 'acne', 'eczema'],
+    [Specialty.EndocrinologyAndDiabetes]: ['diabetes', 'thyroid', 'hormones'],
+    [Specialty.FamilyMedicine]: ['family doctor', 'gp', 'general practitioner'],
+    [Specialty.Gastroenterology]: ['gi', 'stomach', 'gut'],
+    [Specialty.GeneralMedicine]: ['gp', 'general practitioner'],
+    [Specialty.InternalMedicine]: ['naika', 'gp', 'general practitioner'],
+    [Specialty.Nephrology]: ['kidney'],
+    [Specialty.Neurology]: ['neuro', 'headache'],
+    [Specialty.ObstetricsAndGynecology]: ['obgyn', 'ob/gyn', 'gyno', 'obstetrician', 'gynaecologist', 'pregnancy'],
+    [Specialty.Ophthalmology]: ['eye doctor', 'eyes'],
+    [Specialty.Optometry]: ['eye test', 'glasses', 'contact lenses'],
+    [Specialty.Orthodontics]: ['braces'],
+    [Specialty.OrthopedicSurgery]: ['orthopaedic', 'bones', 'joints', 'back pain', 'seikei geka'],
+    [Specialty.Otolaryngology]: ['ent', 'ear nose and throat', 'ears', 'jibika'],
+    [Specialty.Pediatrics]: ['paediatrician', 'kids doctor', 'children', 'baby', 'shonika'],
+    [Specialty.Physiotherapy]: ['physio', 'pt'],
+    [Specialty.Psychiatry]: ['mental health', 'depression', 'anxiety', 'adhd'],
+    [Specialty.PsychosomaticMedicine]: ['stress', 'shinryo naika'],
+    [Specialty.Pulmonology]: ['lungs', 'asthma'],
+    [Specialty.ReproductiveMedicine]: ['fertility', 'ivf', 'infertility'],
+    [Specialty.Urology]: ['bladder', 'prostate']
+}
+
+/** Everyday words for a care area, in English and Japanese, on top of its labels. Search help only. */
+export const SPECIALTY_CATEGORY_SEARCH_ALIASES: Readonly<Partial<Record<SpecialtyCategory, readonly string[]>>> = {
+    [SpecialtyCategory.LgbtqCare]: ['lgbt', 'lgbtq', 'queer', 'trans', 'transgender', 'gay', 'lesbian', 'bisexual', 'クィア'],
+    [SpecialtyCategory.MentalHealth]: ['therapy', 'counselling', 'counseling', 'カウンセリング', 'メンタル'],
+    [SpecialtyCategory.SexualAndReproductiveHealth]: ['sexual health', 'std', 'sti', '性病', '性の健康'],
+    [SpecialtyCategory.WomensHealth]: ['women', 'womens health', '婦人科', 'レディース']
+}
+
 /** The categories a specialty is filed under, in category display order. Every specialty has at least its group. */
 export function categoriesOfSpecialty(code: Specialty): SpecialtyCategory[] {
     return SPECIALTY_CATEGORY_DISPLAY_ORDER.filter(category => SPECIALTY_CATEGORY_MEMBERS[category].includes(code))
