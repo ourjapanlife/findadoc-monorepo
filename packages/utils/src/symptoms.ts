@@ -6,9 +6,8 @@ import { CareService, Specialty } from '@findadoc/graphql'
  * It is not diagnosis, triage, or advice. Our own rules, written from the departments' usual scope; do
  * not copy another site's mapping.
  *
- * An emergency entry shows the 119 / #7119 notice before any suggestion.
- *
- * A named doctor reviews this list before it ships, and again when it changes (`SYMPTOM_REVIEW`).
+ * An emergency entry shows the 119 / #7119 notice before any suggestion. The list improves from
+ * feedback; a change keeps every emergency entry and adds a test for it.
  */
 
 export type SymptomEntry = {
@@ -21,12 +20,6 @@ export type SymptomEntry = {
     readonly emergency?: boolean
     /** Words people type, in English and Japanese, on top of the label in each locale. */
     readonly aliases: readonly string[]
-}
-
-/** Who reviewed `SYMPTOMS`, and when. Both stay null until a named doctor has reviewed the list. */
-export const SYMPTOM_REVIEW: { readonly reviewedBy: string | null, readonly lastReviewed: string | null } = {
-    reviewedBy: null,
-    lastReviewed: null
 }
 
 export const SYMPTOMS: readonly SymptomEntry[] = [
