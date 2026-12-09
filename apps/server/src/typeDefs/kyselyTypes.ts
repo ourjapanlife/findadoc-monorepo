@@ -42,6 +42,8 @@ export interface FacilitiesTable {
     source: string | null
     verification_status: string
     supported_languages: ColumnType<gqlTypes.Locale[], string, string>
+    /** Care services (#430). Defaults to [] (unknown). May come back as a JSON string. */
+    care_services: ColumnType<gqlTypes.CareService[] | string, string | undefined, string>
     japanese_insurance: ColumnType<
         gqlTypes.JapaneseInsurance | null,
         gqlTypes.JapaneseInsurance | null | undefined,

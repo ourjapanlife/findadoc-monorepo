@@ -113,6 +113,7 @@ export const facilitySelection = selection<Facility>({
     paymentOptions: block('paymentOptions', paymentOptionSelection),
     source: true,
     supportedLanguages: true,
+    careServices: true,
     updatedDate: true,
     verificationStatus: true,
     online: true

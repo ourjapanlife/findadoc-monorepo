@@ -229,6 +229,7 @@
             v-model:japanese="fields.additionalInfoJa"
         />
         <ModSupportedLanguagesField v-model="fields.supportedLanguages" />
+        <ModCareServicesField v-model="fields.careServices" />
         <ModFacilityVerificationField
             v-if="isEditFacilityScreen"
             v-model="fields.verificationStatus"

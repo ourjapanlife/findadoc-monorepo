@@ -82,7 +82,7 @@
     "heroHeading": "Temukan dokter yang berbicara dalam bahasa Anda",
     "heroImageAlt": "Empat tenaga kesehatan dari latar belakang yang berbeda berdiri bersama",
     "heroLead": "Cari klinik dan tenaga kesehatan di seluruh Jepang, disaring berdasarkan bahasa yang benar-benar dikuasai oleh stafnya.",
-    "searchSpecialtyLabel": "Apa yang Anda butuhkan?",
+    "searchSpecialtyLabel": "Perawatan apa yang Anda cari?",
     "searchLanguageLabel": "Dalam bahasa apa?",
     "searchAreaLabel": "Di mana?",
     "searchAnyArea": "Di mana saja di Jepang",
@@ -115,7 +115,7 @@
     "contributeHeading": "Tahu klinik yang belum ada di daftar kami?",
     "contributeBody": "Siapa pun dapat mengusulkan klinik atau dokter. Moderator kami memeriksa setiap pengajuan sebelum ditayangkan.",
     "contributeCta": "Tambahkan dokter",
-    "searchSubspecialtyLabel": "Subspesialis",
+    "searchSubspecialtyLabel": "Perawatan khusus",
     "popularHeading": "Pencarian populer",
     "moreOptions": "Opsi lainnya"
   },
@@ -422,9 +422,11 @@
     "facilityRetry": "Coba lagi"
   },
   "searchBar": {
-    "allSpecialties": "Semua Spesialisasi",
+    "allSpecialties": "Semua perawatan",
     "resultsFound": "Tidak ada hasil | 1 hasil ditemukan | {n} hasil ditemukan",
-    "allSubspecialties": "Semua subspesialis"
+    "allSubspecialties": "Semua di bidang ini",
+    "careServicesGroup": "Layanan klinik",
+    "specialtiesGroup": "Spesialisasi dokter"
   },
   "searchResultsList": {
     "loadMore": "Muat Lebih Banyak",
@@ -548,7 +550,9 @@
     "heartAndCirculation": "Jantung dan Pembuluh Darah",
     "lungsAndBreathing": "Paru dan Pernapasan",
     "pharmacyAndGenetics": "Farmasi dan Genetika",
-    "surgeryAndAnesthesia": "Bedah dan Anestesi"
+    "surgeryAndAnesthesia": "Bedah dan Anestesi",
+    "sexualAndReproductiveHealth": "Kesehatan Seksual dan Reproduksi",
+    "lgbtqCare": "Layanan Kesehatan LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -910,7 +914,9 @@
     "professionalRemoving": "Dihapus saat Perbarui",
     "professionalRemove": "Hapus {name}",
     "professionalUndo": "Batalkan",
-    "professionalUndoLabel": "Pertahankan {name}"
+    "professionalUndoLabel": "Pertahankan {name}",
+    "careServicesLabel": "Layanan yang tersedia",
+    "careServicesHint": "Centang hanya layanan yang dikonfirmasi oleh situs web klinik atau telepon. Tidak dicentang berarti tidak diketahui. Centang aborsi hanya jika klinik menyebut dokter yang ditunjuk berdasarkan Undang-Undang Kesehatan Ibu (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "ID Fasilitas diperlukan untuk memperbarui Fasilitas",
@@ -1124,7 +1130,21 @@
     "chipSelfPay": "Hanya bayar mandiri",
     "doctorsMatch": "{n} dari {total} dokter cocok dengan filter Anda | {n} dari {total} dokter cocok dengan filter Anda",
     "doctorsMatchShort": "{n} dari {total} cocok | {n} dari {total} cocok",
-    "matchesTag": "Cocok"
+    "matchesTag": "Cocok",
+    "openTimeLabel": "Jam buka",
+    "openNow": "Buka sekarang",
+    "openWeekends": "Akhir pekan",
+    "openHolidays": "Hari libur nasional",
+    "openAll": "Semua klinik",
+    "openTimeHint": "Klinik yang buka tampil lebih dulu, lalu klinik tanpa jam buka tercatat. Klinik yang tutup tetap ada di akhir daftar, ditandai tutup.",
+    "openWeekendsChip": "Buka akhir pekan",
+    "openHolidaysChip": "Buka hari libur nasional",
+    "cardOpenNow": "Buka sekarang",
+    "cardClosedNow": "Tutup sekarang",
+    "cardOpenWeekends": "Buka akhir pekan",
+    "cardClosedWeekends": "Tutup akhir pekan",
+    "cardOpenHolidays": "Buka hari libur nasional",
+    "cardClosedHolidays": "Tutup hari libur nasional"
   },
   "breadcrumbs": {
     "navLabel": "Navigasi jalur",
@@ -1874,5 +1894,17 @@
     "PhD": "Doktor filsafat",
     "PharmD": "Doktor farmasi",
     "PsyD": "Doktor psikologi"
+  },
+  "careServices": {
+    "listLabel": "Layanan",
+    "stiTesting": "Tes IMS",
+    "hivCare": "Perawatan HIV",
+    "prep": "PrEP (pencegahan HIV)",
+    "pep": "PEP (setelah kemungkinan paparan HIV)",
+    "doxyPep": "Doxy-PEP (pencegahan IMS)",
+    "contraception": "Kontrasepsi",
+    "emergencyContraception": "Kontrasepsi darurat",
+    "abortion": "Aborsi",
+    "genderAffirmingCare": "Perawatan afirmasi gender"
   }
 }

@@ -4,7 +4,13 @@ import { ErrorCode, Result } from '../result.js'
 import { LIST_QUERY_MAX } from '../search/listQuery.js'
 import { licenseColumnsForDegrees } from '../licenses/professionalLicense.js'
 import { hasScriptTags, isInvalidName } from '../../utils/stringUtils.js'
-import { UUID_REGEX, validateContactInput, validateGooglePlaceId, validatePaymentOptions } from './validateFacility.js'
+import {
+    UUID_REGEX,
+    validateCareServices,
+    validateContactInput,
+    validateGooglePlaceId,
+    validatePaymentOptions
+} from './validateFacility.js'
 import {
     validateNames,
     validateDegrees,
@@ -539,6 +545,7 @@ export function validateUpdateSubmissionInput(
 
         validateGooglePlaceId(input.facility.googlePlaceId, validationResults, 'facility.googlePlaceId')
         validatePaymentOptions(input.facility.paymentOptions, validationResults, 'facility.paymentOptions')
+        validateCareServices(input.facility.careServices, validationResults, 'facility.careServices')
         if (input.facility.cityId && !UUID_REGEX.test(input.facility.cityId)) {
             validationResults.hasErrors = true
             validationResults.errors?.push({ field: 'facility.cityId', errorCode: ErrorCode.INVALID_ID, httpStatus: 400 })

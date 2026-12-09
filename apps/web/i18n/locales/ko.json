@@ -82,7 +82,7 @@
     "heroHeading": "당신이 쓰는 말로 진료하는 의사를 찾으세요",
     "heroImageAlt": "다양한 배경의 의료인 네 명이 함께 서 있는 모습",
     "heroLead": "일본 전역의 병원과 의료인을, 직원이 실제로 구사하는 언어로 검색하세요.",
-    "searchSpecialtyLabel": "어떤 진료가 필요하신가요?",
+    "searchSpecialtyLabel": "어떤 진료를 찾고 계신가요?",
     "searchLanguageLabel": "어떤 언어로 진료받으시겠어요?",
     "searchAreaLabel": "어느 지역인가요?",
     "searchAnyArea": "일본 전역",
@@ -115,7 +115,7 @@
     "contributeHeading": "아직 없는 병원을 알고 계신가요?",
     "contributeBody": "누구나 병원이나 의사를 제안할 수 있습니다. 공개 전에 모더레이터가 모든 제보를 확인합니다.",
     "contributeCta": "의사 추가",
-    "searchSubspecialtyLabel": "세부 진료과",
+    "searchSubspecialtyLabel": "세부 진료",
     "popularHeading": "인기 검색",
     "moreOptions": "추가 옵션"
   },
@@ -422,9 +422,11 @@
     "facilityRetry": "다시 시도"
   },
   "searchBar": {
-    "allSpecialties": "모든 진료 과목",
+    "allSpecialties": "모든 진료",
     "resultsFound": "결과 없음 | 결과 1건 | 결과 {n}건",
-    "allSubspecialties": "모든 세부 진료과"
+    "allSubspecialties": "이 분야 전체",
+    "careServicesGroup": "클리닉 서비스",
+    "specialtiesGroup": "의사 전문 분야"
   },
   "searchResultsList": {
     "loadMore": "더 보기",
@@ -548,7 +550,9 @@
     "heartAndCirculation": "심장·순환기",
     "lungsAndBreathing": "호흡기",
     "pharmacyAndGenetics": "약국·유전",
-    "surgeryAndAnesthesia": "외과·마취과"
+    "surgeryAndAnesthesia": "외과·마취과",
+    "sexualAndReproductiveHealth": "성·생식 건강",
+    "lgbtqCare": "LGBTQ+ 의료"
   },
   "regions": {
     "hokkaido": "홋카이도",
@@ -910,7 +914,9 @@
     "professionalRemoving": "업데이트 시 삭제",
     "professionalRemove": "{name} 삭제",
     "professionalUndo": "실행 취소",
-    "professionalUndoLabel": "{name} 유지"
+    "professionalUndoLabel": "{name} 유지",
+    "careServicesLabel": "제공 서비스",
+    "careServicesHint": "클리닉 웹사이트나 전화로 확인된 서비스만 체크하세요. 체크하지 않으면 '알 수 없음'입니다. 임신 중절은 클리닉이 모체보호법 지정의(母体保護法指定医)를 밝힌 경우에만 체크하세요."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "의료기관을 업데이트하려면 의료기관 ID가 필요합니다",
@@ -1112,7 +1118,21 @@
     "chipSelfPay": "자비 진료만",
     "doctorsMatch": "의사 {total}명 중 {n}명이 필터와 일치 | 의사 {total}명 중 {n}명이 필터와 일치",
     "doctorsMatchShort": "{total}명 중 {n}명 일치 | {total}명 중 {n}명 일치",
-    "matchesTag": "일치"
+    "matchesTag": "일치",
+    "openTimeLabel": "진료 시간",
+    "openNow": "현재 진료 중",
+    "openWeekends": "주말",
+    "openHolidays": "공휴일",
+    "openAll": "모든 클리닉",
+    "openTimeHint": "진료 중인 클리닉이 먼저, 그다음 진료 시간이 등록되지 않은 클리닉이 표시됩니다. 진료하지 않는 클리닉도 휴진으로 표시되어 목록 끝에 남습니다.",
+    "openWeekendsChip": "주말 진료",
+    "openHolidaysChip": "공휴일 진료",
+    "cardOpenNow": "진료 중",
+    "cardClosedNow": "지금은 진료 시간이 아님",
+    "cardOpenWeekends": "주말 진료",
+    "cardClosedWeekends": "주말 휴진",
+    "cardOpenHolidays": "공휴일 진료",
+    "cardClosedHolidays": "공휴일 휴진"
   },
   "breadcrumbs": {
     "navLabel": "탐색 경로",
@@ -1874,5 +1894,17 @@
     "PhD": "철학 박사",
     "PharmD": "약학 박사",
     "PsyD": "심리학 박사"
+  },
+  "careServices": {
+    "listLabel": "제공 서비스",
+    "stiTesting": "성병 검사",
+    "hivCare": "HIV 진료",
+    "prep": "PrEP(HIV 노출 전 예방)",
+    "pep": "PEP(HIV 노출 후 예방)",
+    "doxyPep": "Doxy-PEP(성병 예방)",
+    "contraception": "피임",
+    "emergencyContraception": "응급 피임",
+    "abortion": "임신 중절",
+    "genderAffirmingCare": "성별 확정 의료"
   }
 }

@@ -1,5 +1,10 @@
 import * as gqlTypes from '@findadoc/graphql'
-import { cleanAdditionalInfo, normalizeOpeningHours, normalizePaymentOptions } from '@findadoc/utils'
+import {
+    cleanAdditionalInfo,
+    normalizeCareServices,
+    normalizeOpeningHours,
+    normalizePaymentOptions
+} from '@findadoc/utils'
 import { db } from '../kyselyClient.js'
 import { ErrorCode, Result } from '../result.js'
 import { logger, errorLogFields } from '../logger.js'
@@ -297,6 +302,9 @@ export function buildFacilityUpdatePatch(
     }
     if (fields.supportedLanguages !== undefined) {
         updatePatch.supported_languages = JSON.stringify(uniqueLocales(fields.supportedLanguages ?? []))
+    }
+    if (fields.careServices !== undefined) {
+        updatePatch.care_services = JSON.stringify(normalizeCareServices(fields.careServices ?? []))
     }
     if (fields.japaneseInsurance !== undefined) {
         updatePatch.japanese_insurance = fields.japaneseInsurance ?? null
@@ -827,6 +835,7 @@ export async function createFacility(
                     source: facilityInput.source ?? FacilitySource.Manual,
                     verification_status: verificationStatus,
                     supported_languages: JSON.stringify(uniqueLocales(facilityInput.supportedLanguages ?? [])),
+                    care_services: JSON.stringify(normalizeCareServices(facilityInput.careServices ?? [])),
                     japanese_insurance: facilityInput.japaneseInsurance ?? null,
                     japanese_insurance_source:
                         facilityInput.japaneseInsurance === gqlTypes.JapaneseInsurance.NotAccepted

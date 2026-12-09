@@ -82,7 +82,7 @@
     "heroHeading": "तपाईंको भाषा बोल्ने डाक्टर खोज्नुहोस्",
     "heroImageAlt": "फरक-फरक पृष्ठभूमिका चार जना स्वास्थ्यकर्मी सँगै उभिएका",
     "heroLead": "कर्मचारीले वास्तवमै बोल्ने भाषा अनुसार छानेर जापानभरिका क्लिनिक र स्वास्थ्यकर्मीहरू खोज्नुहोस्।",
-    "searchSpecialtyLabel": "तपाईंलाई के चाहिएको छ?",
+    "searchSpecialtyLabel": "तपाईं कस्तो उपचार खोज्दै हुनुहुन्छ?",
     "searchLanguageLabel": "कुन भाषामा?",
     "searchAreaLabel": "कहाँ?",
     "searchAnyArea": "जापानको जुनसुकै ठाउँ",
@@ -115,7 +115,7 @@
     "contributeHeading": "हाम्रो सूचीमा नभएको क्लिनिक थाहा छ?",
     "contributeBody": "जो कोहीले क्लिनिक वा डाक्टर सुझाव दिन सक्नुहुन्छ। प्रकाशित हुनुअघि हाम्रा मोडरेटरहरूले हरेक विवरण जाँच गर्छन्।",
     "contributeCta": "डाक्टर थप्नुहोस्",
-    "searchSubspecialtyLabel": "उप-विशेषज्ञता",
+    "searchSubspecialtyLabel": "विशेष उपचार",
     "popularHeading": "लोकप्रिय खोजहरू",
     "moreOptions": "थप विकल्पहरू"
   },
@@ -422,9 +422,11 @@
     "facilityRetry": "फेरि प्रयास गर्नुहोस्"
   },
   "searchBar": {
-    "allSpecialties": "सबै विशेषज्ञता",
+    "allSpecialties": "जुनसुकै उपचार",
     "resultsFound": "कुनै नतिजा छैन | 1 नतिजा भेटियो | {n} नतिजा भेटिए",
-    "allSubspecialties": "सबै उप-विशेषज्ञता"
+    "allSubspecialties": "यस क्षेत्रको जुनसुकै उपचार",
+    "careServicesGroup": "क्लिनिकका सेवाहरू",
+    "specialtiesGroup": "डाक्टरका विशेषज्ञता"
   },
   "searchResultsList": {
     "loadMore": "थप लोड गर्नुहोस्",
@@ -548,7 +550,9 @@
     "heartAndCirculation": "मुटु र रक्तसञ्चार",
     "lungsAndBreathing": "फोक्सो र श्वासप्रश्वास",
     "pharmacyAndGenetics": "फार्मेसी र आनुवंशिकी",
-    "surgeryAndAnesthesia": "शल्यक्रिया र एनेस्थेसिया"
+    "surgeryAndAnesthesia": "शल्यक्रिया र एनेस्थेसिया",
+    "sexualAndReproductiveHealth": "यौन तथा प्रजनन स्वास्थ्य",
+    "lgbtqCare": "LGBTQ+ स्वास्थ्य सेवा"
   },
   "regions": {
     "hokkaido": "होक्काइडो",
@@ -910,7 +914,9 @@
     "professionalRemoving": "अपडेटमा हटाइन्छ",
     "professionalRemove": "{name} हटाउनुहोस्",
     "professionalUndo": "पूर्ववत् गर्नुहोस्",
-    "professionalUndoLabel": "{name} राख्नुहोस्"
+    "professionalUndoLabel": "{name} राख्नुहोस्",
+    "careServicesLabel": "उपलब्ध सेवाहरू",
+    "careServicesHint": "क्लिनिकको वेबसाइट वा फोनले पुष्टि गरेका सेवाहरूमा मात्र चिन्ह लगाउनुहोस्। चिन्ह नलगाएको भए अज्ञात हो। गर्भपतनमा क्लिनिकले मातृ स्वास्थ्य ऐनअन्तर्गत तोकिएका चिकित्सक (母体保護法指定医) को नाम दिएमा मात्र चिन्ह लगाउनुहोस्।"
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "संस्था अद्यावधिक गर्न संस्थाको ID आवश्यक छ",
@@ -1124,7 +1130,21 @@
     "chipSelfPay": "आफैँ भुक्तानी मात्र",
     "doctorsMatch": "{total} जना डाक्टरमध्ये {n} जना तपाईंको फिल्टरसँग मिल्छन् | {total} जना डाक्टरमध्ये {n} जना तपाईंको फिल्टरसँग मिल्छन्",
     "doctorsMatchShort": "{total} मध्ये {n} मिल्छन् | {total} मध्ये {n} मिल्छन्",
-    "matchesTag": "मिल्छ"
+    "matchesTag": "मिल्छ",
+    "openTimeLabel": "खुल्ने समय",
+    "openNow": "अहिले खुला",
+    "openWeekends": "सप्ताहन्त",
+    "openHolidays": "सार्वजनिक बिदा",
+    "openAll": "सबै क्लिनिक",
+    "openTimeHint": "खुला क्लिनिकहरू पहिले, त्यसपछि समय नलेखिएका क्लिनिकहरू देखिन्छन्। बन्द क्लिनिकहरू बन्द भनी चिन्ह लगाएर सूचीको अन्त्यमा रहन्छन्।",
+    "openWeekendsChip": "सप्ताहन्तमा खुला",
+    "openHolidaysChip": "सार्वजनिक बिदामा खुला",
+    "cardOpenNow": "अहिले खुला",
+    "cardClosedNow": "अहिले बन्द",
+    "cardOpenWeekends": "सप्ताहन्तमा खुला",
+    "cardClosedWeekends": "सप्ताहन्तमा बन्द",
+    "cardOpenHolidays": "सार्वजनिक बिदामा खुला",
+    "cardClosedHolidays": "सार्वजनिक बिदामा बन्द"
   },
   "breadcrumbs": {
     "navLabel": "ब्रेडक्रम्ब",
@@ -1874,5 +1894,17 @@
     "PhD": "विद्यावारिधि",
     "PharmD": "फार्मेसी डाक्टर",
     "PsyD": "मनोविज्ञान डाक्टर"
+  },
+  "careServices": {
+    "listLabel": "सेवाहरू",
+    "stiTesting": "यौन संक्रमण (STI) परीक्षण",
+    "hivCare": "HIV उपचार",
+    "prep": "PrEP (HIV रोकथाम)",
+    "pep": "PEP (HIV सम्पर्कपछिको रोकथाम)",
+    "doxyPep": "Doxy-PEP (यौन संक्रमण रोकथाम)",
+    "contraception": "गर्भनिरोध",
+    "emergencyContraception": "आपतकालीन गर्भनिरोध",
+    "abortion": "गर्भपतन",
+    "genderAffirmingCare": "लैङ्गिक पुष्टि उपचार"
   }
 }

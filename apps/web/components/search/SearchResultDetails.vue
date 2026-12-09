@@ -134,6 +134,7 @@
             </dl>
             <OpeningToday :hours="facility.openingHours" />
             <JapaneseInsuranceNote :value="facility.japaneseInsurance" />
+            <CareServicePills :services="facility.careServices" />
         </header>
 
         <!-- Hours and the note show only when a moderator has filled them (#294). -->

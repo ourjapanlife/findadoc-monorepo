@@ -1,10 +1,12 @@
 import { computed } from 'vue'
-import type { HealthcareProfessional } from '@findadoc/graphql'
+import type { CareService, HealthcareProfessional } from '@findadoc/graphql'
 import { useNearMeStore } from '~/stores/nearMeStore'
 import { SEARCH_RESULTS_PER_PAGE, useSearchResultsStore } from '~/stores/searchResultsStore'
 import { NEAR_ME_SORT, sortByDistance } from '~/utils/nearMe'
-import { filterDirectory, type FacilitySearchResult } from '~/utils/searchDirectory'
+import { filterDirectory, offeredCare, type FacilitySearchResult } from '~/utils/searchDirectory'
 import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
+import { useJapanNow } from '~/composables/useJapanNow'
+import { availableOpenTimesFor, sortByOpenTime } from '~/utils/searchOpenTime'
 
 /**
  * The /search directory and the results built from it (#242).
@@ -34,6 +36,20 @@ export function useSearchDirectory() {
     const filteredResults = computed<FacilitySearchResult[]>(() =>
         filterDirectory(facilities.value, professionals.value, store.filters))
 
+    /*
+     * The specialties and services that clinics matching everything else in the search (place, language,
+     * more filters) still offer, so the picker hides a choice that would show nothing. New care areas stay
+     * out of the picker until moderators record a service there. Undefined until the directory loads.
+     */
+    const offered = computed(() => hasDirectory.value
+        ? offeredCare(facilities.value, professionals.value, store.filters)
+        : undefined)
+    const offeredSpecialties = computed(() => offered.value?.specialties)
+    const offeredCareServices = computed(() => offered.value?.services ?? new Set<CareService>())
+
+    /** The open times at least one matching clinic is open for. Open now and All clinics always show. */
+    const availableOpenTimes = computed(() => availableOpenTimesFor(filteredResults.value))
+
     /** True while results are in distance order: the visitor chose it and a position is known. */
     const isSortedByDistance = computed(() => store.sort === NEAR_ME_SORT && nearMe.position !== undefined)
 
@@ -41,11 +57,18 @@ export function useSearchDirectory() {
      * "Near me" orders the filtered results and removes none, so it combines with every filter.
      * Without a position yet (a shared `?sort=near` link), the directory order stands.
      */
+    const japanNow = useJapanNow()
+
+    /*
+     * Then the "Open" pill orders them into open, unknown, and closed, keeping the order inside each
+     * group, so a distance sort still holds. It removes nobody.
+     */
     const searchResultsList = computed<FacilitySearchResult[]>(() => {
         const origin = nearMe.position
-        return isSortedByDistance.value && origin
+        const ordered = isSortedByDistance.value && origin
             ? sortByDistance(filteredResults.value, origin)
             : filteredResults.value
+        return sortByOpenTime(ordered, store.selectedOpenTime, japanNow.value)
     })
 
     const totalResults = computed(() => searchResultsList.value.length)
@@ -99,6 +122,9 @@ export function useSearchDirectory() {
         totalResults,
         hasMore,
         loadMore,
-        activeFacility
+        activeFacility,
+        offeredSpecialties,
+        offeredCareServices,
+        availableOpenTimes
     }
 }

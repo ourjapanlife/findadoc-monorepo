@@ -330,9 +330,11 @@
     "facilityRetry": "Thử lại"
   },
   "searchBar": {
-    "allSpecialties": "Tất cả chuyên khoa",
+    "allSpecialties": "Mọi loại chăm sóc",
     "resultsFound": "Không có kết quả | 1 kết quả | {n} kết quả",
-    "allSubspecialties": "Tất cả chuyên khoa sâu"
+    "allSubspecialties": "Tất cả trong lĩnh vực này",
+    "careServicesGroup": "Dịch vụ của phòng khám",
+    "specialtiesGroup": "Chuyên khoa của bác sĩ"
   },
   "searchResultsList": {
     "loadMore": "Tải thêm",
@@ -723,7 +725,9 @@
     "professionalRemoving": "Sẽ xóa khi Cập nhật",
     "professionalRemove": "Xóa {name}",
     "professionalUndo": "Hoàn tác",
-    "professionalUndoLabel": "Giữ {name}"
+    "professionalUndoLabel": "Giữ {name}",
+    "careServicesLabel": "Dịch vụ cung cấp",
+    "careServicesHint": "Chỉ đánh dấu các dịch vụ được xác nhận qua trang web của phòng khám hoặc qua điện thoại. Không đánh dấu nghĩa là chưa rõ. Chỉ đánh dấu phá thai khi phòng khám nêu tên bác sĩ được chỉ định theo Luật Bảo vệ Sức khỏe Bà mẹ (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "Mã cơ sở vật chất là bắt buộc để cập nhật cơ sở vật chất.",
@@ -912,7 +916,9 @@
     "heartAndCirculation": "Tim mạch",
     "lungsAndBreathing": "Phổi và hô hấp",
     "pharmacyAndGenetics": "Dược và di truyền",
-    "surgeryAndAnesthesia": "Phẫu thuật và gây mê"
+    "surgeryAndAnesthesia": "Phẫu thuật và gây mê",
+    "sexualAndReproductiveHealth": "Sức khỏe tình dục và sinh sản",
+    "lgbtqCare": "Chăm sóc sức khỏe LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1011,7 +1017,7 @@
     "heroHeading": "Tìm bác sĩ nói ngôn ngữ của bạn",
     "heroImageAlt": "Bốn nhân viên y tế với xuất thân khác nhau đứng cạnh nhau",
     "heroLead": "Tìm kiếm phòng khám và nhân viên y tế trên khắp Nhật Bản, lọc theo những ngôn ngữ mà nhân viên thực sự nói được.",
-    "searchSpecialtyLabel": "Bạn cần gì?",
+    "searchSpecialtyLabel": "Bạn đang tìm loại chăm sóc nào?",
     "searchLanguageLabel": "Bằng ngôn ngữ nào?",
     "searchAreaLabel": "Ở đâu?",
     "searchAnyArea": "Toàn Nhật Bản",
@@ -1044,7 +1050,7 @@
     "contributeHeading": "Bạn biết phòng khám nào chúng tôi còn thiếu?",
     "contributeBody": "Bất kỳ ai cũng có thể đề xuất một phòng khám hoặc bác sĩ. Người kiểm duyệt của chúng tôi xem xét mọi đề xuất trước khi đăng.",
     "contributeCta": "Thêm bác sĩ",
-    "searchSubspecialtyLabel": "Chuyên khoa sâu",
+    "searchSubspecialtyLabel": "Chăm sóc cụ thể",
     "popularHeading": "Tìm kiếm phổ biến",
     "moreOptions": "Tùy chọn khác"
   },
@@ -1112,7 +1118,21 @@
     "chipSelfPay": "Chỉ tự chi trả",
     "doctorsMatch": "{n}/{total} bác sĩ phù hợp với bộ lọc | {n}/{total} bác sĩ phù hợp với bộ lọc",
     "doctorsMatchShort": "{n}/{total} phù hợp | {n}/{total} phù hợp",
-    "matchesTag": "Phù hợp"
+    "matchesTag": "Phù hợp",
+    "openTimeLabel": "Giờ mở cửa",
+    "openNow": "Đang mở cửa",
+    "openWeekends": "Cuối tuần",
+    "openHolidays": "Ngày lễ",
+    "openAll": "Tất cả phòng khám",
+    "openTimeHint": "Phòng khám đang mở cửa hiện lên trước, sau đó là phòng khám chưa có giờ làm việc. Phòng khám đóng cửa vẫn ở cuối danh sách, có ghi là đóng cửa.",
+    "openWeekendsChip": "Mở cửa cuối tuần",
+    "openHolidaysChip": "Mở cửa ngày lễ",
+    "cardOpenNow": "Đang mở cửa",
+    "cardClosedNow": "Hiện đã đóng cửa",
+    "cardOpenWeekends": "Mở cửa cuối tuần",
+    "cardClosedWeekends": "Đóng cửa cuối tuần",
+    "cardOpenHolidays": "Mở cửa ngày lễ",
+    "cardClosedHolidays": "Đóng cửa ngày lễ"
   },
   "clinicPage": {
     "backToSearch": "Về tìm kiếm",
@@ -1874,5 +1894,17 @@
     "PhD": "Tiến sĩ triết học",
     "PharmD": "Tiến sĩ dược",
     "PsyD": "Tiến sĩ tâm lý học"
+  },
+  "careServices": {
+    "listLabel": "Dịch vụ",
+    "stiTesting": "Xét nghiệm bệnh lây truyền qua đường tình dục",
+    "hivCare": "Điều trị HIV",
+    "prep": "PrEP (dự phòng HIV trước phơi nhiễm)",
+    "pep": "PEP (dự phòng HIV sau phơi nhiễm)",
+    "doxyPep": "Doxy-PEP (dự phòng bệnh lây truyền qua đường tình dục)",
+    "contraception": "Tránh thai",
+    "emergencyContraception": "Tránh thai khẩn cấp",
+    "abortion": "Phá thai",
+    "genderAffirmingCare": "Chăm sóc khẳng định giới"
   }
 }

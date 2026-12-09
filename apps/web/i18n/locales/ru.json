@@ -330,9 +330,11 @@
     "facilityRetry": "Повторить"
   },
   "searchBar": {
-    "allSpecialties": "Все специальности",
+    "allSpecialties": "Любая помощь",
     "resultsFound": "Ничего не найдено | Найден {n} результат | Найдено {n} результата | Найдено {n} результатов",
-    "allSubspecialties": "Все направления"
+    "allSubspecialties": "Всё в этой области",
+    "careServicesGroup": "Услуги клиники",
+    "specialtiesGroup": "Специальности врачей"
   },
   "searchResultsList": {
     "loadMore": "Загрузить еще",
@@ -730,7 +732,9 @@
     "professionalRemoving": "Будет удалён при обновлении",
     "professionalRemove": "Удалить {name}",
     "professionalUndo": "Отменить",
-    "professionalUndoLabel": "Оставить {name}"
+    "professionalUndoLabel": "Оставить {name}",
+    "careServicesLabel": "Оказываемые услуги",
+    "careServicesHint": "Отмечайте только услуги, подтверждённые сайтом клиники или звонком. Без отметки — неизвестно. Аборт отмечайте, только если клиника называет врача, назначенного по Закону об охране материнства (母体保護法指定医)."
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "Обновить и выйти",
@@ -912,7 +916,9 @@
     "heartAndCirculation": "Сердце и сосуды",
     "lungsAndBreathing": "Лёгкие и дыхание",
     "pharmacyAndGenetics": "Аптека и генетика",
-    "surgeryAndAnesthesia": "Хирургия и анестезия"
+    "surgeryAndAnesthesia": "Хирургия и анестезия",
+    "sexualAndReproductiveHealth": "Сексуальное и репродуктивное здоровье",
+    "lgbtqCare": "Помощь ЛГБТК+"
   },
   "regions": {
     "hokkaido": "Хоккайдо",
@@ -1011,7 +1017,7 @@
     "heroHeading": "Найдите врача, говорящего на вашем языке",
     "heroImageAlt": "Четверо медицинских работников разного происхождения",
     "heroLead": "Ищите клиники и медицинских специалистов по всей Японии с фильтром по языкам, на которых действительно говорит персонал.",
-    "searchSpecialtyLabel": "Что вам нужно?",
+    "searchSpecialtyLabel": "Какая помощь вам нужна?",
     "searchLanguageLabel": "На каком языке?",
     "searchAreaLabel": "Где?",
     "searchAnyArea": "По всей Японии",
@@ -1044,7 +1050,7 @@
     "contributeHeading": "Знаете клинику, которой у нас нет?",
     "contributeBody": "Любой может предложить клинику или врача. Наши модераторы проверяют каждую заявку перед публикацией.",
     "contributeCta": "Добавить врача",
-    "searchSubspecialtyLabel": "Направление",
+    "searchSubspecialtyLabel": "Конкретная помощь",
     "popularHeading": "Популярные запросы",
     "moreOptions": "Дополнительно"
   },
@@ -1112,7 +1118,21 @@
     "chipSelfPay": "Только за свой счёт",
     "doctorsMatch": "Подходят под фильтры: {n} из {total} врачей | Подходят под фильтры: {n} из {total} врачей",
     "doctorsMatchShort": "Подходят: {n} из {total} | Подходят: {n} из {total}",
-    "matchesTag": "Подходит"
+    "matchesTag": "Подходит",
+    "openTimeLabel": "Часы работы",
+    "openNow": "Открыто сейчас",
+    "openWeekends": "Выходные",
+    "openHolidays": "Праздники",
+    "openAll": "Все клиники",
+    "openTimeHint": "Сначала идут открытые клиники, затем клиники без указанных часов работы. Закрытые клиники остаются в конце списка с пометкой «закрыто».",
+    "openWeekendsChip": "Работает в выходные",
+    "openHolidaysChip": "Работает в праздники",
+    "cardOpenNow": "Открыто сейчас",
+    "cardClosedNow": "Сейчас закрыто",
+    "cardOpenWeekends": "Работает в выходные",
+    "cardClosedWeekends": "Не работает в выходные",
+    "cardOpenHolidays": "Работает в праздники",
+    "cardClosedHolidays": "Не работает в праздники"
   },
   "clinicPage": {
     "backToSearch": "К поиску",
@@ -1874,5 +1894,17 @@
     "PhD": "Доктор философии",
     "PharmD": "Доктор фармации",
     "PsyD": "Доктор психологии"
+  },
+  "careServices": {
+    "listLabel": "Услуги",
+    "stiTesting": "Анализы на ИППП",
+    "hivCare": "Лечение ВИЧ",
+    "prep": "ДКП (PrEP, профилактика ВИЧ)",
+    "pep": "ПКП (PEP, после возможного контакта с ВИЧ)",
+    "doxyPep": "Doxy-PEP (профилактика ИППП)",
+    "contraception": "Контрацепция",
+    "emergencyContraception": "Экстренная контрацепция",
+    "abortion": "Аборт",
+    "genderAffirmingCare": "Гендерно-аффирмативная помощь"
   }
 }

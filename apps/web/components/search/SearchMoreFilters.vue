@@ -47,6 +47,14 @@
                 {{ t('search.moreFiltersClinic') }}
             </h2>
             <FilterSegments
+                v-model="openTime"
+                :legend="t('search.openTimeLabel')"
+                :options="openTimeChoices"
+                :hint="openTime === OPEN_TIME.ALL ? undefined : t('search.openTimeHint')"
+                test-id="search-filter-open"
+                @update:model-value="emit('change')"
+            />
+            <FilterSegments
                 v-model="insurance"
                 :legend="t('search.insuranceLabel')"
                 :options="insuranceOptions(t)"
@@ -75,13 +83,16 @@ import { PAYMENT_TYPES } from '@findadoc/utils'
 import FilterCheckChips from '~/components/search/FilterCheckChips.vue'
 import FilterSegments from '~/components/search/FilterSegments.vue'
 import { useSearchResultsStore } from '~/stores/searchResultsStore'
+import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import {
     genderOptions,
     insuranceOptions,
+    openTimeOptions,
     paymentFilterOptions,
     professionalTypeOptions
 } from '~/utils/searchMoreFilterLabels'
 import { isDoctorGender, isInsuranceFilter, isProfessionalType } from '~/utils/searchMoreFilters'
+import { DEFAULT_OPEN_TIME, isOpenTime, OPEN_TIME, type OpenTime } from '~/utils/searchOpenTime'
 import {
     paymentFilterClickedProps,
     segmentFilterClickedProps,
@@ -123,6 +134,20 @@ const insurance = computed({
         const before = store.selectedInsurance
         store.selectedInsurance = isInsuranceFilter(value) ? value : undefined
         trackFilterClicked(segmentFilterClickedProps('insurance', before, store.selectedInsurance, 'filter_sheet'))
+    }
+})
+
+const { availableOpenTimes } = useSearchDirectory()
+
+/* A pill no clinic here is open for is left out, unless it is the one picked. */
+const openTimeChoices = computed(() => openTimeOptions(t)
+    .filter(option => availableOpenTimes.value.has(option.value as OpenTime) || option.value === store.selectedOpenTime))
+
+/* A sort, not a filter: no click event, and every clinic stays in the list. */
+const openTime = computed({
+    get: () => store.selectedOpenTime,
+    set: value => {
+        store.selectedOpenTime = isOpenTime(value) ? value : DEFAULT_OPEN_TIME
     }
 })
 

@@ -324,9 +324,11 @@
     "facilityRetry": "Erneut versuchen"
   },
   "searchBar": {
-    "allSpecialties": "Alle Fachgebiete",
+    "allSpecialties": "Jede Versorgung",
     "resultsFound": "Keine Ergebnisse | 1 Ergebnis gefunden | {n} Ergebnisse gefunden",
-    "allSubspecialties": "Alle Fachgebiete"
+    "allSubspecialties": "Alles in diesem Bereich",
+    "careServicesGroup": "Leistungen der Praxis",
+    "specialtiesGroup": "Fachgebiete der Ärzte"
   },
   "searchResultsList": {
     "loadMore": "Mehr laden",
@@ -450,7 +452,9 @@
     "heartAndCirculation": "Herz und Kreislauf",
     "lungsAndBreathing": "Lunge und Atmung",
     "pharmacyAndGenetics": "Apotheke und Genetik",
-    "surgeryAndAnesthesia": "Chirurgie und Anästhesie"
+    "surgeryAndAnesthesia": "Chirurgie und Anästhesie",
+    "sexualAndReproductiveHealth": "Sexuelle und reproduktive Gesundheit",
+    "lgbtqCare": "LGBTQ+-Versorgung"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -819,7 +823,9 @@
     "professionalRemoving": "Wird beim Aktualisieren entfernt",
     "professionalRemove": "{name} entfernen",
     "professionalUndo": "Rückgängig",
-    "professionalUndoLabel": "{name} behalten"
+    "professionalUndoLabel": "{name} behalten",
+    "careServicesLabel": "Angebotene Leistungen",
+    "careServicesHint": "Kreuzen Sie nur Leistungen an, die die Website der Praxis oder ein Anruf bestätigt. Nicht angekreuzt heißt unbekannt. Kreuzen Sie Schwangerschaftsabbruch nur an, wenn die Praxis eine nach dem japanischen Mutterschutzgesetz benannte Ärztin oder einen Arzt (母体保護法指定医) nennt."
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "Aktualisieren und beenden",
@@ -1005,7 +1011,7 @@
     "heroHeading": "Finden Sie eine Ärztin oder einen Arzt, die Ihre Sprache sprechen",
     "heroImageAlt": "Vier medizinische Fachkräfte unterschiedlicher Herkunft nebeneinander",
     "heroLead": "Durchsuchen Sie Praxen und medizinisches Fachpersonal in ganz Japan, gefiltert nach den Sprachen, die das Personal tatsächlich spricht.",
-    "searchSpecialtyLabel": "Was brauchen Sie?",
+    "searchSpecialtyLabel": "Welche Versorgung suchen Sie?",
     "searchLanguageLabel": "In welcher Sprache?",
     "searchAreaLabel": "Wo?",
     "searchAnyArea": "Überall in Japan",
@@ -1037,7 +1043,7 @@
     "contributeHeading": "Kennen Sie eine Praxis, die uns fehlt?",
     "contributeBody": "Jede und jeder kann eine Praxis oder eine Ärztin bzw. einen Arzt vorschlagen. Unser Moderationsteam prüft jede Einreichung vor der Veröffentlichung.",
     "contributeCta": "Arzt hinzufügen",
-    "searchSubspecialtyLabel": "Fachgebiet",
+    "searchSubspecialtyLabel": "Genauer",
     "popularHeading": "Beliebte Suchen",
     "moreOptions": "Weitere Optionen",
     "allPrefecturesHeading": "Alle Präfekturen"
@@ -1106,7 +1112,21 @@
     "chipSelfPay": "Nur Selbstzahler",
     "doctorsMatch": "{n} von {total} Ärztinnen und Ärzten passt zu Ihren Filtern | {n} von {total} Ärztinnen und Ärzten passen zu Ihren Filtern",
     "doctorsMatchShort": "{n} von {total} passt | {n} von {total} passen",
-    "matchesTag": "Passt"
+    "matchesTag": "Passt",
+    "openTimeLabel": "Öffnungszeiten",
+    "openNow": "Jetzt geöffnet",
+    "openWeekends": "Wochenende",
+    "openHolidays": "Feiertage",
+    "openAll": "Alle Praxen",
+    "openTimeHint": "Geöffnete Praxen stehen oben, danach Praxen ohne angegebene Öffnungszeiten. Geschlossene Praxen bleiben am Ende, als geschlossen markiert.",
+    "openWeekendsChip": "Am Wochenende geöffnet",
+    "openHolidaysChip": "An Feiertagen geöffnet",
+    "cardOpenNow": "Jetzt geöffnet",
+    "cardClosedNow": "Jetzt geschlossen",
+    "cardOpenWeekends": "Am Wochenende geöffnet",
+    "cardClosedWeekends": "Am Wochenende geschlossen",
+    "cardOpenHolidays": "An Feiertagen geöffnet",
+    "cardClosedHolidays": "An Feiertagen geschlossen"
   },
   "clinicPage": {
     "backToSearch": "Zurück zur Suche",
@@ -1874,5 +1894,17 @@
     "PhD": "Doktor der Philosophie",
     "PharmD": "Doktor der Pharmazie",
     "PsyD": "Doktor der Psychologie"
+  },
+  "careServices": {
+    "listLabel": "Leistungen",
+    "stiTesting": "STI-Tests",
+    "hivCare": "HIV-Behandlung",
+    "prep": "PrEP (HIV-Prävention)",
+    "pep": "PEP (nach möglichem HIV-Kontakt)",
+    "doxyPep": "Doxy-PEP (STI-Prävention)",
+    "contraception": "Verhütung",
+    "emergencyContraception": "Notfallverhütung",
+    "abortion": "Schwangerschaftsabbruch",
+    "genderAffirmingCare": "Geschlechtsangleichende Versorgung"
   }
 }

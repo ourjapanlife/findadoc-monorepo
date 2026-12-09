@@ -16,6 +16,13 @@ import { db } from '../src/kyselyClient.js'
 
 const MODERATOR = 'test|moderator'
 
+/** A facility in the public directory. */
+async function publicFacilityId(): Promise<string> {
+    const created = await facilityService.createFacility(generateRandomCreateFacilityInput(), MODERATOR)
+    expect(created.hasErrors).toBe(false)
+    return created.data.id
+}
+
 /** A facility a moderator hid from the public directory. */
 async function hiddenFacilityId(): Promise<string> {
     const created = await facilityService.createFacility(generateRandomCreateFacilityInput(), MODERATOR)
@@ -290,9 +297,9 @@ describe('approveSubmission with a directory facility', () => {
     })
 
     test('keeps an approved listing read-only: no edit, no reopen, no decline', async () => {
-        const listed = await request(gqlApiUrl).post('')
-            .send({ query: 'query { facilities(filters: { limit: 2 }) { id } }' })
-        const [firstFacilityId, otherFacilityId] = (listed.body.data.facilities as { id: string }[]).map(row => row.id)
+        // Its own two public facilities: the newest in the list can be one another test hid.
+        const firstFacilityId = await publicFacilityId()
+        const otherFacilityId = await publicFacilityId()
         const created = await createSubmission(submissionWithoutMapsUrl({ facilityId: firstFacilityId }))
         const submissionId = (created.body.data.createSubmission as Submission).id
         const update = (input: Record<string, unknown>) => request(gqlApiUrl).post('')

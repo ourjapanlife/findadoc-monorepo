@@ -64,6 +64,7 @@ export const showcaseClinicFacility: FacilitySeed = {
         Locale.NeNp,
         Locale.IdId
     ],
+    care_services: [],
     opening_hours: [],
     additional_info_en: null,
     additional_info_ja: null

@@ -330,9 +330,11 @@
     "facilityRetry": "再試行"
   },
   "searchBar": {
-    "allSpecialties": "すべての専門分野",
+    "allSpecialties": "すべての医療",
     "resultsFound": "結果なし | 1件の結果 | {n}件の結果",
-    "allSubspecialties": "すべての詳細"
+    "allSubspecialties": "この分野のすべて",
+    "careServicesGroup": "クリニックのサービス",
+    "specialtiesGroup": "医師の専門"
   },
   "searchResultsList": {
     "loadMore": "さらに読み込む",
@@ -730,7 +732,9 @@
     "professionalRemoving": "「更新」で削除",
     "professionalRemove": "{name} を削除",
     "professionalUndo": "元に戻す",
-    "professionalUndoLabel": "{name} を残す"
+    "professionalUndoLabel": "{name} を残す",
+    "careServicesLabel": "対応している診療",
+    "careServicesHint": "クリニックのウェブサイトまたは電話で確認できたものだけにチェックしてください。チェックなしは「不明」です。人工妊娠中絶は、クリニックが母体保護法指定医を明示している場合のみチェックしてください。"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "更新して終了",
@@ -912,7 +916,9 @@
     "heartAndCirculation": "心臓・循環器",
     "lungsAndBreathing": "呼吸器",
     "pharmacyAndGenetics": "薬局・遺伝",
-    "surgeryAndAnesthesia": "外科・麻酔科"
+    "surgeryAndAnesthesia": "外科・麻酔科",
+    "sexualAndReproductiveHealth": "性と生殖の健康",
+    "lgbtqCare": "LGBTQ+の医療"
   },
   "regions": {
     "hokkaido": "北海道",
@@ -1023,7 +1029,7 @@
     "heroHeading": "あなたの言語で診てくれる医師を探す",
     "heroImageAlt": "さまざまな背景を持つ4人の医療従事者",
     "heroLead": "日本全国のクリニックと医療従事者を、スタッフが実際に話せる言語で絞り込んで検索できます。",
-    "searchSpecialtyLabel": "どのような診療をお探しですか？",
+    "searchSpecialtyLabel": "どんな医療をお探しですか？",
     "searchLanguageLabel": "希望する言語は？",
     "searchAreaLabel": "エリアは？",
     "searchAnyArea": "日本全国",
@@ -1056,7 +1062,7 @@
     "contributeHeading": "掲載されていないクリニックをご存じですか？",
     "contributeBody": "どなたでもクリニックや医師の情報をお寄せいただけます。公開前にモデレーターがすべて確認します。",
     "contributeCta": "医師情報を追加する",
-    "searchSubspecialtyLabel": "診療科の詳細",
+    "searchSubspecialtyLabel": "具体的な医療",
     "popularHeading": "よく使われる検索",
     "moreOptions": "その他の条件"
   },
@@ -1124,7 +1130,21 @@
     "chipSelfPay": "自費のみ",
     "doctorsMatch": "{total}人中{n}人の医師が条件に一致 | {total}人中{n}人の医師が条件に一致",
     "doctorsMatchShort": "{total}人中{n}人が一致 | {total}人中{n}人が一致",
-    "matchesTag": "一致"
+    "matchesTag": "一致",
+    "openTimeLabel": "診療時間",
+    "openNow": "現在診療中",
+    "openWeekends": "土日",
+    "openHolidays": "祝日",
+    "openAll": "すべてのクリニック",
+    "openTimeHint": "診療中のクリニックが先頭、次に診療時間が未登録のクリニックが表示されます。診療時間外のクリニックも「休診」と表示して最後に残ります。",
+    "openWeekendsChip": "土日診療",
+    "openHolidaysChip": "祝日診療",
+    "cardOpenNow": "診療中",
+    "cardClosedNow": "現在は診療時間外",
+    "cardOpenWeekends": "土日に診療",
+    "cardClosedWeekends": "土日は休診",
+    "cardOpenHolidays": "祝日に診療",
+    "cardClosedHolidays": "祝日は休診"
   },
   "clinicPage": {
     "backToSearch": "検索に戻る",
@@ -1874,5 +1894,17 @@
     "PhD": "博士（PhD）",
     "PharmD": "薬学博士",
     "PsyD": "心理学博士"
+  },
+  "careServices": {
+    "listLabel": "対応している診療",
+    "stiTesting": "性感染症検査",
+    "hivCare": "HIV診療",
+    "prep": "PrEP（HIV曝露前予防）",
+    "pep": "PEP（HIV曝露後予防）",
+    "doxyPep": "ドキシペップ（性感染症予防）",
+    "contraception": "避妊（低用量ピルなど）",
+    "emergencyContraception": "緊急避妊",
+    "abortion": "人工妊娠中絶",
+    "genderAffirmingCare": "性別違和・性別不合の医療"
   }
 }

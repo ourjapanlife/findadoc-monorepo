@@ -82,7 +82,7 @@
     "heroHeading": "Find a doctor who speaks your language",
     "heroImageAlt": "Four healthcare workers of different backgrounds standing together",
     "heroLead": "Search clinics and healthcare professionals across Japan, filtered by the languages their staff actually speak.",
-    "searchSpecialtyLabel": "What do you need?",
+    "searchSpecialtyLabel": "What care are you looking for?",
     "searchLanguageLabel": "In which language?",
     "searchAreaLabel": "Where?",
     "searchAnyArea": "Anywhere in Japan",
@@ -115,7 +115,7 @@
     "contributeHeading": "Know a clinic we are missing?",
     "contributeBody": "Anyone can suggest a clinic or a doctor. Our moderators check every submission before it goes live.",
     "contributeCta": "Add a doctor",
-    "searchSubspecialtyLabel": "Subspecialty",
+    "searchSubspecialtyLabel": "Specific care",
     "popularHeading": "Popular searches",
     "moreOptions": "More options"
   },
@@ -422,9 +422,11 @@
     "facilityRetry": "Try again"
   },
   "searchBar": {
-    "allSpecialties": "All Specialties",
+    "allSpecialties": "Any care",
     "resultsFound": "No results | 1 result found | {n} results found",
-    "allSubspecialties": "All subspecialties"
+    "allSubspecialties": "Any care in this area",
+    "careServicesGroup": "Clinic services",
+    "specialtiesGroup": "Doctor specialties"
   },
   "searchResultsList": {
     "loadMore": "Load More",
@@ -548,7 +550,9 @@
     "heartAndCirculation": "Heart and Circulation",
     "lungsAndBreathing": "Lungs and Breathing",
     "pharmacyAndGenetics": "Pharmacy and Genetics",
-    "surgeryAndAnesthesia": "Surgery and Anesthesia"
+    "surgeryAndAnesthesia": "Surgery and Anesthesia",
+    "sexualAndReproductiveHealth": "Sexual and Reproductive Health",
+    "lgbtqCare": "LGBTQ+ Care"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -910,7 +914,9 @@
     "professionalRemoving": "Removed on Update",
     "professionalRemove": "Remove {name}",
     "professionalUndo": "Undo",
-    "professionalUndoLabel": "Keep {name}"
+    "professionalUndoLabel": "Keep {name}",
+    "careServicesLabel": "Services offered",
+    "careServicesHint": "Check only services the clinic's website or a call confirms. Unchecked means unknown. Check abortion only when the clinic names a doctor designated under the Maternal Health Act (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "Facility ID is required for updating the Facility",
@@ -1124,7 +1130,21 @@
     "chipSelfPay": "Self-pay only",
     "doctorsMatch": "{n} of {total} doctors matches your filters | {n} of {total} doctors match your filters",
     "doctorsMatchShort": "{n} of {total} matches | {n} of {total} match",
-    "matchesTag": "Matches"
+    "matchesTag": "Matches",
+    "openTimeLabel": "Open",
+    "openNow": "Open now",
+    "openWeekends": "Weekends",
+    "openHolidays": "Public holidays",
+    "openAll": "All clinics",
+    "openTimeHint": "Open clinics come first, then clinics with no hours listed. Closed clinics stay at the end, marked as closed.",
+    "openWeekendsChip": "Open weekends",
+    "openHolidaysChip": "Open public holidays",
+    "cardOpenNow": "Open now",
+    "cardClosedNow": "Closed now",
+    "cardOpenWeekends": "Open on weekends",
+    "cardClosedWeekends": "Closed on weekends",
+    "cardOpenHolidays": "Open on public holidays",
+    "cardClosedHolidays": "Closed on public holidays"
   },
   "breadcrumbs": {
     "navLabel": "Breadcrumb",
@@ -1874,5 +1894,17 @@
     "PhD": "Doctor of Philosophy",
     "PharmD": "Doctor of Pharmacy",
     "PsyD": "Doctor of Psychology"
+  },
+  "careServices": {
+    "listLabel": "Services",
+    "stiTesting": "STI testing",
+    "hivCare": "HIV care",
+    "prep": "PrEP (HIV prevention)",
+    "pep": "PEP (after possible HIV exposure)",
+    "doxyPep": "Doxy-PEP (STI prevention)",
+    "contraception": "Contraception",
+    "emergencyContraception": "Emergency contraception",
+    "abortion": "Abortion",
+    "genderAffirmingCare": "Gender-affirming care"
   }
 }

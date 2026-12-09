@@ -616,6 +616,31 @@ export type CancelBookingByTokenInput = {
   token: Scalars['String']['input'];
 };
 
+/**
+ * A service a facility offers that is not a medical department. A moderator records one only from the
+ * clinic's own site or a call. Each service counts toward one or more SpecialtyCategory care areas.
+ */
+export enum CareService {
+  /** Abortion, performed by a doctor designated under the Maternal Health Act (母体保護法指定医). */
+  Abortion = 'ABORTION',
+  /** Contraception, such as the pill or an IUD. */
+  Contraception = 'CONTRACEPTION',
+  /** Doxycycline post-exposure prophylaxis for bacterial STIs (doxy-PEP). */
+  DoxyPep = 'DOXY_PEP',
+  /** Emergency contraception. */
+  EmergencyContraception = 'EMERGENCY_CONTRACEPTION',
+  /** Gender-affirming care. */
+  GenderAffirmingCare = 'GENDER_AFFIRMING_CARE',
+  /** Ongoing HIV care and treatment. */
+  HivCare = 'HIV_CARE',
+  /** Post-exposure prophylaxis (PEP). */
+  Pep = 'PEP',
+  /** HIV pre-exposure prophylaxis (PrEP). */
+  Prep = 'PREP',
+  /** Testing for sexually transmitted infections. */
+  StiTesting = 'STI_TESTING'
+}
+
 /** A search city owned by one prefecture. The same English slug may exist in two prefectures. */
 export type City = {
   __typename?: 'City';
@@ -1037,6 +1062,8 @@ export type CreateFacilityInput = {
   additionalInfoEn?: InputMaybe<Scalars['String']['input']>;
   /** Visitor note in Japanese, at most 1000 characters. Send with additionalInfoEn. */
   additionalInfoJa?: InputMaybe<Scalars['String']['input']>;
+  /** Services from the controlled list, each once. Omit or send [] for unknown. */
+  careServices?: InputMaybe<Array<CareService>>;
   /** Id of a city in the vocabulary. Publishing under a city requires this. */
   cityId?: InputMaybe<Scalars['ID']['input']>;
   /** Contact information for the facility. */
@@ -1219,6 +1246,8 @@ export type Facility = {
    * The clinic page shows Book, and patients may book, only then.
    */
   bookingEnabled: Scalars['Boolean']['output'];
+  /** Services this facility offers, from the controlled list. An empty list is unknown, and readers see nothing. */
+  careServices: Array<CareService>;
   /** The city record for cityId. Null when the facility has no city. */
   city?: Maybe<City>;
   /** City this facility is published under. Null until a city we own is chosen. */
@@ -2961,6 +2990,8 @@ export enum SpecialtyCategory {
   EyeAndVision = 'EYE_AND_VISION',
   /** Heart and circulation specialties. */
   HeartAndCirculation = 'HEART_AND_CIRCULATION',
+  /** LGBTQ+ care: named services such as gender-affirming care. Matched by facility care services. */
+  LgbtqCare = 'LGBTQ_CARE',
   /** Lung and breathing specialties. */
   LungsAndBreathing = 'LUNGS_AND_BREATHING',
   /** Men's health specialties. */
@@ -2973,6 +3004,8 @@ export enum SpecialtyCategory {
   PhysicalTherapy = 'PHYSICAL_THERAPY',
   /** Primary care specialties. */
   PrimaryCare = 'PRIMARY_CARE',
+  /** Sexual and reproductive health: STI and HIV care, PrEP and PEP, contraception, and abortion. Matched by facility care services. */
+  SexualAndReproductiveHealth = 'SEXUAL_AND_REPRODUCTIVE_HEALTH',
   /** Sports medicine and rehabilitation specialties. */
   SportsAndRehab = 'SPORTS_AND_REHAB',
   /** General surgery and anesthesia. */
@@ -3198,6 +3231,8 @@ export type UpdateFacilityInput = {
   additionalInfoEn?: InputMaybe<Scalars['String']['input']>;
   /** Send with additionalInfoEn. */
   additionalInfoJa?: InputMaybe<Scalars['String']['input']>;
+  /** Replacement service list, each once. An empty list clears it back to unknown. */
+  careServices?: InputMaybe<Array<CareService>>;
   /** Id of a city in the vocabulary. Null clears the city and marks the row unresolved. */
   cityId?: InputMaybe<Scalars['ID']['input']>;
   /** Updated contact information. */
@@ -3434,6 +3469,7 @@ export type ResolversTypes = {
   BookingUploadView: ResolverTypeWrapper<BookingUploadView>;
   Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
   CancelBookingByTokenInput: CancelBookingByTokenInput;
+  CareService: CareService;
   City: ResolverTypeWrapper<City>;
   CitySuggestion: ResolverTypeWrapper<CitySuggestion>;
   ClinicAvailabilityClosure: ResolverTypeWrapper<ClinicAvailabilityClosure>;
@@ -4182,6 +4218,7 @@ export type FacilityResolvers<ContextType = any, ParentType extends ResolversPar
   archivedAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   archivedReason?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   bookingEnabled?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  careServices?: Resolver<Array<ResolversTypes['CareService']>, ParentType, ContextType>;
   city?: Resolver<Maybe<ResolversTypes['City']>, ParentType, ContextType>;
   cityId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
   contact?: Resolver<ResolversTypes['Contact'], ParentType, ContextType>;

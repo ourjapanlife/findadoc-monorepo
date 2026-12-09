@@ -8,6 +8,7 @@ import { LIST_QUERY_MAX } from '../search/listQuery.js'
 import { isPublishedLocale } from '../languages/publishedLocales.js'
 import {
     ADDITIONAL_INFO_MAX_LENGTH,
+    careServicesProblem,
     cleanAdditionalInfo,
     fitsFieldLimit,
     openingHoursProblem,
@@ -185,6 +186,31 @@ export function validatePaymentOptions(
     }
 
     const problem = paymentOptionsProblem(options)
+
+    if (problem) {
+        validationResults.hasErrors = true
+        validationResults.errors?.push({
+            field,
+            errorCode: problem === 'too_many' ? ErrorCode.INVALID_LENGTH_TOO_LONG : ErrorCode.INVALID_INPUT,
+            httpStatus: 400
+        })
+    }
+}
+
+/**
+ * Care services are optional (#430). Each value is on the controlled list and appears once. Null or an
+ * empty list clears the answer back to unknown.
+ */
+export function validateCareServices(
+    services: readonly gqlTypes.CareService[] | null | undefined,
+    validationResults: Result<unknown>,
+    field = 'careServices'
+): void {
+    if (!services) {
+        return
+    }
+
+    const problem = careServicesProblem(services)
 
     if (problem) {
         validationResults.hasErrors = true
@@ -390,6 +416,7 @@ export function validateUpdateFacilityInput(
     validateGooglePlaceId(input.googlePlaceId, validationResults)
     validateJapaneseInsurance(input, validationResults)
     validatePaymentOptions(input.paymentOptions, validationResults)
+    validateCareServices(input.careServices, validationResults)
     validateOpeningHours(input.openingHours, validationResults)
     validateAdditionalInfo(input, validationResults)
 
@@ -476,6 +503,7 @@ export function validateCreateFacilityInput(input: gqlTypes.CreateFacilityInput)
     validateGooglePlaceId(input.googlePlaceId, validationResults)
     validateJapaneseInsurance(input, validationResults)
     validatePaymentOptions(input.paymentOptions, validationResults)
+    validateCareServices(input.careServices, validationResults)
     validateOpeningHours(input.openingHours, validationResults)
     validateAdditionalInfo(input, validationResults)
 

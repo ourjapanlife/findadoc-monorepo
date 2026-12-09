@@ -377,9 +377,11 @@
     "facilityRetry": "Riprova"
   },
   "searchBar": {
-    "allSpecialties": "Tutte le specialità",
+    "allSpecialties": "Tutte le cure",
     "resultsFound": "Nessun risultato | 1 risultato trovato | {n} risultati trovati",
-    "allSubspecialties": "Tutte le sottospecialità"
+    "allSubspecialties": "Tutto in quest'area",
+    "careServicesGroup": "Servizi della clinica",
+    "specialtiesGroup": "Specializzazioni dei medici"
   },
   "searchResultsList": {
     "loadMore": "Carica altro",
@@ -770,7 +772,9 @@
     "professionalRemoving": "Rimosso con Aggiorna",
     "professionalRemove": "Rimuovi {name}",
     "professionalUndo": "Annulla",
-    "professionalUndoLabel": "Mantieni {name}"
+    "professionalUndoLabel": "Mantieni {name}",
+    "careServicesLabel": "Servizi offerti",
+    "careServicesHint": "Seleziona solo i servizi confermati dal sito della clinica o da una telefonata. Senza selezione significa sconosciuto. Seleziona l'aborto solo se la clinica indica un medico designato ai sensi della Legge sulla salute materna (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "L'ID della struttura è obbligatiorio per aggiornare la struttura",
@@ -912,7 +916,9 @@
     "heartAndCirculation": "Cuore e circolazione",
     "lungsAndBreathing": "Polmoni e respirazione",
     "pharmacyAndGenetics": "Farmacia e genetica",
-    "surgeryAndAnesthesia": "Chirurgia e anestesia"
+    "surgeryAndAnesthesia": "Chirurgia e anestesia",
+    "sexualAndReproductiveHealth": "Salute sessuale e riproduttiva",
+    "lgbtqCare": "Cure LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1011,7 +1017,7 @@
     "heroHeading": "Trova un medico che parla la tua lingua",
     "heroImageAlt": "Quattro operatori sanitari di origini diverse affiancati",
     "heroLead": "Cerca cliniche e professionisti sanitari in tutto il Giappone, filtrando per le lingue che il personale parla davvero.",
-    "searchSpecialtyLabel": "Di cosa hai bisogno?",
+    "searchSpecialtyLabel": "Che tipo di cure cerchi?",
     "searchLanguageLabel": "In quale lingua?",
     "searchAreaLabel": "Dove?",
     "searchAnyArea": "In tutto il Giappone",
@@ -1044,7 +1050,7 @@
     "contributeHeading": "Conosci una clinica che ci manca?",
     "contributeBody": "Chiunque può segnalare una clinica o un medico. I nostri moderatori verificano ogni segnalazione prima della pubblicazione.",
     "contributeCta": "Aggiungi un medico",
-    "searchSubspecialtyLabel": "Sottospecialità",
+    "searchSubspecialtyLabel": "Cure specifiche",
     "popularHeading": "Ricerche frequenti",
     "moreOptions": "Altre opzioni"
   },
@@ -1112,7 +1118,21 @@
     "chipSelfPay": "Non accetta l’assicurazione giapponese (solo a proprie spese)",
     "doctorsMatch": "{n} medico su {total} corrisponde ai tuoi filtri | {n} medici su {total} corrispondono ai tuoi filtri",
     "doctorsMatchShort": "{n} su {total} corrisponde | {n} su {total} corrispondono",
-    "matchesTag": "Corrisponde"
+    "matchesTag": "Corrisponde",
+    "openTimeLabel": "Orari",
+    "openNow": "Aperto ora",
+    "openWeekends": "Fine settimana",
+    "openHolidays": "Festivi",
+    "openAll": "Tutte le cliniche",
+    "openTimeHint": "Le cliniche aperte compaiono per prime, poi quelle senza orari indicati. Le cliniche chiuse restano in fondo all'elenco, segnate come chiuse.",
+    "openWeekendsChip": "Aperto nel fine settimana",
+    "openHolidaysChip": "Aperto nei festivi",
+    "cardOpenNow": "Aperto ora",
+    "cardClosedNow": "Chiuso ora",
+    "cardOpenWeekends": "Aperto nel fine settimana",
+    "cardClosedWeekends": "Chiuso nel fine settimana",
+    "cardOpenHolidays": "Aperto nei festivi",
+    "cardClosedHolidays": "Chiuso nei festivi"
   },
   "clinicPage": {
     "backToSearch": "Torna alla ricerca",
@@ -1874,5 +1894,17 @@
     "PhD": "Dottorato di ricerca",
     "PharmD": "Dottore in farmacia",
     "PsyD": "Dottore in psicologia"
+  },
+  "careServices": {
+    "listLabel": "Servizi",
+    "stiTesting": "Test per le IST",
+    "hivCare": "Cura dell'HIV",
+    "prep": "PrEP (prevenzione dell'HIV)",
+    "pep": "PEP (dopo una possibile esposizione all'HIV)",
+    "doxyPep": "Doxy-PEP (prevenzione delle IST)",
+    "contraception": "Contraccezione",
+    "emergencyContraception": "Contraccezione d'emergenza",
+    "abortion": "Aborto",
+    "genderAffirmingCare": "Cure di affermazione di genere"
   }
 }

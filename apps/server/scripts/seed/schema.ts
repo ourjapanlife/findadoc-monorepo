@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import type { ColumnType } from 'kysely'
 import {
+    CareService,
     CorrectionReporterRelation,
     Degree,
     FacilityCorrectionReason,
@@ -88,6 +89,8 @@ export type FacilitySeed = {
     source: EnumValue<FacilitySource> | null
     verification_status: EnumValue<FacilityVerificationStatus>
     supported_languages: EnumValue<Locale>[]
+    /** Care services (#430). [] is unknown. */
+    care_services: EnumValue<CareService>[]
     /** Opening-hours blocks in Japan time (#294). [] is unknown. */
     opening_hours: Array<{ day: EnumValue<OpeningDay>, opens: string, closes: string }>
     /** The visitor note, both languages or neither (#294). */
@@ -229,6 +232,7 @@ function enumValues<T extends Record<string, string>>(enumObject: T): Set<string
 const degreeValues = enumValues(Degree)
 const specialtyValues = enumValues(Specialty)
 const localeValues = enumValues(Locale)
+const careServiceValues = enumValues(CareService)
 const paymentTypeValues = enumValues(PaymentType)
 const verificationValues = enumValues(FacilityVerificationStatus)
 const sourceValues = enumValues(FacilitySource)
@@ -290,6 +294,7 @@ export function parseSeed(value: unknown): SeedFile {
         readEnum(facility.source, sourceValues, `${facility.id} source`, problems)
         readEnum(facility.japanese_insurance, insuranceValues, `${facility.id} japanese_insurance`, problems)
         readEnumList(facility.supported_languages, localeValues, `${facility.id} supported_languages`, problems)
+        readEnumList(facility.care_services, careServiceValues, `${facility.id} care_services`, problems)
 
         if (!Array.isArray(facility.opening_hours)) {
             problems.push(`${facility.id} opening_hours is missing`)

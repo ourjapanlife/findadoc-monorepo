@@ -54,7 +54,8 @@ describe('facility update with languages', () => {
         japaneseInsurance: null,
         japaneseInsuranceSource: null,
         paymentOptions: [],
-        supportedLanguages: [Locale.EnUs]
+        supportedLanguages: [Locale.EnUs],
+        careServices: []
     } as unknown as Facility
 
     function section(supportedLanguages: Locale[]): FacilitySectionFields {
@@ -85,6 +86,7 @@ describe('facility update with languages', () => {
             additionalInfoEn: '',
             additionalInfoJa: '',
             supportedLanguages,
+            careServices: [],
             verificationStatus: FacilityVerificationStatus.Unverified,
             healthcareProfessionalIds: [],
             healthProfessionalsRelations: []

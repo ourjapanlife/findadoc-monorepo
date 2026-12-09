@@ -330,9 +330,11 @@
     "facilityRetry": "Subukang muli"
   },
   "searchBar": {
-    "allSpecialties": "Lahat ng Espesyalidad",
+    "allSpecialties": "Anumang pangangalaga",
     "resultsFound": "Walang resulta | 1 resulta | {n} resulta",
-    "allSubspecialties": "Lahat ng subespesyalidad"
+    "allSubspecialties": "Lahat sa larangang ito",
+    "careServicesGroup": "Mga serbisyo ng klinika",
+    "specialtiesGroup": "Mga espesyalidad ng doktor"
   },
   "searchResultsList": {
     "loadMore": "โหลดเพิ่มเติม",
@@ -673,7 +675,9 @@
     "professionalRemoving": "Aalisin sa Update",
     "professionalRemove": "Alisin si {name}",
     "professionalUndo": "I-undo",
-    "professionalUndoLabel": "Panatilihin si {name}"
+    "professionalUndoLabel": "Panatilihin si {name}",
+    "careServicesLabel": "Mga serbisyong inaalok",
+    "careServicesHint": "Lagyan ng check lamang ang mga serbisyong kinumpirma ng website ng klinika o ng tawag. Ang walang check ay hindi pa alam. Para sa aborsyon, kailangang pangalanan ng klinika ang doktor na itinalaga sa ilalim ng Maternal Health Act (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "Kinakailangan ang ID ng Pasilidad upang ma-update ang pasilidad.",
@@ -912,7 +916,9 @@
     "heartAndCirculation": "Puso at Sirkulasyon",
     "lungsAndBreathing": "Baga at Paghinga",
     "pharmacyAndGenetics": "Parmasya at Henetika",
-    "surgeryAndAnesthesia": "Operasyon at Anestisya"
+    "surgeryAndAnesthesia": "Operasyon at Anestisya",
+    "sexualAndReproductiveHealth": "Kalusugang Sekswal at Reproduktibo",
+    "lgbtqCare": "Pangangalaga para sa LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1011,7 +1017,7 @@
     "heroHeading": "Maghanap ng doktor na marunong ng wika mo",
     "heroImageAlt": "Apat na manggagawang pangkalusugan mula sa iba’t ibang pinagmulan",
     "heroLead": "Maghanap ng mga klinika at propesyonal sa kalusugan sa buong Japan, sinasala ayon sa mga wikang talagang sinasalita ng kanilang mga tauhan.",
-    "searchSpecialtyLabel": "Ano ang kailangan mo?",
+    "searchSpecialtyLabel": "Anong uri ng pangangalaga ang hinahanap mo?",
     "searchLanguageLabel": "Sa anong wika?",
     "searchAreaLabel": "Saan?",
     "searchAnyArea": "Kahit saan sa Japan",
@@ -1044,7 +1050,7 @@
     "contributeHeading": "May alam ka bang klinikang wala pa sa amin?",
     "contributeBody": "Sinuman ay maaaring magmungkahi ng klinika o doktor. Sinusuri ng aming mga moderator ang bawat isinumite bago ito mailathala.",
     "contributeCta": "Magdagdag ng doktor",
-    "searchSubspecialtyLabel": "Subespesyalidad",
+    "searchSubspecialtyLabel": "Tiyak na pangangalaga",
     "popularHeading": "Mga sikat na paghahanap",
     "moreOptions": "Iba pang opsyon"
   },
@@ -1112,7 +1118,21 @@
     "chipSelfPay": "Sariling bayad lang",
     "doctorsMatch": "{n} sa {total} doktor ang tugma sa iyong mga filter | {n} sa {total} doktor ang tugma sa iyong mga filter",
     "doctorsMatchShort": "{n} sa {total} ang tugma | {n} sa {total} ang tugma",
-    "matchesTag": "Tugma"
+    "matchesTag": "Tugma",
+    "openTimeLabel": "Oras ng bukas",
+    "openNow": "Bukas ngayon",
+    "openWeekends": "Sabado o Linggo",
+    "openHolidays": "Mga pista opisyal",
+    "openAll": "Lahat ng klinika",
+    "openTimeHint": "Nauuna ang mga klinikang bukas, kasunod ang mga walang nakalistang oras. Nasa dulo ng listahan ang mga saradong klinika, may markang sarado.",
+    "openWeekendsChip": "Bukas tuwing Sabado o Linggo",
+    "openHolidaysChip": "Bukas sa pista opisyal",
+    "cardOpenNow": "Bukas ngayon",
+    "cardClosedNow": "Sarado ngayon",
+    "cardOpenWeekends": "Bukas tuwing Sabado o Linggo",
+    "cardClosedWeekends": "Sarado tuwing Sabado at Linggo",
+    "cardOpenHolidays": "Bukas sa pista opisyal",
+    "cardClosedHolidays": "Sarado sa pista opisyal"
   },
   "clinicPage": {
     "backToSearch": "Bumalik sa paghahanap",
@@ -1874,5 +1894,17 @@
     "PhD": "Doktor ng pilosopiya",
     "PharmD": "Doktor ng parmasya",
     "PsyD": "Doktor ng sikolohiya"
+  },
+  "careServices": {
+    "listLabel": "Mga serbisyo",
+    "stiTesting": "Pagsusuri para sa STI",
+    "hivCare": "Pangangalaga sa HIV",
+    "prep": "PrEP (pag-iwas sa HIV bago ma-expose)",
+    "pep": "PEP (pag-iwas sa HIV pagkatapos ma-expose)",
+    "doxyPep": "Doxy-PEP (pag-iwas sa STI)",
+    "contraception": "Kontrasepsyon",
+    "emergencyContraception": "Emergency na kontrasepsyon",
+    "abortion": "Aborsyon",
+    "genderAffirmingCare": "Gender-affirming na pangangalaga"
   }
 }
