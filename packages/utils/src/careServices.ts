@@ -64,7 +64,6 @@ export const CARE_SERVICE_LABELS: Readonly<Record<CareService, VocabularyLabels>
     [CareService.GenderAffirmingCare]: { nameEn: 'Gender-affirming care', nameJa: '性別違和・性別不合の医療' }
 }
 
-/** The most services one facility may list: every value once. */
 /**
  * Other words for each service, in English and Japanese, that people type into search. A Record, so a new
  * service fails typecheck until it has some. Search help only.
@@ -81,6 +80,7 @@ export const CARE_SERVICE_SEARCH_ALIASES: Readonly<Record<CareService, readonly 
     [CareService.GenderAffirmingCare]: ['hrt', 'hormone therapy', 'trans care', 'transition', 'gender identity', 'ホルモン療法']
 }
 
+/** The most services one facility may list: every value once. */
 export const CARE_SERVICES_MAX = CARE_SERVICES.length
 
 /** Why a service list is refused, or null when it is valid. */
