@@ -120,3 +120,4 @@ export {
     type OpeningHoursProblem
 } from './openingHours.js'
 export { splitPersonName, type SplitPersonName } from './personName.js'
+export { SYMPTOM_REVIEW, SYMPTOMS, type SymptomEntry } from './symptoms.js'

@@ -205,6 +205,7 @@
                             :choices="careSearchChoices"
                             :facilities="directory.data.value?.facilities ?? []"
                             :directory-loading="isLoading"
+                            test-id-prefix="search"
                             @pick="pickCare"
                         />
                         <div
@@ -717,7 +718,8 @@ const careSearchChoices = computed((): CareSearchChoices => ({
         .map(option => ({ code: option.code, label: option.displayText })),
     services: CARE_SERVICES
         .filter(code => offeredCareServices.value.has(code))
-        .map(code => ({ code, label: t(CARE_SERVICE_LABEL_KEYS[code]) }))
+        .map(code => ({ code, label: t(CARE_SERVICE_LABEL_KEYS[code]) })),
+    symptomLabel: key => t(`symptoms.${key}`)
 }))
 
 /**

@@ -1,8 +1,8 @@
 <template>
     <!--
-        One box for care or a clinic name (#431). The ARIA combobox pattern: focus stays in the box, arrow
-        keys move through the suggestions, Enter picks, and Escape closes the list before it closes the sheet.
-        What is typed stays on this page: no request, no URL, no analytics.
+        One box for a symptom, care, or a clinic name (#431, #432). The ARIA combobox pattern: focus stays in
+        the box, arrow keys move through the suggestions, Enter picks, and Escape closes the list before it
+        closes the sheet. What is typed stays on this page: no request, no URL, no analytics.
     -->
     <div class="relative min-w-0">
         <label
@@ -13,7 +13,7 @@
             <input
                 :id="inputId"
                 v-model="text"
-                data-testid="search-care-text"
+                :data-testid="`${testIdPrefix}-care-text`"
                 type="search"
                 role="combobox"
                 class="field"
@@ -31,45 +31,57 @@
                 @blur="dismissed = true"
             >
             <div
-                v-show="listOpen"
-                :id="listId"
-                data-testid="search-care-suggestions"
-                role="listbox"
-                :aria-label="t('search.careSearchLabel')"
-                class="absolute inset-x-0 top-full z-10 mt-1 flex max-h-80 flex-col gap-1 overflow-y-auto rounded-md border
+                v-show="panelOpen"
+                class="absolute inset-x-0 top-full z-10 mt-1 flex max-h-96 flex-col overflow-y-auto rounded-md border
                        border-accent-bg bg-primary-bg p-1 shadow-overlay"
             >
-                <div
-                    v-for="group in groups"
-                    :key="group.key"
-                    role="group"
-                    :aria-labelledby="`${listId}-${group.key}`"
+                <!-- Before any suggestion, so nobody with a medical emergency scrolls past it. -->
+                <p
+                    v-if="result.emergency"
+                    :data-testid="`${testIdPrefix}-care-emergency`"
+                    class="m-1 rounded-md border-2 border-error bg-error/10 px-3 py-2 text-sm font-semibold text-primary-text"
                 >
-                    <p
-                        :id="`${listId}-${group.key}`"
-                        class="m-0 px-3 pt-2 pb-1 text-xs font-semibold tracking-wide text-primary-text-muted uppercase"
-                    >
-                        {{ group.heading }}
-                    </p>
-                    <!-- The keyboard stays in the box (aria-activedescendant), so an option takes only the pointer. -->
-                    <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
+                    {{ t('search.careSearchEmergency') }}
+                </p>
+                <div
+                    :id="listId"
+                    :data-testid="`${testIdPrefix}-care-suggestions`"
+                    role="listbox"
+                    :aria-label="t('search.careSearchLabel')"
+                    class="flex flex-col gap-1"
+                >
                     <div
-                        v-for="row in group.rows"
-                        :id="optionId(row.index)"
-                        :key="optionId(row.index)"
-                        role="option"
-                        :aria-selected="row.index === activeIndex"
-                        :data-testid="`search-care-option-${row.testKey}`"
-                        class="flex cursor-pointer flex-col rounded-md px-3 py-2 aria-selected:bg-secondary-bg"
-                        @mousedown.prevent
-                        @mousemove="activeIndex = row.index"
-                        @click="pick(row.index)"
+                        v-for="group in groups"
+                        :key="group.key"
+                        role="group"
+                        :aria-labelledby="`${listId}-${group.key}`"
                     >
-                        <span class="font-semibold text-primary-text">{{ row.label }}</span>
-                        <span
-                            v-if="row.detail"
-                            class="text-sm text-primary-text-muted"
-                        >{{ row.detail }}</span>
+                        <p
+                            :id="`${listId}-${group.key}`"
+                            class="m-0 px-3 pt-2 pb-1 text-xs font-semibold tracking-wide text-primary-text-muted uppercase"
+                        >
+                            {{ group.heading }}
+                        </p>
+                        <!-- The keyboard stays in the box (aria-activedescendant), so an option takes only the pointer. -->
+                        <!-- eslint-disable-next-line vuejs-accessibility/click-events-have-key-events -->
+                        <div
+                            v-for="row in group.rows"
+                            :id="optionId(row.index)"
+                            :key="optionId(row.index)"
+                            role="option"
+                            :aria-selected="row.index === activeIndex"
+                            :data-testid="`${testIdPrefix}-care-option-${row.testKey}`"
+                            class="flex cursor-pointer flex-col rounded-md px-3 py-2 aria-selected:bg-secondary-bg"
+                            @mousedown.prevent
+                            @mousemove="activeIndex = row.index"
+                            @click="pick(row.index)"
+                        >
+                            <span class="font-semibold text-primary-text">{{ row.label }}</span>
+                            <span
+                                v-if="row.detail"
+                                class="text-sm text-primary-text-muted"
+                            >{{ row.detail }}</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -87,8 +99,8 @@
             {{ announcement }}
         </p>
         <p
-            v-if="searching && !suggestions.length"
-            data-testid="search-care-no-match"
+            v-if="searching && !suggestions.length && !result.emergency"
+            :data-testid="`${testIdPrefix}-care-no-match`"
             class="field-hint"
         >
             {{ directoryLoading ? t('search.careSearchLoading') : t('search.careSearchNoMatch') }}
@@ -102,7 +114,7 @@ import { useI18n } from 'vue-i18n'
 import type { Facility, SpecialtyCategory } from '@findadoc/graphql'
 import {
     CARE_SUGGESTION_KIND,
-    careSearchSuggestions,
+    careSearch,
     isCareSearchText,
     type CareSearchChoices,
     type CareSuggestion
@@ -114,6 +126,8 @@ const props = defineProps<{
     choices: CareSearchChoices
     facilities: readonly Facility[]
     directoryLoading: boolean
+    /** `search` on /search, `home` on the homepage: the test ids start with it. */
+    testIdPrefix: string
 }>()
 
 const emit = defineEmits<{ (e: 'pick', suggestion: CareSuggestion): void }>()
@@ -133,8 +147,42 @@ function clinicLabel(facility: Facility): string {
 }
 
 const searching = computed(() => isCareSearchText(text.value))
-const suggestions = computed(() => careSearchSuggestions(text.value, props.choices, props.facilities, clinicLabel))
-const listOpen = computed(() => !dismissed.value && suggestions.value.length > 0)
+const result = computed(() => careSearch(text.value, props.choices, props.facilities, clinicLabel))
+const listOpen = computed(() => !dismissed.value && result.value.suggestions.length > 0)
+const panelOpen = computed(() => !dismissed.value && (listOpen.value || result.value.emergency))
+
+type Group = { key: string, heading: string, suggestions: CareSuggestion[] }
+
+function groupOf(suggestion: CareSuggestion): { key: string, heading: string } {
+    if (suggestion.kind === CARE_SUGGESTION_KIND.CLINIC) {
+        return { key: 'clinics', heading: t('search.careSearchClinicsGroup') }
+    }
+    if (suggestion.kind !== CARE_SUGGESTION_KIND.AREA && suggestion.symptom) {
+        return {
+            key: `symptom-${suggestion.symptom.key}`,
+            heading: t('search.careSearchForSymptom', { symptom: suggestion.symptom.label })
+        }
+    }
+    return { key: 'care', heading: t('search.careSearchCareGroup') }
+}
+
+/* Under a heading each, in the order the headings first appear: a symptom's departments, care, clinics. */
+const grouped = computed((): Group[] => {
+    const groups: Group[] = []
+    for (const suggestion of result.value.suggestions) {
+        const { key, heading } = groupOf(suggestion)
+        const group = groups.find(entry => entry.key === key)
+        if (group) {
+            group.suggestions.push(suggestion)
+        } else {
+            groups.push({ key, heading, suggestions: [suggestion] })
+        }
+    }
+    return groups
+})
+
+/** The suggestions in the order shown, which the arrow keys follow. */
+const suggestions = computed(() => grouped.value.flatMap(group => group.suggestions))
 
 watch(text, () => {
     dismissed.value = false
@@ -173,23 +221,24 @@ function testKey(suggestion: CareSuggestion): string {
     return suggestion.kind === CARE_SUGGESTION_KIND.CLINIC ? `clinic-${suggestion.facility.id}` : suggestion.code
 }
 
-/** Care first, then clinics, each under its heading. Indexes run through both, for the arrow keys. */
+/** The headings and rows. Row indexes run through every group, for the arrow keys. */
 const groups = computed(() => {
-    const rows = suggestions.value.map((suggestion, index) => ({
-        index,
-        label: suggestion.label,
-        detail: detail(suggestion),
-        testKey: testKey(suggestion),
-        isClinic: suggestion.kind === CARE_SUGGESTION_KIND.CLINIC
+    let index = 0
+    return grouped.value.map(group => ({
+        key: group.key,
+        heading: group.heading,
+        rows: group.suggestions.map(suggestion => ({
+            index: index++,
+            label: suggestion.label,
+            detail: detail(suggestion),
+            testKey: testKey(suggestion)
+        }))
     }))
-    return [
-        { key: 'care', heading: t('search.careSearchCareGroup'), rows: rows.filter(row => !row.isClinic) },
-        { key: 'clinics', heading: t('search.careSearchClinicsGroup'), rows: rows.filter(row => row.isClinic) }
-    ].filter(group => group.rows.length)
 })
 
 const announcement = computed(() => {
     if (!searching.value) return ''
+    if (result.value.emergency) return t('search.careSearchEmergency')
     if (suggestions.value.length) return t('search.careSearchCount', suggestions.value.length)
     return props.directoryLoading ? t('search.careSearchLoading') : t('search.careSearchNoMatch')
 })
@@ -214,8 +263,10 @@ function onKeydown(event: KeyboardEvent) {
             move(-1)
             break
         case 'Enter':
+            // With no list open, Enter reaches the form, which the homepage submits.
+            if (!listOpen.value) break
             event.preventDefault()
-            if (listOpen.value) pick(Math.max(activeIndex.value, 0))
+            pick(Math.max(activeIndex.value, 0))
             break
         case 'Escape':
             // The first Escape closes the list; the next one reaches the sheet and closes it.

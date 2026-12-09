@@ -3,7 +3,7 @@ import { CareService, Specialty, SpecialtyCategory, type Facility } from '@finda
 import {
     CARE_SEARCH_LIMIT,
     careFilterForSuggestion,
-    careSearchSuggestions,
+    careSearch,
     isCareSearchText,
     type CareSearchChoices,
     type CareSuggestion
@@ -24,15 +24,23 @@ const CHOICES: CareSearchChoices = {
         { code: Specialty.ObstetricsAndGynecology, label: 'Gynecologist (Ob-Gyn)' },
         { code: Specialty.Otolaryngology, label: 'ENT Specialist (Otolaryngology)' },
         { code: Specialty.EntSpecialist, label: 'ENT Specialist' },
-        { code: Specialty.Dermatology, label: 'Dermatologist' }
+        { code: Specialty.Dermatology, label: 'Dermatologist' },
+        { code: Specialty.InternalMedicine, label: 'Internal Medicine' },
+        { code: Specialty.Pediatrics, label: 'Pediatrician' },
+        { code: Specialty.Cardiology, label: 'Cardiologist' }
     ],
     services: [
         { code: CareService.Prep, label: 'PrEP (HIV prevention)' },
         { code: CareService.EmergencyContraception, label: 'Emergency contraception' }
-    ]
+    ],
+    symptomLabel: key => ({ fever: 'Fever', chestPain: 'Chest pain' } as Record<string, string>)[key] ?? key
 }
 
 const label = (value: Facility) => value.nameEn
+
+function careSearchSuggestions(text: string, choices: CareSearchChoices, facilities: Facility[], clinic: typeof label) {
+    return careSearch(text, choices, facilities, clinic).suggestions
+}
 
 function codes(suggestions: CareSuggestion[]): string[] {
     return suggestions.map(suggestion => (suggestion.kind === 'clinic' ? `clinic:${suggestion.facility.id}` : suggestion.code))
@@ -91,6 +99,27 @@ describe('careSearchSuggestions', () => {
         const suggestions = careSearchSuggestions('clinic', CHOICES, clinics, label)
         expect(suggestions).to.have.length(CARE_SEARCH_LIMIT)
         expect(suggestions.every(suggestion => suggestion.kind === 'clinic')).to.equal(true)
+    })
+
+    it('suggests the doctors who see a symptom, said in a sentence', () => {
+        const suggestions = careSearchSuggestions('I have a fever', CHOICES, [], label)
+        expect(codes(suggestions)).to.deep.equal([Specialty.InternalMedicine, Specialty.Pediatrics])
+        expect(suggestions[0]).to.deep.include({ symptom: { key: 'fever', label: 'Fever' } })
+    })
+
+    it('finds a symptom by its Japanese name inside a sentence', () => {
+        expect(codes(careSearchSuggestions('熱があります、発熱です', CHOICES, [], label))).to.include(Specialty.InternalMedicine)
+    })
+
+    it('forgives a typo in a specialty or a symptom', () => {
+        expect(codes(careSearchSuggestions('dermatolgist', CHOICES, [], label))).to.deep.equal([Specialty.Dermatology])
+        expect(codes(careSearchSuggestions('i have a fevr', CHOICES, [], label))).to.include(Specialty.InternalMedicine)
+    })
+
+    it('flags an emergency symptom, even with a typo', () => {
+        expect(careSearch('chest pain', CHOICES, [], label).emergency).to.equal(true)
+        expect(careSearch('my chest pian', CHOICES, [], label).emergency).to.equal(true)
+        expect(careSearch('fever', CHOICES, [], label).emergency).to.equal(false)
     })
 
     it('suggests nothing for text too short to search', () => {

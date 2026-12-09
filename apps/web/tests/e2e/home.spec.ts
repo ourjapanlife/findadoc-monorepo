@@ -90,6 +90,26 @@ test.describe('Home page', () => {
             expect(url.searchParams.get('prefecture')).toBe('tokyo')
         })
 
+        test('typed care, typo and all, goes to /search with the other fields, and the text does not (#431)', async ({ page }) => {
+            // The page is prerendered: the box exists once the script has hydrated the switch.
+            await expect(async () => {
+                await page.getByTestId('home-care-mode-search').click()
+                await expect(page.getByTestId('home-care-text')).toBeVisible({ timeout: 1000 })
+            }).toPass()
+            await page.getByTestId('home-care-text').fill('dentst')
+            await page.getByTestId('home-care-option-DENTISTRY').click()
+            await expect(page.getByTestId('home-care-picked')).toBeVisible()
+            await page.getByTestId('home-language').selectOption('en')
+            await page.getByTestId('home-search-submit').click()
+
+            await expect(page).toHaveURL(/\/search\?/)
+            const url = new URL(page.url())
+            expect(url.searchParams.get('specialty')).toBe('dentistry')
+            expect(url.searchParams.get('group')).toBe('dental')
+            expect(url.searchParams.get('language')).toBe('en')
+            expect(url.search).not.toContain('dentst')
+        })
+
         test('the search entry can search a whole region', async ({ page }) => {
             const area = page.getByTestId('home-area')
             await expect(area.locator('optgroup').filter({ has: page.locator('option[value="tokyo"]') })

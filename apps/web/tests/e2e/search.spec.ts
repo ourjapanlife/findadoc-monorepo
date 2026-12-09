@@ -550,6 +550,20 @@ test.describe('Search page', () => {
             expect(apiRequests).toEqual([])
         })
 
+        test('a symptom suggests its doctors, and an emergency symptom shows 119 first (#432)', async ({ page }) => {
+            await page.goto('/search')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(3)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+
+            await page.getByTestId('search-care-text').fill('I have a rash')
+            await expect(page.getByTestId('search-care-option-DERMATOLOGY')).toBeVisible()
+            await expect(page.getByTestId('search-care-emergency')).toHaveCount(0)
+
+            await page.getByTestId('search-care-text').fill('chest pain')
+            await expect(page.getByTestId('search-care-emergency')).toContainText('119')
+        })
+
         test('a clinic picked by name in the search box opens its page (#431)', async ({ page }) => {
             await page.goto('/search')
             await expect(page.getByTestId('search-result-card')).toHaveCount(3)
