@@ -516,12 +516,13 @@ test.describe('Search page', () => {
             await page.getByTestId('search-specialty').selectOption('DENTISTRY')
             await expect(page).toHaveURL(/specialty=dentistry/)
 
-            await page.getByTestId('search-specialty').selectOption('ORTHODONTICS')
-            await expect(page).toHaveURL(/specialty=orthodontics/)
+            await page.getByTestId('search-language').selectOption('en_US')
+            await expect(page).toHaveURL(/language=en/)
 
             await page.goBack()
 
             await expect(page).toHaveURL(/specialty=dentistry/)
+            await expect(page).not.toHaveURL(/language=/)
             await expect(page.getByTestId('search-specialty')).toHaveValue('DENTISTRY')
             await expect(page.getByRole('link', { name: 'Tokyo Family Clinic' })).toBeVisible()
         })

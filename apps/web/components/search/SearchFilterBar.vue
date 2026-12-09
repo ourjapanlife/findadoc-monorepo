@@ -623,8 +623,16 @@ const {
     specialties: coverageSpecialties
 } = useDirectoryCoverage(prefecture)
 
-// The doctors that match every other filter; the prefecture coverage until the directory loads.
-const availableSpecialties = computed(() => offeredSpecialties.value ?? coverageSpecialties.value)
+// Specialties the prefecture coverage lists and a doctor matching every other filter has. Either one alone
+// while the other is still loading.
+const availableSpecialties = computed(() => {
+    const offered = offeredSpecialties.value
+    const coverage = coverageSpecialties.value
+    if (!offered || !coverage) {
+        return offered ?? coverage
+    }
+    return offered.filter(code => coverage.includes(code))
+})
 
 const regionOptions = computed(() => regionsWithPrefectures(prefectures.value, region.value || undefined))
 
