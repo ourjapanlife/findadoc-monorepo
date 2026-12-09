@@ -1,10 +1,82 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
 import koKR from '../../i18n/locales/ko.json' with { type: 'json' }
 import ruRU from '../../i18n/locales/ru.json' with { type: 'json' }
-import { expect } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
 import { test } from './fixtures'
 
 test.describe('Home page', () => {
+    /**
+     * The browser's location answer, the same in every engine: a position or a refusal. Asking is
+     * counted in `window.findadocLocationRequests`. The permission reads as not yet asked, and as
+     * denied after a refusal, as a browser reports it.
+     */
+    async function stubLocation(page: Page, answer: { latitude: number, longitude: number } | 'denied') {
+        await page.addInitScript((stub: typeof answer) => {
+            const counter = window as unknown as { findadocLocationRequests: number }
+            counter.findadocLocationRequests = 0
+            Object.defineProperty(navigator, 'geolocation', {
+                configurable: true,
+                value: {
+                    getCurrentPosition(
+                        success: (position: { coords: { latitude: number, longitude: number } }) => void,
+                        failure: (error: { code: number, PERMISSION_DENIED: number }) => void
+                    ) {
+                        counter.findadocLocationRequests++
+                        if (stub === 'denied') sessionStorage.setItem('stubLocationDenied', 'yes')
+                        setTimeout(() => (stub === 'denied'
+                            ? failure({ code: 1, PERMISSION_DENIED: 1 })
+                            : success({ coords: stub })), 50)
+                    }
+                }
+            })
+            Object.defineProperty(navigator, 'permissions', {
+                configurable: true,
+                value: {
+                    query: () => Promise.resolve({
+                        state: sessionStorage.getItem('stubLocationDenied') ? 'denied' : 'prompt',
+                        addEventListener: () => undefined
+                    })
+                }
+            })
+        }, answer)
+    }
+
+    /** The homepage is prerendered; before hydration the button only submits the form. */
+    async function waitForHydration(page: Page) {
+        await expect(page.getByTestId('home-search-entry')).toHaveAttribute('data-hydrated', 'true')
+    }
+
+    test.describe('Search near me', () => {
+        test('asks from the tap and opens /search sorted by distance, with no position in the URL', async ({ page }) => {
+            await stubLocation(page, { latitude: 35.658, longitude: 139.7016 })
+            await page.goto('/')
+            await waitForHydration(page)
+            expect(await page.evaluate(() => (window as unknown as { findadocLocationRequests: number })
+                .findadocLocationRequests)).toBe(0)
+
+            await page.getByTestId('home-language').selectOption('en')
+            await page.getByTestId('home-search-near-me').click()
+
+            await expect(page).toHaveURL(/\/search\?.*sort=near/)
+            const url = new URL(page.url())
+            expect(url.searchParams.get('language')).toBe('en')
+            expect(url.search).not.toMatch(/35\.|139\./)
+            await expect(page.getByTestId('search-near-me')).toHaveAttribute('aria-pressed', 'true')
+        })
+
+        test('opens /search unsorted, saying why, when the visitor refuses', async ({ page }) => {
+            await stubLocation(page, 'denied')
+            await page.goto('/')
+            await waitForHydration(page)
+
+            await page.getByTestId('home-search-near-me').click()
+
+            await expect(page).toHaveURL(/\/search/)
+            expect(new URL(page.url()).searchParams.get('sort')).toBeNull()
+            await expect(page.getByTestId('search-near-me-status')).toContainText(enUS.search.nearMeDenied)
+        })
+    })
+
     test.describe('Landscape mode', () => {
         test.beforeEach(async ({ page }) => {
             await page.setViewportSize({ width: 1728, height: 1077 })
