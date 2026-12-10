@@ -2,10 +2,10 @@
   "common": {
     "menu": "Menu",
     "siteName": "Find a Doc, Japan",
+    "skipToContent": "Aller au contenu principal",
     "loading": "Chargement",
     "close": "Fermer",
     "cancel": "Annuler",
-    "skipToContent": "Aller au contenu principal",
     "opensInNewTab": "(s’ouvre dans un nouvel onglet)"
   },
   "themeManager": {
