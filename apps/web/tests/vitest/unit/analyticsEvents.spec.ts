@@ -53,6 +53,7 @@ describe('track', () => {
         })
         track('Browse clicked', { kind: 'specialty' })
         track('Filters opened')
+        track('Care search picked', { kind: 'service' })
         track('Filters changed', {
             has_specialty: 'yes',
             has_language: 'no',
@@ -103,6 +104,7 @@ describe('track', () => {
             'Search submitted',
             'Browse clicked',
             'Filters opened',
+            'Care search picked',
             'Filters changed',
             'Filter clicked',
             'Filter unavailable',

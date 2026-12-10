@@ -1,4 +1,4 @@
-/** A navigation that is still loading after this long gets the "Loading" pill, not only the bar (#228). */
+/** A navigation that is still loading after this long gets the "Loading" pill, not only the bar. */
 export const SLOW_NAVIGATION_MS = 400
 
 /**

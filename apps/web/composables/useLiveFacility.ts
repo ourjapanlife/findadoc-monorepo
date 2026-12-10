@@ -4,7 +4,7 @@ import type { LiveFacilities, LiveFacilityFields } from '~/utils/liveFacility'
 
 /**
  * Clinic and doctor pages are prerendered, and a moderator can change a clinic's Japanese
- * insurance answer (#18) or confirm the listing (#22) after the build. A self-pay-only clinic must
+ * insurance answer or confirm the listing after the build. A self-pay-only clinic must
  * not keep looking like an ordinary one, and a confirmed clinic must not keep asking readers to
  * confirm it, until the next publish. So the page re-reads those fields in the browser after load.
  * A failed read keeps the built value.

@@ -14,6 +14,11 @@ const envVariables = {
     serverPort: () => process.env.SERVER_PORT as string,
     apiURL: () => process.env.API_URL as string,
     websiteURL: () => process.env.WEBSITE_URL as string,
+    /** Our Amplify app ids, comma-separated. The API allows their `main` and `pr-<n>` origins only. */
+    amplifyAppIds: (): string[] => (process.env.AMPLIFY_APP_IDS ?? '')
+        .split(',')
+        .map(id => id.trim())
+        .filter(id => id !== ''),
     logLevel: () => process.env.LOG_LEVEL,
     authAuth0APIKey: () => process.env.AUTH_AUTH0_API_KEY as string,
     authAuth0URL: () => process.env.AUTH_AUTH0_URL as string,
@@ -59,7 +64,7 @@ const envVariables = {
     sesFromAddress: () => process.env.SES_FROM_ADDRESS,
     sesConfigurationSet: () => process.env.SES_CONFIGURATION_SET,
     sesRegion: () => process.env.SES_REGION ?? process.env.AWS_REGION ?? 'ap-northeast-1',
-    /** Patients may ask for SMS (#206). Off until the API can send SMS; booking/sms.ts reads it. */
+    /** Patients may ask for SMS. Off until the API can send SMS; booking/sms.ts reads it. */
     smsEnabled: () => process.env.SMS_ENABLED === 'true',
     /** SNS topic that AWS Chatbot posts to the moderators' Slack channel. Unset turns the notice off. */
     submissionsTopicArn: () => process.env.SUBMISSIONS_TOPIC_ARN

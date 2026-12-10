@@ -6,7 +6,7 @@ import { APPOINTMENT_STATUS } from './lifecycle.js'
 import { answerRetentionDays } from './retention.js'
 
 /**
- * Erasing a patient's booking answers (#212). One rule covers every answer: name,
+ * Erasing a patient's booking answers. One rule covers every answer: name,
  * contact details, date of birth, gender, visit reason, and insurance type. The row
  * stays with its id, clinic, form, locale, appointment, and timestamps, so a dispute
  * or a count still has a record, but no patient answers.
@@ -45,7 +45,7 @@ export type BookingAnswerPurgeResult = {
 /**
  * Submissions that still hold answers and are past the rule: the visit ended the
  * retention period ago, whatever its status; the visit was cancelled or declined
- * (the status change erases these, so this catches rows from before #212); or there
+ * (the status change erases these, so this catches any it missed); or there
  * is no appointment and the request was sent the retention period ago.
  */
 function dueSubmissions(cutoffIso: string) {
@@ -70,7 +70,7 @@ async function countDue(cutoffIso: string): Promise<number> {
 }
 
 /**
- * Cancel and decline notes past the rule (#236). The note can be the patient's own words,
+ * Cancel and decline notes past the rule. The note can be the patient's own words,
  * so it goes 90 days after the visit, like the answers. A cancel or decline keeps it 90
  * days after the status change, so staff can still read why; it is written in that call,
  * so that call does not clear it.

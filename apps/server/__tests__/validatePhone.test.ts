@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { faker } from '@faker-js/faker'
 import type { ContactInput } from '@findadoc/graphql'
 import { isAcceptedUpdatePhone, isStorablePhone, phoneForStorage } from '../src/validation/validatePhone.js'
 import { validateContactInput } from '../src/validation/validateFacility.js'
@@ -74,7 +75,7 @@ describe('facility update with a legacy phone', () => {
     it('keeps the unchanged legacy phone so another contact field can be edited', async () => {
         const facility = await facilityWithLegacyPhone()
         const result = await facilityService.updateFacility(facility.id, {
-            contact: { ...facility.contact, email: 'desk@example.com' }
+            contact: { ...facility.contact, email: faker.internet.exampleEmail() }
         }, 'test|moderator')
 
         expect(result.hasErrors).toBe(false)
@@ -99,7 +100,7 @@ describe('facility update with a legacy phone', () => {
         expect(fixed.hasErrors).toBe(false)
 
         const stale = await facilityService.updateFacility(facility.id, {
-            contact: { ...facility.contact, email: 'desk@example.com' }
+            contact: { ...facility.contact, email: faker.internet.exampleEmail() }
         }, 'test|moderator')
 
         expect(stale.errors).toContainEqual({ field: 'phone', errorCode: ErrorCode.INVALID_PHONE_NUMBER, httpStatus: 400 })

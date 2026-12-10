@@ -1,5 +1,5 @@
 /**
- * Merge the shards of a split prerender into one site (#21).
+ * Merge the shards of a split prerender into one site.
  *
  * Usage: tsx scripts/mergePrerenderShards.ts <out> <shard 0> <shard 1> ...
  *

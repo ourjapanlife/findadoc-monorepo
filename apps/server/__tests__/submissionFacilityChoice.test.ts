@@ -16,11 +16,18 @@ import { db } from '../src/kyselyClient.js'
 
 const MODERATOR = 'test|moderator'
 
+/** A facility in the public directory. */
+async function publicFacilityId(): Promise<string> {
+    const created = await facilityService.createFacility(generateRandomCreateFacilityInput(), MODERATOR)
+    expect(created.hasErrors).toBe(false)
+    return created.data.id
+}
+
 /** A facility a moderator hid from the public directory. */
 async function hiddenFacilityId(): Promise<string> {
     const created = await facilityService.createFacility(generateRandomCreateFacilityInput(), MODERATOR)
     expect(created.hasErrors).toBe(false)
-    const hidden = await facilityVisibilityService.hideFacility(created.data.id, 'Testing booking', MODERATOR)
+    const hidden = await facilityVisibilityService.hideFacility(created.data.id, faker.lorem.sentence(), MODERATOR)
     expect(hidden.hasErrors).toBe(false)
     return created.data.id
 }
@@ -161,10 +168,11 @@ describe('approveSubmission with a directory facility', () => {
     })
 
     test('links the professional the moderator chose and creates no new one', async () => {
-        // Its own professional: one picked from the list may be archived by another test at the same time.
-        const otherFacility = await facilityService.createFacility(generateRandomCreateFacilityInput(), MODERATOR)
-        expect(otherFacility.hasErrors).toBe(false)
-        const existingId = await professionalId(otherFacility.data.id)
+        const listed = await request(gqlApiUrl).post('')
+            .send({ query: 'query { healthcareProfessionals(filters: { limit: 1 }) { id } }' })
+        const [existing] = listed.body.data.healthcareProfessionals as { id: string }[]
+        expect(existing).toBeDefined()
+        const existingId = existing?.id ?? ''
         const facilityId = sharedFacilityIds[0] ?? ''
         const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
         const submissionId = (created.body.data.createSubmission as Submission).id
@@ -219,7 +227,9 @@ describe('approveSubmission with a directory facility', () => {
     test('refuses to approve onto a chosen professional that is archived', async () => {
         const facilityId = sharedFacilityIds[0] ?? ''
         const archivedId = await professionalId(facilityId)
-        const archived = await archiveService.archiveHealthcareProfessional(archivedId, 'Retired', MODERATOR)
+        const archived = await archiveService.archiveHealthcareProfessional(
+            archivedId, faker.lorem.sentence(), MODERATOR
+        )
         expect(archived.hasErrors).toBe(false)
         const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
         const submissionId = (created.body.data.createSubmission as Submission).id
@@ -289,12 +299,9 @@ describe('approveSubmission with a directory facility', () => {
     })
 
     test('keeps an approved listing read-only: no edit, no reopen, no decline', async () => {
-        // Facilities this run owns: deleting a facility deletes its submissions, and other test files
-        // delete the facilities they made while this runs.
-        const firstFacilityId = sharedFacilityIds[0] ?? ''
-        const other = await facilityService.createFacility(generateRandomCreateFacilityInput(), MODERATOR)
-        expect(other.hasErrors).toBe(false)
-        const otherFacilityId = other.data.id
+        // Its own two public facilities: the newest in the list can be one another test hid.
+        const firstFacilityId = await publicFacilityId()
+        const otherFacilityId = await publicFacilityId()
         const created = await createSubmission(submissionWithoutMapsUrl({ facilityId: firstFacilityId }))
         const submissionId = (created.body.data.createSubmission as Submission).id
         const update = (input: Record<string, unknown>) => request(gqlApiUrl).post('')
@@ -308,7 +315,7 @@ describe('approveSubmission with a directory facility', () => {
 
         const attempts = [
             { healthcareProfessionals: [{ ...professional, facilityIds: [otherFacilityId] }] },
-            { notes: 'changed after approval' },
+            { notes: faker.lorem.sentence() },
             { isUnderReview: true },
             { isRejected: true }
         ]
@@ -382,7 +389,7 @@ describe('validateCreateSubmissionInputs facility fields', () => {
 
     test('accepts an explicit null Maps link when a directory facility is picked', () => {
         const result = validateCreateSubmissionInputs(
-            submissionWithoutMapsUrl({ facilityId: '00000000-0000-4000-8000-000000000001', googleMapsUrl: null })
+            submissionWithoutMapsUrl({ facilityId: faker.string.uuid(), googleMapsUrl: null })
         )
 
         expect(result.hasErrors).toBe(false)
@@ -435,7 +442,7 @@ describe('validateCreateSubmissionInputs Maps link', () => {
 
     test('refuses a bad Maps link even next to a directory facility', () => {
         const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({
-            facilityId: '00000000-0000-4000-8000-000000000001',
+            facilityId: faker.string.uuid(),
             googleMapsUrl: 'not-a-url'
         }))
 

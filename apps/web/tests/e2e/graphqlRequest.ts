@@ -7,7 +7,7 @@ export interface GraphQLOperation {
 
 /**
  * The GraphQL operation a mocked route received. Public reads are GETs with the query in
- * the URL (#242); everything else is a JSON POST. A mock that only reads the POST body
+ * the URL; everything else is a JSON POST. A mock that only reads the POST body
  * lets public reads fall through to the real API.
  */
 export function graphqlOperation(request: Request): GraphQLOperation | null {

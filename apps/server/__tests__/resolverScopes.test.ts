@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { faker } from '@faker-js/faker'
 import type { GraphQLResolveInfo } from 'graphql'
 import { ArchiveFilter } from '@findadoc/graphql'
 import resolvers, { assertArchiveFilterAllowed } from '../src/resolvers.js'
@@ -14,9 +15,14 @@ import {
 } from '../src/auth.js'
 import { envVariables } from '../utils/environmentVariables.js'
 
+/** Who the user is. The roles and scopes are what these tests are about. */
+function fakeIdentity(): { sub: string, name: string, email: string } {
+    return { sub: `auth0|${faker.string.alphanumeric(24)}`, name: faker.person.fullName(), email: faker.internet.exampleEmail() }
+}
+
 function contextWithScopes(...scopes: Scope[]): UserContext {
     return {
-        user: { sub: 'test|scopes', name: 'Scope Test', email: 'scope@example.com', roles: [], scope: scopes.join(' ') }
+        user: { ...fakeIdentity(), roles: [], scope: scopes.join(' ') }
     }
 }
 
@@ -126,7 +132,7 @@ describe('root resolver scopes', () => {
 
     // An admin sets up clinic accounts: the clinic, its settings summary, its members, and
     // interpretation. Every booking, appointment, upload, calendar, and owner setting needs a
-    // claimed membership, so an admin with none is refused (#192).
+    // claimed membership, so an admin with none is refused.
     const adminSetupFields = new Set([
         'bookingClinic',
         'bookingSettings',
@@ -153,7 +159,7 @@ describe('root resolver scopes', () => {
     it.each(adminRefusedFields)('%s rejects an admin who is not a member of the clinic', async (_name, resolver) => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const context: UserContext = {
-            user: { sub: 'test|admin-no-clinic', name: 'Admin', email: 'admin@example.com', roles: [Role.Admin], scope: '' }
+            user: { ...fakeIdentity(), roles: [Role.Admin], scope: '' }
         }
 
         await expect(Promise.resolve().then(() => resolver({}, {}, context, info)))
@@ -163,7 +169,7 @@ describe('root resolver scopes', () => {
     it.each(['bookingClinics'])('%s is open to an admin, for the clinic-account picker', async name => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const context: UserContext = {
-            user: { sub: 'test|admin-no-clinic', name: 'Admin', email: 'admin@example.com', roles: [Role.Admin], scope: '' }
+            user: { ...fakeIdentity(), roles: [Role.Admin], scope: '' }
         }
         const resolver = resolvers.Query[name as 'bookingClinics'] as AnyResolver
 
@@ -234,7 +240,7 @@ describe('archive scopes', () => {
     })
 
     const moderatorContext: UserContext = {
-        user: { sub: 'test|moderator', name: 'Moderator', email: 'mod@example.com', roles: [Role.Moderator], scope: '' }
+        user: { ...fakeIdentity(), roles: [Role.Moderator], scope: '' }
     }
     const mutation = (name: string) => resolvers.Mutation[name as keyof typeof resolvers.Mutation] as AnyResolver
     const query = (name: string) => resolvers.Query[name as keyof typeof resolvers.Query] as AnyResolver
@@ -243,7 +249,7 @@ describe('archive scopes', () => {
         'archiveFacility', 'unarchiveFacility', 'archiveHealthcareProfessional', 'unarchiveHealthcareProfessional'
     ])('%s lets a moderator through to validation and refuses a signed-in user', async name => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
-        const args = { id: 'not-a-uuid', reason: 'Closed' }
+        const args = { id: 'not-a-uuid', reason: faker.lorem.sentence() }
 
         await expect(Promise.resolve().then(() => mutation(name)({}, args, moderatorContext, info)))
             .rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
@@ -255,7 +261,7 @@ describe('archive scopes', () => {
         '%s lets a moderator through to validation and refuses a signed-in user',
         async name => {
             vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
-            const args = { id: 'not-a-uuid', reason: 'Testing booking' }
+            const args = { id: 'not-a-uuid', reason: faker.lorem.sentence() }
 
             await expect(Promise.resolve().then(() => mutation(name)({}, args, moderatorContext, info)))
                 .rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
@@ -290,7 +296,7 @@ describe('assertArchiveFilterAllowed', () => {
     })
 
     it('matches the moderator check: moderators and admins, not users or clinic members', () => {
-        const user = (roles: Role[]) => ({ sub: 'user', name: '', email: '', roles, scope: '' })
+        const user = (roles: Role[]) => ({ ...fakeIdentity(), roles, scope: '' })
 
         expect(canReadArchivedFacilities(user([Role.Moderator]))).toBe(true)
         expect(canReadArchivedProfessionals(user([Role.Admin]))).toBe(true)

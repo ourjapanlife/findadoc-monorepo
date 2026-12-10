@@ -46,7 +46,7 @@ import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import type { JapaneseInsuranceChoice } from '~/utils/japaneseInsurance'
 
 /**
- * Unknown, takes it, or does not take it (self-pay only) (#18). Unknown is the default and
+ * Unknown, takes it, or does not take it (self-pay only). Unknown is the default and
  * the way to clear an answer. A self-pay-only answer may carry a source: a link, or a note
  * about a call. The draft keeps the note while the moderator switches choices; the saved
  * input and the API keep it only on the self-pay-only answer.

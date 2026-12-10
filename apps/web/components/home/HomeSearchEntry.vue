@@ -10,10 +10,30 @@
         action="/search"
         method="get"
         data-testid="home-search-entry"
+        :data-hydrated="hydrated || undefined"
         class="card flex w-full max-w-xl flex-col gap-3 p-5"
         @submit.prevent="submitSearch"
     >
-        <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+        <!--
+            Choose care from the list, or type a symptom, care, or clinic name. The list works
+            before hydration; the box needs the script, and starts once it is chosen.
+        -->
+        <FilterSegments
+            v-model="careMode"
+            :legend="t('search.careSearchMode')"
+            :options="careModeOptions"
+            test-id="home-care-mode"
+        />
+        <LazyHomeCareSearch
+            v-if="careMode === CARE_MODE.SEARCH"
+            v-model:picked="pickedCare"
+            :available-specialties="availableSpecialties"
+        />
+        <!-- Hidden, not removed, while the box is chosen: switching back keeps the list's choice. Disabled, it is not sent. -->
+        <div
+            v-show="careMode !== CARE_MODE.SEARCH"
+            class="flex min-w-0 flex-1 flex-col gap-1.5"
+        >
             <label
                 for="home-specialty"
                 class="field-label mb-0"
@@ -23,11 +43,12 @@
                 name="specialty"
                 data-testid="home-specialty"
                 class="field"
+                :disabled="careMode === CARE_MODE.SEARCH"
             >
                 <option value="">
                     {{ t('searchBar.allSpecialties') }}
                 </option>
-                <!-- Grouped like the search page's two-step picker (#277), with no script before hydration. -->
+                <!-- Grouped like the search page's two-step picker, with no script before hydration. -->
                 <optgroup
                     v-for="group in specialtyGroups"
                     :key="group.code"
@@ -110,7 +131,7 @@
         </div>
 
         <!--
-            One closed line, so the card stays short (#336). A native <details>, so it opens before
+            One closed line, so the card stays short. A native <details>, so it opens before
             hydration too. Payment stays on /search.
         -->
         <details
@@ -152,25 +173,77 @@
             </div>
         </details>
 
-        <button
-            type="submit"
-            data-testid="home-search-submit"
-            class="btn btn-primary mt-1 w-full"
+        <!--
+            Two ways to send the same form. Search near me asks for a position from this tap, never on page
+            load, then opens /search sorted by distance. Before hydration it submits `sort=near`, and /search
+            offers its own Near me button.
+        -->
+        <div class="mt-1 grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <button
+                type="submit"
+                data-testid="home-search-submit"
+                class="btn btn-primary w-full"
+            >
+                {{ t('home.searchSubmit') }}
+            </button>
+            <button
+                type="submit"
+                name="sort"
+                :value="NEAR_ME_SORT"
+                data-testid="home-search-near-me"
+                class="btn btn-secondary w-full gap-2"
+                :aria-busy="isLocating"
+                aria-describedby="home-near-me-status"
+            >
+                <svg
+                    class="size-4 shrink-0 stroke-current"
+                    :class="isLocating ? 'animate-pulse' : ''"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="7"
+                    />
+                    <circle
+                        cx="12"
+                        cy="12"
+                        r="2.5"
+                    />
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                </svg>
+                {{ t('home.searchNearMe') }}
+            </button>
+        </div>
+        <p
+            id="home-near-me-status"
+            data-testid="home-near-me-status"
+            aria-live="polite"
+            class="m-0 text-sm text-primary-text-muted"
+            :class="isLocating ? '' : 'sr-only'"
         >
-            {{ t('home.searchSubmit') }}
-        </button>
+            {{ isLocating ? t('search.nearMeLocating') : '' }}
+        </p>
     </form>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import type { PrefectureEntry } from '~/utils/homeDirectory'
+import type { PickedCare } from '~/utils/careSearch'
 import { useI18n } from 'vue-i18n'
 import { navigateTo } from '#imports'
 import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
 import FilterSegments from '~/components/search/FilterSegments.vue'
 import { genderOptions, insuranceOptions, professionalTypeOptions } from '~/utils/searchMoreFilterLabels'
 import { useLocaleLink } from '~/composables/useLocaleLink'
+import { NEAR_ME_STATUS, useNearMeStore } from '~/stores/nearMeStore'
+import { NEAR_ME_SORT } from '~/utils/nearMe'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { searchSubmittedProps } from '~/utils/analyticsEvents'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
@@ -197,6 +270,13 @@ const { linkRoute } = useLocaleLink()
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
+const nearMe = useNearMeStore()
+const isLocating = computed(() => nearMe.status === NEAR_ME_STATUS.LOCATING)
+// Set once the form's handlers are live; before that a tap is a plain form submit.
+const hydrated = ref(false)
+onMounted(() => {
+    hydrated.value = true
+})
 
 // The homepage has no prefecture of its own, so only the country-wide lists load.
 const { prefectures, specialties: availableSpecialties } = useDirectoryCoverage(ref(''))
@@ -254,6 +334,21 @@ const specialtyGroups = computed(() => groupOptions(code => t(CATEGORY_LABEL_KEY
     .map(group => ({ ...group, options: specialtiesForGroup(specialtyOptions.value, group.code) }))
     .filter(group => group.options.length > 0))
 
+/** How the card asks for care: the list, or one box to type in. Not sent with the search. */
+const CARE_MODE = { LIST: 'list', SEARCH: 'search' } as const
+const careMode = ref<string>(CARE_MODE.LIST)
+// A choice tapped before hydration is only in the page; keep it, as the form does for the lists.
+onMounted(() => {
+    const typed = document.querySelector<HTMLInputElement>('[data-testid="home-care-mode-search"] input')
+    if (typed?.checked) careMode.value = CARE_MODE.SEARCH
+})
+/** Care picked in the box. Sent only while the box is chosen; kept while the list is, for switching back. */
+const pickedCare = ref<PickedCare>()
+const careModeOptions = computed(() => [
+    { value: CARE_MODE.LIST, label: t('search.careSearchModeBrowse') },
+    { value: CARE_MODE.SEARCH, label: t('search.careSearchModeSearch') }
+])
+
 const languageOptions = computed(() =>
     SEARCHABLE_LANGUAGES
         .map(code => localeDisplayOptions.find(option => option.code === code))
@@ -268,8 +363,11 @@ const languageOptions = computed(() =>
  * source of truth for both the JS path and the no-JS path, so there is nothing left
  * to clobber.
  */
-function submitSearch(event: Event) {
+async function submitSearch(event: Event) {
     const form = event.target as HTMLFormElement
+    const nearMeAsked = (event as SubmitEvent).submitter?.getAttribute('value') === NEAR_ME_SORT
+    // A second tap while the browser is still answering just waits for the first.
+    if (nearMeAsked && isLocating.value) return
     const query: Record<string, string> = {}
 
     for (const [key, value] of new FormData(form).entries()) {
@@ -285,13 +383,32 @@ function submitSearch(event: Event) {
         query.region = regionSearchParam(region)
     }
 
+    // The position stays in memory for /search; only the fixed word `near` goes in the URL.
+    if (nearMeAsked && await locateForSearch()) {
+        query.sort = NEAR_ME_SORT
+    }
+
     track('Search submitted', searchSubmittedProps({
-        specialty: Boolean(query.specialty),
+        specialty: Boolean(query.specialty || query.group || query.service),
         language: Boolean(query.language),
         region: Boolean(query.region),
         prefecture: Boolean(query.prefecture),
         moreOptions: Boolean(query.type || query.gender || query.insurance)
     }))
     void navigateTo(linkRoute({ path: '/search', query }))
+}
+
+/**
+ * Asks for a position, or reuses one from earlier in this visit. A refusal still opens /search, unsorted,
+ * where Near me says why.
+ */
+async function locateForSearch(): Promise<boolean> {
+    const position = nearMe.position ?? await nearMe.locate()
+    if (position) {
+        track('Near me', { result: 'located' })
+        return true
+    }
+    track('Near me', { result: nearMe.status === NEAR_ME_STATUS.DENIED ? 'denied' : 'unavailable' })
+    return false
 }
 </script>

@@ -86,7 +86,7 @@ export function isGeographyHubRoute(path: string): boolean {
         return true
     }
 
-    // A third segment is only a language × specialty facet (`/tokyo/english-speaking/dentistry`, #366).
+    // A third segment is only a language × specialty facet (`/tokyo/english-speaking/dentistry`).
     if (parts.length === 3 && !(parts[1] ?? '').endsWith(LANGUAGE_FACET_SUFFIX)) {
         return false
     }

@@ -19,7 +19,7 @@ export function timestamptzToIso(value: string): string {
     return value.replace(' ', 'T').replace(/([+-]\d{2})$/, '$1:00')
 }
 
-/** A date column is a Japan day ('YYYY-MM-DD', #203). A Date would move it to the server's midnight. */
+/** A date column is a Japan day ('YYYY-MM-DD'). A Date would move it to the server's midnight. */
 function dateAsKey(value: string): string {
     return value
 }

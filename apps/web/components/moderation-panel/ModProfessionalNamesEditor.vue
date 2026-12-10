@@ -100,7 +100,7 @@ import {
     type ProfessionalNameLocale
 } from '~/utils/professionalNames'
 
-/** Two fixed rows: the romaji name and the Japanese name (#282). No other locale is offered. */
+/** Two fixed rows: the romaji name and the Japanese name. No other locale is offered. */
 defineProps<{ needsReview?: boolean }>()
 const names = defineModel<LocalizedNameInput[]>({ required: true })
 

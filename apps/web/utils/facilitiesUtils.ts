@@ -88,7 +88,7 @@ export function validateCreateFacility(input: CreateFacilityInput): FacilityVali
         nameJa: input.nameJa,
         phone: input.contact?.phone
     })
-    // Hours and the note are checked on what the moderator entered, before anything is sent (#294).
+    // Hours and the note are checked on what the moderator entered, before anything is sent.
     errors.push(...visitorInfoProblems(input))
 
     if (input.online === true) {
@@ -132,7 +132,7 @@ export function validateUpdateFacility(
     fields: FacilitySectionFields,
     updatedInput: UpdateFacilityInput
 ): FacilityValidationResult {
-    // The raw draft, not the changed fields: an invalid block must stop the save, not vanish (#294).
+    // The raw draft, not the changed fields: an invalid block must stop the save, not vanish.
     const errors: string[] = visitorInfoProblems(fields)
     if (fields.online !== true) {
         const addressValidation = validateAddress(updatedInput.contact?.address)

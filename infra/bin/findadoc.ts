@@ -8,6 +8,7 @@ import { EdgeCertificateStack } from '../lib/edgeCertificateStack.js'
 import { EmailStack } from '../lib/emailStack.js'
 import { McpStack } from '../lib/mcpStack.js'
 import {
+    API_AMPLIFY_APP_IDS,
     API_DATABASE_USER,
     API_HOSTNAMES,
     API_DOMAIN,
@@ -113,7 +114,8 @@ const api = new ApiStack(app, 'FindadocApi', {
     zoneName: FINDADOC_DOMAIN,
     apiUrl: `https://${API_STAGING_DOMAIN}`,
     hostnames: API_HOSTNAMES,
-    // Production traffic arrives once api.findadoc.jp is on the distribution (#13).
+    amplifyAppIds: API_AMPLIFY_APP_IDS,
+    // Production traffic arrives once api.findadoc.jp is on the distribution.
     sentryEnvironment: API_DOMAIN in API_HOSTNAMES ? 'production' : 'staging',
     alerts,
     secretsRevision: API_SECRETS_REVISION,

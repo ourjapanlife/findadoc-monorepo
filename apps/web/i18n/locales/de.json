@@ -132,7 +132,7 @@
   "privacyPage": {
     "heading": "Datenschutzerklärung",
     "subheading": "Was wir erheben, warum, an wen wir es weitergeben und wie Sie uns zu Ihren Daten erreichen.",
-    "date": "Gültig ab: 6. Dezember 2026",
+    "date": "Gültig ab: 10. Dezember 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Wer wir sind",
@@ -162,7 +162,7 @@
         "heading": "5. Wie lange wir sie speichern",
         "p1": "Fotos von Versicherungskarten und anderen Ausweisdokumenten, die mit einer Terminanfrage hochgeladen werden, löschen wir 30 Tage nach dem Hochladen. Andere Dateien einer Terminanfrage löschen wir nach einem Jahr, Dateien einer nie abgesendeten Anfrage nach 24 Stunden.",
         "p2": "Ihre Antworten bei der Buchung, etwa Name, Kontaktdaten, Geburtsdatum und Grund des Besuchs, löschen wir 90 Tage nach dem Ende des Termins. Wird der Termin abgesagt oder lehnt die Praxis die Anfrage ab, löschen wir sie sofort. Antworten zu einer Anfrage ohne Terminzeit löschen wir 90 Tage nach dem Absenden, eine Notiz zu einer Absage oder Ablehnung 90 Tage nach der Absage oder Ablehnung, spätestens 90 Tage nach der Terminzeit. Danach behalten wir die Anfrage ohne diese Antworten: die Praxis, die Ärztin oder den Arzt und die Leistung, die gewünschten Sprachen, die Sprache der Website, die Sie genutzt haben, Zeit und Status des Termins sowie Datumsangaben (etwa wann Sie eingewilligt haben). Die Praxis führt ihre eigenen Patientenakten nach ihren eigenen gesetzlichen Pflichten. Kontodaten speichern wir, solange das Konto besteht. Sie können eine frühere Löschung verlangen (Abschnitt 8).",
-        "p3": "Notizen, die Sie beim Vorschlag einer Praxis oder eines Arztes angeben, löschen wir 180 Tage, nachdem eine Moderatorin oder ein Moderator den Vorschlag angenommen oder abgelehnt hat. Wird nicht entschieden, löschen wir sie ein Jahr nach dem Absenden. Der übrige Vorschlag, etwa die Angaben zur Praxis und zum Arzt, bleibt erhalten.",
+        "p3": "Notizen, die Sie beim Vorschlag einer Praxis oder eines Arztes angeben, löschen wir 90 Tage, nachdem eine Moderatorin oder ein Moderator den Vorschlag angenommen oder abgelehnt hat. Wird nicht entschieden, löschen wir sie ein Jahr nach dem Absenden. Der übrige Vorschlag, etwa die Angaben zur Praxis und zum Arzt, bleibt erhalten.",
         "p4": "Die Löschung läuft einmal täglich. Daten können deshalb nach Ablauf der Frist noch bis zu einen Tag länger gespeichert bleiben."
       },
       "cookies": {
@@ -318,9 +318,11 @@
     "facilityRetry": "Erneut versuchen"
   },
   "searchBar": {
-    "allSpecialties": "Alle Fachgebiete",
+    "allSpecialties": "Jede Versorgung",
     "resultsFound": "Keine Ergebnisse | 1 Ergebnis gefunden | {n} Ergebnisse gefunden",
-    "allSubspecialties": "Alle Fachgebiete"
+    "allSubspecialties": "Alles in diesem Bereich",
+    "careServicesGroup": "Leistungen der Praxis",
+    "specialtiesGroup": "Fachgebiete der Ärzte"
   },
   "searchResultsList": {
     "loadMore": "Mehr laden",
@@ -444,7 +446,9 @@
     "heartAndCirculation": "Herz und Kreislauf",
     "lungsAndBreathing": "Lunge und Atmung",
     "pharmacyAndGenetics": "Apotheke und Genetik",
-    "surgeryAndAnesthesia": "Chirurgie und Anästhesie"
+    "surgeryAndAnesthesia": "Chirurgie und Anästhesie",
+    "sexualAndReproductiveHealth": "Sexuelle und reproduktive Gesundheit",
+    "lgbtqCare": "LGBTQ+-Versorgung"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -530,7 +534,7 @@
     "noNotes": "Keine Notiz.",
     "relationHeading": "Woher die Information stammt",
     "relationUnknown": "Keine Angabe",
-    "retentionNote": "Die Notiz des Besuchers wird 180 Tage nach Freigabe oder Ablehnung der Korrektur gelöscht.",
+    "retentionNote": "Die Notiz des Besuchers wird 90 Tage nach Freigabe oder Ablehnung der Korrektur gelöscht.",
     "approveConfirm": "Diese Korrektur freigeben? Nur die hier gezeigten Felder ändern sich auf der Praxisseite.",
     "approveConfirmButton": "Ja, freigeben",
     "approved": "Korrektur freigegeben. Die Änderung ist in der Praxis gespeichert.",
@@ -813,7 +817,9 @@
     "professionalRemoving": "Wird beim Aktualisieren entfernt",
     "professionalRemove": "{name} entfernen",
     "professionalUndo": "Rückgängig",
-    "professionalUndoLabel": "{name} behalten"
+    "professionalUndoLabel": "{name} behalten",
+    "careServicesLabel": "Angebotene Leistungen",
+    "careServicesHint": "Kreuzen Sie nur Leistungen an, die die Website der Praxis oder ein Anruf bestätigt. Nicht angekreuzt heißt unbekannt. Kreuzen Sie Schwangerschaftsabbruch nur an, wenn die Praxis eine nach dem japanischen Mutterschutzgesetz benannte Ärztin oder einen Arzt (母体保護法指定医) nennt."
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "Aktualisieren und beenden",
@@ -999,7 +1005,7 @@
     "heroHeading": "Finden Sie eine Ärztin oder einen Arzt, die Ihre Sprache sprechen",
     "heroImageAlt": "Vier medizinische Fachkräfte unterschiedlicher Herkunft nebeneinander",
     "heroLead": "Durchsuchen Sie Praxen und medizinisches Fachpersonal in ganz Japan, gefiltert nach den Sprachen, die das Personal tatsächlich spricht.",
-    "searchSpecialtyLabel": "Was brauchen Sie?",
+    "searchSpecialtyLabel": "Welche Versorgung suchen Sie?",
     "searchLanguageLabel": "In welcher Sprache?",
     "searchAreaLabel": "Wo?",
     "searchAnyArea": "Überall in Japan",
@@ -1011,6 +1017,7 @@
     "searchAnyCity": "Beliebige Stadt",
     "searchAnyLanguage": "Beliebige Sprache",
     "searchSubmit": "Suchen",
+    "searchNearMe": "In meiner Nähe suchen",
     "browseNeedHeading": "Nach Bedarf suchen",
     "browseNeedLead": "Direkt zur passenden Versorgungsart.",
     "browseAreaHeading": "Nach Region suchen",
@@ -1031,13 +1038,57 @@
     "contributeHeading": "Kennen Sie eine Praxis, die uns fehlt?",
     "contributeBody": "Jede und jeder kann eine Praxis oder eine Ärztin bzw. einen Arzt vorschlagen. Unser Moderationsteam prüft jede Einreichung vor der Veröffentlichung.",
     "contributeCta": "Arzt hinzufügen",
-    "searchSubspecialtyLabel": "Fachgebiet",
+    "searchSubspecialtyLabel": "Genauer",
     "popularHeading": "Beliebte Suchen",
     "moreOptions": "Weitere Optionen",
     "allPrefecturesHeading": "Alle Präfekturen"
   },
+  "symptoms": {
+    "chestPain": "Brustschmerzen",
+    "troubleBreathing": "Atemnot",
+    "strokeSigns": "Anzeichen eines Schlaganfalls",
+    "fever": "Fieber",
+    "coldOrFlu": "Erkältung oder Grippe",
+    "cough": "Husten",
+    "soreThroat": "Halsschmerzen",
+    "headache": "Kopfschmerzen",
+    "dizziness": "Schwindel",
+    "stomachPain": "Bauchschmerzen",
+    "diarrheaOrVomiting": "Durchfall oder Erbrechen",
+    "skinRash": "Ausschlag oder juckende Haut",
+    "toothache": "Zahnschmerzen",
+    "earPain": "Ohrenschmerzen",
+    "eyeProblem": "Augenbeschwerden",
+    "backOrJointPain": "Rücken- oder Gelenkschmerzen",
+    "allergy": "Allergie",
+    "urinaryPain": "Schmerzen beim Wasserlassen",
+    "periodProblem": "Menstruationsbeschwerden",
+    "pregnancy": "Schwangerschaft",
+    "unprotectedSex": "Ungeschützter Sex",
+    "stiWorry": "Sorge wegen einer Geschlechtskrankheit",
+    "emergencyContraceptionNeed": "Notfallverhütung",
+    "lowMood": "Niedergeschlagenheit, Angst oder Schlafprobleme"
+  },
   "search": {
     "filters": "Filter",
+    "careSearchMode": "Wie möchten Sie suchen?",
+    "careSearchModeBrowse": "Aus einer Liste wählen",
+    "careSearchModeSearch": "Eingeben, was Sie brauchen",
+    "careSearchLabel": "Was brauchen Sie?",
+    "careSearchPlaceholder": "Ein Symptom, eine Arztrichtung oder ein Praxisname",
+    "careSearchHint": "Zum Beispiel: Fieber, Zahnarzt, PrEP. Das hilft bei der Suche nach einer Praxis und ist keine medizinische Beratung. Ihre Eingabe verlässt dieses Gerät nicht.",
+    "careSearchCareGroup": "Versorgung",
+    "careSearchClinicsGroup": "Praxen und Kliniken",
+    "careSearchKindArea": "Versorgungsbereich",
+    "careSearchKindSpecialty": "Fachgebiet des Arztes",
+    "careSearchKindService": "Leistung der Praxis",
+    "careSearchCount": "Keine Vorschläge | 1 Vorschlag | {n} Vorschläge",
+    "careSearchLoading": "Praxen werden geladen…",
+    "careSearchNoMatch": "Nichts gefunden. Versuchen Sie ein anderes Wort oder wählen Sie aus den Listen.",
+    "careSearchForSymptom": "Bei {symptom}",
+    "careSearchEmergency": "Wenn es gerade passiert, rufen Sie 119 für einen Rettungswagen. Unsicher, ob es ein Notfall ist? Rufen Sie #7119 zur Beratung an, wo es in Ihrer Region angeboten wird.",
+    "careSearchPicked": "Suche nach: {care}",
+    "careSearchRemove": "Entfernen",
     "clearFilters": "Filter zurücksetzen",
     "showMap": "Karte anzeigen",
     "hideMap": "Karte ausblenden",
@@ -1100,7 +1151,21 @@
     "chipSelfPay": "Nur Selbstzahler",
     "doctorsMatch": "{n} von {total} Ärztinnen und Ärzten passt zu Ihren Filtern | {n} von {total} Ärztinnen und Ärzten passen zu Ihren Filtern",
     "doctorsMatchShort": "{n} von {total} passt | {n} von {total} passen",
-    "matchesTag": "Passt"
+    "matchesTag": "Passt",
+    "openTimeLabel": "Öffnungszeiten",
+    "openNow": "Jetzt geöffnet",
+    "openWeekends": "Wochenende",
+    "openHolidays": "Feiertage",
+    "openAll": "Alle Praxen",
+    "openTimeHint": "Geöffnete Praxen stehen oben, danach Praxen ohne angegebene Öffnungszeiten. Geschlossene Praxen bleiben am Ende, als geschlossen markiert.",
+    "openWeekendsChip": "Am Wochenende geöffnet",
+    "openHolidaysChip": "An Feiertagen geöffnet",
+    "cardOpenNow": "Jetzt geöffnet",
+    "cardClosedNow": "Jetzt geschlossen",
+    "cardOpenWeekends": "Am Wochenende geöffnet",
+    "cardClosedWeekends": "Am Wochenende geschlossen",
+    "cardOpenHolidays": "An Feiertagen geöffnet",
+    "cardClosedHolidays": "An Feiertagen geschlossen"
   },
   "clinicPage": {
     "backToSearch": "Zurück zur Suche",
@@ -1871,5 +1936,17 @@
     "PhD": "Doktor der Philosophie",
     "PharmD": "Doktor der Pharmazie",
     "PsyD": "Doktor der Psychologie"
+  },
+  "careServices": {
+    "listLabel": "Leistungen",
+    "stiTesting": "STI-Tests",
+    "hivCare": "HIV-Behandlung",
+    "prep": "PrEP (HIV-Prävention)",
+    "pep": "PEP (nach möglichem HIV-Kontakt)",
+    "doxyPep": "Doxy-PEP (STI-Prävention)",
+    "contraception": "Verhütung",
+    "emergencyContraception": "Notfallverhütung",
+    "abortion": "Schwangerschaftsabbruch",
+    "genderAffirmingCare": "Geschlechtsangleichende Versorgung"
   }
 }

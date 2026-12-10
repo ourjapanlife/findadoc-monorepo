@@ -19,7 +19,7 @@ export function toggleSupportedLanguage(
 
 /**
  * The facility languages to send on update, or undefined when the moderator left them as they
- * were. Order does not count as a change. An empty list clears the facility's languages (#21).
+ * were. Order does not count as a change. An empty list clears the facility's languages.
  */
 export function changedSupportedLanguages(
     current: readonly Locale[],

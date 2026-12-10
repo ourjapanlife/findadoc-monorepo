@@ -191,7 +191,7 @@ export type WeeklyHours = {
     /** Minutes after midnight JST. */
     startMinute: number
     endMinute: number
-    /** Which weeks the block applies to (#203). Absent or null is every week. */
+    /** Which weeks the block applies to. Absent or null is every week. */
     repeat?: HoursRepeatRule | null
 }
 

@@ -185,7 +185,7 @@
   "privacyPage": {
     "heading": "Informativa sulla privacy",
     "subheading": "Cosa raccogliamo, perché, con chi lo condividiamo e come contattarci riguardo alle tue informazioni.",
-    "date": "Data di entrata in vigore: 6 dicembre 2026",
+    "date": "Data di entrata in vigore: 10 dicembre 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Chi siamo",
@@ -215,7 +215,7 @@
         "heading": "5. Per quanto tempo le conserviamo",
         "p1": "Le foto delle tessere assicurative e di altri documenti d'identità caricate con una prenotazione vengono eliminate 30 giorni dopo il caricamento. Gli altri file di prenotazione vengono eliminati dopo un anno, e i file di una prenotazione mai inviata dopo 24 ore.",
         "p2": "Le risposte che dai per la prenotazione, come nome, recapiti, data di nascita e motivo della visita, vengono eliminate 90 giorni dopo la fine dell'appuntamento. Se l'appuntamento viene annullato o la clinica rifiuta la richiesta, vengono eliminate subito. Le risposte a una richiesta senza orario vengono eliminate 90 giorni dopo l'invio, e una nota lasciata con un annullamento o un rifiuto 90 giorni dopo l'annullamento o il rifiuto, o 90 giorni dopo l'orario dell'appuntamento se viene prima. Dopo, conserviamo la richiesta senza queste risposte: la clinica, il medico e il servizio, le lingue che hai chiesto, la lingua del sito che hai usato, l'orario e lo stato dell'appuntamento e le date (per esempio quella del tuo consenso). La clinica conserva le proprie cartelle cliniche secondo i propri obblighi di legge. Le informazioni dell'account sono conservate finché l'account è attivo. Puoi chiederci di eliminarle prima (sezione 8).",
-        "p3": "Le note che aggiungi quando suggerisci una clinica o un medico vengono eliminate 180 giorni dopo che un moderatore ha approvato o rifiutato il suggerimento. Se non viene presa una decisione, vengono eliminate un anno dopo l'invio. Il resto del suggerimento, come i dati della clinica e del medico, viene conservato.",
+        "p3": "Le note che aggiungi quando suggerisci una clinica o un medico vengono eliminate 90 giorni dopo che un moderatore ha approvato o rifiutato il suggerimento. Se non viene presa una decisione, vengono eliminate un anno dopo l'invio. Il resto del suggerimento, come i dati della clinica e del medico, viene conservato.",
         "p4": "La cancellazione avviene una volta al giorno, quindi le informazioni possono restare fino a un giorno in più dopo la fine del periodo."
       },
       "cookies": {
@@ -371,9 +371,11 @@
     "facilityRetry": "Riprova"
   },
   "searchBar": {
-    "allSpecialties": "Tutte le specialità",
+    "allSpecialties": "Tutte le cure",
     "resultsFound": "Nessun risultato | 1 risultato trovato | {n} risultati trovati",
-    "allSubspecialties": "Tutte le sottospecialità"
+    "allSubspecialties": "Tutto in quest'area",
+    "careServicesGroup": "Servizi della clinica",
+    "specialtiesGroup": "Specializzazioni dei medici"
   },
   "searchResultsList": {
     "loadMore": "Carica altro",
@@ -567,7 +569,7 @@
     "noNotes": "Nessuna nota.",
     "relationHeading": "Come lo sa",
     "relationUnknown": "Non indicato",
-    "retentionNote": "La nota del visitatore viene cancellata 180 giorni dopo che la correzione è approvata o rifiutata.",
+    "retentionNote": "La nota del visitatore viene cancellata 90 giorni dopo che la correzione è approvata o rifiutata.",
     "approveConfirm": "Approvare questa correzione? Sulla pagina della clinica cambiano solo i campi mostrati qui.",
     "approveConfirmButton": "Sì, approva",
     "approved": "Correzione approvata. La modifica è salvata nella clinica.",
@@ -764,7 +766,9 @@
     "professionalRemoving": "Rimosso con Aggiorna",
     "professionalRemove": "Rimuovi {name}",
     "professionalUndo": "Annulla",
-    "professionalUndoLabel": "Mantieni {name}"
+    "professionalUndoLabel": "Mantieni {name}",
+    "careServicesLabel": "Servizi offerti",
+    "careServicesHint": "Seleziona solo i servizi confermati dal sito della clinica o da una telefonata. Senza selezione significa sconosciuto. Seleziona l'aborto solo se la clinica indica un medico designato ai sensi della Legge sulla salute materna (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "L'ID della struttura è obbligatiorio per aggiornare la struttura",
@@ -906,7 +910,9 @@
     "heartAndCirculation": "Cuore e circolazione",
     "lungsAndBreathing": "Polmoni e respirazione",
     "pharmacyAndGenetics": "Farmacia e genetica",
-    "surgeryAndAnesthesia": "Chirurgia e anestesia"
+    "surgeryAndAnesthesia": "Chirurgia e anestesia",
+    "sexualAndReproductiveHealth": "Salute sessuale e riproduttiva",
+    "lgbtqCare": "Cure LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1005,7 +1011,7 @@
     "heroHeading": "Trova un medico che parla la tua lingua",
     "heroImageAlt": "Quattro operatori sanitari di origini diverse affiancati",
     "heroLead": "Cerca cliniche e professionisti sanitari in tutto il Giappone, filtrando per le lingue che il personale parla davvero.",
-    "searchSpecialtyLabel": "Di cosa hai bisogno?",
+    "searchSpecialtyLabel": "Che tipo di cure cerchi?",
     "searchLanguageLabel": "In quale lingua?",
     "searchAreaLabel": "Dove?",
     "searchAnyArea": "In tutto il Giappone",
@@ -1017,6 +1023,7 @@
     "searchAnyCity": "Qualsiasi città",
     "searchAnyLanguage": "Qualsiasi lingua",
     "searchSubmit": "Cerca",
+    "searchNearMe": "Cerca vicino a me",
     "browseNeedHeading": "Sfoglia per esigenza",
     "browseNeedLead": "Vai direttamente al tipo di cura che ti serve.",
     "browseAreaHeading": "Sfoglia per zona",
@@ -1038,12 +1045,56 @@
     "contributeHeading": "Conosci una clinica che ci manca?",
     "contributeBody": "Chiunque può segnalare una clinica o un medico. I nostri moderatori verificano ogni segnalazione prima della pubblicazione.",
     "contributeCta": "Aggiungi un medico",
-    "searchSubspecialtyLabel": "Sottospecialità",
+    "searchSubspecialtyLabel": "Cure specifiche",
     "popularHeading": "Ricerche frequenti",
     "moreOptions": "Altre opzioni"
   },
+  "symptoms": {
+    "chestPain": "Dolore al petto",
+    "troubleBreathing": "Difficoltà a respirare",
+    "strokeSigns": "Segni di ictus",
+    "fever": "Febbre",
+    "coldOrFlu": "Raffreddore o influenza",
+    "cough": "Tosse",
+    "soreThroat": "Mal di gola",
+    "headache": "Mal di testa",
+    "dizziness": "Vertigini",
+    "stomachPain": "Mal di pancia",
+    "diarrheaOrVomiting": "Diarrea o vomito",
+    "skinRash": "Eruzione o prurito",
+    "toothache": "Mal di denti",
+    "earPain": "Mal d’orecchio",
+    "eyeProblem": "Problema agli occhi",
+    "backOrJointPain": "Mal di schiena o dolori articolari",
+    "allergy": "Allergia",
+    "urinaryPain": "Dolore quando urini",
+    "periodProblem": "Problemi mestruali",
+    "pregnancy": "Gravidanza",
+    "unprotectedSex": "Rapporto non protetto",
+    "stiWorry": "Preoccupazione per un’IST",
+    "emergencyContraceptionNeed": "Contraccezione d’emergenza",
+    "lowMood": "Umore basso, ansia o problemi di sonno"
+  },
   "search": {
     "filters": "Filtri",
+    "careSearchMode": "Come vuoi cercare?",
+    "careSearchModeBrowse": "Scegli da un elenco",
+    "careSearchModeSearch": "Scrivi ciò che ti serve",
+    "careSearchLabel": "Di cosa hai bisogno?",
+    "careSearchPlaceholder": "Un sintomo, un tipo di medico o il nome di una clinica",
+    "careSearchHint": "Ad esempio: febbre, dentista, PrEP. Aiuta a trovare una clinica; non è un consiglio medico. Ciò che scrivi resta su questo dispositivo.",
+    "careSearchCareGroup": "Cure",
+    "careSearchClinicsGroup": "Cliniche",
+    "careSearchKindArea": "Area di cura",
+    "careSearchKindSpecialty": "Specializzazione del medico",
+    "careSearchKindService": "Servizio della clinica",
+    "careSearchCount": "Nessun suggerimento | 1 suggerimento | {n} suggerimenti",
+    "careSearchLoading": "Caricamento delle cliniche…",
+    "careSearchNoMatch": "Nessuna corrispondenza. Prova un'altra parola o scegli dagli elenchi.",
+    "careSearchForSymptom": "In caso di {symptom}",
+    "careSearchEmergency": "Se sta succedendo ora, chiama il 119 per un’ambulanza. Non sai se è un’emergenza? Chiama il #7119 per un consiglio, dove il servizio è attivo.",
+    "careSearchPicked": "Ricerca di: {care}",
+    "careSearchRemove": "Rimuovi",
     "clearFilters": "Azzera i filtri",
     "showMap": "Mostra la mappa",
     "hideMap": "Nascondi la mappa",
@@ -1106,7 +1157,21 @@
     "chipSelfPay": "Non accetta l’assicurazione giapponese (solo a proprie spese)",
     "doctorsMatch": "{n} medico su {total} corrisponde ai tuoi filtri | {n} medici su {total} corrispondono ai tuoi filtri",
     "doctorsMatchShort": "{n} su {total} corrisponde | {n} su {total} corrispondono",
-    "matchesTag": "Corrisponde"
+    "matchesTag": "Corrisponde",
+    "openTimeLabel": "Orari",
+    "openNow": "Aperto ora",
+    "openWeekends": "Fine settimana",
+    "openHolidays": "Festivi",
+    "openAll": "Tutte le cliniche",
+    "openTimeHint": "Le cliniche aperte compaiono per prime, poi quelle senza orari indicati. Le cliniche chiuse restano in fondo all'elenco, segnate come chiuse.",
+    "openWeekendsChip": "Aperto nel fine settimana",
+    "openHolidaysChip": "Aperto nei festivi",
+    "cardOpenNow": "Aperto ora",
+    "cardClosedNow": "Chiuso ora",
+    "cardOpenWeekends": "Aperto nel fine settimana",
+    "cardClosedWeekends": "Chiuso nel fine settimana",
+    "cardOpenHolidays": "Aperto nei festivi",
+    "cardClosedHolidays": "Chiuso nei festivi"
   },
   "clinicPage": {
     "backToSearch": "Torna alla ricerca",
@@ -1871,5 +1936,17 @@
     "PhD": "Dottorato di ricerca",
     "PharmD": "Dottore in farmacia",
     "PsyD": "Dottore in psicologia"
+  },
+  "careServices": {
+    "listLabel": "Servizi",
+    "stiTesting": "Test per le IST",
+    "hivCare": "Cura dell'HIV",
+    "prep": "PrEP (prevenzione dell'HIV)",
+    "pep": "PEP (dopo una possibile esposizione all'HIV)",
+    "doxyPep": "Doxy-PEP (prevenzione delle IST)",
+    "contraception": "Contraccezione",
+    "emergencyContraception": "Contraccezione d'emergenza",
+    "abortion": "Aborto",
+    "genderAffirmingCare": "Cure di affermazione di genere"
   }
 }

@@ -3,7 +3,7 @@ import { useLoadingIndicator, useNuxtApp } from '#imports'
 import { createSlowNavigationSignal } from '~/utils/slowNavigation'
 
 /**
- * Route loading state for the bar and the slow-navigation pill (#228).
+ * Route loading state for the bar and the slow-navigation pill.
  * The bar follows Nuxt's page loading hooks; `isSlow` turns on after SLOW_NAVIGATION_MS.
  */
 export function useRouteLoading() {

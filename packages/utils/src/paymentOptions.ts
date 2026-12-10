@@ -1,7 +1,7 @@
 import { PaymentType, type PaymentOption, type PaymentOptionsInput } from '@findadoc/graphql'
 
 /**
- * Payment on a facility (#20). An empty list is unknown, not cash only, and shows nothing.
+ * Payment on a facility. An empty list is unknown, not cash only, and shows nothing.
  * A list only holds what a moderator confirmed with the clinic.
  */
 

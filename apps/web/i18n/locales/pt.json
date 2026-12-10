@@ -138,7 +138,7 @@
   "privacyPage": {
     "heading": "Política de Privacidade",
     "subheading": "O que coletamos, por que coletamos, com quem compartilhamos e como falar conosco sobre suas informações.",
-    "date": "Data de vigência: 6 de dezembro de 2026",
+    "date": "Data de vigência: 10 de dezembro de 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Quem somos",
@@ -168,7 +168,7 @@
         "heading": "5. Por quanto tempo guardamos",
         "p1": "Fotos de cartões de seguro e outros documentos de identidade enviados com um agendamento são excluídas 30 dias após o envio. Outros arquivos de agendamento são excluídos após um ano, e arquivos de um agendamento que nunca foi enviado são excluídos após 24 horas.",
         "p2": "Suas respostas no agendamento, como nome, contatos, data de nascimento e motivo da consulta, são excluídas 90 dias depois do fim da consulta. Se a consulta for cancelada ou a clínica recusar o pedido, elas são excluídas na hora. As respostas de um pedido sem horário marcado são excluídas 90 dias depois do envio, e uma observação deixada num cancelamento ou numa recusa, 90 dias depois do cancelamento ou da recusa, ou 90 dias depois do horário da consulta, se isso vier antes. Depois disso, guardamos o pedido sem essas respostas: a clínica, o médico e o serviço, os idiomas que você pediu, o idioma do site que você usou, o horário e a situação da consulta e as datas (por exemplo, quando você deu consentimento). A clínica guarda os próprios prontuários conforme as próprias obrigações legais. Informações de conta são guardadas enquanto a conta estiver ativa. Você pode pedir que excluamos suas informações antes (seção 8).",
-        "p3": "As observações que você adiciona ao sugerir uma clínica ou um médico são excluídas 180 dias depois que um moderador aprova ou recusa a sugestão. Se não houver decisão, elas são excluídas um ano depois do envio. O restante da sugestão, como os dados da clínica e do médico, é mantido.",
+        "p3": "As observações que você adiciona ao sugerir uma clínica ou um médico são excluídas 90 dias depois que um moderador aprova ou recusa a sugestão. Se não houver decisão, elas são excluídas um ano depois do envio. O restante da sugestão, como os dados da clínica e do médico, é mantido.",
         "p4": "A exclusão é feita uma vez por dia, então as informações podem permanecer por até mais um dia depois do fim do prazo."
       },
       "cookies": {
@@ -324,9 +324,11 @@
     "facilityRetry": "Tentar novamente"
   },
   "searchBar": {
-    "allSpecialties": "Todas as especialidades",
+    "allSpecialties": "Qualquer cuidado",
     "resultsFound": "Nenhum resultado | 1 resultado encontrado | {n} resultados encontrados",
-    "allSubspecialties": "Todas as subespecialidades"
+    "allSubspecialties": "Tudo nesta área",
+    "careServicesGroup": "Serviços da clínica",
+    "specialtiesGroup": "Especialidades dos médicos"
   },
   "searchResultsList": {
     "loadMore": "Carregar mais",
@@ -434,7 +436,7 @@
     "noNotes": "Sem nota.",
     "relationHeading": "Como sabe",
     "relationUnknown": "Não informado",
-    "retentionNote": "A nota do visitante é apagada 180 dias depois que a correção é aprovada ou recusada.",
+    "retentionNote": "A nota do visitante é apagada 90 dias depois que a correção é aprovada ou recusada.",
     "approveConfirm": "Aprovar esta correção? Só os campos mostrados aqui mudam na página da clínica.",
     "approveConfirmButton": "Sim, aprovar",
     "approved": "Correção aprovada. A alteração foi salva na clínica.",
@@ -724,7 +726,9 @@
     "professionalRemoving": "Removido ao atualizar",
     "professionalRemove": "Remover {name}",
     "professionalUndo": "Desfazer",
-    "professionalUndoLabel": "Manter {name}"
+    "professionalUndoLabel": "Manter {name}",
+    "careServicesLabel": "Serviços oferecidos",
+    "careServicesHint": "Marque apenas serviços confirmados pelo site da clínica ou por telefone. Sem marcação significa desconhecido. Marque aborto só quando a clínica indicar um médico designado pela Lei de Saúde Materna (母体保護法指定医)."
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "Atualizar e sair",
@@ -906,7 +910,9 @@
     "heartAndCirculation": "Coração e circulação",
     "lungsAndBreathing": "Pulmões e respiração",
     "pharmacyAndGenetics": "Farmácia e genética",
-    "surgeryAndAnesthesia": "Cirurgia e anestesia"
+    "surgeryAndAnesthesia": "Cirurgia e anestesia",
+    "sexualAndReproductiveHealth": "Saúde Sexual e Reprodutiva",
+    "lgbtqCare": "Cuidado LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1005,7 +1011,7 @@
     "heroHeading": "Encontre um médico que fala a sua língua",
     "heroImageAlt": "Quatro profissionais de saúde de diferentes origens lado a lado",
     "heroLead": "Pesquise clínicas e profissionais de saúde em todo o Japão, filtrando pelas línguas que a equipe realmente fala.",
-    "searchSpecialtyLabel": "Do que precisa?",
+    "searchSpecialtyLabel": "Que tipo de cuidado você procura?",
     "searchLanguageLabel": "Em que língua?",
     "searchAreaLabel": "Onde?",
     "searchAnyArea": "Em todo o Japão",
@@ -1017,6 +1023,7 @@
     "searchAnyCity": "Qualquer cidade",
     "searchAnyLanguage": "Qualquer língua",
     "searchSubmit": "Pesquisar",
+    "searchNearMe": "Pesquisar perto de mim",
     "browseNeedHeading": "Procurar por necessidade",
     "browseNeedLead": "Vá diretamente a um tipo de cuidado.",
     "browseAreaHeading": "Procurar por região",
@@ -1038,12 +1045,56 @@
     "contributeHeading": "Conhece uma clínica que nos falta?",
     "contributeBody": "Qualquer pessoa pode sugerir uma clínica ou um médico. Os nossos moderadores verificam cada submissão antes de ser publicada.",
     "contributeCta": "Adicionar um médico",
-    "searchSubspecialtyLabel": "Subespecialidade",
+    "searchSubspecialtyLabel": "Cuidado específico",
     "popularHeading": "Buscas frequentes",
     "moreOptions": "Mais opções"
   },
+  "symptoms": {
+    "chestPain": "Dor no peito",
+    "troubleBreathing": "Dificuldade para respirar",
+    "strokeSigns": "Sinais de AVC",
+    "fever": "Febre",
+    "coldOrFlu": "Resfriado ou gripe",
+    "cough": "Tosse",
+    "soreThroat": "Dor de garganta",
+    "headache": "Dor de cabeça",
+    "dizziness": "Tontura",
+    "stomachPain": "Dor de estômago",
+    "diarrheaOrVomiting": "Diarreia ou vômito",
+    "skinRash": "Erupção ou coceira na pele",
+    "toothache": "Dor de dente",
+    "earPain": "Dor de ouvido",
+    "eyeProblem": "Problema nos olhos",
+    "backOrJointPain": "Dor nas costas ou nas articulações",
+    "allergy": "Alergia",
+    "urinaryPain": "Dor ao urinar",
+    "periodProblem": "Problemas menstruais",
+    "pregnancy": "Gravidez",
+    "unprotectedSex": "Sexo sem proteção",
+    "stiWorry": "Preocupação com IST",
+    "emergencyContraceptionNeed": "Contracepção de emergência",
+    "lowMood": "Desânimo, ansiedade ou problemas de sono"
+  },
   "search": {
     "filters": "Filtros",
+    "careSearchMode": "Como você quer buscar?",
+    "careSearchModeBrowse": "Escolher em uma lista",
+    "careSearchModeSearch": "Digitar o que precisa",
+    "careSearchLabel": "Do que você precisa?",
+    "careSearchPlaceholder": "Um sintoma, um tipo de médico ou o nome de uma clínica",
+    "careSearchHint": "Por exemplo: febre, dentista, PrEP. Isso ajuda a encontrar uma clínica; não é orientação médica. O que você digita fica neste dispositivo.",
+    "careSearchCareGroup": "Atendimento",
+    "careSearchClinicsGroup": "Clínicas",
+    "careSearchKindArea": "Área de atendimento",
+    "careSearchKindSpecialty": "Especialidade do médico",
+    "careSearchKindService": "Serviço da clínica",
+    "careSearchCount": "Nenhuma sugestão | 1 sugestão | {n} sugestões",
+    "careSearchLoading": "Carregando clínicas…",
+    "careSearchNoMatch": "Nada corresponde. Tente outra palavra ou escolha nas listas.",
+    "careSearchForSymptom": "Para {symptom}",
+    "careSearchEmergency": "Se está acontecendo agora, ligue 119 para chamar uma ambulância. Não sabe se é emergência? Ligue #7119 para orientação, onde houver na sua região.",
+    "careSearchPicked": "Buscando: {care}",
+    "careSearchRemove": "Remover",
     "clearFilters": "Limpar filtros",
     "showMap": "Mostrar mapa",
     "hideMap": "Ocultar mapa",
@@ -1106,7 +1157,21 @@
     "chipSelfPay": "Sem seguro japonês",
     "doctorsMatch": "{n} de {total} médicos corresponde aos seus filtros | {n} de {total} médicos correspondem aos seus filtros",
     "doctorsMatchShort": "{n} de {total} corresponde | {n} de {total} correspondem",
-    "matchesTag": "Corresponde"
+    "matchesTag": "Corresponde",
+    "openTimeLabel": "Horário",
+    "openNow": "Aberto agora",
+    "openWeekends": "Fins de semana",
+    "openHolidays": "Feriados",
+    "openAll": "Todas as clínicas",
+    "openTimeHint": "As clínicas abertas aparecem primeiro, depois as sem horário informado. As clínicas fechadas continuam no fim da lista, marcadas como fechadas.",
+    "openWeekendsChip": "Aberto nos fins de semana",
+    "openHolidaysChip": "Aberto nos feriados",
+    "cardOpenNow": "Aberto agora",
+    "cardClosedNow": "Fechado agora",
+    "cardOpenWeekends": "Aberto nos fins de semana",
+    "cardClosedWeekends": "Fechado nos fins de semana",
+    "cardOpenHolidays": "Aberto nos feriados",
+    "cardClosedHolidays": "Fechado nos feriados"
   },
   "clinicPage": {
     "backToSearch": "Voltar à pesquisa",
@@ -1871,5 +1936,17 @@
     "PhD": "Doutor em filosofia",
     "PharmD": "Doutor em farmácia",
     "PsyD": "Doutor em psicologia"
+  },
+  "careServices": {
+    "listLabel": "Serviços",
+    "stiTesting": "Testagem de IST",
+    "hivCare": "Cuidado do HIV",
+    "prep": "PrEP (prevenção do HIV)",
+    "pep": "PEP (após possível exposição ao HIV)",
+    "doxyPep": "Doxy-PEP (prevenção de IST)",
+    "contraception": "Contracepção",
+    "emergencyContraception": "Contracepção de emergência",
+    "abortion": "Aborto",
+    "genderAffirmingCare": "Cuidado de afirmação de gênero"
   }
 }

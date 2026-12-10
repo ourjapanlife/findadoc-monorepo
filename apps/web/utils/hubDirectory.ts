@@ -174,7 +174,7 @@ async function fetchFacilitiesLive(): Promise<FacilitySearchResult[] | null> {
 
 export async function loadFacilityDirectory(): Promise<FacilitySearchResult[] | null> {
     if (import.meta.server) {
-        // Bundled, not runtime config, so a prerendered route does not copy the directory (#21).
+        // Bundled, not runtime config, so a prerendered route does not copy the directory.
         const fromBundle = await directoryFromBundle()
         if (fromBundle?.length) {
             return fromBundle
@@ -330,7 +330,7 @@ export async function loadPrefectureFacets(
     return index?.byPrefecture[prefectureSlug] ?? emptyFacetBucket()
 }
 
-/** `/tokyo/english-speaking/dentistry` (#366): the published combination, or null. */
+/** `/tokyo/english-speaking/dentistry`: the published combination, or null. */
 async function loadLanguageSpecialtyFacet(
     prefectureSlug: string,
     languageSlug: string,

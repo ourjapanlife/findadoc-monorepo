@@ -75,7 +75,6 @@ describe('specialty vocabulary', () => {
     })
 })
 
-// Each change below was confirmed for #277.
 describe('the #277 category corrections', () => {
     it('files cosmetic and plastic surgery, not general surgery and anesthesia, under cosmetic surgery', () => {
         expect(SPECIALTY_CATEGORY_MEMBERS[SpecialtyCategory.CosmeticAndPlasticSurgery])

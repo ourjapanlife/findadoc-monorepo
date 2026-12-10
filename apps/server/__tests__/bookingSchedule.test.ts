@@ -10,6 +10,7 @@ import {
 } from '../src/booking/practitioners.js'
 import { interpreterStarts } from '../src/booking/interpretation.js'
 import { DEFAULT_BOOKING_FORM_ID, staffAnswers } from '../src/booking/formDefinitions.js'
+import { fakePatient } from './fixtures/fakePatient.js'
 import { contentDisposition } from '../src/storage/objectStorage.js'
 import {
     availableStarts,
@@ -386,12 +387,14 @@ describe('schedule lanes', () => {
 
 describe('staff view of a request', () => {
     it('lists the full name first, then the form order, without file answers', () => {
+        const { fullName, email, phone, reason } = fakePatient()
+        // Out of form order on purpose.
         const answers = staffAnswers(DEFAULT_BOOKING_FORM_ID, {
-            reason: 'Checkup',
-            email: 'a@example.com',
+            reason,
+            email,
             insuranceDocument: 'upload-1',
-            fullName: 'Test Patient',
-            phone: '090',
+            fullName,
+            phone,
             legacyField: 'upload-2'
         }, new Set(['upload-1', 'upload-2']))
         expect(answers.map(answer => answer.fieldId)).toEqual(['fullName', 'email', 'phone', 'reason'])

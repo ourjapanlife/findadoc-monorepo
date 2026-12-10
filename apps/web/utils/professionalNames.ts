@@ -2,7 +2,7 @@ import { Locale, type LocalizedNameInput } from '@findadoc/graphql'
 import { splitPersonName } from '@findadoc/utils'
 
 /**
- * A professional has two names: romaji (en_US) and Japanese script (ja_JP) (#282).
+ * A professional has two names: romaji (en_US) and Japanese script (ja_JP).
  * The API refuses any other locale, and only the romaji name has a middle name.
  */
 export const PROFESSIONAL_NAME_LOCALES = [Locale.EnUs, Locale.JaJp] as const

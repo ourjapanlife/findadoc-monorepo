@@ -3,15 +3,16 @@ import { computed, ref, watch, type Ref } from 'vue'
 import type { SearchFilters } from '~/utils/searchDirectory'
 import type { JapanRegion } from '~/utils/japanRegions'
 import type { SearchSort } from '~/utils/nearMe'
+import { DEFAULT_OPEN_TIME, type OpenTime } from '~/utils/searchOpenTime'
 import type { DoctorGender, InsuranceFilter, ProfessionalType } from '~/utils/searchMoreFilters'
-import type { Locale, PaymentType, Specialty, SpecialtyCategory } from '@findadoc/graphql'
+import type { CareService, Locale, PaymentType, Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
 /** Results shown per "load more" step. */
 export const SEARCH_RESULTS_PER_PAGE = 25
 
 /**
  * The search screen's UI state: filters, how many results are shown, and the open facility.
- * The directory itself is server data and lives in vue-query (`useSearchDirectory`, #242).
+ * The directory itself is server data and lives in vue-query (`useSearchDirectory`).
  */
 export const useSearchResultsStore = defineStore('searchResultsStore', () => {
     const selectedCity: Ref<string | undefined> = ref()
@@ -19,8 +20,10 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
     const selectedRegion: Ref<JapanRegion | undefined> = ref()
     const selectedSpecialtyGroup: Ref<SpecialtyCategory | undefined> = ref()
     const selectedSpecialties: Ref<Specialty[] | undefined> = ref()
+    // A service under the care area, picked instead of a specialty.
+    const selectedCareServices: Ref<CareService[] | undefined> = ref()
     const selectedLanguages: Ref<Locale[] | undefined> = ref()
-    // "More filters" (#336). Undefined is "Any".
+    // "More filters". Undefined is "Any".
     const selectedProfessionalType: Ref<ProfessionalType | undefined> = ref()
     const selectedGender: Ref<DoctorGender | undefined> = ref()
     const selectedInsurance: Ref<InsuranceFilter | undefined> = ref()
@@ -32,6 +35,7 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         region: selectedRegion.value,
         specialtyGroup: selectedSpecialtyGroup.value,
         specialties: selectedSpecialties.value,
+        careServices: selectedCareServices.value,
         languages: selectedLanguages.value,
         professionalType: selectedProfessionalType.value,
         gender: selectedGender.value,
@@ -45,13 +49,19 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
      */
     const sort: Ref<SearchSort | undefined> = ref()
 
+    /*
+     * The "Open" pills in More filters. They order the clinics and hide none: open clinics first,
+     * closed ones dimmed at the end. Open now is the default.
+     */
+    const selectedOpenTime: Ref<OpenTime> = ref(DEFAULT_OPEN_TIME)
+
     const currentPage = ref(1)
 
     /*
      * A new filter combination or order starts from the first page. Sync, so the reset lands
      * before search.vue restores `page` from a link; a queued reset would undo `?page=2`.
      */
-    watch([filters, sort], () => {
+    watch([filters, sort, selectedOpenTime], () => {
         currentPage.value = 1
     }, { flush: 'sync' })
 
@@ -71,6 +81,7 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         selectedRegion.value = undefined
         selectedSpecialtyGroup.value = undefined
         selectedSpecialties.value = undefined
+        selectedCareServices.value = undefined
         selectedLanguages.value = undefined
         clearMoreFilters()
     }
@@ -81,6 +92,7 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         selectedGender.value = undefined
         selectedInsurance.value = undefined
         selectedPayments.value = undefined
+        selectedOpenTime.value = DEFAULT_OPEN_TIME
     }
 
     return {
@@ -89,6 +101,7 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         selectedRegion,
         selectedSpecialtyGroup,
         selectedSpecialties,
+        selectedCareServices,
         selectedLanguages,
         selectedProfessionalType,
         selectedGender,
@@ -98,6 +111,7 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
         clearFilters,
         clearMoreFilters,
         sort,
+        selectedOpenTime,
         currentPage,
         activeFacilityId,
         setActiveFacility,

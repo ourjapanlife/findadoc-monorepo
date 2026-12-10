@@ -111,7 +111,7 @@ import { localeDisplayOptions } from '~/stores/localeStore'
 import { PAYMENT_TYPE_OPTIONS } from '~/utils/facilityCorrection'
 import type { CorrectionChangeRow } from '~/utils/facilityCorrectionReview'
 
-/** One field of a clinic correction (#22): what the clinic page says now, and what the visitor sent. */
+/** One field of a clinic correction: what the clinic page says now, and what the visitor sent. */
 const props = defineProps<{
     row: CorrectionChangeRow
 }>()

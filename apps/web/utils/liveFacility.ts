@@ -2,8 +2,8 @@ import type { FacilityVerificationStatus, JapaneseInsurance } from '@findadoc/gr
 
 /**
  * The facility fields a moderator can change after a clinic or doctor page is prerendered, and
- * that readers must see at once: the Japanese insurance answer (#18) and whether a person has
- * confirmed the listing (#22). The page re-reads them in the browser after load.
+ * that readers must see at once: the Japanese insurance answer and whether a person has
+ * confirmed the listing. The page re-reads them in the browser after load.
  */
 export interface LiveFacilityFields {
     japaneseInsurance: JapaneseInsurance | null

@@ -2,7 +2,7 @@ import type { OpeningDay, OpeningHours } from '@findadoc/graphql'
 import { MAX_OPENING_BLOCKS_PER_DAY, openingMinutes } from '@findadoc/utils'
 
 /**
- * Editing rules for the moderation hours editor (#294). A day is open with one or more blocks,
+ * Editing rules for the moderation hours editor. A day is open with one or more blocks,
  * and a break is the gap between two blocks: nothing about a break is stored on its own.
  */
 

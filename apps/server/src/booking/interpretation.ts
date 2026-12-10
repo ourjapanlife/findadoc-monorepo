@@ -5,7 +5,7 @@ import { lockClinicBookings } from './target.js'
 import { db } from '../kyselyClient.js'
 
 /**
- * Clinic interpretation (#205). docs/booking-interpretation.md has the model.
+ * Clinic interpretation. docs/booking-interpretation.md has the model.
  *
  * booking_interpretation says a clinic may use interpreters. It is meant to be a
  * paid add-on, so canChangeInterpretation is the one gate and billing hooks in

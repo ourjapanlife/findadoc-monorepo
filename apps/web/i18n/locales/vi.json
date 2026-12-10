@@ -138,7 +138,7 @@
   "privacyPage": {
     "heading": "Chính sách bảo mật",
     "subheading": "Chúng tôi thu thập gì, vì sao, chia sẻ với ai, và cách liên hệ với chúng tôi về thông tin của bạn.",
-    "date": "Ngày hiệu lực: 6 tháng 12 năm 2026",
+    "date": "Ngày hiệu lực: 10 tháng 12 năm 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Chúng tôi là ai",
@@ -168,7 +168,7 @@
         "heading": "5. Thời gian lưu giữ",
         "p1": "Ảnh thẻ bảo hiểm và các giấy tờ tùy thân khác tải lên khi đặt lịch sẽ bị xóa 30 ngày sau khi tải lên. Các tệp đặt lịch khác bị xóa sau một năm, và tệp của lượt đặt lịch chưa được gửi bị xóa sau 24 giờ.",
         "p2": "Câu trả lời khi đặt lịch của bạn, như họ tên, thông tin liên lạc, ngày sinh và lý do khám, được xóa 90 ngày sau khi buổi hẹn kết thúc. Nếu lịch hẹn bị hủy hoặc phòng khám từ chối yêu cầu, chúng được xóa ngay. Câu trả lời của yêu cầu không có giờ hẹn được xóa 90 ngày sau khi gửi, và ghi chú kèm theo khi hủy hoặc từ chối được xóa 90 ngày sau khi được ghi, hoặc 90 ngày sau giờ hẹn nếu thời điểm đó sớm hơn. Sau đó, chúng tôi giữ yêu cầu nhưng không có các câu trả lời đó: phòng khám, bác sĩ và dịch vụ, các ngôn ngữ bạn yêu cầu, ngôn ngữ trang web bạn dùng, giờ và trạng thái lịch hẹn, và các ngày (như thời điểm bạn đồng ý). Phòng khám tự lưu hồ sơ bệnh án theo nghĩa vụ pháp lý của mình. Thông tin tài khoản được lưu khi tài khoản còn hoạt động. Bạn có thể yêu cầu chúng tôi xóa sớm hơn (mục 8).",
-        "p3": "Ghi chú bạn thêm khi đề xuất phòng khám hoặc bác sĩ được xóa 180 ngày sau khi người kiểm duyệt chấp nhận hoặc từ chối đề xuất. Nếu chưa có quyết định, ghi chú được xóa một năm sau khi gửi. Phần còn lại của đề xuất, như thông tin phòng khám và bác sĩ, vẫn được giữ.",
+        "p3": "Ghi chú bạn thêm khi đề xuất phòng khám hoặc bác sĩ được xóa 90 ngày sau khi người kiểm duyệt chấp nhận hoặc từ chối đề xuất. Nếu chưa có quyết định, ghi chú được xóa một năm sau khi gửi. Phần còn lại của đề xuất, như thông tin phòng khám và bác sĩ, vẫn được giữ.",
         "p4": "Việc xóa được thực hiện mỗi ngày một lần, nên thông tin có thể còn lại thêm tối đa một ngày sau khi hết thời hạn."
       },
       "cookies": {
@@ -324,9 +324,11 @@
     "facilityRetry": "Thử lại"
   },
   "searchBar": {
-    "allSpecialties": "Tất cả chuyên khoa",
+    "allSpecialties": "Mọi loại chăm sóc",
     "resultsFound": "Không có kết quả | 1 kết quả | {n} kết quả",
-    "allSubspecialties": "Tất cả chuyên khoa sâu"
+    "allSubspecialties": "Tất cả trong lĩnh vực này",
+    "careServicesGroup": "Dịch vụ của phòng khám",
+    "specialtiesGroup": "Chuyên khoa của bác sĩ"
   },
   "searchResultsList": {
     "loadMore": "Tải thêm",
@@ -520,7 +522,7 @@
     "noNotes": "Không có ghi chú.",
     "relationHeading": "Nguồn thông tin",
     "relationUnknown": "Không cho biết",
-    "retentionNote": "Ghi chú của khách truy cập bị xóa 180 ngày sau khi bản sửa được duyệt hoặc từ chối.",
+    "retentionNote": "Ghi chú của khách truy cập bị xóa 90 ngày sau khi bản sửa được duyệt hoặc từ chối.",
     "approveConfirm": "Duyệt bản sửa này? Chỉ các trường hiển thị ở đây thay đổi trên trang phòng khám.",
     "approveConfirmButton": "Có, duyệt",
     "approved": "Đã duyệt bản sửa. Thay đổi đã được lưu vào phòng khám.",
@@ -717,7 +719,9 @@
     "professionalRemoving": "Sẽ xóa khi Cập nhật",
     "professionalRemove": "Xóa {name}",
     "professionalUndo": "Hoàn tác",
-    "professionalUndoLabel": "Giữ {name}"
+    "professionalUndoLabel": "Giữ {name}",
+    "careServicesLabel": "Dịch vụ cung cấp",
+    "careServicesHint": "Chỉ đánh dấu các dịch vụ được xác nhận qua trang web của phòng khám hoặc qua điện thoại. Không đánh dấu nghĩa là chưa rõ. Chỉ đánh dấu phá thai khi phòng khám nêu tên bác sĩ được chỉ định theo Luật Bảo vệ Sức khỏe Bà mẹ (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "Mã cơ sở vật chất là bắt buộc để cập nhật cơ sở vật chất.",
@@ -906,7 +910,9 @@
     "heartAndCirculation": "Tim mạch",
     "lungsAndBreathing": "Phổi và hô hấp",
     "pharmacyAndGenetics": "Dược và di truyền",
-    "surgeryAndAnesthesia": "Phẫu thuật và gây mê"
+    "surgeryAndAnesthesia": "Phẫu thuật và gây mê",
+    "sexualAndReproductiveHealth": "Sức khỏe tình dục và sinh sản",
+    "lgbtqCare": "Chăm sóc sức khỏe LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1005,7 +1011,7 @@
     "heroHeading": "Tìm bác sĩ nói ngôn ngữ của bạn",
     "heroImageAlt": "Bốn nhân viên y tế với xuất thân khác nhau đứng cạnh nhau",
     "heroLead": "Tìm kiếm phòng khám và nhân viên y tế trên khắp Nhật Bản, lọc theo những ngôn ngữ mà nhân viên thực sự nói được.",
-    "searchSpecialtyLabel": "Bạn cần gì?",
+    "searchSpecialtyLabel": "Bạn đang tìm loại chăm sóc nào?",
     "searchLanguageLabel": "Bằng ngôn ngữ nào?",
     "searchAreaLabel": "Ở đâu?",
     "searchAnyArea": "Toàn Nhật Bản",
@@ -1017,6 +1023,7 @@
     "searchAnyCity": "Mọi thành phố",
     "searchAnyLanguage": "Mọi ngôn ngữ",
     "searchSubmit": "Tìm kiếm",
+    "searchNearMe": "Tìm gần tôi",
     "browseNeedHeading": "Tìm theo nhu cầu",
     "browseNeedLead": "Đi thẳng đến loại hình chăm sóc bạn cần.",
     "browseAreaHeading": "Tìm theo khu vực",
@@ -1038,12 +1045,56 @@
     "contributeHeading": "Bạn biết phòng khám nào chúng tôi còn thiếu?",
     "contributeBody": "Bất kỳ ai cũng có thể đề xuất một phòng khám hoặc bác sĩ. Người kiểm duyệt của chúng tôi xem xét mọi đề xuất trước khi đăng.",
     "contributeCta": "Thêm bác sĩ",
-    "searchSubspecialtyLabel": "Chuyên khoa sâu",
+    "searchSubspecialtyLabel": "Chăm sóc cụ thể",
     "popularHeading": "Tìm kiếm phổ biến",
     "moreOptions": "Tùy chọn khác"
   },
+  "symptoms": {
+    "chestPain": "Đau ngực",
+    "troubleBreathing": "Khó thở",
+    "strokeSigns": "Dấu hiệu đột quỵ",
+    "fever": "Sốt",
+    "coldOrFlu": "Cảm lạnh hoặc cúm",
+    "cough": "Ho",
+    "soreThroat": "Đau họng",
+    "headache": "Đau đầu",
+    "dizziness": "Chóng mặt",
+    "stomachPain": "Đau bụng",
+    "diarrheaOrVomiting": "Tiêu chảy hoặc nôn",
+    "skinRash": "Phát ban hoặc ngứa da",
+    "toothache": "Đau răng",
+    "earPain": "Đau tai",
+    "eyeProblem": "Vấn đề về mắt",
+    "backOrJointPain": "Đau lưng hoặc đau khớp",
+    "allergy": "Dị ứng",
+    "urinaryPain": "Đau khi đi tiểu",
+    "periodProblem": "Vấn đề kinh nguyệt",
+    "pregnancy": "Mang thai",
+    "unprotectedSex": "Quan hệ tình dục không an toàn",
+    "stiWorry": "Lo lắng về bệnh lây qua đường tình dục",
+    "emergencyContraceptionNeed": "Tránh thai khẩn cấp",
+    "lowMood": "Buồn chán, lo âu hoặc khó ngủ"
+  },
   "search": {
     "filters": "Bộ lọc",
+    "careSearchMode": "Bạn muốn tìm theo cách nào?",
+    "careSearchModeBrowse": "Chọn từ danh sách",
+    "careSearchModeSearch": "Gõ điều bạn cần",
+    "careSearchLabel": "Bạn cần gì?",
+    "careSearchPlaceholder": "Triệu chứng, loại bác sĩ hoặc tên phòng khám",
+    "careSearchHint": "Ví dụ: sốt, nha sĩ, PrEP. Tính năng này giúp bạn tìm phòng khám, không phải lời khuyên y tế. Nội dung bạn gõ chỉ ở trên thiết bị này.",
+    "careSearchCareGroup": "Dịch vụ y tế",
+    "careSearchClinicsGroup": "Phòng khám",
+    "careSearchKindArea": "Lĩnh vực chăm sóc",
+    "careSearchKindSpecialty": "Chuyên khoa của bác sĩ",
+    "careSearchKindService": "Dịch vụ của phòng khám",
+    "careSearchCount": "Không có gợi ý | 1 gợi ý | {n} gợi ý",
+    "careSearchLoading": "Đang tải phòng khám…",
+    "careSearchNoMatch": "Không có kết quả phù hợp. Hãy thử từ khác hoặc chọn từ danh sách.",
+    "careSearchForSymptom": "Khi bị {symptom}",
+    "careSearchEmergency": "Nếu việc này đang xảy ra, hãy gọi 119 để gọi xe cấp cứu. Không chắc có phải cấp cứu không? Hãy gọi #7119 để được tư vấn nếu khu vực của bạn có dịch vụ này.",
+    "careSearchPicked": "Đang tìm: {care}",
+    "careSearchRemove": "Bỏ chọn",
     "clearFilters": "Xóa bộ lọc",
     "showMap": "Hiện bản đồ",
     "hideMap": "Ẩn bản đồ",
@@ -1106,7 +1157,21 @@
     "chipSelfPay": "Chỉ tự chi trả",
     "doctorsMatch": "{n}/{total} bác sĩ phù hợp với bộ lọc | {n}/{total} bác sĩ phù hợp với bộ lọc",
     "doctorsMatchShort": "{n}/{total} phù hợp | {n}/{total} phù hợp",
-    "matchesTag": "Phù hợp"
+    "matchesTag": "Phù hợp",
+    "openTimeLabel": "Giờ mở cửa",
+    "openNow": "Đang mở cửa",
+    "openWeekends": "Cuối tuần",
+    "openHolidays": "Ngày lễ",
+    "openAll": "Tất cả phòng khám",
+    "openTimeHint": "Phòng khám đang mở cửa hiện lên trước, sau đó là phòng khám chưa có giờ làm việc. Phòng khám đóng cửa vẫn ở cuối danh sách, có ghi là đóng cửa.",
+    "openWeekendsChip": "Mở cửa cuối tuần",
+    "openHolidaysChip": "Mở cửa ngày lễ",
+    "cardOpenNow": "Đang mở cửa",
+    "cardClosedNow": "Hiện đã đóng cửa",
+    "cardOpenWeekends": "Mở cửa cuối tuần",
+    "cardClosedWeekends": "Đóng cửa cuối tuần",
+    "cardOpenHolidays": "Mở cửa ngày lễ",
+    "cardClosedHolidays": "Đóng cửa ngày lễ"
   },
   "clinicPage": {
     "backToSearch": "Về tìm kiếm",
@@ -1871,5 +1936,17 @@
     "PhD": "Tiến sĩ triết học",
     "PharmD": "Tiến sĩ dược",
     "PsyD": "Tiến sĩ tâm lý học"
+  },
+  "careServices": {
+    "listLabel": "Dịch vụ",
+    "stiTesting": "Xét nghiệm bệnh lây truyền qua đường tình dục",
+    "hivCare": "Điều trị HIV",
+    "prep": "PrEP (dự phòng HIV trước phơi nhiễm)",
+    "pep": "PEP (dự phòng HIV sau phơi nhiễm)",
+    "doxyPep": "Doxy-PEP (dự phòng bệnh lây truyền qua đường tình dục)",
+    "contraception": "Tránh thai",
+    "emergencyContraception": "Tránh thai khẩn cấp",
+    "abortion": "Phá thai",
+    "genderAffirmingCare": "Chăm sóc khẳng định giới"
   }
 }

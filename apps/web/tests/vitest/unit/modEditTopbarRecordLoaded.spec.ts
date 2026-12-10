@@ -28,6 +28,7 @@ const FACILITY = {
     online: false,
     openingHours: [],
     supportedLanguages: [],
+    careServices: [],
     verificationStatus: FacilityVerificationStatus.Unverified,
     createdDate: '2026-11-01T00:00:00.000Z',
     updatedDate: '2026-11-01T00:00:00.000Z'

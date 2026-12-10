@@ -3,7 +3,7 @@ import { GraphQLError, Kind, type OperationDefinitionNode } from 'graphql'
 import { ANONYMOUS_USER_SUB, type UserContext } from './auth.js'
 
 /**
- * Root query fields whose answer is the same for every signed-out visitor (#242). A response
+ * Root query fields whose answer is the same for every signed-out visitor. A response
  * made only of these fields may be cached by CloudFront and the browser.
  *
  * A field belongs here only when its resolver reads no caller data: not the user, the IP,
@@ -35,7 +35,7 @@ export const PUBLIC_CACHEABLE_QUERY_FIELDS: ReadonlySet<string> = new Set([
     '__schema'
 ])
 
-/** A moderator's approval shows up within a minute without an invalidation (#242). */
+/** A moderator's approval shows up within a minute without an invalidation. */
 export const PUBLIC_MAX_AGE_SECONDS = 60
 
 /** After `max-age`, the edge may serve the old answer this long while it fetches a new one. */
@@ -95,7 +95,7 @@ export function isAnonymousRequest(headers: HeaderReader | undefined, user: User
 }
 
 /**
- * Apollo's CSRF rule (#242). A browser sends a request without a preflight only when its
+ * Apollo's CSRF rule. A browser sends a request without a preflight only when its
  * content type is a form type or empty, and it carries no custom header. Such a request is
  * one a cross-site page could forge.
  */
@@ -129,7 +129,7 @@ export function cacheControlFor(input: {
 }
 
 /**
- * Sets `Cache-Control` on every GraphQL response (#242). It replaces Apollo's cache-control
+ * Sets `Cache-Control` on every GraphQL response. It replaces Apollo's cache-control
  * plugin: the hints are one list of root fields, not a directive on every type.
  */
 export function publicCachePlugin<TContext extends UserContext>(): ApolloServerPlugin<TContext> {
@@ -163,7 +163,7 @@ export function publicCachePlugin<TContext extends UserContext>(): ApolloServerP
 }
 
 /**
- * CSRF prevention that lets a public read skip the preflight (#242).
+ * CSRF prevention that lets a public read skip the preflight.
  *
  * Apollo's own check makes every GET send a custom header, so the browser sends an OPTIONS
  * request first, once per URL. A public read is the same for everyone, has no side effect, and

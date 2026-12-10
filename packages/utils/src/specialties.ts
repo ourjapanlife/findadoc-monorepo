@@ -1,7 +1,7 @@
 import { Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
 /**
- * The specialty vocabulary the site, the API, and MCP share (#24, #277).
+ * The specialty vocabulary the site, the API, and MCP share.
  *
  * Two levels, like prefecture and city: a group (`SpecialtyCategory`) and the specialties in it. A
  * professional stores specialties. A picker asks for the group first, then the specialty, so nobody
@@ -78,7 +78,7 @@ export const SPECIALTY_GROUP: Readonly<Record<Specialty, SpecialtyCategory>> = {
 
 /**
  * Stored values a picker no longer offers. ENT_SPECIALIST and OTOLARYNGOLOGY were the same
- * department (耳鼻咽喉科). OTOLARYNGOLOGY stays, and the #277 backfill moved every stored row to it.
+ * department (耳鼻咽喉科). OTOLARYNGOLOGY stays, and no stored row holds ENT_SPECIALIST.
  */
 export const HIDDEN_SPECIALTIES: ReadonlySet<Specialty> = new Set([Specialty.EntSpecialist])
 
@@ -88,6 +88,8 @@ export const SPECIALTY_CATEGORY_DISPLAY_ORDER: readonly SpecialtyCategory[] = [
     SpecialtyCategory.Dental,
     SpecialtyCategory.ChildrensHealth,
     SpecialtyCategory.WomensHealth,
+    SpecialtyCategory.SexualAndReproductiveHealth,
+    SpecialtyCategory.LgbtqCare,
     SpecialtyCategory.MentalHealth,
     SpecialtyCategory.Dermatology,
     SpecialtyCategory.EyeAndVision,
@@ -137,13 +139,16 @@ function membersOf(category: SpecialtyCategory): readonly Specialty[] {
 /**
  * The specialties filed under each category: its picker group first, then the extras. Search and the
  * homepage tiles read it, so a change here changes what a category returns and needs a product owner's
- * sign-off (#277). The first specialty is the one a homepage tile links to, so order matters.
+ * sign-off. The first specialty is the one a homepage tile links to, so order matters.
  */
 export const SPECIALTY_CATEGORY_MEMBERS: Readonly<Record<SpecialtyCategory, readonly Specialty[]>> = {
     [SpecialtyCategory.PrimaryCare]: membersOf(SpecialtyCategory.PrimaryCare),
     [SpecialtyCategory.Dental]: membersOf(SpecialtyCategory.Dental),
     [SpecialtyCategory.ChildrensHealth]: membersOf(SpecialtyCategory.ChildrensHealth),
     [SpecialtyCategory.WomensHealth]: membersOf(SpecialtyCategory.WomensHealth),
+    // Service-only care areas: facilities match through `care_services`, not a doctor's specialty.
+    [SpecialtyCategory.SexualAndReproductiveHealth]: membersOf(SpecialtyCategory.SexualAndReproductiveHealth),
+    [SpecialtyCategory.LgbtqCare]: membersOf(SpecialtyCategory.LgbtqCare),
     [SpecialtyCategory.MentalHealth]: membersOf(SpecialtyCategory.MentalHealth),
     [SpecialtyCategory.Dermatology]: membersOf(SpecialtyCategory.Dermatology),
     [SpecialtyCategory.EyeAndVision]: membersOf(SpecialtyCategory.EyeAndVision),
@@ -250,8 +255,7 @@ export const SPECIALTY_LABELS: Readonly<Record<Specialty, VocabularyLabels>> = {
 
 /**
  * Department names clinics and the ministry's open data use for each specialty, so a moderator who
- * types what a clinic's site says finds the right one. Names from 医療情報ネット's 診療科目名, with
- * the counts that justified each new specialty in the #277 pull request.
+ * types what a clinic's site says finds the right one. Names from 医療情報ネット's 診療科目名.
  */
 export const SPECIALTY_JA_ALIASES: Readonly<Record<Specialty, readonly string[]>> = {
     [Specialty.AllergyAndImmunology]: ['アレルギー科', 'アレルギー疾患内科', '免疫内科'],
@@ -337,15 +341,59 @@ export const SPECIALTY_CATEGORY_LABELS: Readonly<Record<SpecialtyCategory, Vocab
     [SpecialtyCategory.Ent]: { nameEn: 'ENT (Ears, Nose, and Throat)', nameJa: '耳鼻咽喉科' },
     [SpecialtyCategory.EyeAndVision]: { nameEn: 'Eye and Vision', nameJa: '眼科・視力' },
     [SpecialtyCategory.HeartAndCirculation]: { nameEn: 'Heart and Circulation', nameJa: '心臓・循環器' },
+    [SpecialtyCategory.LgbtqCare]: { nameEn: 'LGBTQ+ Care', nameJa: 'LGBTQ+の医療' },
     [SpecialtyCategory.LungsAndBreathing]: { nameEn: 'Lungs and Breathing', nameJa: '呼吸器' },
     [SpecialtyCategory.MensHealth]: { nameEn: 'Men\'s Health', nameJa: '男性医療' },
     [SpecialtyCategory.MentalHealth]: { nameEn: 'Mental Health', nameJa: 'メンタルヘルス' },
     [SpecialtyCategory.PharmacyAndGenetics]: { nameEn: 'Pharmacy and Genetics', nameJa: '薬局・遺伝' },
     [SpecialtyCategory.PhysicalTherapy]: { nameEn: 'Physical Therapy', nameJa: '理学療法' },
     [SpecialtyCategory.PrimaryCare]: { nameEn: 'Primary Care', nameJa: '一般診療' },
+    [SpecialtyCategory.SexualAndReproductiveHealth]: {
+        nameEn: 'Sexual and Reproductive Health',
+        nameJa: '性と生殖の健康'
+    },
     [SpecialtyCategory.SportsAndRehab]: { nameEn: 'Sports and Rehab', nameJa: 'スポーツ・リハビリ' },
     [SpecialtyCategory.SurgeryAndAnesthesia]: { nameEn: 'Surgery and Anesthesia', nameJa: '外科・麻酔科' },
     [SpecialtyCategory.WomensHealth]: { nameEn: 'Women\'s Health', nameJa: '女性医療' }
+}
+
+/**
+ * Everyday English names people type for a specialty, on top of its labels and Japanese department names.
+ * Search help only: a word here never files a professional under a specialty.
+ */
+export const SPECIALTY_SEARCH_ALIASES: Readonly<Partial<Record<Specialty, readonly string[]>>> = {
+    [Specialty.AllergyAndImmunology]: ['allergy', 'hay fever', 'kafunsho'],
+    [Specialty.Cardiology]: ['heart doctor', 'cardio'],
+    [Specialty.Dentistry]: ['dental', 'teeth', 'tooth', 'cavity'],
+    [Specialty.Dermatology]: ['skin doctor', 'skin', 'derm', 'acne', 'eczema'],
+    [Specialty.EndocrinologyAndDiabetes]: ['diabetes', 'thyroid', 'hormones'],
+    [Specialty.FamilyMedicine]: ['family doctor', 'gp', 'general practitioner'],
+    [Specialty.Gastroenterology]: ['gi', 'stomach', 'gut'],
+    [Specialty.GeneralMedicine]: ['gp', 'general practitioner'],
+    [Specialty.InternalMedicine]: ['naika', 'gp', 'general practitioner'],
+    [Specialty.Nephrology]: ['kidney'],
+    [Specialty.Neurology]: ['neuro', 'headache'],
+    [Specialty.ObstetricsAndGynecology]: ['obgyn', 'ob/gyn', 'gyno', 'obstetrician', 'gynaecologist', 'pregnancy'],
+    [Specialty.Ophthalmology]: ['eye doctor', 'eyes'],
+    [Specialty.Optometry]: ['eye test', 'glasses', 'contact lenses'],
+    [Specialty.Orthodontics]: ['braces'],
+    [Specialty.OrthopedicSurgery]: ['orthopaedic', 'bones', 'joints', 'back pain', 'seikei geka'],
+    [Specialty.Otolaryngology]: ['ent', 'ear nose and throat', 'ears', 'jibika'],
+    [Specialty.Pediatrics]: ['paediatrician', 'kids doctor', 'children', 'baby', 'shonika'],
+    [Specialty.Physiotherapy]: ['physio', 'pt'],
+    [Specialty.Psychiatry]: ['mental health', 'depression', 'anxiety', 'adhd'],
+    [Specialty.PsychosomaticMedicine]: ['stress', 'shinryo naika'],
+    [Specialty.Pulmonology]: ['lungs', 'asthma'],
+    [Specialty.ReproductiveMedicine]: ['fertility', 'ivf', 'infertility'],
+    [Specialty.Urology]: ['bladder', 'prostate']
+}
+
+/** Everyday words for a care area, in English and Japanese, on top of its labels. Search help only. */
+export const SPECIALTY_CATEGORY_SEARCH_ALIASES: Readonly<Partial<Record<SpecialtyCategory, readonly string[]>>> = {
+    [SpecialtyCategory.LgbtqCare]: ['lgbt', 'lgbtq', 'queer', 'trans', 'transgender', 'gay', 'lesbian', 'bisexual', 'クィア'],
+    [SpecialtyCategory.MentalHealth]: ['therapy', 'counselling', 'counseling', 'カウンセリング', 'メンタル'],
+    [SpecialtyCategory.SexualAndReproductiveHealth]: ['sexual health', 'std', 'sti', '性病', '性の健康'],
+    [SpecialtyCategory.WomensHealth]: ['women', 'womens health', '婦人科', 'レディース']
 }
 
 /** The categories a specialty is filed under, in category display order. Every specialty has at least its group. */

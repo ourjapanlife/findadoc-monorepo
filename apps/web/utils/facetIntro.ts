@@ -2,10 +2,10 @@ import { Gender, JapaneseInsurance, Locale, OpeningDay, PaymentType } from '@fin
 import { locationCitySlug } from './clinicPath'
 import type { FacetPage } from './facetIndex'
 
-/** Cities named in a facet intro, busiest first (#365). */
+/** Cities named in a facet intro, busiest first. */
 export const FACET_INTRO_CITY_LIMIT = 3
 
-/** Other languages named in a facet intro, most spoken first (#365). */
+/** Other languages named in a facet intro, most spoken first. */
 export const FACET_INTRO_LANGUAGE_LIMIT = 4
 
 export type FacetIntroCity = {
@@ -15,7 +15,7 @@ export type FacetIntroCity = {
 }
 
 /**
- * Facts a facet page states about its own list (#365, #371). Every number counts only an answer
+ * Facts a facet page states about its own list. Every number counts only an answer
  * on record: a clinic with unknown insurance, payment or hours counts toward none of them.
  */
 export type FacetIntroStats = {
@@ -27,10 +27,10 @@ export type FacetIntroStats = {
     otherLanguages: Locale[]
     insuranceAcceptedCount: number
     insuranceNotAcceptedCount: number
-    /** Clinics with any payment option on record; an empty list is unknown (#20). */
+    /** Clinics with any payment option on record; an empty list is unknown. */
     paymentKnownCount: number
     creditCardCount: number
-    /** Clinics with any opening hours on record; an empty list is unknown (#294). */
+    /** Clinics with any opening hours on record; an empty list is unknown. */
     hoursKnownCount: number
     weekendCount: number
     /** Undefined on a gender facet, where it would only repeat the page's own filter. */

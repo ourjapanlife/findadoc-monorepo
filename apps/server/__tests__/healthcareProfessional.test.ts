@@ -51,7 +51,7 @@ describe('createHealthcareProfessional', () => {
         expect(searchedProfessional.names[0].middleName).toEqual(originalInputValues.names[0].middleName || null)
         expect(searchedProfessional.degrees).toEqual(originalInputValues.degrees)
         expect(searchedProfessional.spokenLanguages).toEqual(originalInputValues.spokenLanguages)
-        // Nobody has checked a new professional's gender yet (#224).
+        // Nobody has checked a new professional's gender yet.
         expect(originalInputValues.gender).toBeUndefined()
         expect(searchedProfessional.gender).toBe(Gender.Unknown)
         expect(searchedProfessional.createdDate).toBeDefined()

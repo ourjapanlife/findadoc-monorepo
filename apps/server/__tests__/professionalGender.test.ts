@@ -1,6 +1,8 @@
 import pg from 'pg'
 import { describe, expect, it } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { Gender, type CreateHealthcareProfessionalInput, Degree, Locale, Specialty } from '@findadoc/graphql'
+import { generateProfessionalNames } from '../src/fakeData/fakeHealthcareProfessionals.js'
 import { ErrorCode, type Result } from '../src/result.js'
 import {
     isGender,
@@ -14,10 +16,7 @@ import { scriptDatabaseConfig } from '../utils/scriptDatabase.js'
 import type { Selectable } from 'kysely'
 import type { HpsTable } from '../src/typeDefs/kyselyTypes.js'
 
-const NAMES = [
-    { firstName: 'Hana', lastName: 'Test', locale: Locale.EnUs },
-    { firstName: '花', lastName: 'テスト', locale: Locale.JaJp }
-]
+const NAMES = generateProfessionalNames()
 
 function check(gender: unknown) {
     const result: Result<unknown> = { data: undefined, hasErrors: false, errors: [] }
@@ -31,15 +30,17 @@ function createInput(gender: unknown): CreateHealthcareProfessionalInput {
         degrees: [Degree.Md],
         specialties: [Specialty.ObstetricsAndGynecology],
         spokenLanguages: [Locale.EnUs],
-        facilityIds: ['00000000-0000-0000-0000-000000000001'],
+        facilityIds: [faker.string.uuid()],
         // The test sends what a client could send, not only what the type allows.
         gender: gender as Gender
     }
 }
 
 function row(gender: string): Selectable<HpsTable> {
+    const date = faker.date.past().toISOString()
+
     return {
-        id: 'hp',
+        id: faker.string.uuid(),
         names: NAMES,
         spoken_languages: [Locale.EnUs],
         degrees: [Degree.Md],
@@ -55,8 +56,8 @@ function row(gender: string): Selectable<HpsTable> {
         email: null,
         firestore_id: null,
         search_text: '',
-        created_date: '2026-11-24T00:00:00.000Z',
-        updated_date: '2026-11-24T00:00:00.000Z',
+        created_date: date,
+        updated_date: date,
         archived_at: null,
         archived_reason: null,
         archived_by: null
@@ -134,7 +135,7 @@ async function insertProfessional(gender?: string): Promise<{ gender?: string, c
     }
 }
 
-// The migration's default fills every existing row with UNKNOWN (#224).
+// The migration's default fills every existing row with UNKNOWN.
 describe('hps.gender', () => {
     it('is UNKNOWN for a row written without a gender, as every row before the migration was', async () => {
         expect(await insertProfessional()).toEqual({ gender: Gender.Unknown })

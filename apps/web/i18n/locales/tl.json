@@ -138,7 +138,7 @@
   "privacyPage": {
     "heading": "Patakaran sa Privacy",
     "subheading": "Ano ang kinokolekta namin, bakit, kanino namin ito ibinabahagi, at paano kami makakausap tungkol sa iyong impormasyon.",
-    "date": "Petsa ng bisa: Disyembre 6, 2026",
+    "date": "Petsa ng bisa: Disyembre 10, 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Sino kami",
@@ -168,7 +168,7 @@
         "heading": "5. Gaano katagal namin ito itinatago",
         "p1": "Binubura ang mga larawan ng insurance card at iba pang identity document na na-upload kasama ng booking 30 araw matapos i-upload. Binubura ang iba pang file ng booking pagkalipas ng isang taon, at ang mga file mula sa booking na hindi naipadala ay binubura pagkalipas ng 24 oras.",
         "p2": "Binubura ang mga sagot mo sa booking, gaya ng pangalan, contact details, petsa ng kapanganakan, at dahilan ng pagbisita, 90 araw matapos ang appointment. Kapag kinansela ang appointment o tinanggihan ng klinika ang request, binubura agad ang mga ito. Ang mga sagot sa request na walang oras ng appointment ay binubura 90 araw matapos itong ipadala, at ang tala na kasama ng pagkansela o pagtanggi ay binubura 90 araw matapos itong ibigay, o 90 araw matapos ang oras ng appointment kung mas maaga iyon. Pagkatapos nito, itinatago namin ang request nang wala ang mga sagot na iyon: ang klinika, ang doktor at serbisyo, ang mga wikang hiniling mo, ang wika ng site na ginamit mo, ang oras at status ng appointment, at mga petsa (gaya ng kung kailan ka pumayag). Ang klinika ang nagtatago ng sarili nitong medical records ayon sa sarili nitong mga legal na tungkulin. Itinatago ang impormasyon ng account habang aktibo ang account. Maaari mong hilinging burahin namin nang mas maaga ang iyong impormasyon (seksyon 8).",
-        "p3": "Ang mga tala na idinagdag mo sa pagmumungkahi ng klinika o doktor ay binubura 180 araw matapos aprubahan o tanggihan ng moderator ang mungkahi. Kung walang desisyon, binubura ang mga ito isang taon matapos ipadala. Nananatili ang iba pang bahagi ng mungkahi, gaya ng impormasyon ng klinika at doktor.",
+        "p3": "Ang mga tala na idinagdag mo sa pagmumungkahi ng klinika o doktor ay binubura 90 araw matapos aprubahan o tanggihan ng moderator ang mungkahi. Kung walang desisyon, binubura ang mga ito isang taon matapos ipadala. Nananatili ang iba pang bahagi ng mungkahi, gaya ng impormasyon ng klinika at doktor.",
         "p4": "Isang beses sa isang araw ginagawa ang pagbura, kaya maaaring manatili ang impormasyon nang hanggang isa pang araw matapos ang takdang panahon nito."
       },
       "cookies": {
@@ -324,9 +324,11 @@
     "facilityRetry": "Subukang muli"
   },
   "searchBar": {
-    "allSpecialties": "Lahat ng Espesyalidad",
+    "allSpecialties": "Anumang pangangalaga",
     "resultsFound": "Walang resulta | 1 resulta | {n} resulta",
-    "allSubspecialties": "Lahat ng subespesyalidad"
+    "allSubspecialties": "Lahat sa larangang ito",
+    "careServicesGroup": "Mga serbisyo ng klinika",
+    "specialtiesGroup": "Mga espesyalidad ng doktor"
   },
   "searchResultsList": {
     "loadMore": "โหลดเพิ่มเติม",
@@ -520,7 +522,7 @@
     "noNotes": "Walang tala.",
     "relationHeading": "Paano nila nalaman",
     "relationUnknown": "Hindi sinabi",
-    "retentionNote": "Binubura ang tala ng bisita 180 araw matapos aprubahan o tanggihan ang pagwawasto.",
+    "retentionNote": "Binubura ang tala ng bisita 90 araw matapos aprubahan o tanggihan ang pagwawasto.",
     "approveConfirm": "Aprubahan ang pagwawastong ito? Ang mga field na nakikita rito lang ang magbabago sa pahina ng klinika.",
     "approveConfirmButton": "Oo, aprubahan",
     "approved": "Naaprubahan ang pagwawasto. Naka-save na sa klinika ang pagbabago.",
@@ -667,7 +669,9 @@
     "professionalRemoving": "Aalisin sa Update",
     "professionalRemove": "Alisin si {name}",
     "professionalUndo": "I-undo",
-    "professionalUndoLabel": "Panatilihin si {name}"
+    "professionalUndoLabel": "Panatilihin si {name}",
+    "careServicesLabel": "Mga serbisyong inaalok",
+    "careServicesHint": "Lagyan ng check lamang ang mga serbisyong kinumpirma ng website ng klinika o ng tawag. Ang walang check ay hindi pa alam. Para sa aborsyon, kailangang pangalanan ng klinika ang doktor na itinalaga sa ilalim ng Maternal Health Act (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "Kinakailangan ang ID ng Pasilidad upang ma-update ang pasilidad.",
@@ -906,7 +910,9 @@
     "heartAndCirculation": "Puso at Sirkulasyon",
     "lungsAndBreathing": "Baga at Paghinga",
     "pharmacyAndGenetics": "Parmasya at Henetika",
-    "surgeryAndAnesthesia": "Operasyon at Anestisya"
+    "surgeryAndAnesthesia": "Operasyon at Anestisya",
+    "sexualAndReproductiveHealth": "Kalusugang Sekswal at Reproduktibo",
+    "lgbtqCare": "Pangangalaga para sa LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -1005,7 +1011,7 @@
     "heroHeading": "Maghanap ng doktor na marunong ng wika mo",
     "heroImageAlt": "Apat na manggagawang pangkalusugan mula sa iba’t ibang pinagmulan",
     "heroLead": "Maghanap ng mga klinika at propesyonal sa kalusugan sa buong Japan, sinasala ayon sa mga wikang talagang sinasalita ng kanilang mga tauhan.",
-    "searchSpecialtyLabel": "Ano ang kailangan mo?",
+    "searchSpecialtyLabel": "Anong uri ng pangangalaga ang hinahanap mo?",
     "searchLanguageLabel": "Sa anong wika?",
     "searchAreaLabel": "Saan?",
     "searchAnyArea": "Kahit saan sa Japan",
@@ -1017,6 +1023,7 @@
     "searchAnyCity": "Anumang lungsod",
     "searchAnyLanguage": "Kahit anong wika",
     "searchSubmit": "Maghanap",
+    "searchNearMe": "Maghanap malapit sa akin",
     "browseNeedHeading": "Ayon sa pangangailangan",
     "browseNeedLead": "Dumiretso sa uri ng pangangalagang kailangan mo.",
     "browseAreaHeading": "Ayon sa lugar",
@@ -1038,12 +1045,56 @@
     "contributeHeading": "May alam ka bang klinikang wala pa sa amin?",
     "contributeBody": "Sinuman ay maaaring magmungkahi ng klinika o doktor. Sinusuri ng aming mga moderator ang bawat isinumite bago ito mailathala.",
     "contributeCta": "Magdagdag ng doktor",
-    "searchSubspecialtyLabel": "Subespesyalidad",
+    "searchSubspecialtyLabel": "Tiyak na pangangalaga",
     "popularHeading": "Mga sikat na paghahanap",
     "moreOptions": "Iba pang opsyon"
   },
+  "symptoms": {
+    "chestPain": "Pananakit ng dibdib",
+    "troubleBreathing": "Hirap sa paghinga",
+    "strokeSigns": "Mga palatandaan ng stroke",
+    "fever": "Lagnat",
+    "coldOrFlu": "Sipon o trangkaso",
+    "cough": "Ubo",
+    "soreThroat": "Masakit na lalamunan",
+    "headache": "Sakit ng ulo",
+    "dizziness": "Pagkahilo",
+    "stomachPain": "Pananakit ng tiyan",
+    "diarrheaOrVomiting": "Pagtatae o pagsusuka",
+    "skinRash": "Pantal o makating balat",
+    "toothache": "Sakit ng ngipin",
+    "earPain": "Pananakit ng tainga",
+    "eyeProblem": "Problema sa mata",
+    "backOrJointPain": "Pananakit ng likod o kasukasuan",
+    "allergy": "Alerhiya",
+    "urinaryPain": "Masakit na pag-ihi",
+    "periodProblem": "Problema sa regla",
+    "pregnancy": "Pagbubuntis",
+    "unprotectedSex": "Pakikipagtalik nang walang proteksyon",
+    "stiWorry": "Nag-aalala tungkol sa STI",
+    "emergencyContraceptionNeed": "Emergency na kontrasepsyon",
+    "lowMood": "Kalungkutan, pagkabalisa, o problema sa pagtulog"
+  },
   "search": {
     "filters": "Mga filter",
+    "careSearchMode": "Paano mo gustong maghanap?",
+    "careSearchModeBrowse": "Pumili sa listahan",
+    "careSearchModeSearch": "I-type ang kailangan mo",
+    "careSearchLabel": "Ano ang kailangan mo?",
+    "careSearchPlaceholder": "Isang sintomas, uri ng doktor, o pangalan ng klinika",
+    "careSearchHint": "Halimbawa: lagnat, dentista, PrEP. Tumutulong ito sa paghanap ng klinika; hindi ito payong medikal. Ang tina-type mo ay nananatili sa device na ito.",
+    "careSearchCareGroup": "Pangangalaga",
+    "careSearchClinicsGroup": "Mga klinika",
+    "careSearchKindArea": "Uri ng pangangalaga",
+    "careSearchKindSpecialty": "Espesyalidad ng doktor",
+    "careSearchKindService": "Serbisyo ng klinika",
+    "careSearchCount": "Walang mungkahi | 1 mungkahi | {n} mungkahi",
+    "careSearchLoading": "Nilo-load ang mga klinika…",
+    "careSearchNoMatch": "Walang tumugma. Subukan ang ibang salita, o pumili sa mga listahan.",
+    "careSearchForSymptom": "Para sa {symptom}",
+    "careSearchEmergency": "Kung nangyayari ito ngayon, tumawag sa 119 para sa ambulansya. Hindi sigurado kung emergency? Tumawag sa #7119 para sa payo kung mayroon sa inyong lugar.",
+    "careSearchPicked": "Hinahanap: {care}",
+    "careSearchRemove": "Alisin",
     "clearFilters": "I-clear ang mga filter",
     "showMap": "Ipakita ang mapa",
     "hideMap": "Itago ang mapa",
@@ -1106,7 +1157,21 @@
     "chipSelfPay": "Sariling bayad lang",
     "doctorsMatch": "{n} sa {total} doktor ang tugma sa iyong mga filter | {n} sa {total} doktor ang tugma sa iyong mga filter",
     "doctorsMatchShort": "{n} sa {total} ang tugma | {n} sa {total} ang tugma",
-    "matchesTag": "Tugma"
+    "matchesTag": "Tugma",
+    "openTimeLabel": "Oras ng bukas",
+    "openNow": "Bukas ngayon",
+    "openWeekends": "Sabado o Linggo",
+    "openHolidays": "Mga pista opisyal",
+    "openAll": "Lahat ng klinika",
+    "openTimeHint": "Nauuna ang mga klinikang bukas, kasunod ang mga walang nakalistang oras. Nasa dulo ng listahan ang mga saradong klinika, may markang sarado.",
+    "openWeekendsChip": "Bukas tuwing Sabado o Linggo",
+    "openHolidaysChip": "Bukas sa pista opisyal",
+    "cardOpenNow": "Bukas ngayon",
+    "cardClosedNow": "Sarado ngayon",
+    "cardOpenWeekends": "Bukas tuwing Sabado o Linggo",
+    "cardClosedWeekends": "Sarado tuwing Sabado at Linggo",
+    "cardOpenHolidays": "Bukas sa pista opisyal",
+    "cardClosedHolidays": "Sarado sa pista opisyal"
   },
   "clinicPage": {
     "backToSearch": "Bumalik sa paghahanap",
@@ -1871,5 +1936,17 @@
     "PhD": "Doktor ng pilosopiya",
     "PharmD": "Doktor ng parmasya",
     "PsyD": "Doktor ng sikolohiya"
+  },
+  "careServices": {
+    "listLabel": "Mga serbisyo",
+    "stiTesting": "Pagsusuri para sa STI",
+    "hivCare": "Pangangalaga sa HIV",
+    "prep": "PrEP (pag-iwas sa HIV bago ma-expose)",
+    "pep": "PEP (pag-iwas sa HIV pagkatapos ma-expose)",
+    "doxyPep": "Doxy-PEP (pag-iwas sa STI)",
+    "contraception": "Kontrasepsyon",
+    "emergencyContraception": "Emergency na kontrasepsyon",
+    "abortion": "Aborsyon",
+    "genderAffirmingCare": "Gender-affirming na pangangalaga"
   }
 }

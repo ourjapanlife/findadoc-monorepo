@@ -4,7 +4,7 @@ import { directoryDocumentTitle } from './site'
 
 /**
  * Same `--` join as clinic URLs: professional IDs are UUIDs, so a single hyphen
- * between slug and id cannot be parsed. Issue #1790 wrote `/doctor/[slug]-[id]`.
+ * between slug and id cannot be parsed.
  */
 export const DOCTOR_ID_SEPARATOR = FACILITY_ID_SEPARATOR
 

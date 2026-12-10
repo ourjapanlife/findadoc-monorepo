@@ -138,7 +138,7 @@
   "privacyPage": {
     "heading": "プライバシーポリシー",
     "subheading": "当法人が収集する情報、その目的、共有先、そしてご自身の情報についてのお問い合わせ方法をご説明します。",
-    "date": "施行日：2026年12月6日",
+    "date": "施行日：2026年12月10日",
     "sections": {
       "whoWeAre": {
         "heading": "1. 当法人について",
@@ -168,7 +168,7 @@
         "heading": "5. 保存期間",
         "p1": "予約時にアップロードされた健康保険証やその他の本人確認書類の写真は、アップロードから30日後に削除します。その他の予約ファイルは1年後に削除し、送信されなかった予約のファイルは24時間後に削除します。",
         "p2": "予約の回答（お名前、連絡先、生年月日、受診理由など）は、予約の終了から90日後に削除します。予約がキャンセルされた場合や、クリニックが申し込みをお断りした場合は、すぐに削除します。予約時間のない申し込みの回答は送信から90日後に、キャンセルやお断りの際に書かれたメモは、書かれた日か予約時間のどちらか早い方から90日後に削除します。その後は、回答を除いた申し込みの記録を残します。残るのは、クリニック、担当医師とサービス、ご希望の言語、ご利用のサイトの言語、予約の日時と状態、日付（同意いただいた日時など）です。診療記録は、クリニックが自らの法的義務に基づいて保存します。アカウント情報はアカウントが有効な間保存します。より早い削除をご希望の場合はお申し出ください（第8項）。",
-        "p3": "クリニック・医師の提案に書かれたメモは、モデレーターが提案を承認またはお断りしてから180日後に削除します。判断がされない場合は、送信から1年後に削除します。クリニックや医師の情報など、提案のほかの内容は残ります。",
+        "p3": "クリニック・医師の提案に書かれたメモは、モデレーターが提案を承認またはお断りしてから90日後に削除します。判断がされない場合は、送信から1年後に削除します。クリニックや医師の情報など、提案のほかの内容は残ります。",
         "p4": "削除は1日1回まとめて行うため、各期間の終了後、最大で1日長く残ることがあります。"
       },
       "cookies": {
@@ -324,9 +324,11 @@
     "facilityRetry": "再試行"
   },
   "searchBar": {
-    "allSpecialties": "すべての専門分野",
+    "allSpecialties": "すべての医療",
     "resultsFound": "結果なし | 1件の結果 | {n}件の結果",
-    "allSubspecialties": "すべての詳細"
+    "allSubspecialties": "この分野のすべて",
+    "careServicesGroup": "クリニックのサービス",
+    "specialtiesGroup": "医師の専門"
   },
   "searchResultsList": {
     "loadMore": "さらに読み込む",
@@ -441,7 +443,7 @@
     "noNotes": "メモはありません。",
     "relationHeading": "情報の確認方法",
     "relationUnknown": "回答なし",
-    "retentionNote": "利用者のメモは、承認または見送りの180日後に削除されます。",
+    "retentionNote": "利用者のメモは、承認または見送りの90日後に削除されます。",
     "approveConfirm": "この修正を承認しますか？ここに表示された項目だけがクリニックのページで変わります。",
     "approveConfirmButton": "承認する",
     "approved": "修正を承認しました。変更はクリニックに保存されました。",
@@ -724,7 +726,9 @@
     "professionalRemoving": "「更新」で削除",
     "professionalRemove": "{name} を削除",
     "professionalUndo": "元に戻す",
-    "professionalUndoLabel": "{name} を残す"
+    "professionalUndoLabel": "{name} を残す",
+    "careServicesLabel": "対応している診療",
+    "careServicesHint": "クリニックのウェブサイトまたは電話で確認できたものだけにチェックしてください。チェックなしは「不明」です。人工妊娠中絶は、クリニックが母体保護法指定医を明示している場合のみチェックしてください。"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "更新して終了",
@@ -906,7 +910,9 @@
     "heartAndCirculation": "心臓・循環器",
     "lungsAndBreathing": "呼吸器",
     "pharmacyAndGenetics": "薬局・遺伝",
-    "surgeryAndAnesthesia": "外科・麻酔科"
+    "surgeryAndAnesthesia": "外科・麻酔科",
+    "sexualAndReproductiveHealth": "性と生殖の健康",
+    "lgbtqCare": "LGBTQ+の医療"
   },
   "regions": {
     "hokkaido": "北海道",
@@ -1017,7 +1023,7 @@
     "heroHeading": "あなたの言語で診てくれる医師を探す",
     "heroImageAlt": "さまざまな背景を持つ4人の医療従事者",
     "heroLead": "日本全国のクリニックと医療従事者を、スタッフが実際に話せる言語で絞り込んで検索できます。",
-    "searchSpecialtyLabel": "どのような診療をお探しですか？",
+    "searchSpecialtyLabel": "どんな医療をお探しですか？",
     "searchLanguageLabel": "希望する言語は？",
     "searchAreaLabel": "エリアは？",
     "searchAnyArea": "日本全国",
@@ -1029,6 +1035,7 @@
     "searchAnyCity": "すべての市区町村",
     "searchAnyLanguage": "すべての言語",
     "searchSubmit": "検索",
+    "searchNearMe": "現在地の近くで検索",
     "browseNeedHeading": "診療科から探す",
     "browseNeedLead": "お探しの診療内容からすぐに見つけられます。",
     "browseAreaHeading": "エリアから探す",
@@ -1050,12 +1057,56 @@
     "contributeHeading": "掲載されていないクリニックをご存じですか？",
     "contributeBody": "どなたでもクリニックや医師の情報をお寄せいただけます。公開前にモデレーターがすべて確認します。",
     "contributeCta": "医師情報を追加する",
-    "searchSubspecialtyLabel": "診療科の詳細",
+    "searchSubspecialtyLabel": "具体的な医療",
     "popularHeading": "よく使われる検索",
     "moreOptions": "その他の条件"
   },
+  "symptoms": {
+    "chestPain": "胸の痛み",
+    "troubleBreathing": "息苦しさ",
+    "strokeSigns": "脳卒中のサイン",
+    "fever": "発熱",
+    "coldOrFlu": "風邪・インフルエンザ",
+    "cough": "咳",
+    "soreThroat": "喉の痛み",
+    "headache": "頭痛",
+    "dizziness": "めまい",
+    "stomachPain": "腹痛",
+    "diarrheaOrVomiting": "下痢・嘔吐",
+    "skinRash": "発疹・かゆみ",
+    "toothache": "歯の痛み",
+    "earPain": "耳の痛み",
+    "eyeProblem": "目の不調",
+    "backOrJointPain": "腰痛・関節痛",
+    "allergy": "アレルギー",
+    "urinaryPain": "排尿時の痛み",
+    "periodProblem": "生理の悩み",
+    "pregnancy": "妊娠",
+    "unprotectedSex": "避妊せずに性交した",
+    "stiWorry": "性感染症が心配",
+    "emergencyContraceptionNeed": "緊急避妊",
+    "lowMood": "気分の落ち込み・不安・不眠"
+  },
   "search": {
     "filters": "絞り込み",
+    "careSearchMode": "探し方",
+    "careSearchModeBrowse": "一覧から選ぶ",
+    "careSearchModeSearch": "入力して探す",
+    "careSearchLabel": "どんな診療が必要ですか？",
+    "careSearchPlaceholder": "症状、診療科、またはクリニック名",
+    "careSearchHint": "例：発熱、歯科、PrEP。クリニック探しの手助けで、医療上の助言ではありません。入力した内容はこの端末から送信されません。",
+    "careSearchCareGroup": "診療内容",
+    "careSearchClinicsGroup": "クリニック",
+    "careSearchKindArea": "診療分野",
+    "careSearchKindSpecialty": "医師の専門",
+    "careSearchKindService": "クリニックのサービス",
+    "careSearchCount": "候補なし | 候補1件 | 候補{n}件",
+    "careSearchLoading": "クリニックを読み込み中…",
+    "careSearchNoMatch": "一致するものがありません。別の言葉で試すか、一覧から選んでください。",
+    "careSearchForSymptom": "{symptom}の場合",
+    "careSearchEmergency": "今まさに起きている場合は、119番で救急車を呼んでください。救急かどうか迷うときは、#7119（実施地域のみ）に相談してください。",
+    "careSearchPicked": "検索する診療：{care}",
+    "careSearchRemove": "解除",
     "clearFilters": "条件をクリア",
     "showMap": "地図を表示",
     "hideMap": "地図を隠す",
@@ -1118,7 +1169,21 @@
     "chipSelfPay": "自費のみ",
     "doctorsMatch": "{total}人中{n}人の医師が条件に一致 | {total}人中{n}人の医師が条件に一致",
     "doctorsMatchShort": "{total}人中{n}人が一致 | {total}人中{n}人が一致",
-    "matchesTag": "一致"
+    "matchesTag": "一致",
+    "openTimeLabel": "診療時間",
+    "openNow": "現在診療中",
+    "openWeekends": "土日",
+    "openHolidays": "祝日",
+    "openAll": "すべてのクリニック",
+    "openTimeHint": "診療中のクリニックが先頭、次に診療時間が未登録のクリニックが表示されます。診療時間外のクリニックも「休診」と表示して最後に残ります。",
+    "openWeekendsChip": "土日診療",
+    "openHolidaysChip": "祝日診療",
+    "cardOpenNow": "診療中",
+    "cardClosedNow": "現在は診療時間外",
+    "cardOpenWeekends": "土日に診療",
+    "cardClosedWeekends": "土日は休診",
+    "cardOpenHolidays": "祝日に診療",
+    "cardClosedHolidays": "祝日は休診"
   },
   "clinicPage": {
     "backToSearch": "検索に戻る",
@@ -1871,5 +1936,17 @@
     "PhD": "博士（PhD）",
     "PharmD": "薬学博士",
     "PsyD": "心理学博士"
+  },
+  "careServices": {
+    "listLabel": "対応している診療",
+    "stiTesting": "性感染症検査",
+    "hivCare": "HIV診療",
+    "prep": "PrEP（HIV曝露前予防）",
+    "pep": "PEP（HIV曝露後予防）",
+    "doxyPep": "ドキシペップ（性感染症予防）",
+    "contraception": "避妊（低用量ピルなど）",
+    "emergencyContraception": "緊急避妊",
+    "abortion": "人工妊娠中絶",
+    "genderAffirmingCare": "性別違和・性別不合の医療"
   }
 }

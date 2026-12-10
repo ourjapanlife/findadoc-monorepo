@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { ArchiveFilter } from '@findadoc/graphql'
 import { sql } from 'kysely'
 import { db } from '../src/kyselyClient.js'
@@ -14,6 +15,7 @@ import * as clinicAccessService from '../src/services/clinicAccessService.js'
 import * as facilityService from '../src/services/facilityService.js'
 import * as facilityVisibilityService from '../src/services/facilityVisibilityService.js'
 import * as healthcareProfessionalService from '../src/services/healthcareProfessionalService.js'
+import { fakeMapsFeatureId, mapsPlaceUrl, uniqueClinicName } from './fixtures/fakeMaps.js'
 import { removeTestFacility } from './fixtures/removeTestFacility.js'
 
 const MODERATOR = 'test|moderator'
@@ -38,8 +40,11 @@ async function createProfessional(facilityId: string): Promise<string> {
     return created.data.id
 }
 
-async function hide(facilityId: string, reason = 'Testing booking before launch') {
-    const hidden = await facilityVisibilityService.hideFacility(facilityId, reason, MODERATOR)
+/** A reason the test does not check. */
+const reason = () => faker.lorem.sentence()
+
+async function hide(facilityId: string, hiddenReason = reason()) {
+    const hidden = await facilityVisibilityService.hideFacility(facilityId, hiddenReason, MODERATOR)
     expect(hidden.hasErrors).toBe(false)
     return hidden
 }
@@ -59,23 +64,25 @@ describe('hideFacility', () => {
     it('stores the trimmed reason and the moderator, and writes an audit log', async () => {
         const facilityId = await createFacility()
 
-        const hidden = await hide(facilityId, '  Clinic is testing booking  ')
+        const hiddenReason = reason()
+
+        const hidden = await hide(facilityId, `  ${hiddenReason}  `)
 
         expect(hidden.data.hiddenAt).toBeTruthy()
-        expect(hidden.data.hiddenReason).toBe('Clinic is testing booking')
+        expect(hidden.data.hiddenReason).toBe(hiddenReason)
         expect(hidden.data.archivedAt).toBeNull()
         const stored = await db.selectFrom('facilities')
             .select(['hidden_reason', 'hidden_by'])
             .where('id', '=', facilityId)
             .executeTakeFirst()
-        expect(stored).toEqual({ hidden_reason: 'Clinic is testing booking', hidden_by: MODERATOR })
+        expect(stored).toEqual({ hidden_reason: hiddenReason, hidden_by: MODERATOR })
         const audit = await db.selectFrom('audit_logs')
             .select('new_value')
             .where('object_type', '=', 'Facility')
             .where(sql<string>`new_value->>'id'`, '=', facilityId)
             .orderBy('updated_date', 'desc')
             .executeTakeFirst()
-        expect(JSON.stringify(audit?.new_value)).toContain('Clinic is testing booking')
+        expect(JSON.stringify(audit?.new_value)).toContain(hiddenReason)
     })
 
     it('refuses a blank reason, a second hide, an unhide of a listed facility, and a missing facility', async () => {
@@ -88,11 +95,11 @@ describe('hideFacility', () => {
         expect(notHidden.errors?.[0]?.errorCode).toBe(ErrorCode.NOT_HIDDEN)
 
         await hide(facilityId)
-        const again = await facilityVisibilityService.hideFacility(facilityId, 'Testing', MODERATOR)
+        const again = await facilityVisibilityService.hideFacility(facilityId, reason(), MODERATOR)
         expect(again.errors?.[0]).toMatchObject({ field: 'hideFacility', errorCode: ErrorCode.ALREADY_HIDDEN })
 
         const missing = await facilityVisibilityService.hideFacility(
-            '00000000-0000-4000-8000-000000000000', 'Testing', MODERATOR
+            faker.string.uuid(), reason(), MODERATOR
         )
         expect(missing.errors?.[0]?.errorCode).toBe(ErrorCode.NOT_FOUND)
     })
@@ -119,7 +126,7 @@ describe('hideFacility', () => {
             .where('id', '=', facilityId)
             .execute()).rejects.toThrow(/facilities_hidden_reason/)
         await expect(db.updateTable('facilities')
-            .set({ hidden_reason: 'Testing' })
+            .set({ hidden_reason: reason() })
             .where('id', '=', facilityId)
             .execute()).rejects.toThrow(/facilities_hidden_reason/)
     })
@@ -128,9 +135,9 @@ describe('hideFacility', () => {
 describe('hidden and archived', () => {
     it('refuses to hide an archived facility', async () => {
         const facilityId = await createFacility()
-        expect((await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)).hasErrors).toBe(false)
+        expect((await archiveService.archiveFacility(facilityId, reason(), MODERATOR)).hasErrors).toBe(false)
 
-        const hidden = await facilityVisibilityService.hideFacility(facilityId, 'Testing', MODERATOR)
+        const hidden = await facilityVisibilityService.hideFacility(facilityId, reason(), MODERATOR)
 
         expect(hidden.errors?.[0]).toMatchObject({ field: 'hideFacility', errorCode: ErrorCode.ALREADY_ARCHIVED })
     })
@@ -139,11 +146,11 @@ describe('hidden and archived', () => {
         const facilityId = await createFacility()
         await hide(facilityId)
 
-        const archived = await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)
+        const archived = await archiveService.archiveFacility(facilityId, reason(), MODERATOR)
         expect(archived.errors?.[0]).toMatchObject({ field: 'archiveFacility', errorCode: ErrorCode.FACILITY_HIDDEN })
 
         expect((await facilityVisibilityService.unhideFacility(facilityId, MODERATOR)).hasErrors).toBe(false)
-        expect((await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)).hasErrors).toBe(false)
+        expect((await archiveService.archiveFacility(facilityId, reason(), MODERATOR)).hasErrors).toBe(false)
     })
 
     it('is enforced by the database', async () => {
@@ -151,7 +158,7 @@ describe('hidden and archived', () => {
         await hide(facilityId)
 
         await expect(db.updateTable('facilities')
-            .set({ archived_at: new Date().toISOString(), archived_reason: 'Closed', archived_by: MODERATOR })
+            .set({ archived_at: new Date().toISOString(), archived_reason: reason(), archived_by: MODERATOR })
             .where('id', '=', facilityId)
             .execute()).rejects.toThrow(/facilities_archived_or_hidden/)
     })
@@ -192,17 +199,16 @@ describe('hidden facilities in reads', () => {
 
     it('are not found by their place id or Maps link in public', async () => {
         const facilityId = await createFacility()
-        const suffix = Date.now().toString(36)
-        const featureId = `0x6019${suffix.padStart(10, '0').slice(-10)}:0x1`
+        const featureId = fakeMapsFeatureId()
         const placeId = featureIdToPlaceId(...featureId.split(':') as [string, string])
-        const name = `Hidden Maps Test Clinic ${suffix}`
+        const name = uniqueClinicName()
+        const pin = { latitude: 33.1, longitude: 131.1 }
         await db.updateTable('facilities')
-            .set({ name_en: name, google_place_id: placeId, map_latitude: 33.1, map_longitude: 131.1 })
+            .set({ name_en: name, google_place_id: placeId, map_latitude: pin.latitude, map_longitude: pin.longitude })
             .where('id', '=', facilityId)
             .execute()
         await hide(facilityId)
-        const linkName = name.replaceAll(' ', '+')
-        const url = `https://www.google.com/maps/place/${linkName}/@33.1,131.1,17z/data=!3m1!4b1!4m6!3m5!1s${featureId}`
+        const url = mapsPlaceUrl(name, pin, featureId)
 
         expect((await facilityService.getFacilityByGooglePlaceId(placeId)).data).toBeNull()
         expect((await facilityService.getFacilityByGooglePlaceId(placeId, { includeArchived: true })).data?.id)

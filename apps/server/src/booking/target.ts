@@ -239,7 +239,7 @@ export async function resolveBookingTarget(clinicIdOrSlug: string): Promise<Book
  * resolveBookingTarget for the patient surface. A facility books only after its
  * clinic owner saves its booking settings, so a directory clinic that never opted
  * in reads as missing. A clinic site with no facility never books, so every
- * booking row has a facility a clinic member can open (#192).
+ * booking row has a facility a clinic member can open.
  */
 export async function resolvePublicBookingTarget(clinicIdOrSlug: string): Promise<BookingTarget | undefined> {
     const target = await resolveBookingTarget(clinicIdOrSlug)
@@ -260,7 +260,7 @@ export async function bookingEnabledFacilityIds(facilityIds: readonly string[]):
 
 /**
  * Holds a clinic's booking lock until the transaction ends. Submit, and every write
- * that changes what submit may book (interpreters, interpretation on or off, #205),
+ * that changes what submit may book (interpreters, interpretation on or off),
  * take it with the same key, so they run one at a time.
  */
 export async function lockClinicBookings(transaction: Transaction<Database>, key: string): Promise<void> {
