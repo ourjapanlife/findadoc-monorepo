@@ -49,7 +49,7 @@ import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 
 /**
  * Admins pick a clinic and open its dashboard to invite the owner and staff, or to turn
- * interpretation on. An admin who is not a member of that clinic sees no bookings there (#192).
+ * interpretation on. An admin who is not a member of that clinic sees no bookings there.
  */
 const { t } = useI18n()
 const route = useRoute()

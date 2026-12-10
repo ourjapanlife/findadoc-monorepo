@@ -1,4 +1,5 @@
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
+import { faker } from '@faker-js/faker'
 import type { GraphQLResolveInfo } from 'graphql'
 import { ClinicMemberRole } from '@findadoc/graphql'
 import { sharedFacilityIds } from './testSetup.test.js'
@@ -15,9 +16,14 @@ const info = {} as GraphQLResolveInfo
 // Admins invite members to any clinic. They read no booking without a membership.
 const admin: BookingAccess = { isAdmin: true, memberships: new Map() }
 
+/** A signed-in person: an Auth0 sub and the verified email an invite is sent to. */
+function fakeMember(): { sub: string, email: string } {
+    return { sub: `auth0|${faker.string.alphanumeric(24)}`, email: faker.internet.exampleEmail() }
+}
+
 // A new context per call, the same as a new request.
-function requestFrom(sub: string, email: string): UserContext {
-    return { user: { sub, name: 'Clinic Member', email, emailVerified: true, roles: [Role.User], scope: '' } }
+function requestFrom({ sub, email }: { sub: string, email: string }): UserContext {
+    return { user: { sub, name: faker.person.fullName(), email, emailVerified: true, roles: [Role.User], scope: '' } }
 }
 
 async function rolesOf(context: UserContext): Promise<string[]> {
@@ -34,9 +40,10 @@ describe('facilityRolesFrom()', () => {
     })
 
     it('gives FacilityOwner for an owner row and FacilityStaff for a staff row', () => {
-        expect(facilityRolesFrom(accessWith(['a', MEMBERSHIP_ROLE.OWNER]))).toEqual([Role.FacilityOwner])
-        expect(facilityRolesFrom(accessWith(['a', MEMBERSHIP_ROLE.STAFF]))).toEqual([Role.FacilityStaff])
-        expect(facilityRolesFrom(accessWith(['a', MEMBERSHIP_ROLE.OWNER], ['b', MEMBERSHIP_ROLE.STAFF])))
+        const [first, second] = [faker.string.uuid(), faker.string.uuid()]
+        expect(facilityRolesFrom(accessWith([first, MEMBERSHIP_ROLE.OWNER]))).toEqual([Role.FacilityOwner])
+        expect(facilityRolesFrom(accessWith([first, MEMBERSHIP_ROLE.STAFF]))).toEqual([Role.FacilityStaff])
+        expect(facilityRolesFrom(accessWith([first, MEMBERSHIP_ROLE.OWNER], [second, MEMBERSHIP_ROLE.STAFF])))
             .toEqual([Role.FacilityOwner, Role.FacilityStaff])
     })
 })
@@ -53,37 +60,39 @@ describe('facility roles from clinic_memberships', () => {
     })
 
     it('gives FacilityStaff on the request after the invite is claimed, and takes it away on removal', async () => {
+        const staff = fakeMember()
         const invite = await clinicAccessService.inviteClinicMember(
-            { facilityId: facilityId(), email: 'derived-staff@example.com', role: ClinicMemberRole.Staff },
+            { facilityId: facilityId(), email: staff.email, role: ClinicMemberRole.Staff },
             admin,
             'test|admin'
         )
         expect(invite.hasErrors).toBe(false)
 
         // The first request claims the invite for this verified email.
-        expect(await rolesOf(requestFrom('auth0|derived-staff', 'derived-staff@example.com')))
+        expect(await rolesOf(requestFrom(staff)))
             .toContain(Role.FacilityStaff)
 
         await clinicAccessService.removeClinicMember(invite.data.id, admin)
-        expect(await rolesOf(requestFrom('auth0|derived-staff', 'derived-staff@example.com')))
+        expect(await rolesOf(requestFrom(staff)))
             .not.toContain(Role.FacilityStaff)
     })
 
     it('gives FacilityOwner to a claimed owner', async () => {
+        const owner = fakeMember()
         const invite = await clinicAccessService.inviteClinicMember(
-            { facilityId: facilityId(), email: 'derived-owner@example.com', role: ClinicMemberRole.Owner },
+            { facilityId: facilityId(), email: owner.email, role: ClinicMemberRole.Owner },
             admin,
             'test|admin'
         )
         expect(invite.hasErrors).toBe(false)
 
-        const roles = await rolesOf(requestFrom('auth0|derived-owner', 'derived-owner@example.com'))
+        const roles = await rolesOf(requestFrom(owner))
         expect(roles).toContain(Role.FacilityOwner)
         expect(roles).not.toContain(Role.FacilityStaff)
     })
 
     it('ignores a facility role that the token claims', async () => {
-        const context = requestFrom('auth0|token-owner', 'token-owner@example.com')
+        const context = requestFrom(fakeMember())
         context.user.scope = 'read:own_clinic_bookings write:own_clinic_memberships'
         const access = await resolvers.Query.currentUserAccess({}, {}, context)
 
@@ -93,14 +102,16 @@ describe('facility roles from clinic_memberships', () => {
 
     it('lets staff read and edit the calendar, but not manage members or settings', async () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const staff = fakeMember()
         await clinicAccessService.inviteClinicMember(
-            { facilityId: facilityId(), email: 'guarded-staff@example.com', role: ClinicMemberRole.Staff },
+            { facilityId: facilityId(), email: staff.email, role: ClinicMemberRole.Staff },
             admin,
             'test|admin'
         )
         const resolver = vi.fn(async () => 'ran')
-        const staffRequest = () => requestFrom('auth0|guarded-staff', 'guarded-staff@example.com')
-        const outsiderRequest = () => requestFrom('auth0|outsider', 'outsider@example.com')
+        const outsider = fakeMember()
+        const staffRequest = () => requestFrom(staff)
+        const outsiderRequest = () => requestFrom(outsider)
 
         const read = withClinicScope([Scope['read:own_clinic_bookings']], resolver)
         const members = withClinicScope([Scope['write:clinic_memberships'], Scope['write:own_clinic_memberships']], resolver)
@@ -115,12 +126,13 @@ describe('facility roles from clinic_memberships', () => {
 
     it('lets a member in on the own-clinic scope with no denial warning for the admin scope (#194)', async () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const staff = fakeMember()
         await clinicAccessService.inviteClinicMember(
-            { facilityId: facilityId(), email: 'quiet-staff@example.com', role: ClinicMemberRole.Staff },
+            { facilityId: facilityId(), email: staff.email, role: ClinicMemberRole.Staff },
             admin,
             'test|admin'
         )
-        const context = requestFrom('auth0|quiet-staff', 'quiet-staff@example.com')
+        const context = requestFrom(staff)
         // Load the memberships first. The admin probe in bookingAccessFor logs on its own.
         await bookingAccessForContext(context)
         const warn = vi.spyOn(logger, 'warn').mockImplementation(() => logger)

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { db } from '../src/kyselyClient.js'
 import { createLoaders } from '../src/loaders.js'
 import { getCityById } from '../src/services/cityService.js'
@@ -10,7 +11,8 @@ describe('cityById loader', () => {
         const loaders = createLoaders()
 
         // Loads requested in the same tick go to the database together.
-        const batched = await Promise.all([...ids, '00000000-0000-0000-0000-000000000000'].map(id => loaders.cityById.load(id)))
+        const missingId = faker.string.uuid()
+        const batched = await Promise.all([...ids, missingId].map(id => loaders.cityById.load(id)))
         const oneByOne = await Promise.all(ids.map(id => getCityById(id)))
 
         expect(ids).toHaveLength(3)

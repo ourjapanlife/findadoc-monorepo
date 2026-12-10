@@ -21,7 +21,7 @@ export function sortedPractitioners(
         collator.compare(practitionerName(a.names, i18nLocale), practitionerName(b.names, i18nLocale)))
 }
 
-/** What one interpreter covers, as the Book page sees it (#205). */
+/** What one interpreter covers, as the Book page sees it. */
 export type InterpreterLanguages = { languages: readonly string[] }
 
 /**

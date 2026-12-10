@@ -9,7 +9,7 @@ export interface ListOrder {
 export interface ModerationTableBadge {
     label: string
     className: string
-    /** A submission status shown as ModStatusPill: an icon and a word, not color alone (#22). */
+    /** A submission status shown as ModStatusPill: an icon and a word, not color alone. */
     pill?: ModerationPill
     testId?: string
 }

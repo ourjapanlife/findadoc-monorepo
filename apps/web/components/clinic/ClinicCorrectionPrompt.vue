@@ -54,7 +54,7 @@ import { correctionPromptVariant } from '~/utils/facilityCorrection'
 import type { FacilitySearchResult } from '~/utils/searchDirectory'
 
 /**
- * "See an error? Let us know" under the clinic details (#22). A listing a moderator has not
+ * "See an error? Let us know" under the clinic details. A listing a moderator has not
  * confirmed gets the louder "Help us confirm this listing" card instead. Both open the same form.
  * It is a footnote: it sits below the Book, website, and map actions and does not compete with them.
  */

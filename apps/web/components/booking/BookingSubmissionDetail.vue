@@ -183,7 +183,7 @@
                 <h2 class="text-lg font-semibold">
                     {{ t('bookingDashboard.answersHeading') }}
                 </h2>
-                <!-- Erased answers (#212) read as a note, not as empty rows. -->
+                <!-- Erased answers read as a note, not as empty rows. -->
                 <p
                     v-if="answersRemovedKey !== null"
                     class="rounded-lg border border-dashed border-accent-bg p-4 text-sm text-primary-text-muted"

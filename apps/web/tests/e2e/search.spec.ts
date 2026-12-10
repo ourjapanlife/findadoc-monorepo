@@ -98,7 +98,7 @@ const SAPPORO_PIN = { latitude: 43.0618, longitude: 141.3545 }
 const facilities = [
     facility('f1', 'Tokyo Family Clinic', ['p1', 'p2'], 'Shibuya', 'Tokyo', SHIBUYA_PIN),
     facility('f2', 'Osaka Dental', ['p3'], 'Kita', 'Osaka', OSAKA_PIN),
-    // Imported from the Ministry of Health list (#21), so its details credit the ministry.
+    // Imported from the Ministry of Health list, so its details credit the ministry.
     {
         ...facility('f3', 'Sapporo Skin Clinic', ['p4'], 'Chuo', 'Hokkaido', SAPPORO_PIN),
         source: 'MHLW_MULTILINGUAL_INSTITUTIONS'
@@ -155,7 +155,7 @@ async function locationRequests(page: Page): Promise<number> {
     return page.evaluate(() => (window as unknown as { findadocLocationRequests: number }).findadocLocationRequests)
 }
 
-/** Every filter is in one sheet, closed on arrival (#336). */
+/** Every filter is in one sheet, closed on arrival. */
 async function openFilters(page: Page) {
     await page.getByTestId('search-filters-toggle').click()
     await expect(page.getByTestId('search-filters')).toBeVisible()
@@ -182,7 +182,7 @@ function isApiRequest(url: URL): boolean {
 const MAX_SERVABLE_PAGE = 100
 
 /**
- * The build's directory snapshot (#242). A generated site serves the seeded directory there,
+ * The build's directory snapshot. A generated site serves the seeded directory there,
  * which would paint before this file's mock answers. Each test gets no snapshot unless it
  * passes one, so the assertions stay about the mocked API.
  */
@@ -448,7 +448,7 @@ test.describe('Search page', () => {
 
             await expect(page.getByTestId('search-area').locator('option[value="hiroshima"]'))
                 .toHaveText('Hiroshima (24)')
-            // Only groups with a practiced specialty are offered, then only that group's specialties (#277).
+            // Only groups with a practiced specialty are offered, then only that group's specialties.
             const group = page.getByTestId('search-specialty-group')
             await expect(group.locator('option[value="DENTAL"]')).toHaveCount(1)
             await expect(group.locator('option[value="DERMATOLOGY"]')).toHaveCount(0)

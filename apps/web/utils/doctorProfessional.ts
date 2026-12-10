@@ -66,7 +66,7 @@ function facilitiesInListedOrder(
 
 export async function fetchDoctorById(id: string): Promise<ProfessionalSearchResult | null> {
     if (import.meta.server) {
-        // Bundled, not runtime config, so a prerendered route does not copy the directory (#21).
+        // Bundled, not runtime config, so a prerendered route does not copy the directory.
         const fromBundle = await doctorFromBundledDirectory(id)
         if (fromBundle !== undefined) {
             return fromBundle

@@ -99,7 +99,12 @@ describe('submission notes retention (#236)', () => {
         return row.id
     }
 
-    it('keeps notes 365 days on an undecided submission and 180 days after a decision', () => {
+    it('keeps the windows the privacy policy states: 90 days after a decision, 365 days undecided', () => {
+        expect(DECIDED_NOTES_RETENTION_DAYS).toBe(90)
+        expect(UNDECIDED_NOTES_RETENTION_DAYS).toBe(365)
+    })
+
+    it('keeps notes 365 days on an undecided submission and 90 days after a decision', () => {
         const created = '2026-01-01T00:00:00.000Z'
         const decided = new Date('2026-03-01T00:00:00.000Z')
 

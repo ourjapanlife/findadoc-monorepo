@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { BookingAppointmentStatus, ClinicMemberRole, HoursRecurrence, Locale } from '@findadoc/graphql'
 import { sharedFacilityIds } from './testSetup.test.js'
+import { fakePatient, patientAnswers } from './fixtures/fakePatient.js'
 import { db } from '../src/kyselyClient.js'
 import { MEMBERSHIP_ROLE, type BookingAccess } from '../src/booking/access.js'
 import { CURRENT_CONSENT_TEXT_VERSION } from '../src/booking/consentText.js'
@@ -8,6 +10,7 @@ import { DEFAULT_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
 import { hashPatientToken } from '../src/booking/links.js'
 import { ErrorCode } from '../src/result.js'
 import { asJsonb } from '../utils/dbUtils.js'
+import { generateProfessionalNames } from '../src/fakeData/fakeHealthcareProfessionals.js'
 import * as availabilityService from '../src/services/availabilityService.js'
 import * as bookingService from '../src/services/bookingService.js'
 import * as appointmentService from '../src/services/appointmentService.js'
@@ -22,7 +25,7 @@ const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
 const adminWithNoClinic: BookingAccess = { isAdmin: true, memberships: new Map() }
 const outsider: BookingAccess = {
     isAdmin: false,
-    memberships: new Map([['00000000-0000-4000-8000-000000000000', MEMBERSHIP_ROLE.OWNER]])
+    memberships: new Map([[faker.string.uuid(), MEMBERSHIP_ROLE.OWNER]])
 }
 
 // A whole hour on a day well in the future, so the patient may still cancel.
@@ -30,17 +33,16 @@ const day = new Date(Date.now() + 10 * 24 * 60 * 60 * 1000)
 day.setUTCHours(1, 0, 0, 0)
 const iso = (minutes: number) => new Date(day.getTime() + minutes * 60 * 1000).toISOString()
 
-const answers = [
-    { fieldId: 'email', value: 'patient@example.com' },
-    { fieldId: 'phone', value: '090-1234-5678' },
-    { fieldId: 'fullName', value: 'Test Patient' },
-    { fieldId: 'reason', value: 'Checkup' }
-]
+// Every request carries this patient's answers. An email argument sends it as another sender.
+const patient = fakePatient()
+const answers = patientAnswers(patient)
+// Another sender, so the patient's cap on open requests does not count the request.
+const otherEmail = () => faker.internet.exampleEmail()
 
 async function submit(
     facilityId: string,
     startsAt: string,
-    email = 'patient@example.com',
+    email = patient.email,
     choice: {
         practitionerId?: string
         spokenLanguages?: Locale[]
@@ -97,12 +99,11 @@ describe('booking flow', () => {
 
     async function addDoctor(facilityId: string, lastName: string, spokenLanguages: Locale[]): Promise<string> {
         const now = new Date().toISOString()
+        const names = generateProfessionalNames()
+            .map(name => (name.locale === Locale.EnUs ? { ...name, lastName } : name))
         const row = await db.insertInto('hps')
             .values({
-                names: asJsonb([
-                    { firstName: 'Test', lastName, locale: Locale.EnUs },
-                    { firstName: 'テスト', lastName: '医師', locale: Locale.JaJp }
-                ]),
+                names: asJsonb(names),
                 degrees: asJsonb([]),
                 primary_license: null,
                 additional_credentials: asJsonb([]),
@@ -180,11 +181,11 @@ describe('booking flow', () => {
             expect(await bookingService.getAvailableBookingStarts(facilityId, at(-60), at(180), 60))
                 .toEqual([at(0), at(30), at(60)])
 
-            const offGrid = await submit(facilityId, at(15), 'off-grid@example.com')
+            const offGrid = await submit(facilityId, at(15), otherEmail())
             expect(offGrid.hasErrors).toBe(true)
             expect(offGrid.errors?.[0]?.field).toBe('startsAt')
 
-            const onGrid = await submit(facilityId, at(30), 'on-grid@example.com')
+            const onGrid = await submit(facilityId, at(30), otherEmail())
             expect(onGrid.hasErrors).toBe(false)
             createdSubmissionIds.push(onGrid.data.id)
         } finally {
@@ -237,7 +238,7 @@ describe('booking flow', () => {
         const listed = await staffBookingService.searchBookingSubmissions({ facilityId }, adminOwner)
         const row = listed.find(item => item.id === submitted.data.id)
         expect(row?.appointmentStatus).toBe(BookingAppointmentStatus.Requested)
-        expect(row?.patientName).toBe('Test Patient')
+        expect(row?.patientName).toBe(patient.fullName)
 
         const confirmed = await appointmentService.updateAppointmentStatus(
             { appointmentId: submitted.data.appointmentId!, status: BookingAppointmentStatus.Confirmed },
@@ -248,7 +249,7 @@ describe('booking flow', () => {
         // A confirmed visit keeps the answers the clinic needs for it.
         const confirmedDetail = await staffBookingService.getBookingSubmissionDetail(submitted.data.id, adminOwner)
         expect(confirmedDetail?.answersPurgedAt).toBeNull()
-        expect(confirmedDetail?.answers.find(answer => answer.fieldId === 'fullName')?.value).toBe('Test Patient')
+        expect(confirmedDetail?.answers.find(answer => answer.fieldId === 'fullName')?.value).toBe(patient.fullName)
 
         // Confirming twice is a stale transition.
         const again = await appointmentService.updateAppointmentStatus(
@@ -269,9 +270,10 @@ describe('booking flow', () => {
         const view = await appointmentService.getPatientBooking(token)
         expect(view?.canCancel).toBe(true)
         expect(view?.status).toBe(BookingAppointmentStatus.Confirmed)
-        expect(await appointmentService.getPatientBooking('not-the-right-token-but-long-enough-000000')).toBeNull()
+        expect(await appointmentService.getPatientBooking(faker.string.alphanumeric(43))).toBeNull()
 
-        const cancelled = await appointmentService.cancelBookingByToken({ token, reason: 'Feeling better' })
+        const cancelReason = faker.lorem.sentence()
+        const cancelled = await appointmentService.cancelBookingByToken({ token, reason: cancelReason })
         expect(cancelled.data.status).toBe(BookingAppointmentStatus.Cancelled)
         expect(cancelled.data.canCancel).toBe(false)
         // The patient can book the same clinic again from the manage page.
@@ -279,7 +281,7 @@ describe('booking flow', () => {
         expect(await openStarts(facilityId)).toEqual([iso(0)])
 
         const detail = await staffBookingService.getBookingSubmissionDetail(submitted.data.id, adminOwner)
-        expect(detail?.statusReason).toBe('Feeling better')
+        expect(detail?.statusReason).toBe(cancelReason)
         // The patient's cancel erases their answers in the same call.
         expect(detail?.answers).toEqual([])
         expect(detail?.answersPurgedAt).not.toBeNull()
@@ -295,7 +297,7 @@ describe('booking flow', () => {
         const afterView = await appointmentService.getPatientBooking(token)
         expect(afterView?.status).toBe(BookingAppointmentStatus.Cancelled)
         expect(afterView).not.toHaveProperty('answers')
-        for (const value of ['patient@example.com', '090-1234-5678', 'Test Patient', 'Checkup']) {
+        for (const value of Object.values(patient)) {
             expect(JSON.stringify(afterView)).not.toContain(value)
         }
     })
@@ -329,18 +331,22 @@ describe('booking flow', () => {
         )
         expect(window.hasErrors).toBe(false)
 
+        // One sender, written three ways: the cap counts the email in any case.
+        const flood = faker.internet.exampleEmail().toLowerCase()
+        const [local, domain] = flood.split('@')
+        const spellings = [flood, `${local}@${domain?.toUpperCase()}`, flood.toUpperCase()]
         const held: string[] = []
-        for (const [start, email] of [[240, 'flood@example.com'], [300, 'Flood@Example.com'], [360, 'FLOOD@example.com']] as const) {
+        for (const [start, email] of [[240, spellings[0]], [300, spellings[1]], [360, spellings[2]]] as const) {
             const submitted = await submit(facilityId, iso(start), email)
             expect(submitted.hasErrors).toBe(false)
             createdSubmissionIds.push(submitted.data.id)
             held.push(submitted.data.appointmentId!)
         }
 
-        const refused = await submit(facilityId, iso(420), 'flood@example.com')
+        const refused = await submit(facilityId, iso(420), flood)
         expect(refused.errors?.[0]?.errorCode).toBe(ErrorCode.OPEN_REQUEST_LIMIT)
         // Another sender can still book the free time.
-        const other = await submit(facilityId, iso(420), 'someone-else@example.com')
+        const other = await submit(facilityId, iso(420), otherEmail())
         expect(other.hasErrors).toBe(false)
         createdSubmissionIds.push(other.data.id)
 
@@ -351,7 +357,7 @@ describe('booking flow', () => {
             'test|staff'
         )
         expect(declined.hasErrors).toBe(false)
-        const afterDecline = await submit(facilityId, iso(480), 'flood@example.com')
+        const afterDecline = await submit(facilityId, iso(480), flood)
         expect(afterDecline.hasErrors).toBe(false)
         createdSubmissionIds.push(afterDecline.data.id)
     })
@@ -383,7 +389,7 @@ describe('booking flow', () => {
             .hasErrors).toBe(true)
 
         const closure = await availabilityService.createClinicAvailabilityClosure(
-            { clinicId: facilityId, startsAt: next(30), endsAt: next(60), reason: 'Staff training' },
+            { clinicId: facilityId, startsAt: next(30), endsAt: next(60), reason: faker.lorem.sentence() },
             'test|staff',
             adminOwner
         )
@@ -456,7 +462,7 @@ describe('booking flow', () => {
             adminOwner
         )
         expect(window.hasErrors).toBe(false)
-        const submitted = await submit(facilityId, at(0), 'files@example.com')
+        const submitted = await submit(facilityId, at(0), otherEmail())
         expect(submitted.hasErrors).toBe(false)
         createdSubmissionIds.push(submitted.data.id)
 
@@ -468,7 +474,7 @@ describe('booking flow', () => {
                 field_id: 'insuranceDocument',
                 object_key: `uploads/booking/${facilityId}/test-purge/card.jpg`,
                 content_type: 'image/jpeg',
-                file_name: 'Patient insurance card.jpg',
+                file_name: faker.system.commonFileName('jpg'),
                 byte_size: 10,
                 sensitivity: 'identity_document',
                 retain_until: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
@@ -531,7 +537,7 @@ describe('booking flow', () => {
         expect(await starts(undefined, [Locale.EnUs])).toEqual([later(0)])
 
         // The English speaker takes the first English request.
-        const first = await submit(facilityId, later(0), 'first@example.com', { spokenLanguages: [Locale.EnUs] })
+        const first = await submit(facilityId, later(0), otherEmail(), { spokenLanguages: [Locale.EnUs] })
         expect(first.hasErrors).toBe(false)
         createdSubmissionIds.push(first.data.id)
         const firstDetail = await staffBookingService.getBookingSubmissionDetail(first.data.id, adminOwner)
@@ -544,7 +550,7 @@ describe('booking flow', () => {
         expect(await starts(undefined, [Locale.EnUs])).toEqual([])
         expect(await starts(japanese)).toEqual([later(0)])
 
-        const second = await submit(facilityId, later(0), 'second@example.com')
+        const second = await submit(facilityId, later(0), otherEmail())
         expect(second.hasErrors).toBe(false)
         createdSubmissionIds.push(second.data.id)
         const appointments = await appointmentService.listClinicAppointments(
@@ -552,9 +558,9 @@ describe('booking flow', () => {
         )
         expect(appointments.map(appointment => appointment.practitionerId).sort()).toEqual([english, japanese].sort())
 
-        expect((await submit(facilityId, later(0), 'third@example.com')).hasErrors).toBe(true)
-        expect((await submit(facilityId, later(0), 'fourth@example.com', {
-            practitionerId: '00000000-0000-4000-8000-000000000000'
+        expect((await submit(facilityId, later(0), otherEmail())).hasErrors).toBe(true)
+        expect((await submit(facilityId, later(0), otherEmail(), {
+            practitionerId: faker.string.uuid()
         })).errors?.[0]?.field).toBe('practitionerId')
 
         // A clinic-wide closure closes every doctor.
@@ -647,7 +653,7 @@ describe('booking flow', () => {
             expect(await startsFor([Locale.NeNp])).toEqual([later(0)])
             expect(await startsFor([Locale.NeNp], 60, 120)).toEqual([])
 
-            const booked = await submit(facilityId, later(0), 'nepali-1@example.com', { spokenLanguages: [Locale.NeNp] })
+            const booked = await submit(facilityId, later(0), otherEmail(), { spokenLanguages: [Locale.NeNp] })
             expect(booked.hasErrors).toBe(false)
             createdSubmissionIds.push(booked.data.id)
             const detail = await staffBookingService.getBookingSubmissionDetail(booked.data.id, adminOwner)
@@ -657,10 +663,10 @@ describe('booking flow', () => {
 
             // The other doctor is free, but the interpreter is not.
             expect(await startsFor([Locale.NeNp])).toEqual([])
-            expect((await submit(facilityId, later(0), 'nepali-2@example.com', {
+            expect((await submit(facilityId, later(0), otherEmail(), {
                 spokenLanguages: [Locale.NeNp]
             })).hasErrors).toBe(true)
-            const japanese = await submit(facilityId, later(0), 'japanese@example.com', {
+            const japanese = await submit(facilityId, later(0), otherEmail(), {
                 spokenLanguages: [Locale.JaJp]
             })
             expect(japanese.hasErrors).toBe(false)
@@ -727,11 +733,11 @@ describe('booking flow', () => {
         expect((await interpreterService.listClinicInterpreters(facilityId, staff)).map(item => item.label))
             .toContain('Phone service')
         expect((await interpreterService.saveClinicInterpreter(
-            { facilityId, label: 'Staff try', languages: null, capacity: null, hours: [] },
+            { facilityId, label: faker.lorem.words(2), languages: null, capacity: null, hours: [] },
             staff
         )).errors?.[0]?.errorCode).toBe(ErrorCode.FORBIDDEN)
         expect((await interpreterService.saveClinicInterpreter(
-            { facilityId, label: 'Outsider', languages: null, capacity: null, hours: [] },
+            { facilityId, label: faker.lorem.words(2), languages: null, capacity: null, hours: [] },
             outsider
         )).errors?.[0]?.errorCode).toBe(ErrorCode.FORBIDDEN)
         expect(await interpreterService.listClinicInterpreters(facilityId, outsider)).toEqual([])
@@ -808,7 +814,7 @@ describe('booking flow', () => {
                 expect((await clinicAccessService.getBookingSettings(facilityId, owner))?.offersSms).toBe(true)
 
                 expect((await clinicAccessService.setBookingSms(
-                    { facilityId: '00000000-0000-4000-8000-000000000000', offersSms: true },
+                    { facilityId: faker.string.uuid(), offersSms: true },
                     adminWithNoClinic
                 )).errors?.[0]?.field).toBe('facilityId')
                 expect((await clinicAccessService.setBookingSms(
@@ -856,17 +862,18 @@ describe('booking flow', () => {
                 const smsOnlyRow = await storedRequest(smsOnly.data.id)
                 expect(smsOnlyRow.sms_opt_in).toBe(true)
                 expect(answersOf(smsOnlyRow).email).toBeUndefined()
-                expect(answersOf(smsOnlyRow).phone).toBe('090-1234-5678')
+                expect(answersOf(smsOnlyRow).phone).toBe(patient.phone)
                 const detail = await staffBookingService.getBookingSubmissionDetail(smsOnly.data.id, adminOwner)
                 expect(detail?.smsOptIn).toBe(true)
 
                 // SMS and email: the email is kept, so messages can go to both.
-                const both = await submit(facilityId, at(60), 'both@example.com', { smsOptIn: true })
+                const bothEmail = otherEmail()
+                const both = await submit(facilityId, at(60), bothEmail, { smsOptIn: true })
                 expect(both.hasErrors).toBe(false)
                 createdSubmissionIds.push(both.data.id)
                 const bothRow = await storedRequest(both.data.id)
                 expect(bothRow.sms_opt_in).toBe(true)
-                expect(answersOf(bothRow).email).toBe('both@example.com')
+                expect(answersOf(bothRow).email).toBe(bothEmail)
             } finally {
                 await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
             }
@@ -880,23 +887,24 @@ describe('booking flow', () => {
             memberships: new Map([[facilityId, MEMBERSHIP_ROLE.OWNER]])
         }
 
+        const staffEmail = faker.internet.exampleEmail().toLowerCase()
         const staff = await clinicAccessService.inviteClinicMember(
-            { facilityId, email: 'Staff@Example.com', role: ClinicMemberRole.Staff },
+            { facilityId, email: staffEmail.toUpperCase(), role: ClinicMemberRole.Staff },
             owner,
             'test|owner'
         )
-        expect(staff.data.email).toBe('staff@example.com')
+        expect(staff.data.email).toBe(staffEmail)
         expect(staff.data.claimed).toBe(false)
 
         const promoted = await clinicAccessService.inviteClinicMember(
-            { facilityId, email: 'other@example.com', role: ClinicMemberRole.Owner },
+            { facilityId, email: faker.internet.exampleEmail(), role: ClinicMemberRole.Owner },
             owner,
             'test|owner'
         )
         expect(promoted.hasErrors).toBe(true)
 
         const members = await clinicAccessService.listClinicMembers(facilityId, owner)
-        expect(members.map(member => member.email)).toEqual(['staff@example.com'])
+        expect(members.map(member => member.email)).toEqual([staffEmail])
         expect(await clinicAccessService.listClinicMembers(facilityId, outsider)).toEqual([])
     })
 

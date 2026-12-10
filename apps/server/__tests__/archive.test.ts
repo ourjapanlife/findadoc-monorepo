@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest'
+import { faker, fakerJA } from '@faker-js/faker'
 import { ArchiveFilter, Specialty } from '@findadoc/graphql'
 import { sql } from 'kysely'
 import { db } from '../src/kyselyClient.js'
@@ -17,6 +18,8 @@ import * as clinicAccessService from '../src/services/clinicAccessService.js'
 import * as facilityService from '../src/services/facilityService.js'
 import * as healthcareProfessionalService from '../src/services/healthcareProfessionalService.js'
 import { ARCHIVE_REASON_MAX, validateArchiveInput } from '../src/validation/validateArchive.js'
+import { fakeMapsFeatureId, mapsPlaceUrl, uniqueClinicName } from './fixtures/fakeMaps.js'
+import { fakePatient, patientAnswers } from './fixtures/fakePatient.js'
 import { removeTestFacility } from './fixtures/removeTestFacility.js'
 
 const MODERATOR = 'test|moderator'
@@ -32,6 +35,9 @@ async function createFacility(): Promise<string> {
     facilityIds.push(created.data.id)
     return created.data.id
 }
+
+/** A reason the test does not check. */
+const reason = () => faker.lorem.sentence()
 
 async function createProfessional(facilityId: string, specialties?: Specialty[]): Promise<string> {
     const input = generateRandomCreateHealthcareProfessionalInput({ facilityIds: [facilityId] })
@@ -60,13 +66,13 @@ afterAll(async () => {
 })
 
 describe('validateArchiveInput', () => {
-    const id = '00000000-0000-4000-8000-000000000000'
+    const id = faker.string.uuid()
 
     it('requires a uuid and a reason that is not blank', () => {
-        expect(validateArchiveInput('not-a-uuid', 'Closed').errors?.[0]?.errorCode).toBe(ErrorCode.INVALID_ID)
+        expect(validateArchiveInput('not-a-uuid', reason()).errors?.[0]?.errorCode).toBe(ErrorCode.INVALID_ID)
         expect(validateArchiveInput(id, '').errors?.[0]).toMatchObject({ field: 'reason', errorCode: ErrorCode.REQUIRED })
         expect(validateArchiveInput(id, '  \n ').errors?.[0]?.errorCode).toBe(ErrorCode.REQUIRED)
-        expect(validateArchiveInput(id, 'Closed').hasErrors).toBe(false)
+        expect(validateArchiveInput(id, reason()).hasErrors).toBe(false)
     })
 
     it('limits the reason to the database limit', () => {
@@ -85,16 +91,18 @@ describe('archiveFacility', () => {
             sheet_name: 'Sheet1',
             row_number: 2,
             colour: 'none',
-            raw: JSON.stringify({ name: 'Fake Imported Clinic' }),
+            raw: JSON.stringify({ name: faker.company.name() }),
             outcome: 'created',
             facility_id: facilityId
         }).execute()
 
-        const archived = await archiveService.archiveFacility(facilityId, '  Closed (ministry list)  ', MODERATOR)
+        const archiveReason = reason()
+
+        const archived = await archiveService.archiveFacility(facilityId, `  ${archiveReason}  `, MODERATOR)
 
         expect(archived.hasErrors).toBe(false)
         expect(archived.data.archivedAt).toBeTruthy()
-        expect(archived.data.archivedReason).toBe('Closed (ministry list)')
+        expect(archived.data.archivedReason).toBe(archiveReason)
         const importRow = await db.selectFrom('institution_import_rows')
             .select(['facility_id', 'outcome'])
             .where('source_file', '=', IMPORT_SOURCE)
@@ -104,14 +112,16 @@ describe('archiveFacility', () => {
             .select(['archived_reason', 'archived_by'])
             .where('id', '=', facilityId)
             .executeTakeFirst()
-        expect(stored).toEqual({ archived_reason: 'Closed (ministry list)', archived_by: MODERATOR })
+        expect(stored).toEqual({ archived_reason: archiveReason, archived_by: MODERATOR })
     })
 
     it('keeps the professional links and writes an audit log', async () => {
         const facilityId = await createFacility()
         const professionalId = await createProfessional(facilityId)
 
-        const archived = await archiveService.archiveFacility(facilityId, 'Duplicate listing', MODERATOR)
+        const archiveReason = reason()
+
+        const archived = await archiveService.archiveFacility(facilityId, archiveReason, MODERATOR)
 
         expect(archived.hasErrors).toBe(false)
         expect(archived.data.healthcareProfessionalIds).toEqual([professionalId])
@@ -123,7 +133,7 @@ describe('archiveFacility', () => {
             .where(sql<string>`new_value->>'id'`, '=', facilityId)
             .orderBy('updated_date', 'desc')
             .executeTakeFirst()
-        expect(JSON.stringify(audit?.new_value)).toContain('Duplicate listing')
+        expect(JSON.stringify(audit?.new_value)).toContain(archiveReason)
     })
 
     it('refuses a blank reason, a second archive, and an unarchive of an active facility', async () => {
@@ -135,17 +145,17 @@ describe('archiveFacility', () => {
         const notArchived = await archiveService.unarchiveFacility(facilityId, MODERATOR)
         expect(notArchived.errors?.[0]?.errorCode).toBe(ErrorCode.NOT_ARCHIVED)
 
-        expect((await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)).hasErrors).toBe(false)
-        const again = await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)
+        expect((await archiveService.archiveFacility(facilityId, reason(), MODERATOR)).hasErrors).toBe(false)
+        const again = await archiveService.archiveFacility(facilityId, reason(), MODERATOR)
         expect(again.errors?.[0]).toMatchObject({ field: 'archiveFacility', errorCode: ErrorCode.ALREADY_ARCHIVED })
 
-        const missing = await archiveService.archiveFacility('00000000-0000-4000-8000-000000000000', 'Closed', MODERATOR)
+        const missing = await archiveService.archiveFacility(faker.string.uuid(), reason(), MODERATOR)
         expect(missing.errors?.[0]?.errorCode).toBe(ErrorCode.NOT_FOUND)
     })
 
     it('unarchives and clears the reason', async () => {
         const facilityId = await createFacility()
-        await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)
+        await archiveService.archiveFacility(facilityId, reason(), MODERATOR)
 
         const restored = await archiveService.unarchiveFacility(facilityId, MODERATOR)
 
@@ -163,7 +173,7 @@ describe('archiveFacility', () => {
             .where('id', '=', facilityId)
             .execute()).rejects.toThrow(/facilities_archive_reason/)
         await expect(db.updateTable('facilities')
-            .set({ archived_reason: 'Closed' })
+            .set({ archived_reason: reason() })
             .where('id', '=', facilityId)
             .execute()).rejects.toThrow(/facilities_archive_reason/)
     })
@@ -172,7 +182,7 @@ describe('archiveFacility', () => {
 describe('archived facilities in reads', () => {
     it('are left out of public reads and shown to moderators who ask', async () => {
         const facilityId = await createFacility()
-        await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)
+        await archiveService.archiveFacility(facilityId, reason(), MODERATOR)
 
         const byId = await facilityService.getFacilityById(facilityId)
         expect(byId.errors?.[0]?.errorCode).toBe(ErrorCode.NOT_FOUND)
@@ -196,7 +206,7 @@ describe('archived facilities in reads', () => {
     it('leave a doctor page without a link to the archived clinic', async () => {
         const facilityId = await createFacility()
         const professionalId = await createProfessional(facilityId)
-        await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)
+        await archiveService.archiveFacility(facilityId, reason(), MODERATOR)
 
         expect((await healthcareProfessionalService.facilityIdsByHpIds([professionalId])).get(professionalId))
             .toBeUndefined()
@@ -215,7 +225,7 @@ describe('archived facilities in reads', () => {
         expect(settings.hasErrors).toBe(false)
         expect(await resolvePublicBookingTarget(facilityId)).toBeDefined()
 
-        await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)
+        await archiveService.archiveFacility(facilityId, reason(), MODERATOR)
 
         expect(await resolvePublicBookingTarget(facilityId)).toBeUndefined()
     })
@@ -246,12 +256,7 @@ describe('archiveFacility with bookings', () => {
             formDefinitionId: DEFAULT_BOOKING_FORM_ID,
             formVersion: 1,
             locale: 'en-US',
-            answers: [
-                { fieldId: 'email', value: 'patient@example.com' },
-                { fieldId: 'phone', value: '090-1234-5678' },
-                { fieldId: 'fullName', value: 'Test Patient' },
-                { fieldId: 'reason', value: 'Checkup' }
-            ],
+            answers: patientAnswers(fakePatient()),
             startsAt: iso(0),
             durationMinutes: 30,
             confirmedInJapan: true,
@@ -259,7 +264,7 @@ describe('archiveFacility with bookings', () => {
         })
         expect(booked.hasErrors).toBe(false)
 
-        const refused = await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)
+        const refused = await archiveService.archiveFacility(facilityId, reason(), MODERATOR)
 
         expect(refused.errors).toEqual([{
             field: 'archiveFacility',
@@ -274,13 +279,13 @@ describe('archiveFacility with bookings', () => {
         // A visit waiting on payment still holds its slot, so it blocks too.
         await db.updateTable('booking_appointments').set({ status: 'pending_payment' })
             .where('facility_id', '=', facilityId).execute()
-        const refusedPending = await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)
+        const refusedPending = await archiveService.archiveFacility(facilityId, reason(), MODERATOR)
         expect(refusedPending.errors?.[0]?.errorCode).toBe(ErrorCode.FACILITY_HAS_UPCOMING_BOOKINGS)
 
         // Once the clinic declines it, nothing holds the clinic open, and the booking is kept.
         await db.updateTable('booking_appointments').set({ status: 'declined' }).where('facility_id', '=', facilityId)
             .execute()
-        const archived = await archiveService.archiveFacility(facilityId, 'Closed', MODERATOR)
+        const archived = await archiveService.archiveFacility(facilityId, reason(), MODERATOR)
         expect(archived.hasErrors).toBe(false)
         const bookings = await db.selectFrom('booking_submissions').select('id').where('facility_id', '=', facilityId)
             .execute()
@@ -293,11 +298,13 @@ describe('archiveHealthcareProfessional', () => {
         const facilityId = await createFacility()
         const professionalId = await createProfessional(facilityId)
 
-        const archived = await archiveService.archiveHealthcareProfessional(professionalId, 'Left the clinic', MODERATOR)
+        const archiveReason = reason()
+
+        const archived = await archiveService.archiveHealthcareProfessional(professionalId, archiveReason, MODERATOR)
 
         expect(archived.hasErrors).toBe(false)
         expect(archived.data.facilityIds).toEqual([facilityId])
-        expect(archived.data.archivedReason).toBe('Left the clinic')
+        expect(archived.data.archivedReason).toBe(archiveReason)
         const publicRead = await healthcareProfessionalService.getHealthcareProfessionalById(professionalId)
         expect(publicRead.errors?.[0]?.errorCode).toBe(ErrorCode.NOT_FOUND)
         expect((await healthcareProfessionalService.getHealthcareProfessionalById(professionalId, {
@@ -323,7 +330,7 @@ describe('archiveHealthcareProfessional', () => {
         const before = await facilityService.searchFacilities(filters)
         expect(before.data.map(facility => facility.id)).toEqual([facilityId])
 
-        await archiveService.archiveHealthcareProfessional(professionalId, 'Left the clinic', MODERATOR)
+        await archiveService.archiveHealthcareProfessional(professionalId, reason(), MODERATOR)
 
         expect((await facilityService.searchFacilities(filters)).data).toEqual([])
     })
@@ -331,9 +338,9 @@ describe('archiveHealthcareProfessional', () => {
     it('unarchives, and refuses a second archive', async () => {
         const facilityId = await createFacility()
         const professionalId = await createProfessional(facilityId)
-        await archiveService.archiveHealthcareProfessional(professionalId, 'Left the clinic', MODERATOR)
+        await archiveService.archiveHealthcareProfessional(professionalId, reason(), MODERATOR)
 
-        const again = await archiveService.archiveHealthcareProfessional(professionalId, 'Again', MODERATOR)
+        const again = await archiveService.archiveHealthcareProfessional(professionalId, reason(), MODERATOR)
         expect(again.errors?.[0]?.errorCode).toBe(ErrorCode.ALREADY_ARCHIVED)
 
         const restored = await archiveService.unarchiveHealthcareProfessional(professionalId, MODERATOR)
@@ -345,10 +352,6 @@ describe('archiveHealthcareProfessional', () => {
 })
 
 describe('archived facilities and Maps links', () => {
-    const suffix = Date.now().toString(36)
-    const name = `Archive Maps Test Clinic ${suffix}`
-    const linkName = name.replaceAll(' ', '+')
-
     async function setMapsIdentity(id: string, values: {
         name: string
         placeId?: string
@@ -369,13 +372,15 @@ describe('archived facilities and Maps links', () => {
     it('does not fall back to a same-named clinic when the exact place id is archived', async () => {
         const archivedId = await createFacility()
         const otherId = await createFacility()
-        const featureId = `0x6018${suffix.padStart(10, '0').slice(-10)}:0x1`
+        const name = uniqueClinicName()
+        const featureId = fakeMapsFeatureId()
+        const pin = { latitude: 33.1, longitude: 131.1 }
         await setMapsIdentity(archivedId, {
-            name, placeId: featureIdToPlaceId(...featureId.split(':') as [string, string]), latitude: 33.1, longitude: 131.1
+            name, placeId: featureIdToPlaceId(...featureId.split(':') as [string, string]), ...pin
         })
         await setMapsIdentity(otherId, { name, latitude: 33.2, longitude: 131.2 })
-        await archiveService.archiveFacility(archivedId, 'Closed', MODERATOR)
-        const url = `https://www.google.com/maps/place/${linkName}/@33.1,131.1,17z/data=!3m1!4b1!4m6!3m5!1s${featureId}`
+        await archiveService.archiveFacility(archivedId, reason(), MODERATOR)
+        const url = mapsPlaceUrl(name, pin, featureId)
 
         expect((await facilityService.getFacilityMatchingMapsUrl(url)).data).toBeNull()
         expect((await facilityService.getFacilityMatchingMapsUrl(url, { includeArchived: true })).data?.id)
@@ -385,11 +390,12 @@ describe('archived facilities and Maps links', () => {
     it('keeps a name-and-pin conflict when the named clinic is archived', async () => {
         const namedId = await createFacility()
         const pinnedId = await createFacility()
-        const conflictName = `Conflict Named Clinic ${suffix}`
+        const conflictName = uniqueClinicName()
+        const pin = { latitude: 33.456789, longitude: 131.456789 }
         await setMapsIdentity(namedId, { name: conflictName, latitude: 33.3, longitude: 131.3 })
-        await setMapsIdentity(pinnedId, { name: `Other Pin Clinic ${suffix}`, latitude: 33.456789, longitude: 131.456789 })
-        await archiveService.archiveFacility(namedId, 'Closed', MODERATOR)
-        const url = `https://www.google.com/maps/place/${conflictName.replaceAll(' ', '+')}/@33.456789,131.456789,17z`
+        await setMapsIdentity(pinnedId, { name: uniqueClinicName(), ...pin })
+        await archiveService.archiveFacility(namedId, reason(), MODERATOR)
+        const url = mapsPlaceUrl(conflictName, pin)
 
         expect((await facilityService.getFacilityMatchingMapsUrl(url)).data).toBeNull()
     })
@@ -399,7 +405,7 @@ describe('archived professionals on clinic sites', () => {
     it('leave the public doctor list and keep the row', async () => {
         const facilityId = await createFacility()
         const professionalId = await createProfessional(facilityId)
-        const slug = `archive-doctor-${Date.now().toString(36)}`
+        const slug = `archive-doctor-${faker.string.alphanumeric({ length: 10, casing: 'lower' })}`
         const site = await db.insertInto('clinic_sites')
             .values({
                 facility_id: facilityId,
@@ -411,17 +417,24 @@ describe('archived professionals on clinic sites', () => {
             })
             .returning('id')
             .executeTakeFirstOrThrow()
-        const doctor = { clinic_site_id: site.id, image_path: '/d.jpg', object_position: 'center' }
+        const doctor = () => ({
+            clinic_site_id: site.id,
+            image_path: '/d.jpg',
+            object_position: 'center',
+            name_ja: fakerJA.person.fullName(),
+            name_en: faker.person.fullName()
+        })
+        const unlinked = doctor()
         await db.insertInto('clinic_site_doctors').values([
-            { ...doctor, sort_order: 0, name_ja: '例 太郎', name_en: 'Taro Example', hp_id: professionalId },
-            { ...doctor, sort_order: 1, name_ja: '例 花子', name_en: 'Hanako Example', hp_id: null }
+            { ...doctor(), sort_order: 0, hp_id: professionalId },
+            { ...unlinked, sort_order: 1, hp_id: null }
         ]).execute()
 
         try {
-            await archiveService.archiveHealthcareProfessional(professionalId, 'Left the clinic', MODERATOR)
+            await archiveService.archiveHealthcareProfessional(professionalId, reason(), MODERATOR)
 
             const page = await getClinicSiteBySlug(slug)
-            expect(page?.doctors.map(row => row.nameEn)).toEqual(['Hanako Example'])
+            expect(page?.doctors.map(row => row.nameEn)).toEqual([unlinked.name_en])
             const rows = await db.selectFrom('clinic_site_doctors').select('id').where('clinic_site_id', '=', site.id)
                 .execute()
             expect(rows).toHaveLength(2)

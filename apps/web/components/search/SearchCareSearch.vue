@@ -1,6 +1,6 @@
 <template>
     <!--
-        One box for a symptom, care, or a clinic name (#431, #432). The ARIA combobox pattern: focus stays in
+        One box for a symptom, care, or a clinic name. The ARIA combobox pattern: focus stays in
         the box, arrow keys move through the suggestions, Enter picks, and Escape closes the list before it
         closes the sheet. Matching waits for a pause in typing. What is typed stays on this page: no request,
         no URL, no analytics.

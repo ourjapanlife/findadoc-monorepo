@@ -1,6 +1,6 @@
 <template>
     <!--
-        Always sticky (#336). Every filter lives in one top sheet that opens under the bar and
+        Always sticky. Every filter lives in one top sheet that opens under the bar and
         over the results, scrolls inside the screen, and closes with the toggle, Show results,
         Escape, or a tap on the results. The blur sits on the inner bar, not here: a backdrop
         filter would make this the box the fixed scrim is placed in.
@@ -191,7 +191,7 @@
                     class="flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain p-4 landscape:px-6
                            landscape:py-5"
                 >
-                    <!-- Care by the two lists, or by typing (#431). Both set the same filter. -->
+                    <!-- Care by the two lists, or by typing. Both set the same filter. -->
                     <FilterSegments
                         v-model="careMode"
                         :legend="t('search.careSearchMode')"
@@ -519,7 +519,7 @@ const nearMe = useNearMeStore()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
 
-/** The filter sheet: every filter, closed on arrival on every screen (#336). */
+/** The filter sheet: every filter, closed on arrival on every screen. */
 const filtersOpen = ref(false)
 const barRoot = ref<HTMLElement | null>(null)
 const filtersToggle = ref<HTMLButtonElement | null>(null)
@@ -590,7 +590,7 @@ const specialty = computed(() => searchResultsStore.selectedSpecialties?.[0] ?? 
 const careService = computed(() => searchResultsStore.selectedCareServices?.[0])
 
 /*
- * The second step answers the care area with a specialty or a service (#430). They never collide as
+ * The second step answers the care area with a specialty or a service. They never collide as
  * codes, so one select holds both, and picking one clears the other.
  */
 const careDetail = computed({
@@ -602,7 +602,7 @@ const careDetail = computed({
 })
 
 /*
- * The group comes first, like a prefecture before a city (#277). A link with only `?specialty=`
+ * The group comes first, like a prefecture before a city. A link with only `?specialty=`
  * shows that specialty's group. Changing the group clears the specialty.
  */
 const specialtyGroup = computed({
@@ -704,7 +704,7 @@ const languageOptions = computed(() =>
 
 const hasFilters = computed(() => hasActiveFilters(searchResultsStore.filters))
 
-/** How the sheet asks for care: the two lists, or one box to type in (#431). Not kept in the URL. */
+/** How the sheet asks for care: the two lists, or one box to type in. Not kept in the URL. */
 const CARE_MODE = { BROWSE: 'browse', SEARCH: 'search' } as const
 const careMode = ref<string>(CARE_MODE.BROWSE)
 const careModeOptions = computed(() => [
@@ -865,7 +865,7 @@ function mainChips(): { key: string, label: string | undefined }[] {
     ]
 }
 
-/** One chip per filter in force: the main filters, then the more filters (#336). */
+/** One chip per filter in force: the main filters, then the more filters. */
 const activeChips = computed(() => {
     const store = searchResultsStore
     const chips = [

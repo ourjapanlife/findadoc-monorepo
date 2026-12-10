@@ -8,7 +8,7 @@ import {
 } from '../searchDirectorySnapshot'
 
 /**
- * Writes the /search snapshot into the publish dir at the end of `nuxi generate` (#242).
+ * Writes the /search snapshot into the publish dir at the end of `nuxi generate`.
  * Only a complete directory is written: a partial one would hide clinics until the API answers.
  * @returns Whether a file was written.
  */

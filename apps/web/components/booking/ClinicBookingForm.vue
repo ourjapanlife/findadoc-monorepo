@@ -424,7 +424,7 @@ const pendingFiles = reactive<Record<string, File | undefined>>({})
 const touched = reactive<Record<string, boolean>>({})
 const fieldErrors = reactive<Record<string, string>>({})
 const formError = ref('')
-// "I am currently in Japan" and the health-data consent. Submit stays disabled until both are ticked (#173).
+// "I am currently in Japan" and the health-data consent. Submit stays disabled until both are ticked.
 const confirmations = reactive<BookingConfirmations>({ confirmedInJapan: false, healthDataConsent: false })
 const confirmationsComplete = computed(() => bookingConfirmationsComplete(confirmations))
 const privacyPolicyPath = computed(() => localizedPath('/privacypolicy', String(locale.value)))
@@ -446,13 +446,13 @@ const practitionerId = ref<string | null>(props.form.practitioners.some(practiti
     ? props.query.practitioner ?? null
     : null)
 const spokenLanguages = ref<Locale[]>([])
-// SMS as well as email (#206). The box shows only when the clinic offers SMS, and starts unticked.
+// SMS as well as email. The box shows only when the clinic offers SMS, and starts unticked.
 const smsOptIn = ref(false)
 const bySms = computed(() => props.form.offersSms && smsOptIn.value)
 // Set at submit: SMS with no email, so the manage link arrives by SMS only.
 const smsOnly = ref(false)
 // The payment hint promises an email with the payment instructions. A patient who chose SMS and left
-// the email empty gets none, so the hint says the clinic will contact them instead (#206).
+// the email empty gets none, so the hint says the clinic will contact them instead.
 const PAYMENT_HINT_KEY = 'bookingPage.hints.paymentMethod'
 const PAYMENT_HINT_NO_EMAIL_KEY = 'bookingPage.hints.paymentMethodNoEmail'
 const noEmailBySms = computed(() => bySms.value && fieldText(values[EMAIL_FIELD_ID]) === '')
@@ -476,13 +476,13 @@ const currentStepKey = computed(() => formSteps.value[stepIndex.value]?.key ?? '
 const visibleFields = computed(() =>
     props.form.fields.filter(field => field.stepKey === currentStepKey.value && isShown(field)))
 
-/** Self-described gender appears only after "Other" (#202); the backup handle after any app. */
+/** Self-described gender appears only after "Other"; the backup handle after any app. */
 function isShown(field: BookingFormField): boolean {
     return fieldIsShown(field, fieldId => fieldText(values[fieldId]))
 }
 
 /**
- * With SMS (#206) the email is optional, for a patient who has none, and the phone is
+ * With SMS the email is optional, for a patient who has none, and the phone is
  * required because it is how the clinic reaches them. The API applies the same rule.
  */
 function isRequired(field: BookingFormField): boolean {

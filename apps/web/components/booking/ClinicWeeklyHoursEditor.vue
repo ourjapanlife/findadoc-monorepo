@@ -90,10 +90,10 @@ import {
 import { fetchClinicPractitioners, fetchClinicWeeklyHours, setClinicWeeklyHours } from '~/utils/booking/staffQuery'
 
 /**
- * The usual week in Japan time (#162), for the clinic or one doctor. Open starts
+ * The usual week in Japan time, for the clinic or one doctor. Open starts
  * are these hours plus painted windows on the calendar, minus closures and held
  * appointments. A doctor with a week of their own is booked separately. Each block
- * repeats every week, every N weeks, or on the nth weekday of the month (#203).
+ * repeats every week, every N weeks, or on the nth weekday of the month.
  */
 const props = defineProps<{
     facilityId: string

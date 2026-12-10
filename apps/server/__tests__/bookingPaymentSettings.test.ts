@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { faker, fakerJA } from '@faker-js/faker'
 import { SESv2Client } from '@aws-sdk/client-sesv2'
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -34,6 +35,7 @@ import {
 import { isSafeBookingObjectKey, isSafeLocalObjectKey, storeLocalBookingUpload } from '../src/storage/objectStorage.js'
 import { isHttpsUrl, validatePaymentSettings } from '../src/validation/validatePaymentSettings.js'
 import * as archiveService from '../src/services/archiveService.js'
+import { fakePatient } from './fixtures/fakePatient.js'
 import { removeTestFacility } from './fixtures/removeTestFacility.js'
 
 const API = 'http://127.0.0.1:4000'
@@ -49,6 +51,14 @@ const PNG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0
 const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0])
 const WEBP = Buffer.concat([Buffer.from('RIFF'), Buffer.from([0, 0, 0, 0]), Buffer.from('WEBPVP8 ')])
 
+// The clinic's bank account. The emails must show these values as saved.
+const BANK = {
+    name: `${fakerJA.location.city()}銀行`,
+    branch: `${fakerJA.location.city()}支店`,
+    accountNumber: faker.string.numeric(7),
+    holder: fakerJA.company.name()
+}
+
 function settingsInput(
     facilityId: string,
     overrides: Partial<UpdateBookingPaymentSettingsInput> = {}
@@ -57,11 +67,11 @@ function settingsInput(
         facilityId,
         cardMode: BookingCardPaymentMode.FixedLink,
         cardUrl: 'https://example.com/pay',
-        bankName: 'テスト銀行',
-        bankBranch: 'サンプル支店',
+        bankName: BANK.name,
+        bankBranch: BANK.branch,
         bankAccountType: BookingBankAccountType.Ordinary,
-        bankAccountNumber: '1234567',
-        bankAccountHolder: 'テスト クリニック',
+        bankAccountNumber: BANK.accountNumber,
+        bankAccountHolder: BANK.holder,
         feeJpy: 5000,
         ...overrides
     }
@@ -74,7 +84,7 @@ async function storedQr(facilityId: string, bytes: Buffer, type: 'image/png' | '
 }
 
 describe('payment settings validation', () => {
-    const facilityId = '00000000-0000-4000-8000-000000000000'
+    const facilityId = faker.string.uuid()
 
     it('accepts https only for the card link', () => {
         expect(isHttpsUrl('https://example.com/pay')).toBe(true)
@@ -138,20 +148,21 @@ describe('payment settings validation', () => {
 })
 
 describe('clinic asset keys', () => {
-    const facilityId = '00000000-0000-4000-8000-000000000000'
+    const facilityId = faker.string.uuid()
+    const assetId = faker.string.uuid()
 
     it('builds keys under uploads/clinic that only that facility may use', () => {
-        const key = paymentQrObjectKey(facilityId, '11111111-1111-4111-8111-111111111111', 'image/webp')
-        expect(key).toBe(`uploads/clinic/${facilityId}/paypay/11111111-1111-4111-8111-111111111111.webp`)
+        const key = paymentQrObjectKey(facilityId, assetId, 'image/webp')
+        expect(key).toBe(`uploads/clinic/${facilityId}/paypay/${assetId}.webp`)
         expect(isPaymentQrKeyFor(facilityId, key)).toBe(true)
-        expect(isPaymentQrKeyFor('00000000-0000-4000-8000-000000000001', key)).toBe(false)
+        expect(isPaymentQrKeyFor(faker.string.uuid(), key)).toBe(false)
         expect(isPaymentQrKeyFor(facilityId, `uploads/clinic/${facilityId}/paypay/../x.png`)).toBe(false)
-        expect(isPaymentQrKeyFor(facilityId, `uploads/clinic/${facilityId}/logo/11111111-1111-4111-8111-111111111111.png`))
+        expect(isPaymentQrKeyFor(facilityId, `uploads/clinic/${facilityId}/logo/${assetId}.png`))
             .toBe(false)
     })
 
     it('lets the local store take clinic keys, which stay outside the booking purge', () => {
-        const key = paymentQrObjectKey(facilityId, '11111111-1111-4111-8111-111111111111', 'image/png')
+        const key = paymentQrObjectKey(facilityId, assetId, 'image/png')
         expect(isSafeLocalObjectKey(key)).toBe(true)
         expect(isSafeBookingObjectKey(key)).toBe(false)
         expect(isSafeLocalObjectKey('uploads/other/x/y/z.png')).toBe(false)
@@ -208,7 +219,7 @@ describe('booking payment settings', () => {
         })
 
         const read = await paymentSettingsService.getBookingPaymentSettings(facilityId, memberOf(facilityId, 'staff'), API)
-        expect(read).toMatchObject({ bankName: 'テスト銀行', canManage: false })
+        expect(read).toMatchObject({ bankName: BANK.name, canManage: false })
     })
 
     it('refuses staff and the owner of another clinic, and hides the settings from other clinics', async () => {
@@ -338,8 +349,8 @@ describe('booking payment settings', () => {
     describe('the pending-payment email', () => {
         const base = {
             locale: 'en-US',
-            clinicName: 'Payment Clinic',
-            startsAt: new Date('2026-11-02T00:00:00.000Z'),
+            clinicName: faker.company.name(),
+            startsAt: faker.date.soon({ days: 30 }),
             durationMinutes: 30,
             reference: 'booking-1',
             manageUrl: 'https://www.findadoc.jp/book/manage#token'
@@ -365,7 +376,7 @@ describe('booking payment settings', () => {
 
             const bank = await pendingPaymentEmail({ ...base, facilityId, paymentAnswer: 'bankTransfer' })
             expect(bank.inlineAttachments).toBeUndefined()
-            expect(bank.textBody).toContain('口座番号: 1234567')
+            expect(bank.textBody).toContain(`口座番号: ${BANK.accountNumber}`)
         })
 
         it('falls back when the clinic saved no settings, or the answer is not a method', async () => {
@@ -397,7 +408,7 @@ describe('booking payment settings', () => {
         adminOwner.memberships.set(id, 'owner')
         await paymentSettingsService.updateBookingPaymentSettings(settingsInput(id), adminOwner, API)
 
-        const archived = await archiveService.archiveFacility(id, 'Closed', 'test|moderator')
+        const archived = await archiveService.archiveFacility(id, faker.lorem.sentence(), 'test|moderator')
         expect(archived.hasErrors).toBe(false)
         const rows = await db.selectFrom('booking_payment_settings').select('facility_id')
             .where('facility_id', '=', id).execute()
@@ -412,9 +423,10 @@ describe('inline attachments when SES is not configured', () => {
     })
 
     it('logs how many attachments and their types, never a name or a key', async () => {
+        const to = faker.internet.exampleEmail()
         const info = vi.spyOn(logger, 'info').mockImplementation(() => logger)
         const result = await sendTransactionalEmail({
-            to: 'patient@example.com',
+            to,
             subject: 'Subject',
             textBody: 'Body',
             htmlBody: `<img src="cid:${PAYPAY_QR_CONTENT_ID}">`,
@@ -432,14 +444,15 @@ describe('inline attachments when SES is not configured', () => {
         expect(logged).toContain('image/png')
         expect(logged).not.toContain('paypay-qr.png')
         expect(logged).not.toContain('uploads/clinic')
-        expect(logged).not.toContain('patient@example.com')
+        expect(logged).not.toContain(to)
     })
 
     it('writes a browser preview with the cid image beside it', async () => {
         const root = await mkdtemp(join(tmpdir(), 'email-preview-'))
+        const to = faker.internet.exampleEmail()
         try {
             const indexPath = await writeEmailPreview({
-                to: 'patient@example.com',
+                to,
                 subject: 'Subject',
                 textBody: 'Body',
                 htmlBody: `<p><img src="cid:${PAYPAY_QR_CONTENT_ID}"></p>`,
@@ -455,7 +468,7 @@ describe('inline attachments when SES is not configured', () => {
             expect(html).toContain('<img src="0-paypay-qr.png">')
             const [folder] = await readdir(root)
             expect(folder).toContain('booking-1')
-            expect(folder).not.toContain('patient')
+            expect(folder).not.toContain(to.split('@')[0])
             expect(await readFile(join(root, folder ?? '', '0-paypay-qr.png'))).toEqual(PNG)
         } finally {
             await rm(root, { recursive: true, force: true })
@@ -509,7 +522,7 @@ describe('submitting an online consult request', () => {
             formDefinitionId: SHOWCASE_BOOKING_FORM_ID,
             fieldId,
             contentType: 'image/jpeg',
-            fileName: 'photo.jpg',
+            fileName: faker.system.commonFileName('jpg'),
             byteSize: JPEG.byteLength
         }, API)
         expect(signed.hasErrors).toBe(false)
@@ -524,6 +537,7 @@ describe('submitting an online consult request', () => {
             adminOwner
         )
         const notice = vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
+        const patient = fakePatient()
 
         const submitted = await bookingService.submitBooking({
             clinicSiteId: facilityId,
@@ -531,15 +545,15 @@ describe('submitting an online consult request', () => {
             formVersion: 4,
             locale: 'en-US',
             answers: [
-                { fieldId: 'email', value: 'consult-pay@example.com' },
-                { fieldId: 'phone', value: '090-1234-5678' },
-                { fieldId: 'fullName', value: 'Test Patient' },
-                { fieldId: 'dateOfBirth', value: '1990-04-15' },
+                { fieldId: 'email', value: patient.email },
+                { fieldId: 'phone', value: patient.phone },
+                { fieldId: 'fullName', value: patient.fullName },
+                { fieldId: 'dateOfBirth', value: faker.date.birthdate().toISOString().slice(0, 10) },
                 { fieldId: 'gender', value: 'female' },
-                { fieldId: 'addressInJapan', value: '1-1 Shiba, Minato-ku, Tokyo' },
+                { fieldId: 'addressInJapan', value: faker.location.streetAddress() },
                 { fieldId: 'japaneseLevel', value: 'little' },
                 { fieldId: 'consultationLanguage', value: 'ne' },
-                { fieldId: 'reason', value: 'Checkup' },
+                { fieldId: 'reason', value: patient.reason },
                 { fieldId: 'insuranceType', value: 'insuranceCard' },
                 { fieldId: 'insuranceDocument', uploadId: await uploaded('insuranceDocument') },
                 { fieldId: 'selfie', uploadId: await uploaded('selfie') },
@@ -553,13 +567,13 @@ describe('submitting an online consult request', () => {
         expect(submitted.errors).toBeUndefined()
         expect(submitted.data.appointmentStatus).toBe(BookingAppointmentStatus.PendingPayment)
 
-        const patient = notice.mock.calls.map(([call]) => call).find(call => call.to === 'consult-pay@example.com')
-        expect(patient?.email.subject).toMatch(/^Payment needed to confirm your appointment · /)
-        expect(patient?.email.textBody).toContain('Payment method: Bank transfer')
-        expect(patient?.email.textBody).toContain('Initial fee: ¥5,000')
-        expect(patient?.email.textBody).toContain('口座番号: 1234567')
-        expect(patient?.email.textBody).not.toContain('https://example.com/pay')
-        expect(patient?.email.textBody).toContain('/book/manage#')
+        const patientNotice = notice.mock.calls.map(([call]) => call).find(call => call.to === patient.email)
+        expect(patientNotice?.email.subject).toMatch(/^Payment needed to confirm your appointment · /)
+        expect(patientNotice?.email.textBody).toContain('Payment method: Bank transfer')
+        expect(patientNotice?.email.textBody).toContain('Initial fee: ¥5,000')
+        expect(patientNotice?.email.textBody).toContain(`口座番号: ${BANK.accountNumber}`)
+        expect(patientNotice?.email.textBody).not.toContain('https://example.com/pay')
+        expect(patientNotice?.email.textBody).toContain('/book/manage#')
     })
 })
 
@@ -576,10 +590,10 @@ describe('inline attachments through SES', () => {
     })
 
     it('sends the QR as an INLINE attachment with its content id', async () => {
-        process.env.SES_FROM_ADDRESS = 'bookings@example.com'
+        process.env.SES_FROM_ADDRESS = faker.internet.exampleEmail()
         const send = vi.spyOn(SESv2Client.prototype, 'send').mockImplementation(async () => ({}))
         const result = await sendTransactionalEmail({
-            to: 'patient@example.com',
+            to: faker.internet.exampleEmail(),
             subject: 'Subject',
             textBody: 'Body',
             htmlBody: `<img src="cid:${PAYPAY_QR_CONTENT_ID}">`,

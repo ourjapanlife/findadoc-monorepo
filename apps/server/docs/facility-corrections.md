@@ -89,7 +89,7 @@ Notes are free text and can hold personal data. A correction follows the same no
 every submission (`src/submissions/notesRetention.ts`).
 
 - Submitting sets `retain_until` to 365 days after the submit. Approving or declining moves it to
-  180 days after the decision. Reopening puts the 365-day submit cap back.
+  90 days after the decision. Reopening puts the 365-day submit cap back.
 - The daily `findadoc-booking-purge` Lambda clears `notes` past `retain_until`
   (`src/submissions/notesPurge.ts`). Reasons, changed fields, and status stay.
 - Audit log entries leave the notes out (`src/services/submissionAudit.ts`).

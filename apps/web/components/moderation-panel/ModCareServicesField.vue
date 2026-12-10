@@ -39,7 +39,7 @@ import { CARE_SERVICE_LABEL_KEYS, toggleCareService } from '~/utils/careServices
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 
 /**
- * Services the facility offers that are not departments (#430). Unchecked is unknown, not "does not
+ * Services the facility offers that are not departments. Unchecked is unknown, not "does not
  * offer". The hint tells the moderator to record a service only from the clinic's site or a call.
  */
 const { t } = useI18n()

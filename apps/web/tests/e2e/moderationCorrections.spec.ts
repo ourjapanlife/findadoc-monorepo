@@ -4,7 +4,7 @@ import { test } from './fixtures'
 import { showOnlySubmissionQueue } from './moderationFilters'
 
 /*
- * A moderator reviews visitor corrections from the User feedback queue (#22). The seed holds two
+ * A moderator reviews visitor corrections from the User feedback queue. The seed holds two
  * pending corrections on Minato clinics: Wrong languages, and Wrong phone or website with Other.
  * Chromium only: both tests decide a seeded correction, and the next browser would find it gone.
  */

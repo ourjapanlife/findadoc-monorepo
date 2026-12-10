@@ -13,7 +13,7 @@ import { FINDADOC_ENV } from './environment.js'
 
 export interface UploadsStackProps extends StackProps {
     apiFunction: Function
-    // findadoc-booking-purge, which deletes booking uploads past retain_until (#159).
+    // findadoc-booking-purge, which deletes booking uploads past retain_until.
     purgeFunction: Function
 }
 

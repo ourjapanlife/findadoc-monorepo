@@ -40,7 +40,7 @@ export function sitemapDirectoryPaths(xml: string): Set<string> {
 }
 
 /**
- * What the live site is missing compared with the API (#228). Any difference means the
+ * What the live site is missing compared with the API. Any difference means the
  * prerendered pages and sitemap are out of date and the site should be rebuilt.
  */
 export function directoryDrift(expected: ReadonlySet<string>, published: ReadonlySet<string>): DirectoryDrift {

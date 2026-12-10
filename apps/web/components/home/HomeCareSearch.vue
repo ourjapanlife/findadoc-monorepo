@@ -1,6 +1,6 @@
 <template>
     <!--
-        The homepage's typed search (#431). Its own chunk, loaded only once a visitor picks "Type what you
+        The homepage's typed search. Its own chunk, loaded only once a visitor picks "Type what you
         need", so the homepage does not ship the matcher and the symptom list to everyone.
     -->
     <div class="flex min-w-0 flex-col gap-2">

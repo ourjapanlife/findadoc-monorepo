@@ -15,7 +15,7 @@
         @submit.prevent="submitSearch"
     >
         <!--
-            Choose care from the list, or type a symptom, care, or clinic name (#431). The list works
+            Choose care from the list, or type a symptom, care, or clinic name. The list works
             before hydration; the box needs the script, and starts once it is chosen.
         -->
         <FilterSegments
@@ -48,7 +48,7 @@
                 <option value="">
                     {{ t('searchBar.allSpecialties') }}
                 </option>
-                <!-- Grouped like the search page's two-step picker (#277), with no script before hydration. -->
+                <!-- Grouped like the search page's two-step picker, with no script before hydration. -->
                 <optgroup
                     v-for="group in specialtyGroups"
                     :key="group.code"
@@ -131,7 +131,7 @@
         </div>
 
         <!--
-            One closed line, so the card stays short (#336). A native <details>, so it opens before
+            One closed line, so the card stays short. A native <details>, so it opens before
             hydration too. Payment stays on /search.
         -->
         <details

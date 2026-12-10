@@ -18,7 +18,7 @@ import { matchDirectoryFacilities } from '~/utils/directoryFacilityMatch'
 import { matchRank, prepareText, type PreparedText } from '~/utils/searchTextMatch'
 
 /**
- * The search box (#431, #432): one box that finds a symptom, a care area, a doctor specialty, a clinic
+ * The search box: one box that finds a symptom, a care area, a doctor specialty, a clinic
  * service, or a clinic by name. It runs on what the browser already holds, so typing sends no request,
  * and the text never leaves the page. A symptom suggests the departments that usually see it; picking
  * care sets the same filter as the lists.

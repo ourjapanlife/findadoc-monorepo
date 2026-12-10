@@ -2,7 +2,7 @@ import { GUIDES } from './guideContent'
 import { DEFAULT_LOCALE_CODE, HUB_PRERENDER_LOCALE_CODES, unlocalizedPath } from './localePath'
 
 /**
- * Guides (#373): general information pages built the way `/insurance` is, prerendered in the
+ * Guides: general information pages built the way `/insurance` is, prerendered in the
  * hub locales, each with a Markdown twin for agents. A guide is published only when a doctor
  * or pharmacist has reviewed it and every hub locale has its text, so a draft never ships.
  */
