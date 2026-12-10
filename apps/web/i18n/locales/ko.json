@@ -1274,8 +1274,6 @@
     "genderMale": "남성"
   },
   "insuranceNote": {
-    "accepted": "일본 공적 의료보험 적용",
-    "selfPay": "자비 진료: 일본 공적 의료보험 미적용",
     "guideLink": "일본에서 진료비를 내는 방법"
   },
   "hubPage": {
