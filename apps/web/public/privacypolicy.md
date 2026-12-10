@@ -1,6 +1,6 @@
 # Privacy policy
 
-This is a short guide for agents and readers. The policy people agree to is https://www.findadoc.jp/privacypolicy, and it wins where this summary is shorter. The Japanese version, https://www.findadoc.jp/ja-JP/privacypolicy, governs if any version differs. Effective date published there: December 6, 2026.
+This is a short guide for agents and readers. The policy people agree to is https://www.findadoc.jp/privacypolicy, and it wins where this summary is shorter. The Japanese version, https://www.findadoc.jp/ja-JP/privacypolicy, governs if any version differs. Effective date published there: December 10, 2026.
 
 ## Who we are
 
@@ -25,7 +25,7 @@ The booked clinic receives the request, answers and files. Service providers run
 
 - Insurance card and identity photos from a booking: deleted 30 days after upload. Other booking files: one year. Files from a booking that was never sent: 24 hours.
 - Booking answers: deleted 90 days after the appointment ends, at once if it is cancelled or declined, and 90 days after sending when there is no appointment time. The request is then kept without those answers.
-- Notes on a clinic or doctor suggestion: deleted 180 days after a moderator decides, or one year after sending if no decision is made.
+- Notes on a clinic or doctor suggestion: deleted 90 days after a moderator decides, or one year after sending if no decision is made.
 - Deletion runs once a day, so information can remain for up to one more day after its period ends.
 
 ## Cookies, security and rights

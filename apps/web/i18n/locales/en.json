@@ -231,7 +231,7 @@
   "privacyPage": {
     "heading": "Privacy Policy",
     "subheading": "What we collect, why we collect it, who we share it with, and how to reach us about your information.",
-    "date": "Effective date: December 6, 2026",
+    "date": "Effective date: December 10, 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Who we are",
@@ -261,7 +261,7 @@
         "heading": "5. How long we keep it",
         "p1": "Photos of insurance cards and other identity documents uploaded with a booking are deleted 30 days after upload. Other booking files are deleted after one year, and files from a booking that was never sent are deleted after 24 hours.",
         "p2": "Your booking answers, such as your name, contact details, date of birth, and the reason for your visit, are deleted 90 days after the appointment ends. If the appointment is cancelled or the clinic declines the request, they are deleted at once. Answers to a request with no appointment time are deleted 90 days after it was sent, and a note given with a cancellation or a decline is deleted 90 days after it was given, or 90 days after the appointment time if that is sooner. After that we keep the request without those answers: the clinic, the doctor and the service, the languages you asked for, the site language you used, the appointment time and status, and dates (such as when you gave consent). The clinic keeps its own medical records under its own legal duties. Account information is kept while the account is active. You can ask us to delete your information sooner (section 8).",
-        "p3": "Notes you add when you suggest a clinic or doctor are deleted 180 days after a moderator approves or declines the suggestion. If no decision is made, they are deleted one year after you send them. The rest of the suggestion, such as the clinic and doctor details, is kept.",
+        "p3": "Notes you add when you suggest a clinic or doctor are deleted 90 days after a moderator approves or declines the suggestion. If no decision is made, they are deleted one year after you send them. The rest of the suggestion, such as the clinic and doctor details, is kept.",
         "p4": "Deletion runs once a day, so information can remain for up to one more day after its period ends."
       },
       "cookies": {
@@ -718,7 +718,7 @@
     "noNotes": "No note.",
     "relationHeading": "How they know",
     "relationUnknown": "Not given",
-    "retentionNote": "The visitor's note is deleted 180 days after the correction is approved or declined.",
+    "retentionNote": "The visitor's note is deleted 90 days after the correction is approved or declined.",
     "approveConfirm": "Approve this correction? Only the fields shown here change on the clinic page.",
     "approveConfirmButton": "Yes, approve",
     "approved": "Correction approved. The change is saved to the clinic.",
