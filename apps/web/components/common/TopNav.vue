@@ -137,15 +137,6 @@
                             </button>
                         </div>
                     </div>
-
-                    <NuxtLink
-                        v-else-if="hasMounted && !authStore.isLoadingAuth"
-                        :to="loginRoute"
-                        data-testid="topnav-login"
-                        :class="navLinkClass('/login')"
-                    >
-                        {{ t('topNav.login') }}
-                    </NuxtLink>
                 </nav>
 
                 <div class="flex items-center gap-2">
@@ -161,7 +152,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import { useAppToast } from '~/composables/useAppToast'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { useHasMounted } from '~/composables/useHasMounted'
 import HamburgerMenu from './HamburgerMenu.vue'
 import ClinicRequestCountBadge from '~/components/booking/ClinicRequestCountBadge.vue'
@@ -175,8 +166,7 @@ import { useModalStore } from '~/stores/modalStore'
 import { useMyBookingClinicsStore } from '~/stores/myBookingClinicsStore'
 import { useModerationScreenStore } from '~/stores/moderationScreenStore'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
-import { vCloseOnOutsideClick } from '~/composables/closeOnOutsideClick'
-import { buildLoginRoute, resolveAuthReturnPath } from '~/utils/auth0Config'
+import { vCloseOnOutsideClick } from '@findadoc/web-base/composables/closeOnOutsideClick'
 import { INSURANCE_GUIDE_PATH } from '~/utils/japaneseInsurance'
 import { localeCodeFromPath, localizedPath, routeMatchesPath } from '~/utils/localePath'
 import { isMyPageFormRoute, leaveToAppHome } from '~/utils/moderationUtils'
@@ -188,7 +178,7 @@ const route = useRoute()
 const { linkTo } = useLocaleLink()
 
 const authStore = useAuthStore()
-// Auth state exists only in the browser; the prerendered HTML has neither the menu nor Login.
+// Auth state exists only in the browser; the prerendered HTML has no account menu.
 const hasMounted = useHasMounted()
 const moderationScreenStore = useModerationScreenStore()
 const moderationSubmissionUnsavedStore = useModerationSubmissionUnsavedStore()
@@ -197,10 +187,6 @@ const myBookingClinicsStore = useMyBookingClinicsStore()
 
 const profileMenuIsOpen = ref(false)
 const profileMenuLabel = computed(() => authStore.userId || t('topNav.myPage'))
-
-const loginRoute = computed(() => buildLoginRoute(
-    routeMatchesPath(route.path, '/login') ? resolveAuthReturnPath(route.fullPath) : route.fullPath
-))
 
 // No Home link: the logo is the home link, and the header row has no room to spare in
 // Portuguese or Russian. The hamburger keeps Home.

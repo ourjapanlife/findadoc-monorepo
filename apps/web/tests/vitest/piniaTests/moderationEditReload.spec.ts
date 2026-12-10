@@ -10,7 +10,7 @@ import {
 
 const graphQLClientRequestWithRetry = vi.fn()
 
-vi.mock('~/utils/graphql', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     gqlClient: { request: vi.fn() },
     graphQLClientRequestWithRetry: (...args: unknown[]) => graphQLClientRequestWithRetry(...args)
 }))
@@ -29,6 +29,7 @@ const FACILITY = {
     online: false,
     openingHours: [],
     supportedLanguages: [],
+    careServices: [],
     verificationStatus: FacilityVerificationStatus.Unverified,
     createdDate: '2026-11-01T00:00:00.000Z',
     updatedDate: '2026-11-01T00:00:00.000Z'

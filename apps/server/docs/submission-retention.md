@@ -16,7 +16,7 @@ kept apart: they go with the visitor's text.
 | When | `retain_until` |
 |---|---|
 | Submitted | 365 days after `created_date` |
-| Approved or declined | 180 days after the decision |
+| Approved or declined | 90 days after the decision |
 | Reopened (back to pending or under review) | 365 days after `created_date` again |
 
 A decision replaces the submit-time cap, so a submission nobody decides is
@@ -29,6 +29,39 @@ information, and the privacy policy (section 5) states the periods above.
 
 Approval never copies notes into the new professional's public
 `additionalInfoForPatients`. The moderator writes that text by hand.
+
+## Why these windows (APPI, #271)
+
+This is the team's reading of the law for this one column, not legal advice.
+
+- **No fixed period.** The APPI sets no retention period for a private business.
+  Art. 22 asks us to try to delete personal data without delay once we no longer
+  need it for the purpose we collected it for. So the window follows the purpose.
+- **The purpose ends at the decision.** Notes help a moderator decide on a
+  suggestion or a correction. After an approve or a decline they are only needed
+  for a short follow-up: a reopen, a question back to the visitor, or a mistake
+  found in the published listing. 90 days covers that, and it matches the cancel
+  and decline notes on bookings (`booking-retention.md`).
+- **Health details raise the cost of keeping them.** A note can hold health
+  details, which are special care-required personal information (要配慮個人情報,
+  Art. 2(3)). Acquiring that needs the person's consent (Art. 20(2)). A visitor who
+  writes about their own health has given it, but a note can also be about
+  someone else, who has not. A leak of special care-required data has to be
+  reported to the Personal Information Protection Commission and to the people
+  affected, however few they are (Art. 26 and the Enforcement Rules). Keeping
+  fewer notes for less time shrinks both risks. The form already asks visitors
+  to leave their own health out.
+- **Undecided stays at 365 days.** Until a moderator decides, the note is still
+  doing its job, and the queue has no deadline. The 365-day cap is only a
+  backstop for a submission nobody ever decides. Shorten it if the queue's
+  oldest pending submission is regularly much younger than that.
+- **When in doubt, purge sooner.** If the purpose of a note changes, for example
+  a moderator starts relying on old notes, change the window here, in
+  `notesRetention.ts`, and in the privacy policy (section 5) together.
+
+The window was 180 days after a decision until December 10, 2026.
+`20261210090000_shorten_decided_submission_notes.sql` moved every decided row
+from 180 to 90 days after its decision.
 
 ## Audit log
 

@@ -1,5 +1,5 @@
 <template>
-    <!-- Any number of answers (#336). None checked is "Any". Each chip is a native checkbox. -->
+    <!-- Any number of answers. None checked is "Any". Each chip is a native checkbox. -->
     <fieldset
         class="m-0 min-w-0 border-0 p-0"
         :data-testid="testId"

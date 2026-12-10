@@ -2,11 +2,11 @@ import { gql } from 'graphql-request'
 import { defineStore } from 'pinia'
 import { computed, ref, type Ref } from 'vue'
 import { fetchSubmissionsWithCount } from '../utils/graphqlHelpers'
-import { submissionSelection } from '../utils/graphqlSelection'
+import { submissionSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import { SubmissionQueue } from '@findadoc/graphql'
 import type { Submission, MutationUpdateSubmissionArgs, Mutation, SubmissionSearchFilters } from '@findadoc/graphql'
-import { gqlClient, graphQLClientRequestWithRetry } from '~/utils/graphql.js'
-import type { ServerResponse } from '~/typedefs/serverResponse'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
+import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
 import { useTranslation } from '~/composables/useTranslation'
 import { hasServerErrors } from '~/utils/moderationUtils'
@@ -20,7 +20,6 @@ import {
 import type { ModerationListState } from '~/utils/moderationListQuery'
 import {
     DEFAULT_MODERATION_PAGE_SIZE,
-    LIST_SEARCH_DEBOUNCE_MS,
     loadPageInRange,
     MODERATION_PAGE_SIZES,
     nextListOrder,
@@ -28,18 +27,19 @@ import {
     type BulkRowOutcome,
     type ListOrder
 } from '~/utils/moderationTable'
+import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
 
 export enum SelectedModerationListView {
     Facilities = 'FACILITIES',
     HealthcareProfessionals = 'HEALTHCARE_PROFESSIONALS',
     Submissions = 'SUBMISSIONS',
-    /** Admins: pick a clinic to set up its account (#192). */
+    /** Admins: pick a clinic to set up its account. */
     ClinicAccounts = 'CLINIC_ACCOUNTS'
 }
 
 /**
- * The moderation queues, in the order the status chip lists them (#313). The API decides what
- * each holds: New and For review are listings, User feedback is open corrections (#22), and
+ * The moderation queues, in the order the status chip lists them. The API decides what
+ * each holds: New and For review are listings, User feedback is open corrections, and
  * Approved and Declined hold both kinds.
  */
 export const SUBMISSION_QUEUES: readonly SubmissionQueue[] = [
@@ -71,7 +71,7 @@ export const useModerationSubmissionsStore = defineStore(
         const submissionSearchQuery: Ref<string> = ref('')
         const didMutationFail: Ref<boolean> = ref(false)
         // The status chip. Not kept between visits: a filter left on from an earlier visit looked
-        // like an empty queue (#313).
+        // like an empty queue.
         const selectedSubmissionQueues: Ref<SubmissionQueue[]> = ref([...DEFAULT_SUBMISSION_QUEUES])
         const statusTotalCounts: Ref<SubmissionQueueCounts> = ref(emptyQueueCounts())
         // A correction row stores only the facility id. The list shows the clinic's name.
@@ -95,6 +95,8 @@ export const useModerationSubmissionsStore = defineStore(
         let submissionSearchTimer: ReturnType<typeof setTimeout> | undefined
         /** True while the latest list request is in flight, so the table shows skeleton rows instead of "no results". */
         const isListLoading: Ref<boolean> = ref(false)
+        /** True from a search keystroke until its request starts. Until then the rows are for the old search. */
+        const isListSearchPending: Ref<boolean> = ref(false)
         /** True when the latest list request failed. The table shows an error with Retry. */
         const listError: Ref<boolean> = ref(false)
         // Counts loadSelectedSubmission calls, so a slow answer for an older id is dropped.
@@ -285,10 +287,12 @@ export const useModerationSubmissionsStore = defineStore(
             if (submissionSearchTimer !== undefined) {
                 clearTimeout(submissionSearchTimer)
             }
+            isListSearchPending.value = true
             submissionSearchTimer = setTimeout(() => {
                 submissionSearchTimer = undefined
+                isListSearchPending.value = false
                 getSubmissions()
-            }, LIST_SEARCH_DEBOUNCE_MS)
+            }, SEARCH_DEBOUNCE_MS)
         }
 
         function rememberDashboardListQuery(view: string, query: Record<string, string>) {
@@ -301,6 +305,7 @@ export const useModerationSubmissionsStore = defineStore(
                 clearTimeout(submissionSearchTimer)
                 submissionSearchTimer = undefined
             }
+            isListSearchPending.value = false
             itemsPerPage.value = state.pageSize
             currentOffset.value = state.offset
             submissionSearchQuery.value = state.search
@@ -407,6 +412,7 @@ export const useModerationSubmissionsStore = defineStore(
         return {
             getSubmissions,
             isListLoading,
+            isListSearchPending,
             listError,
             restoreListState,
             dashboardListQueries,

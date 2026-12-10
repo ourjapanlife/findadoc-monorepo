@@ -94,7 +94,7 @@
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
 import { isCorrection } from '~/utils/moderationSubmissionStatus'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
@@ -110,7 +110,7 @@ const actionPending = computed(() => moderationSubmissionPendingAction.value !==
 const isActionPending = (type: ModerationSubmissionActionType) => moderationSubmissionPendingAction.value === type
 const moderationSubmissionsStore = useModerationSubmissionsStore()
 
-// A correction has nothing to save: the moderator approves or declines what the visitor sent (#22).
+// A correction has nothing to save: the moderator approves or declines what the visitor sent.
 const isCorrectionSelected = computed(() => {
     const selected = moderationSubmissionsStore.selectedSubmissionData
     return selected !== undefined && selected.id === moderationSubmissionsStore.selectedSubmissionId && isCorrection(selected)

@@ -8,7 +8,7 @@ import { isJapaneseLocale } from '~/utils/activeLocale'
 import { addDaysToKey, jstDateKey } from '~/utils/booking/japanTime'
 
 /**
- * The Export tab (#207). The API builds the file; the site names the columns and sends the
+ * The Export tab. The API builds the file; the site names the columns and sends the
  * heading and value text in the reader's language, because the translations live here.
  */
 

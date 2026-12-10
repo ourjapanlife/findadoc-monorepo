@@ -24,7 +24,7 @@ import {
     type CorrectionBaseline
 } from '@/utils/facilityCorrection'
 import { correctionSubmittedProps } from '@/utils/analyticsEvents'
-import { ErrorCode } from '@/typedefs/serverResponse'
+import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 
 // Fake clinic only.
 const BASELINE: CorrectionBaseline = {

@@ -82,7 +82,7 @@
     "heroHeading": "Find a doctor who speaks your language",
     "heroImageAlt": "Four healthcare workers of different backgrounds standing together",
     "heroLead": "Search clinics and healthcare professionals across Japan, filtered by the languages their staff actually speak.",
-    "searchSpecialtyLabel": "What do you need?",
+    "searchSpecialtyLabel": "What care are you looking for?",
     "searchLanguageLabel": "In which language?",
     "searchAreaLabel": "Where?",
     "searchAnyArea": "Anywhere in Japan",
@@ -94,6 +94,7 @@
     "searchAnyCity": "Any city",
     "searchAnyLanguage": "Any language",
     "searchSubmit": "Search",
+    "searchNearMe": "Search near me",
     "browseNeedHeading": "Browse by need",
     "browseNeedLead": "Jump straight to a kind of care.",
     "browseAreaHeading": "Browse by area",
@@ -115,18 +116,9 @@
     "contributeHeading": "Know a clinic we are missing?",
     "contributeBody": "Anyone can suggest a clinic or a doctor. Our moderators check every submission before it goes live.",
     "contributeCta": "Add a doctor",
-    "searchSubspecialtyLabel": "Subspecialty",
+    "searchSubspecialtyLabel": "Specific care",
     "popularHeading": "Popular searches",
     "moreOptions": "More options"
-  },
-  "common": {
-    "loading": "Loading",
-    "menu": "Menu",
-    "siteName": "Find a Doc, Japan",
-    "skipToContent": "Skip to main content",
-    "close": "Close",
-    "cancel": "Cancel",
-    "opensInNewTab": "(opens in a new tab)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -236,16 +228,10 @@
     "login": "Login",
     "logoutToast": "Successfully logged out"
   },
-  "themeManager": {
-    "label": "Appearance",
-    "light": "Light",
-    "dark": "Dark",
-    "auto": "Auto"
-  },
   "privacyPage": {
     "heading": "Privacy Policy",
     "subheading": "What we collect, why we collect it, who we share it with, and how to reach us about your information.",
-    "date": "Effective date: December 6, 2026",
+    "date": "Effective date: December 10, 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Who we are",
@@ -275,7 +261,7 @@
         "heading": "5. How long we keep it",
         "p1": "Photos of insurance cards and other identity documents uploaded with a booking are deleted 30 days after upload. Other booking files are deleted after one year, and files from a booking that was never sent are deleted after 24 hours.",
         "p2": "Your booking answers, such as your name, contact details, date of birth, and the reason for your visit, are deleted 90 days after the appointment ends. If the appointment is cancelled or the clinic declines the request, they are deleted at once. Answers to a request with no appointment time are deleted 90 days after it was sent, and a note given with a cancellation or a decline is deleted 90 days after it was given, or 90 days after the appointment time if that is sooner. After that we keep the request without those answers: the clinic, the doctor and the service, the languages you asked for, the site language you used, the appointment time and status, and dates (such as when you gave consent). The clinic keeps its own medical records under its own legal duties. Account information is kept while the account is active. You can ask us to delete your information sooner (section 8).",
-        "p3": "Notes you add when you suggest a clinic or doctor are deleted 180 days after a moderator approves or declines the suggestion. If no decision is made, they are deleted one year after you send them. The rest of the suggestion, such as the clinic and doctor details, is kept.",
+        "p3": "Notes you add when you suggest a clinic or doctor are deleted 90 days after a moderator approves or declines the suggestion. If no decision is made, they are deleted one year after you send them. The rest of the suggestion, such as the clinic and doctor details, is kept.",
         "p4": "Deletion runs once a day, so information can remain for up to one more day after its period ends."
       },
       "cookies": {
@@ -437,9 +423,11 @@
     "facilityRetry": "Try again"
   },
   "searchBar": {
-    "allSpecialties": "All Specialties",
+    "allSpecialties": "Any care",
     "resultsFound": "No results | 1 result found | {n} results found",
-    "allSubspecialties": "All subspecialties"
+    "allSubspecialties": "Any care in this area",
+    "careServicesGroup": "Clinic services",
+    "specialtiesGroup": "Doctor specialties"
   },
   "searchResultsList": {
     "loadMore": "Load More",
@@ -562,7 +550,9 @@
     "heartAndCirculation": "Heart and Circulation",
     "lungsAndBreathing": "Lungs and Breathing",
     "pharmacyAndGenetics": "Pharmacy and Genetics",
-    "surgeryAndAnesthesia": "Surgery and Anesthesia"
+    "surgeryAndAnesthesia": "Surgery and Anesthesia",
+    "sexualAndReproductiveHealth": "Sexual and Reproductive Health",
+    "lgbtqCare": "LGBTQ+ Care"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -727,7 +717,7 @@
     "noNotes": "No note.",
     "relationHeading": "How they know",
     "relationUnknown": "Not given",
-    "retentionNote": "The visitor's note is deleted 180 days after the correction is approved or declined.",
+    "retentionNote": "The visitor's note is deleted 90 days after the correction is approved or declined.",
     "approveConfirm": "Approve this correction? Only the fields shown here change on the clinic page.",
     "approveConfirmButton": "Yes, approve",
     "approved": "Correction approved. The change is saved to the clinic.",
@@ -924,7 +914,9 @@
     "professionalRemoving": "Removed on Update",
     "professionalRemove": "Remove {name}",
     "professionalUndo": "Undo",
-    "professionalUndoLabel": "Keep {name}"
+    "professionalUndoLabel": "Keep {name}",
+    "careServicesLabel": "Services offered",
+    "careServicesHint": "Check only services the clinic's website or a call confirms. Unchecked means unknown. Check abortion only when the clinic names a doctor designated under the Maternal Health Act (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "Facility ID is required for updating the Facility",
@@ -1074,22 +1066,52 @@
     "updatedSuccessfully": "Profile updated successfully",
     "updateFailed": "Profile update failed"
   },
-  "unsavedChanges": {
-    "create": {
-      "title": "Leave without creating?",
-      "message": "This hasn't been created yet. If you leave now, all entered information will be lost.",
-      "cancel": "Stay",
-      "confirm": "Leave"
-    },
-    "update": {
-      "title": "Discard changes?",
-      "message": "Your changes haven't been saved. If you leave now, they will be lost.",
-      "cancel": "Continue editing",
-      "confirm": "Discard changes"
-    }
+  "symptoms": {
+    "chestPain": "Chest pain",
+    "troubleBreathing": "Trouble breathing",
+    "strokeSigns": "Signs of a stroke",
+    "fever": "Fever",
+    "coldOrFlu": "Cold or flu",
+    "cough": "Cough",
+    "soreThroat": "Sore throat",
+    "headache": "Headache",
+    "dizziness": "Dizziness",
+    "stomachPain": "Stomach pain",
+    "diarrheaOrVomiting": "Diarrhea or vomiting",
+    "skinRash": "Rash or itchy skin",
+    "toothache": "Toothache",
+    "earPain": "Ear pain",
+    "eyeProblem": "Eye problem",
+    "backOrJointPain": "Back or joint pain",
+    "allergy": "Allergy",
+    "urinaryPain": "Pain when urinating",
+    "periodProblem": "Period problems",
+    "pregnancy": "Pregnancy",
+    "unprotectedSex": "Unprotected sex",
+    "stiWorry": "Worried about an STI",
+    "emergencyContraceptionNeed": "Emergency contraception",
+    "lowMood": "Low mood, anxiety, or sleep problems"
   },
   "search": {
     "filters": "Filters",
+    "careSearchMode": "How do you want to search?",
+    "careSearchModeBrowse": "Choose from a list",
+    "careSearchModeSearch": "Type what you need",
+    "careSearchLabel": "What do you need?",
+    "careSearchPlaceholder": "A symptom, a kind of doctor, or a clinic name",
+    "careSearchHint": "For example: fever, dentist, PrEP. This helps you find a clinic; it is not medical advice. What you type stays on this device.",
+    "careSearchCareGroup": "Care",
+    "careSearchClinicsGroup": "Clinics",
+    "careSearchKindArea": "Care area",
+    "careSearchKindSpecialty": "Doctor specialty",
+    "careSearchKindService": "Clinic service",
+    "careSearchCount": "No suggestions | 1 suggestion | {n} suggestions",
+    "careSearchLoading": "Loading clinics…",
+    "careSearchNoMatch": "Nothing matches that. Try another word, or choose from a list.",
+    "careSearchForSymptom": "For {symptom}",
+    "careSearchEmergency": "If this is happening now, call 119 for an ambulance. Not sure it is an emergency? Call #7119 for advice where your area has it.",
+    "careSearchPicked": "Searching for: {care}",
+    "careSearchRemove": "Remove",
     "clearFilters": "Clear filters",
     "showMap": "Show map",
     "hideMap": "Hide map",
@@ -1154,7 +1176,21 @@
     "chipSelfPay": "Self-pay only",
     "doctorsMatch": "{n} of {total} doctors matches your filters | {n} of {total} doctors match your filters",
     "doctorsMatchShort": "{n} of {total} matches | {n} of {total} match",
-    "matchesTag": "Matches"
+    "matchesTag": "Matches",
+    "openTimeLabel": "Open",
+    "openNow": "Open now",
+    "openWeekends": "Weekends",
+    "openHolidays": "Public holidays",
+    "openAll": "All clinics",
+    "openTimeHint": "Open clinics come first, then clinics with no hours listed. Closed clinics stay at the end, marked as closed.",
+    "openWeekendsChip": "Open weekends",
+    "openHolidaysChip": "Open public holidays",
+    "cardOpenNow": "Open now",
+    "cardClosedNow": "Closed now",
+    "cardOpenWeekends": "Open on weekends",
+    "cardClosedWeekends": "Closed on weekends",
+    "cardOpenHolidays": "Open on public holidays",
+    "cardClosedHolidays": "Closed on public holidays"
   },
   "breadcrumbs": {
     "navLabel": "Breadcrumb",
@@ -1312,15 +1348,6 @@
     "faqCardAnswer": "Takes credit cards: {card}. Other payment on record, no credit card listed: {noCard}. Payment not known yet: {unknown}. Check with the clinic before you go.",
     "faqWeekendQuestion": "Are any of these clinics open on weekends?",
     "faqWeekendAnswer": "Open on Saturday or Sunday: {weekend}. No weekend hours listed: {weekday}. Hours not known yet: {unknown}."
-  },
-  "toast": {
-    "successTitle": "Done",
-    "warningTitle": "Check this",
-    "dangerTitle": "Something went wrong",
-    "infoTitle": "Note",
-    "dismiss": "Dismiss",
-    "announceLabel": "Notification",
-    "viewportLabel": "Notifications ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "Book · {clinic}",
@@ -1913,5 +1940,17 @@
     "PhD": "Doctor of Philosophy",
     "PharmD": "Doctor of Pharmacy",
     "PsyD": "Doctor of Psychology"
+  },
+  "careServices": {
+    "listLabel": "Services",
+    "stiTesting": "STI testing",
+    "hivCare": "HIV care",
+    "prep": "PrEP (HIV prevention)",
+    "pep": "PEP (after possible HIV exposure)",
+    "doxyPep": "Doxy-PEP (STI prevention)",
+    "contraception": "Contraception",
+    "emergencyContraception": "Emergency contraception",
+    "abortion": "Abortion",
+    "genderAffirmingCare": "Gender-affirming care"
   }
 }

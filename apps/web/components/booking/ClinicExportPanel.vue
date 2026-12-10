@@ -171,8 +171,8 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookingExportColumnGroup, BookingExportFormat, type BookingExportColumn } from '@findadoc/graphql'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
-import { ErrorCode } from '~/typedefs/serverResponse'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 import {
     EXPORT_COLUMN_GROUPS,
     defaultExportColumnIds,
@@ -186,7 +186,7 @@ import {
 import { fetchBookingExportColumns, fetchBookingExportFile } from '~/utils/booking/staffQuery'
 
 /**
- * The Export tab (#207): a clinic member downloads their clinic's booking requests as a CSV or
+ * The Export tab: a clinic member downloads their clinic's booking requests as a CSV or
  * Excel file. The API builds the file and logs who asked; the browser only saves it.
  */
 const props = defineProps<{

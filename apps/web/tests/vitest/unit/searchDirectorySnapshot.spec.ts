@@ -9,7 +9,7 @@ import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
 
 const graphQLClientRequestWithRetry = vi.fn()
 
-vi.mock('~/utils/graphql', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     gqlClient: { request: vi.fn() },
     publicReadRequest: () => vi.fn(),
     graphQLClientRequestWithRetry: (...args: unknown[]) => graphQLClientRequestWithRetry(...args)
@@ -24,7 +24,7 @@ const {
     seedSearchDirectoryFromSnapshot
 } = await import('~/utils/searchDirectorySnapshot')
 const { writeSearchDirectorySnapshot } = await import('~/utils/nuxt/searchDirectorySnapshot')
-const { createAppQueryClient } = await import('~/utils/queryClient')
+const { createAppQueryClient } = await import('@findadoc/web-base/utils/queryClient')
 const { queryKeys } = await import('~/utils/queryKeys')
 const { useSearchDirectory } = await import('~/composables/useSearchDirectory')
 

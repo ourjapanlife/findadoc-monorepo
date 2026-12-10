@@ -3,7 +3,7 @@ import { computed, ref, type Ref, reactive } from 'vue'
 import { gql } from 'graphql-request'
 import { fetchFacilitiesWithCount, fetchFacilityById } from '../utils/graphqlHelpers'
 import { DIRECTORY_PICKER_LIMIT } from '../utils/moderationSearchUtils'
-import { facilitySelection } from '../utils/graphqlSelection'
+import { facilitySelection } from '@findadoc/web-base/utils/graphqlSelection'
 import type {
     Facility,
     Mutation,
@@ -19,11 +19,12 @@ import type {
     CreateFacilityInput,
     OpeningHours,
     PaymentOption,
+    CareService,
     Locale
 } from '@findadoc/graphql'
 import { addedProfessionalIds } from '~/utils/facilityProfessionalLinks'
-import { gqlClient, graphQLClientRequestWithRetry } from '~/utils/graphql'
-import type { ServerResponse } from '~/typedefs/serverResponse'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
+import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 import { arraysAreEqual } from '~/utils/arrayUtils'
 import { FacilityFieldError, validateCreateFacility, validateUpdateFacility } from '~/utils/facilitiesUtils'
 import { hasServerErrors } from '~/utils/moderationUtils'
@@ -31,13 +32,13 @@ import { toastModerationLoadError } from '~/utils/moderationListToast'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
 import {
     DEFAULT_MODERATION_PAGE_SIZE,
-    LIST_SEARCH_DEBOUNCE_MS,
     loadPageInRange,
     MODERATION_PAGE_SIZES,
     nextListOrder,
     orderByInput,
     type ListOrder
 } from '~/utils/moderationTable'
+import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
 import type { ModerationListState } from '~/utils/moderationListQuery'
 import {
     japaneseInsuranceChoice,
@@ -45,6 +46,7 @@ import {
     type JapaneseInsuranceChoice
 } from '~/utils/japaneseInsurance'
 import { changedPaymentOptions, paymentOptionsInput } from '~/utils/paymentOptions'
+import { changedCareServices } from '~/utils/careServices'
 import { changedOpeningHours, openingHoursInput } from '~/utils/openingHours'
 import { changedSupportedLanguages } from '~/utils/facilityLanguages'
 import { ArchiveFilter, FacilityVerificationStatus } from '@findadoc/graphql'
@@ -84,15 +86,17 @@ export type FacilitySectionFields = {
     japaneseInsurance: JapaneseInsuranceChoice
     japaneseInsuranceSource: string
 
-    // Payment types and brands (#20). Empty is unknown.
+    // Payment types and brands. Empty is unknown.
     paymentOptions: PaymentOption[]
 
-    // Opening hours and the bilingual visitor note (#294). Empty is unknown.
+    // Opening hours and the bilingual visitor note. Empty is unknown.
     openingHours: OpeningHours[]
     additionalInfoEn: string
     additionalInfoJa: string
-    // Languages the facility supports with no named professional (#21). Empty is none listed.
+    // Languages the facility supports with no named professional. Empty is none listed.
     supportedLanguages: Locale[]
+    // Services such as STI testing or PrEP. Empty is unknown.
+    careServices: CareService[]
     // Unverified or confirmed. Confirmed needs a city; without one the API keeps UNVERIFIED_LOCATION.
     verificationStatus: FacilityVerificationChoice
 
@@ -160,6 +164,7 @@ export function emptyFacilitySectionFields(): FacilitySectionFields {
         additionalInfoEn: '',
         additionalInfoJa: '',
         supportedLanguages: [],
+        careServices: [],
         verificationStatus: FacilityVerificationStatus.Unverified,
         healthcareProfessionalIds: [],
         healthProfessionalsRelations: []
@@ -216,7 +221,8 @@ function createFacilityFacts(fields: FacilitySectionFields): Partial<CreateFacil
         ...(fields.openingHours.length ? { openingHours: openingHoursInput(fields.openingHours) } : {}),
         // Both notes or neither. The API names the missing one.
         ...(additionalInfoEn || additionalInfoJa ? { additionalInfoEn, additionalInfoJa } : {}),
-        ...(fields.supportedLanguages.length ? { supportedLanguages: [...fields.supportedLanguages] } : {})
+        ...(fields.supportedLanguages.length ? { supportedLanguages: [...fields.supportedLanguages] } : {}),
+        ...(fields.careServices.length ? { careServices: [...fields.careServices] } : {})
     }
 }
 
@@ -232,7 +238,7 @@ export function createFacilityInputFromFields(fields: FacilitySectionFields): Cr
     }
 }
 
-/** Changed opening hours and visitor note (#294). The API takes the two notes together, so a change to either sends both. */
+/** Changed opening hours and visitor note. The API takes the two notes together, so a change to either sends both. */
 function changedVisitorInfo(current: FacilitySectionFields, original: Facility): Partial<UpdateFacilityInput> {
     const changes: Partial<UpdateFacilityInput> = {}
     const nextHours = changedOpeningHours(current.openingHours, original.openingHours)
@@ -285,6 +291,11 @@ export function getChangedFacilityFieldsForUpdate(
     const nextLanguages = changedSupportedLanguages(current.supportedLanguages, original.supportedLanguages)
     if (nextLanguages) {
         updatedFields.supportedLanguages = nextLanguages
+    }
+
+    const nextServices = changedCareServices(current.careServices, original.careServices)
+    if (nextServices) {
+        updatedFields.careServices = nextServices
     }
 
     const nextVerification = changedVerificationStatus(current.verificationStatus, current.cityId, original)
@@ -402,12 +413,15 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     let facilityListRequest = 0
     /** True while the latest list request is in flight, so the table shows skeleton rows instead of "no results". */
     const isListLoading: Ref<boolean> = ref(false)
+    /** True from a search keystroke until its request starts. Until then the rows are for the old search. */
+    const isListSearchPending: Ref<boolean> = ref(false)
     /** True when the latest list request failed. The table shows an error with Retry. */
     const listError: Ref<boolean> = ref(false)
     const hasNextPage = computed(() => currentOffset.value + itemsPerPage.value < totalFacilitiesCount.value)
     const hasPrevPage = computed(() => currentOffset.value > 0)
     // This reactive object is used to share data changes of the updated facility or submission across the components
     const facilitySectionFields = ref<FacilitySectionFields>(emptyFacilitySectionFields())
+    const facilityUpdateInFlight = ref(false)
 
     // The create form holds the same fields as the edit form.
     const createFacilityFields = reactive<FacilitySectionFields>(emptyFacilitySectionFields())
@@ -495,6 +509,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         facilitySectionFields.value.additionalInfoEn = data.additionalInfoEn ?? ''
         facilitySectionFields.value.additionalInfoJa = data.additionalInfoJa ?? ''
         facilitySectionFields.value.supportedLanguages = [...(data.supportedLanguages ?? [])]
+        facilitySectionFields.value.careServices = [...(data.careServices ?? [])]
         facilitySectionFields.value.verificationStatus = facilityVerificationChoice(data.verificationStatus)
     }
 
@@ -633,6 +648,20 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
             input: updatedFields
         }
 
+        // Fields that read this stay locked until the refill from the response, so an edit made while
+        // the request is in flight is not overwritten by the older answer.
+        facilityUpdateInFlight.value = true
+        try {
+            return await sendFacilityUpdate(updateFacilityInput, sentRelations)
+        } finally {
+            facilityUpdateInFlight.value = false
+        }
+    }
+
+    async function sendFacilityUpdate(
+        updateFacilityInput: MutationUpdateFacilityArgs,
+        sentRelations: FacilitySectionFields['healthProfessionalsRelations']
+    ): Promise<ServerResponse<Facility>> {
         const serverResponse = await graphQLClientRequestWithRetry<Mutation>(
             gqlClient.request.bind(gqlClient),
             updateExistingFacilityGqlMutation,
@@ -746,10 +775,12 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         listSearchQuery.value = newQuery
         currentOffset.value = 0
         if (facilitySearchTimer) clearTimeout(facilitySearchTimer)
+        isListSearchPending.value = true
         facilitySearchTimer = setTimeout(() => {
             facilitySearchTimer = undefined
+            isListSearchPending.value = false
             loadFacilityList()
-        }, LIST_SEARCH_DEBOUNCE_MS)
+        }, SEARCH_DEBOUNCE_MS)
     }
 
     /** Takes the list state from the URL without loading. A pending search is dropped. */
@@ -758,6 +789,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
             clearTimeout(facilitySearchTimer)
             facilitySearchTimer = undefined
         }
+        isListSearchPending.value = false
         itemsPerPage.value = state.pageSize
         currentOffset.value = state.offset
         listSearchQuery.value = state.search
@@ -769,6 +801,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         searchFacilities,
         loadFacilityList,
         isListLoading,
+        isListSearchPending,
         listError,
         restoreListState,
         createFacility,
@@ -781,6 +814,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         setListSearchQuery,
         totalFacilitiesCount,
         updateFacility,
+        facilityUpdateInFlight,
         facilitySectionFields,
         unsavedChangesResetTick,
         markSectionFieldsSaved,

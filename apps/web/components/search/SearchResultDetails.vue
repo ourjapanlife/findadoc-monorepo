@@ -135,9 +135,10 @@
             </dl>
             <OpeningToday :hours="facility.openingHours" />
             <JapaneseInsuranceNote :value="facility.japaneseInsurance" />
+            <CareServicePills :services="facility.careServices" />
         </header>
 
-        <!-- Hours and the note show only when a moderator has filled them (#294). -->
+        <!-- Hours and the note show only when a moderator has filled them. -->
         <section
             v-if="hoursRows.length"
             class="flex flex-col gap-2"
@@ -218,7 +219,7 @@
                 {{ professionalsCountText }}
             </component>
             <!--
-                The clinic page narrows its own list by type and gender, even with no search (#336).
+                The clinic page narrows its own list by type and gender, even with no search.
                 Nobody is hidden: matches move up and the rest are dimmed.
             -->
             <div
@@ -248,7 +249,7 @@
                 :total="orderedProfessionals.length"
                 test-id="search-details-match-count"
             />
-            <!-- A clinic can be listed before anyone names a doctor there (#21). Say so rather than leave a bare heading. -->
+            <!-- A clinic can be listed before anyone names a doctor there. Say so rather than leave a bare heading. -->
             <div
                 v-if="listsNoDoctors"
                 data-testid="search-details-no-professionals"
@@ -480,7 +481,7 @@ const props = withDefaults(defineProps<{
     surface?: EventProps['Call clicked']['surface']
     /**
      * The search's filters, on /search. The panel lists every doctor here and puts the ones
-     * that match first (#336). Without it, the clinic page offers its own type and gender.
+     * that match first. Without it, the clinic page offers its own type and gender.
      */
     filters?: SearchFilters
 }>(), {
@@ -494,7 +495,7 @@ const sectionHeading = computed(() => (props.heading === 'h1' ? 'h2' : 'h3'))
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
 
-// The ministry pages the credit links to (#21).
+// The ministry pages the credit links to.
 const MHLW_INSTITUTION_LIST_URL = 'https://www.mhlw.go.jp/stf/newpage_05774.html'
 const MHLW_OPEN_DATA_URL = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/newpage_43373.html'
 const GSI_ADDRESS_SEARCH_URL = 'https://maps.gsi.go.jp/'
@@ -545,18 +546,18 @@ const websiteLabel = computed(() => facilityWebsiteLabel(props.facility))
 const phone = computed(() => facilityPhone(props.facility, isJapanese.value))
 const phoneHref = computed(() => facilityPhoneHref(props.facility))
 const email = computed(() => facilityEmail(props.facility))
-// Unknown payment is an empty list and shows nothing (#20).
+// Unknown payment is an empty list and shows nothing.
 const payment = computed(() => formatPaymentOptions(props.facility.paymentOptions, t))
 
-// Languages the clinic itself supports, with or without a named doctor (#19, #21). Empty shows nothing.
+// Languages the clinic itself supports, with or without a named doctor. Empty shows nothing.
 const facilityLanguages = computed(() => joinListForLocale(
     spokenLanguageNames(props.facility.supportedLanguages ?? [], locale.value),
     locale.value
 ))
 
-// Unknown hours are an empty list and show nothing. The note follows the reader's language (#294).
+// Unknown hours are an empty list and show nothing. The note follows the reader's language.
 const hoursRows = computed(() => openingHoursRows(props.facility.openingHours, t))
-// Today's row is marked in the browser only; the page is prerendered (#294).
+// Today's row is marked in the browser only; the page is prerendered.
 const japanToday = useJapanToday()
 const todayRow = computed(() => (japanToday.value ? openingDayOn(japanToday.value) : null))
 

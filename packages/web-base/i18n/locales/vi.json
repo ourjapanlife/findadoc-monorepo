@@ -1,0 +1,40 @@
+{
+  "common": {
+    "menu": "Menu",
+    "siteName": "Find a Doc, Japan",
+    "loading": "Đang tải",
+    "close": "Đóng",
+    "cancel": "Hủy",
+    "skipToContent": "Chuyển đến nội dung chính",
+    "opensInNewTab": "(mở trong thẻ mới)"
+  },
+  "themeManager": {
+    "label": "Giao diện",
+    "light": "Sáng",
+    "dark": "Tối",
+    "auto": "Tự động"
+  },
+  "unsavedChanges": {
+    "create": {
+      "title": "Rời đi mà không tạo?",
+      "message": "Chưa được tạo. Nếu bạn rời đi bây giờ, tất cả thông tin đã nhập sẽ bị mất.",
+      "cancel": "Ở lại",
+      "confirm": "Rời đi"
+    },
+    "update": {
+      "title": "Hủy các thay đổi?",
+      "message": "Các thay đổi của bạn chưa được lưu. Nếu bạn rời đi bây giờ, chúng sẽ bị mất.",
+      "cancel": "Tiếp tục chỉnh sửa",
+      "confirm": "Hủy thay đổi"
+    }
+  },
+  "toast": {
+    "successTitle": "Xong",
+    "warningTitle": "Hãy kiểm tra",
+    "dangerTitle": "Đã xảy ra lỗi",
+    "infoTitle": "Lưu ý",
+    "dismiss": "Đóng",
+    "announceLabel": "Thông báo",
+    "viewportLabel": "Thông báo ({hotkey})"
+  }
+}

@@ -1,7 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it } from 'vitest'
 import { defineComponent, effectScope, h, nextTick, ref } from 'vue'
-import { useFocusTrap } from '~/composables/useFocusTrap'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
 
 const open = ref(false)
 

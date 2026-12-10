@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { BookingAppointmentStatus, BookingPaymentMethod } from '@findadoc/graphql'
 import { db } from '../src/kyselyClient.js'
 import { MEMBERSHIP_ROLE, type BookingAccess } from '../src/booking/access.js'
@@ -15,8 +16,9 @@ import * as clinicAccessService from '../src/services/clinicAccessService.js'
 import * as facilityService from '../src/services/facilityService.js'
 import * as staffBookingService from '../src/services/staffBookingService.js'
 import { asJsonb } from '../utils/dbUtils.js'
+import { fakePatient, patientAnswers } from './fixtures/fakePatient.js'
 
-// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking (#192).
+// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking.
 const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
 const memberOf = (facilityId: string, role: 'owner' | 'staff'): BookingAccess => ({
     isAdmin: false,
@@ -68,12 +70,9 @@ describe('pending payment bookings', () => {
         target = facilityId
     ): Promise<{ submissionId: string, appointmentId: string }> {
         const answers = {
-            email: 'consult@example.com',
-            phone: '090-1234-5678',
-            fullName: 'Test Patient',
-            reason: 'Headache',
-            pastIllnesses: 'Asthma',
-            addressInJapan: '1-1 Shiba, Minato-ku, Tokyo',
+            ...fakePatient(),
+            pastIllnesses: faker.lorem.sentence(),
+            addressInJapan: faker.location.streetAddress(),
             consultationLanguage: 'ne',
             paymentMethod: 'bankTransfer',
             ...overrides
@@ -199,8 +198,9 @@ describe('pending payment bookings', () => {
     })
 
     it('counts pending payment toward the open-request limit for one email', async () => {
+        const email = faker.internet.exampleEmail().toLowerCase()
         for (const minutes of [360, 390, 420]) {
-            await storeConsult(minutes, APPOINTMENT_STATUS.PENDING_PAYMENT, { email: 'limit@example.com' })
+            await storeConsult(minutes, APPOINTMENT_STATUS.PENDING_PAYMENT, { email })
         }
         await availabilityService.createClinicAvailabilityWindow(
             { clinicSiteId: facilityId, startsAt: iso(480), endsAt: iso(510) },
@@ -212,12 +212,8 @@ describe('pending payment bookings', () => {
             formDefinitionId: DEFAULT_BOOKING_FORM_ID,
             formVersion: 1,
             locale: 'en-US',
-            answers: [
-                { fieldId: 'email', value: 'Limit@Example.com' },
-                { fieldId: 'phone', value: '090-1234-5678' },
-                { fieldId: 'fullName', value: 'Test Patient' },
-                { fieldId: 'reason', value: 'Checkup' }
-            ],
+            // The same email in another case is the same sender.
+            answers: patientAnswers({ ...fakePatient(), email: email.toUpperCase() }),
             startsAt: iso(480),
             durationMinutes: 30,
             confirmedInJapan: true,
@@ -232,12 +228,7 @@ describe('pending payment bookings', () => {
             formDefinitionId: DEFAULT_BOOKING_FORM_ID,
             formVersion: 1,
             locale: 'en-US',
-            answers: [
-                { fieldId: 'email', value: 'standard@example.com' },
-                { fieldId: 'phone', value: '090-1234-5678' },
-                { fieldId: 'fullName', value: 'Test Patient' },
-                { fieldId: 'reason', value: 'Checkup' }
-            ],
+            answers: patientAnswers(fakePatient()),
             startsAt: iso(480),
             durationMinutes: 30,
             confirmedInJapan: true,

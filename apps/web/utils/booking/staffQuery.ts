@@ -29,8 +29,8 @@ import type {
     SetClinicWeeklyHoursInput,
     UpdateBookingSettingsInput
 } from '@findadoc/graphql'
-import type { ErrorCode } from '~/typedefs/serverResponse'
-import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '~/utils/graphql'
+import type { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
+import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '@findadoc/web-base/utils/graphql'
 import { CLINIC_BRANDING_FIELDS } from '~/utils/booking/clinicBranding'
 
 /**
@@ -415,7 +415,7 @@ export async function fetchBookingSubmissions(filters: BookingSubmissionSearchFi
     }
 }
 
-/** The columns a clinic member may export (#207), or null when the clinic could not be read. */
+/** The columns a clinic member may export, or null when the clinic could not be read. */
 export async function fetchBookingExportColumns(facilityId: string): Promise<BookingExportColumn[] | null> {
     const data = await request<{ bookingExportColumns: BookingExportColumn[] }>(
         exportColumnsQuery,
@@ -425,7 +425,7 @@ export async function fetchBookingExportColumns(facilityId: string): Promise<Boo
     return data?.bookingExportColumns ?? null
 }
 
-/** One export file built by the API (#207), or the error code it refused with. */
+/** One export file built by the API, or the error code it refused with. */
 export async function fetchBookingExportFile(
     input: BookingExportInput
 ): Promise<{ file: BookingExportFile } | { errorCode: ErrorCode | null }> {
@@ -635,7 +635,7 @@ const setInterpretationMutation = gql`
   }
 `
 
-/** Admins only (#205). The API refuses a clinic member, owners included. */
+/** Admins only. The API refuses a clinic member, owners included. */
 export async function setBookingInterpretation(input: SetBookingInterpretationInput): Promise<BookingSettings | null> {
     const data = await request<{ setBookingInterpretation: BookingSettings }>(
         setInterpretationMutation,
@@ -653,7 +653,7 @@ const setSmsMutation = gql`
   }
 `
 
-/** Admins only (#206). The API refuses a clinic member, owners included. */
+/** Admins only. The API refuses a clinic member, owners included. */
 export async function setBookingSms(input: SetBookingSmsInput): Promise<BookingSettings | null> {
     const data = await request<{ setBookingSms: BookingSettings }>(setSmsMutation, { input }, WRITE)
     return data?.setBookingSms ?? null
@@ -692,7 +692,7 @@ const deleteInterpreterMutation = gql`
   }
 `
 
-/** A clinic's interpreters (#205). Null when the call fails. */
+/** A clinic's interpreters. Null when the call fails. */
 export async function fetchClinicInterpreters(facilityId: string): Promise<ClinicInterpreter[] | null> {
     const data = await request<{ clinicInterpreters: ClinicInterpreter[] }>(interpretersQuery, { facilityId }, READ)
     return data?.clinicInterpreters ?? null

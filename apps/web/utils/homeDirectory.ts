@@ -64,7 +64,7 @@ export const ALL_PREFECTURES: readonly PrefectureEntry[] = listPrefectureJapanEn
 }))
 
 /**
- * Fallback directory size, measured against production on 2026-11-22, after the #21 import.
+ * Fallback directory size, measured against production on 2026-11-22.
  * Framed in copy as approximate so it never reads as a live counter.
  */
 export const DIRECTORY_STATS = {
@@ -187,7 +187,7 @@ export function areaPrefectureLink(
 /**
  * Largest directory coverage. Homepage "Browse by need" chips prefer this
  * prefecture's specialty facet (`/tokyo/dentistry`) so crawlers and people land
- * on an indexable page instead of noindex `/search?specialty=…` (#1828).
+ * on an indexable page instead of noindex `/search?specialty=…`.
  */
 export const HOME_NEED_PREFECTURE_SLUG = 'tokyo'
 
@@ -266,13 +266,13 @@ export const BROWSE_CATEGORIES: readonly SpecialtyCategory[] = [
     SpecialtyCategory.Ent
 ] as const
 
-/** At most this many links in the homepage "Popular searches" row (#344). */
+/** At most this many links in the homepage "Popular searches" row. */
 export const HOME_POPULAR_LIMIT = 6
 
-/** English-speaking pages lead the row, but leave room for the gender pages (#368). */
+/** English-speaking pages lead the row, but leave room for the gender pages. */
 export const HOME_POPULAR_LANGUAGE_LIMIT = 3
 
-/** The language page the row leads with: the biggest search demand (#368). */
+/** The language page the row leads with: the biggest search demand. */
 export const HOME_POPULAR_LANGUAGE = Locale.EnUs
 
 export type HomePopularLink = { path: string, prefecture: PrefectureEntry }
@@ -294,8 +294,8 @@ function genderLinksFor(prefecture: PrefectureEntry): HomePopularLink[] {
 
 /**
  * The homepage "Popular searches" row: indexable facet pages this build generated, in the order
- * of the homepage area chips. English-speaking pages come first (#368), up to
- * `HOME_POPULAR_LANGUAGE_LIMIT`, then the gender pages, female first (#344). They are
+ * of the homepage area chips. English-speaking pages come first, up to
+ * `HOME_POPULAR_LANGUAGE_LIMIT`, then the gender pages, female first. They are
  * indexable pages, so the homepage links them instead of a noindex filtered search. Outside
  * generate (`nuxi dev`) the list is not known, so the row offers Tokyo's pages, as
  * "Browse by need" offers Tokyo's specialties.

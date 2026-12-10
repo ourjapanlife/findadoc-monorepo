@@ -67,13 +67,13 @@ async function runSeed() {
                     created_date, updated_date, firestore_id, payment_options,
                     city_id, google_place_id, source, verification_status,
                     supported_languages, opening_hours, additional_info_en, additional_info_ja,
-                    japanese_insurance
+                    japanese_insurance, care_services
                 ) VALUES (
                     $1, $2, $3, $4, $5::jsonb, $6, $7,
                     $8, $9, $10, $11::jsonb,
                     $12, $13, $14, $15,
                     $16::jsonb, $17::jsonb, $18, $19,
-                    $20
+                    $20, $21::jsonb
                 )`,
                 [
                     facility.id,
@@ -95,7 +95,8 @@ async function runSeed() {
                     JSON.stringify(facility.opening_hours),
                     facility.additional_info_en,
                     facility.additional_info_ja,
-                    facility.japanese_insurance
+                    facility.japanese_insurance,
+                    JSON.stringify(facility.care_services)
                 ]
             )
         }
@@ -309,7 +310,7 @@ async function runSeed() {
         )
         await writeShowcaseQr()
 
-        // The showcase clinic is the interpretation pilot (#205), as on production:
+        // The showcase clinic is the interpretation pilot, as on production:
         // one interpreter for every language at every open time.
         await client.query(
             `INSERT INTO booking_interpretation (facility_id, source) VALUES ($1, 'pilot')`,

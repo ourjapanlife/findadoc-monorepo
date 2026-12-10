@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { BookingFieldSensitivity, BookingFormFieldType, BookingPhoneRegion } from '@findadoc/graphql'
 import {
     BACKUP_CONTACT_CHANNELS,
@@ -17,6 +18,10 @@ import {
     staffAnswers
 } from '../src/booking/formDefinitions.js'
 import { collectAnswers } from '../src/services/bookingService.js'
+import { fakePatient } from './fixtures/fakePatient.js'
+
+// The answers these tests do not check. The phone cases below are hand-written: they are what is tested.
+const patient = fakePatient()
 
 describe('booking forms', () => {
     it('uses a Find a Doc intake without identity files by default', () => {
@@ -136,10 +141,10 @@ describe('booking forms', () => {
         // A patient can be anywhere, so their phone is not held to the Japan-only clinic rule.
         const fields = formSourceById(DEFAULT_BOOKING_FORM_ID)?.fields ?? []
         const submitWithPhone = (phone: string) => collectAnswers({ fields }, [
-            { fieldId: 'email', value: 'patient@example.com' },
+            { fieldId: 'email', value: patient.email },
             { fieldId: 'phone', value: phone },
-            { fieldId: 'fullName', value: 'Test Patient' },
-            { fieldId: 'reason', value: 'Checkup' }
+            { fieldId: 'fullName', value: patient.fullName },
+            { fieldId: 'reason', value: patient.reason }
         ])
 
         it('accepts a number from any country', () => {
@@ -158,9 +163,9 @@ describe('booking forms', () => {
     describe('SMS as well as email (#206)', () => {
         const fields = formSourceById(DEFAULT_BOOKING_FORM_ID)?.fields ?? []
         const withoutEmail = [
-            { fieldId: 'phone', value: '090-1234-5678' },
-            { fieldId: 'fullName', value: 'Test Patient' },
-            { fieldId: 'reason', value: 'Checkup' }
+            { fieldId: 'phone', value: patient.phone },
+            { fieldId: 'fullName', value: patient.fullName },
+            { fieldId: 'reason', value: patient.reason }
         ]
 
         it('requires an email without SMS', () => {
@@ -174,8 +179,8 @@ describe('booking forms', () => {
         })
 
         it('keeps and checks an email given with SMS', () => {
-            const kept = collectAnswers({ fields }, [{ fieldId: 'email', value: 'patient@example.com' }, ...withoutEmail], true)
-            expect(kept.data?.storedAnswers.email).toBe('patient@example.com')
+            const kept = collectAnswers({ fields }, [{ fieldId: 'email', value: patient.email }, ...withoutEmail], true)
+            expect(kept.data?.storedAnswers.email).toBe(patient.email)
             const invalid = collectAnswers({ fields }, [{ fieldId: 'email', value: 'not-an-email' }, ...withoutEmail], true)
             expect(invalid.errors?.[0]?.field).toBe('email')
         })
@@ -189,15 +194,16 @@ describe('booking forms', () => {
 
     describe('a submitted online consult form', () => {
         const fields = formSourceById(SHOWCASE_BOOKING_FORM_ID)?.fields ?? []
+        const dateOfBirth = faker.date.birthdate().toISOString().slice(0, 10)
         const base = [
-            { fieldId: 'email', value: 'patient@example.com' },
-            { fieldId: 'phone', value: '090-1234-5678' },
-            { fieldId: 'fullName', value: 'Test Patient' },
-            { fieldId: 'dateOfBirth', value: '1990-04-15' },
-            { fieldId: 'addressInJapan', value: '1-1 Shiba, Minato-ku, Tokyo' },
+            { fieldId: 'email', value: patient.email },
+            { fieldId: 'phone', value: patient.phone },
+            { fieldId: 'fullName', value: patient.fullName },
+            { fieldId: 'dateOfBirth', value: dateOfBirth },
+            { fieldId: 'addressInJapan', value: faker.location.streetAddress() },
             { fieldId: 'japaneseLevel', value: 'little' },
             { fieldId: 'consultationLanguage', value: 'ne' },
-            { fieldId: 'reason', value: 'Checkup' },
+            { fieldId: 'reason', value: patient.reason },
             { fieldId: 'insuranceType', value: 'insuranceCard' },
             { fieldId: 'insuranceDocument', uploadId: 'upload-card' },
             { fieldId: 'selfie', uploadId: 'upload-selfie' },
@@ -207,15 +213,16 @@ describe('booking forms', () => {
             collectAnswers({ fields }, [...base, ...extra])
 
         it('keeps a self-described gender', () => {
+            const described = faker.lorem.words(2)
             const result = collect([
                 { fieldId: 'gender', value: 'selfDescribe' },
-                { fieldId: 'genderSelfDescribed', value: 'Non-binary' }
+                { fieldId: 'genderSelfDescribed', value: described }
             ])
 
             expect(result.hasErrors).toBe(false)
             expect(result.data?.storedAnswers.gender).toBe('selfDescribe')
-            expect(result.data?.storedAnswers.genderSelfDescribed).toBe('Non-binary')
-            expect(result.data?.storedAnswers.dateOfBirth).toBe('1990-04-15')
+            expect(result.data?.storedAnswers.genderSelfDescribed).toBe(described)
+            expect(result.data?.storedAnswers.dateOfBirth).toBe(dateOfBirth)
         })
 
         it('requires the description only when self-describe is chosen', () => {
@@ -226,7 +233,7 @@ describe('booking forms', () => {
         it('drops a description sent with another choice', () => {
             const result = collect([
                 { fieldId: 'gender', value: 'female' },
-                { fieldId: 'genderSelfDescribed', value: 'left over from an earlier choice' }
+                { fieldId: 'genderSelfDescribed', value: faker.lorem.sentence() }
             ])
 
             expect(result.hasErrors).toBe(false)
@@ -366,9 +373,9 @@ describe('booking forms', () => {
     describe('staff answers', () => {
         it('carries the label the form used, and none for an answer the form no longer asks', () => {
             const answers = staffAnswers(SHOWCASE_BOOKING_FORM_ID, {
-                reason: 'Cough',
+                reason: patient.reason,
                 age: '35',
-                fullName: 'Test Patient',
+                fullName: patient.fullName,
                 paymentMethod: 'payPay'
             }, new Set())
             const labelOf = (fieldId: string) => answers.find(answer => answer.fieldId === fieldId)?.labelKey

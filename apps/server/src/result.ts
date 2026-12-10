@@ -34,11 +34,11 @@ export enum ErrorCode {
     CONTAINS_DUPLICATE_LOCAL = 'CONTAINS_DUPLICATE_LOCAL',
     CONTAINS_JAPANESE_CHARACTER = 'CONTAINS_JAPANESE_CHARACTER',
     CONTAINS_LATIN_CHARACTER = 'CONTAINS_LATIN_CHARACTER',
-    /** A professional needs a romaji (en_US) name and a Japanese (ja_JP) name (#282). */
+    /** A professional needs a romaji (en_US) name and a Japanese (ja_JP) name. */
     NAME_LOCALE_REQUIRED = 'NAME_LOCALE_REQUIRED',
-    /** A professional name is only stored in en_US or ja_JP (#282). */
+    /** A professional name is only stored in en_US or ja_JP. */
     NAME_LOCALE_NOT_ALLOWED = 'NAME_LOCALE_NOT_ALLOWED',
-    /** Only the romaji name has a middle name (#282). */
+    /** Only the romaji name has a middle name. */
     MIDDLE_NAME_NOT_ALLOWED = 'MIDDLE_NAME_NOT_ALLOWED',
     ORDERBY_OPTION_INVALID = 'ORDERBY_OPTION_INVALID',
     ORDERBY_OPTION_NOT_FOUND = 'ORDERBY_OPTION_NOT_FOUND',
@@ -49,9 +49,9 @@ export enum ErrorCode {
     FORBIDDEN = 'FORBIDDEN',
     TOO_MANY_REQUESTS = 'TOO_MANY_REQUESTS',
     OPEN_REQUEST_LIMIT = 'OPEN_REQUEST_LIMIT',
-    /** The patient chose SMS at a clinic that does not offer it (#206). */
+    /** The patient chose SMS at a clinic that does not offer it. */
     SMS_NOT_OFFERED = 'SMS_NOT_OFFERED',
-    /** SMS cannot be turned on for a clinic until the API can send it (SMS_ENABLED, #206). */
+    /** SMS cannot be turned on for a clinic until the API can send it (SMS_ENABLED). */
     SMS_NOT_AVAILABLE = 'SMS_NOT_AVAILABLE',
     /** A facility with an upcoming requested or confirmed appointment is not archived. count says how many. */
     FACILITY_HAS_UPCOMING_BOOKINGS = 'FACILITY_HAS_UPCOMING_BOOKINGS',
@@ -71,11 +71,11 @@ export enum ErrorCode {
      * clinical licenses need the moderator to pick one; no clinical license needs one added.
      */
     PRIMARY_LICENSE_REQUIRED = 'PRIMARY_LICENSE_REQUIRED',
-    /** A facility that is not online needs a Google place id (#228). */
+    /** A facility that is not online needs a Google place id. */
     PLACE_ID_REQUIRED = 'PLACE_ID_REQUIRED',
     /** A PayPay QR that is not a PNG, JPEG, or WebP up to 1 MB, or not this clinic's upload (online consult v2 §3.3). */
     PAYMENT_QR_INVALID = 'PAYMENT_QR_INVALID',
-    /** A correction changed a field without the reason that field belongs to (#22). */
+    /** A correction changed a field without the reason that field belongs to. */
     CORRECTION_FIELD_WITHOUT_REASON = 'CORRECTION_FIELD_WITHOUT_REASON',
     /** A WRONG_CITY correction was approved before a moderator chose the city. */
     CORRECTION_CITY_REQUIRED = 'CORRECTION_CITY_REQUIRED',
@@ -93,12 +93,12 @@ export enum ErrorCode {
     SUBMISSION_MAPS_URL_INVALID = 'SUBMISSION_MAPS_URL_INVALID',
     /** The listing's professional already exists, so its facility cannot change from the submission. */
     SUBMISSION_FACILITY_LOCKED = 'SUBMISSION_FACILITY_LOCKED',
-    /** An opening-hours block has a bad time, closes before it opens, or overlaps another (#294). */
+    /** An opening-hours block has a bad time, closes before it opens, or overlaps another. */
     INVALID_OPENING_HOURS = 'INVALID_OPENING_HOURS',
-    /** A facility visitor note needs both English and Japanese, or neither (#294). */
+    /** A facility visitor note needs both English and Japanese, or neither. */
     ADDITIONAL_INFO_BOTH_LANGUAGES = 'ADDITIONAL_INFO_BOTH_LANGUAGES',
-    /** A professional gender outside MALE, FEMALE, UNSPECIFIED, and UNKNOWN (#224). */
+    /** A professional gender outside MALE, FEMALE, UNSPECIFIED, and UNKNOWN. */
     INVALID_GENDER = 'INVALID_GENDER',
-    /** The export file would pass what one API response can carry. Pick a shorter period or fewer columns (#207). */
+    /** The export file would pass what one API response can carry. Pick a shorter period or fewer columns. */
     EXPORT_TOO_LARGE = 'EXPORT_TOO_LARGE'
 }

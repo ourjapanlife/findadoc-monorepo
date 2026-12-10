@@ -26,7 +26,7 @@ Compare values with `===` and `!==`. Do not use `==` or `!=`. That includes `== 
 
 ## Code style
 
-ESLint is the style guide. Each app has its own `eslint.config.js` (`apps/server`, `apps/web`, `apps/mcp`), and `.husky/pre-push` runs `turbo lint typecheck`. Run `pnpm lint` and `pnpm typecheck` before you push. Do not turn off a rule for a whole file, and do not loosen a config to get a change through. A one-line `eslint-disable-next-line <rule>` needs a reason on the same line or the line above.
+ESLint is the style guide. Each app has its own `eslint.config.js` (`apps/server`, `apps/web`, `apps/mcp`); web apps and `packages/web-base` build theirs from `packages/web-base/eslint.shared.js`, and `.husky/pre-push` runs `turbo lint typecheck`. Run `pnpm lint` and `pnpm typecheck` before you push. Do not turn off a rule for a whole file, and do not loosen a config to get a change through. A one-line `eslint-disable-next-line <rule>` needs a reason on the same line or the line above.
 
 - 4-space indent, LF, UTF-8, final newline (`.editorconfig`). CSS uses 2 spaces.
 - Single quotes, no semicolons, no trailing commas, `1tbs` braces, `curly` on every block.
@@ -47,7 +47,7 @@ Every package extends `@findadoc/tsconfig/base.json` with `strict: true`. Do not
 - No non-null `!` on data from a request, the database, or an external API. Check it.
 - Prefer `satisfies` over `as` when building a typed object. An `as` cast on external data needs a check first.
 - Use `??` for defaults. `||` also replaces `0`, `''`, and `false`; use it only when that is what you mean.
-- Server and MCP imports are ESM with a `.js` extension (`'./logger.js'`). Web imports use the `~/` alias.
+- Server and MCP imports are ESM with a `.js` extension (`'./logger.js'`). Web imports use the `~/` alias, and the shared layer by package name (`'@findadoc/web-base/utils/graphql'`).
 - Use `import type` for type-only imports.
 - Fixed string sets are `as const` objects or string enums with a type guard, like `MEMBERSHIP_ROLE` and `isMembershipRole` in `apps/server/src/booking/access.ts`.
 - Exported functions that are not obvious get a short `/** */` comment that says what they do and why. Keep comments short. They explain what the code does, how to use it, and the rule or decision behind it. They do not carry issue numbers or history: those belong in the commit and the pull request. GraphQL schema descriptions are not affected. Shorten an existing comment when you touch its file. Do not leave commented-out code or a commented-out import.
@@ -139,10 +139,11 @@ Find a Doc holds patient booking requests, insurance documents, and health infor
 - Components use `<script setup lang="ts">` and `defineProps<{ ... }>()`. Template first, then script, then any scoped style.
 - Shared state goes in a Pinia store in `apps/web/stores/` named `<thing>Store.ts`. Reusable logic goes in a composable in `apps/web/composables/` named `use<Thing>.ts`. Plain functions go in `apps/web/utils/`.
 - Every user-facing string uses `t()` with a key in `apps/web/i18n/locales/en.json`, and every locale gets the key (see Locale files above). No hard-coded English in a template.
-- Style with Tailwind classes and the theme tokens in `apps/web/assets/css/tailwind.css`. ESLint enforces class order and names. Do not add a hex color in a component.
+- Code every web app needs lives in the Nuxt layer `packages/web-base`, which `apps/web` extends: the theme, fonts, i18n setup and shared messages, the GraphQL client, vue-query, Sentry, toasts, and the confirmation dialog. Sign-in, analytics, and consent stay in each app; the GraphQL client gets a token only from a provider the app registers (`setAuthTokenProvider`). Layer code never imports an app file.
+- Style with Tailwind classes and the theme tokens in `packages/web-base/assets/css/tailwind.css`. ESLint enforces class order and names. Do not add a hex color in a component.
 - Accessibility is required. Interactive elements are `<button>` or `<a>`, not a clickable `<div>`. Images have `alt`. Inputs have a label. Clickable things work from the keyboard. Fix `vuejs-accessibility` warnings in code you touch.
 - Add `data-testid` to anything a Playwright spec selects.
-- GraphQL calls go through `apps/web/utils/graphql.ts` and the selections in `graphqlSelection.ts` (see GraphQL types above).
+- GraphQL calls go through `packages/web-base/utils/graphql.ts` and the selections in `graphqlSelection.ts` (see GraphQL types above).
 
 ## MCP server
 
@@ -159,6 +160,16 @@ The MCP server is a public read-only client of the public API. Keep it that way.
 - Test the rule, not the implementation: `describe` the subject, and name each `it` by what should happen (`'refuses other countries in production mode'`).
 - Authorization changes need a test for the user who is allowed and for the user who is not.
 - Tests use fake data. No real names, emails, phone numbers, or clinic patients.
+- Values a test does not check come from faker: names, emails, ids, free text, and dates whose exact value does not matter. Use the shared builders first: `apps/server/src/fakeData/`, `fakePatient()` and `patientAnswers()` in `apps/server/__tests__/fixtures/fakePatient.ts`, and the Maps helpers in `fixtures/fakeMaps.ts`. Override only the fields the test is about.
+- When a test checks a generated value, keep it in a variable and build the expected result from that variable. A leak check looks for the values the test stored, not a copied list.
+- Keep a value hand-written when it is the point of the test, and add a short comment only when the reason is not obvious:
+    - the input is the case: phone formats, a bad email, a length at its limit, a malformed URL or id;
+    - the expected output is fixed text that randomness would make unreadable: email copy, CSV and Excel output, a formatted fee;
+    - a date pins calendar or retention behavior: a weekday, a Japan-time edge, a day count;
+    - it must match the seed or a named fixture, such as the showcase clinic id;
+    - roles, scopes, statuses, and enum values. They are the rules under test, not data.
+- Do not seed faker globally, and do not add faker to a test that has no such values. If random data breaks a test, the test had a hidden assumption: fix the assumption, never loosen the assertion. Two values that must differ are generated separately; two that must be equal come from one variable.
+- `@findadoc/web` and `@findadoc/mcp` do not depend on faker. Their tests keep small hand-written fixtures until a change adds it there.
 - Do not skip, delete, or loosen a test to make CI green. Fix the code or explain in the pull request why the test was wrong.
 
 ## Pull request checklist
@@ -216,9 +227,15 @@ The #18 insurance backfill has run on production, and `20261108120000_drop_hps_a
 
 Payment is `facilities.payment_options` (#20). An empty list is unknown, not cash only, and readers see nothing. A moderator fills it only from the clinic's site or a call. Types are `CASH`, `CREDIT_CARD`, `DEBIT_CARD`, `ELECTRONIC_MONEY`, and `QR_CODE`, each at most once. Brands come from the controlled list in `packages/utils/src/paymentOptions.ts`, filed under the type that names them: Suica and PASMO are `IC`. The API refuses anything else, and the mapper drops a legacy entry instead of showing it. `/search` filters on payment types only, never brands (#336): a clinic that takes any picked type matches, and an empty list matches no payment filter. Insurance is not a payment type (see Insurance).
 
+## Care services
+
+A service a clinic offers that is not a department, such as STI testing, PrEP, contraception, abortion, or gender-affirming care, is `facilities.care_services` (#430), from the controlled list in `packages/utils/src/careServices.ts`. It is never a `Specialty` and never stored on a professional. An empty list is unknown, and readers see nothing. A moderator records a service only from the clinic's site or a call; abortion only when the clinic names a 母体保護法指定医. Each service counts toward one or more care areas (`CARE_SERVICE_AREAS`): sexual & reproductive health and LGBTQ+ care are service-only areas, and contraception and abortion also count toward women's health. On `/search` a care area matches a facility with a doctor in one of its specialties or a listed service, and the second step offers both, as "Doctor specialties" and "Clinic services". The picker asks for care ("What care are you looking for?"), not a specialty. A care area or service that no clinic in the current search has is not offered, so a new area stays out of sight until a moderator records it. The URL carries fixed words (`service=prep`), and analytics records only that a care filter is set, never which one. "LGBTQ+ care" means named services, not a friendliness badge.
+
 ## Search filters
 
 `/search` keeps every filter in one sticky top sheet (#336), closed on arrival on every screen, with the filters in force shown as chips under the bar. Its "More filters" are in `apps/web/utils/searchMoreFilters.ts`: the doctor's type (doctor or dentist, from `primary_license`, or from the degrees while none is picked) and gender, and the clinic's insurance and payment. Each starts at Any and matches only a fact on record. Gender `UNKNOWN` and `UNSPECIFIED` match neither gender, and the UI never shows those doctors as the other one. Doctor filters narrow the doctors; insurance and payment narrow the clinics and leave their doctors alone. Inside a facility nobody is hidden: matches move to the top with a "Matches" tag and the rest are dimmed. The URL carries fixed words only (`type=doctor&gender=female&insurance=self-pay&payment=cash,credit-card`). The filter runs in the browser; the API and the MCP server do not have it yet.
+
+The `/search` sheet and the homepage card ask for care two ways (#431): Choose from a list, or Type what you need. Typing matches symptoms (#432), care areas, specialties, and services by their labels, the Japanese department names, and the search aliases in `packages/utils` (`SYMPTOMS`, `SPECIALTY_SEARCH_ALIASES`, `SPECIALTY_CATEGORY_SEARCH_ALIASES`, `CARE_SERVICE_SEARCH_ALIASES`), and clinics by name, all in the browser (`apps/web/utils/careSearch.ts`, `searchTextMatch.ts`). It forgives width, case, a typo or two, and words around a name ("I have a fevr"). It suggests only care the results offer. A symptom lists the departments that usually see it; an emergency symptom shows the 119 / #7119 notice before any suggestion. Picking care sets the same filter as the lists; picking a clinic opens its page. The typed text never leaves the page: no request, no URL, no analytics, and the box has no form name. `Care search picked` records only the kind of suggestion. An alias or a symptom is search help, never a reason to file a professional or a facility under that care, and never advice. The symptom list ships without a doctor's sign-off and improves from feedback. A change keeps the emergency entries and adds a test for what it fixes.
 
 `/search` is prerendered in every locale for its head (title, description, `lang`, canonical, hreflang); its filters and results render in the browser only (`<ClientOnly>`), so the static HTML never shows an empty list. Filtered `/search` URLs are `noindex`, the more filters included, and their canonical is bare `/search`. The one filter with its own indexable page is gender (#344): `/tokyo/female-doctors` and `/tokyo/male-doctors` are facets like `/tokyo/dentistry`, built in `apps/web/utils/facetIndex.ts` with the same three-professional rule, and only a gender on record counts. The prefecture hub lists them under "Doctors by gender", and the homepage "Popular searches" row links the ones generate built (`homePopularLinks`). Doctor type, insurance, and payment get no page: a doctor or dentist page would copy the prefecture hub and `/tokyo/dentistry`, and insurance and payment are clinic facts too sparse to fill one.
 
@@ -272,7 +289,7 @@ The web Auth0 client keeps its cache in memory on the production site. A reload 
 
 ## Locale files
 
-`apps/web/i18n/checkLocaleKeys.js` compares every file in `apps/web/i18n/locales` with `en.json`. Web typecheck runs it, and it does not write the locale files. A missing key, an extra key, or a `{token}` that does not match English fails the check. A value that is still the English sentence also fails, unless that key is listed in `apps/web/i18n/sameAsEnglish.json` because it is a brand name, a person's name, or a word that is the same in that language. Add the translation. Do not copy the English sentence in to make the check pass. Translate new keys in the same pull request, with an assistant if you like (#372). Use `apps/web/i18n/healthGlossary.json` for health terms, change only keys that are missing or still English, and never put directory data or anything a user typed into a prompt. The site never calls a model at runtime.
+`packages/web-base/i18n/checkLocaleKeys.js` compares every file in `apps/web/i18n/locales` and `packages/web-base/i18n/locales` with that directory's `en.json`, and fails when a top-level group is in both. The layer holds the shared groups (`common`, `toast`, `themeManager`, `unsavedChanges`). Web typecheck runs it, and it does not write the locale files. A missing key, an extra key, or a `{token}` that does not match English fails the check. A value that is still the English sentence also fails, unless that key is listed in that directory's `sameAsEnglish.json` because it is a brand name, a person's name, or a word that is the same in that language. Add the translation. Do not copy the English sentence in to make the check pass. Translate new keys in the same pull request, with an assistant if you like (#372). Use `apps/web/i18n/healthGlossary.json` for health terms, change only keys that are missing or still English, and never put directory data or anything a user typed into a prompt. The site never calls a model at runtime.
 
 ## Developer docs
 
@@ -312,7 +329,7 @@ pnpm --filter @findadoc/graphql build
 
 Commit `packages/graphql/src/index.ts` with the schema change. `pnpm generate` rewrites that file. The build compiles it so the rest of the workspace can import the new types.
 
-Every web read of a facility, professional, or submission uses `apps/web/utils/graphqlSelection.ts`. That includes moderation, search, clinic, doctor, hub, sitemap, prerender, and the directory Playwright specs. A new field on one of those types fails web typecheck until that file names it. Do not paste a shorter field list into another query. Maps previews, city suggestions, and delete results are different types. They stay on their own selections.
+Every web read of a facility, professional, or submission uses `packages/web-base/utils/graphqlSelection.ts`. That includes moderation, search, clinic, doctor, hub, sitemap, prerender, and the directory Playwright specs. A new field on one of those types fails web typecheck until that file names it. Do not paste a shorter field list into another query. Maps previews, city suggestions, and delete results are different types. They stay on their own selections.
 
 The API reads whole rows with Kysely. It does not turn requested GraphQL fields into a column list. `Facility.healthcareProfessionalIds` and `HealthcareProfessional.facilityIds` are field resolvers. They load through the per-request DataLoaders in `apps/server/src/loaders.ts`, so a list runs one junction query, not one per row. A mutation that already returns those ids keeps them. A facility list that does not ask for `healthcareProfessionalIds` may return up to 1000 rows. Otherwise the limit is 100 (`apps/server/utils/requestedFields.ts`). A renamed column fails server typecheck through the Kysely table types in `apps/server/src/typeDefs/kyselyTypes.ts`. The text filters use `search_text`. That column is generated, so the seed does not insert it. `payment_options` may come back as a JSON string. The facility mapper parses that string, or uses the array, and otherwise returns `[]`.
 

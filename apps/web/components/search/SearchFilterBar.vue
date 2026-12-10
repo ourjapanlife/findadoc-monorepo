@@ -1,6 +1,6 @@
 <template>
     <!--
-        Always sticky (#336). Every filter lives in one top sheet that opens under the bar and
+        Always sticky. Every filter lives in one top sheet that opens under the bar and
         over the results, scrolls inside the screen, and closes with the toggle, Show results,
         Escape, or a tap on the results. The blur sits on the inner bar, not here: a backdrop
         filter would make this the box the fixed scrim is placed in.
@@ -191,8 +191,29 @@
                     class="flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain p-4 landscape:px-6
                            landscape:py-5"
                 >
+                    <!-- Care by the two lists, or by typing. Both set the same filter. -->
+                    <FilterSegments
+                        v-model="careMode"
+                        :legend="t('search.careSearchMode')"
+                        :options="careModeOptions"
+                        test-id="search-care-mode"
+                    />
                     <div class="grid grid-cols-1 gap-3 xl:grid-cols-3 landscape:grid-cols-2">
-                        <div class="min-w-0">
+                        <SearchCareSearch
+                            v-if="careMode === CARE_MODE.SEARCH"
+                            class="landscape:col-span-2"
+                            :choices="careSearchChoices"
+                            :facilities="searchResultsList"
+                            :directory-loading="isLoading"
+                            :directory-error="hasLoadError"
+                            test-id-prefix="search"
+                            @pick="pickCare"
+                            @retry="reloadDirectory"
+                        />
+                        <div
+                            v-if="careMode !== CARE_MODE.SEARCH"
+                            class="min-w-0"
+                        >
                             <label
                                 for="search-specialty-group"
                                 class="field-label"
@@ -217,14 +238,17 @@
                             </select>
                         </div>
 
-                        <div class="relative min-w-0">
+                        <div
+                            v-if="careMode !== CARE_MODE.SEARCH"
+                            class="relative min-w-0"
+                        >
                             <label
                                 for="search-specialty"
                                 class="field-label"
                             >{{ t('home.searchSubspecialtyLabel') }}</label>
                             <select
                                 id="search-specialty"
-                                v-model="specialty"
+                                v-model="careDetail"
                                 data-testid="search-specialty"
                                 class="field"
                                 :disabled="!specialtyGroup"
@@ -233,13 +257,32 @@
                                 <option value="">
                                     {{ t('searchBar.allSubspecialties') }}
                                 </option>
-                                <option
-                                    v-for="option in specialtyOptions"
-                                    :key="option.code"
-                                    :value="option.code"
+                                <!-- Care is a doctor's specialty or a clinic's service: either one matches. -->
+                                <optgroup
+                                    v-if="specialtyOptions.length"
+                                    :label="t('searchBar.specialtiesGroup')"
                                 >
-                                    {{ option.displayText }}
-                                </option>
+                                    <option
+                                        v-for="option in specialtyOptions"
+                                        :key="option.code"
+                                        :value="option.code"
+                                    >
+                                        {{ option.displayText }}
+                                    </option>
+                                </optgroup>
+                                <optgroup
+                                    v-if="careServiceOptions.length"
+                                    :label="t('searchBar.careServicesGroup')"
+                                >
+                                    <option
+                                        v-for="option in careServiceOptions"
+                                        :key="option.code"
+                                        :value="option.code"
+                                        :data-testid="`search-care-service-${option.code}`"
+                                    >
+                                        {{ option.displayText }}
+                                    </option>
+                                </optgroup>
                             </select>
                             <!-- As with the city list: a disabled select takes no clicks, so this records the attempt. -->
                             <button
@@ -406,6 +449,16 @@ import SVGFiltersIcon from '~/assets/icons/equalizer-icon.svg'
 import SVGMapPinIcon from '~/assets/icons/map-pin-icon.svg'
 import SearchActiveFilterChips from '~/components/search/SearchActiveFilterChips.vue'
 import SearchMoreFilters from '~/components/search/SearchMoreFilters.vue'
+import SearchCareSearch from '~/components/search/SearchCareSearch.vue'
+import FilterSegments from '~/components/search/FilterSegments.vue'
+import { useLocaleLink } from '~/composables/useLocaleLink'
+import { facilityPath } from '~/utils/clinicPath'
+import {
+    CARE_SUGGESTION_KIND,
+    careFilterForSuggestion,
+    type CareSearchChoices,
+    type CareSuggestion
+} from '~/utils/careSearch'
 import { NEAR_ME_STATUS, useNearMeStore } from '~/stores/nearMeStore'
 import { useSearchResultsStore } from '~/stores/searchResultsStore'
 import { NEAR_ME_SORT } from '~/utils/nearMe'
@@ -421,10 +474,16 @@ import {
     trackFilterClicked
 } from '~/utils/analyticsEvents'
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel } from '~/utils/homeDirectory'
-import { useFocusTrap } from '~/composables/useFocusTrap'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
 import { hubPlaceName } from '~/utils/hubLabels'
 import { hasActiveFilters } from '~/utils/searchDirectory'
-import { genderChipLabel, insuranceChipLabel, professionalTypeChipLabel } from '~/utils/searchMoreFilterLabels'
+import {
+    genderChipLabel,
+    insuranceChipLabel,
+    openTimeChipLabel,
+    professionalTypeChipLabel
+} from '~/utils/searchMoreFilterLabels'
+import { DEFAULT_OPEN_TIME } from '~/utils/searchOpenTime'
 import { paymentTypeLabel } from '~/utils/paymentOptions'
 import {
     REGION_LABEL_KEYS,
@@ -434,9 +493,11 @@ import {
     regionsWithPrefectures
 } from '~/utils/japanRegions'
 import { availableSpecialtyOptions } from '~/utils/directoryCoverage'
-import { groupOfSpecialty, groupOptions, specialtiesForGroup } from '~/utils/specialtyPicker'
+import { careAreaOptions, careServicesForArea, groupOfSpecialty, specialtiesForGroup } from '~/utils/specialtyPicker'
 import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
+import { CARE_SERVICE_LABEL_KEYS } from '~/utils/careServices'
 import { useDirectoryCoverage } from '~/composables/useDirectoryCoverage'
+import { CARE_SERVICES, isCareService } from '@findadoc/utils'
 import type { Locale, Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
 const props = defineProps<{ showMap: boolean }>()
@@ -444,12 +505,23 @@ const emit = defineEmits<{ (e: 'update:showMap', value: boolean): void }>()
 
 const { t, locale } = useI18n()
 const searchResultsStore = useSearchResultsStore()
-const { isLoading, isOffline, hasLoadError, totalResults, isSortedByDistance } = useSearchDirectory()
+const {
+    isLoading,
+    isOffline,
+    hasLoadError,
+    reloadDirectory,
+    totalResults,
+    isSortedByDistance,
+    offeredSpecialties,
+    offeredCareServices,
+    // Clinic names come from the results on screen, every filter applied, so a pick is a clinic listed there.
+    searchResultsList
+} = useSearchDirectory()
 const nearMe = useNearMeStore()
 const specialtiesStore = useSpecialtiesStore()
 const { track } = useUmami()
 
-/** The filter sheet: every filter, closed on arrival on every screen (#336). */
+/** The filter sheet: every filter, closed on arrival on every screen. */
 const filtersOpen = ref(false)
 const barRoot = ref<HTMLElement | null>(null)
 const filtersToggle = ref<HTMLButtonElement | null>(null)
@@ -515,15 +587,24 @@ onMounted(async () => {
  * bound straight to the store. Results are derived from the filters, so a change applies as
  * soon as it is made — no Search button.
  */
-const specialty = computed({
-    get: () => searchResultsStore.selectedSpecialties?.[0] ?? '',
-    set: value => {
-        searchResultsStore.selectedSpecialties = value ? [value as Specialty] : undefined
+const specialty = computed(() => searchResultsStore.selectedSpecialties?.[0] ?? '')
+
+const careService = computed(() => searchResultsStore.selectedCareServices?.[0])
+
+/*
+ * The second step answers the care area with a specialty or a service. They never collide as
+ * codes, so one select holds both, and picking one clears the other.
+ */
+const careDetail = computed({
+    get: () => specialty.value || careService.value || '',
+    set: (value: string) => {
+        searchResultsStore.selectedCareServices = isCareService(value) ? [value] : undefined
+        searchResultsStore.selectedSpecialties = value && !isCareService(value) ? [value as Specialty] : undefined
     }
 })
 
 /*
- * The group comes first, like a prefecture before a city (#277). A link with only `?specialty=`
+ * The group comes first, like a prefecture before a city. A link with only `?specialty=`
  * shows that specialty's group. Changing the group clears the specialty.
  */
 const specialtyGroup = computed({
@@ -531,6 +612,7 @@ const specialtyGroup = computed({
     set: value => {
         searchResultsStore.selectedSpecialtyGroup = (value || undefined) as SpecialtyCategory | undefined
         searchResultsStore.selectedSpecialties = undefined
+        searchResultsStore.selectedCareServices = undefined
     }
 })
 
@@ -577,18 +659,36 @@ const city = computed({
 const {
     prefectures,
     cities: cityOptions,
-    specialties: availableSpecialties
+    specialties: coverageSpecialties
 } = useDirectoryCoverage(prefecture)
+
+// Specialties the prefecture coverage lists and a doctor matching every other filter has. Either one alone
+// while the other is still loading.
+const availableSpecialties = computed(() => {
+    const offered = offeredSpecialties.value
+    const coverage = coverageSpecialties.value
+    if (!offered || !coverage) {
+        return offered ?? coverage
+    }
+    return offered.filter(code => coverage.includes(code))
+})
 
 const regionOptions = computed(() => regionsWithPrefectures(prefectures.value, region.value || undefined))
 
 const prefectureOptions = computed(() => prefecturesInRegion(prefectures.value, region.value || undefined))
 
-const specialtyGroupOptions = computed(() => groupOptions(
+const specialtyGroupOptions = computed(() => careAreaOptions(
     code => t(CATEGORY_LABEL_KEYS[code]),
     availableSpecialties.value,
+    offeredCareServices.value,
     specialtyGroup.value || undefined
 ))
+
+const careServiceOptions = computed(() => careServicesForArea(
+    (specialtyGroup.value || undefined) as SpecialtyCategory | undefined,
+    offeredCareServices.value,
+    careService.value
+).map(code => ({ code, displayText: t(CARE_SERVICE_LABEL_KEYS[code]) })))
 
 const specialtyOptions = computed(() => specialtiesForGroup(
     availableSpecialtyOptions(
@@ -605,6 +705,47 @@ const languageOptions = computed(() =>
         .filter((option): option is NonNullable<typeof option> => !!option))
 
 const hasFilters = computed(() => hasActiveFilters(searchResultsStore.filters))
+
+/** How the sheet asks for care: the two lists, or one box to type in. Not kept in the URL. */
+const CARE_MODE = { BROWSE: 'browse', SEARCH: 'search' } as const
+const careMode = ref<string>(CARE_MODE.BROWSE)
+const careModeOptions = computed(() => [
+    { value: CARE_MODE.BROWSE, label: t('search.careSearchModeBrowse') },
+    { value: CARE_MODE.SEARCH, label: t('search.careSearchModeSearch') }
+])
+const { linkTo } = useLocaleLink()
+
+/* The box suggests only the care the Browse lists offer, so a pick never empties the results. */
+const careSearchChoices = computed((): CareSearchChoices => ({
+    areas: specialtyGroupOptions.value.map(option => ({ code: option.code, label: option.displayText })),
+    specialties: availableSpecialtyOptions(specialtiesStore.specialtyDisplayOptions, availableSpecialties.value, '')
+        .map(option => ({ code: option.code, label: option.displayText })),
+    services: CARE_SERVICES
+        .filter(code => offeredCareServices.value.has(code))
+        .map(code => ({ code, label: t(CARE_SERVICE_LABEL_KEYS[code]) })),
+    symptomLabel: key => t(`symptoms.${key}`)
+}))
+
+/**
+ * Care sets the filter and goes back to the lists, which now show it. Focus goes to the "Choose from a list"
+ * choice, not to a list: focusing a <select> on a phone opens its picker. A clinic opens its page.
+ */
+async function pickCare(suggestion: CareSuggestion) {
+    track('Care search picked', { kind: suggestion.kind })
+    if (suggestion.kind === CARE_SUGGESTION_KIND.CLINIC) {
+        closeFilters()
+        await navigateTo(linkTo(facilityPath(suggestion.facility)))
+        return
+    }
+    const filter = careFilterForSuggestion(suggestion, searchResultsStore.selectedSpecialtyGroup)
+    searchResultsStore.selectedSpecialtyGroup = filter.specialtyGroup
+    searchResultsStore.selectedSpecialties = filter.specialties
+    searchResultsStore.selectedCareServices = filter.careServices
+    onFilterChange()
+    careMode.value = CARE_MODE.BROWSE
+    await nextTick()
+    document.querySelector<HTMLInputElement>('[data-testid="search-care-mode-browse"] input')?.focus()
+}
 
 function toggleFilters() {
     filtersOpen.value = !filtersOpen.value
@@ -698,6 +839,7 @@ const CHIP = {
     TYPE: 'type',
     GENDER: 'gender',
     INSURANCE: 'insurance',
+    OPEN: 'open',
     PAYMENT: 'payment-'
 } as const
 
@@ -707,6 +849,7 @@ function mainChips(): { key: string, label: string | undefined }[] {
     const cityEntry = cityOptions.value.find(option => option.slug === city.value)
     // A specialty names its group already, so the group is shown only on its own.
     const specialtyOption = specialtyOptions.value.find(option => option.code === specialty.value)
+      ?? careServiceOptions.value.find(option => option.code === careService.value)
     const groupOption = specialtyGroupOptions.value.find(option => option.code === specialtyGroup.value)
     // Likewise a prefecture names its region, so the region is shown only on its own.
     const prefectureLabel = prefectureEntry && hubPlaceName(prefectureEntry.name, prefectureEntry.nameJa, locale.value)
@@ -723,7 +866,7 @@ function mainChips(): { key: string, label: string | undefined }[] {
     ]
 }
 
-/** One chip per filter in force: the main filters, then the more filters (#336). */
+/** One chip per filter in force: the main filters, then the more filters. */
 const activeChips = computed(() => {
     const store = searchResultsStore
     const chips = [
@@ -734,6 +877,7 @@ const activeChips = computed(() => {
         },
         { key: CHIP.GENDER, label: store.selectedGender ? genderChipLabel(store.selectedGender, t) : undefined },
         { key: CHIP.INSURANCE, label: store.selectedInsurance ? insuranceChipLabel(store.selectedInsurance, t) : undefined },
+        { key: CHIP.OPEN, label: openTimeChipLabel(store.selectedOpenTime, t) },
         ...(store.selectedPayments ?? []).map(type => ({ key: `${CHIP.PAYMENT}${type}`, label: paymentTypeLabel(type, t) }))
     ]
     return chips.filter((chip): chip is { key: string, label: string } => !!chip.label)
@@ -757,6 +901,7 @@ function removeChipFilter(key: string) {
         case CHIP.SPECIALTY:
             store.selectedSpecialtyGroup = undefined
             store.selectedSpecialties = undefined
+            store.selectedCareServices = undefined
             break
         case CHIP.LANGUAGE:
             store.selectedLanguages = undefined
@@ -780,6 +925,9 @@ function removeChipFilter(key: string) {
         case CHIP.INSURANCE:
             trackFilterClicked(segmentFilterClickedProps('insurance', store.selectedInsurance, undefined, 'filter_chips'))
             store.selectedInsurance = undefined
+            break
+        case CHIP.OPEN:
+            store.selectedOpenTime = DEFAULT_OPEN_TIME
             break
         default:
             removePaymentChip(key)

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { gql } from 'graphql-request'
-import { graphQLClientRequestWithRetry, initializeGqlClient, publicGetRequest } from '~/utils/graphql'
+import { graphQLClientRequestWithRetry, initializeGqlClient, publicGetRequest } from '@findadoc/web-base/utils/graphql'
 
 const QUERY = gql`
     query SearchFacilitiesPage($filters: FacilitySearchFilters!) {

@@ -12,11 +12,11 @@ vi.mock('vue-router', async importOriginal => ({
     ...await importOriginal<typeof import('vue-router')>(),
     useRoute: () => route
 }))
-vi.mock('~/utils/graphql', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     gqlClient: { request: vi.fn() },
     graphQLClientRequestWithRetry: vi.fn(() => Promise.resolve({ data: {} }))
 }))
-vi.mock('~/composables/useAppToast', () => ({
+vi.mock('@findadoc/web-base/composables/useAppToast', () => ({
     useAppToast: () => ({ error: vi.fn(), success: vi.fn(), info: vi.fn(), warning: vi.fn() })
 }))
 

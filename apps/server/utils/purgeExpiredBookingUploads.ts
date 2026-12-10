@@ -10,8 +10,8 @@ import { deleteBookingObject } from '../src/storage/objectStorage.js'
  * Delete booking upload objects whose retain_until has passed.
  * Identity documents (insurance proofs and the patient's photo) default to 30 days.
  * Dry-run unless `--write` is passed. Run directly, it also erases booking answers
- * past the answer retention rule (src/booking/answerPurge.ts, #212), and clears
- * submission notes past retain_until (src/submissions/notesPurge.ts, #236), as the
+ * past the answer retention rule (src/booking/answerPurge.ts), and clears
+ * submission notes past retain_until (src/submissions/notesPurge.ts), as the
  * daily Lambda does.
  *
  * Reports counts only. An object key holds the patient's file name, and an S3

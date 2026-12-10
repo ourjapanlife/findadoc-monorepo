@@ -18,7 +18,7 @@ import {
 } from './site'
 
 /**
- * JSON-LD for facility, professional, and directory pages (#1795).
+ * JSON-LD for facility, professional, and directory pages.
  *
  * Every value is something the page already shows, or a schema.org identifier for
  * that value. Empty contact fields stay off the graph: a placeholder phone the
@@ -53,7 +53,7 @@ export type MedicalClinicInput = {
     longitude?: number | null
     /** BCP 47 codes for languages the clinic page lists. */
     availableLanguage?: readonly string[]
-    /** Published opening hours in Japan time (#294). Empty means unknown and stays off the graph. */
+    /** Published opening hours in Japan time. Empty means unknown and stays off the graph. */
     openingHours?: readonly Pick<OpeningHours, 'day' | 'opens' | 'closes'>[] | null
     /** Specialties of the clinic's listed professionals, as the clinic page names them. */
     specialties?: readonly PhysicianSpecialtyInput[]
@@ -403,9 +403,10 @@ export function physicianJsonLd(input: PhysicianInput): JsonLdNode {
 
     return {
         '@context': 'https://schema.org',
-        // IndividualPhysician is one practitioner, and practicesAt names the clinic. Person adds
-        // knowsLanguage and worksFor for consumers that do not know the newer type.
-        '@type': ['IndividualPhysician', 'Person'],
+        // One type only. schema.org files IndividualPhysician under Organization, so adding Person
+        // makes the node both. IndividualPhysician carries medicalSpecialty, practicesAt, and
+        // knowsLanguage; Person carries neither of the first two.
+        '@type': 'IndividualPhysician',
         '@id': pageUrl,
         name: input.name.trim(),
         url: pageUrl,
@@ -413,8 +414,7 @@ export function physicianJsonLd(input: PhysicianInput): JsonLdNode {
             alternateName: distinctText(input.alternateName, input.name),
             medicalSpecialty: specialties.length > 0 ? specialties : undefined,
             knowsLanguage: languages.length > 0 ? [...languages] : undefined,
-            practicesAt: worksFor.length > 0 ? worksFor : undefined,
-            worksFor: worksFor.length > 0 ? worksFor : undefined
+            practicesAt: worksFor.length > 0 ? worksFor : undefined
         })
     }
 }
@@ -447,7 +447,7 @@ export type ItemListEntry = {
 }
 
 /**
- * The clinics a hub or facet page lists, in page order (#370). Clinic pages are generated in
+ * The clinics a hub or facet page lists, in page order. Clinic pages are generated in
  * English and Japanese only, so a hub in another locale points at the English clinic page.
  */
 export function itemListJsonLd(
@@ -496,7 +496,7 @@ export type MedicalWebPageInput = {
     lastReviewed: string
 }
 
-/** A reviewed guide (#373): who checked it and when, so readers and search engines can see it. */
+/** A reviewed guide: who checked it and when, so readers and search engines can see it. */
 export function medicalWebPageJsonLd(input: MedicalWebPageInput): JsonLdNode {
     return {
         '@context': 'https://schema.org',
@@ -516,7 +516,7 @@ export type FaqEntry = {
     answer: string
 }
 
-/** Questions a facet page answers from its own list (#371). Rendered on the page as well. */
+/** Questions a facet page answers from its own list. Rendered on the page as well. */
 export function faqPageJsonLd(entries: readonly FaqEntry[]): JsonLdNode {
     return {
         '@context': 'https://schema.org',

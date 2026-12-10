@@ -45,6 +45,7 @@ const clinic = {
     online: false,
     openingHours: [],
     supportedLanguages: [],
+    careServices: [],
     paymentOptions: [],
     verificationStatus: FacilityVerificationStatus.Unverified,
     healthcareProfessionalIds: healthcareProfessionals.map(professional => professional.id),

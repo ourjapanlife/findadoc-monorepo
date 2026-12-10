@@ -1,5 +1,5 @@
 import prerenderCities from '#prerender-cities'
-import { graphqlEndpoint } from './graphqlEndpoint'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { buildFacetIndex, emptyFacetBucket, type FacetBucket, type FacetPage } from './facetIndex'
 import type { FacetIndexByPrefecture } from './directoryLinks'
 import { parseLanguageSpecialtySegments, parsePrefectureSecondSegment } from './facetPath'
@@ -8,7 +8,7 @@ import { cityHubSlugToLoad } from './legacyCityHubs'
 import { fetchCities, type CityOption } from './cityOptions'
 import type { FacilitySearchResult } from './searchDirectory'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
-import { facilitySelection, professionalSelection } from './graphqlSelection'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 
 const PAGE_SIZE = 100
 const LIVE_FETCH_TIMEOUT_MS = 10000
@@ -174,7 +174,7 @@ async function fetchFacilitiesLive(): Promise<FacilitySearchResult[] | null> {
 
 export async function loadFacilityDirectory(): Promise<FacilitySearchResult[] | null> {
     if (import.meta.server) {
-        // Bundled, not runtime config, so a prerendered route does not copy the directory (#21).
+        // Bundled, not runtime config, so a prerendered route does not copy the directory.
         const fromBundle = await directoryFromBundle()
         if (fromBundle?.length) {
             return fromBundle
@@ -330,7 +330,7 @@ export async function loadPrefectureFacets(
     return index?.byPrefecture[prefectureSlug] ?? emptyFacetBucket()
 }
 
-/** `/tokyo/english-speaking/dentistry` (#366): the published combination, or null. */
+/** `/tokyo/english-speaking/dentistry`: the published combination, or null. */
 async function loadLanguageSpecialtyFacet(
     prefectureSlug: string,
     languageSlug: string,

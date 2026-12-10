@@ -44,7 +44,7 @@ export function buildHpUpdatePatch(
     // arrays as PostgreSQL array literals ({...}) which jsonb columns reject.
     if (fields.names !== undefined) {
         updatePatch.names = asJsonb(fields.names)
-        // A moderator saved both names, so they leave the name queue (#282).
+        // A moderator saved both names, so they leave the name queue.
         updatePatch.name_review = gqlTypes.NameReviewStatus.Confirmed
     }
     if (fields.licenseReview === gqlTypes.LicenseReviewStatus.Confirmed) {
@@ -76,7 +76,7 @@ export function buildHpUpdatePatch(
     }
     if (fields.spokenLanguages !== undefined) { updatePatch.spoken_languages = asJsonb(fields.spokenLanguages) }
     if (fields.specialties !== undefined) { updatePatch.specialties = asJsonb(fields.specialties) }
-    // Null leaves the stored gender alone, like an omitted field (#224).
+    // Null leaves the stored gender alone, like an omitted field.
     if (fields.gender !== undefined && fields.gender !== null) { updatePatch.gender = fields.gender }
     if (fields.additionalInfoForPatients !== undefined) {
         updatePatch.additional_info_for_patients = fields.additionalInfoForPatients
@@ -492,7 +492,7 @@ export async function createHealthcareProfessional(
                     license_recommendation: licensed.licenseRecommendation,
                     specialties: asJsonb(createInput.specialties ?? []),
                     spoken_languages: asJsonb(input.spokenLanguages ?? []),
-                    // A professional nobody has checked is UNKNOWN (#224).
+                    // A professional nobody has checked is UNKNOWN.
                     gender: input.gender ?? gqlTypes.Gender.Unknown,
                     additional_info_for_patients: input.additionalInfoForPatients ?? null,
                     email: null,

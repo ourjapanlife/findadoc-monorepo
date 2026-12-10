@@ -5,8 +5,8 @@ import { professionalPath } from './doctorPath'
 import { hubPathsFromFacilities } from './hubIndex'
 import { fetchCities, type CityOption } from './cityOptions'
 import { facetPathsFromFacilities } from './facetIndex'
-import { graphqlEndpoint } from './graphqlEndpoint'
-import { facilitySelection, professionalSelection } from './graphqlSelection'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
 import type { FacilitySearchResult } from './searchDirectory'
 
@@ -270,7 +270,7 @@ export async function buildClinicPrerenderDirectory(): Promise<{
     facetPaths: string[]
     /** Null when the city fetch failed. An empty array is a successful empty result. */
     officialCities: CityOption[] | null
-    /** The rows as fetched, for the /search snapshot (#242). */
+    /** The rows as fetched, for the /search snapshot. */
     rows: { facilities: Facility[], professionals: HealthcareProfessional[], complete: boolean }
 } | null> {
     const rows = await fetchDirectoryRows()

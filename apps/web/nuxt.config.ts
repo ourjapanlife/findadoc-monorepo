@@ -1,6 +1,5 @@
 import { defineNuxtConfig } from 'nuxt/config'
-import i18nLocales from './i18n'
-import tailwindcss from '@tailwindcss/vite'
+import i18nLocales from '@findadoc/web-base/i18n/localeList'
 import { VIEWPORT_BREAKPOINTS, VIEWPORT_FALLBACK_BREAKPOINT } from './utils/viewport'
 import { withLocaleVariants } from './utils/localePath'
 import { withDirectoryLocaleVariants } from './utils/directoryLocales'
@@ -15,7 +14,7 @@ import {
     SITE_SOCIAL_IMAGE_ALT,
     SITE_TITLE
 } from './utils/site'
-import { COLOR_SCHEME_BOOTSTRAP, umamiScript } from './utils/nuxt/appHead'
+import { umamiScript } from './utils/nuxt/appHead'
 import { consentBootstrapScript } from './utils/consent'
 import { CLINIC_HOST_BOOTSTRAP, CLINIC_LANDING_MODE, CLINIC_PREVIEW_SHELL_SLUGS } from './utils/clinicLanding'
 import { writeClinicPreviewShells } from './utils/nuxt/clinicPreviewShell'
@@ -31,7 +30,7 @@ import {
 
 // Google tag ids for production builds: Ads always, Analytics only with ENABLE_GOOGLE_ANALYTICS.
 // They load only after the visitor accepts (utils/consent.ts). Dev builds have none.
-// Shard 0 of a split prerender writes the pages and files every build has once (#21).
+// Shard 0 of a split prerender writes the pages and files every build has once.
 const PRIMARY_PRERENDER_SHARD = isPrimaryPrerenderShard(prerenderShardFromEnv())
 
 const GOOGLE_TAG_IDS = process.env.NODE_ENV === 'production'
@@ -46,13 +45,12 @@ export default defineNuxtConfig({
      * Unset, Nuxt picks a random id as before.
      */
     buildId: process.env.NUXT_BUILD_ID?.trim() || undefined,
+    // Theme, fonts, i18n setup, the GraphQL client, Sentry, and shared components.
+    extends: ['@findadoc/web-base'],
     modules: [
-        '@nuxtjs/i18n',
         '@nuxtjs/sitemap',
-        '@pinia/nuxt',
         'nuxt-viewport',
         'nuxt-svgo',
-        '@nuxt/eslint',
         '@nuxt/test-utils/module',
         '@nuxtjs/storybook'
     ],
@@ -153,7 +151,6 @@ export default defineNuxtConfig({
                 { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }
             ],
             script: [
-                { innerHTML: COLOR_SCHEME_BOOTSTRAP, tagPosition: 'head' },
                 { innerHTML: CLINIC_HOST_BOOTSTRAP, tagPosition: 'head' },
                 // Every Google consent signal starts denied. It loads nothing.
                 { innerHTML: consentBootstrapScript(), tagPosition: 'head' },
@@ -162,26 +159,6 @@ export default defineNuxtConfig({
         }
     },
 
-    // Global CSS: https://go.nuxtjs.dev/config-css
-    css: [
-        /*
-         * Brand families are self-hosted, subsetted woff2 from @fontsource. Each file
-         * declares one @font-face per unicode-range subset, so a Latin-only visitor fetches
-         * ~15 KB per weight of Noto Sans and never downloads the CJK chunks of Noto Sans JP
-         * or KR. This replaced 8.3 MB of unsubsetted TTFs that were declared but never used.
-         */
-        '@fontsource/noto-sans/400.css',
-        // 500 is loaded because `font-medium` is used across the nav and cards; without the
-        // face the browser silently substitutes 400 and the weight has no effect.
-        '@fontsource/noto-sans/500.css',
-        '@fontsource/noto-sans/600.css',
-        '@fontsource/noto-sans/700.css',
-        '@fontsource/noto-sans-jp/400.css',
-        '@fontsource/noto-sans-jp/700.css',
-        '@fontsource/noto-sans-kr/400.css',
-        '@fontsource/noto-sans-kr/700.css',
-        '~/assets/css/tailwind.css'
-    ],
     site: {
         url: SITE_ORIGIN,
         name: SITE_TITLE
@@ -190,10 +167,8 @@ export default defineNuxtConfig({
     runtimeConfig: {
         // The generate-time directory and city list are bundled modules (#clinic-directory,
         // #doctor-directory, #prerender-cities), not runtime config. Nitro deep-copies runtime
-        // config for every request, so a directory here made each prerendered route slower (#21).
+        // config for every request, so a directory here made each prerendered route slower.
         public: {
-            isTestingMode: process.env.NUXT_IS_TESTING_MODE,
-
             // Loaded only after consent (plugins/google-tag.client.ts, composables/useConsent.ts).
             googleTagIds: GOOGLE_TAG_IDS,
 
@@ -201,24 +176,13 @@ export default defineNuxtConfig({
 
             NUXT_PUBLIC_LOAD_STORES: process.env.NUXT_PUBLIC_LOAD_STORES,
 
-            NUXT_USE_LOCAL_API: process.env.NUXT_USE_LOCAL_API,
-
-            onlineClinic: CLINIC_LANDING_MODE,
-
-            sentry: {
-                dsn: process.env.NUXT_PUBLIC_SENTRY_DSN,
-                environment: process.env.NUXT_PUBLIC_SENTRY_ENVIRONMENT,
-                tracesSampleRate: process.env.NUXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE
-            }
+            onlineClinic: CLINIC_LANDING_MODE
         }
-    },
-    build: {
-        transpile: ['@findadoc/graphql', '@findadoc/utils']
     },
 
     // Public directory pages are prerendered (keeps the static Amplify generate model).
-    // Authenticated surfaces stay SPA. ISR would need a server runtime — see #1787.
-    // Non-prerendered app routes (e.g. /u/*) are SPA-rewritten in public/_redirects — see #1785.
+    // Authenticated surfaces stay SPA. ISR would need a server runtime.
+    // Non-prerendered app routes (e.g. /u/*) are SPA-rewritten in public/_redirects.
     routeRules: {
         '/': { prerender: true },
         '/about': { prerender: true },
@@ -233,11 +197,10 @@ export default defineNuxtConfig({
          * canonical, and hreflang of that language. The filters and results render in the
          * browser only (`<ClientOnly>` in pages/search.vue), because they come from the query
          * string, so the static HTML never shows an empty result list.
-         * Clinic URLs (`/clinic/…`, #1789), doctor URLs (`/doctor/…`, #1790),
-         * geography hubs (`/tokyo`, #1791), and specialty/language facets
-         * (`/tokyo/dentistry`, `/tokyo/english-speaking`, #1792) are the
-         * indexable directory pages; they are listed for generate in the
-         * nitro:config hook, not here, so unknown IDs and locations stay a real 404.
+         * Clinic URLs (`/clinic/…`), doctor URLs (`/doctor/…`), geography hubs
+         * (`/tokyo`), and specialty/language facets (`/tokyo/dentistry`,
+         * `/tokyo/english-speaking`) are the indexable directory pages; they are listed for
+         * generate in the nitro:config hook, not here, so unknown IDs and locations stay a real 404.
          */
         '/login': { ssr: false },
         '/my-page': { ssr: false },
@@ -285,7 +248,7 @@ export default defineNuxtConfig({
                 ...withLocaleVariants([
                     '/', '/about', '/terms', '/privacypolicy', '/submit', '/npo', '/insurance', '/contact', '/search'
                 ]),
-                // Published guides only, in the hub locales (#373).
+                // Published guides only, in the hub locales.
                 ...withDirectoryLocaleVariants(publishedGuides().map(guide => guidePath(guide.slug))),
                 '/sitemap.xml'
             ],
@@ -306,10 +269,7 @@ export default defineNuxtConfig({
             // to loopback. `.findadoc.jp` is the same host once DNS points here.
             allowedHosts: ['.localhost', '.findadoc.jp']
         },
-        plugins: [
-            tailwindcss(),
-            ...entityDirectoryVitePlugins()
-        ]
+        plugins: [...entityDirectoryVitePlugins()]
     },
     telemetry: false,
 
@@ -335,23 +295,18 @@ export default defineNuxtConfig({
                 for (const slug of CLINIC_PREVIEW_SHELL_SLUGS) {
                     await writeClinicPreviewShells(publicDir, slug)
                 }
-                // The directory this build already fetched, for /search to show at once (#242).
+                // The directory this build already fetched, for /search to show at once.
                 await writeSearchDirectorySnapshot(publicDir, (await entityDirectoryForGenerate())?.rows)
             })
         }
     },
-    eslint: {
-        config: {
-            stylistic: true
-        }
-    },
-
     i18n: {
+        // The layer brings the shared messages and the vue-i18n config. The site's own messages
+        // load from its `i18n/locales` for the same locale list.
         strategy: 'prefix_except_default',
         locales: i18nLocales,
         defaultLocale: 'en-US',
         langDir: 'locales',
-        vueI18n: './i18n.config.ts',
         baseUrl: SITE_ORIGIN,
         // Only `/` follows the cookie or Accept-Language. A direct /about or
         // /ja-JP/about stays put. Crawlers are stripped of both signals in

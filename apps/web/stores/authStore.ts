@@ -7,7 +7,7 @@ import { useLoadingStore } from './loadingStore.js'
 import { useCookie, useNuxtApp, useRuntimeConfig } from '#app'
 import { useTranslation } from '~/composables/useTranslation.js'
 import { localeCodeFromPath, localizedPath, unlocalizedPath } from '~/utils/localePath'
-import { clearQueryCache } from '~/utils/queryClient'
+import { clearQueryCache } from '@findadoc/web-base/utils/queryClient'
 
 export const useAuthStore = defineStore('authStore', () => {
     const runtimeConfig = useRuntimeConfig()
@@ -68,7 +68,7 @@ export const useAuthStore = defineStore('authStore', () => {
     }
 
     async function logout() {
-        // Before anything else: moderation and booking reads must not outlive the session (#242).
+        // Before anything else: moderation and booking reads must not outlive the session.
         clearQueryCache($queryClient)
 
         //Clear the following cookies when they are used in testing

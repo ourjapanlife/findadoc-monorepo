@@ -1,6 +1,6 @@
 import type { Specialty } from '@findadoc/graphql'
 import type { CityOption } from './cityOptions'
-import { publicGetRequest } from './graphql'
+import { publicGetRequest } from '@findadoc/web-base/utils/graphql'
 import type { PrefectureEntry } from './homeDirectory'
 
 /**
@@ -102,7 +102,7 @@ export function fetchDirectoryCoverage(
 
 async function loadCoverage(key: string): Promise<DirectoryCoverage | undefined> {
     try {
-        // A cacheable GET with no token, like the directory reads (#242).
+        // A cacheable GET with no token, like the directory reads.
         const data = await publicGetRequest<CoverageResponse['data']>({
             document: COVERAGE_QUERY,
             variables: { prefecture: key || null },

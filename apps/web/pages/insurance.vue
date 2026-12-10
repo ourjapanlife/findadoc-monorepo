@@ -79,7 +79,7 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 /**
- * How paying for care works in Japan (#18). Linked from the insurance line on
+ * How paying for care works in Japan. Linked from the insurance line on
  * clinic and doctor pages. The patient share is the ministry's published rule;
  * the page links the ministry instead of keeping a fee table that would go stale.
  * Find a Doc does not check coverage and does not give medical advice.

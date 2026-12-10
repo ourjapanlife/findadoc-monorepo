@@ -221,11 +221,11 @@
 </template>
 
 <script setup lang="ts">
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { FacilityCorrectionReason, type Facility } from '@findadoc/graphql'
-import { useAppToast } from '~/composables/useAppToast'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
@@ -241,11 +241,11 @@ import {
 import { fetchCorrectionFacility } from '~/utils/moderationCorrections'
 import { MODERATION_STATUS, moderationPills, moderationStatus } from '~/utils/moderationSubmissionStatus'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
-import { GENERIC_FORM_ERROR_KEY, translatedFormError } from '~/utils/formErrorMessage'
+import { GENERIC_FORM_ERROR_KEY, translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
 import type { CityOption } from '~/utils/cityOptions'
 
 /**
- * A visitor's correction in moderation (#22): the reasons, then before → after for each field the
+ * A visitor's correction in moderation: the reasons, then before → after for each field the
  * visitor sent. Approval writes only those fields (apps/server/docs/facility-corrections.md).
  * Closed and Duplicate change nothing; the moderator unpublishes or merges from the facility.
  */

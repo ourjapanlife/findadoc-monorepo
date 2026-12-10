@@ -19,8 +19,7 @@ export function pinPosition(facility: PinSource): MapPin['position'] | undefined
 
 /**
  * The pins the search map draws. A facility with no coordinates is left out, not drawn at a
- * default spot: that put every clinic from the #21 import, which stored only a Place ID, in
- * central Tokyo.
+ * default spot, which would pile every clinic with only a Place ID in central Tokyo.
  */
 export function mapPins(facilities: readonly PinSource[]): MapPin[] {
     return facilities.flatMap(facility => {

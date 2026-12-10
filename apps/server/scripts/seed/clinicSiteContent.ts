@@ -50,7 +50,7 @@ export const showcaseClinicFacility: FacilitySeed = {
     payment_options: [],
     japanese_insurance: null,
     city_id: null,
-    // The seed row is not marked online, so it carries a fake place id (#228).
+    // The seed row is not marked online, so it carries a fake place id.
     google_place_id: 'ChIJFindadocSeedShowcase',
     source: FacilitySource.Manual,
     verification_status: FacilityVerificationStatus.UnverifiedLocation,
@@ -64,6 +64,7 @@ export const showcaseClinicFacility: FacilitySeed = {
         Locale.NeNp,
         Locale.IdId
     ],
+    care_services: [],
     opening_hours: [],
     additional_info_en: null,
     additional_info_ja: null

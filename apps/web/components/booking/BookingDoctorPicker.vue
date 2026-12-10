@@ -133,7 +133,7 @@ import { languageName } from '~/utils/languageName'
  * doctors who speak every chosen language are listed. "Any doctor" books the
  * first free doctor who speaks them, or clinic time. A clinic with interpreters
  * also lists a doctor when one interpreter covers the languages they do not
- * speak (#205); the times shown then follow that interpreter's hours.
+ * speak; the times shown then follow that interpreter's hours.
  */
 const props = defineProps<{
     practitioners: readonly BookingPractitioner[]

@@ -7,7 +7,7 @@ export type ClinicDashboardTab = typeof CLINIC_DASHBOARD_TABS[number]
 /** Who is looking at the clinic: their clinic membership (role) and whether they are an admin. */
 type ClinicViewer = Pick<BookingClinic, 'role' | 'isAdmin'>
 
-/** Clinic member: owner or staff of this clinic. Only members see its bookings (#192). */
+/** Clinic member: owner or staff of this clinic. Only members see its bookings. */
 export function isClinicMember(clinic: ClinicViewer): boolean {
     return clinic.role === ClinicMemberRole.Owner || clinic.role === ClinicMemberRole.Staff
 }
@@ -19,7 +19,7 @@ export function isClinicOwner(clinic: ClinicViewer): boolean {
 
 /**
  * Tabs this user sees on one clinic's dashboard. Clinic members get requests, the
- * calendar, and Export (#207); the clinic owner also gets Settings. Team is for the clinic owner and for an
+ * calendar, and Export; the clinic owner also gets Settings. Team is for the clinic owner and for an
  * admin. Being an admin grants no booking tab, so an admin who is not a member sees Team alone.
  */
 export function clinicDashboardTabs(clinic: ClinicViewer | null): ClinicDashboardTab[] {

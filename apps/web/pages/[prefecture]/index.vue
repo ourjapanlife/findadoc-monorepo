@@ -235,7 +235,7 @@ function facetLabel(entry: FacetChip): string {
     return hubFacetLabel(entry, locale.value, t)
 }
 
-/** "Dentistry (English-speaking)" for a language × specialty page (#367). */
+/** "Dentistry (English-speaking)" for a language × specialty page. */
 function combinationLabel(entry: FacetChip): string {
     return t('hubPage.languageSpecialtyChip', {
         specialty: hubFacetLabel({ ...entry, kind: 'specialty' }, locale.value, t),

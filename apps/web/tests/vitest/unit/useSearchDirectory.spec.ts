@@ -7,7 +7,7 @@ import { Locale, Specialty, type Facility, type HealthcareProfessional } from '@
 
 const graphQLClientRequestWithRetry = vi.fn()
 
-vi.mock('~/utils/graphql', () => ({
+vi.mock('@findadoc/web-base/utils/graphql', () => ({
     gqlClient: { request: vi.fn() },
     publicReadRequest: () => vi.fn(),
     graphQLClientRequestWithRetry: (...args: unknown[]) => graphQLClientRequestWithRetry(...args)
@@ -15,7 +15,7 @@ vi.mock('~/utils/graphql', () => ({
 
 const { useSearchDirectory } = await import('~/composables/useSearchDirectory')
 const { useSearchResultsStore } = await import('~/stores/searchResultsStore')
-const { createAppQueryClient } = await import('~/utils/queryClient')
+const { createAppQueryClient } = await import('@findadoc/web-base/utils/queryClient')
 
 const TOTAL_FACILITIES = 250
 const TARGET_CITY = 'Meguro'
@@ -152,10 +152,9 @@ describe('useSearchDirectory', () => {
 
     describe('loading the directory', () => {
         /*
-         * Regression guard for #1807. The old loader decided whether more batches remained by
-         * comparing the length of an already city-filtered batch against the batch size, so any
-         * city filter stopped pagination after the first 100 facilities. The loader now pages on
-         * the server's reported total and the size of what it actually returned.
+         * Pagination must follow the server's reported total and the size of each returned
+         * batch, never the length of a city-filtered batch, or a city filter stops after the
+         * first 100 facilities.
          */
         it('pages through every facility batch the server caps, not just the first', async () => {
             const { directory } = mount()

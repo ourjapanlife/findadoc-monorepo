@@ -11,11 +11,11 @@ import {
 } from '@findadoc/graphql'
 import { fitsFieldLimit, isValidWebsite, PUBLISHED_LOCALE_VALUES } from '@findadoc/utils'
 import { pairedPrefectureEn, pairedPrefectureJa } from '~/stores/locationsStore'
-import { ErrorCode, type ServerError } from '~/typedefs/serverResponse'
+import { ErrorCode, type ServerError } from '@findadoc/web-base/typedefs/serverResponse'
 import { validatePhoneNumber } from '~/utils/formValidations'
 
 /**
- * The clinic page correction form (#22). Pure functions only: the component keeps the draft,
+ * The clinic page correction form. Pure functions only: the component keeps the draft,
  * and this module decides what is shown and what is sent.
  *
  * The API refuses a changed field without its reason, so the form sends a field only when

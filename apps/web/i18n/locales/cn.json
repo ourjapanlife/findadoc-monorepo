@@ -72,15 +72,6 @@
     "sourceCertificate": "资格确认书（数字厅）",
     "sourceFacilitySearch": "医疗机构查询（厚生劳动省）"
   },
-  "common": {
-    "menu": "菜单",
-    "siteName": "Find a Doc, Japan",
-    "skipToContent": "跳到主要内容",
-    "loading": "加载中",
-    "close": "关闭",
-    "cancel": "取消",
-    "opensInNewTab": "（在新标签页中打开）"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "用您的语言连接您与所需的医疗服务",
@@ -141,7 +132,7 @@
   "privacyPage": {
     "heading": "隐私政策",
     "subheading": "我们收集哪些信息、为何收集、与谁共享，以及如何就您的信息联系我们。",
-    "date": "生效日期：2026年12月6日",
+    "date": "生效日期：2026年12月10日",
     "sections": {
       "whoWeAre": {
         "heading": "1. 关于我们",
@@ -171,7 +162,7 @@
         "heading": "5. 保存期限",
         "p1": "预约时上传的健康保险卡照片及其他身份证明文件会在上传30天后删除。其他预约文件在一年后删除，未提交预约的文件在24小时后删除。",
         "p2": "您的预约回答（如姓名、联系方式、出生日期和就诊原因）会在预约结束90天后删除。如果预约被取消，或诊所拒绝了申请，回答会立即删除。没有预约时间的申请，其回答在提交90天后删除；取消或拒绝时填写的说明，在填写之日或预约时间（以较早者为准）起90天后删除。此后，我们保留不含这些回答的申请记录：诊所、医生和服务、您要求的语言、您使用的网站语言、预约时间和状态，以及日期（例如您表示同意的时间）。诊所根据其自身的法律义务保存病历。账户信息在账户有效期间保存。您可以要求我们提前删除您的信息（第8节）。",
-        "p3": "您在推荐诊所或医生时填写的备注，会在审核员批准或拒绝该推荐180天后删除。如果一直未作决定，则在提交一年后删除。推荐中的其他内容（如诊所和医生信息）会保留。",
+        "p3": "您在推荐诊所或医生时填写的备注，会在审核员批准或拒绝该推荐90天后删除。如果一直未作决定，则在提交一年后删除。推荐中的其他内容（如诊所和医生信息）会保留。",
         "p4": "删除每天执行一次，因此信息可能在期限结束后最多再保留一天。"
       },
       "cookies": {
@@ -333,9 +324,11 @@
     "facilityRetry": "重试"
   },
   "searchBar": {
-    "allSpecialties": "所有专科",
+    "allSpecialties": "所有医疗",
     "resultsFound": "无结果 | 1 条结果 | {n} 条结果",
-    "allSubspecialties": "全部细分专科"
+    "allSubspecialties": "此类别全部",
+    "careServicesGroup": "诊所服务",
+    "specialtiesGroup": "医生专科"
   },
   "searchResultsList": {
     "loadMore": "加载更多",
@@ -449,7 +442,7 @@
     "noNotes": "没有备注。",
     "relationHeading": "信息来源",
     "relationUnknown": "未提供",
-    "retentionNote": "访客备注会在修正被批准或驳回 180 天后删除。",
+    "retentionNote": "访客备注会在修正被批准或驳回 90 天后删除。",
     "approveConfirm": "批准此修正吗？诊所页面上只会更改这里显示的字段。",
     "approveConfirmButton": "确认批准",
     "approved": "修正已批准。更改已保存到诊所。",
@@ -732,7 +725,9 @@
     "professionalRemoving": "更新时移除",
     "professionalRemove": "移除 {name}",
     "professionalUndo": "撤销",
-    "professionalUndoLabel": "保留 {name}"
+    "professionalUndoLabel": "保留 {name}",
+    "careServicesLabel": "提供的服务",
+    "careServicesHint": "只勾选经诊所网站或电话确认的服务。未勾选表示不明。人工流产仅在诊所注明有母体保护法指定医时勾选。"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "更新并退出",
@@ -914,7 +909,9 @@
     "heartAndCirculation": "心脏与循环",
     "lungsAndBreathing": "呼吸系统",
     "pharmacyAndGenetics": "药房与遗传",
-    "surgeryAndAnesthesia": "外科与麻醉"
+    "surgeryAndAnesthesia": "外科与麻醉",
+    "sexualAndReproductiveHealth": "性与生殖健康",
+    "lgbtqCare": "LGBTQ+医疗"
   },
   "regions": {
     "hokkaido": "北海道",
@@ -1009,31 +1006,11 @@
     "notSpecified": "未指定",
     "notFound": "未知语言"
   },
-  "themeManager": {
-    "label": "外观",
-    "light": "浅色",
-    "dark": "深色",
-    "auto": "自动"
-  },
-  "unsavedChanges": {
-    "create": {
-      "title": "未创建就离开吗？",
-      "message": "尚未创建完成。如果现在离开，已输入的所有信息将会丢失。",
-      "cancel": "继续",
-      "confirm": "离开"
-    },
-    "update": {
-      "title": "要放弃更改吗？",
-      "message": "你的更改尚未保存。如果现在离开，它们将会丢失。",
-      "cancel": "继续编辑",
-      "confirm": "放弃更改"
-    }
-  },
   "home": {
     "heroHeading": "寻找会说您语言的医生",
     "heroImageAlt": "四位来自不同背景的医护人员",
     "heroLead": "搜索日本各地的诊所和医疗专业人员，按其工作人员实际使用的语言筛选。",
-    "searchSpecialtyLabel": "您需要什么？",
+    "searchSpecialtyLabel": "您在找哪类医疗？",
     "searchLanguageLabel": "使用哪种语言？",
     "searchAreaLabel": "在哪里？",
     "searchAnyArea": "日本全国",
@@ -1045,6 +1022,7 @@
     "searchAnyCity": "所有城市",
     "searchAnyLanguage": "所有语言",
     "searchSubmit": "搜索",
+    "searchNearMe": "搜索我附近",
     "browseNeedHeading": "按需求浏览",
     "browseNeedLead": "直接找到您需要的诊疗类型。",
     "browseAreaHeading": "按地区浏览",
@@ -1065,13 +1043,57 @@
     "contributeHeading": "有我们遗漏的诊所吗？",
     "contributeBody": "任何人都可以提交诊所或医生信息。我们的审核人员会在发布前逐一核实。",
     "contributeCta": "添加医生",
-    "searchSubspecialtyLabel": "细分专科",
+    "searchSubspecialtyLabel": "具体医疗",
     "popularHeading": "热门搜索",
     "moreOptions": "更多选项",
     "allPrefecturesHeading": "都道府县一览"
   },
+  "symptoms": {
+    "chestPain": "胸痛",
+    "troubleBreathing": "呼吸困难",
+    "strokeSigns": "中风迹象",
+    "fever": "发烧",
+    "coldOrFlu": "感冒或流感",
+    "cough": "咳嗽",
+    "soreThroat": "喉咙痛",
+    "headache": "头痛",
+    "dizziness": "头晕",
+    "stomachPain": "腹痛",
+    "diarrheaOrVomiting": "腹泻或呕吐",
+    "skinRash": "皮疹或皮肤瘙痒",
+    "toothache": "牙痛",
+    "earPain": "耳痛",
+    "eyeProblem": "眼睛不适",
+    "backOrJointPain": "腰痛或关节痛",
+    "allergy": "过敏",
+    "urinaryPain": "排尿疼痛",
+    "periodProblem": "月经问题",
+    "pregnancy": "怀孕",
+    "unprotectedSex": "无保护性行为",
+    "stiWorry": "担心性传播感染",
+    "emergencyContraceptionNeed": "紧急避孕",
+    "lowMood": "情绪低落、焦虑或睡眠问题"
+  },
   "search": {
     "filters": "筛选",
+    "careSearchMode": "您想怎么查找？",
+    "careSearchModeBrowse": "从列表中选择",
+    "careSearchModeSearch": "输入您的需求",
+    "careSearchLabel": "您需要什么？",
+    "careSearchPlaceholder": "症状、医生类型或诊所名称",
+    "careSearchHint": "例如：发烧、牙医、PrEP。这只是帮您找诊所，不是医疗建议。您输入的内容不会离开此设备。",
+    "careSearchCareGroup": "诊疗",
+    "careSearchClinicsGroup": "诊所",
+    "careSearchKindArea": "诊疗领域",
+    "careSearchKindSpecialty": "医生专科",
+    "careSearchKindService": "诊所服务",
+    "careSearchCount": "无建议 | 1 条建议 | {n} 条建议",
+    "careSearchLoading": "正在加载诊所…",
+    "careSearchNoMatch": "没有匹配的结果。请换个词，或从列表中选择。",
+    "careSearchForSymptom": "适用于{symptom}",
+    "careSearchEmergency": "如果正在发生，请拨打 119 叫救护车。不确定是否紧急？可拨打 #7119 咨询（部分地区提供）。",
+    "careSearchPicked": "搜索：{care}",
+    "careSearchRemove": "移除",
     "clearFilters": "清除筛选",
     "showMap": "显示地图",
     "hideMap": "隐藏地图",
@@ -1136,7 +1158,21 @@
     "chipSelfPay": "仅限自费",
     "doctorsMatch": "{total} 位医生中有 {n} 位符合筛选条件 | {total} 位医生中有 {n} 位符合筛选条件",
     "doctorsMatchShort": "{total} 位中 {n} 位符合 | {total} 位中 {n} 位符合",
-    "matchesTag": "符合"
+    "matchesTag": "符合",
+    "openTimeLabel": "营业时间",
+    "openNow": "正在营业",
+    "openWeekends": "周末",
+    "openHolidays": "法定节假日",
+    "openAll": "所有诊所",
+    "openTimeHint": "营业中的诊所排在最前，其次是未登记营业时间的诊所。未营业的诊所会标明未营业，留在列表末尾。",
+    "openWeekendsChip": "周末营业",
+    "openHolidaysChip": "节假日营业",
+    "cardOpenNow": "营业中",
+    "cardClosedNow": "现在未营业",
+    "cardOpenWeekends": "周末营业",
+    "cardClosedWeekends": "周末休息",
+    "cardOpenHolidays": "节假日营业",
+    "cardClosedHolidays": "节假日休息"
   },
   "clinicPage": {
     "backToSearch": "返回搜索",
@@ -1306,15 +1342,6 @@
     "switchToEdit": "切换到编辑后才能修改",
     "requiredLegend": "除标注“可选”的字段外，其余均为必填。",
     "errorSummaryHeading": "保存前请修正以下字段："
-  },
-  "toast": {
-    "successTitle": "完成",
-    "warningTitle": "请检查",
-    "dangerTitle": "出了点问题",
-    "infoTitle": "提示",
-    "dismiss": "关闭",
-    "announceLabel": "通知",
-    "viewportLabel": "通知（{hotkey}）"
   },
   "bookingPage": {
     "documentTitle": "预约 · {clinic}",
@@ -1913,5 +1940,17 @@
     "PhD": "哲学博士",
     "PharmD": "药学博士",
     "PsyD": "心理学博士"
+  },
+  "careServices": {
+    "listLabel": "提供的服务",
+    "stiTesting": "性传播感染检测",
+    "hivCare": "HIV诊疗",
+    "prep": "PrEP（HIV暴露前预防）",
+    "pep": "PEP（HIV暴露后预防）",
+    "doxyPep": "Doxy-PEP（性传播感染预防）",
+    "contraception": "避孕",
+    "emergencyContraception": "紧急避孕",
+    "abortion": "人工流产",
+    "genderAffirmingCare": "性别肯定医疗"
   }
 }

@@ -1,8 +1,8 @@
 import { gql } from 'graphql-request'
-import { graphQLClientRequestWithRetry, publicReadRequest } from './graphql'
+import { graphQLClientRequestWithRetry, publicReadRequest } from '@findadoc/web-base/utils/graphql'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
 import type { FacilitySearchResult } from './searchDirectory'
-import { facilitySelection, professionalSelection } from './graphqlSelection'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 
 const PUBLIC_REQUEST_OPTIONS = {
     skipAuth: true,
@@ -103,7 +103,7 @@ export async function fetchFacilityFromApi(id: string): Promise<Facility | null>
 export async function fetchClinicById(id: string): Promise<FacilitySearchResult | null> {
     if (import.meta.server) {
         // The generate-time directory is a bundled module, not runtime config: Nitro deep-copies
-        // runtime config for every prerendered route, and the directory grows with every clinic (#21).
+        // runtime config for every prerendered route, and the directory grows with every clinic.
         const fromBundle = await clinicFromBundledDirectory(id)
         if (fromBundle !== undefined) {
             return fromBundle

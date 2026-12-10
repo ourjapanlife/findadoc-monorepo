@@ -4,7 +4,7 @@ import {
     specialtyFacetPathFromSlugs
 } from '../../utils/facetPath'
 import { prefectureHubPath } from '../../utils/hubPath'
-import { facilitySelection, professionalSelection } from '../../utils/graphqlSelection'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import { expect } from '@playwright/test'
 import { test } from './fixtures'
 import { Locale, Specialty } from '@findadoc/graphql'
@@ -129,7 +129,7 @@ test.describe('Specialty and language facet pages', () => {
     })
 
     /*
-     * The seed puts three women on record among its six Tokyo doctors (#344), so generate and the
+     * The seed puts three women on record among its six Tokyo doctors, so generate and the
      * dev server both have `/tokyo/female-doctors`. A gender with fewer than three stays a 404.
      */
     test('renders the seeded female doctors page for Tokyo and links it from the prefecture (#344)', async ({ page }) => {

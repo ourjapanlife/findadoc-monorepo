@@ -1,12 +1,12 @@
-import type { AppToast } from '~/composables/useAppToast'
-import type { ServerError } from '~/typedefs/serverResponse'
+import type { AppToast } from '@findadoc/web-base/composables/useAppToast'
+import type { ServerError } from '@findadoc/web-base/typedefs/serverResponse'
 import {
     fieldLabelKeyForServerField,
     GENERIC_FORM_ERROR_KEY,
     sentenceKeyForServerCode,
     translatedFormError,
     translationOrUndefined
-} from '~/utils/formErrorMessage'
+} from '@findadoc/web-base/utils/formErrorMessage'
 
 type Translate = (translatableString: string) => string | undefined
 type HasTranslation = (key: string) => boolean

@@ -1,5 +1,5 @@
 /**
- * Every vue-query key the web app uses (#242). Build keys here, never as string arrays in a
+ * Every vue-query key the web app uses. Build keys here, never as string arrays in a
  * component, so a write can invalidate exactly the reads it changes.
  *
  * Keys are hierarchical. Invalidating a prefix invalidates every key under it, so a facility

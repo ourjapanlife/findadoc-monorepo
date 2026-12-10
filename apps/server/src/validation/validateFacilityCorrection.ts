@@ -76,7 +76,7 @@ function contactErrors(input: gqlTypes.FacilityCorrectionInput): ValidationError
     return errors
 }
 
-/** The controlled payment list, the same check as a facility update (#20). */
+/** The controlled payment list, the same check as a facility update. */
 function paymentErrors(options: gqlTypes.PaymentOptionsInput[]): ValidationError[] {
     const result: Result<unknown> = { data: undefined, hasErrors: false, errors: [] }
     validatePaymentOptions(options, result)
@@ -109,7 +109,7 @@ function languageErrors(languages: gqlTypes.Locale[]): ValidationError[] {
 }
 
 /**
- * Checks a visitor's correction (#22). Whether the facility is published is checked
+ * Checks a visitor's correction. Whether the facility is published is checked
  * against the database by the service.
  */
 export function validateFacilityCorrectionInput(input: gqlTypes.FacilityCorrectionInput): Result<unknown> {

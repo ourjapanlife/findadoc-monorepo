@@ -82,7 +82,7 @@
     "heroHeading": "Temukan dokter yang berbicara dalam bahasa Anda",
     "heroImageAlt": "Empat tenaga kesehatan dari latar belakang yang berbeda berdiri bersama",
     "heroLead": "Cari klinik dan tenaga kesehatan di seluruh Jepang, disaring berdasarkan bahasa yang benar-benar dikuasai oleh stafnya.",
-    "searchSpecialtyLabel": "Apa yang Anda butuhkan?",
+    "searchSpecialtyLabel": "Perawatan apa yang Anda cari?",
     "searchLanguageLabel": "Dalam bahasa apa?",
     "searchAreaLabel": "Di mana?",
     "searchAnyArea": "Di mana saja di Jepang",
@@ -94,6 +94,7 @@
     "searchAnyCity": "Semua kota",
     "searchAnyLanguage": "Semua bahasa",
     "searchSubmit": "Cari",
+    "searchNearMe": "Cari di dekat saya",
     "browseNeedHeading": "Telusuri berdasarkan kebutuhan",
     "browseNeedLead": "Langsung ke jenis perawatan yang Anda cari.",
     "browseAreaHeading": "Telusuri berdasarkan wilayah",
@@ -115,18 +116,9 @@
     "contributeHeading": "Tahu klinik yang belum ada di daftar kami?",
     "contributeBody": "Siapa pun dapat mengusulkan klinik atau dokter. Moderator kami memeriksa setiap pengajuan sebelum ditayangkan.",
     "contributeCta": "Tambahkan dokter",
-    "searchSubspecialtyLabel": "Subspesialis",
+    "searchSubspecialtyLabel": "Perawatan khusus",
     "popularHeading": "Pencarian populer",
     "moreOptions": "Opsi lainnya"
-  },
-  "common": {
-    "loading": "Memuat",
-    "menu": "Menu",
-    "siteName": "Find a Doc, Japan",
-    "skipToContent": "Langsung ke konten utama",
-    "close": "Tutup",
-    "cancel": "Batal",
-    "opensInNewTab": "(terbuka di tab baru)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -236,16 +228,10 @@
     "login": "Masuk",
     "logoutToast": "Berhasil keluar"
   },
-  "themeManager": {
-    "label": "Tampilan",
-    "light": "Terang",
-    "dark": "Gelap",
-    "auto": "Otomatis"
-  },
   "privacyPage": {
     "heading": "Kebijakan Privasi",
     "subheading": "Data apa yang kami kumpulkan, mengapa kami mengumpulkannya, dengan siapa kami membagikannya, dan cara menghubungi kami tentang informasi Anda.",
-    "date": "Tanggal berlaku: 6 Desember 2026",
+    "date": "Tanggal berlaku: 10 Desember 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Siapa kami",
@@ -275,7 +261,7 @@
         "heading": "5. Berapa lama kami menyimpannya",
         "p1": "Foto kartu asuransi dan dokumen identitas lain yang diunggah bersama reservasi dihapus 30 hari setelah diunggah. File reservasi lainnya dihapus setelah satu tahun, dan file dari reservasi yang tidak pernah dikirim dihapus setelah 24 jam.",
         "p2": "Jawaban reservasi Anda, seperti nama, kontak, tanggal lahir, dan alasan kunjungan, dihapus 90 hari setelah janji temu selesai. Jika janji temu dibatalkan atau klinik menolak permintaan, jawaban langsung dihapus. Jawaban untuk permintaan tanpa waktu janji temu dihapus 90 hari setelah dikirim, dan catatan yang diberikan saat pembatalan atau penolakan dihapus 90 hari setelah catatan itu diberikan, atau 90 hari setelah waktu janji temu jika itu lebih awal. Setelah itu, kami menyimpan permintaan tanpa jawaban tersebut: klinik, dokter dan layanan, bahasa yang Anda minta, bahasa situs yang Anda gunakan, waktu dan status janji temu, serta tanggal (misalnya kapan Anda memberi persetujuan). Klinik menyimpan rekam medisnya sendiri sesuai kewajiban hukumnya sendiri. Informasi akun disimpan selama akun masih aktif. Anda dapat meminta kami menghapus informasi Anda lebih awal (bagian 8).",
-        "p3": "Catatan yang Anda tambahkan saat mengusulkan klinik atau dokter dihapus 180 hari setelah moderator menyetujui atau menolak usulan tersebut. Jika tidak ada keputusan, catatan dihapus satu tahun setelah dikirim. Bagian lain dari usulan, seperti informasi klinik dan dokter, tetap disimpan.",
+        "p3": "Catatan yang Anda tambahkan saat mengusulkan klinik atau dokter dihapus 90 hari setelah moderator menyetujui atau menolak usulan tersebut. Jika tidak ada keputusan, catatan dihapus satu tahun setelah dikirim. Bagian lain dari usulan, seperti informasi klinik dan dokter, tetap disimpan.",
         "p4": "Penghapusan berjalan sekali sehari, sehingga informasi dapat tersimpan hingga satu hari lebih lama setelah jangka waktunya berakhir."
       },
       "cookies": {
@@ -437,9 +423,11 @@
     "facilityRetry": "Coba lagi"
   },
   "searchBar": {
-    "allSpecialties": "Semua Spesialisasi",
+    "allSpecialties": "Semua perawatan",
     "resultsFound": "Tidak ada hasil | 1 hasil ditemukan | {n} hasil ditemukan",
-    "allSubspecialties": "Semua subspesialis"
+    "allSubspecialties": "Semua di bidang ini",
+    "careServicesGroup": "Layanan klinik",
+    "specialtiesGroup": "Spesialisasi dokter"
   },
   "searchResultsList": {
     "loadMore": "Muat Lebih Banyak",
@@ -562,7 +550,9 @@
     "heartAndCirculation": "Jantung dan Pembuluh Darah",
     "lungsAndBreathing": "Paru dan Pernapasan",
     "pharmacyAndGenetics": "Farmasi dan Genetika",
-    "surgeryAndAnesthesia": "Bedah dan Anestesi"
+    "surgeryAndAnesthesia": "Bedah dan Anestesi",
+    "sexualAndReproductiveHealth": "Kesehatan Seksual dan Reproduksi",
+    "lgbtqCare": "Layanan Kesehatan LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -727,7 +717,7 @@
     "noNotes": "Tidak ada catatan.",
     "relationHeading": "Sumber informasi",
     "relationUnknown": "Tidak disebutkan",
-    "retentionNote": "Catatan pengunjung dihapus 180 hari setelah koreksi disetujui atau ditolak.",
+    "retentionNote": "Catatan pengunjung dihapus 90 hari setelah koreksi disetujui atau ditolak.",
     "approveConfirm": "Setujui koreksi ini? Hanya kolom yang ditampilkan di sini yang berubah di halaman klinik.",
     "approveConfirmButton": "Ya, setujui",
     "approved": "Koreksi disetujui. Perubahan disimpan ke klinik.",
@@ -924,7 +914,9 @@
     "professionalRemoving": "Dihapus saat Perbarui",
     "professionalRemove": "Hapus {name}",
     "professionalUndo": "Batalkan",
-    "professionalUndoLabel": "Pertahankan {name}"
+    "professionalUndoLabel": "Pertahankan {name}",
+    "careServicesLabel": "Layanan yang tersedia",
+    "careServicesHint": "Centang hanya layanan yang dikonfirmasi oleh situs web klinik atau telepon. Tidak dicentang berarti tidak diketahui. Centang aborsi hanya jika klinik menyebut dokter yang ditunjuk berdasarkan Undang-Undang Kesehatan Ibu (母体保護法指定医)."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "ID Fasilitas diperlukan untuk memperbarui Fasilitas",
@@ -1074,22 +1066,52 @@
     "updatedSuccessfully": "Profil berhasil diperbarui",
     "updateFailed": "Gagal memperbarui profil"
   },
-  "unsavedChanges": {
-    "create": {
-      "title": "Keluar tanpa membuat?",
-      "message": "Data ini belum dibuat. Jika Anda keluar sekarang, semua informasi yang telah dimasukkan akan hilang.",
-      "cancel": "Tetap di sini",
-      "confirm": "Keluar"
-    },
-    "update": {
-      "title": "Buang perubahan?",
-      "message": "Perubahan Anda belum disimpan. Jika Anda keluar sekarang, perubahan tersebut akan hilang.",
-      "cancel": "Lanjutkan mengedit",
-      "confirm": "Buang perubahan"
-    }
+  "symptoms": {
+    "chestPain": "Nyeri dada",
+    "troubleBreathing": "Sulit bernapas",
+    "strokeSigns": "Tanda stroke",
+    "fever": "Demam",
+    "coldOrFlu": "Pilek atau flu",
+    "cough": "Batuk",
+    "soreThroat": "Sakit tenggorokan",
+    "headache": "Sakit kepala",
+    "dizziness": "Pusing",
+    "stomachPain": "Sakit perut",
+    "diarrheaOrVomiting": "Diare atau muntah",
+    "skinRash": "Ruam atau kulit gatal",
+    "toothache": "Sakit gigi",
+    "earPain": "Sakit telinga",
+    "eyeProblem": "Masalah mata",
+    "backOrJointPain": "Nyeri punggung atau sendi",
+    "allergy": "Alergi",
+    "urinaryPain": "Nyeri saat buang air kecil",
+    "periodProblem": "Masalah haid",
+    "pregnancy": "Kehamilan",
+    "unprotectedSex": "Hubungan seks tanpa pengaman",
+    "stiWorry": "Khawatir tentang IMS",
+    "emergencyContraceptionNeed": "Kontrasepsi darurat",
+    "lowMood": "Suasana hati buruk, cemas, atau sulit tidur"
   },
   "search": {
     "filters": "Filter",
+    "careSearchMode": "Bagaimana Anda ingin mencari?",
+    "careSearchModeBrowse": "Pilih dari daftar",
+    "careSearchModeSearch": "Ketik yang Anda butuhkan",
+    "careSearchLabel": "Apa yang Anda butuhkan?",
+    "careSearchPlaceholder": "Gejala, jenis dokter, atau nama klinik",
+    "careSearchHint": "Misalnya: demam, dokter gigi, PrEP. Ini membantu Anda menemukan klinik, bukan nasihat medis. Yang Anda ketik tetap di perangkat ini.",
+    "careSearchCareGroup": "Layanan",
+    "careSearchClinicsGroup": "Klinik",
+    "careSearchKindArea": "Bidang layanan",
+    "careSearchKindSpecialty": "Spesialisasi dokter",
+    "careSearchKindService": "Layanan klinik",
+    "careSearchCount": "Tidak ada saran | 1 saran | {n} saran",
+    "careSearchLoading": "Memuat klinik…",
+    "careSearchNoMatch": "Tidak ada yang cocok. Coba kata lain, atau pilih dari daftar.",
+    "careSearchForSymptom": "Untuk {symptom}",
+    "careSearchEmergency": "Jika sedang terjadi sekarang, hubungi 119 untuk ambulans. Tidak yakin ini darurat? Hubungi #7119 untuk saran jika tersedia di daerah Anda.",
+    "careSearchPicked": "Mencari: {care}",
+    "careSearchRemove": "Hapus",
     "clearFilters": "Hapus filter",
     "showMap": "Tampilkan peta",
     "hideMap": "Sembunyikan peta",
@@ -1154,7 +1176,21 @@
     "chipSelfPay": "Hanya bayar mandiri",
     "doctorsMatch": "{n} dari {total} dokter cocok dengan filter Anda | {n} dari {total} dokter cocok dengan filter Anda",
     "doctorsMatchShort": "{n} dari {total} cocok | {n} dari {total} cocok",
-    "matchesTag": "Cocok"
+    "matchesTag": "Cocok",
+    "openTimeLabel": "Jam buka",
+    "openNow": "Buka sekarang",
+    "openWeekends": "Akhir pekan",
+    "openHolidays": "Hari libur nasional",
+    "openAll": "Semua klinik",
+    "openTimeHint": "Klinik yang buka tampil lebih dulu, lalu klinik tanpa jam buka tercatat. Klinik yang tutup tetap ada di akhir daftar, ditandai tutup.",
+    "openWeekendsChip": "Buka akhir pekan",
+    "openHolidaysChip": "Buka hari libur nasional",
+    "cardOpenNow": "Buka sekarang",
+    "cardClosedNow": "Tutup sekarang",
+    "cardOpenWeekends": "Buka akhir pekan",
+    "cardClosedWeekends": "Tutup akhir pekan",
+    "cardOpenHolidays": "Buka hari libur nasional",
+    "cardClosedHolidays": "Tutup hari libur nasional"
   },
   "breadcrumbs": {
     "navLabel": "Navigasi jalur",
@@ -1312,15 +1348,6 @@
     "faqCardAnswer": "Menerima kartu kredit: {card}. Ada cara bayar lain tercatat, kartu kredit tidak tercantum: {noCard}. Cara bayar belum diketahui: {unknown}. Tanyakan ke klinik sebelum datang.",
     "faqWeekendQuestion": "Apakah ada klinik yang buka di akhir pekan?",
     "faqWeekendAnswer": "Buka hari Sabtu atau Minggu: {weekend}. Tidak ada jam akhir pekan yang tercantum: {weekday}. Jam buka belum diketahui: {unknown}."
-  },
-  "toast": {
-    "successTitle": "Selesai",
-    "warningTitle": "Periksa ini",
-    "dangerTitle": "Terjadi kesalahan",
-    "infoTitle": "Catatan",
-    "dismiss": "Tutup",
-    "announceLabel": "Notifikasi",
-    "viewportLabel": "Notifikasi ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "Reservasi · {clinic}",
@@ -1913,5 +1940,17 @@
     "PhD": "Doktor filsafat",
     "PharmD": "Doktor farmasi",
     "PsyD": "Doktor psikologi"
+  },
+  "careServices": {
+    "listLabel": "Layanan",
+    "stiTesting": "Tes IMS",
+    "hivCare": "Perawatan HIV",
+    "prep": "PrEP (pencegahan HIV)",
+    "pep": "PEP (setelah kemungkinan paparan HIV)",
+    "doxyPep": "Doxy-PEP (pencegahan IMS)",
+    "contraception": "Kontrasepsi",
+    "emergencyContraception": "Kontrasepsi darurat",
+    "abortion": "Aborsi",
+    "genderAffirmingCare": "Perawatan afirmasi gender"
   }
 }

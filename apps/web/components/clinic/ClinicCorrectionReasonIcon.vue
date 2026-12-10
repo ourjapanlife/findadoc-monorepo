@@ -19,7 +19,7 @@ import SvgTranslate from '~/assets/icons/translate-icon.svg'
 import SvgClose from '~/assets/icons/x-close-symbol.svg'
 
 /**
- * The site icon for a correction reason (#22). Decorative only: the label next to it carries the
+ * The site icon for a correction reason. Decorative only: the label next to it carries the
  * meaning. Outline icons take the text color as stroke, solid ones as fill.
  */
 const props = defineProps<{

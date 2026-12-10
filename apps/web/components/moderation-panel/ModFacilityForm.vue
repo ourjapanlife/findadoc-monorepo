@@ -229,6 +229,7 @@
             v-model:japanese="fields.additionalInfoJa"
         />
         <ModSupportedLanguagesField v-model="fields.supportedLanguages" />
+        <ModCareServicesField v-model="fields.careServices" />
         <ModFacilityVerificationField
             v-if="isEditFacilityScreen"
             v-model="fields.verificationStatus"
@@ -266,7 +267,7 @@ import {
     validatePostalCode,
     validateWebsite
 } from '~/utils/formValidations'
-import { formErrorKey } from '~/utils/formErrorMessage'
+import { formErrorKey } from '@findadoc/web-base/utils/formErrorMessage'
 import type { CityOption } from '~/utils/cityOptions'
 import { cityAfterPick, type SavedFacilityAddress } from '~/utils/facilityFormLocation'
 import {

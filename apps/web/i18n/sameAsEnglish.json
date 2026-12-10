@@ -14,7 +14,6 @@
     "bookingPage.placeholders.email",
     "bookingPage.placeholders.phone",
     "clinicDashboard.payment.payPay",
-    "common.siteName",
     "footer.copyright",
     "footer.npo",
     "hamburgerMenu.copyright",
@@ -36,7 +35,6 @@
     "regions.shikoku"
   ],
   "fr": [
-    "common.menu",
     "pageMeta.contactTitle",
     "contactPage.heading",
     "npoPage.contactLabel",
@@ -62,7 +60,6 @@
     "modDashboardTopbar.statusFilter"
   ],
   "it": [
-    "common.menu",
     "footer.privacy",
     "submitPage.previewLocation",
     "clinicPage.onlineBreadcrumb",
@@ -70,13 +67,11 @@
     "clinicDashboard.export.values.no"
   ],
   "pt": [
-    "common.menu",
     "submitPage.previewLocation",
     "clinicPage.onlineBreadcrumb",
     "modDashboardTopbar.statusFilter"
   ],
   "tl": [
-    "common.menu",
     "submitPage.previewLocation",
     "clinicPage.onlineBreadcrumb",
     "bookingPage.regionNotice.email",
@@ -98,14 +93,12 @@
     "modCorrectionReview.fieldWebsite"
   ],
   "vi": [
-    "common.menu",
     "submitPage.previewLocation"
   ],
   "id": [
     "bookingDashboard.columns.status",
     "bookingPage.regionNotice.email",
     "clinicPage.onlineBreadcrumb",
-    "common.menu",
     "contactPage.emailLabel",
     "moderationTable.status",
     "search.email",

@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const WEB_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../..')
-const EN_PATH = join(WEB_DIR, 'i18n/locales/en.json')
+const EN_PATH = join(WEB_DIR, '../../packages/web-base/i18n/locales/en.json')
 const HINT = (JSON.parse(readFileSync(EN_PATH, 'utf8')) as { common: { opensInNewTab: string } }).common.opensInNewTab
 
 describe('links that open a new tab', () => {

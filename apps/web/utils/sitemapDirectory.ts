@@ -7,8 +7,8 @@ import { professionalPath } from './doctorPath'
 import { hubSitemapUrls } from './hubIndex'
 import { fetchCities, type CityOption } from './cityOptions'
 import { attachProfessionalsToFacilities, facetSitemapUrls } from './facetIndex'
-import { graphqlEndpoint } from './graphqlEndpoint'
-import { facilitySelection, professionalSelection } from './graphqlSelection'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import type { FacilitySearchFilters, HealthcareProfessionalSearchFilters,
     Locale, LocalizedName, Specialty } from '@findadoc/graphql'
 
@@ -20,11 +20,11 @@ export const SITEMAP_DIRECTORY_PAGE_SIZE = 100
 
 /**
  * Entity URL prefixes. A set prefix means that kind is listed. Facility locs
- * are `facilityPath` (#1789); professional locs are `professionalPath` (#1790).
+ * are `facilityPath`; professional locs are `professionalPath`.
  * The prefix is only the enable flag. The sitemap fetch is skipped while every
  * prefix is unset so `nuxi generate` does not advertise URLs that 404.
  *
- * Hub pages (#1791) and specialty/language facets (#1792) are derived from the
+ * Hub pages and specialty/language facets are derived from the
  * facility and professional rows already fetched — not a separate kind. City
  * hubs with a single facility are omitted (noindex / thin content). Facets
  * below three matching professionals 404 and are omitted.

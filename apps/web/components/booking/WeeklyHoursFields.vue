@@ -179,8 +179,8 @@ import { intlLocale } from '~/utils/intlLocale'
 
 /**
  * One week of blocks in Japan time, a row per day. Used for the clinic's or a
- * doctor's week (ClinicWeeklyHoursEditor) and an interpreter's (#205). With
- * withRepeat, each block also picks which weeks it applies to (#203).
+ * doctor's week (ClinicWeeklyHoursEditor) and an interpreter's. With
+ * withRepeat, each block also picks which weeks it applies to.
  */
 const props = defineProps<{
     testidPrefix: string

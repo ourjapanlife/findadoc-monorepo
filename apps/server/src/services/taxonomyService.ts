@@ -18,7 +18,7 @@ import { isPublishedLocale } from '../languages/publishedLocales.js'
 import type { Result } from '../result.js'
 
 /*
- * The filter vocabulary with labels (#24), so clients do not need schema introspection.
+ * The filter vocabulary with labels, so clients do not need schema introspection.
  * The data is static and comes from @findadoc/utils. These services run no query.
  */
 

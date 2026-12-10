@@ -53,7 +53,7 @@ test.describe('Moderation edit submission topbar modals', () => {
         await failUpdateSubmission(page, 'network')
         await page.getByTestId('submission-topNav-update').click()
 
-        // A save that lost its connection may have landed, so it says so instead of inviting a resend (#219).
+        // A save that lost its connection may have landed, so it says so instead of inviting a resend.
         await expect(toastWithText(page, enUS.serverErrorMessages.writeOutcomeUnknown)).toBeVisible()
         await expect(page.getByText(enUS.modSubmissionForm.successMessageUpdated)).toHaveCount(0)
         await expect(facilityName).toHaveValue(keptName)

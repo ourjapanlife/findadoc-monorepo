@@ -167,7 +167,7 @@
 import { type Ref, computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
-import { useAppToast } from '~/composables/useAppToast'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
 import {
     hiddenFacilityNamesToKeep,
@@ -182,7 +182,7 @@ import { Gender } from '@findadoc/graphql'
 import { useI18n } from '#imports'
 import { stableStringify } from '~/utils/stableStringify'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
-import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '~/utils/formErrorMessage'
+import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
 import { mapIdsToEntities, withoutIndex } from '~/utils/moderationSearchUtils'
@@ -704,7 +704,7 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
         healthcareProfessionalSections.specialties
             = submissionData.healthcareProfessionals[0].specialties
     }
-    // A draft without a gender is UNKNOWN, like a new professional (#224).
+    // A draft without a gender is UNKNOWN, like a new professional.
     healthcareProfessionalSections.gender = hp?.gender ?? Gender.Unknown
 
     // Always include submissionData.spokenLanguages, append hp.spokenLanguages, remove duplicates
@@ -794,7 +794,7 @@ async function saveSubmissionDraft(
     }
 
     const result = await moderationSubmissionStore.updateSubmission(submissionInputVariables)
-    // Another moderator approved it while this form was open. It is read-only now (#138).
+    // Another moderator approved it while this form was open. It is read-only now.
     const leftApproved = await leaveIfAlreadyApproved(result, {
         t,
         showInfo: message => toast.info(message),

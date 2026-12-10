@@ -82,7 +82,7 @@
     "heroHeading": "당신이 쓰는 말로 진료하는 의사를 찾으세요",
     "heroImageAlt": "다양한 배경의 의료인 네 명이 함께 서 있는 모습",
     "heroLead": "일본 전역의 병원과 의료인을, 직원이 실제로 구사하는 언어로 검색하세요.",
-    "searchSpecialtyLabel": "어떤 진료가 필요하신가요?",
+    "searchSpecialtyLabel": "어떤 진료를 찾고 계신가요?",
     "searchLanguageLabel": "어떤 언어로 진료받으시겠어요?",
     "searchAreaLabel": "어느 지역인가요?",
     "searchAnyArea": "일본 전역",
@@ -94,6 +94,7 @@
     "searchAnyCity": "모든 시·구",
     "searchAnyLanguage": "모든 언어",
     "searchSubmit": "검색",
+    "searchNearMe": "내 주변 검색",
     "browseNeedHeading": "진료 분야로 찾기",
     "browseNeedLead": "필요한 진료로 바로 이동하세요.",
     "browseAreaHeading": "지역으로 찾기",
@@ -115,18 +116,9 @@
     "contributeHeading": "아직 없는 병원을 알고 계신가요?",
     "contributeBody": "누구나 병원이나 의사를 제안할 수 있습니다. 공개 전에 모더레이터가 모든 제보를 확인합니다.",
     "contributeCta": "의사 추가",
-    "searchSubspecialtyLabel": "세부 진료과",
+    "searchSubspecialtyLabel": "세부 진료",
     "popularHeading": "인기 검색",
     "moreOptions": "추가 옵션"
-  },
-  "common": {
-    "loading": "불러오는 중",
-    "menu": "메뉴",
-    "siteName": "Find a Doc, Japan",
-    "skipToContent": "본문으로 건너뛰기",
-    "close": "닫기",
-    "cancel": "취소",
-    "opensInNewTab": "(새 탭에서 열림)"
   },
   "about": {
     "heroHeading": "Find a Doc, Japan",
@@ -236,16 +228,10 @@
     "login": "로그인",
     "logoutToast": "로그아웃되었습니다"
   },
-  "themeManager": {
-    "label": "화면 모드",
-    "light": "라이트",
-    "dark": "다크",
-    "auto": "자동"
-  },
   "privacyPage": {
     "heading": "개인정보 처리방침",
     "subheading": "저희가 수집하는 정보, 수집 이유, 공유 대상, 그리고 내 정보에 대해 문의하는 방법을 안내합니다.",
-    "date": "시행일: 2026년 12월 6일",
+    "date": "시행일: 2026년 12월 10일",
     "sections": {
       "whoWeAre": {
         "heading": "1. 저희에 대해",
@@ -275,7 +261,7 @@
         "heading": "5. 보관 기간",
         "p1": "예약 시 업로드한 건강보험증 및 기타 신분증 사진은 업로드 후 30일이 지나면 삭제합니다. 그 밖의 예약 파일은 1년 후에 삭제하며, 제출되지 않은 예약의 파일은 24시간 후에 삭제합니다.",
         "p2": "이름, 연락처, 생년월일, 진료 사유 등 예약 시 입력한 답변은 예약이 끝나고 90일 후에 삭제합니다. 예약이 취소되거나 병원이 요청을 거절하면 즉시 삭제합니다. 예약 시간이 없는 요청의 답변은 보낸 날로부터 90일 후에, 취소하거나 거절할 때 남긴 메모는 남긴 날과 예약 시간 중 더 이른 때로부터 90일 후에 삭제합니다. 그 후에는 답변을 뺀 요청 기록을 남깁니다. 여기에는 병원, 의사와 서비스, 요청한 언어, 이용한 사이트 언어, 예약 시간과 상태, 그리고 동의한 시각 같은 날짜가 포함됩니다. 진료 기록은 병원이 자체 법적 의무에 따라 보관합니다. 계정 정보는 계정이 활성 상태인 동안 보관합니다. 더 빨리 삭제해 달라고 요청할 수 있습니다(8항).",
-        "p3": "병원이나 의사를 제안할 때 남긴 메모는 모더레이터가 제안을 승인하거나 거절한 날로부터 180일 후에 삭제합니다. 결정이 없으면 보낸 날로부터 1년 후에 삭제합니다. 병원과 의사 정보 등 제안의 나머지 내용은 남습니다.",
+        "p3": "병원이나 의사를 제안할 때 남긴 메모는 모더레이터가 제안을 승인하거나 거절한 날로부터 90일 후에 삭제합니다. 결정이 없으면 보낸 날로부터 1년 후에 삭제합니다. 병원과 의사 정보 등 제안의 나머지 내용은 남습니다.",
         "p4": "삭제는 하루에 한 번 실행되므로, 기간이 끝난 뒤 최대 하루 더 남아 있을 수 있습니다."
       },
       "cookies": {
@@ -437,9 +423,11 @@
     "facilityRetry": "다시 시도"
   },
   "searchBar": {
-    "allSpecialties": "모든 진료 과목",
+    "allSpecialties": "모든 진료",
     "resultsFound": "결과 없음 | 결과 1건 | 결과 {n}건",
-    "allSubspecialties": "모든 세부 진료과"
+    "allSubspecialties": "이 분야 전체",
+    "careServicesGroup": "클리닉 서비스",
+    "specialtiesGroup": "의사 전문 분야"
   },
   "searchResultsList": {
     "loadMore": "더 보기",
@@ -562,7 +550,9 @@
     "heartAndCirculation": "심장·순환기",
     "lungsAndBreathing": "호흡기",
     "pharmacyAndGenetics": "약국·유전",
-    "surgeryAndAnesthesia": "외과·마취과"
+    "surgeryAndAnesthesia": "외과·마취과",
+    "sexualAndReproductiveHealth": "성·생식 건강",
+    "lgbtqCare": "LGBTQ+ 의료"
   },
   "regions": {
     "hokkaido": "홋카이도",
@@ -727,7 +717,7 @@
     "noNotes": "메모가 없습니다.",
     "relationHeading": "정보 출처",
     "relationUnknown": "응답 없음",
-    "retentionNote": "방문자 메모는 수정이 승인되거나 거절된 지 180일 후에 삭제됩니다.",
+    "retentionNote": "방문자 메모는 수정이 승인되거나 거절된 지 90일 후에 삭제됩니다.",
     "approveConfirm": "이 수정을 승인하시겠습니까? 여기 표시된 항목만 병원 페이지에서 바뀝니다.",
     "approveConfirmButton": "예, 승인합니다",
     "approved": "수정을 승인했습니다. 변경 내용이 병원에 저장되었습니다.",
@@ -924,7 +914,9 @@
     "professionalRemoving": "업데이트 시 삭제",
     "professionalRemove": "{name} 삭제",
     "professionalUndo": "실행 취소",
-    "professionalUndoLabel": "{name} 유지"
+    "professionalUndoLabel": "{name} 유지",
+    "careServicesLabel": "제공 서비스",
+    "careServicesHint": "클리닉 웹사이트나 전화로 확인된 서비스만 체크하세요. 체크하지 않으면 '알 수 없음'입니다. 임신 중절은 클리닉이 모체보호법 지정의(母体保護法指定医)를 밝힌 경우에만 체크하세요."
   },
   "modSubmissionForm": {
     "errorMessageFacilityId": "의료기관을 업데이트하려면 의료기관 ID가 필요합니다",
@@ -1062,22 +1054,52 @@
     "updatedSuccessfully": "프로필이 업데이트되었습니다",
     "updateFailed": "프로필 업데이트에 실패했습니다"
   },
-  "unsavedChanges": {
-    "create": {
-      "title": "만들지 않고 나가시겠습니까?",
-      "message": "아직 만들어지지 않았습니다. 지금 나가면 입력한 정보가 모두 사라집니다.",
-      "cancel": "머무르기",
-      "confirm": "나가기"
-    },
-    "update": {
-      "title": "변경 사항을 버리시겠습니까?",
-      "message": "변경 사항이 저장되지 않았습니다. 지금 나가면 사라집니다.",
-      "cancel": "계속 편집",
-      "confirm": "변경 사항 버리기"
-    }
+  "symptoms": {
+    "chestPain": "가슴 통증",
+    "troubleBreathing": "호흡 곤란",
+    "strokeSigns": "뇌졸중 징후",
+    "fever": "발열",
+    "coldOrFlu": "감기 또는 독감",
+    "cough": "기침",
+    "soreThroat": "목 통증",
+    "headache": "두통",
+    "dizziness": "어지럼증",
+    "stomachPain": "복통",
+    "diarrheaOrVomiting": "설사 또는 구토",
+    "skinRash": "발진 또는 가려움",
+    "toothache": "치통",
+    "earPain": "귀 통증",
+    "eyeProblem": "눈 이상",
+    "backOrJointPain": "허리 또는 관절 통증",
+    "allergy": "알레르기",
+    "urinaryPain": "배뇨 시 통증",
+    "periodProblem": "생리 문제",
+    "pregnancy": "임신",
+    "unprotectedSex": "피임 없는 성관계",
+    "stiWorry": "성병이 걱정됨",
+    "emergencyContraceptionNeed": "응급 피임",
+    "lowMood": "우울감, 불안 또는 수면 문제"
   },
   "search": {
     "filters": "필터",
+    "careSearchMode": "어떻게 찾으시겠어요?",
+    "careSearchModeBrowse": "목록에서 고르기",
+    "careSearchModeSearch": "필요한 것을 입력",
+    "careSearchLabel": "무엇이 필요하세요?",
+    "careSearchPlaceholder": "증상, 의사 종류 또는 병원 이름",
+    "careSearchHint": "예: 발열, 치과, PrEP. 병원 찾기를 돕는 기능이며 의학적 조언이 아닙니다. 입력한 내용은 이 기기 밖으로 보내지지 않습니다.",
+    "careSearchCareGroup": "진료",
+    "careSearchClinicsGroup": "병원",
+    "careSearchKindArea": "진료 분야",
+    "careSearchKindSpecialty": "의사 전문 분야",
+    "careSearchKindService": "병원 서비스",
+    "careSearchCount": "제안 없음 | 제안 1개 | 제안 {n}개",
+    "careSearchLoading": "병원을 불러오는 중…",
+    "careSearchNoMatch": "일치하는 항목이 없습니다. 다른 단어로 찾거나 목록에서 고르세요.",
+    "careSearchForSymptom": "{symptom}일 때",
+    "careSearchEmergency": "지금 일어나고 있다면 119에 전화해 구급차를 부르세요. 응급인지 모르겠다면 #7119(운영 지역만)에 상담하세요.",
+    "careSearchPicked": "검색할 진료: {care}",
+    "careSearchRemove": "삭제",
     "clearFilters": "필터 지우기",
     "showMap": "지도 보기",
     "hideMap": "지도 숨기기",
@@ -1142,7 +1164,21 @@
     "chipSelfPay": "자비 진료만",
     "doctorsMatch": "의사 {total}명 중 {n}명이 필터와 일치 | 의사 {total}명 중 {n}명이 필터와 일치",
     "doctorsMatchShort": "{total}명 중 {n}명 일치 | {total}명 중 {n}명 일치",
-    "matchesTag": "일치"
+    "matchesTag": "일치",
+    "openTimeLabel": "진료 시간",
+    "openNow": "현재 진료 중",
+    "openWeekends": "주말",
+    "openHolidays": "공휴일",
+    "openAll": "모든 클리닉",
+    "openTimeHint": "진료 중인 클리닉이 먼저, 그다음 진료 시간이 등록되지 않은 클리닉이 표시됩니다. 진료하지 않는 클리닉도 휴진으로 표시되어 목록 끝에 남습니다.",
+    "openWeekendsChip": "주말 진료",
+    "openHolidaysChip": "공휴일 진료",
+    "cardOpenNow": "진료 중",
+    "cardClosedNow": "지금은 진료 시간이 아님",
+    "cardOpenWeekends": "주말 진료",
+    "cardClosedWeekends": "주말 휴진",
+    "cardOpenHolidays": "공휴일 진료",
+    "cardClosedHolidays": "공휴일 휴진"
   },
   "breadcrumbs": {
     "navLabel": "탐색 경로",
@@ -1312,15 +1348,6 @@
     "switchToEdit": "바꾸려면 편집으로 전환하세요",
     "requiredLegend": "\"선택\"으로 표시된 항목을 제외한 모든 항목은 필수입니다.",
     "errorSummaryHeading": "저장하기 전에 다음 항목을 고치세요:"
-  },
-  "toast": {
-    "successTitle": "완료",
-    "warningTitle": "확인해 주세요",
-    "dangerTitle": "문제가 발생했습니다",
-    "infoTitle": "안내",
-    "dismiss": "닫기",
-    "announceLabel": "알림",
-    "viewportLabel": "알림 ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "예약 · {clinic}",
@@ -1913,5 +1940,17 @@
     "PhD": "철학 박사",
     "PharmD": "약학 박사",
     "PsyD": "심리학 박사"
+  },
+  "careServices": {
+    "listLabel": "제공 서비스",
+    "stiTesting": "성병 검사",
+    "hivCare": "HIV 진료",
+    "prep": "PrEP(HIV 노출 전 예방)",
+    "pep": "PEP(HIV 노출 후 예방)",
+    "doxyPep": "Doxy-PEP(성병 예방)",
+    "contraception": "피임",
+    "emergencyContraception": "응급 피임",
+    "abortion": "임신 중절",
+    "genderAffirmingCare": "성별 확정 의료"
   }
 }

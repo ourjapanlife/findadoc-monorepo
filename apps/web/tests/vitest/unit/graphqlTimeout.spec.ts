@@ -1,11 +1,11 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest'
 import { gql } from 'graphql-request'
-import { DEFAULT_ABORT_AFTER_MS, graphQLClientRequestWithRetry } from '~/utils/graphql'
+import { DEFAULT_ABORT_AFTER_MS, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 
 /*
  * The retry loop only fires on rejection, so before `abortAfterMs` a connection the server
  * accepted and then never answered produced a promise that never settled. The search page sat
- * on skeletons indefinitely with no error. Every attempt now has a deadline and is aborted at it (#219).
+ * on skeletons indefinitely with no error. Every attempt now has a deadline and is aborted at it.
  */
 describe('graphQLClientRequestWithRetry: per-attempt deadline', () => {
     beforeEach(() => {
@@ -17,7 +17,7 @@ describe('graphQLClientRequestWithRetry: per-attempt deadline', () => {
     })
 
     /*
-     * retryAmount 0 is a single attempt. 1 allows one retry. An omitted value is a single attempt (#219).
+     * retryAmount 0 is a single attempt. 1 allows one retry. An omitted value is a single attempt.
      */
     const publicOptions = { skipAuth: true, retryAmount: 1, requestTimeoutInMilliseconds: 1 }
 

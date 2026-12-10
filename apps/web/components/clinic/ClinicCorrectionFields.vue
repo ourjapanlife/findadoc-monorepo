@@ -310,7 +310,7 @@ import {
 } from '~/utils/facilityCorrection'
 
 /**
- * One block per picked reason (#22), pre-filled with what the page shows.
+ * One block per picked reason, pre-filled with what the page shows.
  * The visitor edits the address in the site's language; the other language stays as stored and a
  * moderator checks both before approving. A city is never taken from here: the moderator picks it.
  */

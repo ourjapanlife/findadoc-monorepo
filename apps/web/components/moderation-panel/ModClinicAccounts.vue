@@ -43,13 +43,13 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import type { BookingClinic } from '@findadoc/graphql'
 import { navigateTo, useI18n } from '#imports'
-import ChikoLoader from '~/components/common/ChikoLoader.vue'
+import ChikoLoader from '@findadoc/web-base/components/common/ChikoLoader.vue'
 import { fetchAllBookingClinics } from '~/utils/booking/staffQuery'
 import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
 
 /**
  * Admins pick a clinic and open its dashboard to invite the owner and staff, or to turn
- * interpretation on. An admin who is not a member of that clinic sees no bookings there (#192).
+ * interpretation on. An admin who is not a member of that clinic sees no bookings there.
  */
 const { t } = useI18n()
 const route = useRoute()

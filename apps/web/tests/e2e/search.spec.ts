@@ -98,7 +98,7 @@ const SAPPORO_PIN = { latitude: 43.0618, longitude: 141.3545 }
 const facilities = [
     facility('f1', 'Tokyo Family Clinic', ['p1', 'p2'], 'Shibuya', 'Tokyo', SHIBUYA_PIN),
     facility('f2', 'Osaka Dental', ['p3'], 'Kita', 'Osaka', OSAKA_PIN),
-    // Imported from the Ministry of Health list (#21), so its details credit the ministry.
+    // Imported from the Ministry of Health list, so its details credit the ministry.
     {
         ...facility('f3', 'Sapporo Skin Clinic', ['p4'], 'Chuo', 'Hokkaido', SAPPORO_PIN),
         source: 'MHLW_MULTILINGUAL_INSTITUTIONS'
@@ -155,7 +155,7 @@ async function locationRequests(page: Page): Promise<number> {
     return page.evaluate(() => (window as unknown as { findadocLocationRequests: number }).findadocLocationRequests)
 }
 
-/** Every filter is in one sheet, closed on arrival (#336). */
+/** Every filter is in one sheet, closed on arrival. */
 async function openFilters(page: Page) {
     await page.getByTestId('search-filters-toggle').click()
     await expect(page.getByTestId('search-filters')).toBeVisible()
@@ -182,7 +182,7 @@ function isApiRequest(url: URL): boolean {
 const MAX_SERVABLE_PAGE = 100
 
 /**
- * The build's directory snapshot (#242). A generated site serves the seeded directory there,
+ * The build's directory snapshot. A generated site serves the seeded directory there,
  * which would paint before this file's mock answers. Each test gets no snapshot unless it
  * passes one, so the assertions stay about the mocked API.
  */
@@ -463,7 +463,7 @@ test.describe('Search page', () => {
 
             await expect(page.getByTestId('search-area').locator('option[value="hiroshima"]'))
                 .toHaveText('Hiroshima (24)')
-            // Only groups with a practiced specialty are offered, then only that group's specialties (#277).
+            // Only groups with a practiced specialty are offered, then only that group's specialties.
             const group = page.getByTestId('search-specialty-group')
             await expect(group.locator('option[value="DENTAL"]')).toHaveCount(1)
             await expect(group.locator('option[value="DERMATOLOGY"]')).toHaveCount(0)
@@ -531,14 +531,85 @@ test.describe('Search page', () => {
             await page.getByTestId('search-specialty').selectOption('DENTISTRY')
             await expect(page).toHaveURL(/specialty=dentistry/)
 
-            await page.getByTestId('search-specialty').selectOption('ORTHODONTICS')
-            await expect(page).toHaveURL(/specialty=orthodontics/)
+            await page.getByTestId('search-language').selectOption('en_US')
+            await expect(page).toHaveURL(/language=en/)
 
             await page.goBack()
 
             await expect(page).toHaveURL(/specialty=dentistry/)
+            await expect(page).not.toHaveURL(/language=/)
             await expect(page.getByTestId('search-specialty')).toHaveValue('DENTISTRY')
             await expect(page.getByRole('link', { name: 'Tokyo Family Clinic' })).toBeVisible()
+        })
+
+        test('typing care sets the same filter as the lists, and the text stays on the page (#431)', async ({ page }) => {
+            await page.goto('/search')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(3)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+
+            const apiRequests: string[] = []
+            page.on('request', request => {
+                if (isApiRequest(new URL(request.url()))) apiRequests.push(request.url())
+            })
+            await page.getByTestId('search-care-text').fill('skin doctor')
+            await expect(page.getByTestId('search-care-option-DERMATOLOGY')).toBeVisible()
+            await page.getByTestId('search-care-text').press('ArrowDown')
+            await page.getByTestId('search-care-text').press('Enter')
+
+            await expect(page).toHaveURL(/specialty=dermatology/)
+            await expect(page).not.toHaveURL(/skin/)
+            await expect(page.getByTestId('search-specialty')).toHaveValue('DERMATOLOGY')
+            // Not the list itself: focusing a <select> opens its picker on a phone.
+            await expect(page.getByTestId('search-care-mode-browse').locator('input')).toBeFocused()
+            await expect(page.getByTestId('search-specialty')).not.toBeFocused()
+            await expect(cardNames(page)).toHaveText(['Sapporo Skin Clinic'])
+            expect(apiRequests).toEqual([])
+        })
+
+        test('a symptom suggests its doctors, and an emergency symptom shows 119 first (#432)', async ({ page }) => {
+            await page.goto('/search')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(3)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+
+            await page.getByTestId('search-care-text').fill('I have a rash')
+            await expect(page.getByTestId('search-care-option-DERMATOLOGY')).toBeVisible()
+            await expect(page.getByTestId('search-care-emergency')).toHaveCount(0)
+
+            await page.getByTestId('search-care-text').fill('chest pain')
+            await expect(page.getByTestId('search-care-emergency')).toContainText('119')
+        })
+
+        test('a clinic picked by name in the search box opens its page (#431)', async ({ page }) => {
+            await page.goto('/search')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(3)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('osaka den')
+
+            await page.getByTestId('search-care-option-clinic-f2').click()
+
+            await expect(page).toHaveURL(/\/clinic\/.*--f2$/)
+        })
+
+        test('suggests only clinics the current filters show (#431)', async ({ page }) => {
+            await page.goto('/search?specialty=dermatology')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(1)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('clinic')
+
+            await expect(page.getByTestId('search-care-option-clinic-f3')).toBeVisible()
+            await expect(page.getByTestId('search-care-option-clinic-f1')).toHaveCount(0)
+
+            await page.goto('/search?prefecture=tokyo')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(1)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('osaka den')
+            await expect(page.getByTestId('search-care-no-match')).toBeVisible()
+            await expect(page.getByTestId('search-care-option-clinic-f2')).toHaveCount(0)
         })
 
         test('filtered search URLs are noindex so they do not compete with facet pages', async ({ page }) => {
@@ -705,6 +776,20 @@ test.describe('Search page', () => {
 
             await expect(page.getByTestId('search-result-card')).toHaveCount(3)
             await expect(error).toBeHidden()
+        })
+
+        test('the typed search says the directory failed, with a retry, instead of loading forever', async ({ page }) => {
+            await page.unrouteAll()
+            await mockSnapshot(page)
+            await mockApi(page, { fail: true })
+            await page.goto('/search')
+            await expect(page.getByTestId('search-load-error')).toBeVisible({ timeout: 20000 })
+
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('zzzz')
+            await expect(page.getByTestId('search-care-no-match')).toContainText(enUS.search.loadError)
+            await expect(page.getByTestId('search-care-retry')).toBeVisible()
         })
     })
 

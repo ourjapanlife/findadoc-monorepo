@@ -206,7 +206,7 @@ import {
 } from '~/utils/openingHoursEditor'
 
 /**
- * Published opening hours (#294), in Japan time, from the clinic's own site or a call — never
+ * Published opening hours, in Japan time, from the clinic's own site or a call — never
  * from Places. Laid out like the clinic dashboard's weekly hours: a row per day, a checkbox to
  * open it, and a break is the gap between two blocks. A saved form opens in preview, which
  * reads as plain times with no form controls. No blocks at all is unknown. Once any

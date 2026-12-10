@@ -205,14 +205,14 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ClinicInterpreter, Locale } from '@findadoc/graphql'
 import WeeklyHoursFields from '~/components/booking/WeeklyHoursFields.vue'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
-import { useAppToast } from '~/composables/useAppToast'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { deleteClinicInterpreter, fetchClinicInterpreters, saveClinicInterpreter } from '~/utils/booking/staffQuery'
 import { blocksOverlap, editableBlocks, hoursInput, type EditableBlock } from '~/utils/booking/weeklyHoursBlocks'
 import { languageName } from '~/utils/languageName'
 
 /**
- * A clinic's interpreters (#205, apps/server/docs/booking-interpretation.md).
+ * A clinic's interpreters (apps/server/docs/booking-interpretation.md).
  * Each choice has an "all" default: every language the clinic offers, whenever the
  * clinic is open, and no limit on visits at once.
  */

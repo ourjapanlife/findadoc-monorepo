@@ -44,7 +44,7 @@ import { Gender } from '@findadoc/graphql'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 
 /**
- * A professional's gender (#224). Unknown is the default and means nobody has checked.
+ * A professional's gender. Unknown is the default and means nobody has checked.
  * A moderator sets it only from a source, such as the clinic's site or a call, and never
  * guesses from a name or a photo. "Chose not to say" is an answer, not a blank.
  * Each choice is a pill with the same colors, so no gender gets its own color.

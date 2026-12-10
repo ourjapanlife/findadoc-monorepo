@@ -75,8 +75,8 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { BookingPractitioner, ClinicWeeklyHours } from '@findadoc/graphql'
 import BookingScheduleSelect from '~/components/booking/BookingScheduleSelect.vue'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
-import { useAppToast } from '~/composables/useAppToast'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import WeeklyHoursFields from '~/components/booking/WeeklyHoursFields.vue'
 import { jstDateKey } from '~/utils/booking/japanTime'
 import {
@@ -90,10 +90,10 @@ import {
 import { fetchClinicPractitioners, fetchClinicWeeklyHours, setClinicWeeklyHours } from '~/utils/booking/staffQuery'
 
 /**
- * The usual week in Japan time (#162), for the clinic or one doctor. Open starts
+ * The usual week in Japan time, for the clinic or one doctor. Open starts
  * are these hours plus painted windows on the calendar, minus closures and held
  * appointments. A doctor with a week of their own is booked separately. Each block
- * repeats every week, every N weeks, or on the nth weekday of the month (#203).
+ * repeats every week, every N weeks, or on the nth weekday of the month.
  */
 const props = defineProps<{
     facilityId: string

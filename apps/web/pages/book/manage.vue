@@ -141,7 +141,7 @@
 </template>
 
 <script setup lang="ts">
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookingAppointmentStatus, type PatientBookingView } from '@findadoc/graphql'
@@ -172,7 +172,7 @@ const reason = ref('')
 const confirmingCancel = ref(false)
 const cancelling = ref(false)
 const cancelError = ref(false)
-// The API refused the last call because this address made too many (#160).
+// The API refused the last call because this address made too many.
 const rateLimited = ref(false)
 const clinicBranding = useClinicBranding()
 let token = ''

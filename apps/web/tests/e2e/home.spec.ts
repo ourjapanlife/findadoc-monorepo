@@ -19,6 +19,78 @@ async function gotoSettled(page: Page, path: string) {
 }
 
 test.describe('Home page', () => {
+    /**
+     * The browser's location answer, the same in every engine: a position or a refusal. Asking is
+     * counted in `window.findadocLocationRequests`. The permission reads as not yet asked, and as
+     * denied after a refusal, as a browser reports it.
+     */
+    async function stubLocation(page: Page, answer: { latitude: number, longitude: number } | 'denied') {
+        await page.addInitScript((stub: typeof answer) => {
+            const counter = window as unknown as { findadocLocationRequests: number }
+            counter.findadocLocationRequests = 0
+            Object.defineProperty(navigator, 'geolocation', {
+                configurable: true,
+                value: {
+                    getCurrentPosition(
+                        success: (position: { coords: { latitude: number, longitude: number } }) => void,
+                        failure: (error: { code: number, PERMISSION_DENIED: number }) => void
+                    ) {
+                        counter.findadocLocationRequests++
+                        if (stub === 'denied') sessionStorage.setItem('stubLocationDenied', 'yes')
+                        setTimeout(() => (stub === 'denied'
+                            ? failure({ code: 1, PERMISSION_DENIED: 1 })
+                            : success({ coords: stub })), 50)
+                    }
+                }
+            })
+            Object.defineProperty(navigator, 'permissions', {
+                configurable: true,
+                value: {
+                    query: () => Promise.resolve({
+                        state: sessionStorage.getItem('stubLocationDenied') ? 'denied' : 'prompt',
+                        addEventListener: () => undefined
+                    })
+                }
+            })
+        }, answer)
+    }
+
+    /** The homepage is prerendered; before hydration the button only submits the form. */
+    async function waitForHydration(page: Page) {
+        await expect(page.getByTestId('home-search-entry')).toHaveAttribute('data-hydrated', 'true')
+    }
+
+    test.describe('Search near me', () => {
+        test('asks from the tap and opens /search sorted by distance, with no position in the URL', async ({ page }) => {
+            await stubLocation(page, { latitude: 35.658, longitude: 139.7016 })
+            await page.goto('/')
+            await waitForHydration(page)
+            expect(await page.evaluate(() => (window as unknown as { findadocLocationRequests: number })
+                .findadocLocationRequests)).toBe(0)
+
+            await page.getByTestId('home-language').selectOption('en')
+            await page.getByTestId('home-search-near-me').click()
+
+            await expect(page).toHaveURL(/\/search\?.*sort=near/)
+            const url = new URL(page.url())
+            expect(url.searchParams.get('language')).toBe('en')
+            expect(url.search).not.toMatch(/35\.|139\./)
+            await expect(page.getByTestId('search-near-me')).toHaveAttribute('aria-pressed', 'true')
+        })
+
+        test('opens /search unsorted, saying why, when the visitor refuses', async ({ page }) => {
+            await stubLocation(page, 'denied')
+            await page.goto('/')
+            await waitForHydration(page)
+
+            await page.getByTestId('home-search-near-me').click()
+
+            await expect(page).toHaveURL(/\/search/)
+            expect(new URL(page.url()).searchParams.get('sort')).toBeNull()
+            await expect(page.getByTestId('search-near-me-status')).toContainText(enUS.search.nearMeDenied)
+        })
+    })
+
     test.describe('Landscape mode', () => {
         test.beforeEach(async ({ page }) => {
             await page.setViewportSize({ width: 1728, height: 1077 })
@@ -84,7 +156,7 @@ test.describe('Home page', () => {
             const area = page.getByTestId('home-area')
             await expect(area.locator('option[value="hiroshima"]')).toHaveText('Hiroshima (24)')
             await expect(area.locator('option[value="tokyo"]')).toHaveCount(0)
-            // Specialties are grouped (#277), and only groups with a practiced specialty are offered.
+            // Specialties are grouped, and only groups with a practiced specialty are offered.
             const specialty = page.getByTestId('home-specialty')
             await expect(specialty.locator('optgroup')).toHaveCount(2)
             await expect(specialty.locator('optgroup').first().locator('option')).toHaveAttribute('value', 'dentistry')
@@ -102,6 +174,56 @@ test.describe('Home page', () => {
             expect(url.searchParams.get('specialty')).toBe('dentistry')
             expect(url.searchParams.get('language')).toBe('en')
             expect(url.searchParams.get('prefecture')).toBe('tokyo')
+        })
+
+        test('typed care, typo and all, reaches /search with the other fields, but the text does not', async ({ page }) => {
+            // The page is prerendered: the box exists once the script has hydrated the switch.
+            await expect(async () => {
+                await page.getByTestId('home-care-mode-search').click()
+                await expect(page.getByTestId('home-care-text')).toBeVisible({ timeout: 1000 })
+            }).toPass()
+            await page.getByTestId('home-care-text').fill('dentst')
+            await page.getByTestId('home-care-option-DENTISTRY').click()
+            await expect(page.getByTestId('home-care-picked')).toBeVisible()
+            await page.getByTestId('home-language').selectOption('en')
+            await page.getByTestId('home-search-submit').click()
+
+            await expect(page).toHaveURL(/\/search\?/)
+            const url = new URL(page.url())
+            expect(url.searchParams.get('specialty')).toBe('dentistry')
+            expect(url.searchParams.get('group')).toBe('dental')
+            expect(url.searchParams.get('language')).toBe('en')
+            expect(url.search).not.toContain('dentst')
+        })
+
+        test('keeps the list choice when the visitor tries the box and comes back', async ({ page }) => {
+            await expect(async () => {
+                await page.getByTestId('home-care-mode-search').click()
+                await expect(page.getByTestId('home-care-text')).toBeVisible({ timeout: 1000 })
+            }).toPass()
+            await page.getByTestId('home-care-mode-list').click()
+            await page.getByTestId('home-specialty').selectOption('dentistry')
+            await page.getByTestId('home-care-mode-search').click()
+            await page.getByTestId('home-care-mode-list').click()
+
+            await expect(page.getByTestId('home-specialty')).toHaveValue('dentistry')
+            await page.getByTestId('home-search-submit').click()
+            await expect(page).toHaveURL(/specialty=dentistry/)
+        })
+
+        test('keeps typed care when the visitor looks at the list and comes back', async ({ page }) => {
+            await expect(async () => {
+                await page.getByTestId('home-care-mode-search').click()
+                await expect(page.getByTestId('home-care-text')).toBeVisible({ timeout: 1000 })
+            }).toPass()
+            await page.getByTestId('home-care-text').fill('dentist')
+            await page.getByTestId('home-care-option-DENTISTRY').click()
+            await page.getByTestId('home-care-mode-list').click()
+            await page.getByTestId('home-care-mode-search').click()
+
+            await expect(page.getByTestId('home-care-picked')).toBeVisible()
+            await page.getByTestId('home-search-submit').click()
+            await expect(page).toHaveURL(/specialty=dentistry/)
         })
 
         test('the search entry can search a whole region', async ({ page }) => {

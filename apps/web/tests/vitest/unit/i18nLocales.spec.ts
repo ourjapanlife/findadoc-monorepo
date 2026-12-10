@@ -2,12 +2,16 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect } from 'chai'
-import i18nLocales from '@/i18n'
-import { allowedSameAsEnglishKeys, localeFileProblems } from '../../../i18n/checkLocaleKeys.js'
-import { duplicateMessageKeys, localeMessageProblems } from '../../../i18n/localeMessages.js'
+import i18nLocales from '@findadoc/web-base/i18n/localeList'
+import {
+    allowedSameAsEnglishKeys,
+    i18nDirectoryProblems,
+    overlappingGroups
+} from '@findadoc/web-base/i18n/checkLocaleKeys.js'
+import { duplicateMessageKeys, localeMessageProblems } from '@findadoc/web-base/i18n/localeMessages.js'
 
 const i18nDir = join(dirname(fileURLToPath(import.meta.url)), '../../../i18n')
-const localesDir = join(i18nDir, 'locales')
+const layerI18nDir = join(dirname(fileURLToPath(import.meta.url)), '../../../../../packages/web-base/i18n')
 
 describe('site UI locales', () => {
     it('lists English, then Japanese, then locales by foreign-resident population', () => {
@@ -86,27 +90,40 @@ describe('site UI locales', () => {
         expect(duplicateMessageKeys('{ "a": { "x": "1" }, "b": { "x": "1" } }')).to.deep.equal([])
     })
 
-    it('keeps every locale file aligned with English', () => {
-        const allowlist = JSON.parse(readFileSync(join(i18nDir, 'sameAsEnglish.json'), 'utf8')) as {
-            all?: string[]
-        }
-        const problems = localeFileProblems(localesDir, allowlist)
+    it('keeps every locale file in the layer and the site aligned with English', () => {
+        const problems = i18nDirectoryProblems([layerI18nDir, i18nDir])
 
         expect(problems, problems.slice(0, 12).join('\n')).to.deep.equal([])
+    })
+
+    it('lets the brand name stay English in every locale', () => {
+        const allowlist = JSON.parse(readFileSync(join(layerI18nDir, 'sameAsEnglish.json'), 'utf8')) as {
+            all?: string[]
+        }
+
         expect(allowedSameAsEnglishKeys(allowlist, 'ja.json').has('common.siteName')).to.equal(true)
     })
 
-    it('ships a JSON file for every registered site locale', () => {
-        const files = new Set(readdirSync(localesDir).filter(name => name.endsWith('.json')))
+    it('keeps each message group in either the layer or the site, not both', () => {
+        expect(overlappingGroups([layerI18nDir, i18nDir])).to.deep.equal([])
+        expect(overlappingGroups([layerI18nDir, layerI18nDir])).to.include(
+            `en.json: common: defined in ${layerI18nDir} and ${layerI18nDir}`
+        )
+    })
 
-        for (const locale of i18nLocales) {
-            const configuredFile = locale.file
-            if (configuredFile === undefined) {
-                throw new Error(`Locale ${locale.code} has no file`)
+    it('ships a JSON file in the layer and the site for every registered locale', () => {
+        for (const directory of [layerI18nDir, i18nDir]) {
+            const files = new Set(readdirSync(join(directory, 'locales')).filter(name => name.endsWith('.json')))
+
+            for (const locale of i18nLocales) {
+                const configuredFile = locale.file
+                if (configuredFile === undefined) {
+                    throw new Error(`Locale ${locale.code} has no file`)
+                }
+
+                const filename = typeof configuredFile === 'string' ? configuredFile : configuredFile.path
+                expect(files.has(filename), `${directory}: ${filename}`).to.equal(true)
             }
-
-            const filename = typeof configuredFile === 'string' ? configuredFile : configuredFile.path
-            expect(files.has(filename), filename).to.equal(true)
         }
     })
 })

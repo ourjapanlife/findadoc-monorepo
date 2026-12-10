@@ -8,7 +8,7 @@ import { logger, errorLogFields } from '../logger.js'
  *
  * - Clinic member (owner or staff): a claimed clinic_memberships row for that facility.
  *   Staff read bookings and edit the calendar. The owner also changes settings and staff.
- *   Only members see bookings (#192).
+ *   Only members see bookings.
  * - Admin: the write:clinic_memberships scope. An admin sets up clinic accounts (the
  *   clinic list, owners and staff, interpretation) and reads no booking. An admin who
  *   is also a member of a clinic sees that clinic as a member.
@@ -101,7 +101,7 @@ export async function bookingAccessFor(user: User | null | undefined): Promise<B
 
 /**
  * Clinic member: a claimed owner or staff row for this facility. Only a member reads or
- * changes the clinic's bookings, appointments, uploads, calendar, and settings (#192).
+ * changes the clinic's bookings, appointments, uploads, calendar, and settings.
  */
 export function isClinicMember(access: BookingAccess, facilityId: string | null | undefined): boolean {
     return typeof facilityId === 'string' && access.memberships.has(facilityId)

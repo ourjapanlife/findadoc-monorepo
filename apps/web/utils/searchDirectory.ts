@@ -1,4 +1,5 @@
 import {
+    CareService,
     Locale,
     Specialty,
     SpecialtyCategory,
@@ -6,8 +7,16 @@ import {
     type HealthcareProfessional,
     type PaymentType
 } from '@findadoc/graphql'
-import { formatJapanPhone, PHONE_DISPLAY, SPECIALTY_CATEGORY_MEMBERS, toJapanE164 } from '@findadoc/utils'
+import {
+    CARE_SERVICE_AREAS,
+    careServicesInArea,
+    formatJapanPhone,
+    PHONE_DISPLAY,
+    SPECIALTY_CATEGORY_MEMBERS,
+    toJapanE164
+} from '@findadoc/utils'
 import { isSearchSort, type SearchSort } from './nearMe'
+import { openTimeSearchParam, parseOpenTime, type OpenStatus, type OpenTime } from './searchOpenTime'
 import { parseRegion, regionFromAreaValue, regionOfPrefecture, regionSearchParam, type JapanRegion } from './japanRegions'
 import {
     buildPaymentParam,
@@ -44,6 +53,8 @@ export type FacilitySearchResult = Facility & {
      * match". Set by `filterDirectory`.
      */
     listedProfessionalCount?: number
+    /** Open, unknown, or closed for the "Open" pill. Set by the open-time sort; closed cards are dimmed. */
+    openStatus?: OpenStatus
 }
 
 export interface SearchFilters {
@@ -55,26 +66,47 @@ export interface SearchFilters {
      */
     region?: JapanRegion
     /**
-     * A specialty group, picked before a specialty, like a prefecture before a city (#277). Alone,
+     * A specialty group, picked before a specialty, like a prefecture before a city. Alone,
      * it matches every specialty in the group; a picked specialty narrows it.
      */
     specialtyGroup?: SpecialtyCategory
     specialties?: Specialty[]
+    /**
+     * A service picked under a care area, like a specialty. It is a fact about the clinic, so it
+     * narrows clinics and not doctors.
+     */
+    careServices?: CareService[]
     languages?: Locale[]
-    /** Doctor (医師) or dentist (歯科医師) (#336). */
+    /** Doctor (医師) or dentist (歯科医師). */
     professionalType?: ProfessionalType
-    /** Only a gender on record matches (#336). */
+    /** Only a gender on record matches. */
     gender?: DoctorGender
-    /** A clinic filter: only a checked answer matches (#336). */
+    /** A clinic filter: only a checked answer matches. */
     insurance?: InsuranceFilter
-    /** A clinic filter: a clinic that takes any of these matches (#336). */
+    /** A clinic filter: a clinic that takes any of these matches. */
     payments?: PaymentType[]
 }
 
-/** The specialties a search matches: the picked ones, or every one in the picked group. */
+/**
+ * The specialties a search matches: the picked ones, or every one in the picked group. A picked service
+ * names no specialty, and a service-only care area has none, so both return undefined.
+ */
 export function effectiveSpecialties(filters: SearchFilters): readonly Specialty[] | undefined {
     if (filters.specialties?.length) return filters.specialties
-    return filters.specialtyGroup ? SPECIALTY_CATEGORY_MEMBERS[filters.specialtyGroup] : undefined
+    if (filters.careServices?.length || !filters.specialtyGroup) return undefined
+    const members = SPECIALTY_CATEGORY_MEMBERS[filters.specialtyGroup]
+    return members.length ? members : undefined
+}
+
+/**
+ * The services a search matches: the picked one, or every service in the picked care area while no
+ * specialty is picked. Undefined when services play no part.
+ */
+export function effectiveCareServices(filters: SearchFilters): readonly CareService[] | undefined {
+    if (filters.careServices?.length) return filters.careServices
+    if (filters.specialties?.length || !filters.specialtyGroup) return undefined
+    const services = careServicesInArea(filters.specialtyGroup)
+    return services.length ? services : undefined
 }
 
 export interface SearchQueryState extends SearchFilters {
@@ -84,6 +116,8 @@ export interface SearchQueryState extends SearchFilters {
      * position: a shared link sorts for the person who opens it, from where they are.
      */
     sort?: SearchSort
+    /** The "Open" pill. Omitted from the URL when it is the default, open now. */
+    openTime?: OpenTime
     /** 1-based load-more page. Omitted from the URL when it is 1. */
     page?: number
 }
@@ -141,7 +175,7 @@ function intersects<T>(selected: readonly T[] | undefined, actual: readonly T[] 
 
 /**
  * Whether one professional matches every doctor-level filter: specialty, language, type, and
- * gender. The clinic page and the details panel use it to put matches first (#336).
+ * gender. The clinic page and the details panel use it to put matches first.
  */
 export function matchesProfessional(professional: HealthcareProfessional, filters: SearchFilters): boolean {
     return intersects(effectiveSpecialties(filters), professional.specialties)
@@ -156,12 +190,17 @@ export function hasProfessionalFilters(filters: SearchFilters): boolean {
       || filters.gender)
 }
 
+/** Whether the facility lists one of the services a search asks for. An empty list is unknown and never matches. */
+function offersCareService(facility: Facility, services: readonly CareService[] | undefined): boolean {
+    return Boolean(services?.length) && (facility.careServices ?? []).some(service => services?.includes(service))
+}
+
 /** Insurance and payment are facts about the clinic, so they narrow clinics and never doctors. */
 function matchesClinic(facility: Facility, filters: SearchFilters): boolean {
     return matchesInsurance(facility, filters.insurance) && matchesPayment(facility, filters.payments)
 }
 
-/** True when the facility itself lists every requested language (#19). Facility languages name no doctor. */
+/** True when the facility itself lists every requested language. Facility languages name no doctor. */
 function facilitySpeaksAll(facility: Facility, languages: readonly Locale[]): boolean {
     const supported = facility.supportedLanguages ?? []
     return languages.every(language => supported.includes(language))
@@ -171,14 +210,16 @@ function facilitySpeaksAll(facility: Facility, languages: readonly Locale[]): bo
  * Facilities matching the location filters, each carrying the professionals who match the
  * specialty and language filters.
  *
- * A facility with no listed doctor is still a result (#21): many come from the ministry's list
+ * A facility with no listed doctor is still a result: many come from the ministry's list
  * of institutions that accept foreign patients, and feedback fills in the doctors later.
  * - No specialty or language: every facility in the location, with whatever doctors it has.
  * - Language only: a facility that lists every requested language itself, or one with a
  *   matching doctor.
  * - A specialty, a type, or a gender: only facilities with a matching doctor, since a facility
  *   has none of those. Facility languages do not count there.
- * - Insurance and payment narrow the facilities and leave their doctors alone (#336).
+ * - Insurance and payment narrow the facilities and leave their doctors alone.
+ * - A care area also matches a facility that offers one of its services, and a picked service
+ *   matches only those. Such a facility carries the doctors who match the other doctor filters.
  * Facilities with a matching doctor come first, in directory order.
  */
 export function filterDirectory(
@@ -186,38 +227,81 @@ export function filterDirectory(
     professionals: readonly HealthcareProfessional[],
     filters: SearchFilters
 ): FacilitySearchResult[] {
+    const specialties = effectiveSpecialties(filters)
+    const services = effectiveCareServices(filters)
+    // The same doctor filters without the care area, for a facility that matches through a service.
+    const otherDoctorFilters: SearchFilters = { ...filters, specialtyGroup: undefined, specialties: undefined }
     const listedProfessionalIds = new Set<string>()
     const matchingProfessionals = new Map<string, HealthcareProfessional>()
+    const otherMatchingProfessionals = new Map<string, HealthcareProfessional>()
     for (const professional of professionals) {
         listedProfessionalIds.add(professional.id)
         if (matchesProfessional(professional, filters)) {
             matchingProfessionals.set(professional.id, professional)
         }
+        if (services && matchesProfessional(professional, otherDoctorFilters)) {
+            otherMatchingProfessionals.set(professional.id, professional)
+        }
     }
 
     const languages = filters.languages ?? []
-    const needsDoctor = (effectiveSpecialties(filters)?.length ?? 0) > 0
-      || filters.professionalType !== undefined
-      || filters.gender !== undefined
+    const needsOtherDoctor = filters.professionalType !== undefined || filters.gender !== undefined
     const withDoctors: FacilitySearchResult[] = []
     const withoutDoctors: FacilitySearchResult[] = []
     for (const facility of facilities) {
         if (!matchesLocation(facility, filters) || !matchesClinic(facility, filters)) continue
 
         const professionalIds = facility.healthcareProfessionalIds ?? []
-        const healthcareProfessionals = professionalIds
-            .map(id => matchingProfessionals.get(id))
-            .filter((professional): professional is HealthcareProfessional => !!professional)
         const listedProfessionalCount = professionalIds.filter(id => listedProfessionalIds.has(id)).length
+        const pick = (matching: Map<string, HealthcareProfessional>) => professionalIds
+            .map(id => matching.get(id))
+            .filter((professional): professional is HealthcareProfessional => !!professional)
 
+        const bySpecialty = specialties ? pick(matchingProfessionals) : []
+        if (bySpecialty.length) {
+            withDoctors.push({ ...facility, healthcareProfessionals: bySpecialty, listedProfessionalCount })
+            continue
+        }
+
+        // No care filter at all, or a facility that offers a requested service.
+        const noCareFilter = !specialties && !services
+        if (!noCareFilter && !offersCareService(facility, services)) continue
+
+        const healthcareProfessionals = pick(noCareFilter ? matchingProfessionals : otherMatchingProfessionals)
         if (healthcareProfessionals.length) {
             withDoctors.push({ ...facility, healthcareProfessionals, listedProfessionalCount })
-        } else if (!needsDoctor && facilitySpeaksAll(facility, languages)) {
+        } else if (!needsOtherDoctor && facilitySpeaksAll(facility, languages)) {
             withoutDoctors.push({ ...facility, healthcareProfessionals, listedProfessionalCount })
         }
     }
 
     return [...withDoctors, ...withoutDoctors]
+}
+
+/**
+ * The care a search can still match once its care filter is dropped: the specialties of the matching
+ * doctors and the services of the matching clinics. The picker offers only these, so a choice never
+ * leads to an empty list.
+ */
+export function offeredCare(
+    facilities: readonly Facility[],
+    professionals: readonly HealthcareProfessional[],
+    filters: SearchFilters
+): { specialties: Specialty[], services: Set<CareService> } {
+    const withoutCare = { ...filters, specialtyGroup: undefined, specialties: undefined, careServices: undefined }
+    const specialties = new Set<Specialty>()
+    const services = new Set<CareService>()
+    for (const facility of filterDirectory(facilities, professionals, withoutCare)) {
+        for (const service of facility.careServices ?? []) {
+            services.add(service)
+        }
+        for (const professional of facility.healthcareProfessionals) {
+            for (const specialty of professional.specialties ?? []) {
+                specialties.add(specialty)
+            }
+        }
+    }
+    return { specialties: [...specialties], services }
 }
 
 const SPECIALTY_VALUES = Object.values(Specialty) as Specialty[]
@@ -280,6 +364,18 @@ function parseSpecialtyGroup(raw: string | undefined): SpecialtyCategory | undef
     return GROUP_VALUES.find(group => group === raw || specialtyGroupSearchParam(group) === raw.toLowerCase())
 }
 
+const CARE_SERVICE_VALUES = Object.values(CareService) as CareService[]
+
+/** `sti-testing` in the URL, like a care area's param. */
+export function careServiceSearchParam(service: CareService): string {
+    return service.toLowerCase().replaceAll('_', '-')
+}
+
+function parseCareService(raw: string | undefined): CareService | undefined {
+    if (!raw) return undefined
+    return CARE_SERVICE_VALUES.find(service => service === raw || careServiceSearchParam(service) === raw.toLowerCase())
+}
+
 function parseSpecialty(raw: string | undefined): Specialty | undefined {
     if (!raw) return undefined
     if (SPECIALTY_SET.has(raw)) return raw as Specialty
@@ -319,6 +415,15 @@ function parsePage(raw: string | undefined): number | undefined {
 }
 
 /**
+ * The care area a picked service sits under: the linked area when it holds the service, else the
+ * service's first area. A `?service=prep` link then shows its area and service in the picker.
+ */
+function careAreaForService(service: CareService, linked: SpecialtyCategory | undefined): SpecialtyCategory {
+    const areas = CARE_SERVICE_AREAS[service]
+    return linked && areas.includes(linked) ? linked : areas[0] ?? SpecialtyCategory.SexualAndReproductiveHealth
+}
+
+/**
  * Reads the search state out of the URL, dropping anything that is not a real specialty or
  * language so a mistyped or stale link degrades to a broader search rather than an empty one.
  *
@@ -328,6 +433,9 @@ function parsePage(raw: string | undefined): number | undefined {
  */
 export function parseSearchQuery(query: SearchLocationQuery): SearchQueryState {
     const specialty = parseSpecialty(firstString(query.specialty))
+    // A specialty and a service are two answers to the same question; the specialty wins.
+    const service = specialty ? undefined : parseCareService(firstString(query.service))
+    const group = parseSpecialtyGroup(firstString(query.group))
     const language = parseLanguage(firstString(query.language))
     const placeParam = parsePlace(firstString(query.prefecture))
     // `?prefecture=kanto` is the homepage's whole-region option submitted before hydration.
@@ -338,8 +446,9 @@ export function parseSearchQuery(query: SearchLocationQuery): SearchQueryState {
         city: parsePlace(firstString(query.city)),
         prefecture,
         region: parseRegionFor(firstString(query.region), prefecture) ?? regionFromPlace,
-        specialtyGroup: parseSpecialtyGroup(firstString(query.group)),
+        specialtyGroup: service ? careAreaForService(service, group) : group,
         specialties: specialty ? [specialty] : undefined,
+        careServices: service ? [service] : undefined,
         languages: language ? [language] : undefined,
         professionalType: parseFixedWord(firstString(query.type), isProfessionalType),
         gender: parseFixedWord(firstString(query.gender), isDoctorGender),
@@ -347,7 +456,8 @@ export function parseSearchQuery(query: SearchLocationQuery): SearchQueryState {
         payments: parsePaymentParam(firstString(query.payment)),
         facilityId: firstString(query.facility),
         page: parsePage(firstString(query.page)),
-        sort: parseSort(firstString(query.sort))
+        sort: parseSort(firstString(query.sort)),
+        openTime: parseOpenTime(firstString(query.open))
     }
 }
 
@@ -357,6 +467,7 @@ export function buildSearchQuery(state: SearchQueryState): Record<string, string
 
     if (state.specialtyGroup) query.group = specialtyGroupSearchParam(state.specialtyGroup)
     if (state.specialties?.[0]) query.specialty = specialtySearchParam(state.specialties[0])
+    else if (state.careServices?.[0]) query.service = careServiceSearchParam(state.careServices[0])
     if (state.languages?.[0]) query.language = languageSearchParam(state.languages[0])
     if (state.region) query.region = regionSearchParam(state.region)
     if (state.prefecture) query.prefecture = prefectureSearchParam(state.prefecture)
@@ -366,6 +477,8 @@ export function buildSearchQuery(state: SearchQueryState): Record<string, string
     if (state.insurance) query.insurance = state.insurance
     if (state.payments?.length) query.payment = buildPaymentParam(state.payments)
     if (state.sort) query.sort = state.sort
+    const open = openTimeSearchParam(state.openTime)
+    if (open) query.open = open
     if ((state.page ?? 1) > 1) query.page = String(state.page)
     if (state.facilityId) query.facility = state.facilityId
 
@@ -381,6 +494,7 @@ export function sameSearchQueryState(left: SearchLocationQuery, right: SearchLoc
       && a.region === b.region
       && a.specialtyGroup === b.specialtyGroup
       && (a.specialties?.[0] ?? '') === (b.specialties?.[0] ?? '')
+      && (a.careServices?.[0] ?? '') === (b.careServices?.[0] ?? '')
       && (a.languages?.[0] ?? '') === (b.languages?.[0] ?? '')
       && a.professionalType === b.professionalType
       && a.gender === b.gender
@@ -388,12 +502,13 @@ export function sameSearchQueryState(left: SearchLocationQuery, right: SearchLoc
       && buildPaymentParam(a.payments ?? []) === buildPaymentParam(b.payments ?? [])
       && a.facilityId === b.facilityId
       && a.sort === b.sort
+      && a.openTime === b.openTime
       && (a.page ?? 1) === (b.page ?? 1)
 }
 
 export function hasActiveFilters(filters: SearchFilters): boolean {
     return !!(filters.city || filters.prefecture || filters.region || filters.specialtyGroup || filters.specialties?.length
-      || filters.languages?.length || countMoreFilters(filters))
+      || filters.careServices?.length || filters.languages?.length || countMoreFilters(filters))
 }
 
 /** How many "More filters" are set: one per type, gender, and insurance, one per payment type. */
@@ -432,7 +547,7 @@ function facilityPlaceId(googlePlaceId: string | null | undefined, stored: strin
 
 /**
  * The "Open in Maps" link. A stored place id opens that one place; a name search would also
- * list nearby clinics with similar names (#228).
+ * list nearby clinics with similar names.
  */
 export function facilityMapsUrl(facility: {
     nameEn?: string | null

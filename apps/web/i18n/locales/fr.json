@@ -78,15 +78,6 @@
     "sourceCertificate": "Attestation d'éligibilité (Agence du numérique)",
     "sourceFacilitySearch": "Recherche d'établissements de santé (ministère de la Santé, du Travail et des Affaires sociales)"
   },
-  "common": {
-    "menu": "Menu",
-    "siteName": "Find a Doc, Japan",
-    "skipToContent": "Aller au contenu principal",
-    "loading": "Chargement",
-    "close": "Fermer",
-    "cancel": "Annuler",
-    "opensInNewTab": "(s’ouvre dans un nouvel onglet)"
-  },
   "about": {
     "heroHeading": "Find a Doc, Japan",
     "heroSubheading": "Nous vous connectons aux services de santé dont vous avez besoin, dans votre langue",
@@ -147,7 +138,7 @@
   "privacyPage": {
     "heading": "Politique de confidentialité",
     "subheading": "Ce que nous collectons, pourquoi, avec qui nous le partageons, et comment nous contacter au sujet de vos informations.",
-    "date": "Date d'entrée en vigueur : 6 décembre 2026",
+    "date": "Date d'entrée en vigueur : 10 décembre 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Qui nous sommes",
@@ -177,7 +168,7 @@
         "heading": "5. Durée de conservation",
         "p1": "Les photos de cartes d'assurance et autres pièces d'identité envoyées avec un rendez-vous sont supprimées 30 jours après leur envoi. Les autres fichiers de rendez-vous sont supprimés au bout d'un an, et les fichiers d'une demande jamais envoyée au bout de 24 heures.",
         "p2": "Vos réponses au formulaire de rendez-vous, comme votre nom, vos coordonnées, votre date de naissance et le motif de la visite, sont supprimées 90 jours après la fin du rendez-vous. Si le rendez-vous est annulé ou si la clinique refuse la demande, elles sont supprimées immédiatement. Les réponses à une demande sans horaire de rendez-vous sont supprimées 90 jours après son envoi, et une note jointe à une annulation ou à un refus est supprimée 90 jours après cette annulation ou ce refus, ou 90 jours après l'horaire du rendez-vous si cette date est antérieure. Ensuite, nous gardons la demande sans ces réponses : la clinique, le médecin et le service, les langues demandées, la langue du site que vous avez utilisée, l'horaire et le statut du rendez-vous, et les dates (par exemple celle de votre consentement). La clinique conserve ses propres dossiers médicaux selon ses propres obligations légales. Les informations de compte sont conservées tant que le compte est actif. Vous pouvez nous demander de supprimer vos informations plus tôt (section 8).",
-        "p3": "Les remarques que vous ajoutez en suggérant une clinique ou un médecin sont supprimées 180 jours après qu'un modérateur a accepté ou refusé la suggestion. Sans décision, elles sont supprimées un an après leur envoi. Le reste de la suggestion, comme les informations sur la clinique et le médecin, est conservé.",
+        "p3": "Les remarques que vous ajoutez en suggérant une clinique ou un médecin sont supprimées 90 jours après qu'un modérateur a accepté ou refusé la suggestion. Sans décision, elles sont supprimées un an après leur envoi. Le reste de la suggestion, comme les informations sur la clinique et le médecin, est conservé.",
         "p4": "La suppression a lieu une fois par jour : les informations peuvent donc rester jusqu'à un jour de plus après la fin de leur délai."
       },
       "cookies": {
@@ -339,9 +330,11 @@
     "facilityRetry": "Réessayer"
   },
   "searchBar": {
-    "allSpecialties": "Toutes les spécialités",
+    "allSpecialties": "Tous les soins",
     "resultsFound": "Aucun résultat | 1 résultat trouvé | {n} résultats trouvés",
-    "allSubspecialties": "Toutes les sous-spécialités"
+    "allSubspecialties": "Tout dans ce domaine",
+    "careServicesGroup": "Services de la clinique",
+    "specialtiesGroup": "Spécialités des médecins"
   },
   "searchResultsList": {
     "loadMore": "Charger plus",
@@ -449,7 +442,7 @@
     "noNotes": "Aucune note.",
     "relationHeading": "Source de l’information",
     "relationUnknown": "Non précisé",
-    "retentionNote": "La note du visiteur est supprimée 180 jours après l’approbation ou le refus de la correction.",
+    "retentionNote": "La note du visiteur est supprimée 90 jours après l’approbation ou le refus de la correction.",
     "approveConfirm": "Approuver cette correction ? Seuls les champs affichés ici changent sur la page de la clinique.",
     "approveConfirmButton": "Oui, approuver",
     "approved": "Correction approuvée. La modification est enregistrée dans la clinique.",
@@ -615,7 +608,9 @@
     "heartAndCirculation": "Cœur et circulation",
     "lungsAndBreathing": "Poumons et respiration",
     "pharmacyAndGenetics": "Pharmacie et génétique",
-    "surgeryAndAnesthesia": "Chirurgie et anesthésie"
+    "surgeryAndAnesthesia": "Chirurgie et anesthésie",
+    "sexualAndReproductiveHealth": "Santé sexuelle et reproductive",
+    "lgbtqCare": "Soins LGBTQ+"
   },
   "regions": {
     "hokkaido": "Hokkaido",
@@ -783,7 +778,9 @@
     "professionalRemoving": "Retiré à la mise à jour",
     "professionalRemove": "Retirer {name}",
     "professionalUndo": "Annuler",
-    "professionalUndoLabel": "Garder {name}"
+    "professionalUndoLabel": "Garder {name}",
+    "careServicesLabel": "Prestations proposées",
+    "careServicesHint": "Ne cochez que les prestations confirmées par le site de la clinique ou un appel. Non coché signifie inconnu. Ne cochez l'avortement que si la clinique nomme un médecin désigné au titre de la loi japonaise sur la santé maternelle (母体保護法指定医)."
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "Mettre à jour et quitter",
@@ -1015,31 +1012,11 @@
     "notSpecified": "Non précisé",
     "notFound": "Langue inconnue"
   },
-  "themeManager": {
-    "label": "Apparence",
-    "light": "Clair",
-    "dark": "Sombre",
-    "auto": "Automatique"
-  },
-  "unsavedChanges": {
-    "create": {
-      "title": "Quitter sans créer ?",
-      "message": "Cela n'a pas encore été créé. Si vous quittez maintenant, toutes les informations saisies seront perdues.",
-      "cancel": "Rester",
-      "confirm": "Quitter"
-    },
-    "update": {
-      "title": "Ignorer les modifications ?",
-      "message": "Vos modifications n'ont pas été enregistrées. Si vous quittez maintenant, elles seront perdues.",
-      "cancel": "Continuer la modification",
-      "confirm": "Ignorer les modifications"
-    }
-  },
   "home": {
     "heroHeading": "Trouvez un médecin qui parle votre langue",
     "heroImageAlt": "Quatre professionnels de santé d’origines différentes côte à côte",
     "heroLead": "Recherchez des cliniques et des professionnels de santé partout au Japon, filtrés selon les langues que leur personnel parle réellement.",
-    "searchSpecialtyLabel": "De quoi avez-vous besoin ?",
+    "searchSpecialtyLabel": "Quel type de soins cherchez-vous ?",
     "searchLanguageLabel": "Dans quelle langue ?",
     "searchAreaLabel": "Où ?",
     "searchAnyArea": "Partout au Japon",
@@ -1051,6 +1028,7 @@
     "searchAnyCity": "N'importe quelle ville",
     "searchAnyLanguage": "Toutes les langues",
     "searchSubmit": "Rechercher",
+    "searchNearMe": "Rechercher près de moi",
     "browseNeedHeading": "Parcourir par besoin",
     "browseNeedLead": "Accédez directement à un type de soins.",
     "browseAreaHeading": "Parcourir par région",
@@ -1072,12 +1050,56 @@
     "contributeHeading": "Vous connaissez une clinique qui nous manque ?",
     "contributeBody": "Toute personne peut proposer une clinique ou un médecin. Nos modérateurs vérifient chaque proposition avant sa publication.",
     "contributeCta": "Ajouter un médecin",
-    "searchSubspecialtyLabel": "Sous-spécialité",
+    "searchSubspecialtyLabel": "Soins précis",
     "popularHeading": "Recherches fréquentes",
     "moreOptions": "Plus d'options"
   },
+  "symptoms": {
+    "chestPain": "Douleur thoracique",
+    "troubleBreathing": "Difficulté à respirer",
+    "strokeSigns": "Signes d’AVC",
+    "fever": "Fièvre",
+    "coldOrFlu": "Rhume ou grippe",
+    "cough": "Toux",
+    "soreThroat": "Mal de gorge",
+    "headache": "Mal de tête",
+    "dizziness": "Vertiges",
+    "stomachPain": "Mal de ventre",
+    "diarrheaOrVomiting": "Diarrhée ou vomissements",
+    "skinRash": "Éruption ou démangeaisons",
+    "toothache": "Mal de dents",
+    "earPain": "Mal d’oreille",
+    "eyeProblem": "Problème aux yeux",
+    "backOrJointPain": "Mal de dos ou douleurs articulaires",
+    "allergy": "Allergie",
+    "urinaryPain": "Douleur en urinant",
+    "periodProblem": "Problèmes de règles",
+    "pregnancy": "Grossesse",
+    "unprotectedSex": "Rapport sexuel non protégé",
+    "stiWorry": "Inquiétude au sujet d’une IST",
+    "emergencyContraceptionNeed": "Contraception d’urgence",
+    "lowMood": "Moral bas, anxiété ou troubles du sommeil"
+  },
   "search": {
     "filters": "Filtres",
+    "careSearchMode": "Comment voulez-vous chercher ?",
+    "careSearchModeBrowse": "Choisir dans une liste",
+    "careSearchModeSearch": "Saisir votre besoin",
+    "careSearchLabel": "De quoi avez-vous besoin ?",
+    "careSearchPlaceholder": "Un symptôme, un type de médecin ou le nom d’une clinique",
+    "careSearchHint": "Par exemple : fièvre, dentiste, PrEP. Cela aide à trouver une clinique ; ce n’est pas un avis médical. Ce que vous saisissez reste sur cet appareil.",
+    "careSearchCareGroup": "Soins",
+    "careSearchClinicsGroup": "Cliniques",
+    "careSearchKindArea": "Domaine de soins",
+    "careSearchKindSpecialty": "Spécialité du médecin",
+    "careSearchKindService": "Service de la clinique",
+    "careSearchCount": "Aucune suggestion | 1 suggestion | {n} suggestions",
+    "careSearchLoading": "Chargement des cliniques…",
+    "careSearchNoMatch": "Aucun résultat. Essayez un autre mot ou parcourez les listes.",
+    "careSearchForSymptom": "En cas de {symptom}",
+    "careSearchEmergency": "Si cela se produit maintenant, appelez le 119 pour une ambulance. Pas sûr que ce soit une urgence ? Appelez le #7119 pour un conseil, là où ce service existe.",
+    "careSearchPicked": "Recherche : {care}",
+    "careSearchRemove": "Retirer",
     "clearFilters": "Effacer les filtres",
     "showMap": "Afficher la carte",
     "hideMap": "Masquer la carte",
@@ -1142,7 +1164,21 @@
     "chipSelfPay": "Paiement intégral uniquement",
     "doctorsMatch": "{n} médecin sur {total} correspond à vos filtres | {n} médecins sur {total} correspondent à vos filtres",
     "doctorsMatchShort": "{n} sur {total} correspond | {n} sur {total} correspondent",
-    "matchesTag": "Correspond"
+    "matchesTag": "Correspond",
+    "openTimeLabel": "Horaires",
+    "openNow": "Ouvert maintenant",
+    "openWeekends": "Week-ends",
+    "openHolidays": "Jours fériés",
+    "openAll": "Toutes les cliniques",
+    "openTimeHint": "Les cliniques ouvertes s'affichent en premier, puis celles sans horaires indiqués. Les cliniques fermées restent en fin de liste, marquées comme fermées.",
+    "openWeekendsChip": "Ouvert le week-end",
+    "openHolidaysChip": "Ouvert les jours fériés",
+    "cardOpenNow": "Ouvert maintenant",
+    "cardClosedNow": "Fermé maintenant",
+    "cardOpenWeekends": "Ouvert le week-end",
+    "cardClosedWeekends": "Fermé le week-end",
+    "cardOpenHolidays": "Ouvert les jours fériés",
+    "cardClosedHolidays": "Fermé les jours fériés"
   },
   "clinicPage": {
     "backToSearch": "Retour à la recherche",
@@ -1312,15 +1348,6 @@
     "switchToEdit": "Passez en Modifier pour changer",
     "requiredLegend": "Tous les champs sont obligatoires, sauf ceux marqués facultatifs.",
     "errorSummaryHeading": "Corrigez ces champs avant d’enregistrer :"
-  },
-  "toast": {
-    "successTitle": "Terminé",
-    "warningTitle": "À vérifier",
-    "dangerTitle": "Un problème est survenu",
-    "infoTitle": "Remarque",
-    "dismiss": "Fermer",
-    "announceLabel": "Message",
-    "viewportLabel": "Messages ({hotkey})"
   },
   "bookingPage": {
     "documentTitle": "Réserver · {clinic}",
@@ -1913,5 +1940,17 @@
     "PhD": "Docteur en philosophie",
     "PharmD": "Docteur en pharmacie",
     "PsyD": "Docteur en psychologie"
+  },
+  "careServices": {
+    "listLabel": "Prestations",
+    "stiTesting": "Dépistage des IST",
+    "hivCare": "Suivi du VIH",
+    "prep": "PrEP (prévention du VIH)",
+    "pep": "PEP (après une exposition possible au VIH)",
+    "doxyPep": "Doxy-PEP (prévention des IST)",
+    "contraception": "Moyens de contraception",
+    "emergencyContraception": "Contraception d'urgence",
+    "abortion": "Avortement (IVG)",
+    "genderAffirmingCare": "Soins d'affirmation de genre"
   }
 }

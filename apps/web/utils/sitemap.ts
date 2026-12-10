@@ -1,6 +1,6 @@
 import { guidePath, publishedGuides, type Guide } from './guides'
 import { localizedPath } from './localePath'
-import { PAGE_META_TITLE_ROUTES } from './pageTitles'
+import { PAGE_META_TITLE_ROUTES, type PageMetaTitleKey } from './pageTitles'
 import { hreflangAlternates, indexableLocaleCodes, ROBOTS_DISALLOW_PATHS, type HreflangAlternate } from './seo'
 
 /**
@@ -42,6 +42,29 @@ export function withLocaleAlternates<T extends { loc: string, lastmod?: string }
 }
 
 /**
+ * When each marketing page's text last changed, as its sitemap `lastmod`. Bump a page's date
+ * in the change that rewrites its copy or head. Not the build time: a date that moves on every
+ * deploy tells search engines nothing, and they learn to ignore the site's `lastmod`.
+ */
+export const MARKETING_PAGE_LASTMOD = {
+    homeTitle: '2026-12-07',
+    aboutTitle: '2026-12-07',
+    submitTitle: '2026-12-07',
+    termsTitle: '2026-12-07',
+    privacyTitle: '2026-12-07',
+    npoTitle: '2026-12-07',
+    insuranceTitle: '2026-12-07',
+    searchTitle: '2026-12-07',
+    contactTitle: '2026-12-07'
+} as const satisfies Record<PageMetaTitleKey, string>
+
+/** Marketing pages with their `lastmod`, before locale alternates. */
+export function marketingSitemapEntries(): Array<{ loc: string, lastmod: string }> {
+    return (Object.entries(PAGE_META_TITLE_ROUTES) as Array<[PageMetaTitleKey, string]>)
+        .map(([key, loc]) => ({ loc, lastmod: MARKETING_PAGE_LASTMOD[key] }))
+}
+
+/**
  * Titled marketing paths. A published clinic page is added by the clinic-sites
  * sitemap source, and only when that clinic's status is published.
  */
@@ -49,7 +72,7 @@ export function indexableMarketingPaths(): string[] {
     return [...Object.values(PAGE_META_TITLE_ROUTES)]
 }
 
-/** Published guides in each hub locale, dated by their last review (#373). */
+/** Published guides in each hub locale, dated by their last review. */
 export function guideSitemapUrls(guides: readonly Guide[] = publishedGuides()): SitemapLocaleEntry[] {
     return withLocaleAlternates(guides.map(guide => ({
         loc: guidePath(guide.slug),
@@ -59,5 +82,5 @@ export function guideSitemapUrls(guides: readonly Guide[] = publishedGuides()): 
 
 /** Public indexable paths. The same exhaustive map as document titles, per locale, then guides. */
 export function publicSitemapUrls(): SitemapLocaleEntry[] {
-    return [...withLocaleAlternates(indexableMarketingPaths().map(loc => ({ loc }))), ...guideSitemapUrls()]
+    return [...withLocaleAlternates(marketingSitemapEntries()), ...guideSitemapUrls()]
 }

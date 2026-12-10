@@ -231,14 +231,14 @@
 </template>
 
 <script setup lang="ts">
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { computed, onMounted, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { FacilityCorrectionReason } from '@findadoc/graphql'
 import { FIELD_LIMITS } from '@findadoc/utils'
 import SvgHeartIcon from '~/assets/icons/heart-icon.svg'
-import { useFocusTrap } from '~/composables/useFocusTrap'
-import { useScrollLock } from '~/composables/useScrollLock'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
+import { useScrollLock } from '@findadoc/web-base/composables/useScrollLock'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { useFacilityCorrectionStore } from '~/stores/facilityCorrectionStore'
 import { isJapaneseLocale } from '~/utils/activeLocale'
@@ -260,7 +260,7 @@ import {
 } from '~/utils/facilityCorrection'
 
 /**
- * The correction form as a modal (#22), so the visitor stays on the clinic page.
+ * The correction form as a modal, so the visitor stays on the clinic page.
  * No sign-in and no contact details: the report is the reasons, the changed fields,
  * an optional note, and an optional "how do you know".
  */

@@ -125,21 +125,21 @@ import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ClinicMemberRole, type BookingSettings, type ClinicMember } from '@findadoc/graphql'
 import ClinicInterpretationSwitch from '~/components/booking/ClinicInterpretationSwitch.vue'
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
-import { useAppToast } from '~/composables/useAppToast'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { fetchClinicAdmin, inviteClinicMember, removeClinicMember } from '~/utils/booking/staffQuery'
 
 /**
  * Who may use the clinic's dashboard. An owner invites staff; an admin may
  * also invite owners. Booking settings are a separate tab (ClinicSettingsPanel), which
- * an admin does not see: an admin who is not a member reads no bookings (#192), so
+ * an admin does not see: an admin who is not a member reads no bookings, so
  * their interpretation switch is here.
  */
 const props = defineProps<{
     facilityId: string
     /** The viewer is an admin: they invite and remove clinic owners as well as staff. */
     isAdmin: boolean
-    /** The admin set-up view also turns interpretation on or off here (#192). */
+    /** The admin set-up view also turns interpretation on or off here. */
     showInterpretation: boolean
 }>()
 

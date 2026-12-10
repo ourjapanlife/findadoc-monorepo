@@ -31,11 +31,11 @@
 import { ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { BookingSettings } from '@findadoc/graphql'
-import { useAppToast } from '~/composables/useAppToast'
+import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { setBookingInterpretation } from '~/utils/booking/staffQuery'
 
 /**
- * Interpretation on or off for one clinic (#205). Only an admin may change it, so an
+ * Interpretation on or off for one clinic. Only an admin may change it, so an
  * owner sees it read-only. It saves on its own and emits the saved settings.
  */
 const props = defineProps<{

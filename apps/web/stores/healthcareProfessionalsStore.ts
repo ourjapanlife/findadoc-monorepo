@@ -4,7 +4,7 @@ import { reactive, ref, type Ref, computed } from 'vue'
 import { gql } from 'graphql-request'
 import { fetchHealthcareProfessionalById, fetchHealthcareProfessionalsWithCount } from '../utils/graphqlHelpers'
 import { DIRECTORY_PICKER_LIMIT } from '../utils/moderationSearchUtils'
-import { professionalSelection } from '../utils/graphqlSelection'
+import { professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import { ArchiveFilter,
     type Degree,
     Gender,
@@ -20,21 +20,21 @@ import { ArchiveFilter,
     type CreateHealthcareProfessionalInput,
     type MutationCreateHealthcareProfessionalArgs,
     type UpdateHealthcareProfessionalInput } from '@findadoc/graphql'
-import { gqlClient, graphQLClientRequestWithRetry } from '~/utils/graphql'
+import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 import { stableStringify } from '~/utils/stableStringify'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
 import {
     DEFAULT_MODERATION_PAGE_SIZE,
-    LIST_SEARCH_DEBOUNCE_MS,
     loadPageInRange,
     MODERATION_PAGE_SIZES,
     nextListOrder,
     orderByInput,
     type ListOrder
 } from '~/utils/moderationTable'
+import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
 import type { ModerationListState } from '~/utils/moderationListQuery'
 import { useLocaleStore } from '~/stores/localeStore'
-import type { ServerResponse } from '~/typedefs/serverResponse'
+import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 import { useTranslation } from '~/composables/useTranslation'
 import { toastModerationLoadError } from '~/utils/moderationListToast'
 import { fetchCorrectionFacilityNames, type CorrectionFacilityName } from '~/utils/moderationCorrections'
@@ -92,7 +92,7 @@ export function defaultSpokenLanguages(): Locale[] {
     return [Locale.JaJp]
 }
 
-/** The professional review queues the moderation review chip offers (#282, #1014). */
+/** The professional review queues the moderation review chip offers. */
 export const PROFESSIONAL_REVIEW_QUEUE = {
     License: 'LICENSE',
     Name: 'NAME'
@@ -123,10 +123,10 @@ export const useHealthcareProfessionalsStore = defineStore(
         // Archived professionals are hidden from the public. ACTIVE is the default list.
         const archiveFilter = ref<ArchiveFilter>(ArchiveFilter.Active)
         const listOrder: Ref<ListOrder | null> = ref(null)
-        // The review chip: at most one of these is on (#313). Not kept between visits: a filter
+        // The review chip: at most one of these is on. Not kept between visits: a filter
         // left on from an earlier visit looked like an empty list.
         const licenseReviewFilter: Ref<LicenseReviewStatus | null> = ref(null)
-        // Names the backfill generated or could not fill (#282).
+        // Names the backfill generated or could not fill.
         const nameReviewFilter: Ref<NameReviewStatus | null> = ref(null)
         const healthcareProfessionalList: Ref<HealthcareProfessional[]> = ref([])
         const filteredHealthcareProfessionalsData = computed(() => healthcareProfessionalList.value)
@@ -136,6 +136,8 @@ export const useHealthcareProfessionalsStore = defineStore(
         const linkedFacilityNames: Ref<Record<string, CorrectionFacilityName>> = ref({})
         /** True while the latest list request is in flight, so the table shows skeleton rows instead of "no results". */
         const isListLoading: Ref<boolean> = ref(false)
+        /** True from a search keystroke until its request starts. Until then the rows are for the old search. */
+        const isListSearchPending: Ref<boolean> = ref(false)
         /** True when the latest list request failed. The table shows an error with Retry. */
         const listError: Ref<boolean> = ref(false)
         const hasNextPage = computed(() => currentOffset.value + itemsPerPage.value < totalHealthcareProfessionalsCount.value)
@@ -147,7 +149,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             degrees: [],
             additionalCredentials: [],
             facilityIds: [],
-            // Nobody has checked a professional's gender until a moderator sets it (#224).
+            // Nobody has checked a professional's gender until a moderator sets it.
             gender: Gender.Unknown,
             id: '', // Empty string, assuming the ID will be set later
             licenseReview: null,
@@ -549,7 +551,7 @@ export const useHealthcareProfessionalsStore = defineStore(
         }
 
         // Japanese in the Japanese dashboard, romaji in every other language. Every professional has
-        // both names (#282), so there is no fallback to the other one.
+        // both names, so there is no fallback to the other one.
         const displayChosenLocaleForHealthcareProfessional = (
             healthcareProfessional: HealthcareProfessional | CreateHealthcareProfessionalInput
         ): LocalizedNameInput => {
@@ -572,10 +574,12 @@ export const useHealthcareProfessionalsStore = defineStore(
             listSearchQuery.value = newQuery
             currentOffset.value = 0
             if (professionalSearchTimer) clearTimeout(professionalSearchTimer)
+            isListSearchPending.value = true
             professionalSearchTimer = setTimeout(() => {
                 professionalSearchTimer = undefined
+                isListSearchPending.value = false
                 loadHealthcareProfessionalList()
-            }, LIST_SEARCH_DEBOUNCE_MS)
+            }, SEARCH_DEBOUNCE_MS)
         }
 
         /** Takes the list state from the URL without loading. A pending search is dropped. */
@@ -584,6 +588,7 @@ export const useHealthcareProfessionalsStore = defineStore(
                 clearTimeout(professionalSearchTimer)
                 professionalSearchTimer = undefined
             }
+            isListSearchPending.value = false
             itemsPerPage.value = state.pageSize
             currentOffset.value = state.offset
             listSearchQuery.value = state.search
@@ -611,6 +616,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             searchHealthcareProfessionals,
             loadHealthcareProfessionalList,
             isListLoading,
+            isListSearchPending,
             listError,
             restoreListState,
             healthcareProfessionalsData,

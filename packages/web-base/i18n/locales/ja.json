@@ -1,0 +1,40 @@
+{
+  "common": {
+    "menu": "メニュー",
+    "siteName": "Find a Doc, Japan",
+    "loading": "読み込み中",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "skipToContent": "本文へスキップ",
+    "opensInNewTab": "（新しいタブで開きます）"
+  },
+  "themeManager": {
+    "label": "表示テーマ",
+    "light": "ライト",
+    "dark": "ダーク",
+    "auto": "自動"
+  },
+  "unsavedChanges": {
+    "create": {
+      "title": "作成せずに終了しますか？",
+      "message": "まだ作成は完了していません。このまま終了すると、入力した内容はすべて失われます。",
+      "cancel": "続ける",
+      "confirm": "終了する"
+    },
+    "update": {
+      "title": "変更内容を破棄しますか？",
+      "message": "変更内容はまだ保存されていません。このまま終了すると、変更内容はすべて失われます。",
+      "cancel": "編集を続ける",
+      "confirm": "変更を破棄する"
+    }
+  },
+  "toast": {
+    "successTitle": "完了",
+    "warningTitle": "確認してください",
+    "dangerTitle": "問題が起きました",
+    "infoTitle": "お知らせ",
+    "dismiss": "閉じる",
+    "announceLabel": "通知",
+    "viewportLabel": "通知（{hotkey}）"
+  }
+}

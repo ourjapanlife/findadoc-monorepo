@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import ButtonSpinner from '~/components/common/ButtonSpinner.vue'
+import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { ref } from 'vue'
 import { createError, definePageMeta, navigateTo, useHead, useRoute } from '#imports'
 import { useI18n } from 'vue-i18n'
@@ -73,9 +73,9 @@ import { formatPageTitle } from '~/utils/site'
  * The patient's manage link (`/book/manage`) is not gated, so cancelling always works.
  * Also accepts a clinic site id or slug, then replaces the path with the facility id.
  * A hosted clinic page or subdomain is not required.
- * Booking is offered only to people in Japan (#173). The API says whether this visitor
+ * Booking is offered only to people in Japan. The API says whether this visitor
  * may book, and a visitor elsewhere sees a notice with the clinic's own contact details.
- * When that call fails there is no answer yet (#188): the page shows neither the form nor
+ * When that call fails there is no answer yet: the page shows neither the form nor
  * the region notice, only a retry.
  * A clinic with a clinic page gets its own header and colour (online consult v2 §4).
  */
