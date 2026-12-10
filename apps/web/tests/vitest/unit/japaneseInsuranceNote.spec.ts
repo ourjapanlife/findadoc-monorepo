@@ -15,18 +15,18 @@ function mountNote(value: JapaneseInsurance | null, guideLink?: boolean) {
 }
 
 describe('JapaneseInsuranceNote (#18)', () => {
-    it('shows a clinic that takes Japanese insurance as a pill, with no guide link', () => {
+    it('shows a clinic that takes Japanese insurance as a pill under the insurance heading, with no guide link', () => {
         const wrapper = mountNote(JapaneseInsurance.Accepted)
 
-        expect(wrapper.get('[data-testid="japanese-insurance-accepted"]').text()).toBe('Takes Japanese health insurance')
+        expect(wrapper.text()).toContain('Japanese health insurance')
+        expect(wrapper.get('[data-testid="japanese-insurance-accepted"]').text()).toBe('Takes it')
         expect(wrapper.find('[data-testid="japanese-insurance-guide-link"]').exists()).toBe(false)
     })
 
     it('shows a self-pay clinic as a pill with a link to the insurance guide', () => {
         const wrapper = mountNote(JapaneseInsurance.NotAccepted)
 
-        expect(wrapper.get('[data-testid="japanese-insurance-not-accepted"]').text())
-            .toBe('Self-pay: no Japanese health insurance')
+        expect(wrapper.get('[data-testid="japanese-insurance-not-accepted"]').text()).toBe('Self-pay only')
         expect(wrapper.find('[data-testid="japanese-insurance-guide-link"]').exists()).toBe(true)
     })
 
