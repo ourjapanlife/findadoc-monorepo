@@ -545,7 +545,9 @@ test.describe('Search page', () => {
             await expect(page).toHaveURL(/specialty=dermatology/)
             await expect(page).not.toHaveURL(/skin/)
             await expect(page.getByTestId('search-specialty')).toHaveValue('DERMATOLOGY')
-            await expect(page.getByTestId('search-specialty')).toBeFocused()
+            // Not the list itself: focusing a <select> opens its picker on a phone.
+            await expect(page.getByTestId('search-care-mode-browse').locator('input')).toBeFocused()
+            await expect(page.getByTestId('search-specialty')).not.toBeFocused()
             await expect(cardNames(page)).toHaveText(['Sapporo Skin Clinic'])
             expect(apiRequests).toEqual([])
         })
