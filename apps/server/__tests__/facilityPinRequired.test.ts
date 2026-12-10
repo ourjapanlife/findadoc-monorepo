@@ -50,7 +50,7 @@ async function insertError(online: boolean, latitude: number | null, longitude: 
     }
 }
 
-// A write straight to the table can leave an in-person facility without a pin.
+// The constraint refuses an in-person facility without a pin, even from a write straight to the table.
 describe('facilities_pin_required', () => {
     it('refuses an in-person facility with no pin, the old 0,0 pin, or a non-finite one', async () => {
         const pins = [[null, null], [34.39, null], [0, 0], [Number.NaN, 132.46], [34.39, Number.POSITIVE_INFINITY]]

@@ -92,7 +92,7 @@ export const PAYMENT_METHODS = ['creditCard', 'bankTransfer', 'payPay'] as const
 /** The answer that names the payment method. Staff lists and the export read it from the stored answers. */
 export const PAYMENT_METHOD_FIELD_ID = 'paymentMethod'
 
-/** The contact fields every form has. With SMS email is not asked and phone is required. */
+/** The contact fields every form has. With SMS email is optional and phone is required. */
 export const EMAIL_FIELD_ID = 'email'
 export const PHONE_FIELD_ID = 'phone'
 
