@@ -12,7 +12,7 @@ import { envVariables } from '../utils/environmentVariables.js'
 import { logger } from '../src/logger.js'
 
 const info = {} as GraphQLResolveInfo
-// Admins invite members to any clinic. They read no booking without a membership (#192).
+// Admins invite members to any clinic. They read no booking without a membership.
 const admin: BookingAccess = { isAdmin: true, memberships: new Map() }
 
 // A new context per call, the same as a new request.

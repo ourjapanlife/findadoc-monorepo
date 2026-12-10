@@ -310,7 +310,7 @@ async function runSeed() {
         )
         await writeShowcaseQr()
 
-        // The showcase clinic is the interpretation pilot (#205), as on production:
+        // The showcase clinic is the interpretation pilot, as on production:
         // one interpreter for every language at every open time.
         await client.query(
             `INSERT INTO booking_interpretation (facility_id, source) VALUES ($1, 'pilot')`,

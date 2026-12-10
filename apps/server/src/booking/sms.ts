@@ -4,7 +4,7 @@ import { db } from '../kyselyClient.js'
 import { envVariables } from '../../utils/environmentVariables.js'
 
 /**
- * SMS as well as email for the patient's messages (#206).
+ * SMS as well as email for the patient's messages.
  *
  * booking_sms says a clinic's patients may ask for SMS too. SMS is meant to be a
  * paid add-on, so canChangeSms is the one gate and billing hooks in there. Messages

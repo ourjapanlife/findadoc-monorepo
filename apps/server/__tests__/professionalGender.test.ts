@@ -134,7 +134,7 @@ async function insertProfessional(gender?: string): Promise<{ gender?: string, c
     }
 }
 
-// The migration's default fills every existing row with UNKNOWN (#224).
+// The migration's default fills every existing row with UNKNOWN.
 describe('hps.gender', () => {
     it('is UNKNOWN for a row written without a gender, as every row before the migration was', async () => {
         expect(await insertProfessional()).toEqual({ gender: Gender.Unknown })

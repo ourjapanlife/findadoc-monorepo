@@ -95,10 +95,10 @@ const extraLanguages = [
 const statuses = ['pending', 'under_review', 'approved', 'rejected'] as const
 
 /*
- * Fake rows cover every gender (#224). After the #319 backfill most real rows have one, so most
- * seed rows do too, and the /search gender filter (#336) has both answers to find. The six Tokyo
+ * Fake rows cover every gender. Most real rows have a gender on record, so most
+ * seed rows do too, and the /search gender filter has both answers to find. The six Tokyo
  * doctors (the three pinned Minato dentists and the team clinic) hold three women on record, so
- * generate writes `/tokyo/female-doctors` (#344).
+ * generate writes `/tokyo/female-doctors`.
  */
 const genders = [
     Gender.Female,
@@ -111,7 +111,7 @@ const genders = [
     Gender.Unspecified
 ] as const
 
-// Japanese insurance (#18). Takes it, self-pay only, and unknown, so each /search answer has rows (#336).
+// Japanese insurance. Takes it, self-pay only, and unknown, so each /search answer has rows.
 const insuranceAnswers = [
     JapaneseInsurance.Accepted,
     JapaneseInsurance.Accepted,
@@ -123,11 +123,11 @@ const insuranceAnswers = [
 
 /**
  * The first clinic also lists the next few seed doctors, so a clinic page has a team to narrow
- * by type and gender, and a search shows "2 of 6 doctors match" (#336).
+ * by type and gender, and a search shows "2 of 6 doctors match".
  */
 const TEAM_CLINIC_DOCTOR_COUNT = 6
 
-// Care services (#430). Most rows stay unknown; a few fill the sexual health and LGBTQ+ care areas.
+// Care services. Most rows stay unknown; a few fill the sexual health and LGBTQ+ care areas.
 const careServiceSets: Array<SeedFile['facilities'][number]['care_services']> = [
     [],
     [CareService.StiTesting, CareService.HivCare, CareService.Prep, CareService.Pep],
@@ -137,7 +137,7 @@ const careServiceSets: Array<SeedFile['facilities'][number]['care_services']> = 
     [CareService.GenderAffirmingCare, CareService.Prep]
 ]
 
-// Payment from the controlled list (#20). Most rows stay unknown, as most real clinics do.
+// Payment from the controlled list. Most rows stay unknown, as most real clinics do.
 const paymentSets: Array<SeedFile['facilities'][number]['payment_options']> = [
     [
         { paymentType: PaymentType.Cash, paymentBrands: [] },
@@ -158,7 +158,7 @@ type SeedHours = SeedFile['facilities'][number]['opening_hours']
 
 const WEEKDAYS = [OpeningDay.Monday, OpeningDay.Tuesday, OpeningDay.Wednesday, OpeningDay.Thursday, OpeningDay.Friday]
 
-// Opening hours (#294). A split clinic day, a plain weekday clinic, and unknown, as real listings are.
+// Opening hours. A split clinic day, a plain weekday clinic, and unknown, as real listings are.
 const hoursSets: SeedHours[] = [
     [
         ...WEEKDAYS.flatMap(day => [
@@ -173,7 +173,7 @@ const hoursSets: SeedHours[] = [
     []
 ]
 
-// The visitor note is written in both languages, or not at all (#294).
+// The visitor note is written in both languages, or not at all.
 const visitorNotes: Array<{ en: string, ja: string } | null> = [
     {
         en: 'Walk-ins are welcome until 30 minutes before closing. Bring your health insurance card.',
@@ -238,7 +238,7 @@ function contact(
 
 /**
  * Two pending corrections on the first Minato clinics, so the moderation queue has visitor
- * feedback to show (#22). Built after the listings so their random values do not shift.
+ * feedback to show. Built after the listings so their random values do not shift.
  */
 function correctionSeeds(facilities: SeedFile['facilities']): SeedFile['submissions'] {
     const [languages, contact] = facilities
@@ -326,7 +326,7 @@ function buildSeed(): SeedFile {
             payment_options: paymentSets[index % paymentSets.length]!,
             japanese_insurance: insuranceAnswers[index % insuranceAnswers.length] ?? null,
             city_id: { prefectureEn: city.prefectureEn, nameEn: city.nameEn },
-            // Fake, but Places-shaped: a clinic with an address needs one (#228).
+            // Fake, but Places-shaped: a clinic with an address needs one.
             google_place_id: `ChIJFindadocSeed${String(index).padStart(6, '0')}`,
             source: FacilitySource.Manual,
             verification_status: FacilityVerificationStatus.Confirmed,

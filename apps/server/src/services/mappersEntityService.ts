@@ -28,7 +28,7 @@ function toNameReview(value: string | null | undefined): gqlTypes.NameReviewStat
     return null
 }
 
-/** A stored gender outside the four values reads as UNKNOWN; the CHECK constraint keeps that from happening (#224). */
+/** A stored gender outside the four values reads as UNKNOWN; the CHECK constraint keeps that from happening. */
 function toGender(value: string | null | undefined): gqlTypes.Gender {
     return isGender(value) ? value : gqlTypes.Gender.Unknown
 }
@@ -153,7 +153,7 @@ export function paymentOptionFields(row: {
         }
     }
 
-    // Only known types and controlled brands reach a reader (#20). Empty is unknown.
+    // Only known types and controlled brands reach a reader. Empty is unknown.
     return {
         paymentOptions: normalizePaymentOptions(stored)
     }
@@ -172,7 +172,7 @@ export function supportedLanguageFields(row: {
 }
 
 /**
- * Opening hours and the bilingual visitor note (#294). Only valid blocks reach a reader, in day
+ * Opening hours and the bilingual visitor note. Only valid blocks reach a reader, in day
  * order. A note is shown only when both languages are stored, which the database also enforces.
  */
 export function visitorInfoFields(row: {
@@ -269,7 +269,7 @@ export function submissionFromRow(row: Selectable<SubmissionsTable>): gqlTypes.S
 
     return {
         id: row.id,
-        // Nullable in the table and non-null in GraphQL. A correction stores none of them (#22).
+        // Nullable in the table and non-null in GraphQL. A correction stores none of them.
         googleMapsUrl: row.google_maps_url ?? '',
         healthcareProfessionalName: row.healthcare_professional_name ?? '',
         spokenLanguages: row.spoken_languages ?? [],

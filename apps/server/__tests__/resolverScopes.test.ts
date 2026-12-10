@@ -126,7 +126,7 @@ describe('root resolver scopes', () => {
 
     // An admin sets up clinic accounts: the clinic, its settings summary, its members, and
     // interpretation. Every booking, appointment, upload, calendar, and owner setting needs a
-    // claimed membership, so an admin with none is refused (#192).
+    // claimed membership, so an admin with none is refused.
     const adminSetupFields = new Set([
         'bookingClinic',
         'bookingSettings',

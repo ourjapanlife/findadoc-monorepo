@@ -8,7 +8,7 @@ import { formSourceById } from './formDefinitions.js'
 import { APPOINTMENT_STATUS, type AppointmentStatus } from './lifecycle.js'
 
 /**
- * The columns a clinic may put in a booking export (#207). Request columns come first, then
+ * The columns a clinic may put in a booking export. Request columns come first, then
  * one column per form answer in the clinic's form order. File fields are never a column:
  * `documentProvided` says yes or no instead. Headings and values are site i18n keys, because
  * the site holds the translations and sends their text back with the export.

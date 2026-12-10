@@ -1,7 +1,7 @@
 import type { Result } from './result.js'
 
 /**
- * How long a Lambda container keeps a lookup table (#242). Prefectures and cities change only
+ * How long a Lambda container keeps a lookup table. Prefectures and cities change only
  * through a migration or a backfill, so a container may answer from memory this long.
  */
 export const LOOKUP_TTL_MS = 10 * 60 * 1000

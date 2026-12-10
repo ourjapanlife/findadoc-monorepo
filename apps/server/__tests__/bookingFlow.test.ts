@@ -16,9 +16,9 @@ import * as interpreterService from '../src/services/interpreterService.js'
 import * as staffBookingService from '../src/services/staffBookingService.js'
 import * as bookingExportService from '../src/services/bookingExportService.js'
 
-// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking (#192).
+// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking.
 const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
-// An admin sets up clinic accounts but reads no booking without a membership (#192).
+// An admin sets up clinic accounts but reads no booking without a membership.
 const adminWithNoClinic: BookingAccess = { isAdmin: true, memberships: new Map() }
 const outsider: BookingAccess = {
     isAdmin: false,
@@ -280,7 +280,7 @@ describe('booking flow', () => {
 
         const detail = await staffBookingService.getBookingSubmissionDetail(submitted.data.id, adminOwner)
         expect(detail?.statusReason).toBe('Feeling better')
-        // The patient's cancel erases their answers in the same call (#212).
+        // The patient's cancel erases their answers in the same call.
         expect(detail?.answers).toEqual([])
         expect(detail?.answersPurgedAt).not.toBeNull()
         const erased = await db.selectFrom('booking_submissions')
@@ -494,7 +494,7 @@ describe('booking flow', () => {
         expect((await staffBookingService.createStaffBookingDownloadUrl(upload.id, 'http://127.0.0.1:4000', adminOwner))
             .hasErrors).toBe(true)
 
-        // The decline erases the answers too (#212).
+        // The decline erases the answers too.
         const detail = await staffBookingService.getBookingSubmissionDetail(submitted.data.id, adminOwner)
         expect(detail?.answers).toEqual([])
         expect(detail?.answersPurgedAt).not.toBeNull()

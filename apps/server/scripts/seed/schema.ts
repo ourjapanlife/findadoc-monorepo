@@ -82,18 +82,18 @@ export type FacilitySeed = {
     updated_date: string
     firestore_id: string | null
     payment_options: PaymentOptionSeed[] | null
-    /** Null is unknown (#18). */
+    /** Null is unknown. */
     japanese_insurance: EnumValue<JapaneseInsurance> | null
     city_id: CityRef | null
     google_place_id: string | null
     source: EnumValue<FacilitySource> | null
     verification_status: EnumValue<FacilityVerificationStatus>
     supported_languages: EnumValue<Locale>[]
-    /** Care services (#430). [] is unknown. */
+    /** Care services. [] is unknown. */
     care_services: EnumValue<CareService>[]
-    /** Opening-hours blocks in Japan time (#294). [] is unknown. */
+    /** Opening-hours blocks in Japan time. [] is unknown. */
     opening_hours: Array<{ day: EnumValue<OpeningDay>, opens: string, closes: string }>
-    /** The visitor note, both languages or neither (#294). */
+    /** The visitor note, both languages or neither. */
     additional_info_en: string | null
     additional_info_ja: string | null
 }

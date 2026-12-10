@@ -570,7 +570,7 @@ export function validateUpdateSubmissionInput(
                     errors: []
                 }
 
-                // A moderator may still be adding the second name; approval needs both (#282).
+                // A moderator may still be adding the second name; approval needs both.
                 validateNames(hp.names, namesValidation, { requireBoth: false })
                 if (namesValidation.hasErrors) {
                     validationResults.hasErrors = true
@@ -679,7 +679,7 @@ type ApprovalProfessionalFields = {
 /**
  * Degrees and specialties can be saved empty while a submission is still a draft, and so can
  * one of the two names. Approving a new professional requires each list and both the romaji and
- * the Japanese name (#282). An existing professional already has them.
+ * the Japanese name. An existing professional already has them.
  */
 export function validateApprovalProfessionalFields(input: {
     hpsId?: string | null

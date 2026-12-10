@@ -26,7 +26,7 @@ const LANGUAGE_CODES: Record<string, PublishedLocale> = {
     NE: 'ne_NP',
     NL: 'nl_BE',
     SW: 'sw_KE',
-    // The multilingual institutions list (#21) also writes these.
+    // The multilingual institutions list also writes these.
     FIL: 'tl_PH',
     VN: 'vi_VN',
     英語: 'en_US',

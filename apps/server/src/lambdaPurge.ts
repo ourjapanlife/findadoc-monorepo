@@ -1,7 +1,7 @@
 // Deletes booking uploads past retain_until, erases booking answers and cancel notes past
-// the answer retention rule (#212, #236), and clears submission notes past retain_until
-// (#236), from inside the VPC. An EventBridge rule invokes it once a day (#159). It
-// connects as the API user with an IAM token.
+// the answer retention rule, and clears submission notes past retain_until, from inside
+// the VPC. An EventBridge rule invokes it once a day. It connects as the API user with an
+// IAM token.
 //
 // It logs one line of counts per purge. No upload id, object key, file name, answer, note,
 // or error message: an S3 error can repeat the key, the key holds the patient's file name,

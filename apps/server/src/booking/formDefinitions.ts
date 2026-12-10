@@ -92,7 +92,7 @@ export const PAYMENT_METHODS = ['creditCard', 'bankTransfer', 'payPay'] as const
 /** The answer that names the payment method. Staff lists and the export read it from the stored answers. */
 export const PAYMENT_METHOD_FIELD_ID = 'paymentMethod'
 
-/** The contact fields every form has. With SMS (#206) email is not asked and phone is required. */
+/** The contact fields every form has. With SMS email is not asked and phone is required. */
 export const EMAIL_FIELD_ID = 'email'
 export const PHONE_FIELD_ID = 'phone'
 
@@ -474,7 +474,7 @@ export function isOfferedFormId(offeredFormIds: readonly string[], formId: strin
     return parseFormDefinitionIds(offeredFormIds).includes(formId)
 }
 
-/** A form without the clinic's doctors, languages, interpretation (#205), and SMS (#206), which come from the database. */
+/** A form without the clinic's doctors, languages, interpretation, and SMS, which come from the database. */
 export type AssembledBookingForm = Omit<
     BookingForm,
     'practitioners' | 'languages' | 'offersInterpretation' | 'interpreters' | 'offersSms'

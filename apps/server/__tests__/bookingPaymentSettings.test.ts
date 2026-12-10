@@ -37,7 +37,7 @@ import * as archiveService from '../src/services/archiveService.js'
 import { removeTestFacility } from './fixtures/removeTestFacility.js'
 
 const API = 'http://127.0.0.1:4000'
-// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking (#192).
+// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking.
 const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
 const memberOf = (facilityId: string, role: 'owner' | 'staff'): BookingAccess => ({
     isAdmin: false,

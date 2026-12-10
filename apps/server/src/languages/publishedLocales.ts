@@ -1,5 +1,5 @@
 /**
- * Locales search may advertise as facets (#1015). The list lives in @findadoc/utils so the web
+ * Locales search may advertise as facets. The list lives in @findadoc/utils so the web
  * forms offer exactly what the API accepts. It is re-exported here, where the API reads it.
  */
 export { isPublishedLocale, PUBLISHED_LOCALES, type PublishedLocale } from '@findadoc/utils'

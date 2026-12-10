@@ -35,7 +35,7 @@ import { appointmentStatusFromRow, appointmentStatusToRow } from './staffBooking
 
 const PATIENT_TOKEN_PATTERN = /^[A-Za-z0-9_-]{32,64}$/
 
-/** A cancelled or declined visit will not happen, so its answers and uploads are purged at once (#212). */
+/** A cancelled or declined visit will not happen, so its answers and uploads are purged at once. */
 function closesVisit(status: AppointmentStatus): boolean {
     return status === APPOINTMENT_STATUS.CANCELLED || status === APPOINTMENT_STATUS.DECLINED
 }

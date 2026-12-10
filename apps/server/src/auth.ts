@@ -55,12 +55,12 @@ export enum Scope {
 // For example, an admin might have permissions to read, write, and delete healthcare professionals,
 // while a user might only have permission to read their own profile and posts.
 // A user can have separate scopes from their roles, so we need to check both.
-// Setting up any clinic's account: its members and interpretation. It reads no booking (#192).
+// Setting up any clinic's account: its members and interpretation. It reads no booking.
 // Only admins hold it; moderators manage the directory and never see a booking. Clinic owners
 // and staff reach their own clinic's bookings through clinic_memberships (src/booking/access.ts).
 const ALL_CLINIC_SCOPES: readonly Scope[] = [Scope['write:clinic_memberships']]
 
-// Every-clinic booking scopes removed in #192. An Auth0 token may still name them; they are dropped.
+// Retired every-clinic booking scopes. An Auth0 token may still name them; they are dropped.
 const RETIRED_SCOPES: readonly string[] = ['read:bookings', 'write:clinic_availability']
 
 // Own-clinic scopes come only from FacilityOwner and FacilityStaff. A scope alone does not
@@ -204,7 +204,7 @@ type ScopeMatch = 'every' | 'any'
 
 /**
  * Shared by authorize and authorizeAnyScope. Effective scopes are computed once, and the check logs
- * one result for the whole list, so a grant on one accepted scope logs no denial for another (#194).
+ * one result for the whole list, so a grant on one accepted scope logs no denial for another.
  */
 function checkScopes(user: User, scopes: Scope[], match: ScopeMatch): boolean {
     try {
@@ -255,7 +255,7 @@ export function authorize(user: User, requiredScopes: Scope[]): boolean {
 
 /**
  * True when the user holds at least one of the accepted scopes. One check for the whole list,
- * so a user allowed by a later scope gets no denial warning for an earlier one (#194).
+ * so a user allowed by a later scope gets no denial warning for an earlier one.
  * An empty list allows no one, even under the testing bypass.
  */
 export function authorizeAnyScope(user: User, acceptedScopes: Scope[]): boolean {
@@ -390,7 +390,7 @@ export const INVALID_TOKEN_RESPONSE = {
 /**
  * Verifies the bearer token on every request. No header means the anonymous user.
  * A header that does not verify (malformed, expired, wrong issuer) is the client's fault,
- * so it gets 401 UNAUTHENTICATED instead of reaching the context builder with no user (#123).
+ * so it gets 401 UNAUTHENTICATED instead of reaching the context builder with no user.
  */
 /** Body for a request whose token could not be checked because the signing keys could not be loaded. */
 export const KEY_SERVICE_UNAVAILABLE_RESPONSE = {
@@ -399,7 +399,7 @@ export const KEY_SERVICE_UNAVAILABLE_RESPONSE = {
 
 /**
  * The Auth0 signing keys could not be loaded, so the token was never checked. That is our failure,
- * not the client's, so it must not answer 401 the way a bad token does (#334 follow-up).
+ * not the client's, so it must not answer 401 the way a bad token does.
  */
 export class KeyServiceUnavailableError extends Error {
     readonly code: string

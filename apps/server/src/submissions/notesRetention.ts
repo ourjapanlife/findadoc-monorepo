@@ -1,7 +1,7 @@
 import { SUBMISSION_STATUS, type SubmissionStatusEnum } from '../typeDefs/kyselyTypes.js'
 
 /**
- * Retention for submission notes (#236). Notes are free text: a signed-out visitor types
+ * Retention for submission notes. Notes are free text: a signed-out visitor types
  * them on the public form, and a moderator edits the same column. Either can hold a name,
  * a phone number, or health details, so one rule covers both and every submission.
  *

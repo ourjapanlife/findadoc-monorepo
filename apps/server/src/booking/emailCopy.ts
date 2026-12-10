@@ -1,7 +1,7 @@
 import type { InlineAttachment } from '../email/sesClient.js'
 
 /**
- * Booking email copy (#164).
+ * Booking email copy.
  *
  * Patient emails use the locale the patient booked in. Clinic notices are
  * always Japanese first, then English, so every doctor can read them.
@@ -581,9 +581,9 @@ export function clinicRequestEmail(input: {
     bookingId: string
     patientName: string
     patientEmail: string
-    /** The patient's language choice, saved on the request (#205). */
+    /** The patient's language choice, saved on the request. */
     languages: readonly string[]
-    /** The staff label of the interpreter the visit holds, or null (#205). */
+    /** The staff label of the interpreter the visit holds, or null. */
     interpreterLabel: string | null
     dashboardUrl: string | null
 }): BookingEmail {
