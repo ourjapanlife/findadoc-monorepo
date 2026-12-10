@@ -14,7 +14,7 @@ import * as clinicAccessService from '../src/services/clinicAccessService.js'
 import * as facilityService from '../src/services/facilityService.js'
 import { fakePatient, patientAnswers } from './fixtures/fakePatient.js'
 
-// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking (#192).
+// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking.
 const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
 const SITE_SLUG = 'clinic-name-test-clinic'
 const NAME_EN = 'Name Test Clinic'

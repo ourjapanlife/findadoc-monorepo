@@ -2,7 +2,7 @@ import * as gqlTypes from '@findadoc/graphql'
 import type { CorrectionChanges } from '../typeDefs/kyselyTypes.js'
 
 /**
- * Rules for a visitor's correction to a published facility (#22).
+ * Rules for a visitor's correction to a published facility.
  *
  * Each changed field belongs to one reason. A field sent without its reason is refused,
  * so a "wrong payment" report cannot carry a name or an address. Approval writes only the

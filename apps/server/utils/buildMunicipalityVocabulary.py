@@ -189,7 +189,7 @@ def disambiguate(cities: list[dict[str, str]]) -> None:
     The other municipality takes its district when that name differs. When the
     district is the same word, or there is no district, it takes its kind (Town
     for 町, Village for 村) if that tells it apart from the winner. The national
-    code is the last resort (#228). Every piece comes from the source file, so
+    code is the last resort. Every piece comes from the source file, so
     the next refresh applies the same rule.
     """
     groups: dict[tuple[str, str], list[dict[str, str]]] = {}

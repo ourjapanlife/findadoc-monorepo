@@ -42,7 +42,7 @@ export interface FacilitiesTable {
     source: string | null
     verification_status: string
     supported_languages: ColumnType<gqlTypes.Locale[], string, string>
-    /** Care services (#430). Defaults to [] (unknown). May come back as a JSON string. */
+    /** Care services. Defaults to [] (unknown). May come back as a JSON string. */
     care_services: ColumnType<gqlTypes.CareService[] | string, string | undefined, string>
     japanese_insurance: ColumnType<
         gqlTypes.JapaneseInsurance | null,
@@ -50,7 +50,7 @@ export interface FacilitiesTable {
         gqlTypes.JapaneseInsurance | null
     >
     japanese_insurance_source: ColumnType<string | null, string | null | undefined, string | null>
-    /** Opening-hours blocks (#294). Defaults to [] (unknown). May come back as a JSON string. */
+    /** Opening-hours blocks. Defaults to [] (unknown). May come back as a JSON string. */
     opening_hours: ColumnType<gqlTypes.OpeningHours[] | string, string | undefined, string>
     additional_info_en: ColumnType<string | null, string | null | undefined, string | null>
     additional_info_ja: ColumnType<string | null, string | null | undefined, string | null>
@@ -121,9 +121,9 @@ export interface HpsTable {
     additional_credentials: ColumnType<gqlTypes.Degree[], gqlTypes.Degree[], gqlTypes.Degree[]>
     license_review: string | null
     license_recommendation: string | null
-    /** NEEDS_REVIEW or CONFIRMED, null when nothing needs checking (#282). */
+    /** NEEDS_REVIEW or CONFIRMED, null when nothing needs checking. */
     name_review: string | null
-    /** MALE, FEMALE, UNSPECIFIED, or UNKNOWN (#224). The database default is UNKNOWN. */
+    /** MALE, FEMALE, UNSPECIFIED, or UNKNOWN. The database default is UNKNOWN. */
     gender: ColumnType<gqlTypes.Gender, gqlTypes.Gender | undefined, gqlTypes.Gender>
     specialties: ColumnType<gqlTypes.Specialty[], gqlTypes.Specialty[], gqlTypes.Specialty[]>
     spoken_languages: ColumnType<gqlTypes.Locale[], gqlTypes.Locale[], gqlTypes.Locale[]>
@@ -174,9 +174,9 @@ export interface SubmissionsTable {
         gqlTypes.CreateHealthcareProfessionalInput[] | null
     >
     firestore_id: string | null
-    /** When the daily purge clears notes (#236): 365 days after submit, 180 after a decision. */
+    /** When the daily purge clears notes: 365 days after submit, 180 after a decision. */
     retain_until: ColumnType<string | null, string | null | undefined, string | null>
-    /** 'listing' or 'correction' (#22). The database default is 'listing'. */
+    /** 'listing' or 'correction'. The database default is 'listing'. */
     kind: ColumnType<SubmissionKindEnum, SubmissionKindEnum | undefined, SubmissionKindEnum>
     /** Reason codes a visitor picked. Null on a listing. */
     correction_reasons: ColumnType<gqlTypes.FacilityCorrectionReason[] | null,
@@ -322,7 +322,7 @@ export interface BookingPaymentSettingsTable {
     updated_date: Generated<string>
 }
 
-/** A facility that may use interpreters (#205). source is who turned it on. docs/booking-interpretation.md */
+/** A facility that may use interpreters. source is who turned it on. docs/booking-interpretation.md */
 export interface BookingInterpretationTable {
     facility_id: string
     source: 'pilot' | 'admin'
@@ -330,7 +330,7 @@ export interface BookingInterpretationTable {
     updated_date: Generated<string>
 }
 
-/** A facility whose patients may ask for SMS as well as email (#206). source is who turned it on. */
+/** A facility whose patients may ask for SMS as well as email. source is who turned it on. */
 export interface BookingSmsTable {
     facility_id: string
     source: 'pilot' | 'admin'
@@ -375,14 +375,14 @@ export interface BookingSubmissionsTable {
     answers: ColumnType<Record<string, string>, Record<string, string>, Record<string, string>>
     status: string
     notify_email_sent_at: string | null
-    /** The patient asked for SMS as well as email (#206). Then the answers may have no email. */
+    /** The patient asked for SMS as well as email. Then the answers may have no email. */
     sms_opt_in: ColumnType<boolean, boolean | undefined, boolean>
     cancel_token_hash: string | null
-    /** When the patient ticked the health-data consent box (#173). Null on requests sent before it existed. */
+    /** When the patient ticked the health-data consent box. Null on requests sent before it existed. */
     health_data_consented_at: string | null
     /** Consent wording version the server stamped (docs/consent-text/). Null before spec §6. */
     consent_text_version: string | null
-    /** When answers was emptied under the retention rule (#212). Null while the answers are kept. */
+    /** When answers was emptied under the retention rule. Null while the answers are kept. */
     answers_purged_at: ColumnType<string | null, string | null | undefined, string | null>
     created_date: Generated<string>
     updated_date: Generated<string>
@@ -428,7 +428,7 @@ export interface ClinicWeeklyHoursTable {
     weekday: number
     start_minute: number
     end_minute: number
-    /** weekly, interval, or monthly_nth (#203). */
+    /** weekly, interval, or monthly_nth. */
     recurrence: Generated<string>
     /** interval only: 2 to 12. */
     interval_weeks: number | null
@@ -466,7 +466,7 @@ export interface BookingAppointmentsTable {
     booking_submission_id: string | null
     /** The schedule this visit holds time on. Null is clinic time. */
     practitioner_id: string | null
-    /** The interpreter this visit holds (#205). Null is none. */
+    /** The interpreter this visit holds. Null is none. */
     interpreter_id: ColumnType<string | null, string | null | undefined, string | null>
     starts_at: string
     ends_at: string
@@ -477,14 +477,14 @@ export interface BookingAppointmentsTable {
     status_changed_by: string | null
     cancelled_by: string | null
     status_reason: string | null
-    /** When the daily purge cleared status_reason (#236). Null: not cleared. */
+    /** When the daily purge cleared status_reason. Null: not cleared. */
     status_reason_purged_at: ColumnType<string | null, string | null | undefined, string | null>
     created_date: Generated<string>
     updated_date: Generated<string>
 }
 
 /**
- * Staging rows from the multilingual institutions spreadsheet (#21).
+ * Staging rows from the multilingual institutions spreadsheet.
  * One row per sheet row. `raw` keeps every column keyed by header text.
  */
 export interface InstitutionImportRowsTable {
@@ -503,7 +503,7 @@ export interface InstitutionImportRowsTable {
     facility_id: string | null
     google_place_id: string | null
     warnings: ColumnType<string[], string | undefined, string>
-    /** Registry, postal, and website checks for the row (#21). */
+    /** Registry, postal, and website checks for the row. */
     evidence: ColumnType<Record<string, unknown>, string | undefined, string>
     created_at: Generated<string>
     updated_at: Generated<string>
@@ -561,7 +561,7 @@ export const SUBMISSION_STATUS = {
 
 export type SubmissionKindEnum = 'listing' | 'correction'
 
-/** Submission kind values as stored (#22). GraphQL exposes them as SubmissionKind. */
+/** Submission kind values as stored. GraphQL exposes them as SubmissionKind. */
 export const SUBMISSION_KIND = {
     LISTING: 'listing',
     CORRECTION: 'correction'

@@ -18,7 +18,7 @@ import * as staffBookingService from '../src/services/staffBookingService.js'
 import { asJsonb } from '../utils/dbUtils.js'
 import { fakePatient, patientAnswers } from './fixtures/fakePatient.js'
 
-// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking (#192).
+// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking.
 const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
 const memberOf = (facilityId: string, role: 'owner' | 'staff'): BookingAccess => ({
     isAdmin: false,

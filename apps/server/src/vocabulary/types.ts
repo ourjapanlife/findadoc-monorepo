@@ -1,5 +1,5 @@
 /**
- * Result of a reviewed vocabulary lookup (#1006).
+ * Result of a reviewed vocabulary lookup.
  * `needs_review` is a real outcome. Callers must not drop it or invent a value.
  */
 export type MapOutcome<T> =

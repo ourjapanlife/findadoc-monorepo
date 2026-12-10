@@ -14,7 +14,7 @@ export function emailFromUnknown(value: unknown): string | undefined {
 }
 
 /**
- * Clinic inboxes for booking notices: the clinic's members only (#161).
+ * Clinic inboxes for booking notices: the clinic's members only.
  *
  * Directory contacts never opted in, so a clinic with no members gets no
  * notice. The request still shows in the dashboard and in moderation.
@@ -61,7 +61,7 @@ export async function sendBookingNotice(input: {
     }
 }
 
-/** Every clinic inbox except the patient's own address. The email is Japanese and English (#164). */
+/** Every clinic inbox except the patient's own address. The email is Japanese and English. */
 export async function noticeClinic(input: {
     target: { facilityId: string | null, clinicSiteId: string | null }
     bookingId: string

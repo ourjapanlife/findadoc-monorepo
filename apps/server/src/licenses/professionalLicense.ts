@@ -9,7 +9,7 @@ import {
 } from '@findadoc/utils'
 
 /**
- * One clinical license, with extra credentials stored separately (#1014).
+ * One clinical license, with extra credentials stored separately.
  * MD+DO and DDS+DMD stay in the moderator queue. A confirmed dual is left alone.
  */
 

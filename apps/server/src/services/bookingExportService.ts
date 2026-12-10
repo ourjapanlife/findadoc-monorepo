@@ -23,9 +23,9 @@ import { UUID_REGEX } from '../validation/validateFacility.js'
 import { validateBookingExport, type ExportNameLocale, type ValidBookingExport } from '../validation/validateBookingExport.js'
 
 /**
- * The Export tab (#207): one clinic's booking requests as a CSV or Excel file, built here.
+ * The Export tab: one clinic's booking requests as a CSV or Excel file, built here.
  * A clinic member (owner or staff) exports their own clinic; anyone else reads not found,
- * admins included (#192). The facility filter is in the query. Purged answers are already
+ * admins included. The facility filter is in the query. Purged answers are already
  * empty, a purged upload does not count as a document, and no file is ever in the export.
  * The access log names ids, the filters, the columns, and the row count, never a patient.
  */
@@ -139,7 +139,7 @@ async function exportRows(facilityId: string, period: ValidBookingExport['period
 
 type ExportRow = Awaited<ReturnType<typeof exportRows>>[number]
 
-/** Requests that still have an upload. A purged upload is gone, so it does not count (#212). */
+/** Requests that still have an upload. A purged upload is gone, so it does not count. */
 async function requestsWithDocuments(ids: readonly string[]): Promise<Set<string>> {
     if (ids.length === 0) {
         return new Set()
@@ -229,7 +229,7 @@ function parsedAnswers(value: unknown): Record<string, unknown> {
     return typeof value === 'object' && value !== null ? value as Record<string, unknown> : {}
 }
 
-/** A purged request's answers are `{}`, so every answer column is blank (#212). */
+/** A purged request's answers are `{}`, so every answer column is blank. */
 function answerCell(fieldId: string, answers: Record<string, unknown>, context: CellContext): ExportCell {
     const value = answers[fieldId]
     if (typeof value !== 'string' || value.trim() === '') {

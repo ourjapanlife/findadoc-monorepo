@@ -45,7 +45,7 @@ function invalidCityId(): Result<FacilityParent> {
 }
 
 /**
- * A facility with a street address must name its Google place (#228). The database
+ * A facility with a street address must name its Google place. The database
  * enforces the same rule (facilities_place_id_required); this returns the code the
  * moderation form can explain instead of a constraint error.
  */
@@ -316,7 +316,7 @@ export function buildFacilityUpdatePatch(
     if (fields.openingHours !== undefined) {
         updatePatch.opening_hours = JSON.stringify(normalizeOpeningHours(fields.openingHours ?? []))
     }
-    // Validation sends the two notes together. Blank in both clears the note (#294).
+    // Validation sends the two notes together. Blank in both clears the note.
     if (fields.additionalInfoEn !== undefined || fields.additionalInfoJa !== undefined) {
         updatePatch.additional_info_en = cleanAdditionalInfo(fields.additionalInfoEn)
         updatePatch.additional_info_ja = cleanAdditionalInfo(fields.additionalInfoJa)
@@ -1079,7 +1079,7 @@ function assertPhoneAcceptedOnLockedRow(phone: string | null | undefined, stored
 /**
  * Any update that leaves a facility in person needs a usable pin, from this update or the locked
  * row (facilities_pin_required). The database checks every updated row, so without this a name
- * edit on a facility the #21 import left without a pin fails as a server error. Throws
+ * edit on a facility left without a pin fails as a server error. Throws
  * `FacilityUpdateRejected` with REQUIRED on both coordinates, so the form can say what is missing.
  */
 export function assertInPersonPinOnLockedRow(

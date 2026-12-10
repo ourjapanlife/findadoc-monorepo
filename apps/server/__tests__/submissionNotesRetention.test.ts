@@ -28,7 +28,7 @@ const TEST_USER = 'submission-retention-test'
 // Fake visitor text. The purge must never write it to a log.
 const FAKE_NOTE = 'Retention test note: call Testvisitor on 090-0000-0236'
 
-// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking (#192).
+// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking.
 const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
 
 function daysFrom(date: Date, days: number): Date {

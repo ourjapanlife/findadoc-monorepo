@@ -48,7 +48,7 @@ import type { FacilityParent, ProfessionalParent } from './typeDefs/resolverPare
 // Each pair is the every-clinic scope an admin holds, then the own-clinic scope that
 // FacilityOwner or FacilityStaff gets from clinic_memberships. The service checks which clinic.
 // Bookings, appointments, uploads, calendar, and settings take own-clinic scopes only, so
-// only a member reaches them (#192). An admin sets up clinic accounts: the clinic, its
+// only a member reaches them. An admin sets up clinic accounts: the clinic, its
 // settings summary, its members, and the paid add-ons (interpretation, SMS). Services still check the facility.
 const CLINIC_READ_SCOPES = [Scope['read:own_clinic_bookings']]
 const CLINIC_SETUP_READ_SCOPES = [Scope['write:clinic_memberships'], Scope['read:own_clinic_bookings']]
@@ -99,7 +99,7 @@ const resolvers = {
             args.practitionerId,
             args.spokenLanguages
         )),
-        // The Book page asks first, so the server decides whether to show the form (#173).
+        // The Book page asks first, so the server decides whether to show the form.
         bookingAvailable: withScope(Scope['create:bookings'], (
             _parent: unknown,
             _args: unknown,
@@ -191,7 +191,7 @@ const resolvers = {
             context: UserContext
         ): Promise<gqlType.BookingSubmissionDetail | null> =>
             staffBookingService.getBookingSubmissionDetail(args.id, await bookingAccessForContext(context))),
-        // Owners and staff export their own clinic, the people who already read its requests (#207).
+        // Owners and staff export their own clinic, the people who already read its requests.
         // The service checks the facility through isClinicMember, so an admin who is not a member gets none.
         bookingExportColumns: withClinicScope(CLINIC_READ_SCOPES, async (
             _parent: unknown,
@@ -647,7 +647,7 @@ const resolvers = {
             return createSubmissionResult.data
         }),
 
-        // Signed-out visitors hold create:submissions. The per-address budget comes first (#22).
+        // Signed-out visitors hold create:submissions. The per-address budget comes first.
         submitFacilityCorrection: withAnyScope([Scope['write:submissions'], Scope['create:submissions']], async (
             _parent: unknown,
             args: { input: gqlType.FacilityCorrectionInput },
@@ -939,7 +939,7 @@ const resolvers = {
         }),
 
         // CLINIC_SETTINGS_SCOPES lets an owner reach the service, which refuses anyone
-        // canChangeInterpretation does not allow (#205).
+        // canChangeInterpretation does not allow.
         setBookingInterpretation: withClinicScope(CLINIC_ADD_ON_SCOPES, async (
             _parent: unknown,
             args: { input: gqlType.SetBookingInterpretationInput },
@@ -953,7 +953,7 @@ const resolvers = {
             return result.data
         }),
 
-        // Same scope as interpretation; the service refuses anyone canChangeSms does not allow (#206).
+        // Same scope as interpretation; the service refuses anyone canChangeSms does not allow.
         setBookingSms: withClinicScope(CLINIC_ADD_ON_SCOPES, async (
             _parent: unknown,
             args: { input: gqlType.SetBookingSmsInput },

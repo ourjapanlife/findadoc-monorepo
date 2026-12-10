@@ -64,7 +64,7 @@ const envVariables = {
     sesFromAddress: () => process.env.SES_FROM_ADDRESS,
     sesConfigurationSet: () => process.env.SES_CONFIGURATION_SET,
     sesRegion: () => process.env.SES_REGION ?? process.env.AWS_REGION ?? 'ap-northeast-1',
-    /** Patients may ask for SMS (#206). Off until the API can send SMS; booking/sms.ts reads it. */
+    /** Patients may ask for SMS. Off until the API can send SMS; booking/sms.ts reads it. */
     smsEnabled: () => process.env.SMS_ENABLED === 'true',
     /** SNS topic that AWS Chatbot posts to the moderators' Slack channel. Unset turns the notice off. */
     submissionsTopicArn: () => process.env.SUBMISSIONS_TOPIC_ARN

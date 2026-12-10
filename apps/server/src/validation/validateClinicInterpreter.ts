@@ -31,7 +31,7 @@ function validLanguages(value: readonly string[] | null | undefined): Locale[] |
 }
 
 /**
- * Checks an interpreter from the dashboard (#205). Returns the clean value, or the
+ * Checks an interpreter from the dashboard. Returns the clean value, or the
  * name of the first field that is not valid. Null languages and capacity mean "all".
  */
 export function validateClinicInterpreter(

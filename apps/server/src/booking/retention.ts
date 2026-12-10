@@ -6,7 +6,7 @@
  * its number is never collected. They are kept only until retain_until, then
  * a purge run deletes the object. Standard attachments use a longer default.
  *
- * Answers on the submission row follow one rule for every field (#212): they
+ * Answers on the submission row follow one rule for every field: they
  * are erased a set number of days after the visit ends, and at once when the
  * visit is cancelled or declined (src/booking/answerPurge.ts).
  */
@@ -38,7 +38,7 @@ export function retentionDaysForSensitivity(sensitivity: BookingFieldSensitivity
 }
 
 /**
- * Default days a patient's answers stay after the visit ends (#212). A request with
+ * Default days a patient's answers stay after the visit ends. A request with
  * no appointment counts from when it was sent. The clinic copies what it needs into
  * its own chart; the medical record duty is the clinic's, not Find a Doc's.
  */

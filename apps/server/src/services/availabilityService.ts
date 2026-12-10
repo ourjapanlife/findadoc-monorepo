@@ -225,7 +225,7 @@ function weeklyHoursFromRow(row: RepeatRow & {
 
 type ScheduleBlock = { weekday: number, startMinute: number, endMinute: number, repeat: CleanHoursRepeat }
 
-/** The blocks with clean repeats, or undefined when any block or repeat is not valid (#203). */
+/** The blocks with clean repeats, or undefined when any block or repeat is not valid. */
 function scheduleBlocks(input: SetClinicWeeklyHoursInput['hours']): ScheduleBlock[] | undefined {
     if (input.length > MAX_WEEKLY_HOUR_BLOCKS) {
         return undefined
@@ -291,7 +291,7 @@ export async function listClinicWeeklyHours(clinicId: string, access: BookingAcc
 
 /**
  * Replaces one schedule's whole week. Blocks on one day with the same repeat that
- * overlap or touch are joined. A repeat drops the fields its rule does not use (#203).
+ * overlap or touch are joined. A repeat drops the fields its rule does not use.
  */
 export async function setClinicWeeklyHours(
     input: SetClinicWeeklyHoursInput,

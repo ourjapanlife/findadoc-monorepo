@@ -40,7 +40,7 @@ const MODERATOR = 'test|moderator'
 const VISITOR = 'anonymous'
 
 const CONTACT = {
-    // Stored as E.164, as every facility phone is (#229).
+    // Stored as E.164, as every facility phone is.
     phone: '+81355550100',
     email: faker.internet.exampleEmail(),
     website: faker.internet.url(),
@@ -76,7 +76,7 @@ async function insertFacility(options: { published: boolean }): Promise<string> 
             firestore_id: null,
             payment_options: JSON.stringify([{ paymentType: PaymentType.Cash, paymentBrands: [] }]),
             city_id: options.published ? cityIds[0]! : null,
-            // An offline facility needs a place id (#230). Fake, and unique per row.
+            // An offline facility needs a place id. Fake, and unique per row.
             google_place_id: `ChIJcorrectionTest${randomUUID().slice(0, 8)}`,
             source: null,
             verification_status: options.published
