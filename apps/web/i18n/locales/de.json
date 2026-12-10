@@ -301,6 +301,7 @@
     "existingPlace": "Diese Praxis ist bereits in unserer Datenbank:",
     "existingPlacePage": "Praxisseite",
     "existingPlaceContact": "Kontaktieren Sie uns, wenn das nicht stimmt.",
+    "existingPlaceCheckLimited": "Wir konnten diesen Link nicht mit unseren Kliniken abgleichen, weil von dieser Verbindung viele Anfragen kamen. Warten Sie ein paar Minuten oder wählen Sie die Klinik aus der Liste.",
     "spokenLanguageValidation": "Wählen Sie mindestens eine Sprache neben Japanisch",
     "subheading": "Möchten Sie einen Arzt zur Datenbank hinzufügen? Füllen Sie das untenstehende Formular aus und es wird von unseren Moderatoren überprüft.",
     "submitButton": "Einreichen",

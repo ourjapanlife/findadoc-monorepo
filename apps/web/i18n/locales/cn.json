@@ -301,6 +301,7 @@
     "existingPlace": "这家医疗机构已在我们的数据库中：",
     "existingPlacePage": "诊所页面",
     "existingPlaceContact": "如果您认为这不对，请联系我们。",
+    "existingPlaceCheckLimited": "由于此连接发送的请求过多，我们无法核对此链接是否为已登记的诊所。请稍等几分钟，或从列表中选择诊所。",
     "spokenLanguageValidation": "请至少再选择一种日语以外的语言",
     "subheading": "您想在我们的数据库中添加一位医师吗？请填写以下表格以完成添加。我们的后台人员将会对您提交的信息进行人工审核。",
     "submitButton": "提交",

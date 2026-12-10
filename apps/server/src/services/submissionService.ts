@@ -654,9 +654,14 @@ async function isActiveFacility(
     return await activeFacility(transaction, facilityId, options) !== undefined
 }
 
+/**
+ * Creates a listing submission. `allowWrite` is asked once the input is valid, before any Maps lookup
+ * or write, so a signed-out visitor's budget is spent only on a submission that could be saved.
+ */
 export const createSubmission = async (
     submissionInput: gqlTypes.CreateSubmissionInput,
-    updatedBy: string
+    updatedBy: string,
+    options: { allowWrite?: () => boolean } = {}
 ): Promise<Result<gqlTypes.Submission>> => {
     try {
         const validationResults = validateCreateSubmissionInputs(submissionInput)
@@ -669,6 +674,15 @@ export const createSubmission = async (
                 data: {} as gqlTypes.Submission,
                 hasErrors: true,
                 errors: filteredErrors
+            }
+        }
+
+        if (options.allowWrite !== undefined && !options.allowWrite()) {
+            logger.warn('Signed-out submission limit reached')
+            return {
+                data: {} as gqlTypes.Submission,
+                hasErrors: true,
+                errors: [{ field: 'clientIp', errorCode: ErrorCode.TOO_MANY_REQUESTS, httpStatus: 429 }]
             }
         }
 

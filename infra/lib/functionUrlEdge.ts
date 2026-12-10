@@ -14,6 +14,9 @@ import {
     HttpVersion,
     OriginRequestPolicy,
     PriceClass,
+    HeadersFrameOption,
+    HeadersReferrerPolicy,
+    ResponseHeadersPolicy,
     ViewerProtocolPolicy,
 } from 'aws-cdk-lib/aws-cloudfront'
 import { FunctionUrlOrigin } from 'aws-cdk-lib/aws-cloudfront-origins'
@@ -73,6 +76,24 @@ export const PUBLIC_READ_MAX_TTL = Duration.minutes(10)
  */
 const UNCACHED_ERROR_STATUSES = [400, 403, 404, 405, 414, 416, 500, 501, 502, 503, 504]
 const UNCACHED_ERRORS: ErrorResponse[] = UNCACHED_ERROR_STATUSES.map(httpStatus => ({ httpStatus, ttl: Duration.seconds(0) }))
+
+/** HSTS for a year, nosniff, no framing and no referrer on every answer, whatever the origin sent. */
+export function securityHeadersPolicy(scope: Construct, id: string, name: string): ResponseHeadersPolicy {
+    return new ResponseHeadersPolicy(scope, id, {
+        responseHeadersPolicyName: `${name}-security-headers`,
+        comment: 'HSTS, nosniff, no framing, and no referrer',
+        securityHeadersBehavior: {
+            strictTransportSecurity: {
+                accessControlMaxAge: Duration.days(365),
+                includeSubdomains: true,
+                override: true,
+            },
+            contentTypeOptions: { override: true },
+            frameOptions: { frameOption: HeadersFrameOption.DENY, override: true },
+            referrerPolicy: { referrerPolicy: HeadersReferrerPolicy.NO_REFERRER, override: true },
+        },
+    })
+}
 
 function publicReadCachePolicy(scope: Construct, id: string, name: string): CachePolicy {
     return new CachePolicy(scope, id, {
@@ -154,6 +175,7 @@ export function addFunctionUrlEdge(scope: Construct, props: FunctionUrlEdgeProps
             }),
             allowedMethods: AllowedMethods.ALLOW_ALL,
             cachePolicy,
+            responseHeadersPolicy: securityHeadersPolicy(scope, `${props.ids.distribution}SecurityHeaders`, props.name),
             originRequestPolicy: OriginRequestPolicy.ALL_VIEWER_EXCEPT_HOST_HEADER,
             viewerProtocolPolicy: ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
             compress: true,

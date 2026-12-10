@@ -1,5 +1,6 @@
 import * as Sentry from '@sentry/vue'
 import { defineNuxtPlugin, useRuntimeConfig, useRouter } from '#app'
+import { isValidSentryDsn } from '@findadoc/web-base/utils/sentryDsn'
 
 function withoutUrlFragment(url: string): string {
     const hashAt = url.indexOf('#')
@@ -14,8 +15,12 @@ export default defineNuxtPlugin(nuxtApp => {
     }
 
     if (!sentryConfig.dsn) {
-        // eslint-disable-next-line no-console
-        console.log('🛰️ Sentry DSN not set — skipping Sentry initialization')
+        console.info('Sentry DSN not set; skipping Sentry initialization')
+        return
+    }
+
+    if (!isValidSentryDsn(sentryConfig.dsn, import.meta.dev)) {
+        console.warn('Sentry DSN is malformed; skipping Sentry initialization')
         return
     }
 
@@ -61,6 +66,5 @@ export default defineNuxtPlugin(nuxtApp => {
             return breadcrumb
         }
     })
-    // eslint-disable-next-line no-console
-    console.log('🛰️ Sentry initialized')
+    console.info('Sentry initialized')
 })

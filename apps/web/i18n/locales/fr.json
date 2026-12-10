@@ -306,6 +306,7 @@
     "existingPlace": "Cette clinique est déjà dans notre base :",
     "existingPlacePage": "Page de la clinique",
     "existingPlaceContact": "Contactez-nous si vous pensez que c'est une erreur.",
+    "existingPlaceCheckLimited": "Nous n'avons pas pu comparer ce lien à nos cliniques, car cette connexion a envoyé beaucoup de demandes. Attendez quelques minutes ou choisissez la clinique dans la liste.",
     "spokenLanguageValidation": "Choisissez au moins une langue en plus du japonais",
     "subheading": "Vous souhaitez ajouter un médecin à la base de données ? Remplissez le formulaire ci-dessous et il sera examiné par nos modérateurs.",
     "submitButton": "Soumettre",

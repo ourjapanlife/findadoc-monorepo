@@ -307,6 +307,7 @@
     "existingPlace": "Nasa database na namin ang klinikang ito:",
     "existingPlacePage": "Pahina ng klinika",
     "existingPlaceContact": "Makipag-ugnayan sa amin kung sa palagay mo ay mali ito.",
+    "existingPlaceCheckLimited": "Hindi namin masuri ang link na ito laban sa aming mga klinika dahil maraming request ang ipinadala ng koneksyong ito. Maghintay ng ilang minuto, o piliin ang klinika sa listahan.",
     "subheading": "Kung nais magdagdag ng doktor sa database, Kumpletuhin ang form sa ibaba at ito ay susuriin ng aming mga tagapamagitan.",
     "submitButton": "Ipasa",
     "optional": "Opsyonal",

@@ -46,9 +46,7 @@ export enum Scope {
     'write:own_clinic_bookings' = 'write:own_clinic_bookings',
     'write:own_clinic_availability' = 'write:own_clinic_availability',
     'write:own_clinic_settings' = 'write:own_clinic_settings',
-    'write:own_clinic_memberships' = 'write:own_clinic_memberships',
-    'read:reservations' = 'read:reservations',
-    'write:reservations' = 'write:reservations'
+    'write:own_clinic_memberships' = 'write:own_clinic_memberships'
 }
 
 // These are the different permissions or "scopes" that are associated with each role.
@@ -60,8 +58,10 @@ export enum Scope {
 // and staff reach their own clinic's bookings through clinic_memberships (src/booking/access.ts).
 const ALL_CLINIC_SCOPES: readonly Scope[] = [Scope['write:clinic_memberships']]
 
-// Retired every-clinic booking scopes. An Auth0 token may still name them; they are dropped.
-const RETIRED_SCOPES: readonly string[] = ['read:bookings', 'write:clinic_availability']
+// Removed scopes. An Auth0 token may still name them; they are dropped.
+const RETIRED_SCOPES: readonly string[] = [
+    'read:bookings', 'write:clinic_availability', 'read:reservations', 'write:reservations'
+]
 
 // Own-clinic scopes come only from FacilityOwner and FacilityStaff. A scope alone does not
 // name a clinic: the booking services still check the facility (src/booking/access.ts).
@@ -82,7 +82,6 @@ const roleScopes: Record<Role, Scope[]> = {
         Scope['read:profile'], 
         Scope['write:posts'],
         Scope['read:logs'], Scope['write:logs'],
-        Scope['read:reservations'], Scope['write:reservations'],
         Scope['create:bookings'], Scope['write:clinic_memberships']
     ],
     [Role.Moderator]: [
@@ -91,7 +90,6 @@ const roleScopes: Record<Role, Scope[]> = {
         Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
         Scope['read:profile'], 
         Scope['write:posts'],
-        Scope['read:reservations'], Scope['write:reservations'],
         Scope['create:bookings']
     ],
     [Role.Dev]: [
@@ -102,7 +100,6 @@ const roleScopes: Record<Role, Scope[]> = {
         Scope['read:profile'], 
         Scope['write:posts'],
         Scope['read:logs'], Scope['write:logs'],
-        Scope['read:reservations'], Scope['write:reservations'],
         Scope['create:bookings'], Scope['write:clinic_memberships']
     ],
     [Role.User]: [
@@ -110,8 +107,7 @@ const roleScopes: Record<Role, Scope[]> = {
         Scope['read:facilities'], 
         Scope['create:submissions'],
         Scope['create:bookings'],
-        Scope['read:profile'],
-        Scope['read:reservations'], Scope['write:reservations']
+        Scope['read:profile']
     ],
     [Role.FacilityOwner]: [
         Scope['read:own_clinic_bookings'], Scope['write:own_clinic_bookings'], Scope['write:own_clinic_availability'],
@@ -170,6 +166,17 @@ export function getEffectiveScopes(user: User | null | undefined): Scope[] {
     }
 
     return [...new Set(merged)]
+}
+
+/**
+ * Whether the user holds this scope, without logging the check. Under the testing
+ * environment it is true, as authorize is, so local tests act as a moderator.
+ */
+export function holdsScope(user: User | null | undefined, scope: Scope): boolean {
+    if (envVariables.isTestingEnvironment()) {
+        return true
+    }
+    return getEffectiveScopes(user).includes(scope)
 }
 
 /**

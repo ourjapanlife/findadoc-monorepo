@@ -354,6 +354,7 @@
     "existingPlace": "Questa clinica è già nel nostro database:",
     "existingPlacePage": "Pagina della clinica",
     "existingPlaceContact": "Contattaci se pensi che sia un errore.",
+    "existingPlaceCheckLimited": "Non abbiamo potuto confrontare questo link con le nostre cliniche perché questa connessione ha inviato molte richieste. Attendi qualche minuto o scegli la clinica dall'elenco.",
     "spokenLanguageValidation": "Scegli almeno una lingua oltre al giapponese",
     "subheading": "Vuoi aggiungere un medico al database? Completa il modulo qui sotto e sarà esaminato dai nostri moderatori.",
     "submissionSuccessful": "Grazie per il tuo contributo! La tua segnalazione sul medico è stata registrata con successo. Siamo grati per il tuo supporto!",

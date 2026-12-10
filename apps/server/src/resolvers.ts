@@ -8,7 +8,8 @@ import {
     getEffectiveScopes,
     canReadModeratorNotes,
     canReadArchivedFacilities,
-    canReadArchivedProfessionals
+    canReadArchivedProfessionals,
+    holdsScope
 } from './auth.js'
 import { bookingAccessForContext, userWithFacilityRoles, withClinicScope } from './booking/facilityRoles.js'
 import { allowBookingCall, type BookingBudget } from './booking/rateLimits.js'
@@ -19,7 +20,6 @@ import * as gqlType from '@findadoc/graphql'
 import * as submissionService from './services/submissionService.js'
 import * as facilityCorrectionService from './services/facilityCorrectionService.js'
 import * as userService from './services/userService.js'
-import * as reservationService from './services/reservationService.js'
 import * as cityService from './services/cityService.js'
 import * as directoryCoverageService from './services/directoryCoverageService.js'
 import * as citySuggestionService from './services/citySuggestionService.js'
@@ -281,8 +281,12 @@ const resolvers = {
             args: { url: string },
             context: UserContext
         ): Promise<FacilityParent | null> => {
+            // Signed-out visitors open short links on a per-address budget. Moderators do not.
             const queryResults = await facilityService.getFacilityMatchingMapsUrl(args.url.trim(), {
-                includeArchived: canReadArchivedFacilities(context.user)
+                includeArchived: canReadArchivedFacilities(context.user),
+                shortLinkBudgetIp: holdsScope(context.user, Scope['write:submissions'])
+                    ? undefined
+                    : context.clientIp ?? 'unknown'
             })
 
             convertErrorsToGqlErrors(queryResults)
@@ -411,12 +415,6 @@ const resolvers = {
             const matchingUserResult = await userService.getUserById(args.id)
 
             return matchingUserResult.data
-        }),
-        reservation: withScope(Scope['read:reservations'], async (_parent: unknown, args: { id: string })
-        : Promise<gqlType.Reservation | undefined> => {
-            const matchingReservationResult = await reservationService.getReservationById(args.id)
-
-            return matchingReservationResult.data
         }),
         publishedLanguages: withScope(Scope['read:facilities'], (): gqlType.Locale[] =>
             PUBLISHED_LOCALES.map(locale => locale as gqlType.Locale)),
@@ -638,10 +636,18 @@ const resolvers = {
             return result.data
         }),
 
+        // Signed-out visitors hold create:submissions. Valid input spends a per-address budget before any write.
         createSubmission: withAnyScope([Scope['write:submissions'], Scope['create:submissions']], async (_parent: unknown, args: {
             input: gqlType.CreateSubmissionInput
         }, context: UserContext): Promise<gqlType.Submission> => {
-            const createSubmissionResult = await submissionService.createSubmission(args.input, context.user.sub)
+            const allowWrite = holdsScope(context.user, Scope['write:submissions'])
+                ? undefined
+                : () => allowBookingCall('submission', context.clientIp || 'unknown')
+            const createSubmissionResult = await submissionService.createSubmission(
+                args.input,
+                context.user.sub,
+                { allowWrite }
+            )
 
             convertErrorsToGqlErrors(createSubmissionResult)
             return createSubmissionResult.data
@@ -707,12 +713,6 @@ const resolvers = {
                 })
             }
             return result.data
-        }),
-        createReservation: withScope(Scope['write:reservations'], async (_parent: unknown, args: { input: gqlType.CreateReservationInput })
-        : Promise<gqlType.Reservation> => {
-            const createReservationResult = await reservationService.createReservation(args.input)
-
-            return createReservationResult.data
         }),
 
         createBookingUploadUrl: withScope(Scope['create:bookings'], async (_parent: unknown, args: {

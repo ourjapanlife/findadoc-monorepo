@@ -59,8 +59,6 @@ describe('authorize()', () => {
         expect(authorize(adminUser, [Scope['write:posts']])).toBe(true)
         expect(authorize(adminUser, [Scope['read:logs']])).toBe(true)
         expect(authorize(adminUser, [Scope['write:logs']])).toBe(true)
-        expect(authorize(adminUser, [Scope['read:reservations']])).toBe(true)
-        expect(authorize(adminUser, [Scope['write:reservations']])).toBe(true)
     })
 
     it('should allow Moderator to access moderator scopes', () => {
@@ -83,8 +81,6 @@ describe('authorize()', () => {
         expect(authorize(adminUser, [Scope['delete:submissions']])).toBe(true)
         expect(authorize(adminUser, [Scope['read:profile']])).toBe(true)
         expect(authorize(adminUser, [Scope['write:posts']])).toBe(true)
-        expect(authorize(adminUser, [Scope['read:reservations']])).toBe(true)
-        expect(authorize(adminUser, [Scope['write:reservations']])).toBe(true)
     })
 
     it('should not allow Moderator to access admin scopes', () => {
@@ -115,8 +111,6 @@ describe('authorize()', () => {
         expect(authorize(adminUser, [Scope['read:facilities']])).toBe(true)
         expect(authorize(adminUser, [Scope['create:submissions']])).toBe(true)
         expect(authorize(adminUser, [Scope['read:profile']])).toBe(true)
-        expect(authorize(adminUser, [Scope['read:reservations']])).toBe(true)
-        expect(authorize(adminUser, [Scope['write:reservations']])).toBe(true)
     })
 
     it('should not allow User to access moderator or admin scopes', () => {
@@ -338,6 +332,14 @@ describe('getEffectiveScopes()', () => {
         expect(scopes).not.toContain('write:clinic_availability')
     })
 
+    it.each([Role.Admin, Role.Dev, Role.Moderator, Role.User])('drops the removed reservation scopes for %s', role => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(false)
+        const user = { sub: 'r2', name: 'Retired', email: 'r@r.com', roles: [role], scope: 'read:reservations write:reservations' }
+        const scopes: string[] = getEffectiveScopes(user)
+        expect(scopes).not.toContain('read:reservations')
+        expect(scopes).not.toContain('write:reservations')
+    })
+
     it.each([true, false])('never gives a Moderator the every-clinic account scope (production %s)', production => {
         vi.spyOn(envVariables, 'isProduction').mockReturnValue(production)
         const mod = {
@@ -427,7 +429,6 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['read:profile'],
             Scope['write:posts'],
             Scope['read:logs'], Scope['write:logs'],
-            Scope['read:reservations'], Scope['write:reservations'],
             Scope['create:bookings'], Scope['write:clinic_memberships']
         ],
         [Role.Moderator]: [
@@ -436,7 +437,6 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
             Scope['read:profile'], 
             Scope['write:posts'],
-            Scope['read:reservations'], Scope['write:reservations'],
             Scope['create:bookings']
         ],
         [Role.Dev]: [
@@ -447,7 +447,6 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['read:profile'], 
             Scope['write:posts'],
             Scope['read:logs'], Scope['write:logs'],
-            Scope['read:reservations'], Scope['write:reservations'],
             Scope['create:bookings'], Scope['write:clinic_memberships']
         ],
         [Role.User]: [
@@ -455,8 +454,7 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['read:facilities'],
             Scope['create:submissions'],
             Scope['create:bookings'],
-            Scope['read:profile'],
-            Scope['read:reservations'], Scope['write:reservations']
+            Scope['read:profile']
         ],
         [Role.FacilityOwner]: [
             Scope['read:own_clinic_bookings'], Scope['write:own_clinic_bookings'], Scope['write:own_clinic_availability'],

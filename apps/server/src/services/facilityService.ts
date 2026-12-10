@@ -27,6 +27,7 @@ import { isAcceptedUpdatePhone, phoneForStorage } from '../validation/validatePh
 import { cityExists, findCityBySlug } from './cityService.js'
 import { FacilitySource } from '@findadoc/graphql'
 import { matchingFacilityId } from '../places/facilityMapsMatch.js'
+import { allowBookingCall } from '../booking/rateLimits.js'
 import { canonicalMapsFields, isShortMapsUrl, previewTargetFromMapsUrl, resolveMapsPlace } from '../places/mapsLink.js'
 import { sql, type Selectable, type SelectQueryBuilder, type Transaction } from 'kysely'
 import type { Database, FacilitiesTable } from '../typeDefs/kyselyTypes.js'
@@ -488,15 +489,28 @@ export async function getFacilityByGooglePlaceId(
  */
 export async function getFacilityMatchingMapsUrl(
     url: string,
-    options: ArchivedReadOptions = {}
+    options: ArchivedReadOptions & { shortLinkBudgetIp?: string } = {}
 ): Promise<Result<FacilityParent | null>> {
     const trimmed = url.trim()
     if (!trimmed || trimmed.length > 2000) {
         return { data: null, hasErrors: false }
     }
 
+    // Opening a short link is an outbound fetch. Over the caller's budget the check is refused,
+    // not answered "no match", so the form cannot take a duplicate for a new clinic.
+    const isShortLink = isShortMapsUrl(trimmed)
+    if (isShortLink && options.shortLinkBudgetIp !== undefined
+        && !allowBookingCall('mapsLink', options.shortLinkBudgetIp)) {
+        logger.warn('facilityMatchingMapsUrl refused a short link because the lookup limit was reached')
+        return {
+            data: null,
+            hasErrors: true,
+            errors: [{ field: 'url', errorCode: ErrorCode.TOO_MANY_REQUESTS, httpStatus: 429 }]
+        }
+    }
+
     try {
-        const target = isShortMapsUrl(trimmed)
+        const target = isShortLink
             ? await resolveMapsPlace(trimmed)
             : previewTargetFromMapsUrl(trimmed)
         if (!target) {

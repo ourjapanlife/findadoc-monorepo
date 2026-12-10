@@ -14,6 +14,7 @@ import {
     type UserContext
 } from '../src/auth.js'
 import { envVariables } from '../utils/environmentVariables.js'
+import { generateRandomCreateSubmissionInput } from '../src/fakeData/fakeSubmissions.js'
 
 /** Who the user is. The roles and scopes are what these tests are about. */
 function fakeIdentity(): { sub: string, name: string, email: string } {
@@ -199,6 +200,72 @@ describe('submitFacilityCorrection scope', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
 
         await expect(call(contextWithScopes(Scope['read:submissions']))).rejects.toMatchObject(unauthorized)
+    })
+})
+
+describe('createSubmission budget', () => {
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    const tooManyRequests = {
+        extensions: { errors: [expect.objectContaining({ errorCode: 'TOO_MANY_REQUESTS', httpStatus: 429 })] }
+    }
+    const call = (context: UserContext, clientIp: string) => Promise.resolve().then(() =>
+        resolvers.Mutation.createSubmission(
+            {},
+            { input: { googleMapsUrl: 'not a link', healthcareProfessionalName: '', spokenLanguages: [] } },
+            { ...context, clientIp },
+            info
+        ))
+
+    const validCall = (context: UserContext, clientIp: string) => Promise.resolve().then(() =>
+        resolvers.Mutation.createSubmission(
+            {},
+            { input: generateRandomCreateSubmissionInput() },
+            { ...context, clientIp },
+            info
+        ))
+
+    it('refuses a signed-out address after five submissions in an hour, and not another address', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const address = '198.51.100.21'
+
+        for (let attempt = 0; attempt < 5; attempt++) {
+            await expect(validCall(anonymousContext, address)).resolves.toMatchObject({ id: expect.any(String) })
+        }
+        await expect(validCall(anonymousContext, address)).rejects.toMatchObject(tooManyRequests)
+        await expect(validCall(anonymousContext, '198.51.100.22')).resolves.toMatchObject({ id: expect.any(String) })
+    })
+
+    it('does not spend the budget on input that fails validation', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const address = '198.51.100.24'
+
+        for (let attempt = 0; attempt < 7; attempt++) {
+            await expect(call(anonymousContext, address)).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+        }
+        await expect(validCall(anonymousContext, address)).resolves.toMatchObject({ id: expect.any(String) })
+    })
+
+    it('does not budget a moderator', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const moderator: UserContext = {
+            user: { sub: 'test|moderator', name: 'Moderator', email: 'mod@example.com', roles: [Role.Moderator], scope: '' }
+        }
+
+        for (let attempt = 0; attempt < 7; attempt++) {
+            await expect(call(moderator, '198.51.100.23')).rejects.toMatchObject({
+                extensions: { errors: expect.not.arrayContaining([expect.objectContaining({ errorCode: 'TOO_MANY_REQUESTS' })]) }
+            })
+        }
+    })
+})
+
+describe('removed legacy fields', () => {
+    it('has no reservation query or mutation', () => {
+        expect(Object.keys(resolvers.Query)).not.toContain('reservation')
+        expect(Object.keys(resolvers.Mutation)).not.toContain('createReservation')
     })
 })
 
