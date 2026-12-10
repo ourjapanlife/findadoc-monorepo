@@ -72,7 +72,7 @@ test.describe('Facility pages', () => {
     })
 
     /*
-     * A signed-out visitor reports wrong languages on a published clinic (#22).
+     * A signed-out visitor reports wrong languages on a published clinic.
      * Chromium only: the API allows five corrections an hour from one address, so every
      * browser project sending one would spend the budget the next local run needs.
      */

@@ -2,7 +2,7 @@ import { GraphQLError } from 'graphql'
 import { envVariables } from '../../utils/environmentVariables.js'
 
 /**
- * Booking is offered only to people who are in Japan now (#173).
+ * Booking is offered only to people who are in Japan now.
  *
  * A booking request carries health information and identity documents. From the EEA, the UK,
  * or Switzerland that would bring in the GDPR's rules for special-category data, so booking stays

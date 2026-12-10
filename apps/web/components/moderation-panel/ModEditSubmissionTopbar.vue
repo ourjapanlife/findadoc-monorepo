@@ -110,7 +110,7 @@ const actionPending = computed(() => moderationSubmissionPendingAction.value !==
 const isActionPending = (type: ModerationSubmissionActionType) => moderationSubmissionPendingAction.value === type
 const moderationSubmissionsStore = useModerationSubmissionsStore()
 
-// A correction has nothing to save: the moderator approves or declines what the visitor sent (#22).
+// A correction has nothing to save: the moderator approves or declines what the visitor sent.
 const isCorrectionSelected = computed(() => {
     const selected = moderationSubmissionsStore.selectedSubmissionData
     return selected !== undefined && selected.id === moderationSubmissionsStore.selectedSubmissionId && isCorrection(selected)

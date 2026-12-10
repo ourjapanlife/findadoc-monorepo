@@ -5,7 +5,7 @@ import { prefectureHubPath, cityHubPath, isIndexableCityHub } from './hubPath'
 import { hubFacetLabelSource, type HubFacetLabelSource } from './hubLabels'
 
 /**
- * Cross-links and breadcrumb trails for directory pages (#1794, #1828).
+ * Cross-links and breadcrumb trails for directory pages.
  *
  * Templates should call these helpers rather than assembling relationships inline:
  * nearby prefectures, sibling cities/specialties, and facility/professional → facet
@@ -41,9 +41,9 @@ export type FacetLinkEntry = Omit<FacetPage, 'facilities'>
 export type FacetIndexByPrefecture = Record<string, {
     specialties: readonly FacetLinkEntry[]
     languages: readonly FacetLinkEntry[]
-    /** Doctors by gender (#344). Older catalogs may not carry it. */
+    /** Doctors by gender. Older catalogs may not carry it. */
     genders?: readonly FacetLinkEntry[]
-    /** Language × specialty (#366). Older catalogs may not carry it. */
+    /** Language × specialty. Older catalogs may not carry it. */
     combinations?: readonly FacetLinkEntry[]
 }>
 
@@ -71,7 +71,7 @@ function isSameFacet(
 }
 
 /**
- * Generated language × specialty pages in one prefecture (#367), busiest first. A language facet
+ * Generated language × specialty pages in one prefecture, busiest first. A language facet
  * passes its locale and a specialty facet its specialty; hubs pass neither. Only pages the facet
  * index generated are in the catalog, so a thin pair is never linked.
  */
@@ -155,7 +155,7 @@ export function cityHubCrumbs(input: {
     return crumbs
 }
 
-/** Home › prefecture › facet. A combined facet adds its language page in between (#366). */
+/** Home › prefecture › facet. A combined facet adds its language page in between. */
 export function facetCrumbs(input: {
     homeLabel: string
     prefectureLabel: string
@@ -223,7 +223,7 @@ export function relatedFacetLinks(
 ): { samePlace: RelatedFacetLink[], nearbySame: RelatedFacetLink[] } {
     const sameKindHere = facetsOfKind(byPrefecture[current.prefectureSlug], current.kind)
 
-    // A combined facet's siblings share its language: other specialties in English (#366).
+    // A combined facet's siblings share its language: other specialties in English.
     const samePlace = sameKindHere
         .filter(facet => facet.path !== current.path)
         .filter(facet => current.kind !== 'languageSpecialty' || facet.locale === current.locale)

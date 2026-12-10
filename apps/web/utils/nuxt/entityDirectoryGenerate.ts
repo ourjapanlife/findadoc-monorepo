@@ -97,7 +97,7 @@ function generatedPrefectureHubsModuleSource(): string {
 
 /**
  * The official city list for hub names. A module, not runtime config: Nitro deep-copies runtime
- * config for every prerendered route (#21). The browser gets `baked: false` and fetches cities.
+ * config for every prerendered route. The browser gets `baked: false` and fetches cities.
  */
 function prerenderCitiesModuleSource(): string {
     const cities = entityDirectoryBuild?.officialCities
@@ -209,7 +209,7 @@ export function entityDirectoryVitePlugins() {
 /**
  * Fetch the directory before the bundles build, so the virtual modules can inline it.
  * Nothing goes into runtime config: Nitro deep-copies runtime config for every prerendered route,
- * so a directory there made each page slower as the directory grew (#21).
+ * so a directory there made each page slower as the directory grew.
  */
 export async function applyEntityDirectoryToNuxt() {
     if (!isNuxtGenerateCommand()) {
@@ -262,7 +262,7 @@ export async function applyEntityDirectoryToNitro(nitroConfig: NitroConfig) {
     // Shard 0 renders the pages every build has (home, about, sitemap). The others render only
     // their share of the directory.
     const existing = isPrimaryPrerenderShard(shard) ? nitroConfig.prerender.routes ?? [] : []
-    // Slugs stay romanised (#1796). Clinic and doctor pages are written for
+    // Slugs stay romanised. Clinic and doctor pages are written for
     // DIRECTORY_PRERENDER_LOCALE_CODES, hubs and facets for HUB_PRERENDER_LOCALE_CODES. The shard
     // is picked before the locale prefix, so every locale copy of a page renders in one run.
     const entityPaths = withDirectoryLocaleVariants(pathsForShard([

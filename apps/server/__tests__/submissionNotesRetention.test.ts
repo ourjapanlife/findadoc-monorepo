@@ -28,7 +28,7 @@ const TEST_USER = 'submission-retention-test'
 // Fake visitor text. The purge must never write it to a log.
 const FAKE_NOTE = 'Retention test note: call Testvisitor on 090-0000-0236'
 
-// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking (#192).
+// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking.
 const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
 
 function daysFrom(date: Date, days: number): Date {
@@ -99,7 +99,12 @@ describe('submission notes retention (#236)', () => {
         return row.id
     }
 
-    it('keeps notes 365 days on an undecided submission and 180 days after a decision', () => {
+    it('keeps the windows the privacy policy states: 90 days after a decision, 365 days undecided', () => {
+        expect(DECIDED_NOTES_RETENTION_DAYS).toBe(90)
+        expect(UNDECIDED_NOTES_RETENTION_DAYS).toBe(365)
+    })
+
+    it('keeps notes 365 days on an undecided submission and 90 days after a decision', () => {
         const created = '2026-01-01T00:00:00.000Z'
         const decided = new Date('2026-03-01T00:00:00.000Z')
 

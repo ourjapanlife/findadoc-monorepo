@@ -1,7 +1,7 @@
 import { strToU8, zipSync } from 'fflate'
 
 /**
- * The bytes of a booking export (#207): a CSV or a one-sheet Excel workbook. Both are built
+ * The bytes of a booking export: a CSV or a one-sheet Excel workbook. Both are built
  * in memory from rows the service already limited, and nothing is written to disk.
  */
 

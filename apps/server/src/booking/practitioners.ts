@@ -7,7 +7,7 @@ import { db } from '../kyselyClient.js'
  * A schedule ("lane") is a doctor's own weekly hours and windows, or the clinic's
  * (practitionerId null). A doctor without rows of their own books on the clinic
  * schedule; naming them is a preference the clinic sees on the request. A lane may
- * also hold one interpreter (#205, docs/booking-interpretation.md).
+ * also hold one interpreter (docs/booking-interpretation.md).
  */
 
 export type ScheduleLane = { practitionerId: string | null, interpreterId: string | null }
@@ -111,7 +111,7 @@ export function scheduleLanes(input: {
 /**
  * A chosen doctor books on their own schedule, or on clinic time when they have
  * none. When they do not speak a requested language and an interpreter covers it,
- * only interpreted lanes are tried. Otherwise the choice stands, as before #205.
+ * only interpreted lanes are tried. Otherwise the choice stands.
  */
 function chosenDoctorLanes(input: {
     practitioners: readonly BookingPractitioner[]

@@ -3,7 +3,7 @@ import { defineNuxtPlugin } from '#app'
 import { createAppQueryClient } from '@findadoc/web-base/utils/queryClient'
 
 /**
- * Installs vue-query with the app's defaults (#242). One client per Nuxt app, so a prerender
+ * Installs vue-query with the app's defaults. One client per Nuxt app, so a prerender
  * never shares a cache between pages. Reads run in the browser only for now: nothing is
  * fetched during prerender, and there is no dehydrated state to hand over.
  *

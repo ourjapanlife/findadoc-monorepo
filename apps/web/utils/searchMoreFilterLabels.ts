@@ -8,6 +8,7 @@ import {
     type InsuranceFilter,
     type ProfessionalType
 } from './searchMoreFilters'
+import { OPEN_TIME, type OpenTime } from './searchOpenTime'
 
 type Translate = (key: string) => string
 
@@ -42,6 +43,23 @@ export function insuranceOptions(t: Translate): FilterOption[] {
         { value: INSURANCE_FILTER.ACCEPTED, label: t('search.insuranceAccepted') },
         { value: INSURANCE_FILTER.SELF_PAY, label: t('search.insuranceSelfPay') }
     ]
+}
+
+/** Open now (the default), weekends, public holidays, all clinics. Each orders the list and hides none. */
+export function openTimeOptions(t: Translate): FilterOption[] {
+    return [
+        { value: OPEN_TIME.OPEN_NOW, label: t('search.openNow') },
+        { value: OPEN_TIME.WEEKENDS, label: t('search.openWeekends') },
+        { value: OPEN_TIME.HOLIDAYS, label: t('search.openHolidays') },
+        { value: OPEN_TIME.ALL, label: t('search.openAll') }
+    ]
+}
+
+/** The chip for a picked open time, or undefined for the default and for all clinics. */
+export function openTimeChipLabel(openTime: OpenTime, t: Translate): string | undefined {
+    if (openTime === OPEN_TIME.WEEKENDS) return t('search.openWeekendsChip')
+    if (openTime === OPEN_TIME.HOLIDAYS) return t('search.openHolidaysChip')
+    return undefined
 }
 
 /** Payment types in the clinic page's order. None picked is "Any". */

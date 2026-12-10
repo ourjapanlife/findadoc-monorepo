@@ -5,7 +5,7 @@ import { queryKeys } from './queryKeys'
 import type { SearchDirectory } from './searchDirectoryQuery'
 
 /**
- * The directory as the last `nuxi generate` saw it, served from the site's CDN (#242).
+ * The directory as the last `nuxi generate` saw it, served from the site's CDN.
  * /search shows it at once and refreshes from the API in the background. When the API is
  * down, visitors still get the directory as of the last deploy.
  */
@@ -63,7 +63,7 @@ const seededClients = new WeakSet<QueryClient>()
 
 /**
  * Puts the snapshot in the search directory query once per app, unless the API has already
- * answered (#242). It carries the build time, so vue-query treats it as stale and the API
+ * answered. It carries the build time, so vue-query treats it as stale and the API
  * read still replaces it.
  */
 export async function seedSearchDirectoryFromSnapshot(

@@ -106,7 +106,7 @@ const facilitiesStore = useFacilitiesStore()
 await facilitiesStore.getFacilities() // Fix a bug where facilities disappear after the user refreshes the page
 
 const createHealthcareProfessionalSectionFields = healthcareProfessionalsStore.createHealthcareProfessionalSectionFields
-// The input type allows an omitted gender; the form always holds one, starting at Unknown (#224).
+// The input type allows an omitted gender; the form always holds one, starting at Unknown.
 const createGender = computed({
     get: () => createHealthcareProfessionalSectionFields.gender ?? Gender.Unknown,
     set: (value: Gender) => {

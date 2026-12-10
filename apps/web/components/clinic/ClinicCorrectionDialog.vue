@@ -260,7 +260,7 @@ import {
 } from '~/utils/facilityCorrection'
 
 /**
- * The correction form as a modal (#22), so the visitor stays on the clinic page.
+ * The correction form as a modal, so the visitor stays on the clinic page.
  * No sign-in and no contact details: the report is the reasons, the changed fields,
  * an optional note, and an optional "how do you know".
  */

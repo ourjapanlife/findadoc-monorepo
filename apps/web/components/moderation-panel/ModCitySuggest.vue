@@ -77,6 +77,7 @@
 import { onUnmounted, ref } from 'vue'
 import { fetchCitySuggestions, recordCityPlaceId, type CitySuggestion } from '~/utils/citySuggestions'
 import type { CityOption } from '~/utils/cityOptions'
+import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
 
 defineProps<{
     id: string
@@ -102,7 +103,7 @@ function onInput() {
     if (timer) clearTimeout(timer)
     timer = setTimeout(() => {
         void search(query.value)
-    }, 300)
+    }, SEARCH_DEBOUNCE_MS)
 }
 
 async function search(value: string) {

@@ -51,7 +51,7 @@ export const buildApiServer = async (): Promise<FastifyInstance> => {
             cb(null, isAllowedApiOrigin(origin, {
                 isLocal: envVariables.isLocal(),
                 websiteURL: envVariables.websiteURL(),
-                amplifyAppId: envVariables.amplifyAppId()
+                amplifyAppIds: envVariables.amplifyAppIds()
             }))
         },
         allowedHeaders: ['content-type', 'authorization', ...PREFLIGHT_HEADERS],
@@ -93,11 +93,11 @@ export const buildApiServer = async (): Promise<FastifyInstance> => {
         resolvers,
         introspection: publicSurface.introspection,
         validationRules: [operationLimitsRule],
-        // csrfPreventionPlugin keeps Apollo's rule, except that a public read needs no preflight (#242).
+        // csrfPreventionPlugin keeps Apollo's rule, except that a public read needs no preflight.
         csrfPrevention: false,
         plugins: [
             fastifyApolloDrainPlugin(fastify),
-            // Cache-Control comes from publicCachePlugin's root-field list, not from schema hints (#242).
+            // Cache-Control comes from publicCachePlugin's root-field list, not from schema hints.
             ApolloServerPluginCacheControlDisabled(),
             csrfPreventionPlugin(),
             publicCachePlugin(),
@@ -109,7 +109,7 @@ export const buildApiServer = async (): Promise<FastifyInstance> => {
 
                     return {
                         // One line per request: which operation, how long, and whether it failed.
-                        // The query text and variables stay out of the logs and out of Sentry (#236).
+                        // The query text and variables stay out of the logs and out of Sentry.
                         // searchFailed drives the search-failure alarm (a metric filter on this line).
                         async willSendResponse(ctx) {
                             //we want to skip logging requests from the apollo query explorer internal introspection query
@@ -135,7 +135,7 @@ export const buildApiServer = async (): Promise<FastifyInstance> => {
                                 }
                                 // Variables hold patient answers, notes, and emails, and a query can
                                 // inline them as literals. Sentry gets the operation and the variable
-                                // names only (#236).
+                                // names only.
                                 Sentry.captureException(err, {
                                     tags: { source: 'graphql' },
                                     extra: {

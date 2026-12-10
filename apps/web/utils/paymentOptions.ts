@@ -2,7 +2,7 @@ import { PaymentType, type PaymentOption, type PaymentOptionsInput } from '@find
 import { isPaymentBrand, normalizePaymentOptions, PAYMENT_TYPE_BRANDS, type PaymentBrand } from '@findadoc/utils'
 
 /**
- * Payment on a facility (#20). An empty list is unknown and readers see nothing.
+ * Payment on a facility. An empty list is unknown and readers see nothing.
  * Moderators fill it only from the clinic's site or a call.
  */
 
@@ -110,7 +110,7 @@ export function paymentOptionsInput(options: readonly PaymentOption[]): PaymentO
  * Empty when the list is unknown, so the page shows nothing.
  */
 /**
- * Payment types only, without brands, for compact cards such as the doctor page's clinic list (#20).
+ * Payment types only, without brands, for compact cards such as the doctor page's clinic list.
  * The clinic page shows the brands. Unknown (an empty list) is ''.
  */
 export function formatPaymentTypes(

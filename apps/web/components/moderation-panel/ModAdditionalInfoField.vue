@@ -53,7 +53,7 @@ import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { vAutoGrow } from '~/composables/useAutoGrowTextarea'
 
 /**
- * The facility's visitor note (#294). The moderator writes it in English and in Japanese:
+ * The facility's visitor note. The moderator writes it in English and in Japanese:
  * Japanese readers see the Japanese note and every other locale sees the English one.
  * Both or neither; the API refuses one alone.
  */

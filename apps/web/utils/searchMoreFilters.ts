@@ -9,7 +9,7 @@ import {
 import { PAYMENT_TYPES } from '@findadoc/utils'
 
 /*
- * The "More filters" on /search (#336): the doctor's type and gender, and the clinic's Japanese
+ * The "More filters" on /search: the doctor's type and gender, and the clinic's Japanese
  * insurance and payment. Each filter matches only a fact on record. An unknown gender, an
  * unknown insurance answer, or an empty payment list never matches, and "Any" is no filter.
  *
@@ -62,7 +62,7 @@ const DENTAL_LICENSES: readonly Degree[] = [Degree.Dds, Degree.Dmd]
 
 /**
  * Doctor or dentist, from the primary license, or from the submitted degrees while a moderator
- * has not picked one (#1014). A list with both kinds, or neither, is not a type on record.
+ * has not picked one. A list with both kinds, or neither, is not a type on record.
  */
 export function professionalTypeOf(professional: Pick<HealthcareProfessional, 'primaryLicense' | 'degrees'>):
 ProfessionalType | undefined {
@@ -104,7 +104,7 @@ const INSURANCE_ON_RECORD: Readonly<Record<InsuranceFilter, JapaneseInsurance>> 
     [INSURANCE_FILTER.SELF_PAY]: JapaneseInsurance.NotAccepted
 }
 
-/** An unknown answer (null) matches neither "takes it" nor "self-pay only" (#18). */
+/** An unknown answer (null) matches neither "takes it" nor "self-pay only". */
 export function matchesInsurance(
     facility: Pick<Facility, 'japaneseInsurance'>,
     selected: InsuranceFilter | undefined
@@ -112,7 +112,7 @@ export function matchesInsurance(
     return selected === undefined || facility.japaneseInsurance === INSURANCE_ON_RECORD[selected]
 }
 
-/** A clinic that takes any picked type matches. An empty list is unknown and matches none (#20). */
+/** A clinic that takes any picked type matches. An empty list is unknown and matches none. */
 export function matchesPayment(
     facility: Pick<Facility, 'paymentOptions'>,
     selected: readonly PaymentType[] | undefined

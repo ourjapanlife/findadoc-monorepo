@@ -90,7 +90,7 @@ import { patientClinicName } from '~/utils/booking/clinicBranding'
 
 /**
  * Shown on the Book page instead of the form when the API says booking is not
- * available here: booking is offered only to people in Japan (#173). The clinic's
+ * available here: booking is offered only to people in Japan. The clinic's
  * page and its own contact details stay open to everyone.
  */
 const props = defineProps<{

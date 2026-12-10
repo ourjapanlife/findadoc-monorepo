@@ -171,7 +171,7 @@ const SEARCH_NOINDEX_QUERY_KEYS = [
     'page',
     'facility',
     'sort',
-    // More filters (#336). "Female doctors in Tokyo" has its own page instead (#344).
+    // More filters. "Female doctors in Tokyo" has its own page instead.
     'type',
     'gender',
     'insurance',

@@ -43,7 +43,7 @@ import { ErrorCode, Result } from '../result.js'
 /**
  * Clinic booking accounts: who belongs to which facility, and what the clinic
  * offers. Admins set up the account: they invite anyone and turn interpretation on,
- * but read no booking unless they are a member (#192). An owner invites and removes staff.
+ * but read no booking unless they are a member. An owner invites and removes staff.
  */
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -347,7 +347,7 @@ async function bookingSettingsFor(facilityId: string, access: BookingAccess): Pr
 }
 
 /**
- * Turns interpretation on or off for one clinic (#205). Only canChangeInterpretation
+ * Turns interpretation on or off for one clinic. Only canChangeInterpretation
  * may, so an owner cannot give their clinic a paid add-on. It does not open booking:
  * that still waits for the clinic's own settings.
  */
@@ -370,7 +370,7 @@ export async function setBookingInterpretation(
 }
 
 /**
- * Lets a clinic's patients choose SMS instead of email, or stops it (#206). Only
+ * Lets a clinic's patients choose SMS instead of email, or stops it. Only
  * canChangeSms may, so an owner cannot give their clinic a paid add-on. It does not
  * open booking: that still waits for the clinic's own settings.
  */

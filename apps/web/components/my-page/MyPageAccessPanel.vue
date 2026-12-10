@@ -267,7 +267,7 @@ const canReadHealthcareProfessionals = computed(
     () => allowLinksWhileAccessUnknown.value || accessStore.hasScope('read:healthcareprofessionals')
 )
 // Clinic accounts stay hidden until scopes load. Admins set up accounts there; they read no
-// bookings unless they are a member of that clinic (#192).
+// bookings unless they are a member of that clinic.
 const canSetUpClinics = computed(() =>
     accessStore.isLoaded && !accessStore.loadError && accessStore.hasScope('write:clinic_memberships'))
 

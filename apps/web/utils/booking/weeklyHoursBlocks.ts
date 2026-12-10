@@ -12,9 +12,9 @@ import {
 import { addDaysToKey, weekdayOfKey } from '~/utils/booking/japanTime'
 
 /**
- * Editable weekly blocks for the dashboard: a clinic's or doctor's week (#162), or
- * an interpreter's (#205). Each block has a key so Vue can track it while edited.
- * A clinic or doctor block also has a repeat (#203). Interpreter blocks keep the
+ * Editable weekly blocks for the dashboard: a clinic's or doctor's week, or
+ * an interpreter's. Each block has a key so Vue can track it while edited.
+ * A clinic or doctor block also has a repeat. Interpreter blocks keep the
  * every-week default and send no repeat.
  */
 

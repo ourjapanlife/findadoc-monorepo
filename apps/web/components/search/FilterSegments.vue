@@ -1,6 +1,6 @@
 <template>
     <!--
-        One answer from a short fixed list, "Any" first (#336). Radio inputs keep keyboard and
+        One answer from a short fixed list, "Any" first. Radio inputs keep keyboard and
         screen-reader use native: arrow keys move between the choices. Each choice is an equal
         segment with a solid divider, and the picked one fills with the brand color.
     -->

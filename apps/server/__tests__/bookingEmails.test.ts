@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { faker } from '@faker-js/faker'
 import {
     SITE_LOCALES,
     clinicPatientCancelledEmail,
@@ -227,8 +228,8 @@ describe('clinic booking notices', () => {
         startsAt,
         durationMinutes: 30,
         bookingId: 'booking-1',
-        patientName: 'Nguyen Van A',
-        patientEmail: 'patient@example.com',
+        patientName: faker.person.fullName(),
+        patientEmail: faker.internet.exampleEmail(),
         languages: ['ne_NP', 'ja_JP'],
         interpreterLabel: 'Nepali line',
         dashboardUrl: 'https://www.findadoc.jp/clinic-dashboard/facility-1'
@@ -259,8 +260,8 @@ describe('clinic booking notices', () => {
             startsAt,
             durationMinutes: 30,
             bookingId: 'booking-1',
-            patientName: 'Nguyen Van A',
-            patientEmail: 'patient@example.com',
+            patientName: faker.person.fullName(),
+            patientEmail: faker.internet.exampleEmail(),
             languages: [],
             interpreterLabel: null,
             dashboardUrl: null
@@ -275,7 +276,7 @@ describe('clinic booking notices', () => {
             startsAt,
             durationMinutes: 30,
             bookingId: 'booking-1',
-            patientName: 'Nguyen Van A',
+            patientName: faker.person.fullName(),
             reason: 'Feeling better'
         })
 

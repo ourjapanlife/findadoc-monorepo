@@ -76,7 +76,7 @@ export class DatabaseStack extends Stack {
                     'rds.force_ssl': '1',
                     // A constraint error's DETAIL line ("Failing row contains ...") repeats the
                     // row, which can be a patient's answers or a visitor's note. Terse logs leave
-                    // DETAIL out of the exported postgresql log (#236). Dynamic: no reboot.
+                    // DETAIL out of the exported postgresql log. Dynamic: no reboot.
                     'log_error_verbosity': 'terse'
                 },
             }),

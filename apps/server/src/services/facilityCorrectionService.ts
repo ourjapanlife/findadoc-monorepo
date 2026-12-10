@@ -82,7 +82,7 @@ async function lockedPublication(
 }
 
 /**
- * Stores a visitor's report on a published clinic as a pending CORRECTION submission (#22).
+ * Stores a visitor's report on a published clinic as a pending CORRECTION submission.
  * The visitor gets no id back. Nothing from the input is logged: notes are free text.
  */
 export async function submitFacilityCorrection(

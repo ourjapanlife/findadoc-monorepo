@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 
-/** The submission queues, as the status chip's option test ids name them (#313). */
+/** The submission queues, as the status chip's option test ids name them. */
 export const SUBMISSION_QUEUES = ['NEW', 'FOR_REVIEW', 'APPROVED', 'REJECTED', 'USER_FEEDBACK'] as const
 
 export type SubmissionQueueId = typeof SUBMISSION_QUEUES[number]

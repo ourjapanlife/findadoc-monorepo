@@ -37,7 +37,7 @@ function nameIn(locale: string, subtag: string, code: string): string {
 const UNDETERMINED: LanguageNames = { nameEn: 'Undetermined', nameJa: '未確定', nameNative: 'Undetermined' }
 
 /**
- * Names for a Locale value (#24). A published locale uses the fixed names in @findadoc/utils.
+ * Names for a Locale value. A published locale uses the fixed names in @findadoc/utils.
  * Any other code is named by the server's ICU data, which is good enough for a code that is not
  * a search facet. A code ICU cannot name falls back to the code.
  */

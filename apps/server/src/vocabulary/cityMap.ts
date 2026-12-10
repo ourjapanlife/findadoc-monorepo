@@ -5,9 +5,8 @@ import { prefectureTranslations } from '../../utils/japanesePrefectures.js'
 import { mapped, needsReview, type MapOutcome } from './types.js'
 
 /**
- * Search-city aliases from docs/city-rules.md (#1006).
- * Not imported by resolvers or services. Stored `cityEn` values stay as they
- * are until the backfill in #1011.
+ * Search-city aliases from docs/city-rules.md.
+ * Not imported by resolvers or services.
  */
 export type CanonicalCity = {
     prefectureEn: string

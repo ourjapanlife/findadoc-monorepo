@@ -307,7 +307,7 @@ function isClosed(status: BookingAppointmentStatus): boolean {
     return status === BookingAppointmentStatus.Cancelled || status === BookingAppointmentStatus.Declined
 }
 
-// Each weekly block on the days its repeat allows (#203), minus the parts a closure covers.
+// Each weekly block on the days its repeat allows, minus the parts a closure covers.
 const weeklySegments = computed(() => expandWeeklyHours(laneWeeklyHours.value, rangeFrom.value, rangeTo.value)
     .flatMap(occurrence => subtractRanges(occurrence, laneClosures.value)
         .map(part => ({ ...part, block: occurrence.block }))))

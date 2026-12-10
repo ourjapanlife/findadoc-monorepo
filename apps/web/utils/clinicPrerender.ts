@@ -270,7 +270,7 @@ export async function buildClinicPrerenderDirectory(): Promise<{
     facetPaths: string[]
     /** Null when the city fetch failed. An empty array is a successful empty result. */
     officialCities: CityOption[] | null
-    /** The rows as fetched, for the /search snapshot (#242). */
+    /** The rows as fetched, for the /search snapshot. */
     rows: { facilities: Facility[], professionals: HealthcareProfessional[], complete: boolean }
 } | null> {
     const rows = await fetchDirectoryRows()

@@ -35,7 +35,7 @@ import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { setBookingSms } from '~/utils/booking/staffQuery'
 
 /**
- * SMS on or off for one clinic's patients (#206). It is meant to be a paid add-on, so
+ * SMS on or off for one clinic's patients. It is meant to be a paid add-on, so
  * only an admin may change it and an owner sees it read-only. It saves on its own.
  */
 const props = defineProps<{

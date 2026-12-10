@@ -137,15 +137,6 @@
                             </button>
                         </div>
                     </div>
-
-                    <NuxtLink
-                        v-else-if="!authStore.isLoadingAuth"
-                        :to="loginRoute"
-                        data-testid="topnav-login"
-                        :class="navLinkClass('/login')"
-                    >
-                        {{ t('topNav.login') }}
-                    </NuxtLink>
                 </nav>
 
                 <div class="flex items-center gap-2">
@@ -175,7 +166,6 @@ import { useMyBookingClinicsStore } from '~/stores/myBookingClinicsStore'
 import { useModerationScreenStore } from '~/stores/moderationScreenStore'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
 import { vCloseOnOutsideClick } from '@findadoc/web-base/composables/closeOnOutsideClick'
-import { buildLoginRoute, resolveAuthReturnPath } from '~/utils/auth0Config'
 import { INSURANCE_GUIDE_PATH } from '~/utils/japaneseInsurance'
 import { localeCodeFromPath, localizedPath, routeMatchesPath } from '~/utils/localePath'
 import { isMyPageFormRoute, leaveToAppHome } from '~/utils/moderationUtils'
@@ -194,10 +184,6 @@ const myBookingClinicsStore = useMyBookingClinicsStore()
 
 const profileMenuIsOpen = ref(false)
 const profileMenuLabel = computed(() => authStore.userId || t('topNav.myPage'))
-
-const loginRoute = computed(() => buildLoginRoute(
-    routeMatchesPath(route.path, '/login') ? resolveAuthReturnPath(route.fullPath) : route.fullPath
-))
 
 // No Home link: the logo is the home link, and the header row has no room to spare in
 // Portuguese or Russian. The hamburger keeps Home.

@@ -1,5 +1,5 @@
 /**
- * Per-address budgets for the signed-out booking endpoints (#160).
+ * Per-address budgets for the signed-out booking endpoints.
  *
  * The address comes from clientIpFrom, so the count is per person, not per
  * CloudFront edge. Counts live in this process: each API instance keeps its
@@ -34,7 +34,7 @@ const BUDGETS = {
     submit: budget(10, HOUR_MS),
     // patientBooking and cancelBookingByToken share one budget.
     token: budget(30, 10 * MINUTE_MS),
-    // submitFacilityCorrection (#22). Not a booking call, but the same kind of signed-out
+    // submitFacilityCorrection. Not a booking call, but the same kind of signed-out
     // write, so it keeps its budget here. A visitor rarely reports more than one clinic an hour.
     correction: budget(5, HOUR_MS),
     // createSubmission. Each one writes a row, posts to Slack, and may open a Maps short link.

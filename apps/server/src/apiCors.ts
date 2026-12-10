@@ -1,9 +1,3 @@
-// Amplify gives each branch https://<branch>.<app-id>.amplifyapp.com. Production publishes
-// `main`, and a pull request publishes `pr-<number>`. Only our own app id is allowed: anyone
-// can create an Amplify app, so a pattern for any app id would trust other people's sites.
-const AMPLIFY_APP_ID = /^d[a-z0-9]+$/
-const AMPLIFY_BRANCH = /^https:\/\/(?:main|pr-\d+)\.(d[a-z0-9]+)\.amplifyapp\.com$/
-
 // The Route 53 zone is ours. Apex, www, api, docs, mcp, and every clinic
 // hostname (`{slug}.findadoc.jp`) share this pattern. One extra label only.
 const FINDADOC_HOST = /^https:\/\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\.)?findadoc\.jp$/
@@ -13,9 +7,26 @@ const FINDADOC_HOST = /^https:\/\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\.)?findadoc\.jp$/
 // with a moderator token cannot write to production data.
 const LOCAL_BROWSER = /^https?:\/\/(?:(?:[a-z0-9]+(?:-[a-z0-9]+)*\.)?localhost|127\.0\.0\.1)(:\d+)?$/
 
+const REGEXP_SPECIAL = /[.*+?^${}()|[\]\\/-]/g
+
+/**
+ * Matches the Amplify branches of our own apps: `https://main.<app-id>.amplifyapp.com` for production
+ * and `https://pr-<number>.<app-id>.amplifyapp.com` for a pull request preview. Any Amplify account can
+ * publish a `main` branch, so the app id is matched exactly. With no ids, nothing matches.
+ */
+export function amplifyBranchPattern(appIds: readonly string[]): RegExp | undefined {
+    const ids = appIds.filter(id => id !== '').map(id => id.replace(REGEXP_SPECIAL, '\\$&'))
+
+    if (ids.length === 0) {
+        return undefined
+    }
+
+    return new RegExp(`^https://(?:main|pr-\\d+)\\.(?:${ids.join('|')})\\.amplifyapp\\.com$`)
+}
+
 export function isAllowedApiOrigin(
     origin: string | undefined,
-    options: { isLocal: boolean, websiteURL: string | undefined, amplifyAppId?: string | undefined }
+    options: { isLocal: boolean, websiteURL: string | undefined, amplifyAppIds: readonly string[] }
 ): boolean {
     if (origin === undefined) {
         return false
@@ -25,17 +36,9 @@ export function isAllowedApiOrigin(
         return true
     }
 
-    if (FINDADOC_HOST.test(origin) || isOwnAmplifyBranch(origin, options.amplifyAppId)) {
+    if (FINDADOC_HOST.test(origin) || amplifyBranchPattern(options.amplifyAppIds)?.test(origin) === true) {
         return true
     }
 
     return options.isLocal && LOCAL_BROWSER.test(origin)
-}
-
-/** A main or pull request branch of our own Amplify app. No configured app id allows none. */
-function isOwnAmplifyBranch(origin: string, amplifyAppId: string | undefined): boolean {
-    if (amplifyAppId === undefined || !AMPLIFY_APP_ID.test(amplifyAppId)) {
-        return false
-    }
-    return AMPLIFY_BRANCH.exec(origin)?.[1] === amplifyAppId
 }

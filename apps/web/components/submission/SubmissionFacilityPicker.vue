@@ -106,7 +106,7 @@
                 {{ t('submitPage.facilityLoading') }}
             </p>
             <p
-                v-else-if="isSearching"
+                v-else-if="isSearching && !searchPending"
                 data-testid="submit-facility-no-match"
                 class="field-hint"
             >
@@ -117,7 +117,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onUnmounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isJapaneseLocale } from '~/utils/activeLocale'
 import { existingFacilityFromDirectory, type ExistingFacilityMatch } from '~/utils/existingFacility'
@@ -126,6 +126,7 @@ import {
     matchDirectoryFacilities,
     normalizeFacilitySearchText
 } from '~/utils/directoryFacilityMatch'
+import { useDebouncedText } from '~/composables/useDebouncedText'
 import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
 
 /**
@@ -149,21 +150,11 @@ const { t, locale } = useI18n()
 const wantsDirectory = ref(false)
 const directory = useSearchDirectoryQuery({ enabled: wantsDirectory })
 
-const SEARCH_DELAY_MS = 150
-
 const searchText = ref('')
 // Matching is local, so the delay only keeps the list from flickering while someone types.
-const debouncedText = ref('')
-let searchTimer: ReturnType<typeof setTimeout> | undefined
+const { debounced: debouncedText, pending: searchPending } = useDebouncedText(searchText)
 watch(searchText, value => {
     if (normalizeFacilitySearchText(value).length >= DIRECTORY_FACILITY_SEARCH_MIN_LENGTH) wantsDirectory.value = true
-    if (searchTimer) clearTimeout(searchTimer)
-    searchTimer = setTimeout(() => {
-        debouncedText.value = value
-    }, SEARCH_DELAY_MS)
-})
-onUnmounted(() => {
-    if (searchTimer) clearTimeout(searchTimer)
 })
 
 const isSearching = computed(() =>
@@ -177,7 +168,9 @@ const suggestionsAnnouncement = computed(() => {
     if (!isSearching.value) return ''
     if (suggestions.value.length) return t('submitPage.facilitySuggestionsCount', { n: suggestions.value.length })
     if (directoryFailed.value) return t('submitPage.facilityLoadError')
-    return directoryLoading.value ? t('submitPage.facilityLoading') : t('submitPage.facilityNoMatch')
+    if (directoryLoading.value) return t('submitPage.facilityLoading')
+    // "Not listed" waits for the pause: until then it would describe text that is no longer in the box.
+    return searchPending.value ? '' : t('submitPage.facilityNoMatch')
 })
 
 function retryDirectory() {

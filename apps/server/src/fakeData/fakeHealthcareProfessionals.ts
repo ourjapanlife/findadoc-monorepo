@@ -70,7 +70,7 @@ export function generateRandomCreateHealthcareProfessionalInputArray({ count, fa
     })
 }
 
-/** A romaji name and a Japanese name, the two names every professional has (#282). */
+/** A romaji name and a Japanese name, the two names every professional has. */
 export function generateProfessionalNames(): gqlTypes.LocalizedNameInput[] {
     return [
         {

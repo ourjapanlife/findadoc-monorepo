@@ -1,7 +1,7 @@
 import { JapaneseInsurance } from '@findadoc/graphql'
 
 /**
- * Japanese public health insurance lives on the facility (#18).
+ * Japanese public health insurance lives on the facility.
  * Readers only see a line when a clinic does not take it. An empty choice is unknown.
  */
 export type JapaneseInsuranceChoice = '' | JapaneseInsurance

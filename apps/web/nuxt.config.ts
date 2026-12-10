@@ -30,7 +30,7 @@ import {
 
 // Google tag ids for production builds: Ads always, Analytics only with ENABLE_GOOGLE_ANALYTICS.
 // They load only after the visitor accepts (utils/consent.ts). Dev builds have none.
-// Shard 0 of a split prerender writes the pages and files every build has once (#21).
+// Shard 0 of a split prerender writes the pages and files every build has once.
 const PRIMARY_PRERENDER_SHARD = isPrimaryPrerenderShard(prerenderShardFromEnv())
 
 const GOOGLE_TAG_IDS = process.env.NODE_ENV === 'production'
@@ -167,7 +167,7 @@ export default defineNuxtConfig({
     runtimeConfig: {
         // The generate-time directory and city list are bundled modules (#clinic-directory,
         // #doctor-directory, #prerender-cities), not runtime config. Nitro deep-copies runtime
-        // config for every request, so a directory here made each prerendered route slower (#21).
+        // config for every request, so a directory here made each prerendered route slower.
         public: {
             // Loaded only after consent (plugins/google-tag.client.ts, composables/useConsent.ts).
             googleTagIds: GOOGLE_TAG_IDS,
@@ -181,8 +181,8 @@ export default defineNuxtConfig({
     },
 
     // Public directory pages are prerendered (keeps the static Amplify generate model).
-    // Authenticated surfaces stay SPA. ISR would need a server runtime — see #1787.
-    // Non-prerendered app routes (e.g. /u/*) are SPA-rewritten in public/_redirects — see #1785.
+    // Authenticated surfaces stay SPA. ISR would need a server runtime.
+    // Non-prerendered app routes (e.g. /u/*) are SPA-rewritten in public/_redirects.
     routeRules: {
         '/': { prerender: true },
         '/about': { prerender: true },
@@ -197,11 +197,10 @@ export default defineNuxtConfig({
          * canonical, and hreflang of that language. The filters and results render in the
          * browser only (`<ClientOnly>` in pages/search.vue), because they come from the query
          * string, so the static HTML never shows an empty result list.
-         * Clinic URLs (`/clinic/…`, #1789), doctor URLs (`/doctor/…`, #1790),
-         * geography hubs (`/tokyo`, #1791), and specialty/language facets
-         * (`/tokyo/dentistry`, `/tokyo/english-speaking`, #1792) are the
-         * indexable directory pages; they are listed for generate in the
-         * nitro:config hook, not here, so unknown IDs and locations stay a real 404.
+         * Clinic URLs (`/clinic/…`), doctor URLs (`/doctor/…`), geography hubs
+         * (`/tokyo`), and specialty/language facets (`/tokyo/dentistry`,
+         * `/tokyo/english-speaking`) are the indexable directory pages; they are listed for
+         * generate in the nitro:config hook, not here, so unknown IDs and locations stay a real 404.
          */
         '/login': { ssr: false },
         '/my-page': { ssr: false },
@@ -250,7 +249,7 @@ export default defineNuxtConfig({
                 ...withLocaleVariants([
                     '/', '/about', '/terms', '/privacypolicy', '/submit', '/npo', '/insurance', '/contact', '/search'
                 ]),
-                // Published guides only, in the hub locales (#373).
+                // Published guides only, in the hub locales.
                 ...withDirectoryLocaleVariants(publishedGuides().map(guide => guidePath(guide.slug))),
                 '/sitemap.xml'
             ],
@@ -297,7 +296,7 @@ export default defineNuxtConfig({
                 for (const slug of CLINIC_PREVIEW_SHELL_SLUGS) {
                     await writeClinicPreviewShells(publicDir, slug)
                 }
-                // The directory this build already fetched, for /search to show at once (#242).
+                // The directory this build already fetched, for /search to show at once.
                 await writeSearchDirectorySnapshot(publicDir, (await entityDirectoryForGenerate())?.rows)
             })
         }

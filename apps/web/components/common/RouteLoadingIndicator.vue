@@ -37,7 +37,7 @@
 import { useI18n } from 'vue-i18n'
 import SvgHeartIcon from '~/assets/icons/heart-icon.svg'
 
-/** The route loading bar, and a "Loading" pill once a navigation is slow (#228). */
+/** The route loading bar, and a "Loading" pill once a navigation is slow. */
 defineProps<{
     progress: number
     loading: boolean

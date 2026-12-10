@@ -4,7 +4,7 @@ import { db } from '../kyselyClient.js'
 import type { Database } from '../typeDefs/kyselyTypes.js'
 
 /**
- * Clearing submission notes (#236). Notes are free text that can hold personal data
+ * Clearing submission notes. Notes are free text that can hold personal data
  * (notesRetention.ts). Once retain_until has passed, the daily purge sets notes to null.
  * The status, the facility and professional fields, and the dates stay.
  *

@@ -91,7 +91,7 @@ import { appointmentStatusFromRow } from './staffBookingService.js'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const MAX_UPLOAD_BYTES = BOOKING_UPLOAD_MAX_BYTES
-/** Upcoming `requested` or `pending_payment` appointments one email may hold at one clinic (#160). */
+/** Upcoming `requested` or `pending_payment` appointments one email may hold at one clinic. */
 export const MAX_OPEN_REQUESTS_PER_EMAIL = 3
 const ALLOWED_UPLOAD_TYPES = new Set([
     'image/jpeg',
@@ -137,7 +137,7 @@ export async function getBookingForm(
     }
 }
 
-/** The clinic's doctors, languages, and the interpreters a patient may book with (#205). */
+/** The clinic's doctors, languages, and the interpreters a patient may book with. */
 async function choiceContext(target: BookingTarget, executor: AvailabilityExecutor = db): Promise<{
     practitioners: BookingPractitioner[]
     facilityLanguages: string[]
@@ -325,7 +325,7 @@ function scalarAnswerIsValid(
 
 /**
  * Validated answers to store, and the uploads they name. Exported for tests.
- * With SMS (#206) the email is optional (a given one is still checked and kept), and the phone is required.
+ * With SMS the email is optional (a given one is still checked and kept), and the phone is required.
  */
 export function collectAnswers(
     form: Pick<AssembledBookingForm, 'fields'>,
@@ -532,7 +532,7 @@ function parseServiceKey(value: string | null | undefined): string | null {
 }
 
 export async function submitBooking(input: SubmitBookingInput): Promise<Result<BookingSubmissionResult>> {
-    // Both boxes on the Book page (#173). The consent time and the server's wording version
+    // Both boxes on the Book page. The consent time and the server's wording version
     // (spec §6) are stored with the request. The client does not send the version.
     if (input.confirmedInJapan !== true) {
         return validationError('confirmedInJapan')
@@ -578,7 +578,7 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
     }
     const endsAt = appointmentEndFromStart(startsAt, durationMinutes)
 
-    // SMS only where the clinic offers it (#206). Checked again under the clinic lock below.
+    // SMS only where the clinic offers it. Checked again under the clinic lock below.
     const smsOptIn = input.smsOptIn === true
     if (smsOptIn && !await offersSms(target.facilityId)) {
         return SMS_NOT_OFFERED
@@ -618,7 +618,7 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
                 throw new Error('BOOKING_CLINIC_ARCHIVED')
             }
             // Plan again under the lock: an interpreter save or the on/off switch takes the
-            // same lock, so these settings cannot change before the visit is held (#205).
+            // same lock, so these settings cannot change before the visit is held.
             const locked = await lanesForChoice(target, practitionerId, input.spokenLanguages, transaction)
             const openCache: OpenStartsCache = new Map()
 
@@ -889,8 +889,8 @@ type OpenStartsCache = Map<string | null, Date[]>
 
 /**
  * Open starts on one lane: the schedule's open starts and, when the lane holds an
- * interpreter, only those inside the interpreter's hours and under their capacity
- * (#205). Submit calls this inside the clinic lock, so the capacity count is current.
+ * interpreter, only those inside the interpreter's hours and under their capacity.
+ * Submit calls this inside the clinic lock, so the capacity count is current.
  */
 async function laneStarts(input: {
     target: BookingTarget
