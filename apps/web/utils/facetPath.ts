@@ -58,8 +58,8 @@ for (const locale of LOCALE_VALUES) {
 }
 
 /*
- * Doctors by gender in a prefecture (#344), the one /search filter people search for by name
- * ("female doctors in Tokyo"). Only a gender on record counts, as on /search (#336).
+ * Doctors by gender in a prefecture, the one /search filter people search for by name
+ * ("female doctors in Tokyo"). Only a gender on record counts, as on /search.
  */
 const GENDER_FACET_SLUGS: Readonly<Record<DoctorGender, string>> = {
     [DOCTOR_GENDER.FEMALE]: 'female-doctors',
@@ -188,7 +188,7 @@ export function genderFacetPathFromSlugs(prefectureSlug: string, gender: DoctorG
 
 /**
  * `/tokyo/english-speaking/dentistry`: one professional speaks the language and practises the
- * specialty (#366). Japanese is left out: every listed doctor in Japan is on the specialty page.
+ * specialty. Japanese is left out: every listed doctor in Japan is on the specialty page.
  */
 export function languageSpecialtyFacetPathFromSlugs(
     prefectureSlug: string,

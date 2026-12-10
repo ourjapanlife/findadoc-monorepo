@@ -11,7 +11,7 @@ import { UUID_REGEX } from '../validation/validateFacility.js'
 import { validateClinicInterpreter } from '../validation/validateClinicInterpreter.js'
 
 /**
- * A clinic's interpreters (#205, docs/booking-interpretation.md). Owners and admins
+ * A clinic's interpreters (docs/booking-interpretation.md). Owners and admins
  * change them; staff read them. They only reach patients while the clinic has
  * interpretation on, which only an admin changes (booking/interpretation.ts).
  */
@@ -59,7 +59,7 @@ export async function saveClinicInterpreter(
 
     try {
         const savedId = await db.transaction().execute(async transaction => {
-            // The same lock as submit, so a booking never reads half-saved settings (#205).
+            // The same lock as submit, so a booking never reads half-saved settings.
             await lockClinicBookings(transaction, value.facilityId)
             let id = value.id
             if (id === null) {

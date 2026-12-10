@@ -7,7 +7,7 @@ import {
 import { CORRECTION_REASON_OPTIONS, isValidListingUrl } from '~/utils/facilityCorrection'
 
 /**
- * The moderation review of a clinic correction (#22). Pure functions only: the review screen
+ * The moderation review of a clinic correction. Pure functions only: the review screen
  * shows what the clinic page says now next to what the visitor sent, one row per changed field.
  * Approval writes only these fields (apps/server/docs/facility-corrections.md).
  */

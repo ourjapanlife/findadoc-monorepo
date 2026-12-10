@@ -54,7 +54,7 @@ function cityQuery() {
         ])
 }
 
-// Kept in container memory, so a warm Lambda answers these lists without a query (#242).
+// Kept in container memory, so a warm Lambda answers these lists without a query.
 const prefectureLists = createLookupCache<Prefecture[]>()
 const cityLists = createLookupCache<City[]>()
 

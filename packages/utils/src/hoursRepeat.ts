@@ -1,7 +1,7 @@
 import { HoursRecurrence } from '@findadoc/graphql'
 
 /**
- * Which weeks a weekly-hours block applies to (#203). The API and the clinic calendar
+ * Which weeks a weekly-hours block applies to. The API and the clinic calendar
  * both read it, so the dashboard shows the same days patients can book.
  *
  * Dates are Japan days as 'YYYY-MM-DD'. Japan has no daylight saving time, so a JST

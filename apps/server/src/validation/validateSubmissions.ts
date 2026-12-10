@@ -4,7 +4,13 @@ import { ErrorCode, Result } from '../result.js'
 import { LIST_QUERY_MAX } from '../search/listQuery.js'
 import { licenseColumnsForDegrees } from '../licenses/professionalLicense.js'
 import { hasScriptTags, isInvalidName } from '../../utils/stringUtils.js'
-import { UUID_REGEX, validateContactInput, validateGooglePlaceId, validatePaymentOptions } from './validateFacility.js'
+import {
+    UUID_REGEX,
+    validateCareServices,
+    validateContactInput,
+    validateGooglePlaceId,
+    validatePaymentOptions
+} from './validateFacility.js'
 import {
     validateNames,
     validateDegrees,
@@ -539,6 +545,7 @@ export function validateUpdateSubmissionInput(
 
         validateGooglePlaceId(input.facility.googlePlaceId, validationResults, 'facility.googlePlaceId')
         validatePaymentOptions(input.facility.paymentOptions, validationResults, 'facility.paymentOptions')
+        validateCareServices(input.facility.careServices, validationResults, 'facility.careServices')
         if (input.facility.cityId && !UUID_REGEX.test(input.facility.cityId)) {
             validationResults.hasErrors = true
             validationResults.errors?.push({ field: 'facility.cityId', errorCode: ErrorCode.INVALID_ID, httpStatus: 400 })
@@ -563,7 +570,7 @@ export function validateUpdateSubmissionInput(
                     errors: []
                 }
 
-                // A moderator may still be adding the second name; approval needs both (#282).
+                // A moderator may still be adding the second name; approval needs both.
                 validateNames(hp.names, namesValidation, { requireBoth: false })
                 if (namesValidation.hasErrors) {
                     validationResults.hasErrors = true
@@ -672,7 +679,7 @@ type ApprovalProfessionalFields = {
 /**
  * Degrees and specialties can be saved empty while a submission is still a draft, and so can
  * one of the two names. Approving a new professional requires each list and both the romaji and
- * the Japanese name (#282). An existing professional already has them.
+ * the Japanese name. An existing professional already has them.
  */
 export function validateApprovalProfessionalFields(input: {
     hpsId?: string | null

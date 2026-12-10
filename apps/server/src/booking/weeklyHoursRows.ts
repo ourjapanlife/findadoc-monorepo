@@ -2,7 +2,7 @@ import { HoursRecurrence } from '@findadoc/graphql'
 import type { CleanHoursRepeat } from '@findadoc/utils'
 
 /**
- * clinic_weekly_hours repeat columns (#203). The column holds lowercase words; GraphQL
+ * clinic_weekly_hours repeat columns. The column holds lowercase words; GraphQL
  * uses HoursRecurrence. This is the one place that maps between them.
  */
 const RECURRENCE_COLUMN = {

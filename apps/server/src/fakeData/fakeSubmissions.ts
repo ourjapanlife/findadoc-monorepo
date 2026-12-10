@@ -4,7 +4,7 @@ import { generateRandomCreateHealthcareProfessionalInputArray, generateSpokenLan
 import { fakeGooglePlaceId, generateRandomCreateFacilityInput } from './fakeFacilities.js'
 import { removeDuplicates } from '../../utils/arrayUtils.js'
 
-/** A Maps link to one place, the shape the public form saves. Approval reads the place id from it (#228). */
+/** A Maps link to one place, the shape the public form saves. Approval reads the place id from it. */
 export function fakeGoogleMapsPlaceUrl(): string {
     const params = new URLSearchParams([
         ['api', '1'],

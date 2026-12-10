@@ -36,7 +36,7 @@ describe('specialties query (#24)', () => {
             nameJa: '精神科',
             categories: [SpecialtyCategory.MentalHealth]
         })
-        // #277 filed every specialty under a group; Pharmacy used to have none.
+        // Every specialty is filed under a group, Pharmacy included.
         expect(specialties.find(specialty => specialty.code === Specialty.Pharmacy)?.categories)
             .toEqual([SpecialtyCategory.PharmacyAndGenetics])
     })

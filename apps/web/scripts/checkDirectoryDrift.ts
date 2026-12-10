@@ -1,5 +1,5 @@
 /**
- * Compares the live sitemap with the public API and says whether the site needs a rebuild (#228).
+ * Compares the live sitemap with the public API and says whether the site needs a rebuild.
  * Clinic and doctor pages are prerendered, so a new, renamed, or deleted entry stays wrong on
  * findadoc.jp until the next build. `.github/workflows/directory-refresh.yml` runs this daily.
  *

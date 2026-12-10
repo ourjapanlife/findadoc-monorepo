@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { BookingAppointmentStatus } from '@findadoc/graphql'
 import type { BookingAccess } from '../src/booking/access.js'
 import { DEFAULT_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
@@ -11,8 +12,9 @@ import * as availabilityService from '../src/services/availabilityService.js'
 import * as bookingService from '../src/services/bookingService.js'
 import * as clinicAccessService from '../src/services/clinicAccessService.js'
 import * as facilityService from '../src/services/facilityService.js'
+import { fakePatient, patientAnswers } from './fixtures/fakePatient.js'
 
-// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking (#192).
+// An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking.
 const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
 const SITE_SLUG = 'clinic-name-test-clinic'
 const NAME_EN = 'Name Test Clinic'
@@ -44,12 +46,7 @@ describe('the patient-facing clinic name', () => {
             formDefinitionId: DEFAULT_BOOKING_FORM_ID,
             formVersion: 1,
             locale,
-            answers: [
-                { fieldId: 'email', value: email },
-                { fieldId: 'phone', value: '090-1234-5678' },
-                { fieldId: 'fullName', value: 'Test Patient' },
-                { fieldId: 'reason', value: 'Checkup' }
-            ],
+            answers: patientAnswers({ ...fakePatient(), email }),
             startsAt: iso(startMinutes),
             durationMinutes: 30,
             confirmedInJapan: true,
@@ -121,9 +118,10 @@ describe('the patient-facing clinic name', () => {
 
     it('names the clinic in Japanese in a Japanese patient email and on the manage page', async () => {
         const notice = vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
-        const booked = await book('ja-JP', 0, 'name-ja@example.com')
+        const email = faker.internet.exampleEmail()
+        const booked = await book('ja-JP', 0, email)
 
-        const patientEmail = notice.mock.calls.find(([input]) => input.to === 'name-ja@example.com')?.[0].email
+        const patientEmail = notice.mock.calls.find(([input]) => input.to === email)?.[0].email
         expect(patientEmail?.subject).toContain(NAME_JA)
         expect(patientEmail?.textBody).toContain(NAME_JA)
         expect(patientEmail?.textBody).not.toContain(NAME_EN)
@@ -158,9 +156,10 @@ describe('the patient-facing clinic name', () => {
 
     it('names the clinic in English in an English patient email', async () => {
         const notice = vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
-        await book('en-US', 60, 'name-en@example.com')
+        const email = faker.internet.exampleEmail()
+        await book('en-US', 60, email)
 
-        const patientEmail = notice.mock.calls.find(([input]) => input.to === 'name-en@example.com')?.[0].email
+        const patientEmail = notice.mock.calls.find(([input]) => input.to === email)?.[0].email
         expect(patientEmail?.subject).toContain(NAME_EN)
         expect(patientEmail?.textBody).toContain(NAME_EN)
         expect(patientEmail?.textBody).not.toContain(NAME_JA)

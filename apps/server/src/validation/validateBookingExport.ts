@@ -66,7 +66,7 @@ function validLabels(labels: BookingExportInput['labels']): Map<string, string> 
 }
 
 /**
- * Checks an export request from the dashboard (#207). Returns the clean value, or the name of the
+ * Checks an export request from the dashboard. Returns the clean value, or the name of the
  * first field that is not valid. Whether each column exists for this clinic is the service's check.
  */
 export function validateBookingExport(input: BookingExportInput): { value: ValidBookingExport } | { field: string } {

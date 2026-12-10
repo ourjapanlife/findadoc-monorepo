@@ -60,6 +60,7 @@ function section(online: boolean, map = ''): FacilitySectionFields {
         additionalInfoEn: '',
         additionalInfoJa: '',
         supportedLanguages: [],
+        careServices: [],
         verificationStatus: FacilityVerificationStatus.Unverified,
         healthcareProfessionalIds: [],
         healthProfessionalsRelations: []

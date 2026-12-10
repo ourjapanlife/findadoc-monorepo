@@ -79,7 +79,7 @@ import { sortByDisplayText } from '~/utils/localeCollator'
 import { withoutIndex } from '~/utils/moderationSearchUtils'
 
 /*
- * Group first, then the specialty, so a moderator scans a handful of options, not 58 (#277). Typing
+ * Group first, then the specialty, so a moderator scans a handful of options, not 58. Typing
  * searches English, Japanese, and the department names clinics list (胃腸内科 finds gastroenterology),
  * across every group when none is picked. Selected specialties show their labels, not enum codes.
  */

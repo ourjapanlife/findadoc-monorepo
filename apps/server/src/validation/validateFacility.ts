@@ -8,6 +8,7 @@ import { LIST_QUERY_MAX } from '../search/listQuery.js'
 import { isPublishedLocale } from '../languages/publishedLocales.js'
 import {
     ADDITIONAL_INFO_MAX_LENGTH,
+    careServicesProblem,
     cleanAdditionalInfo,
     fitsFieldLimit,
     openingHoursProblem,
@@ -179,7 +180,7 @@ export function validateSupportedLanguages(
 }
 
 /**
- * Payment is optional (#20). Each type appears once, and each brand is on the controlled list
+ * Payment is optional. Each type appears once, and each brand is on the controlled list
  * for its type. Null or an empty list clears the answer back to unknown.
  */
 export function validatePaymentOptions(
@@ -203,6 +204,31 @@ export function validatePaymentOptions(
     }
 }
 
+/**
+ * Care services are optional. Each value is on the controlled list and appears once. Null or an
+ * empty list clears the answer back to unknown.
+ */
+export function validateCareServices(
+    services: readonly gqlTypes.CareService[] | null | undefined,
+    validationResults: Result<unknown>,
+    field = 'careServices'
+): void {
+    if (!services) {
+        return
+    }
+
+    const problem = careServicesProblem(services)
+
+    if (problem) {
+        validationResults.hasErrors = true
+        validationResults.errors?.push({
+            field,
+            errorCode: problem === 'too_many' ? ErrorCode.INVALID_LENGTH_TOO_LONG : ErrorCode.INVALID_INPUT,
+            httpStatus: 400
+        })
+    }
+}
+
 export interface UpdateFacilityValidationOptions {
     /**
      * The caller checks a phone that does not parse against the stored value with
@@ -215,7 +241,7 @@ export interface UpdateFacilityValidationOptions {
 const JAPANESE_INSURANCE_SOURCE_MAX = 500
 
 /**
- * Japanese public insurance on a facility (#18). The source is an optional note:
+ * Japanese public insurance on a facility. The source is an optional note:
  * a link, or a call to the clinic. Unknown is null with no source.
  */
 export function validateJapaneseInsurance(
@@ -254,7 +280,7 @@ export function validateJapaneseInsurance(
 }
 
 /**
- * Opening hours are optional (#294). Times are HH:MM in Japan time, a block closes after it
+ * Opening hours are optional. Times are HH:MM in Japan time, a block closes after it
  * opens, and blocks on one day do not overlap. Null or an empty list clears them to unknown.
  */
 export function validateOpeningHours(
@@ -278,7 +304,7 @@ export function validateOpeningHours(
 }
 
 /**
- * The visitor note is written by a moderator in English and Japanese (#294), so every reader
+ * The visitor note is written by a moderator in English and Japanese, so every reader
  * gets one: Japanese readers the Japanese note, everyone else the English one. Both or neither,
  * and both fields are sent together. Omitting both leaves the stored note alone.
  */
@@ -406,6 +432,7 @@ export function validateUpdateFacilityInput(
     validateGooglePlaceId(input.googlePlaceId, validationResults)
     validateJapaneseInsurance(input, validationResults)
     validatePaymentOptions(input.paymentOptions, validationResults)
+    validateCareServices(input.careServices, validationResults)
     validateOpeningHours(input.openingHours, validationResults)
     validateAdditionalInfo(input, validationResults)
 
@@ -459,6 +486,7 @@ export function validateCreateFacilityInput(input: gqlTypes.CreateFacilityInput)
     validateGooglePlaceId(input.googlePlaceId, validationResults)
     validateJapaneseInsurance(input, validationResults)
     validatePaymentOptions(input.paymentOptions, validationResults)
+    validateCareServices(input.careServices, validationResults)
     validateOpeningHours(input.openingHours, validationResults)
     validateAdditionalInfo(input, validationResults)
 

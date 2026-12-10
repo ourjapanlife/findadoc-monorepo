@@ -1,5 +1,5 @@
 /**
- * The selection after a click in a FilterChip (#313). The selection is what is ticked.
+ * The selection after a click in a FilterChip. The selection is what is ticked.
  *
  * Multiselect: the click ticks or unticks one option, and the list keeps the options' order.
  * The last ticked option cannot be unticked: showing nothing is not a filter.

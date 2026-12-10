@@ -186,7 +186,7 @@ import {
 import { fetchBookingExportColumns, fetchBookingExportFile } from '~/utils/booking/staffQuery'
 
 /**
- * The Export tab (#207): a clinic member downloads their clinic's booking requests as a CSV or
+ * The Export tab: a clinic member downloads their clinic's booking requests as a CSV or
  * Excel file. The API builds the file and logs who asked; the browser only saves it.
  */
 const props = defineProps<{

@@ -120,7 +120,7 @@ const showReviewFilter = computed(() =>
     moderationSubmissionsStore.selectedModerationListViewChosen
     === SelectedModerationListView.HealthcareProfessionals)
 
-/** One review queue at a time (#313): a single-choice chip, empty for every professional. */
+/** One review queue at a time: a single-choice chip, empty for every professional. */
 const reviewItems = computed(() => [
     { value: PROFESSIONAL_REVIEW_QUEUE.License, label: t('modDashboardTopbar.licenseReview') },
     { value: PROFESSIONAL_REVIEW_QUEUE.Name, label: t('modDashboardTopbar.nameReview') }
@@ -175,7 +175,7 @@ const QUEUE_LABEL_KEYS: Record<SubmissionQueue, () => string> = {
 
 const defaultQueues = [...DEFAULT_SUBMISSION_QUEUES]
 
-/** Five queues (#22). New is ticked by default, and a moderator ticks more to add them (#313). */
+/** Five queues. New is ticked by default, and a moderator ticks more to add them. */
 const queueItems = computed(() => SUBMISSION_QUEUES.map(queue => ({
     value: queue,
     label: QUEUE_LABEL_KEYS[queue](),

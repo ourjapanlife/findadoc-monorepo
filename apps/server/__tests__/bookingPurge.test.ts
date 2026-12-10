@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { sharedFacilityIds } from './testSetup.test.js'
 import { db } from '../src/kyselyClient.js'
 import { logger } from '../src/logger.js'
@@ -7,17 +8,15 @@ import { purgeExpiredBookingAnswers } from '../src/booking/answerPurge.js'
 import { DEFAULT_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
 import { asJsonb } from '../utils/dbUtils.js'
 import { purgeExpiredBookingUploads } from '../utils/purgeExpiredBookingUploads.js'
+import { fakePatient } from './fixtures/fakePatient.js'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 const QUARTER_HOUR_MS = 15 * 60 * 1000
 
 // Fake answers. The purge must never write one of these to a log.
 const FAKE_ANSWERS = {
-    fullName: 'Retention Testpatient',
-    email: 'retention-test@example.com',
-    phone: '090-0000-0212',
-    dateOfBirth: '1990-01-02',
-    reason: 'Retention test visit reason'
+    ...fakePatient(),
+    dateOfBirth: faker.date.birthdate().toISOString().slice(0, 10)
 }
 
 describe('booking answer purge (#212)', () => {
@@ -187,6 +186,7 @@ describe('booking answer purge (#212)', () => {
 
 describe('booking upload purge', () => {
     const ids = { expired: randomUUID(), current: randomUUID(), unclaimed: randomUUID() }
+    const fileName = faker.system.commonFileName('jpg')
 
     afterAll(async () => {
         await db.deleteFrom('booking_uploads').where('id', 'in', Object.values(ids)).execute()
@@ -203,7 +203,7 @@ describe('booking upload purge', () => {
                 // No local file: the purge still marks the row.
                 object_key: `uploads/booking/test/${id}/card.jpg`,
                 content_type: 'image/jpeg',
-                file_name: 'card.jpg',
+                file_name: fileName,
                 byte_size: 10,
                 sensitivity: 'identity_document',
                 retain_until: values.retainUntil.toISOString(),
@@ -245,7 +245,7 @@ describe('booking upload purge', () => {
         expect(byId.get(ids.expired)?.file_name).toBe('')
         expect(byId.get(ids.expired)?.purged_at).not.toBeNull()
         expect(byId.get(ids.current)?.purged_at).toBeNull()
-        expect(byId.get(ids.current)?.file_name).toBe('card.jpg')
+        expect(byId.get(ids.current)?.file_name).toBe(fileName)
         expect(byId.has(ids.unclaimed)).toBe(false)
     })
 })

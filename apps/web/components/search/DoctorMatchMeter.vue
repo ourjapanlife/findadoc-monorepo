@@ -1,6 +1,6 @@
 <template>
     <!--
-        "2 of 6 doctors match" with a bar that fills by the same share (#336). The text says it all,
+        "2 of 6 doctors match" with a bar that fills by the same share. The text says it all,
         so the bar is hidden from screen readers.
     -->
     <div

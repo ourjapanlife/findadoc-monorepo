@@ -146,7 +146,7 @@ function buildSubmissionUpdatePatch(
         status: nextStatus
     }
 
-    // A decision starts the notes clock, and a reopen puts the submit-time cap back (#236).
+    // A decision starts the notes clock, and a reopen puts the submit-time cap back.
     if (nextStatus !== current.status) {
         patch.retain_until = submissionRetainUntil(nextStatus, current.created_date)
     }
@@ -316,7 +316,7 @@ function applySubmissionQueryFilters<O>(
         query = query.where('kind', '=', storedSubmissionKind(filters.kind))
     }
 
-    // Any of the chosen queues: the moderation dashboard's status chip (#313).
+    // Any of the chosen queues: the moderation dashboard's status chip.
     const queues = [...new Set(filters.queues ?? [])]
     if (queues.length > 0) {
         query = query.where(eb => eb.or(queues.map(queue => {
@@ -374,7 +374,7 @@ const OPEN_SUBMISSION_STATUSES: SubmissionStatusEnum[] = [SUBMISSION_STATUS.PEND
 
 /**
  * The rows each moderation queue holds. New and For review are listings only, because visitor
- * corrections (#22) wait in User feedback. Approved and Rejected hold both kinds.
+ * corrections wait in User feedback. Approved and Rejected hold both kinds.
  */
 const SUBMISSION_QUEUE_ROWS: Record<
     gqlTypes.SubmissionQueue,
@@ -429,7 +429,7 @@ function storedSubmissionKind(kind: gqlTypes.SubmissionKind): SubmissionKindEnum
     return kind === gqlTypes.SubmissionKind.Correction ? SUBMISSION_KIND.CORRECTION : SUBMISSION_KIND.LISTING
 }
 
-/** Update fields that describe a new listing. A correction refuses them (#22). */
+/** Update fields that describe a new listing. A correction refuses them. */
 const LISTING_ONLY_UPDATE_FIELDS = [
     'googleMapsUrl',
     'healthcareProfessionalName',
@@ -835,7 +835,7 @@ export const updateSubmission = async (
 
             if (updatedSubmission === undefined) {
                 // Read again to tell an approval apart from any other change: an approval makes the
-                // submission read-only, and the form leaves for the dashboard on that code (#138).
+                // submission read-only, and the form leaves for the dashboard on that code.
                 const latest = await transaction
                     .selectFrom('submissions')
                     .select('status')
@@ -915,7 +915,7 @@ async function tryCreateHealthcareProfessionalForSubmissionInTransaction(
         return undefined
     }
 
-    // Approval already required both names, degrees, and specialties on this professional (#282).
+    // Approval already required both names, degrees, and specialties on this professional.
     // The submitter's free-text name is not used: it is one name in an unknown script.
     let hpInput: gqlTypes.CreateHealthcareProfessionalInput | null = null
     const firstHp = current.healthcare_professionals_partial?.[0]
@@ -1074,7 +1074,7 @@ export const approveSubmission = async (
                 throw new Error('SUBMISSION_ALREADY_APPROVED')
             }
 
-            // A correction writes only the fields the visitor changed to its facility (#22).
+            // A correction writes only the fields the visitor changed to its facility.
             if (currentSubmission.kind === SUBMISSION_KIND.CORRECTION) {
                 const approved = await approveCorrectionInTransaction(transaction, currentSubmission, updatedBy)
 
@@ -1148,7 +1148,7 @@ export const approveSubmission = async (
                     ? null
                     : ((useResolvedMaps && resolvedMaps ? resolvedMaps.placeId : null)
                         ?? googlePlaceIdOrNull(facilityInput.googlePlaceId))
-                // A clinic with an address needs its Google place before it is published (#228).
+                // A clinic with an address needs its Google place before it is published.
                 if (!isOnline && !googlePlaceId) {
                     throw new SubmissionApprovalValidationError([{
                         field: 'googlePlaceId',

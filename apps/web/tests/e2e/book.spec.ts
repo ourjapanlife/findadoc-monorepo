@@ -3,7 +3,7 @@ import { test } from './fixtures'
 import { graphqlOperation } from './graphqlRequest'
 
 /**
- * Booking is offered only to people in Japan (#173). The Book page asks the API
+ * Booking is offered only to people in Japan. The Book page asks the API
  * first. A visitor elsewhere sees a notice with the clinic's contact details and
  * a link back to the clinic, not the form.
  *
@@ -84,7 +84,7 @@ const onlineConsultForm = {
     ]
 }
 
-/** A clinic that offers SMS (#206) and asks how the patient pays. */
+/** A clinic that offers SMS and asks how the patient pays. */
 const smsPaymentForm = {
     ...onlineConsultForm,
     offersSms: true,
@@ -190,7 +190,7 @@ test('the Book page names the clinic in the reader\'s language', async ({ page }
     await expect(page.getByTestId('clinic-booking-heading')).toContainText('Test Clinic')
 })
 
-// A failed check is not a yes and not a region refusal (#188).
+// A failed check is not a yes and not a region refusal.
 test('a failed availability check shows a retry, not the form or the region notice', async ({ page }) => {
     await mockBookingApi(page, 'error')
     await page.goto(`/book/${FACILITY_ID}?preview=1`)
@@ -204,7 +204,7 @@ test('a failed availability check shows a retry, not the form or the region noti
     await expect(page.getByTestId('clinic-booking-form')).toHaveCount(0)
 })
 
-// A server error with GraphQL errors is not retried on its own (#219), so the page load
+// A server error with GraphQL errors is not retried on its own, so the page load
 // makes one call and the retry button makes the next.
 test('a retry that gets a yes shows the form', async ({ page }) => {
     await mockBookingApi(page, 'error', true)

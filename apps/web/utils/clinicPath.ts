@@ -5,7 +5,6 @@ import { directoryDocumentTitle } from './site'
 /**
  * IDs are UUIDs (they already contain `-`). A single hyphen between slug and id
  * cannot be parsed, so the route is `/clinic/{prefecture}/{city}/{slug}--{id}`.
- * Issue #1789 wrote `[slug]-[id]`; `--` is the unambiguous form of that suffix.
  */
 export const FACILITY_ID_SEPARATOR = '--'
 

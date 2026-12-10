@@ -64,7 +64,7 @@ export function generateRandomCreateFacilityInput()
         nameJa: fullJapaneseName,
         mapLatitude: faker.location.latitude({ min: selectedLocation.latMin, max: selectedLocation.latMax }),
         mapLongitude: faker.location.longitude({ min: selectedLocation.lngMin, max: selectedLocation.lngMax }),
-        // A clinic with an address needs a place id (#228). Fake ids say so in the token.
+        // A clinic with an address needs a place id. Fake ids say so in the token.
         googlePlaceId: fakeGooglePlaceId(),
         contact: {
             googleMapsUrl: faker.internet.url(),
@@ -88,7 +88,7 @@ export function generateRandomCreateFacilityInput()
     }
 }
 
-/** Payment from the controlled list (#20). Some facilities stay unknown, like most real ones. */
+/** Payment from the controlled list. Some facilities stay unknown, like most real ones. */
 function fakePaymentOptions(): gqlTypes.PaymentOptionsInput[] {
     if (faker.datatype.boolean()) {
         return []

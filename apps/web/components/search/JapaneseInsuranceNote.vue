@@ -39,7 +39,7 @@ import { INSURANCE_GUIDE_PATH } from '~/utils/japaneseInsurance'
 import { localizedPath } from '~/utils/localePath'
 
 /**
- * A clinic's Japanese public health insurance answer as one neutral pill (#18). Both answers
+ * A clinic's Japanese public health insurance answer as one neutral pill. Both answers
  * show; unknown shows nothing. Self-pay links the /insurance guide. The moderator's source note
  * stays internal and is never shown here. A card that is one big link (search results) hides
  * the guide link so the card stays a single tap target.

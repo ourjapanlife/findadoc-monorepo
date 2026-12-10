@@ -64,7 +64,7 @@ describe('list order with ties', () => {
             expect(result.body.errors).toBeUndefined()
             professionalIds.push(result.body.data.createHealthcareProfessional.id as string)
         }
-        // Rows created together can share a timestamp, as the #21 import's did.
+        // Rows created together can share a timestamp, as a bulk import's do.
         await db.updateTable('hps')
             .set({ created_date: '2026-11-16T10:00:00.000Z' })
             .where('id', 'in', professionalIds)

@@ -15,7 +15,7 @@ const MARKDOWN_PAGES: Record<string, string> = {
     '/insurance': '/insurance.md'
 }
 
-/** A published guide's English twin (#373). */
+/** A published guide's English twin. */
 function guideMarkdownPathFor(pathname: string): string | undefined {
     const guide = publishedGuides().find(entry => guidePath(entry.slug) === pathname)
     return guide ? guideMarkdownPath(guide.slug) : undefined

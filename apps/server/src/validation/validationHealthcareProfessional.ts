@@ -4,17 +4,17 @@ import { ErrorCode, Result } from '../result.js'
 import { UUID_REGEX } from './validateFacility.js'
 import { LIST_QUERY_MAX } from '../search/listQuery.js'
 
-/** The two locales a professional name is stored in: romaji and Japanese script (#282). */
+/** The two locales a professional name is stored in: romaji and Japanese script. */
 export const PROFESSIONAL_NAME_LOCALES = [gqlTypes.Locale.EnUs, gqlTypes.Locale.JaJp] as const
 
-/** True for `en_US` and `ja_JP`, the only locales a professional name may use (#282). */
+/** True for `en_US` and `ja_JP`, the only locales a professional name may use. */
 export function isProfessionalNameLocale(locale: string): locale is typeof PROFESSIONAL_NAME_LOCALES[number] {
     return PROFESSIONAL_NAME_LOCALES.some(allowed => allowed === locale)
 }
 
 /**
  * Checks a professional's names. A professional has one romaji name (`en_US`) and one Japanese
- * name (`ja_JP`), and no other locale (#282). Only the romaji name has a middle name.
+ * name (`ja_JP`), and no other locale. Only the romaji name has a middle name.
  *
  * `requireBoth: false` is for a submission that a moderator is still filling in: one of the two
  * names may be missing there. Creating or updating a professional, and approving a submission,
@@ -435,13 +435,13 @@ export function validateSpokenLanguages(
 
 const GENDER_VALUES: readonly string[] = Object.values(gqlTypes.Gender)
 
-/** True for the four professional genders: MALE, FEMALE, UNSPECIFIED, and UNKNOWN (#224). */
+/** True for the four professional genders: MALE, FEMALE, UNSPECIFIED, and UNKNOWN. */
 export function isGender(value: unknown): value is gqlTypes.Gender {
     return typeof value === 'string' && GENDER_VALUES.includes(value)
 }
 
 /**
- * Checks a professional's gender (#224). Absent (`undefined` or `null`) is allowed: a new
+ * Checks a professional's gender. Absent (`undefined` or `null`) is allowed: a new
  * professional is then UNKNOWN, and an update leaves the stored gender alone.
  * GraphQL already refuses an unknown enum value; this also covers a submission draft,
  * which is stored as JSON.

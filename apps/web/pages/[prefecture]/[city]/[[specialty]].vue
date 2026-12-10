@@ -53,7 +53,7 @@
             <p class="m-0 text-sm text-primary-text-muted">
                 {{ professionalCountText }}
             </p>
-            <!-- The same promise as the /search filter: only a gender on record counts (#344). -->
+            <!-- The same promise as the /search filter: only a gender on record counts. -->
             <p
                 v-if="facet.kind === 'gender'"
                 data-testid="hub-gender-note"
@@ -126,7 +126,7 @@ const { t, locale } = useI18n()
 
 const prefectureSlug = slugifySegment(String(route.params.prefecture ?? ''))
 const secondSlug = slugifySegment(String(route.params.city ?? ''))
-// Only a language × specialty facet has a third segment (`/tokyo/english-speaking/dentistry`, #366).
+// Only a language × specialty facet has a third segment (`/tokyo/english-speaking/dentistry`).
 const thirdSlug = slugifySegment(String(route.params.specialty ?? '')) || undefined
 
 if (!prefectureSlug || !secondSlug || isReservedHubSegment(prefectureSlug)) {
@@ -260,7 +260,7 @@ const faqEntries = computed(() => {
     return facetFaqEntries(stats, t, languages)
 })
 // Chips name what the heading does not: the specialty on a language page, the language on a
-// specialty page, and both on a city page (#367).
+// specialty page, and both on a city page.
 const combinationHeading = computed(() => {
     if (facet.value?.kind === 'language') {
         return t('hubPage.languageSpecialtiesHeading', { language: facetLabel.value })
@@ -390,7 +390,7 @@ if (!canonicalPathMatches(route.path, canonicalPath.value)) {
         ]),
         script: computed(() => [
             jsonLdScript('ld-breadcrumb', breadcrumbListJsonLd(crumbs.value, canonicalPath.value, locale.value)),
-            // A noindex city hub is not a list we ask search engines to read (#370).
+            // A noindex city hub is not a list we ask search engines to read.
             ...(robots.value
                 ? []
                 : [jsonLdScript('ld-item-list', itemListJsonLd(

@@ -1,7 +1,7 @@
 import type { PaymentBrand } from '@findadoc/utils'
 import { mapped, needsReview, type MapOutcome } from './types.js'
 
-// The controlled brand list lives in @findadoc/utils, so the API and the forms share it (#20).
+// The controlled brand list lives in @findadoc/utils, so the API and the forms share it.
 export type PaymentBrandMatch = {
     brand: PaymentBrand
     /** Set when the source is a real brand we file under Other, so the source is not lost. */

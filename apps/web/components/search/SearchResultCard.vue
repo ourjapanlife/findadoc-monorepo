@@ -1,8 +1,13 @@
 <template>
     <article
         data-testid="search-result-card"
-        class="card relative flex flex-col gap-3 p-5 transition-colors"
-        :class="active ? 'border-primary bg-primary/5' : 'hover:border-primary hover:bg-primary/5'"
+        :data-open-status="result.openStatus"
+        class="card relative flex flex-col gap-3 p-5 transition"
+        :class="[
+            active ? 'border-primary bg-primary/5' : 'hover:border-primary hover:bg-primary/5',
+            /* Closed for the picked time: still listed, on a dashed card. No opacity, so the text keeps its contrast. */
+            result.openStatus === 'closed' && !active ? 'border-dashed border-border-strong bg-primary-bg' : '',
+        ]"
     >
         <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
@@ -10,7 +15,7 @@
                     <!--
                         Stretched link: the heading is the one focusable control, and its
                         ::after covers the card so the whole surface is clickable. The href is
-                        the indexable clinic URL (#1789); Back returns to this search.
+                        the indexable clinic URL; Back returns to this search.
                     -->
                     <NuxtLink
                         :to="linkTo(detailsRoute)"
@@ -45,11 +50,20 @@
             </svg>
         </div>
 
+        <p
+            v-if="openStatusLabelKey"
+            data-testid="search-result-open-status"
+            class="m-0 text-sm font-semibold"
+            :class="result.openStatus === 'open' ? 'text-success' : 'text-primary-text-muted'"
+        >
+            {{ t(openStatusLabelKey) }}
+        </p>
         <OpeningToday :hours="result.openingHours" />
         <JapaneseInsuranceNote
             :value="result.japaneseInsurance"
             :guide-link="false"
         />
+        <CareServicePills :services="result.careServices" />
         <ul
             v-if="languages.length"
             class="m-0 flex list-none flex-wrap gap-1.5 p-0"
@@ -64,7 +78,7 @@
             </li>
         </ul>
 
-        <!-- With a doctor filter set, say how many of the clinic's doctors it left (#336). -->
+        <!-- With a doctor filter set, say how many of the clinic's doctors it left. -->
         <DoctorMatchMeter
             v-if="matchCountText"
             :text="matchCountText"
@@ -133,6 +147,8 @@ import { cardAddressSummary } from '~/utils/hubLabels'
 import { professionalPath } from '~/utils/doctorPath'
 import { useUmami } from '~/composables/useUmamiTracking'
 import type { FacilitySearchResult } from '~/utils/searchDirectory'
+import { openStatusLabelKey as statusLabelKey } from '~/utils/searchOpenTime'
+import { useSearchResultsStore } from '~/stores/searchResultsStore'
 
 const { linkTo } = useLocaleLink()
 
@@ -150,6 +166,10 @@ const MAX_VISIBLE_PROFESSIONALS = 3
 
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
+const searchResultsStore = useSearchResultsStore()
+
+// Says in words what the gray card shows, so the status reaches screen readers too.
+const openStatusLabelKey = computed(() => statusLabelKey(searchResultsStore.selectedOpenTime, props.result.openStatus))
 
 // Keyed off vue-i18n, not localeStore: the store lags behind a cookie-driven locale.
 const isJapanese = computed(() => isJapaneseLocale(locale.value))
@@ -163,7 +183,7 @@ const addressSummary = computed(() => {
 
 /**
  * Every language spoken by any matching professional here, most common first, then the
- * languages the clinic itself lists (#19). A clinic with no named doctor still shows them (#21).
+ * languages the clinic itself lists. A clinic with no named doctor still shows them.
  */
 const languages = computed(() => {
     const counts = new Map<string, number>()

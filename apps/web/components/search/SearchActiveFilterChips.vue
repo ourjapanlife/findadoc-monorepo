@@ -1,6 +1,6 @@
 <template>
     <!--
-        Every filter in force, one removable chip each (#336), so the visitor can see and undo
+        Every filter in force, one removable chip each, so the visitor can see and undo
         them without opening the bar.
     -->
     <div

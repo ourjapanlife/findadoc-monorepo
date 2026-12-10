@@ -94,7 +94,7 @@ test.describe('Discovery and social meta', () => {
         }
         for (const path of extraPaths) {
             const parts = path.split('/').filter(Boolean)
-            // A facet is `/tokyo/dentistry`, or a language × specialty facet `/tokyo/english-speaking/dentistry` (#366).
+            // A facet is `/tokyo/dentistry`, or a language × specialty facet `/tokyo/english-speaking/dentistry`.
             if (parts.length === 3) {
                 expect(parseLanguageSpecialtySegments(parts[1] ?? '', parts[2] ?? ''), path).toBeDefined()
                 continue

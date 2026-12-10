@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { PublishCommand, SNSClient } from '@aws-sdk/client-sns'
 import { FacilityCorrectionReason } from '@findadoc/graphql'
 import {
@@ -13,7 +14,7 @@ import { SUBMISSION_KIND } from '../src/typeDefs/kyselyTypes.js'
 const TOPIC_ARN = 'arn:aws:sns:ap-northeast-1:123456789012:findadoc-submissions'
 type Message = { content: Record<string, string> }
 
-const SUBMISSION_ID = '5f0c2f4e-0000-4000-8000-000000000001'
+const SUBMISSION_ID = faker.string.uuid()
 // 13:37 UTC is 22:37 in Japan.
 const CREATED = '2026-12-06T13:37:00.000Z'
 
@@ -22,7 +23,7 @@ const CORRECTION: SubmissionNotice = {
     id: SUBMISSION_ID,
     kind: SUBMISSION_KIND.CORRECTION,
     createdDate: CREATED,
-    facilityName: 'Fake Minato Clinic',
+    facilityName: faker.company.name(),
     correctionReasons: [FacilityCorrectionReason.WrongLanguages, FacilityCorrectionReason.WrongPayment]
 }
 
@@ -88,7 +89,9 @@ describe('new submission Slack notice', () => {
     })
 
     it('names the listed clinic, or says the doctor came with a Maps link', () => {
-        expect(description({ ...LISTING, facilityName: 'Fake Minato Clinic' })).toContain('*Clinic:* Fake Minato Clinic')
+        const facilityName = faker.company.name()
+
+        expect(description({ ...LISTING, facilityName })).toContain(`*Clinic:* ${facilityName}`)
         expect(description(LISTING)).toContain('*Clinic:* not listed yet (Maps link)')
     })
 

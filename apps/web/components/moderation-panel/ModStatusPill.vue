@@ -25,7 +25,7 @@ import SvgInbox from '~/assets/icons/inbox.svg'
 import { MODERATION_PILL_LABEL_KEYS, type ModerationPill } from '~/utils/moderationSubmissionStatus'
 
 /**
- * A submission's status in moderation (#22): an icon and a word, so the color is never the only
+ * A submission's status in moderation: an icon and a word, so the color is never the only
  * signal. Feedback marks a visitor correction.
  */
 const props = defineProps<{

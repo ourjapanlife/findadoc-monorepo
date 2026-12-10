@@ -28,7 +28,7 @@ export const initializeGqlClient = () => {
 
 /**
  * Sends one public read as a GET, with no token and no custom header, so CloudFront and the
- * browser may cache it (#242). Only for operations on the API's public list
+ * browser may cache it. Only for operations on the API's public list
  * (`PUBLIC_CACHEABLE_QUERY_FIELDS` in apps/server/src/publicCache.ts): the API refuses any
  * other query sent this way. Failures look like graphql-request's, so retry rules still apply.
  */
@@ -73,7 +73,7 @@ function compactQuery(document: RequestDocument): string {
 }
 
 /**
- * How to send a public read: a cacheable GET in the browser (#242). A prerender keeps POST,
+ * How to send a public read: a cacheable GET in the browser. A prerender keeps POST,
  * so the HTML it writes is built from the API, not from an edge copy up to minutes old.
  */
 export function publicReadRequest<T>(): GraphQLRequestFunction<T> {
@@ -88,7 +88,7 @@ class RequestTimeoutError extends Error {
     }
 }
 
-/** The deadline for one attempt when the caller names none. No request may hang forever (#219). */
+/** The deadline for one attempt when the caller names none. No request may hang forever. */
 export const DEFAULT_ABORT_AFTER_MS = 15000
 
 /** One attempt, as graphql-request's object form takes it: `gqlClient.request.bind(gqlClient)`. */
@@ -99,7 +99,7 @@ export type GraphQLRequestFunction<T> = (options: {
     signal?: AbortSignal
 }) => Promise<T>
 
-/** The caller cancelled the request, such as vue-query when the page that asked for it is gone (#242). */
+/** The caller cancelled the request, such as vue-query when the page that asked for it is gone. */
 class RequestCancelledError extends Error {
     constructor() {
         super('Request cancelled')
@@ -109,9 +109,9 @@ class RequestCancelledError extends Error {
 
 /**
  * Runs one attempt with a deadline. At the deadline the fetch is aborted, so the browser stops
- * waiting and drops the connection, and the attempt rejects with `RequestTimeoutError` (#219).
+ * waiting and drops the connection, and the attempt rejects with `RequestTimeoutError`.
  * When the caller's `callerSignal` aborts first, the fetch is aborted the same way and the
- * attempt rejects with `RequestCancelledError` (#242).
+ * attempt rejects with `RequestCancelledError`.
  */
 async function withAbortDeadline<T>(
     send: (signal: AbortSignal) => Promise<T>,
@@ -166,7 +166,7 @@ function documentBody(document: RequestDocument): string | undefined {
 }
 
 /**
- * A mutation is never retried (#219). One that timed out or lost its connection may already
+ * A mutation is never retried. One that timed out or lost its connection may already
  * have been applied, and a second send can create a duplicate or apply a moderation change twice.
  */
 function isGraphQLMutation(document: RequestDocument): boolean {
@@ -206,7 +206,7 @@ type FailureKind = 'graphql' | 'timeout' | 'network' | 'transientHttp' | 'other'
 
 /**
  * Sorts a failed attempt. Only a timeout, a dropped connection, or a 502/503/504 with no
- * GraphQL errors might clear up on a second try (#219). A GraphQL error, any other HTTP
+ * GraphQL errors might clear up on a second try. A GraphQL error, any other HTTP
  * status, or a response we could not read is the same answer the next time.
  */
 function classifyFailure(error: unknown): FailureKind {
@@ -251,7 +251,7 @@ function errorsForFailure(error: unknown, kind: FailureKind, isMutation: boolean
 /**
  * Sends one GraphQL request and returns a `ServerResponse`.
  *
- * Nothing is retried unless the caller passes `retryAmount` (#219). A mutation is never
+ * Nothing is retried unless the caller passes `retryAmount`. A mutation is never
  * retried, whatever `retryAmount` says, and a query is retried only on a timeout, a dropped
  * connection, or a 502/503/504.
  */
@@ -336,7 +336,7 @@ export interface graphQLClientRequestWithRetryOptions {
     skipAuth?: boolean
     /** Abort an attempt that has not responded in this long. Default `DEFAULT_ABORT_AFTER_MS`. */
     abortAfterMs?: number
-    /** The caller's cancel signal, such as the one vue-query passes to a `queryFn` (#242). */
+    /** The caller's cancel signal, such as the one vue-query passes to a `queryFn`. */
     signal?: AbortSignal
 }
 export interface gqlMutation<T> extends gqlRequest {

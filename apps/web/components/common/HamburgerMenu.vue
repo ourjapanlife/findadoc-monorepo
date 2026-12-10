@@ -114,57 +114,50 @@
                         </nav>
 
                         <!-- Account -->
-                        <div class="border-t border-accent-bg px-2 py-3">
-                            <template v-if="authStore.isLoggedIn">
-                                <div class="flex items-center gap-2 px-3 py-2 text-primary-text">
-                                    <img
-                                        v-if="authStore.userProfileImage"
-                                        :src="authStore.userProfileImage"
-                                        alt=""
-                                        class="size-7 rounded-full object-cover"
-                                    >
-                                    <SVGUserIcon
-                                        v-else
-                                        class="size-6 text-user-icon"
-                                        aria-hidden="true"
-                                    />
-                                    <span class="truncate font-semibold">{{ authStore.userId }}</span>
-                                </div>
-                                <NuxtLink
-                                    :to="linkTo('/my-page')"
-                                    :class="menuLinkClass('/my-page')"
-                                    @click="closeMenu"
+                        <div
+                            v-if="authStore.isLoggedIn"
+                            class="border-t border-accent-bg px-2 py-3"
+                        >
+                            <div class="flex items-center gap-2 px-3 py-2 text-primary-text">
+                                <img
+                                    v-if="authStore.userProfileImage"
+                                    :src="authStore.userProfileImage"
+                                    alt=""
+                                    class="size-7 rounded-full object-cover"
                                 >
-                                    {{ t('topNav.myPage') }}
-                                </NuxtLink>
-                                <NuxtLink
-                                    v-if="myBookingClinicsStore.hasClinics"
-                                    :to="localizedPath('/clinic-dashboard', localeCodeFromPath(route.path))"
-                                    :class="menuLinkClass('/clinic-dashboard')"
-                                    class="gap-2"
-                                    data-testid="hamburger-clinic-dashboard-link"
-                                    @click="closeMenu"
-                                >
-                                    <span class="flex-1">{{ t('clinicDashboard.heading') }}</span>
-                                    <ClinicRequestCountBadge :count="myBookingClinicsStore.requestedCount" />
-                                </NuxtLink>
-                                <button
-                                    type="button"
-                                    :class="menuLinkClass('')"
-                                    class="w-full text-left"
-                                    @click="logout"
-                                >
-                                    {{ t('hamburgerMenu.logout') }}
-                                </button>
-                            </template>
+                                <SVGUserIcon
+                                    v-else
+                                    class="size-6 text-user-icon"
+                                    aria-hidden="true"
+                                />
+                                <span class="truncate font-semibold">{{ authStore.userId }}</span>
+                            </div>
                             <NuxtLink
-                                v-else-if="!authStore.isLoadingAuth"
-                                :to="loginRoute"
-                                :class="menuLinkClass('/login')"
+                                :to="linkTo('/my-page')"
+                                :class="menuLinkClass('/my-page')"
                                 @click="closeMenu"
                             >
-                                {{ t('hamburgerMenu.login') }}
+                                {{ t('topNav.myPage') }}
                             </NuxtLink>
+                            <NuxtLink
+                                v-if="myBookingClinicsStore.hasClinics"
+                                :to="localizedPath('/clinic-dashboard', localeCodeFromPath(route.path))"
+                                :class="menuLinkClass('/clinic-dashboard')"
+                                class="gap-2"
+                                data-testid="hamburger-clinic-dashboard-link"
+                                @click="closeMenu"
+                            >
+                                <span class="flex-1">{{ t('clinicDashboard.heading') }}</span>
+                                <ClinicRequestCountBadge :count="myBookingClinicsStore.requestedCount" />
+                            </NuxtLink>
+                            <button
+                                type="button"
+                                :class="menuLinkClass('')"
+                                class="w-full text-left"
+                                @click="logout"
+                            >
+                                {{ t('hamburgerMenu.logout') }}
+                            </button>
                         </div>
                     </div>
 
@@ -246,7 +239,6 @@ import { useModalStore } from '~/stores/modalStore'
 import { useMyBookingClinicsStore } from '~/stores/myBookingClinicsStore'
 import { useModerationScreenStore } from '~/stores/moderationScreenStore'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
-import { buildLoginRoute, resolveAuthReturnPath } from '~/utils/auth0Config'
 import { localeCodeFromPath, localizedPath, routeMatchesPath } from '~/utils/localePath'
 import { INSURANCE_GUIDE_PATH } from '~/utils/japaneseInsurance'
 import { isMyPageFormRoute, leaveToAppHome } from '~/utils/moderationUtils'
@@ -269,10 +261,6 @@ const panelRef = ref<HTMLElement | null>(null)
 const closeButtonRef = ref<HTMLButtonElement | null>(null)
 const triggerRef = ref<HTMLButtonElement | null>(null)
 const currentYear = new Date().getUTCFullYear()
-
-const loginRoute = computed(() => buildLoginRoute(
-    routeMatchesPath(route.path, '/login') ? resolveAuthReturnPath(route.fullPath) : route.fullPath
-))
 
 const navItems = computed(() => [
     { to: '/', label: t('topNav.home') },

@@ -110,8 +110,8 @@ import { formatPageTitle } from '~/utils/site'
 
 /**
  * `/clinic-dashboard/{facilityId}`: one clinic's booking requests, calendar,
- * export (#207), settings (owners), and team (owners and admins). An admin who is not a member
- * sees the team and the interpretation switch only, never a booking (#192). A clinic subdomain's
+ * export, settings (owners), and team (owners and admins). An admin who is not a member
+ * sees the team and the interpretation switch only, never a booking. A clinic subdomain's
  * `/dashboard` redirects here so sign-in stays on one origin.
  * A clinic with a clinic page gets its own header (online consult v2 §4), which keeps
  * sign-out and the way back to the clinic picker. Signed out, it is the Find a Doc layout.

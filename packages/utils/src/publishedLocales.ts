@@ -1,7 +1,7 @@
 import { Locale } from '@findadoc/graphql'
 
 /**
- * Locales search may advertise as facets (#1015), and the languages a clinic may list.
+ * Locales search may advertise as facets, and the languages a clinic may list.
  * Order matches the directory: English, Japanese, then the languages we publish.
  * The API and the forms read this one list, so a form never offers less than the API accepts.
  * A Locale value that is not in this list is not a facet, even if an old row still stores it.

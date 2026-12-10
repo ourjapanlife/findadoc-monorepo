@@ -4,7 +4,7 @@ import type { ServerError } from '@findadoc/web-base/typedefs/serverResponse'
 import { gqlClient, graphQLClientRequestWithRetry, publicReadRequest } from '@findadoc/web-base/utils/graphql'
 
 /**
- * Directory data changes when a moderator approves something, a few times a week (#242).
+ * Directory data changes when a moderator approves something, a few times a week.
  * Within this window a second read of the same key is served from memory with no request.
  */
 export const DIRECTORY_STALE_TIME_MS = 5 * 60 * 1000
@@ -12,7 +12,7 @@ export const DIRECTORY_STALE_TIME_MS = 5 * 60 * 1000
 /** How long an unused directory read stays in memory, so Back to /search shows results at once. */
 export const DIRECTORY_GC_TIME_MS = 30 * 60 * 1000
 
-/** At most one retry for a query, and only for a temporary failure (#219). */
+/** At most one retry for a query, and only for a temporary failure. */
 export const MAX_QUERY_RETRIES = 1
 
 const MAX_RETRY_DELAY_MS = 8000
@@ -20,7 +20,7 @@ const MAX_RETRY_DELAY_MS = 8000
 /** A query that came back with errors. vue-query needs a rejected promise to see the failure. */
 export class QueryRequestError extends Error {
     readonly errors: ServerError[]
-    /** A timeout, a dropped connection, or a 502/503/504. Another try may get through (#219). */
+    /** A timeout, a dropped connection, or a 502/503/504. Another try may get through. */
     readonly temporary: boolean
 
     constructor(errors: ServerError[], temporary: boolean) {
@@ -33,7 +33,7 @@ export class QueryRequestError extends Error {
 }
 
 /**
- * The retry rule for every query (#219, #242). One more try after a timeout, a dropped
+ * The retry rule for every query. One more try after a timeout, a dropped
  * connection, or a 502/503/504. A GraphQL error or any other failure is not retried: the same
  * request gets the same answer.
  */
@@ -47,7 +47,7 @@ export function queryRetryDelay(attemptIndex: number): number {
 }
 
 /**
- * The app's one query client (#242). Mutations are never retried (#219). A read that is not
+ * The app's one query client. Mutations are never retried. A read that is not
  * directory data is stale at once, so moderation and booking always ask the server again.
  * Directory reads set `DIRECTORY_STALE_TIME_MS` themselves.
  *
@@ -77,7 +77,7 @@ export interface QueryRequestOptions {
     /** Abort an attempt that has not responded in this long. */
     abortAfterMs?: number
     /**
-     * A read on the API's public list: send it as a cacheable GET in the browser (#242).
+     * A read on the API's public list: send it as a cacheable GET in the browser.
      * Implies `skipAuth`.
      */
     publicRead?: boolean
@@ -109,7 +109,7 @@ export async function requestQueryData<T>(
 
 /**
  * Drops every cached read and stops the ones in flight. Called on sign-out, so moderation or
- * booking data a signed-in user loaded does not stay in memory after they leave (#242).
+ * booking data a signed-in user loaded does not stay in memory after they leave.
  */
 export function clearQueryCache(queryClient: QueryClient): void {
     void queryClient.cancelQueries()

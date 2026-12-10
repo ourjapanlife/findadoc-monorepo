@@ -6,7 +6,7 @@ export type ServerResponse<T> = {
     errors?: ServerError[]
     /**
      * Set on a failure. True for a timeout, a dropped connection, or a 502/503/504: the same
-     * query may get through on another try (#219). A GraphQL error is the same answer next time.
+     * query may get through on another try. A GraphQL error is the same answer next time.
      */
     temporary?: boolean
 }
@@ -82,10 +82,10 @@ export enum ErrorCode {
     FACILITY_NOT_PUBLISHED = 'FACILITY_NOT_PUBLISHED',
     INVALID_LISTING_URL = 'INVALID_LISTING_URL',
     INVALID_GENDER = 'INVALID_GENDER',
-    /** The export file would be too large for one answer; pick a shorter period or fewer columns (#207). */
+    /** The export file would be too large for one answer; pick a shorter period or fewer columns. */
     EXPORT_TOO_LARGE = 'EXPORT_TOO_LARGE',
     /** The request never produced GraphQL errors: a timeout, a dropped connection, or an empty failure. */
     NETWORK = 'NETWORK',
-    /** A mutation got no answer: a timeout, a dropped connection, or a 502/503/504. It may have been saved (#219). */
+    /** A mutation got no answer: a timeout, a dropped connection, or a 502/503/504. It may have been saved. */
     WRITE_OUTCOME_UNKNOWN = 'WRITE_OUTCOME_UNKNOWN'
 }

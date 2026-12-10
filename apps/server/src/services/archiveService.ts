@@ -45,7 +45,7 @@ function serverErrorResult<T>(field: string): Result<T> {
 
 /**
  * Slot-holding visits (requested, pending payment, or confirmed) at the facility that have not
- * ended. Archiving hides the clinic from patients, so it waits until none is left (#169).
+ * ended. Archiving hides the clinic from patients, so it waits until none is left.
  * Past bookings do not block: nothing is deleted, so their records stay.
  */
 async function countUpcomingAppointments(transaction: Transaction<Database>, facilityId: string): Promise<number> {
