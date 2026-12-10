@@ -170,7 +170,7 @@ export class ApiStack extends Stack {
         props.alerts.submissionsTopic.grantPublish(this.apiFunction)
         this.apiFunction.addEnvironment('SUBMISSIONS_TOPIC_ARN', props.alerts.submissionsTopic.topicArn)
 
-        // Booking upload retention (#159, apps/server/docs/booking-retention.md). Same network and
+        // Booking upload retention (apps/server/docs/booking-retention.md). Same network and
         // database user as the API. FindadocUploads grants it S3 delete and sets the bucket.
         this.purgeFunction = new NodejsFunction(this, 'BookingPurge', {
             functionName: 'findadoc-booking-purge',
@@ -235,7 +235,7 @@ export class ApiStack extends Stack {
                 distribution: 'ApiDistribution',
                 cachePolicy: 'ApiPublicReadCache',
             },
-            // Public directory reads are GETs the API marks public (apps/server/src/publicCache.ts, #242).
+            // Public directory reads are GETs the API marks public (apps/server/src/publicCache.ts).
             cachePublicReads: true,
         })
 

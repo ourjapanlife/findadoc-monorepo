@@ -46,19 +46,19 @@ export interface FunctionUrlEdgeProps {
         // Needed with cachePublicReads.
         cachePolicy?: string
     }
-    // Let CloudFront keep GET answers the origin marks public (#242). Off: nothing is cached.
+    // Let CloudFront keep GET answers the origin marks public. Off: nothing is cached.
     cachePublicReads?: boolean
 }
 
 /**
- * How long CloudFront may keep a GET answer the API marked `public` (#242). The API sets
+ * How long CloudFront may keep a GET answer the API marked `public`. The API sets
  * `max-age=60, stale-while-revalidate=300`; this ceiling stops a wrong header from pinning
  * an answer for a day.
  */
 export const PUBLIC_READ_MAX_TTL = Duration.minutes(10)
 
 /**
- * The cache key for public GraphQL reads (#242).
+ * The cache key for public GraphQL reads.
  * - The whole query string: `query` and `variables` are the request.
  * - `Origin`: the API answers with that origin in Access-Control-Allow-Origin, so each site
  *   gets its own copy.
@@ -101,7 +101,7 @@ function publicReadCachePolicy(scope: Construct, id: string, name: string): Cach
  * A CloudFront Function writes the viewer's address to x-findadoc-viewer-ip and
  * CloudFront-Viewer-Country to x-findadoc-viewer-country, replacing anything the client sent,
  * and the origin adds the edge secret. Rate limits count people rather than CloudFront edges,
- * and booking is offered only to viewers in Japan (#173; clientIpFrom and viewerCountryFrom in
+ * and booking is offered only to viewers in Japan (clientIpFrom and viewerCountryFrom in
  * @findadoc/utils). Inside CloudFront's free tier at this traffic.
  */
 export function addFunctionUrlEdge(scope: Construct, props: FunctionUrlEdgeProps): { distribution: Distribution, functionUrl: FunctionUrl } {

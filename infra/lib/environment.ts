@@ -17,7 +17,7 @@ export const EDGE_CERTIFICATE_ENV = {
     region: 'us-east-1',
 } as const satisfies Environment
 
-// The AWS API serves api-staging first. api.findadoc.jp moves at the cutover (#13).
+// The AWS API serves api-staging first. api.findadoc.jp moves at the cutover.
 export const API_STAGING_DOMAIN = 'api-staging.findadoc.jp'
 export const API_DOMAIN = 'api.findadoc.jp'
 
@@ -26,7 +26,7 @@ export const API_DOMAIN = 'api.findadoc.jp'
 // A plain list, not a cross-stack reference, so FindadocWeb can change without an export in use.
 export const API_AMPLIFY_APP_IDS = ['d3o8dt1mgc3ta1']
 
-// The MCP server serves mcp-staging first. mcp.findadoc.jp moves at the cutover (#13).
+// The MCP server serves mcp-staging first. mcp.findadoc.jp moves at the cutover.
 export const MCP_STAGING_DOMAIN = 'mcp-staging.findadoc.jp'
 export const MCP_DOMAIN = 'mcp.findadoc.jp'
 
@@ -42,14 +42,14 @@ export const MCP_DOMAIN = 'mcp.findadoc.jp'
  * - 'alias': the hostname on the distribution without records, for a name whose records live
  *   outside CDK (api.findadoc.jp, switched by hand at the cutover)
  *
- * The cutover (#13) adds [API_DOMAIN]: 'alias' here, which also reports the API to Sentry
+ * The cutover adds [API_DOMAIN]: 'alias' here, which also reports the API to Sentry
  * as production, and [MCP_DOMAIN]: 'dns' then 'live' below. See "Cutover" in the README.
  */
 export type HostnameState = 'dns' | 'live' | 'alias'
 
 export const API_HOSTNAMES: Record<string, HostnameState> = {
     [API_STAGING_DOMAIN]: 'live',
-    // Cutover (#13): CloudFront answers api.findadoc.jp. Its records predate CDK and move by hand.
+    // Cutover: CloudFront answers api.findadoc.jp. Its records predate CDK and move by hand.
     [API_DOMAIN]: 'alias',
 }
 

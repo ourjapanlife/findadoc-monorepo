@@ -1,7 +1,7 @@
 import { OpeningDay, type OpeningHours, type OpeningHoursInput } from '@findadoc/graphql'
 
 /**
- * Published opening hours on a facility (#294). Times are Japan time, HH:MM on a 24-hour clock.
+ * Published opening hours on a facility. Times are Japan time, HH:MM on a 24-hour clock.
  * An empty list is unknown. Once any block is known, a day with no block is closed.
  */
 

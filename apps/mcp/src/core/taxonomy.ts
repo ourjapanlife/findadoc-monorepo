@@ -7,7 +7,7 @@ import type {
 } from '@findadoc/graphql'
 import { gqlClient } from '../graphql.js'
 
-// The API serves the filter vocabulary with labels (#24), so MCP no longer introspects the schema.
+// The API serves the filter vocabulary with labels, so MCP does not introspect the schema.
 
 const LIST_SPECIALTIES = gql`
     query ListSpecialties {
