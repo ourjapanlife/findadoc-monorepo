@@ -138,7 +138,7 @@
   "privacyPage": {
     "heading": "Chính sách bảo mật",
     "subheading": "Chúng tôi thu thập gì, vì sao, chia sẻ với ai, và cách liên hệ với chúng tôi về thông tin của bạn.",
-    "date": "Ngày hiệu lực: 6 tháng 12 năm 2026",
+    "date": "Ngày hiệu lực: 10 tháng 12 năm 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Chúng tôi là ai",
@@ -168,7 +168,7 @@
         "heading": "5. Thời gian lưu giữ",
         "p1": "Ảnh thẻ bảo hiểm và các giấy tờ tùy thân khác tải lên khi đặt lịch sẽ bị xóa 30 ngày sau khi tải lên. Các tệp đặt lịch khác bị xóa sau một năm, và tệp của lượt đặt lịch chưa được gửi bị xóa sau 24 giờ.",
         "p2": "Câu trả lời khi đặt lịch của bạn, như họ tên, thông tin liên lạc, ngày sinh và lý do khám, được xóa 90 ngày sau khi buổi hẹn kết thúc. Nếu lịch hẹn bị hủy hoặc phòng khám từ chối yêu cầu, chúng được xóa ngay. Câu trả lời của yêu cầu không có giờ hẹn được xóa 90 ngày sau khi gửi, và ghi chú kèm theo khi hủy hoặc từ chối được xóa 90 ngày sau khi được ghi, hoặc 90 ngày sau giờ hẹn nếu thời điểm đó sớm hơn. Sau đó, chúng tôi giữ yêu cầu nhưng không có các câu trả lời đó: phòng khám, bác sĩ và dịch vụ, các ngôn ngữ bạn yêu cầu, ngôn ngữ trang web bạn dùng, giờ và trạng thái lịch hẹn, và các ngày (như thời điểm bạn đồng ý). Phòng khám tự lưu hồ sơ bệnh án theo nghĩa vụ pháp lý của mình. Thông tin tài khoản được lưu khi tài khoản còn hoạt động. Bạn có thể yêu cầu chúng tôi xóa sớm hơn (mục 8).",
-        "p3": "Ghi chú bạn thêm khi đề xuất phòng khám hoặc bác sĩ được xóa 180 ngày sau khi người kiểm duyệt chấp nhận hoặc từ chối đề xuất. Nếu chưa có quyết định, ghi chú được xóa một năm sau khi gửi. Phần còn lại của đề xuất, như thông tin phòng khám và bác sĩ, vẫn được giữ.",
+        "p3": "Ghi chú bạn thêm khi đề xuất phòng khám hoặc bác sĩ được xóa 90 ngày sau khi người kiểm duyệt chấp nhận hoặc từ chối đề xuất. Nếu chưa có quyết định, ghi chú được xóa một năm sau khi gửi. Phần còn lại của đề xuất, như thông tin phòng khám và bác sĩ, vẫn được giữ.",
         "p4": "Việc xóa được thực hiện mỗi ngày một lần, nên thông tin có thể còn lại thêm tối đa một ngày sau khi hết thời hạn."
       },
       "cookies": {
@@ -528,7 +528,7 @@
     "noNotes": "Không có ghi chú.",
     "relationHeading": "Nguồn thông tin",
     "relationUnknown": "Không cho biết",
-    "retentionNote": "Ghi chú của khách truy cập bị xóa 180 ngày sau khi bản sửa được duyệt hoặc từ chối.",
+    "retentionNote": "Ghi chú của khách truy cập bị xóa 90 ngày sau khi bản sửa được duyệt hoặc từ chối.",
     "approveConfirm": "Duyệt bản sửa này? Chỉ các trường hiển thị ở đây thay đổi trên trang phòng khám.",
     "approveConfirmButton": "Có, duyệt",
     "approved": "Đã duyệt bản sửa. Thay đổi đã được lưu vào phòng khám.",
