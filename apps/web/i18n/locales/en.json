@@ -1285,8 +1285,6 @@
     "genderMale": "Male"
   },
   "insuranceNote": {
-    "accepted": "Takes Japanese health insurance",
-    "selfPay": "Self-pay: no Japanese health insurance",
     "guideLink": "How paying for care works in Japan"
   },
   "hubPage": {

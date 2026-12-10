@@ -1263,8 +1263,6 @@
     "metaDescriptionAtClinic": "{name} — {city}{clinic}，{specialties}。使用语言：{languages}。"
   },
   "insuranceNote": {
-    "accepted": "可使用日本公共医疗保险",
-    "selfPay": "仅限自费：不可使用日本公共医疗保险",
     "guideLink": "在日本就医如何付费"
   },
   "hubPage": {

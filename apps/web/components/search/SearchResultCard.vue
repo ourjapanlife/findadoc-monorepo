@@ -64,19 +64,7 @@
             :guide-link="false"
         />
         <CareServicePills :services="result.careServices" />
-        <ul
-            v-if="languages.length"
-            class="m-0 flex list-none flex-wrap gap-1.5 p-0"
-            :aria-label="t('search.languagesSpoken')"
-        >
-            <li
-                v-for="languageName in languages"
-                :key="languageName"
-                class="chip h-7 px-2.5 text-xs"
-            >
-                {{ languageName }}
-            </li>
-        </ul>
+        <LanguageChips :names="languages" />
 
         <!-- With a doctor filter set, say how many of the clinic's doctors it left. -->
         <DoctorMatchMeter

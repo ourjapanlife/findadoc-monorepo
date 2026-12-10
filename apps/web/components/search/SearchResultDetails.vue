@@ -75,7 +75,7 @@
             </div>
 
             <dl
-                v-if="phone || website || payment || facilityLanguages"
+                v-if="phone || website || payment"
                 class="m-0 flex flex-col gap-1 text-sm text-primary-text-muted"
             >
                 <div
@@ -101,25 +101,6 @@
                     </dd>
                 </div>
                 <div
-                    v-if="facilityLanguages"
-                    class="flex gap-2"
-                    data-testid="facility-languages"
-                >
-                    <dt class="shrink-0 font-semibold">
-                        {{ t('search.languagesSpoken') }}
-                    </dt>
-                    <dd class="m-0 flex flex-col gap-0.5">
-                        <span>{{ facilityLanguages }}</span>
-                        <!-- Clinic-level languages are not a promise about any one doctor. -->
-                        <span
-                            class="text-xs"
-                            data-testid="facility-languages-caveat"
-                        >
-                            {{ t('search.clinicLanguagesCaveat') }}
-                        </span>
-                    </dd>
-                </div>
-                <div
                     v-if="payment"
                     class="flex gap-2"
                     data-testid="facility-payment-options"
@@ -135,6 +116,11 @@
             <OpeningToday :hours="facility.openingHours" />
             <JapaneseInsuranceNote :value="facility.japaneseInsurance" />
             <CareServicePills :services="facility.careServices" />
+            <LanguageChips
+                :names="facilityLanguages"
+                test-id="facility-languages"
+                clinic-caveat
+            />
         </header>
 
         <!-- Hours and the note show only when a moderator has filled them. -->
@@ -432,7 +418,7 @@ import { noteSearchDetailsContact, type EventProps } from '~/utils/analyticsEven
 import { professionalPath } from '~/utils/doctorPath'
 import { formatPaymentOptions } from '~/utils/paymentOptions'
 import { spokenLanguageNames } from '~/utils/languageName'
-import { joinListForLocale, listSeparator } from '~/utils/listJoin'
+import { listSeparator } from '~/utils/listJoin'
 import { openingDayOn, openingHoursRows, visitorNote, type OpeningHoursRow } from '~/utils/openingHours'
 import { useJapanToday } from '~/composables/useJapanToday'
 import { facilityEmail,
@@ -529,10 +515,7 @@ const email = computed(() => facilityEmail(props.facility))
 const payment = computed(() => formatPaymentOptions(props.facility.paymentOptions, t))
 
 // Languages the clinic itself supports, with or without a named doctor. Empty shows nothing.
-const facilityLanguages = computed(() => joinListForLocale(
-    spokenLanguageNames(props.facility.supportedLanguages ?? [], locale.value),
-    locale.value
-))
+const facilityLanguages = computed(() => spokenLanguageNames(props.facility.supportedLanguages ?? [], locale.value))
 
 // Unknown hours are an empty list and show nothing. The note follows the reader's language.
 const hoursRows = computed(() => openingHoursRows(props.facility.openingHours, t))
