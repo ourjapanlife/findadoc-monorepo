@@ -160,7 +160,16 @@ The MCP server is a public read-only client of the public API. Keep it that way.
 - Test the rule, not the implementation: `describe` the subject, and name each `it` by what should happen (`'refuses other countries in production mode'`).
 - Authorization changes need a test for the user who is allowed and for the user who is not.
 - Tests use fake data. No real names, emails, phone numbers, or clinic patients.
-- Values a test does not check come from faker or `apps/server/src/fakeData/`.
+- Values a test does not check come from faker: names, emails, ids, free text, and dates whose exact value does not matter. Use the shared builders first: `apps/server/src/fakeData/`, `fakePatient()` and `patientAnswers()` in `apps/server/__tests__/fixtures/fakePatient.ts`, and the Maps helpers in `fixtures/fakeMaps.ts`. Override only the fields the test is about.
+- When a test checks a generated value, keep it in a variable and build the expected result from that variable. A leak check looks for the values the test stored, not a copied list.
+- Keep a value hand-written when it is the point of the test, and add a short comment only when the reason is not obvious:
+    - the input is the case: phone formats, a bad email, a length at its limit, a malformed URL or id;
+    - the expected output is fixed text that randomness would make unreadable: email copy, CSV and Excel output, a formatted fee;
+    - a date pins calendar or retention behavior: a weekday, a Japan-time edge, a day count;
+    - it must match the seed or a named fixture, such as the showcase clinic id;
+    - roles, scopes, statuses, and enum values. They are the rules under test, not data.
+- Do not seed faker globally, and do not add faker to a test that has no such values. If random data breaks a test, the test had a hidden assumption: fix the assumption, never loosen the assertion. Two values that must differ are generated separately; two that must be equal come from one variable.
+- `@findadoc/web` and `@findadoc/mcp` do not depend on faker. Their tests keep small hand-written fixtures until a change adds it there.
 - Do not skip, delete, or loosen a test to make CI green. Fix the code or explain in the pull request why the test was wrong.
 
 ## Pull request checklist
