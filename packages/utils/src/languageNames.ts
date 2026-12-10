@@ -8,7 +8,7 @@ export type LanguageNames = {
 }
 
 /**
- * Fixed names for the search-facet languages (#24), so the API's answer does not change with the
+ * Fixed names for the search-facet languages, so the API's answer does not change with the
  * server's ICU data. Like the site, a name is the language, not the region: `en_US` is English, and
  * `zh_HK` is Traditional Chinese because Hong Kong writes traditional characters.
  * A Record, so a new published locale fails typecheck until it has names.

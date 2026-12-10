@@ -115,7 +115,7 @@ const api = new ApiStack(app, 'FindadocApi', {
     apiUrl: `https://${API_STAGING_DOMAIN}`,
     hostnames: API_HOSTNAMES,
     amplifyAppIds: API_AMPLIFY_APP_IDS,
-    // Production traffic arrives once api.findadoc.jp is on the distribution (#13).
+    // Production traffic arrives once api.findadoc.jp is on the distribution.
     sentryEnvironment: API_DOMAIN in API_HOSTNAMES ? 'production' : 'staging',
     alerts,
     secretsRevision: API_SECRETS_REVISION,

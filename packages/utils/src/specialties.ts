@@ -1,7 +1,7 @@
 import { Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
 /**
- * The specialty vocabulary the site, the API, and MCP share (#24, #277).
+ * The specialty vocabulary the site, the API, and MCP share.
  *
  * Two levels, like prefecture and city: a group (`SpecialtyCategory`) and the specialties in it. A
  * professional stores specialties. A picker asks for the group first, then the specialty, so nobody
@@ -78,7 +78,7 @@ export const SPECIALTY_GROUP: Readonly<Record<Specialty, SpecialtyCategory>> = {
 
 /**
  * Stored values a picker no longer offers. ENT_SPECIALIST and OTOLARYNGOLOGY were the same
- * department (耳鼻咽喉科). OTOLARYNGOLOGY stays, and the #277 backfill moved every stored row to it.
+ * department (耳鼻咽喉科). OTOLARYNGOLOGY stays, and no stored row holds ENT_SPECIALIST.
  */
 export const HIDDEN_SPECIALTIES: ReadonlySet<Specialty> = new Set([Specialty.EntSpecialist])
 
@@ -139,7 +139,7 @@ function membersOf(category: SpecialtyCategory): readonly Specialty[] {
 /**
  * The specialties filed under each category: its picker group first, then the extras. Search and the
  * homepage tiles read it, so a change here changes what a category returns and needs a product owner's
- * sign-off (#277). The first specialty is the one a homepage tile links to, so order matters.
+ * sign-off. The first specialty is the one a homepage tile links to, so order matters.
  */
 export const SPECIALTY_CATEGORY_MEMBERS: Readonly<Record<SpecialtyCategory, readonly Specialty[]>> = {
     [SpecialtyCategory.PrimaryCare]: membersOf(SpecialtyCategory.PrimaryCare),
@@ -255,8 +255,7 @@ export const SPECIALTY_LABELS: Readonly<Record<Specialty, VocabularyLabels>> = {
 
 /**
  * Department names clinics and the ministry's open data use for each specialty, so a moderator who
- * types what a clinic's site says finds the right one. Names from 医療情報ネット's 診療科目名, with
- * the counts that justified each new specialty in the #277 pull request.
+ * types what a clinic's site says finds the right one. Names from 医療情報ネット's 診療科目名.
  */
 export const SPECIALTY_JA_ALIASES: Readonly<Record<Specialty, readonly string[]>> = {
     [Specialty.AllergyAndImmunology]: ['アレルギー科', 'アレルギー疾患内科', '免疫内科'],
