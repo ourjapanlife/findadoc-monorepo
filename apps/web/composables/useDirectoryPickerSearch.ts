@@ -1,6 +1,5 @@
 import { onScopeDispose, ref, type Ref } from 'vue'
-
-const PICKER_SEARCH_DELAY_MS = 300
+import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
 
 type PickerSearch<T> = ((filteredItems: Ref<T[]>, inputValue: string) => void) & {
     cancel: () => void
@@ -59,7 +58,7 @@ export function useDirectoryPickerSearch<T>(
                 failed.value = true
                 console.error('Directory picker search failed', error)
             })
-        }, PICKER_SEARCH_DELAY_MS)
+        }, SEARCH_DEBOUNCE_MS)
     }
 
     const pickerSearch = Object.assign(apply, { cancel, pending, failed })

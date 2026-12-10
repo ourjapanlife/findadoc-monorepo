@@ -32,13 +32,13 @@ import { toastModerationLoadError } from '~/utils/moderationListToast'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
 import {
     DEFAULT_MODERATION_PAGE_SIZE,
-    LIST_SEARCH_DEBOUNCE_MS,
     loadPageInRange,
     MODERATION_PAGE_SIZES,
     nextListOrder,
     orderByInput,
     type ListOrder
 } from '~/utils/moderationTable'
+import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
 import type { ModerationListState } from '~/utils/moderationListQuery'
 import {
     japaneseInsuranceChoice,
@@ -413,6 +413,8 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     let facilityListRequest = 0
     /** True while the latest list request is in flight, so the table shows skeleton rows instead of "no results". */
     const isListLoading: Ref<boolean> = ref(false)
+    /** True from a search keystroke until its request starts. Until then the rows are for the old search. */
+    const isListSearchPending: Ref<boolean> = ref(false)
     /** True when the latest list request failed. The table shows an error with Retry. */
     const listError: Ref<boolean> = ref(false)
     const hasNextPage = computed(() => currentOffset.value + itemsPerPage.value < totalFacilitiesCount.value)
@@ -773,10 +775,12 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         listSearchQuery.value = newQuery
         currentOffset.value = 0
         if (facilitySearchTimer) clearTimeout(facilitySearchTimer)
+        isListSearchPending.value = true
         facilitySearchTimer = setTimeout(() => {
             facilitySearchTimer = undefined
+            isListSearchPending.value = false
             loadFacilityList()
-        }, LIST_SEARCH_DEBOUNCE_MS)
+        }, SEARCH_DEBOUNCE_MS)
     }
 
     /** Takes the list state from the URL without loading. A pending search is dropped. */
@@ -785,6 +789,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
             clearTimeout(facilitySearchTimer)
             facilitySearchTimer = undefined
         }
+        isListSearchPending.value = false
         itemsPerPage.value = state.pageSize
         currentOffset.value = state.offset
         listSearchQuery.value = state.search
@@ -796,6 +801,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
         searchFacilities,
         loadFacilityList,
         isListLoading,
+        isListSearchPending,
         listError,
         restoreListState,
         createFacility,

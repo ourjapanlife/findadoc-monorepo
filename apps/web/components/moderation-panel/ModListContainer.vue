@@ -117,7 +117,7 @@ const LISTS: Record<ListView, ModerationList> = {
             queues: modSubmissionsStore.selectedSubmissionQueues
         }),
         total: () => modSubmissionsStore.totalSubmissionsCount,
-        loading: () => modSubmissionsStore.isListLoading,
+        loading: () => modSubmissionsStore.isListLoading || modSubmissionsStore.isListSearchPending,
         failed: () => modSubmissionsStore.listError,
         errorKey: 'moderationListErrors.submissions',
         setSearch: query => modSubmissionsStore.setSubmissionSearchQuery(query),
@@ -144,7 +144,7 @@ const LISTS: Record<ListView, ModerationList> = {
             order: facilitiesStore.listOrder
         }),
         total: () => facilitiesStore.totalFacilitiesCount,
-        loading: () => facilitiesStore.isListLoading,
+        loading: () => facilitiesStore.isListLoading || facilitiesStore.isListSearchPending,
         failed: () => facilitiesStore.listError,
         errorKey: 'moderationListErrors.facilities',
         setSearch: query => facilitiesStore.setListSearchQuery(query),
@@ -168,7 +168,8 @@ const LISTS: Record<ListView, ModerationList> = {
             order: healthcareProfessionalsStore.listOrder
         }),
         total: () => healthcareProfessionalsStore.totalHealthcareProfessionalsCount,
-        loading: () => healthcareProfessionalsStore.isListLoading,
+        loading: () => healthcareProfessionalsStore.isListLoading
+          || healthcareProfessionalsStore.isListSearchPending,
         failed: () => healthcareProfessionalsStore.listError,
         errorKey: 'moderationListErrors.professionals',
         setSearch: query => healthcareProfessionalsStore.setListSearchQuery(query),

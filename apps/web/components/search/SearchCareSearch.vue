@@ -2,7 +2,8 @@
     <!--
         One box for a symptom, care, or a clinic name (#431, #432). The ARIA combobox pattern: focus stays in
         the box, arrow keys move through the suggestions, Enter picks, and Escape closes the list before it
-        closes the sheet. What is typed stays on this page: no request, no URL, no analytics.
+        closes the sheet. Matching waits for a pause in typing. What is typed stays on this page: no request,
+        no URL, no analytics.
     -->
     <div class="relative min-w-0">
         <label
@@ -99,7 +100,7 @@
             {{ announcement }}
         </p>
         <p
-            v-if="searching && !suggestions.length && !result.emergency"
+            v-if="noMatch"
             :data-testid="`${testIdPrefix}-care-no-match`"
             class="field-hint"
         >
@@ -128,6 +129,7 @@ import {
     type CareSearchChoices,
     type CareSuggestion
 } from '~/utils/careSearch'
+import { useDebouncedText } from '~/composables/useDebouncedText'
 import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
 import { hubPlaceName } from '~/utils/hubLabels'
 
@@ -149,6 +151,8 @@ const listId = `${inputId}-list`
 const hintId = `${inputId}-hint`
 
 const text = ref('')
+// The matcher scans every symptom, care option, and clinic, so it runs once typing pauses.
+const { debounced: query, pending, flush } = useDebouncedText(text)
 const activeIndex = ref(-1)
 // The list hides while focus is elsewhere or after Escape, and comes back on the next keystroke.
 const dismissed = ref(false)
@@ -157,8 +161,8 @@ function clinicLabel(facility: Facility): string {
     return locale.value === 'ja-JP' ? facility.nameJa || facility.nameEn : facility.nameEn || facility.nameJa
 }
 
-const searching = computed(() => isCareSearchText(text.value))
-const result = computed(() => careSearch(text.value, props.choices, props.facilities, clinicLabel))
+const searching = computed(() => isCareSearchText(query.value))
+const result = computed(() => careSearch(query.value, props.choices, props.facilities, clinicLabel))
 const listOpen = computed(() => !dismissed.value && result.value.suggestions.length > 0)
 const panelOpen = computed(() => !dismissed.value && (listOpen.value || result.value.emergency))
 
@@ -194,6 +198,8 @@ const grouped = computed((): Group[] => {
 
 /** The suggestions in the order shown, which the arrow keys follow. */
 const suggestions = computed(() => grouped.value.flatMap(group => group.suggestions))
+// "No match" waits for the pause: until then it would describe text that is no longer in the box.
+const noMatch = computed(() => searching.value && !pending.value && !suggestions.value.length && !result.value.emergency)
 
 watch(text, () => {
     dismissed.value = false
@@ -259,7 +265,7 @@ const announcement = computed(() => {
     if (!searching.value) return ''
     if (result.value.emergency) return t('search.careSearchEmergency')
     if (suggestions.value.length) return t('search.careSearchCount', suggestions.value.length)
-    return emptyMessage.value
+    return noMatch.value ? emptyMessage.value : ''
 })
 
 function move(step: number) {
@@ -275,6 +281,8 @@ function onKeydown(event: KeyboardEvent) {
     // A Japanese, Chinese, or Korean IME confirms a conversion with Enter: that is not a pick. Safari ends the
     // composition first and marks that Enter only with key code 229.
     if (event.isComposing || event.keyCode === 229) return
+    // A key pressed before the pause acts on the text as typed, not on the last list shown.
+    if (['ArrowDown', 'ArrowUp', 'Enter'].includes(event.key)) flush()
     switch (event.key) {
         case 'ArrowDown':
             event.preventDefault()

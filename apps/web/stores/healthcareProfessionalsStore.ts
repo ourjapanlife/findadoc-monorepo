@@ -25,13 +25,13 @@ import { stableStringify } from '~/utils/stableStringify'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
 import {
     DEFAULT_MODERATION_PAGE_SIZE,
-    LIST_SEARCH_DEBOUNCE_MS,
     loadPageInRange,
     MODERATION_PAGE_SIZES,
     nextListOrder,
     orderByInput,
     type ListOrder
 } from '~/utils/moderationTable'
+import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
 import type { ModerationListState } from '~/utils/moderationListQuery'
 import { useLocaleStore } from '~/stores/localeStore'
 import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
@@ -136,6 +136,8 @@ export const useHealthcareProfessionalsStore = defineStore(
         const linkedFacilityNames: Ref<Record<string, CorrectionFacilityName>> = ref({})
         /** True while the latest list request is in flight, so the table shows skeleton rows instead of "no results". */
         const isListLoading: Ref<boolean> = ref(false)
+        /** True from a search keystroke until its request starts. Until then the rows are for the old search. */
+        const isListSearchPending: Ref<boolean> = ref(false)
         /** True when the latest list request failed. The table shows an error with Retry. */
         const listError: Ref<boolean> = ref(false)
         const hasNextPage = computed(() => currentOffset.value + itemsPerPage.value < totalHealthcareProfessionalsCount.value)
@@ -572,10 +574,12 @@ export const useHealthcareProfessionalsStore = defineStore(
             listSearchQuery.value = newQuery
             currentOffset.value = 0
             if (professionalSearchTimer) clearTimeout(professionalSearchTimer)
+            isListSearchPending.value = true
             professionalSearchTimer = setTimeout(() => {
                 professionalSearchTimer = undefined
+                isListSearchPending.value = false
                 loadHealthcareProfessionalList()
-            }, LIST_SEARCH_DEBOUNCE_MS)
+            }, SEARCH_DEBOUNCE_MS)
         }
 
         /** Takes the list state from the URL without loading. A pending search is dropped. */
@@ -584,6 +588,7 @@ export const useHealthcareProfessionalsStore = defineStore(
                 clearTimeout(professionalSearchTimer)
                 professionalSearchTimer = undefined
             }
+            isListSearchPending.value = false
             itemsPerPage.value = state.pageSize
             currentOffset.value = state.offset
             listSearchQuery.value = state.search
@@ -611,6 +616,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             searchHealthcareProfessionals,
             loadHealthcareProfessionalList,
             isListLoading,
+            isListSearchPending,
             listError,
             restoreListState,
             healthcareProfessionalsData,

@@ -151,6 +151,8 @@ describe('moderationSubmissionsStore queues (#22)', () => {
             store.setSubmissionSearchQuery(' 港サンプル ')
             expect(store.currentOffset).to.equal(0)
             expect(requestedFilters.length).to.equal(requestsBefore)
+            // The old rows are for the old text, so the table must not call them "no results" yet.
+            expect(store.isListSearchPending).to.equal(true)
 
             await vi.runAllTimersAsync()
 
@@ -161,6 +163,21 @@ describe('moderationSubmissionsStore queues (#22)', () => {
                 queues: [SubmissionQueue.UserFeedback],
                 offset: 0
             })
+            expect(store.isListSearchPending).to.equal(false)
+        } finally {
+            vi.useRealTimers()
+        }
+    })
+
+    it('drops a pending search when the list state is restored', () => {
+        vi.useFakeTimers()
+        try {
+            const store = useModerationSubmissionsStore()
+            store.setSubmissionSearchQuery('港サン')
+            expect(store.isListSearchPending).to.equal(true)
+
+            store.restoreListState({ offset: 0, pageSize: 25, search: '', order: null })
+            expect(store.isListSearchPending).to.equal(false)
         } finally {
             vi.useRealTimers()
         }
