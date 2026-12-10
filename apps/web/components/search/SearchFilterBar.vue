@@ -191,8 +191,29 @@
                     class="flex min-h-0 flex-col gap-5 overflow-y-auto overscroll-contain p-4 landscape:px-6
                            landscape:py-5"
                 >
+                    <!-- Care by the two lists, or by typing (#431). Both set the same filter. -->
+                    <FilterSegments
+                        v-model="careMode"
+                        :legend="t('search.careSearchMode')"
+                        :options="careModeOptions"
+                        test-id="search-care-mode"
+                    />
                     <div class="grid grid-cols-1 gap-3 xl:grid-cols-3 landscape:grid-cols-2">
-                        <div class="min-w-0">
+                        <SearchCareSearch
+                            v-if="careMode === CARE_MODE.SEARCH"
+                            class="landscape:col-span-2"
+                            :choices="careSearchChoices"
+                            :facilities="searchResultsList"
+                            :directory-loading="isLoading"
+                            :directory-error="hasLoadError"
+                            test-id-prefix="search"
+                            @pick="pickCare"
+                            @retry="reloadDirectory"
+                        />
+                        <div
+                            v-if="careMode !== CARE_MODE.SEARCH"
+                            class="min-w-0"
+                        >
                             <label
                                 for="search-specialty-group"
                                 class="field-label"
@@ -217,7 +238,10 @@
                             </select>
                         </div>
 
-                        <div class="relative min-w-0">
+                        <div
+                            v-if="careMode !== CARE_MODE.SEARCH"
+                            class="relative min-w-0"
+                        >
                             <label
                                 for="search-specialty"
                                 class="field-label"
@@ -425,6 +449,16 @@ import SVGFiltersIcon from '~/assets/icons/equalizer-icon.svg'
 import SVGMapPinIcon from '~/assets/icons/map-pin-icon.svg'
 import SearchActiveFilterChips from '~/components/search/SearchActiveFilterChips.vue'
 import SearchMoreFilters from '~/components/search/SearchMoreFilters.vue'
+import SearchCareSearch from '~/components/search/SearchCareSearch.vue'
+import FilterSegments from '~/components/search/FilterSegments.vue'
+import { useLocaleLink } from '~/composables/useLocaleLink'
+import { facilityPath } from '~/utils/clinicPath'
+import {
+    CARE_SUGGESTION_KIND,
+    careFilterForSuggestion,
+    type CareSearchChoices,
+    type CareSuggestion
+} from '~/utils/careSearch'
 import { NEAR_ME_STATUS, useNearMeStore } from '~/stores/nearMeStore'
 import { useSearchResultsStore } from '~/stores/searchResultsStore'
 import { NEAR_ME_SORT } from '~/utils/nearMe'
@@ -462,7 +496,7 @@ import { careAreaOptions, careServicesForArea, groupOfSpecialty, specialtiesForG
 import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
 import { CARE_SERVICE_LABEL_KEYS } from '~/utils/careServices'
 import { useDirectoryCoverage } from '~/composables/useDirectoryCoverage'
-import { isCareService } from '@findadoc/utils'
+import { CARE_SERVICES, isCareService } from '@findadoc/utils'
 import type { Locale, Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
 const props = defineProps<{ showMap: boolean }>()
@@ -473,10 +507,13 @@ const searchResultsStore = useSearchResultsStore()
 const {
     isLoading,
     hasLoadError,
+    reloadDirectory,
     totalResults,
     isSortedByDistance,
     offeredSpecialties,
-    offeredCareServices
+    offeredCareServices,
+    // Clinic names come from the results on screen, every filter applied, so a pick is a clinic listed there.
+    searchResultsList
 } = useSearchDirectory()
 const nearMe = useNearMeStore()
 const specialtiesStore = useSpecialtiesStore()
@@ -666,6 +703,48 @@ const languageOptions = computed(() =>
         .filter((option): option is NonNullable<typeof option> => !!option))
 
 const hasFilters = computed(() => hasActiveFilters(searchResultsStore.filters))
+
+/** How the sheet asks for care: the two lists, or one box to type in (#431). Not kept in the URL. */
+const CARE_MODE = { BROWSE: 'browse', SEARCH: 'search' } as const
+const careMode = ref<string>(CARE_MODE.BROWSE)
+const careModeOptions = computed(() => [
+    { value: CARE_MODE.BROWSE, label: t('search.careSearchModeBrowse') },
+    { value: CARE_MODE.SEARCH, label: t('search.careSearchModeSearch') }
+])
+const { linkTo } = useLocaleLink()
+
+/* The box suggests only the care the Browse lists offer, so a pick never empties the results. */
+const careSearchChoices = computed((): CareSearchChoices => ({
+    areas: specialtyGroupOptions.value.map(option => ({ code: option.code, label: option.displayText })),
+    specialties: availableSpecialtyOptions(specialtiesStore.specialtyDisplayOptions, availableSpecialties.value, '')
+        .map(option => ({ code: option.code, label: option.displayText })),
+    services: CARE_SERVICES
+        .filter(code => offeredCareServices.value.has(code))
+        .map(code => ({ code, label: t(CARE_SERVICE_LABEL_KEYS[code]) })),
+    symptomLabel: key => t(`symptoms.${key}`)
+}))
+
+/**
+ * Care sets the filter and goes back to the lists, which now show it, with focus on the one it set.
+ * A clinic opens its page.
+ */
+async function pickCare(suggestion: CareSuggestion) {
+    track('Care search picked', { kind: suggestion.kind })
+    if (suggestion.kind === CARE_SUGGESTION_KIND.CLINIC) {
+        closeFilters()
+        await navigateTo(linkTo(facilityPath(suggestion.facility)))
+        return
+    }
+    const filter = careFilterForSuggestion(suggestion, searchResultsStore.selectedSpecialtyGroup)
+    searchResultsStore.selectedSpecialtyGroup = filter.specialtyGroup
+    searchResultsStore.selectedSpecialties = filter.specialties
+    searchResultsStore.selectedCareServices = filter.careServices
+    onFilterChange()
+    careMode.value = CARE_MODE.BROWSE
+    await nextTick()
+    const target = suggestion.kind === CARE_SUGGESTION_KIND.AREA ? 'search-specialty-group' : 'search-specialty'
+    document.getElementById(target)?.focus()
+}
 
 function toggleFilters() {
     filtersOpen.value = !filtersOpen.value

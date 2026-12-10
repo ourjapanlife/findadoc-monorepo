@@ -527,6 +527,74 @@ test.describe('Search page', () => {
             await expect(page.getByRole('link', { name: 'Tokyo Family Clinic' })).toBeVisible()
         })
 
+        test('typing care sets the same filter as the lists, and the text stays on the page (#431)', async ({ page }) => {
+            await page.goto('/search')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(3)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+
+            const apiRequests: string[] = []
+            page.on('request', request => {
+                if (isApiRequest(new URL(request.url()))) apiRequests.push(request.url())
+            })
+            await page.getByTestId('search-care-text').fill('skin doctor')
+            await expect(page.getByTestId('search-care-option-DERMATOLOGY')).toBeVisible()
+            await page.getByTestId('search-care-text').press('ArrowDown')
+            await page.getByTestId('search-care-text').press('Enter')
+
+            await expect(page).toHaveURL(/specialty=dermatology/)
+            await expect(page).not.toHaveURL(/skin/)
+            await expect(page.getByTestId('search-specialty')).toHaveValue('DERMATOLOGY')
+            await expect(page.getByTestId('search-specialty')).toBeFocused()
+            await expect(cardNames(page)).toHaveText(['Sapporo Skin Clinic'])
+            expect(apiRequests).toEqual([])
+        })
+
+        test('a symptom suggests its doctors, and an emergency symptom shows 119 first (#432)', async ({ page }) => {
+            await page.goto('/search')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(3)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+
+            await page.getByTestId('search-care-text').fill('I have a rash')
+            await expect(page.getByTestId('search-care-option-DERMATOLOGY')).toBeVisible()
+            await expect(page.getByTestId('search-care-emergency')).toHaveCount(0)
+
+            await page.getByTestId('search-care-text').fill('chest pain')
+            await expect(page.getByTestId('search-care-emergency')).toContainText('119')
+        })
+
+        test('a clinic picked by name in the search box opens its page (#431)', async ({ page }) => {
+            await page.goto('/search')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(3)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('osaka den')
+
+            await page.getByTestId('search-care-option-clinic-f2').click()
+
+            await expect(page).toHaveURL(/\/clinic\/.*--f2$/)
+        })
+
+        test('suggests only clinics the current filters show (#431)', async ({ page }) => {
+            await page.goto('/search?specialty=dermatology')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(1)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('clinic')
+
+            await expect(page.getByTestId('search-care-option-clinic-f3')).toBeVisible()
+            await expect(page.getByTestId('search-care-option-clinic-f1')).toHaveCount(0)
+
+            await page.goto('/search?prefecture=tokyo')
+            await expect(page.getByTestId('search-result-card')).toHaveCount(1)
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('osaka den')
+            await expect(page.getByTestId('search-care-no-match')).toBeVisible()
+            await expect(page.getByTestId('search-care-option-clinic-f2')).toHaveCount(0)
+        })
+
         test('filtered search URLs are noindex so they do not compete with facet pages', async ({ page }) => {
             await page.goto('/search')
             await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(0)
@@ -691,6 +759,20 @@ test.describe('Search page', () => {
 
             await expect(page.getByTestId('search-result-card')).toHaveCount(3)
             await expect(error).toBeHidden()
+        })
+
+        test('the typed search says the directory failed, with a retry, instead of loading forever', async ({ page }) => {
+            await page.unrouteAll()
+            await mockSnapshot(page)
+            await mockApi(page, { fail: true })
+            await page.goto('/search')
+            await expect(page.getByTestId('search-load-error')).toBeVisible({ timeout: 20000 })
+
+            await openFilters(page)
+            await page.getByTestId('search-care-mode-search').click()
+            await page.getByTestId('search-care-text').fill('zzzz')
+            await expect(page.getByTestId('search-care-no-match')).toContainText(enUS.search.loadError)
+            await expect(page.getByTestId('search-care-retry')).toBeVisible()
         })
     })
 

@@ -14,7 +14,26 @@
         class="card flex w-full max-w-xl flex-col gap-3 p-5"
         @submit.prevent="submitSearch"
     >
-        <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+        <!--
+            Choose care from the list, or type a symptom, care, or clinic name (#431). The list works
+            before hydration; the box needs the script, and starts once it is chosen.
+        -->
+        <FilterSegments
+            v-model="careMode"
+            :legend="t('search.careSearchMode')"
+            :options="careModeOptions"
+            test-id="home-care-mode"
+        />
+        <LazyHomeCareSearch
+            v-if="careMode === CARE_MODE.SEARCH"
+            v-model:picked="pickedCare"
+            :available-specialties="availableSpecialties"
+        />
+        <!-- Hidden, not removed, while the box is chosen: switching back keeps the list's choice. Disabled, it is not sent. -->
+        <div
+            v-show="careMode !== CARE_MODE.SEARCH"
+            class="flex min-w-0 flex-1 flex-col gap-1.5"
+        >
             <label
                 for="home-specialty"
                 class="field-label mb-0"
@@ -24,6 +43,7 @@
                 name="specialty"
                 data-testid="home-specialty"
                 class="field"
+                :disabled="careMode === CARE_MODE.SEARCH"
             >
                 <option value="">
                     {{ t('searchBar.allSpecialties') }}
@@ -215,6 +235,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import type { PrefectureEntry } from '~/utils/homeDirectory'
+import type { PickedCare } from '~/utils/careSearch'
 import { useI18n } from 'vue-i18n'
 import { navigateTo } from '#imports'
 import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
@@ -313,6 +334,21 @@ const specialtyGroups = computed(() => groupOptions(code => t(CATEGORY_LABEL_KEY
     .map(group => ({ ...group, options: specialtiesForGroup(specialtyOptions.value, group.code) }))
     .filter(group => group.options.length > 0))
 
+/** How the card asks for care: the list, or one box to type in. Not sent with the search. */
+const CARE_MODE = { LIST: 'list', SEARCH: 'search' } as const
+const careMode = ref<string>(CARE_MODE.LIST)
+// A choice tapped before hydration is only in the page; keep it, as the form does for the lists.
+onMounted(() => {
+    const typed = document.querySelector<HTMLInputElement>('[data-testid="home-care-mode-search"] input')
+    if (typed?.checked) careMode.value = CARE_MODE.SEARCH
+})
+/** Care picked in the box. Sent only while the box is chosen; kept while the list is, for switching back. */
+const pickedCare = ref<PickedCare>()
+const careModeOptions = computed(() => [
+    { value: CARE_MODE.LIST, label: t('search.careSearchModeBrowse') },
+    { value: CARE_MODE.SEARCH, label: t('search.careSearchModeSearch') }
+])
+
 const languageOptions = computed(() =>
     SEARCHABLE_LANGUAGES
         .map(code => localeDisplayOptions.find(option => option.code === code))
@@ -353,7 +389,7 @@ async function submitSearch(event: Event) {
     }
 
     track('Search submitted', searchSubmittedProps({
-        specialty: Boolean(query.specialty),
+        specialty: Boolean(query.specialty || query.group || query.service),
         language: Boolean(query.language),
         region: Boolean(query.region),
         prefecture: Boolean(query.prefecture),

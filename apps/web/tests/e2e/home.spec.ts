@@ -162,6 +162,56 @@ test.describe('Home page', () => {
             expect(url.searchParams.get('prefecture')).toBe('tokyo')
         })
 
+        test('typed care, typo and all, reaches /search with the other fields, but the text does not', async ({ page }) => {
+            // The page is prerendered: the box exists once the script has hydrated the switch.
+            await expect(async () => {
+                await page.getByTestId('home-care-mode-search').click()
+                await expect(page.getByTestId('home-care-text')).toBeVisible({ timeout: 1000 })
+            }).toPass()
+            await page.getByTestId('home-care-text').fill('dentst')
+            await page.getByTestId('home-care-option-DENTISTRY').click()
+            await expect(page.getByTestId('home-care-picked')).toBeVisible()
+            await page.getByTestId('home-language').selectOption('en')
+            await page.getByTestId('home-search-submit').click()
+
+            await expect(page).toHaveURL(/\/search\?/)
+            const url = new URL(page.url())
+            expect(url.searchParams.get('specialty')).toBe('dentistry')
+            expect(url.searchParams.get('group')).toBe('dental')
+            expect(url.searchParams.get('language')).toBe('en')
+            expect(url.search).not.toContain('dentst')
+        })
+
+        test('keeps the list choice when the visitor tries the box and comes back', async ({ page }) => {
+            await expect(async () => {
+                await page.getByTestId('home-care-mode-search').click()
+                await expect(page.getByTestId('home-care-text')).toBeVisible({ timeout: 1000 })
+            }).toPass()
+            await page.getByTestId('home-care-mode-list').click()
+            await page.getByTestId('home-specialty').selectOption('dentistry')
+            await page.getByTestId('home-care-mode-search').click()
+            await page.getByTestId('home-care-mode-list').click()
+
+            await expect(page.getByTestId('home-specialty')).toHaveValue('dentistry')
+            await page.getByTestId('home-search-submit').click()
+            await expect(page).toHaveURL(/specialty=dentistry/)
+        })
+
+        test('keeps typed care when the visitor looks at the list and comes back', async ({ page }) => {
+            await expect(async () => {
+                await page.getByTestId('home-care-mode-search').click()
+                await expect(page.getByTestId('home-care-text')).toBeVisible({ timeout: 1000 })
+            }).toPass()
+            await page.getByTestId('home-care-text').fill('dentist')
+            await page.getByTestId('home-care-option-DENTISTRY').click()
+            await page.getByTestId('home-care-mode-list').click()
+            await page.getByTestId('home-care-mode-search').click()
+
+            await expect(page.getByTestId('home-care-picked')).toBeVisible()
+            await page.getByTestId('home-search-submit').click()
+            await expect(page).toHaveURL(/specialty=dentistry/)
+        })
+
         test('the search entry can search a whole region', async ({ page }) => {
             const area = page.getByTestId('home-area')
             await expect(area.locator('optgroup').filter({ has: page.locator('option[value="tokyo"]') })

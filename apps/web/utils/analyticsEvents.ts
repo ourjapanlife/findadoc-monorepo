@@ -30,6 +30,8 @@ import {
 
 const YES_NO = ['yes', 'no'] as const
 const BROWSE_KIND = ['specialty', 'prefecture', 'all', 'popular'] as const
+/** What kind of suggestion the typed search picked. Never the text, and never which care. */
+export const CARE_SEARCH_KIND = ['area', 'specialty', 'service', 'clinic'] as const
 const CLINIC_FROM = ['results', 'hub', 'doctor'] as const
 const DOCTOR_FROM = ['results', 'hub', 'search_details', 'clinic'] as const
 const CONTACT_SURFACE = ['search_details', 'clinic'] as const
@@ -76,6 +78,9 @@ export const eventCatalog = {
         kind: BROWSE_KIND
     },
     'Filters opened': null,
+    'Care search picked': {
+        kind: CARE_SEARCH_KIND
+    },
     'Filters changed': {
         has_specialty: YES_NO,
         has_language: YES_NO,

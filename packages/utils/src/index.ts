@@ -33,9 +33,11 @@ export {
     SPECIALTY_CATEGORY_MEMBERS,
     SPECIALTY_DISPLAY_ORDER,
     SPECIALTY_GROUP,
+    SPECIALTY_CATEGORY_SEARCH_ALIASES,
     SPECIALTY_JA_ALIASES,
     SPECIALTY_LABELS,
     SPECIALTY_PICKER_GROUPS,
+    SPECIALTY_SEARCH_ALIASES,
     specialtiesInGroup,
     specialtyForJapaneseName,
     type VocabularyLabels
@@ -84,6 +86,7 @@ export {
 export {
     CARE_SERVICE_AREAS,
     CARE_SERVICE_LABELS,
+    CARE_SERVICE_SEARCH_ALIASES,
     CARE_SERVICES,
     CARE_SERVICES_MAX,
     careAreasWithChoices,
@@ -117,3 +120,4 @@ export {
     type OpeningHoursProblem
 } from './openingHours.js'
 export { splitPersonName, type SplitPersonName } from './personName.js'
+export { SYMPTOMS, type SymptomEntry } from './symptoms.js'
