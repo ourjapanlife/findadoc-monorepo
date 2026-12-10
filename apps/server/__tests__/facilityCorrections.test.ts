@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { faker, fakerJA } from '@faker-js/faker'
 import { sql } from 'kysely'
 import request from 'supertest'
 import type { GraphQLResolveInfo } from 'graphql'
@@ -41,8 +42,8 @@ const VISITOR = 'anonymous'
 const CONTACT = {
     // Stored as E.164, as every facility phone is (#229).
     phone: '+81355550100',
-    email: 'front-desk@example.com',
-    website: 'https://clinic.example.com',
+    email: faker.internet.exampleEmail(),
+    website: faker.internet.url(),
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=35.65,139.74',
     address: {
         postalCode: '105-0011',
@@ -65,8 +66,8 @@ async function insertFacility(options: { published: boolean }): Promise<string> 
     const row = await db.insertInto('facilities')
         .values({
             code: null,
-            name_en: 'Correction Test Clinic',
-            name_ja: '訂正テストクリニック',
+            name_en: faker.company.name(),
+            name_ja: fakerJA.company.name(),
             contact: CONTACT,
             map_latitude: 35.65,
             map_longitude: 139.74,
@@ -268,7 +269,7 @@ describe('submitFacilityCorrection', () => {
                     facilityId,
                     reasons: [FacilityCorrectionReason.WrongLanguages],
                     supportedLanguages: [Locale.EnUs, Locale.JaJp],
-                    notes: 'The receptionist also speaks Japanese.',
+                    notes: faker.lorem.sentence(),
                     reporterRelation: CorrectionReporterRelation.Patient
                 }
             }
@@ -293,10 +294,11 @@ describe('submitFacilityCorrection', () => {
 
     it('reads back through the moderation query without a null in a non-null field', async () => {
         const facilityId = await insertFacility({ published: true })
+        const website = faker.internet.url()
         const submissionId = await submitAndFind({
             facilityId,
             reasons: [FacilityCorrectionReason.WrongContact],
-            website: 'https://new.example.com'
+            website
         })
         const response = await request(gqlApiUrl).post('').send({
             query: `query Read($id: ID!) {
@@ -317,7 +319,7 @@ describe('submitFacilityCorrection', () => {
                 facilityId,
                 reasons: [FacilityCorrectionReason.WrongContact],
                 reporterRelation: null,
-                changes: { website: 'https://new.example.com', phone: null, address: null }
+                changes: { website, phone: null, address: null }
             }
         })
     })
@@ -432,7 +434,11 @@ describe('approving a correction', () => {
 
     it('waits for a moderator to choose the city of a wrong-city report', async () => {
         const facilityId = await insertFacility({ published: true })
-        const address = { ...CONTACT.address, addressLine1En: '2-2-2 Shibakoen', addressLine1Ja: '芝公園2-2-2' }
+        const address = {
+            ...CONTACT.address,
+            addressLine1En: faker.location.streetAddress(),
+            addressLine1Ja: fakerJA.location.streetAddress()
+        }
         const submissionId = await submitAndFind({
             facilityId,
             reasons: [FacilityCorrectionReason.WrongCity],
@@ -492,7 +498,9 @@ describe('moderating a correction', () => {
             supportedLanguages: [Locale.JaJp]
         })
 
-        const listingField = await updateSubmission(submissionId, { healthcareProfessionalName: 'Someone' }, MODERATOR)
+        const listingField = await updateSubmission(
+            submissionId, { healthcareProfessionalName: faker.person.fullName() }, MODERATOR
+        )
         const city = await updateSubmission(submissionId, { correctionCityId: cityIds[1]! }, MODERATOR)
 
         expect(errorCodes(listingField)).toEqual([ErrorCode.SUBMISSION_KIND_MISMATCH])
@@ -501,20 +509,21 @@ describe('moderating a correction', () => {
 
     it('keeps the visitor note: a moderator cannot overwrite or clear it', async () => {
         const facilityId = await insertFacility({ published: true })
+        const notes = faker.lorem.sentence()
         const submissionId = await submitAndFind({
             facilityId,
             reasons: [FacilityCorrectionReason.Other],
-            notes: 'Closed on Wednesdays now.'
+            notes
         })
 
-        const overwrite = await updateSubmission(submissionId, { notes: 'Moderator text' }, MODERATOR)
+        const overwrite = await updateSubmission(submissionId, { notes: faker.lorem.sentence() }, MODERATOR)
         const clear = await updateSubmission(submissionId, { notes: null }, MODERATOR)
         const stored = await db.selectFrom('submissions').select('notes')
             .where('id', '=', submissionId).executeTakeFirstOrThrow()
 
         expect(errorCodes(overwrite)).toEqual([ErrorCode.SUBMISSION_KIND_MISMATCH])
         expect(errorCodes(clear)).toEqual([ErrorCode.SUBMISSION_KIND_MISMATCH])
-        expect(stored.notes).toBe('Closed on Wednesdays now.')
+        expect(stored.notes).toBe(notes)
     })
 
     it('starts the decided notes clock on decline and puts the submit cap back on reopen', async () => {
@@ -522,7 +531,7 @@ describe('moderating a correction', () => {
         const submissionId = await submitAndFind({
             facilityId,
             reasons: [FacilityCorrectionReason.Other],
-            notes: 'Opening hours changed.'
+            notes: faker.lorem.sentence()
         })
         const retainUntil = async () => (await db.selectFrom('submissions').select('retain_until')
             .where('id', '=', submissionId).executeTakeFirstOrThrow()).retain_until

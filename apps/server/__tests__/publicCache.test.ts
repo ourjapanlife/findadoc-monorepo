@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { faker } from '@faker-js/faker'
 import Fastify, { type FastifyInstance } from 'fastify'
 import { ApolloServer } from '@apollo/server'
 import { ApolloServerPluginCacheControlDisabled } from '@apollo/server/plugin/disabled'
@@ -57,9 +58,9 @@ const testResolvers = {
 
 const anonymousUser: UserContext['user'] = { sub: ANONYMOUS_USER_SUB, name: '', email: '', roles: [Role.User], scope: '' }
 const editorUser: UserContext['user'] = {
-    sub: 'auth0|editor',
-    name: 'Editor',
-    email: 'editor@example.com',
+    sub: `auth0|${faker.string.alphanumeric(24)}`,
+    name: faker.person.fullName(),
+    email: faker.internet.exampleEmail(),
     roles: [Role.Moderator],
     scope: 'write:facilities'
 }

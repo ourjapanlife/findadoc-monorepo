@@ -160,6 +160,7 @@ The MCP server is a public read-only client of the public API. Keep it that way.
 - Test the rule, not the implementation: `describe` the subject, and name each `it` by what should happen (`'refuses other countries in production mode'`).
 - Authorization changes need a test for the user who is allowed and for the user who is not.
 - Tests use fake data. No real names, emails, phone numbers, or clinic patients.
+- Values a test does not check come from faker or `apps/server/src/fakeData/`.
 - Do not skip, delete, or loosen a test to make CI green. Fix the code or explain in the pull request why the test was wrong.
 
 ## Pull request checklist

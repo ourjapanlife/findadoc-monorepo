@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { strFromU8, unzipSync } from 'fflate'
 import {
     BookingExportColumnGroup,
@@ -18,6 +19,7 @@ import * as bookingExportService from '../src/services/bookingExportService.js'
 import * as clinicAccessService from '../src/services/clinicAccessService.js'
 import * as facilityService from '../src/services/facilityService.js'
 import { asJsonb } from '../utils/dbUtils.js'
+import { fakePatient } from './fixtures/fakePatient.js'
 
 const memberOf = (facilityId: string, role: 'owner' | 'staff'): BookingAccess => ({
     isAdmin: false,
@@ -71,6 +73,10 @@ describe('booking export (#207)', () => {
         }
     })
 
+    // Every stored request has this patient's answers unless a test overrides one.
+    const patient = fakePatient()
+    const uploadFileName = faker.system.commonFileName('pdf')
+
     /** A stored request with one appointment, as submitBooking would leave it. */
     async function storeRequest(
         startsAt: string,
@@ -91,10 +97,7 @@ describe('booking export (#207)', () => {
                 locale: 'en-US',
                 spoken_languages: ['en_US', 'ja_JP'],
                 answers: asJsonb(options.purged === true ? {} : {
-                    email: 'export@example.com',
-                    phone: '090-1234-5678',
-                    fullName: 'Test Patient',
-                    reason: 'Headache',
+                    ...patient,
                     consultationLanguage: 'en',
                     ...options.answers
                 }),
@@ -127,7 +130,7 @@ describe('booking export (#207)', () => {
                 field_id: 'insuranceDocument',
                 object_key: `uploads/booking/test/${submissionId}.pdf`,
                 content_type: 'application/pdf',
-                file_name: 'card.pdf',
+                file_name: uploadFileName,
                 byte_size: 100,
                 sensitivity: 'identity_document',
                 retain_until: null,
@@ -270,9 +273,9 @@ describe('booking export (#207)', () => {
             }), owner, 'test|owner')
             const byId = new Map(csvRows(result.data.contentBase64).slice(1).map(row => [row[0], row.slice(1)]))
             expect(byId.get(purged)).toEqual(['', '', 'no'])
-            expect(byId.get(kept)).toEqual(['Test Patient', 'Headache', 'yes'])
-            expect(byId.get(gone)).toEqual(['Test Patient', 'Headache', 'no'])
-            expect(Buffer.from(result.data.contentBase64, 'base64').toString('utf8')).not.toContain('card.pdf')
+            expect(byId.get(kept)).toEqual([patient.fullName, patient.reason, 'yes'])
+            expect(byId.get(gone)).toEqual([patient.fullName, patient.reason, 'no'])
+            expect(Buffer.from(result.data.contentBase64, 'base64').toString('utf8')).not.toContain(uploadFileName)
         })
 
         it('escapes answers that start like a formula', async () => {
@@ -319,7 +322,7 @@ describe('booking export (#207)', () => {
                     form_definition_id: SHOWCASE_BOOKING_FORM_ID,
                     form_version: 4,
                     locale: 'en-US',
-                    answers: asJsonb({ email: 'bulk@example.com' }),
+                    answers: asJsonb({ email: faker.internet.exampleEmail() }),
                     status: 'received'
                 })))
                 .returning('id')
@@ -337,7 +340,8 @@ describe('booking export (#207)', () => {
     })
 
     it('logs who exported which columns and how many rows, never a patient field', async () => {
-        await storeRequest(japan('2030-09-01T10:00'), { answers: { email: 'logged@example.com' } })
+        const loggedEmail = faker.internet.exampleEmail()
+        await storeRequest(japan('2030-09-01T10:00'), { answers: { email: loggedEmail } })
         const info = vi.spyOn(logger, 'info')
 
         const result = await bookingExportService.exportBookings(input({
@@ -361,7 +365,7 @@ describe('booking export (#207)', () => {
             actor: 'test|staff'
         })
         const logged = JSON.stringify(calls)
-        for (const value of ['logged@example.com', 'Test Patient', '090-1234-5678', 'Headache']) {
+        for (const value of [loggedEmail, patient.fullName, patient.phone, patient.reason]) {
             expect(logged).not.toContain(value)
         }
     })

@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { faker, fakerJA } from '@faker-js/faker'
 import { DEFAULT_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
 import type { BookingAccess } from '../src/booking/access.js'
 import { db } from '../src/kyselyClient.js'
@@ -7,21 +8,23 @@ import * as availabilityService from '../src/services/availabilityService.js'
 import * as bookingService from '../src/services/bookingService.js'
 import * as clinicAccessService from '../src/services/clinicAccessService.js'
 import { sharedFacilityIds } from './testSetup.test.js'
+import { fakePatient, patientAnswers } from './fixtures/fakePatient.js'
 
 // An admin who is also the clinic owner of the clinics under test. Being an admin alone reads no booking (#192).
 const adminOwner: BookingAccess = { isAdmin: true, memberships: new Map() }
 const SITE_SLUG = 'branding-test-clinic'
 const THEME = {
     primary: '#177A80',
-    displayName: 'Branding Test Clinic',
-    wordmark: { ja: 'テストクリニック', en: 'Test Clinic' },
+    displayName: faker.company.name(),
+    wordmark: { ja: fakerJA.company.name(), en: faker.company.name() },
     logoPath: '/clinic-landings/branding-test/logo.svg'
 }
+// The branding every reader gets back: the theme's fields, unchanged.
 const BRANDING = {
-    displayName: 'Branding Test Clinic',
-    wordmark: { ja: 'テストクリニック', en: 'Test Clinic' },
-    logoPath: '/clinic-landings/branding-test/logo.svg',
-    primary: '#177A80'
+    displayName: THEME.displayName,
+    wordmark: THEME.wordmark,
+    logoPath: THEME.logoPath,
+    primary: THEME.primary
 }
 
 // A whole hour well in the future, so the patient view still offers cancel.
@@ -95,12 +98,7 @@ describe('clinic branding (online consult v2 §4)', () => {
             formDefinitionId: DEFAULT_BOOKING_FORM_ID,
             formVersion: 1,
             locale: 'en-US',
-            answers: [
-                { fieldId: 'email', value: 'branding@example.com' },
-                { fieldId: 'phone', value: '090-1234-5678' },
-                { fieldId: 'fullName', value: 'Test Patient' },
-                { fieldId: 'reason', value: 'Checkup' }
-            ],
+            answers: patientAnswers(fakePatient()),
             startsAt: iso(0),
             durationMinutes: 60,
             confirmedInJapan: true,

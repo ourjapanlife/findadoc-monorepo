@@ -27,7 +27,7 @@ async function publicFacilityId(): Promise<string> {
 async function hiddenFacilityId(): Promise<string> {
     const created = await facilityService.createFacility(generateRandomCreateFacilityInput(), MODERATOR)
     expect(created.hasErrors).toBe(false)
-    const hidden = await facilityVisibilityService.hideFacility(created.data.id, 'Testing booking', MODERATOR)
+    const hidden = await facilityVisibilityService.hideFacility(created.data.id, faker.lorem.sentence(), MODERATOR)
     expect(hidden.hasErrors).toBe(false)
     return created.data.id
 }
@@ -227,7 +227,9 @@ describe('approveSubmission with a directory facility', () => {
     test('refuses to approve onto a chosen professional that is archived', async () => {
         const facilityId = sharedFacilityIds[0] ?? ''
         const archivedId = await professionalId(facilityId)
-        const archived = await archiveService.archiveHealthcareProfessional(archivedId, 'Retired', MODERATOR)
+        const archived = await archiveService.archiveHealthcareProfessional(
+            archivedId, faker.lorem.sentence(), MODERATOR
+        )
         expect(archived.hasErrors).toBe(false)
         const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
         const submissionId = (created.body.data.createSubmission as Submission).id
@@ -313,7 +315,7 @@ describe('approveSubmission with a directory facility', () => {
 
         const attempts = [
             { healthcareProfessionals: [{ ...professional, facilityIds: [otherFacilityId] }] },
-            { notes: 'changed after approval' },
+            { notes: faker.lorem.sentence() },
             { isUnderReview: true },
             { isRejected: true }
         ]
@@ -387,7 +389,7 @@ describe('validateCreateSubmissionInputs facility fields', () => {
 
     test('accepts an explicit null Maps link when a directory facility is picked', () => {
         const result = validateCreateSubmissionInputs(
-            submissionWithoutMapsUrl({ facilityId: '00000000-0000-4000-8000-000000000001', googleMapsUrl: null })
+            submissionWithoutMapsUrl({ facilityId: faker.string.uuid(), googleMapsUrl: null })
         )
 
         expect(result.hasErrors).toBe(false)
@@ -440,7 +442,7 @@ describe('validateCreateSubmissionInputs Maps link', () => {
 
     test('refuses a bad Maps link even next to a directory facility', () => {
         const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({
-            facilityId: '00000000-0000-4000-8000-000000000001',
+            facilityId: faker.string.uuid(),
             googleMapsUrl: 'not-a-url'
         }))
 
