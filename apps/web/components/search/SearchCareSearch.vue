@@ -100,7 +100,7 @@
             {{ announcement }}
         </p>
         <p
-            v-if="searching && !suggestions.length && !result.emergency"
+            v-if="noMatch"
             :data-testid="`${testIdPrefix}-care-no-match`"
             class="field-hint"
         >
@@ -152,7 +152,7 @@ const hintId = `${inputId}-hint`
 
 const text = ref('')
 // The matcher scans every symptom, care option, and clinic, so it runs once typing pauses.
-const { debounced: query, flush } = useDebouncedText(text)
+const { debounced: query, pending, flush } = useDebouncedText(text)
 const activeIndex = ref(-1)
 // The list hides while focus is elsewhere or after Escape, and comes back on the next keystroke.
 const dismissed = ref(false)
@@ -198,6 +198,8 @@ const grouped = computed((): Group[] => {
 
 /** The suggestions in the order shown, which the arrow keys follow. */
 const suggestions = computed(() => grouped.value.flatMap(group => group.suggestions))
+// "No match" waits for the pause: until then it would describe text that is no longer in the box.
+const noMatch = computed(() => searching.value && !pending.value && !suggestions.value.length && !result.value.emergency)
 
 watch(text, () => {
     dismissed.value = false
@@ -263,7 +265,7 @@ const announcement = computed(() => {
     if (!searching.value) return ''
     if (result.value.emergency) return t('search.careSearchEmergency')
     if (suggestions.value.length) return t('search.careSearchCount', suggestions.value.length)
-    return emptyMessage.value
+    return noMatch.value ? emptyMessage.value : ''
 })
 
 function move(step: number) {

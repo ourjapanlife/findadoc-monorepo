@@ -20,7 +20,6 @@ import {
 import type { ModerationListState } from '~/utils/moderationListQuery'
 import {
     DEFAULT_MODERATION_PAGE_SIZE,
-    LIST_SEARCH_DEBOUNCE_MS,
     loadPageInRange,
     MODERATION_PAGE_SIZES,
     nextListOrder,
@@ -28,6 +27,7 @@ import {
     type BulkRowOutcome,
     type ListOrder
 } from '~/utils/moderationTable'
+import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
 
 export enum SelectedModerationListView {
     Facilities = 'FACILITIES',
@@ -95,6 +95,8 @@ export const useModerationSubmissionsStore = defineStore(
         let submissionSearchTimer: ReturnType<typeof setTimeout> | undefined
         /** True while the latest list request is in flight, so the table shows skeleton rows instead of "no results". */
         const isListLoading: Ref<boolean> = ref(false)
+        /** True from a search keystroke until its request starts. Until then the rows are for the old search. */
+        const isListSearchPending: Ref<boolean> = ref(false)
         /** True when the latest list request failed. The table shows an error with Retry. */
         const listError: Ref<boolean> = ref(false)
         // Counts loadSelectedSubmission calls, so a slow answer for an older id is dropped.
@@ -285,10 +287,12 @@ export const useModerationSubmissionsStore = defineStore(
             if (submissionSearchTimer !== undefined) {
                 clearTimeout(submissionSearchTimer)
             }
+            isListSearchPending.value = true
             submissionSearchTimer = setTimeout(() => {
                 submissionSearchTimer = undefined
+                isListSearchPending.value = false
                 getSubmissions()
-            }, LIST_SEARCH_DEBOUNCE_MS)
+            }, SEARCH_DEBOUNCE_MS)
         }
 
         function rememberDashboardListQuery(view: string, query: Record<string, string>) {
@@ -301,6 +305,7 @@ export const useModerationSubmissionsStore = defineStore(
                 clearTimeout(submissionSearchTimer)
                 submissionSearchTimer = undefined
             }
+            isListSearchPending.value = false
             itemsPerPage.value = state.pageSize
             currentOffset.value = state.offset
             submissionSearchQuery.value = state.search
@@ -407,6 +412,7 @@ export const useModerationSubmissionsStore = defineStore(
         return {
             getSubmissions,
             isListLoading,
+            isListSearchPending,
             listError,
             restoreListState,
             dashboardListQueries,

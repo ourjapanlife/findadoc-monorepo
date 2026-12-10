@@ -64,9 +64,6 @@ export const MODERATION_PAGE_SIZES = [10, 25, 50, 100] as const
 
 export const DEFAULT_MODERATION_PAGE_SIZE = 25
 
-/** A list searches once typing pauses this long. */
-export const LIST_SEARCH_DEBOUNCE_MS = 300
-
 /** The stored page, aligned to the page size, or the first page when that page is gone. */
 export function pageOffsetInRange(offset: number, pageSize: number, totalCount: number): number {
     if (!Number.isFinite(pageSize) || pageSize < 1) {

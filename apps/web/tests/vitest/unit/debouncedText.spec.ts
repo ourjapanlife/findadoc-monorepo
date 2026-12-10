@@ -1,6 +1,7 @@
 import { effectScope, nextTick, ref } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { TEXT_SEARCH_DELAY_MS, useDebouncedText } from '~/composables/useDebouncedText'
+import { useDebouncedText } from '~/composables/useDebouncedText'
+import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
 
 function start(initial = '') {
     const scope = effectScope()
@@ -28,16 +29,29 @@ describe('useDebouncedText', () => {
         await nextTick()
         source.value = 'fe'
         await nextTick()
-        vi.advanceTimersByTime(TEXT_SEARCH_DELAY_MS - 1)
+        vi.advanceTimersByTime(SEARCH_DEBOUNCE_MS - 1)
         expect(debounced.value).toBe('')
 
         source.value = 'fev'
         await nextTick()
-        vi.advanceTimersByTime(TEXT_SEARCH_DELAY_MS - 1)
+        vi.advanceTimersByTime(SEARCH_DEBOUNCE_MS - 1)
         expect(debounced.value).toBe('')
 
         vi.advanceTimersByTime(1)
         expect(debounced.value).toBe('fev')
+        scope.stop()
+    })
+
+    it('is pending from the keystroke until the pause, so "no match" waits', async () => {
+        const { scope, source, pending } = start()
+        expect(pending.value).toBe(false)
+
+        source.value = 'zzz'
+        await nextTick()
+        expect(pending.value).toBe(true)
+
+        vi.advanceTimersByTime(SEARCH_DEBOUNCE_MS)
+        expect(pending.value).toBe(false)
         scope.stop()
     })
 
@@ -50,7 +64,7 @@ describe('useDebouncedText', () => {
         await nextTick()
         expect(debounced.value).toBe('')
 
-        vi.advanceTimersByTime(TEXT_SEARCH_DELAY_MS)
+        vi.advanceTimersByTime(SEARCH_DEBOUNCE_MS)
         expect(debounced.value).toBe('')
         scope.stop()
     })
@@ -63,7 +77,7 @@ describe('useDebouncedText', () => {
         flush()
         expect(debounced.value).toBe('dent')
 
-        vi.advanceTimersByTime(TEXT_SEARCH_DELAY_MS)
+        vi.advanceTimersByTime(SEARCH_DEBOUNCE_MS)
         expect(debounced.value).toBe('dent')
         scope.stop()
     })
@@ -74,7 +88,7 @@ describe('useDebouncedText', () => {
         source.value = 'eye'
         await nextTick()
         scope.stop()
-        vi.advanceTimersByTime(TEXT_SEARCH_DELAY_MS)
+        vi.advanceTimersByTime(SEARCH_DEBOUNCE_MS)
         expect(debounced.value).toBe('')
     })
 })

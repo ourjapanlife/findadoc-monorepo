@@ -1,17 +1,17 @@
-import { onScopeDispose, ref, watch, type Ref } from 'vue'
-
-/** How long typing must pause before a local search runs again. */
-export const TEXT_SEARCH_DELAY_MS = 150
+import { computed, onScopeDispose, ref, watch, type ComputedRef, type Ref } from 'vue'
+import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
 
 type DebouncedText = {
     /** The text once typing has paused. Cleared text applies at once, so an old list never lingers. */
     debounced: Ref<string>
+    /** True while typed text waits for the pause. A box shows no "no match" until it is false. */
+    pending: ComputedRef<boolean>
     /** Apply the current text now, such as before a keyboard pick. */
     flush: () => void
 }
 
 /** Follows `source` after a pause, so a search over the whole directory does not run on every keystroke. */
-export function useDebouncedText(source: Ref<string>, delayMs = TEXT_SEARCH_DELAY_MS): DebouncedText {
+export function useDebouncedText(source: Ref<string>, delayMs = SEARCH_DEBOUNCE_MS): DebouncedText {
     const debounced = ref(source.value)
     let timer: ReturnType<typeof setTimeout> | undefined
 
@@ -37,5 +37,5 @@ export function useDebouncedText(source: Ref<string>, delayMs = TEXT_SEARCH_DELA
     })
 
     onScopeDispose(cancel)
-    return { debounced, flush }
+    return { debounced, pending: computed(() => source.value !== debounced.value), flush }
 }
