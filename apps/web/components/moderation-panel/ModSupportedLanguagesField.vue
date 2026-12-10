@@ -39,7 +39,7 @@ import { toggleSupportedLanguage } from '~/utils/facilityLanguages'
 import { languageName } from '~/utils/languageName'
 
 /**
- * Languages the facility itself supports, with no named professional (#21). Search matches a
+ * Languages the facility itself supports, with no named professional. Search matches a
  * language-only filter on this list, so a facility with no doctors can still be found by language.
  */
 const { t, locale } = useI18n()

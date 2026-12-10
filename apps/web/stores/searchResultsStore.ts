@@ -12,7 +12,7 @@ export const SEARCH_RESULTS_PER_PAGE = 25
 
 /**
  * The search screen's UI state: filters, how many results are shown, and the open facility.
- * The directory itself is server data and lives in vue-query (`useSearchDirectory`, #242).
+ * The directory itself is server data and lives in vue-query (`useSearchDirectory`).
  */
 export const useSearchResultsStore = defineStore('searchResultsStore', () => {
     const selectedCity: Ref<string | undefined> = ref()
@@ -20,10 +20,10 @@ export const useSearchResultsStore = defineStore('searchResultsStore', () => {
     const selectedRegion: Ref<JapanRegion | undefined> = ref()
     const selectedSpecialtyGroup: Ref<SpecialtyCategory | undefined> = ref()
     const selectedSpecialties: Ref<Specialty[] | undefined> = ref()
-    // A service under the care area (#430), picked instead of a specialty.
+    // A service under the care area, picked instead of a specialty.
     const selectedCareServices: Ref<CareService[] | undefined> = ref()
     const selectedLanguages: Ref<Locale[] | undefined> = ref()
-    // "More filters" (#336). Undefined is "Any".
+    // "More filters". Undefined is "Any".
     const selectedProfessionalType: Ref<ProfessionalType | undefined> = ref()
     const selectedGender: Ref<DoctorGender | undefined> = ref()
     const selectedInsurance: Ref<InsuranceFilter | undefined> = ref()

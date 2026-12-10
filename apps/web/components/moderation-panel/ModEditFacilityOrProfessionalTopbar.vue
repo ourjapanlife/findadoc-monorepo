@@ -468,7 +468,7 @@ const archiveSelected = async (reason: string) => {
         ? await facilitiesStore.setFacilityArchived(selectedId.value, { reason })
         : await healthcareProfessionalsStore.setHealthcareProfessionalArchived(selectedId.value, { reason })
 
-    // Patients with an upcoming visit must hear from the clinic first (#169).
+    // Patients with an upcoming visit must hear from the clinic first.
     const upcoming = response.errors?.find(error => error.code === ErrorCode.FACILITY_HAS_UPCOMING_BOOKINGS)
     if (upcoming !== undefined) {
         toast.error(t('modEditFacilityOrHPTopbar.facilityHasUpcomingBookings', { count: upcoming.count ?? 0 }))

@@ -6,7 +6,7 @@ import { fetchDirectoryCoverage } from '~/utils/directoryCoverage'
 import { directoryPrefectures, type PrefectureEntry } from '~/utils/homeDirectory'
 
 /**
- * The prefectures, cities, and specialties a picker offers, from what the directory has (#21).
+ * The prefectures, cities, and specialties a picker offers, from what the directory has.
  *
  * The first render, prerendered HTML included, uses the counts this build computed
  * (`#directory-stats`). Once mounted, the live coverage from the API replaces them, so a place

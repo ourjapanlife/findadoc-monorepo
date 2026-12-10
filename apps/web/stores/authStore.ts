@@ -68,7 +68,7 @@ export const useAuthStore = defineStore('authStore', () => {
     }
 
     async function logout() {
-        // Before anything else: moderation and booking reads must not outlive the session (#242).
+        // Before anything else: moderation and booking reads must not outlive the session.
         clearQueryCache($queryClient)
 
         //Clear the following cookies when they are used in testing

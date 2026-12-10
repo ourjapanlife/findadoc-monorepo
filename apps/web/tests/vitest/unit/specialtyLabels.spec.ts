@@ -19,7 +19,7 @@ function message(source: Record<string, unknown>, key: string): unknown {
     )
 }
 
-// The API serves the labels in @findadoc/utils (#24). They must say what the site says.
+// The API serves the labels in @findadoc/utils. They must say what the site says.
 describe('specialty labels the API serves', () => {
     const en = messages('en')
     const ja = messages('ja')

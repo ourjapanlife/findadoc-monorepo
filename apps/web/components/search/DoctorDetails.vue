@@ -195,7 +195,7 @@ const otherLanguageName = computed(() => {
 
 const degrees = computed(() => (props.professional.degrees ?? []).join(', '))
 
-// Only a sourced answer is shown (#224). "Chose not to say" and "not checked yet" show nothing.
+// Only a sourced answer is shown. "Chose not to say" and "not checked yet" show nothing.
 // One neutral chip for every gender: no pink or blue.
 const genderLabel = computed(() => {
     if (props.professional.gender === Gender.Female) {
@@ -246,7 +246,7 @@ const facilities = computed(() => props.professional.facilities.map(facility => 
         address: addressText,
         japaneseInsurance: facility.japaneseInsurance,
         openingHours: facility.openingHours,
-        // Types only here; the clinic page lists the brands (#20). Unknown shows nothing.
+        // Types only here; the clinic page lists the brands. Unknown shows nothing.
         payment: formatPaymentTypes(facility.paymentOptions, t)
     }
 }))

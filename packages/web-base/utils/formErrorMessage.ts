@@ -20,18 +20,18 @@ const SENTENCE_BY_CODE: Readonly<Record<string, string>> = {
     INVALID_PHONE_NUMBER: 'serverErrorMessages.invalidPhone',
     INVALID_WEBSITE: 'serverErrorMessages.invalidWebsite',
     INVALID_INPUT: 'serverErrorMessages.invalidInformation',
-    // The picker only offers the four genders; another value is a bad request (#224).
+    // The picker only offers the four genders; another value is a bad request.
     INVALID_GENDER: 'serverErrorMessages.invalidInformation',
     BAD_USER_INPUT: 'serverErrorMessages.invalidInformation',
     INVALID_SUBMISSION_APPROVAL: 'serverErrorMessages.submissionCannotBeApproved',
     SUBMISSION_ALREADY_APPROVED: 'serverErrorMessages.submissionAlreadyApproved',
-    // A clinic with an address needs its Google place (#228).
+    // A clinic with an address needs its Google place.
     PLACE_ID_REQUIRED: 'serverErrorMessages.placeIdRequired',
     PRIMARY_LICENSE_REQUIRED: 'serverErrorMessages.primaryLicenseRequired',
-    // Facility opening hours and the bilingual visitor note (#294).
+    // Facility opening hours and the bilingual visitor note.
     INVALID_OPENING_HOURS: 'serverErrorMessages.invalidOpeningHours',
     ADDITIONAL_INFO_BOTH_LANGUAGES: 'serverErrorMessages.additionalInfoBothLanguages',
-    // Clinic corrections in moderation (#22).
+    // Clinic corrections in moderation.
     CORRECTION_CITY_REQUIRED: 'serverErrorMessages.correctionCityRequired',
     SUBMISSION_KIND_MISMATCH: 'serverErrorMessages.submissionKindMismatch',
     SUBMISSION_STATUS_CHANGED: 'serverErrorMessages.submissionStatusChanged',
@@ -52,7 +52,7 @@ const SENTENCE_BY_CODE: Readonly<Record<string, string>> = {
     CONTAINS_LATIN_CHARACTER: 'serverErrorMessages.latinInJapaneseField',
     CONTAINS_INVALID_CHARACTER: 'serverErrorMessages.invalidCharacter',
     CONTAINS_DUPLICATE_LOCAL: 'serverErrorMessages.duplicateLanguage',
-    // A professional has a romaji name and a Japanese name, and no other (#282).
+    // A professional has a romaji name and a Japanese name, and no other.
     NAME_LOCALE_REQUIRED: 'serverErrorMessages.professionalNamesRequired',
     NAME_LOCALE_NOT_ALLOWED: 'serverErrorMessages.professionalNameLocaleNotAllowed',
     MIDDLE_NAME_NOT_ALLOWED: 'serverErrorMessages.japaneseMiddleNameNotAllowed',
@@ -65,7 +65,7 @@ const SENTENCE_BY_CODE: Readonly<Record<string, string>> = {
     // withScope answers 403 both for a missing scope and for a request with no signed-in user.
     UNAUTHORIZED: 'serverErrorMessages.notAllowed',
     NETWORK: 'serverErrorMessages.network',
-    // A write with no answer may have landed. Do not invite a second submit (#219).
+    // A write with no answer may have landed. Do not invite a second submit.
     WRITE_OUTCOME_UNKNOWN: 'serverErrorMessages.writeOutcomeUnknown'
 }
 

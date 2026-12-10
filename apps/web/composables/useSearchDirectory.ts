@@ -9,7 +9,7 @@ import { useJapanNow } from '~/composables/useJapanNow'
 import { availableOpenTimesFor, sortByOpenTime } from '~/utils/searchOpenTime'
 
 /**
- * The /search directory and the results built from it (#242).
+ * The /search directory and the results built from it.
  *
  * Every component that calls this shares one vue-query read, so the directory loads once and
  * a filter change runs no request. The store holds the filters; this holds the server data.
@@ -90,7 +90,7 @@ export function useSearchDirectory() {
      * Resolved from the current results first, then from the whole directory: a shared link
      * to a facility should still open even when the link's filters exclude every professional
      * there. Either way the panel lists everyone at the facility. It puts the doctors who match
-     * first and dims the rest, rather than hiding them (#336).
+     * first and dims the rest, rather than hiding them.
      */
     const activeFacility = computed<FacilitySearchResult | undefined>(() => {
         const id = store.activeFacilityId

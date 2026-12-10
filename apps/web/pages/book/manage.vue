@@ -172,7 +172,7 @@ const reason = ref('')
 const confirmingCancel = ref(false)
 const cancelling = ref(false)
 const cancelError = ref(false)
-// The API refused the last call because this address made too many (#160).
+// The API refused the last call because this address made too many.
 const rateLimited = ref(false)
 const clinicBranding = useClinicBranding()
 let token = ''

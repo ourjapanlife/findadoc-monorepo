@@ -105,7 +105,7 @@ if (!canonicalPathMatches(route.path, canonicalPath)) {
     })
 }
 
-// Each clinic's insurance answer and confirmation are re-read in the browser so a post-build change shows (#18, #22).
+// Each clinic's insurance answer and confirmation are re-read in the browser so a post-build change shows.
 const liveFacilities = useLiveFacility(() => (data.value?.facilities ?? []).map(facility => facility.id))
 const professional = computed(() => {
     const record = data.value!

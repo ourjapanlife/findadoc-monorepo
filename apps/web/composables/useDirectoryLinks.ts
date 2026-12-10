@@ -13,7 +13,7 @@ export type DirectoryRelatedLinks = {
     prefectureSpecialties: ({ path: string } & HubFacetLabelSource)[]
     prefectureLanguages: ({ path: string } & HubFacetLabelSource)[]
     siblingCities: RelatedCityLink[]
-    /** Language × specialty pages to link from this page (#367). */
+    /** Language × specialty pages to link from this page. */
     combinations: ({ path: string } & HubFacetLabelSource)[]
     samePlace: RelatedFacetLink[]
     nearbySame: RelatedFacetLink[]

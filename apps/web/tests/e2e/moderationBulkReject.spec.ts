@@ -4,7 +4,7 @@ import { test } from './fixtures'
 import { showOnlySubmissionQueue } from './moderationFilters'
 
 /*
- * Bulk selection on the submissions list only declines (#138, #270). Approval is never bulk, and
+ * Bulk selection on the submissions list only declines. Approval is never bulk, and
  * Reject asks first with the count. These tests cancel, so the seeded submissions stay as they are.
  */
 

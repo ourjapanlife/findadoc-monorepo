@@ -21,7 +21,7 @@ import { requestQueryData } from '@findadoc/web-base/utils/queryClient'
  * describes what the input parser accepts, not what the query can serve.
  *
  * Both loaders page on the *count the server reports*, never on the length of a filtered
- * batch — that is how #1807 lost 79% of the directory.
+ * batch, or a filtered batch ends the paging early.
  */
 export const FACILITY_PAGE_SIZE = 100
 export const PROFESSIONAL_PAGE_SIZE = 100
@@ -30,7 +30,7 @@ export const PROFESSIONAL_PAGE_SIZE = 100
 const MAX_CONCURRENT_PAGE_REQUESTS = 6
 
 /**
- * Anonymous, cacheable GET reads (#242): no Auth0 wait, and a hard per-attempt deadline so a hung connection
+ * Anonymous, cacheable GET reads: no Auth0 wait, and a hard per-attempt deadline so a hung connection
  * surfaces the error state instead of leaving the page on skeletons. vue-query owns the retry.
  */
 const PUBLIC_REQUEST_OPTIONS = {
@@ -49,7 +49,7 @@ interface Page<T> {
 }
 
 /**
- * Every published facility and professional, for /search to filter in the browser (#242).
+ * Every published facility and professional, for /search to filter in the browser.
  * The `queryFn` for `queryKeys.searchDirectory()`. A failed page rejects the whole load.
  */
 export async function fetchSearchDirectory(signal?: AbortSignal): Promise<SearchDirectory> {

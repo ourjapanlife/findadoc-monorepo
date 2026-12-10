@@ -58,7 +58,7 @@ test.describe('Moderation dashboard', () => {
 
     test('shows the submission queues New, Under review, Approved, Declined, and User feedback',
          async ({ page }) => {
-             // Every queue is listed. Only New is ticked until a moderator adds another (#313).
+             // Every queue is listed. Only New is ticked until a moderator adds another.
              const chip = submissionStatusChip(page)
              await expect(chip).toHaveAttribute('data-active', 'false')
              await chip.click()

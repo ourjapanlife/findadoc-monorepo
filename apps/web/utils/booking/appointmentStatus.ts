@@ -77,7 +77,7 @@ export function actionTakesReason(next: BookingAppointmentStatus): boolean {
 }
 
 /**
- * The note staff see in place of answers the retention rule erased (#212), or null
+ * The note staff see in place of answers the retention rule erased, or null
  * while the answers are kept. A cancel or decline erases them at once; anything else
  * waited out the retention period.
  */

@@ -43,7 +43,7 @@ describe('isGeographyHubRoute', () => {
         expect(isGeographyHubRoute('/doctor/aiko-tanaka--p1')).to.equal(false)
         expect(isGeographyHubRoute('/my-page')).to.equal(false)
         expect(isGeographyHubRoute('/404')).to.equal(false)
-        // Three segments are only a language × specialty facet (#366).
+        // Three segments are only a language × specialty facet.
         expect(isGeographyHubRoute('/tokyo/english-speaking/dentistry')).to.equal(true)
         expect(isGeographyHubRoute('/tokyo/shibuya/dentistry')).to.equal(false)
     })

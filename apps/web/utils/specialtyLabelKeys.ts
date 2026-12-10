@@ -1,6 +1,6 @@
 import { Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
-/** i18n keys for each Specialty. A Record, so a new Specialty fails typecheck until it has a label key (#24). */
+/** i18n keys for each Specialty. A Record, so a new Specialty fails typecheck until it has a label key. */
 export const SPECIALTY_LABEL_KEYS: Readonly<Record<Specialty, string>> = {
     [Specialty.AllergyAndImmunology]: 'specialties.allergyAndImmunology',
     [Specialty.Anesthesiology]: 'specialties.anesthesiology',

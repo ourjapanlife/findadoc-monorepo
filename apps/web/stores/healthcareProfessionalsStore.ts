@@ -92,7 +92,7 @@ export function defaultSpokenLanguages(): Locale[] {
     return [Locale.JaJp]
 }
 
-/** The professional review queues the moderation review chip offers (#282, #1014). */
+/** The professional review queues the moderation review chip offers. */
 export const PROFESSIONAL_REVIEW_QUEUE = {
     License: 'LICENSE',
     Name: 'NAME'
@@ -123,10 +123,10 @@ export const useHealthcareProfessionalsStore = defineStore(
         // Archived professionals are hidden from the public. ACTIVE is the default list.
         const archiveFilter = ref<ArchiveFilter>(ArchiveFilter.Active)
         const listOrder: Ref<ListOrder | null> = ref(null)
-        // The review chip: at most one of these is on (#313). Not kept between visits: a filter
+        // The review chip: at most one of these is on. Not kept between visits: a filter
         // left on from an earlier visit looked like an empty list.
         const licenseReviewFilter: Ref<LicenseReviewStatus | null> = ref(null)
-        // Names the backfill generated or could not fill (#282).
+        // Names the backfill generated or could not fill.
         const nameReviewFilter: Ref<NameReviewStatus | null> = ref(null)
         const healthcareProfessionalList: Ref<HealthcareProfessional[]> = ref([])
         const filteredHealthcareProfessionalsData = computed(() => healthcareProfessionalList.value)
@@ -149,7 +149,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             degrees: [],
             additionalCredentials: [],
             facilityIds: [],
-            // Nobody has checked a professional's gender until a moderator sets it (#224).
+            // Nobody has checked a professional's gender until a moderator sets it.
             gender: Gender.Unknown,
             id: '', // Empty string, assuming the ID will be set later
             licenseReview: null,
@@ -551,7 +551,7 @@ export const useHealthcareProfessionalsStore = defineStore(
         }
 
         // Japanese in the Japanese dashboard, romaji in every other language. Every professional has
-        // both names (#282), so there is no fallback to the other one.
+        // both names, so there is no fallback to the other one.
         const displayChosenLocaleForHealthcareProfessional = (
             healthcareProfessional: HealthcareProfessional | CreateHealthcareProfessionalInput
         ): LocalizedNameInput => {

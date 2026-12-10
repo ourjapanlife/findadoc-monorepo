@@ -83,7 +83,7 @@ const factSentences = computed(() => {
         const names = facts.otherLanguages.map(code => languageName(code, locale.value))
         sentences.push(t('hubPage.introLanguages', { languages: listText(names) }))
     }
-    // Counts only answers on record; an unknown says nothing (#18, #294).
+    // Counts only answers on record; an unknown says nothing.
     if (facts.insuranceAcceptedCount > 0) {
         sentences.push(t('hubPage.introInsurance', { n: facts.insuranceAcceptedCount }, facts.insuranceAcceptedCount))
     }

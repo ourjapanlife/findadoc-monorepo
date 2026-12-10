@@ -11,7 +11,7 @@ export const formatFirstLocalizedFullName = (names: LocalizedName[] | undefined)
 
 /**
  * The name a page shows for a professional: the Japanese name on a Japanese page and the romaji
- * name on every other page. The database holds both for every professional (#282), so there is no
+ * name on every other page. The database holds both for every professional, so there is no
  * fallback to the other name. Japanese is family name first.
  */
 export const formatHealthcareProfessionalName = (

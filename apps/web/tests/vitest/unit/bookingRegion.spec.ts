@@ -2,7 +2,7 @@ import { expect } from 'chai'
 import { bookingAvailability, bookingConfirmationsComplete, bookingRefusal } from '@/utils/booking/formQuery'
 import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 
-// Booking is offered only to people in Japan (#173).
+// Booking is offered only to people in Japan.
 describe('booking region and confirmations', () => {
     it('reads the API\'s region refusal as its own reason', () => {
         expect(bookingRefusal({
@@ -17,7 +17,7 @@ describe('booking region and confirmations', () => {
         })).to.equal('failed')
     })
 
-    // The clinic stopped offering SMS after the page loaded (#206).
+    // The clinic stopped offering SMS after the page loaded.
     it('reads the API\'s SMS refusal as its own reason', () => {
         expect(bookingRefusal({
             errors: [{ message: 'SMS not offered', code: ErrorCode.SMS_NOT_OFFERED, field: 'smsOptIn' }]
@@ -29,7 +29,7 @@ describe('booking region and confirmations', () => {
         expect(bookingAvailability({ data: { bookingAvailable: false }, hasErrors: false })).to.equal(false)
     })
 
-    // A failed or timed-out check is not permission to show the form (#188).
+    // A failed or timed-out check is not permission to show the form.
     it('reads a failed availability check as no answer', () => {
         expect(bookingAvailability({ data: {}, hasErrors: true })).to.equal(null)
         expect(bookingAvailability({ data: { bookingAvailable: true }, hasErrors: true })).to.equal(null)

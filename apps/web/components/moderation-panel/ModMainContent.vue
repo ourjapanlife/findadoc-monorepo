@@ -92,7 +92,7 @@ const selectedViewQuery = computed(() => {
 const isSettingsView = computed(() => isModerationSettingsView(selectedViewQuery.value))
 const isClinicAccountsView = computed(() => selectedViewQuery.value === 'clinics')
 
-// A visitor correction opens the before → after review, a listing opens the edit form (#22).
+// A visitor correction opens the before → after review, a listing opens the edit form.
 // The kind is known only once the submission is loaded, so neither screen mounts before that.
 const selectedSubmissionChecked = ref(false)
 const selectedSubmissionIsCorrection = computed(() => selectedSubmissionChecked.value

@@ -180,7 +180,7 @@
             />
         </section>
 
-        <!-- Hidden until SMS can be sent (#206): the API reports neither on nor changeable before then. -->
+        <!-- Hidden until SMS can be sent: the API reports neither on nor changeable before then. -->
         <section
             v-if="settings && (settings.offersSms || settings.canChangeSms)"
             class="card flex flex-col gap-3 p-5 shadow-card landscape:p-6"

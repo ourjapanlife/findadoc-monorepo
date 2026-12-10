@@ -6,7 +6,7 @@ import { fetchSearchDirectory } from '~/utils/searchDirectoryQuery'
 import { seedSearchDirectoryFromSnapshot } from '~/utils/searchDirectorySnapshot'
 
 /**
- * The public directory read that /search filters in the browser (#242). Every caller shares
+ * The public directory read that /search filters in the browser. Every caller shares
  * one vue-query entry, so /search and the "Add a doctor" facility picker load it once, and
  * filtering it runs no request. The build's snapshot fills it first when it arrives before the
  * API does, and the API answer replaces it.

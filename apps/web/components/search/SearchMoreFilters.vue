@@ -1,6 +1,6 @@
 <template>
     <!--
-        The more filters, under the main ones in the filter sheet (#336). Two groups: facts about
+        The more filters, under the main ones in the filter sheet. Two groups: facts about
         the doctor narrow the doctors, facts about the clinic narrow the clinics. Each starts at Any.
     -->
     <div

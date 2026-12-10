@@ -3,7 +3,7 @@ import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 import { formErrorKey, translatedFormError, type Translate } from '@findadoc/web-base/utils/formErrorMessage'
 
 /**
- * Where a submission sits in moderation (#22). The database keeps `pending`, `under_review`,
+ * Where a submission sits in moderation. The database keeps `pending`, `under_review`,
  * `approved`, and `rejected`. Moderators read the last one as Declined.
  */
 export const MODERATION_STATUS = {
@@ -84,7 +84,7 @@ export function onlyAlreadyApproved(result: { errors?: { code?: string | null }[
 }
 
 /**
- * A draft save that lost the race with another moderator's approval (#138). The submission is
+ * A draft save that lost the race with another moderator's approval. The submission is
  * read-only now, so the moderator is told so and taken back to the list instead of seeing an error.
  * Returns true when it handled the result.
  */
