@@ -725,8 +725,8 @@ const careSearchChoices = computed((): CareSearchChoices => ({
 }))
 
 /**
- * Care sets the filter and goes back to the lists, which now show it, with focus on the one it set.
- * A clinic opens its page.
+ * Care sets the filter and goes back to the lists, which now show it. Focus goes to the "Choose from a list"
+ * choice, not to a list: focusing a <select> on a phone opens its picker. A clinic opens its page.
  */
 async function pickCare(suggestion: CareSuggestion) {
     track('Care search picked', { kind: suggestion.kind })
@@ -742,8 +742,7 @@ async function pickCare(suggestion: CareSuggestion) {
     onFilterChange()
     careMode.value = CARE_MODE.BROWSE
     await nextTick()
-    const target = suggestion.kind === CARE_SUGGESTION_KIND.AREA ? 'search-specialty-group' : 'search-specialty'
-    document.getElementById(target)?.focus()
+    document.querySelector<HTMLInputElement>('[data-testid="search-care-mode-browse"] input')?.focus()
 }
 
 function toggleFilters() {
