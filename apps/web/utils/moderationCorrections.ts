@@ -5,7 +5,7 @@ import { facilitySelection, submissionSelection } from '@findadoc/web-base/utils
 import { fetchSubmissionsWithCount } from '~/utils/graphqlHelpers'
 
 /**
- * Reads for the correction review in moderation (#22). A correction row stores only the
+ * Reads for the correction review in moderation. A correction row stores only the
  * facility id, so the list and the review load the clinic it points at.
  */
 

@@ -102,7 +102,7 @@
                     </li>
                 </ul>
 
-                <!-- Indexable filtered pages, not noindex filtered searches (#344). -->
+                <!-- Indexable filtered pages, not noindex filtered searches. -->
                 <div
                     v-if="popularLinks.length"
                     class="mt-6 flex flex-col gap-2"
@@ -293,7 +293,7 @@ const categories = computed(() =>
         .map(code => specialtiesStore.specialtyCategories.find(option => option.code === code))
         .filter((option): option is NonNullable<typeof option> => !!option))
 
-/** Prefer an indexable Tokyo specialty facet over noindex filtered search (#1828). */
+/** Prefer an indexable Tokyo specialty facet over noindex filtered search. */
 function categoryLink(code: SpecialtyCategory) {
     const specialty = specialtiesStore.categoryToSpecialtyMap[code]?.[0]
     return specialty

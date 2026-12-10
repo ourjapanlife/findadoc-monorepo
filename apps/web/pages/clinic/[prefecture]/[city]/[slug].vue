@@ -134,7 +134,7 @@ if (!canonicalPathMatches(route.path, canonicalPath)) {
     })
 }
 
-// The insurance answer and confirmation are re-read in the browser so a post-build change shows (#18, #22).
+// The insurance answer and confirmation are re-read in the browser so a post-build change shows.
 const liveFacility = useLiveFacility(() => [facilityId])
 const facility = computed(() => withLiveFacility(data.value!, liveFacility.value))
 const bookPath = computed(() => bookingClinicPath(facility.value.id, String(locale.value)))

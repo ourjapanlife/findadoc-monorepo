@@ -11,7 +11,7 @@ import {
 } from '@findadoc/utils'
 
 /**
- * The two-step specialty picker (#277): a group first, then the specialties in it, the way search asks
+ * The two-step specialty picker: a group first, then the specialties in it, the way search asks
  * for a prefecture before a city. Search and moderation share these rules so they offer the same lists.
  */
 
@@ -76,7 +76,7 @@ export function bilingualSpecialtyLabel(code: Specialty, label: string): string 
 }
 
 /**
- * The care areas `/search` offers (#430): an area with a specialty some professional practises, or a
+ * The care areas `/search` offers: an area with a specialty some professional practises, or a
  * service some facility lists, plus the one already selected so a shared link still shows it. A
  * service-only area such as sexual & reproductive health appears once one clinic lists a service.
  */

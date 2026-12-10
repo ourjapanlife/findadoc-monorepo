@@ -2,7 +2,7 @@
 # This file is copied into the Amplify publish directory. Specific 200 rewrites
 # run first; keep the 404 catch-all last.
 # CI `nuxi start` uses `serve`, which ignores this file — keep public/serve.json
-# in sync for the same fallbacks (see #1785). The per-locale directory splats
+# in sync for the same fallbacks. The per-locale directory splats
 # below are the exception: `serve` applies a matching rewrite instead of the
 # clean URL, so `/zh-CN/about` would become the SPA shell. Amplify serves an
 # existing file first, so marketing HTML still wins here.

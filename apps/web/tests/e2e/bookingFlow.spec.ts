@@ -18,7 +18,7 @@ import {
 
 /**
  * A signed-out patient books the seeded showcase clinic against the local API, cancels from
- * the manage link, and a second patient cannot take a time that is already held (#167).
+ * the manage link, and a second patient cannot take a time that is already held.
  * The clinic side is clinicDashboard.spec.ts. These write real bookings, so they run
  * one after another in Chromium only.
  */

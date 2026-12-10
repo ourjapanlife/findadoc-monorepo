@@ -132,14 +132,14 @@ import { fetchClinicAdmin, inviteClinicMember, removeClinicMember } from '~/util
 /**
  * Who may use the clinic's dashboard. An owner invites staff; an admin may
  * also invite owners. Booking settings are a separate tab (ClinicSettingsPanel), which
- * an admin does not see: an admin who is not a member reads no bookings (#192), so
+ * an admin does not see: an admin who is not a member reads no bookings, so
  * their interpretation switch is here.
  */
 const props = defineProps<{
     facilityId: string
     /** The viewer is an admin: they invite and remove clinic owners as well as staff. */
     isAdmin: boolean
-    /** The admin set-up view also turns interpretation on or off here (#192). */
+    /** The admin set-up view also turns interpretation on or off here. */
     showInterpretation: boolean
 }>()
 

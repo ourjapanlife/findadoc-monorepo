@@ -102,7 +102,7 @@ export function fetchDirectoryCoverage(
 
 async function loadCoverage(key: string): Promise<DirectoryCoverage | undefined> {
     try {
-        // A cacheable GET with no token, like the directory reads (#242).
+        // A cacheable GET with no token, like the directory reads.
         const data = await publicGetRequest<CoverageResponse['data']>({
             document: COVERAGE_QUERY,
             variables: { prefecture: key || null },

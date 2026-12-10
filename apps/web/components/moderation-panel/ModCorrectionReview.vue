@@ -243,7 +243,7 @@ import { GENERIC_FORM_ERROR_KEY, translatedFormError } from '@findadoc/web-base/
 import type { CityOption } from '~/utils/cityOptions'
 
 /**
- * A visitor's correction in moderation (#22): the reasons, then before → after for each field the
+ * A visitor's correction in moderation: the reasons, then before → after for each field the
  * visitor sent. Approval writes only those fields (apps/server/docs/facility-corrections.md).
  * Closed and Duplicate change nothing; the moderator unpublishes or merges from the facility.
  */

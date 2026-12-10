@@ -12,8 +12,8 @@ import { ErrorCode, type ServerResponse } from '@findadoc/web-base/typedefs/serv
 
 /**
  * Why a public booking call failed. `rateLimited` and `openRequestLimit` have their own
- * sentence on the form (#160), and `regionUnavailable` means the visitor is not in Japan (#173).
- * `smsNotOffered` means the clinic stopped offering SMS after the page loaded (#206).
+ * sentence on the form, and `regionUnavailable` means the visitor is not in Japan.
+ * `smsNotOffered` means the clinic stopped offering SMS after the page loaded.
  * Anything else is `failed`.
  */
 export type BookingRefusal = 'failed' | 'rateLimited' | 'openRequestLimit' | 'regionUnavailable' | 'smsNotOffered'
@@ -43,7 +43,7 @@ export function isBookingRefusal(value: unknown): value is BookingRefusal {
       || value === 'smsNotOffered'
 }
 
-/** Both Book page boxes: "I am currently in Japan" and the health-data consent (#173). */
+/** Both Book page boxes: "I am currently in Japan" and the health-data consent. */
 export type BookingConfirmations = {
     confirmedInJapan: boolean
     healthDataConsent: boolean
@@ -180,7 +180,7 @@ export async function fetchBookingForm(clinicId: string, formId?: string): Promi
 }
 
 /**
- * The API's answer to `bookingAvailable`, or null when there is no answer (#188). A failed
+ * The API's answer to `bookingAvailable`, or null when there is no answer. A failed
  * or timed-out call is not a yes and not a region refusal: the Book page shows neither the
  * form nor the region notice until a retry gets an answer.
  */
@@ -196,8 +196,8 @@ export function bookingAvailability(
 
 /**
  * Whether the API takes booking requests from this visitor. Booking is offered only to
- * people in Japan, and the server decides (#173). Null means the call failed and nothing
- * was decided (#188). Submit and uploads still check the region on the server.
+ * people in Japan, and the server decides. Null means the call failed and nothing
+ * was decided. Submit and uploads still check the region on the server.
  */
 export async function fetchBookingAvailable(): Promise<boolean | null> {
     initializeGqlClient()

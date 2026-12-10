@@ -139,7 +139,7 @@ export function findadocWebEslint(withNuxt, { unknownClassIgnores = [], stylisti
                 'vue/multi-word-component-names': 'off',
                 'vue/html-indent': ['error', 4],
 
-                // Issue #1745 Accessibility Rules (Set to throw warnings instead of errors)
+                // Accessibility rules warn instead of failing the build
                 'vuejs-accessibility/aria-props': 'warn',
                 'vuejs-accessibility/aria-role': 'warn',
                 'vuejs-accessibility/alt-text': 'warn',

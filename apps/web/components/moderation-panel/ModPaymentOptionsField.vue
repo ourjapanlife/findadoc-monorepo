@@ -65,7 +65,7 @@ import {
 } from '~/utils/paymentOptions'
 
 /**
- * Payment types and card or app brands from the controlled list (#20). Nothing checked is
+ * Payment types and card or app brands from the controlled list. Nothing checked is
  * unknown, and the clinic page then shows nothing. Unchecking a type drops its brands.
  */
 const { t } = useI18n()

@@ -212,7 +212,7 @@ import { blocksOverlap, editableBlocks, hoursInput, type EditableBlock } from '~
 import { languageName } from '~/utils/languageName'
 
 /**
- * A clinic's interpreters (#205, apps/server/docs/booking-interpretation.md).
+ * A clinic's interpreters (apps/server/docs/booking-interpretation.md).
  * Each choice has an "all" default: every language the clinic offers, whenever the
  * clinic is open, and no limit on visits at once.
  */

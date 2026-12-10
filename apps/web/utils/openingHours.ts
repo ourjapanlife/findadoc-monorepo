@@ -8,7 +8,7 @@ import {
 } from '@findadoc/utils'
 
 /**
- * Published opening hours on a facility (#294). Structured, so every locale reads them with no
+ * Published opening hours on a facility. Structured, so every locale reads them with no
  * translation work: day names come from the locale files and times are a 24-hour clock in Japan time.
  * An empty list is unknown and readers see nothing. Once hours are known, a day with no block is closed.
  */
@@ -71,7 +71,7 @@ const WEEKDAY_OPENING_DAYS: readonly OpeningDay[] = [
 
 /**
  * Which row of the hours applies on a Japan date ('YYYY-MM-DD'): the public-holiday row on a
- * Japanese public holiday, otherwise that weekday (#294).
+ * Japanese public holiday, otherwise that weekday.
  */
 export function openingDayOn(dateKey: string): OpeningDay {
     if (isJapanesePublicHoliday(dateKey)) {
@@ -159,7 +159,7 @@ export function visitorInfoProblems(draft: {
 export type VisitorNote = { text: string, lang: 'en' | 'ja' }
 
 /**
- * The visitor note in the reader's language (#294). Moderators write English and Japanese.
+ * The visitor note in the reader's language. Moderators write English and Japanese.
  * Japanese readers get the Japanese note; every other locale gets the English one.
  */
 export function visitorNote(

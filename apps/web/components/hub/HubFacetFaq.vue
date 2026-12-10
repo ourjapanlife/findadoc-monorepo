@@ -29,7 +29,7 @@ import { useI18n } from 'vue-i18n'
 import type { FaqEntry } from '~/utils/structuredData'
 
 defineProps<{
-    /** Built by `facetFaqEntries`, so the page and its FAQPage JSON-LD say the same thing (#371). */
+    /** Built by `facetFaqEntries`, so the page and its FAQPage JSON-LD say the same thing. */
     entries: FaqEntry[]
 }>()
 

@@ -704,7 +704,7 @@ function initializeSubmissionFormValues(submissionData: Submission | undefined) 
         healthcareProfessionalSections.specialties
             = submissionData.healthcareProfessionals[0].specialties
     }
-    // A draft without a gender is UNKNOWN, like a new professional (#224).
+    // A draft without a gender is UNKNOWN, like a new professional.
     healthcareProfessionalSections.gender = hp?.gender ?? Gender.Unknown
 
     // Always include submissionData.spokenLanguages, append hp.spokenLanguages, remove duplicates
@@ -794,7 +794,7 @@ async function saveSubmissionDraft(
     }
 
     const result = await moderationSubmissionStore.updateSubmission(submissionInputVariables)
-    // Another moderator approved it while this form was open. It is read-only now (#138).
+    // Another moderator approved it while this form was open. It is read-only now.
     const leftApproved = await leaveIfAlreadyApproved(result, {
         t,
         showInfo: message => toast.info(message),

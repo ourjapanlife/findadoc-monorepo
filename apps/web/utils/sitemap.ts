@@ -72,7 +72,7 @@ export function indexableMarketingPaths(): string[] {
     return [...Object.values(PAGE_META_TITLE_ROUTES)]
 }
 
-/** Published guides in each hub locale, dated by their last review (#373). */
+/** Published guides in each hub locale, dated by their last review. */
 export function guideSitemapUrls(guides: readonly Guide[] = publishedGuides()): SitemapLocaleEntry[] {
     return withLocaleAlternates(guides.map(guide => ({
         loc: guidePath(guide.slug),

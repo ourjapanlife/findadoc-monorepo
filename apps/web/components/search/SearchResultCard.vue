@@ -15,7 +15,7 @@
                     <!--
                         Stretched link: the heading is the one focusable control, and its
                         ::after covers the card so the whole surface is clickable. The href is
-                        the indexable clinic URL (#1789); Back returns to this search.
+                        the indexable clinic URL; Back returns to this search.
                     -->
                     <NuxtLink
                         :to="linkTo(detailsRoute)"
@@ -78,7 +78,7 @@
             </li>
         </ul>
 
-        <!-- With a doctor filter set, say how many of the clinic's doctors it left (#336). -->
+        <!-- With a doctor filter set, say how many of the clinic's doctors it left. -->
         <DoctorMatchMeter
             v-if="matchCountText"
             :text="matchCountText"
@@ -183,7 +183,7 @@ const addressSummary = computed(() => {
 
 /**
  * Every language spoken by any matching professional here, most common first, then the
- * languages the clinic itself lists (#19). A clinic with no named doctor still shows them (#21).
+ * languages the clinic itself lists. A clinic with no named doctor still shows them.
  */
 const languages = computed(() => {
     const counts = new Map<string, number>()

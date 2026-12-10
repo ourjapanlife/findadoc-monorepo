@@ -13,7 +13,7 @@ const PUBLIC_REQUEST_OPTIONS = {
     abortAfterMs: 10000
 }
 
-/** The clinic page correction form (#22): what the clinic shows now, and the report the visitor sends. */
+/** The clinic page correction form: what the clinic shows now, and the report the visitor sends. */
 export const useFacilityCorrectionStore = defineStore('facilityCorrectionStore', () => {
     /**
      * The clinic page is prerendered, so its values can be days old. The form starts from

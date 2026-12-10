@@ -33,13 +33,13 @@ export enum SelectedModerationListView {
     Facilities = 'FACILITIES',
     HealthcareProfessionals = 'HEALTHCARE_PROFESSIONALS',
     Submissions = 'SUBMISSIONS',
-    /** Admins: pick a clinic to set up its account (#192). */
+    /** Admins: pick a clinic to set up its account. */
     ClinicAccounts = 'CLINIC_ACCOUNTS'
 }
 
 /**
- * The moderation queues, in the order the status chip lists them (#313). The API decides what
- * each holds: New and For review are listings, User feedback is open corrections (#22), and
+ * The moderation queues, in the order the status chip lists them. The API decides what
+ * each holds: New and For review are listings, User feedback is open corrections, and
  * Approved and Declined hold both kinds.
  */
 export const SUBMISSION_QUEUES: readonly SubmissionQueue[] = [
@@ -71,7 +71,7 @@ export const useModerationSubmissionsStore = defineStore(
         const submissionSearchQuery: Ref<string> = ref('')
         const didMutationFail: Ref<boolean> = ref(false)
         // The status chip. Not kept between visits: a filter left on from an earlier visit looked
-        // like an empty queue (#313).
+        // like an empty queue.
         const selectedSubmissionQueues: Ref<SubmissionQueue[]> = ref([...DEFAULT_SUBMISSION_QUEUES])
         const statusTotalCounts: Ref<SubmissionQueueCounts> = ref(emptyQueueCounts())
         // A correction row stores only the facility id. The list shows the clinic's name.

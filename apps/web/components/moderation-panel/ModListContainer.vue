@@ -522,7 +522,7 @@ function submissionCellBadges(submission: Submission): Record<string, Moderation
     return showsStatusColumn.value ? {} : { name: submissionBadges(submission).filter(badge => !badge.pill) }
 }
 
-/** A listing names the professional. A correction names what the visitor says is wrong (#22). */
+/** A listing names the professional. A correction names what the visitor says is wrong. */
 function submissionTitle(submission: Submission): string {
     if (!isCorrection(submission)) {
         return submission.healthcareProfessionalName

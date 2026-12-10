@@ -19,7 +19,7 @@ import {
 } from './booking'
 
 /**
- * The clinic side of booking (#167): a request shows as Requested, the clinic confirms
+ * The clinic side of booking: a request shows as Requested, the clinic confirms
  * or declines it, the calendar shows it, and a patient's cancel reaches the dashboard.
  * Runs in the signed-in project. The Auth0 test user is made an owner of the showcase
  * clinic on the local database first, as a claimed invite would. Moderators get no

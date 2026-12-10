@@ -66,24 +66,24 @@ export interface SearchFilters {
      */
     region?: JapanRegion
     /**
-     * A specialty group, picked before a specialty, like a prefecture before a city (#277). Alone,
+     * A specialty group, picked before a specialty, like a prefecture before a city. Alone,
      * it matches every specialty in the group; a picked specialty narrows it.
      */
     specialtyGroup?: SpecialtyCategory
     specialties?: Specialty[]
     /**
-     * A service picked under a care area, like a specialty (#430). It is a fact about the clinic, so it
+     * A service picked under a care area, like a specialty. It is a fact about the clinic, so it
      * narrows clinics and not doctors.
      */
     careServices?: CareService[]
     languages?: Locale[]
-    /** Doctor (医師) or dentist (歯科医師) (#336). */
+    /** Doctor (医師) or dentist (歯科医師). */
     professionalType?: ProfessionalType
-    /** Only a gender on record matches (#336). */
+    /** Only a gender on record matches. */
     gender?: DoctorGender
-    /** A clinic filter: only a checked answer matches (#336). */
+    /** A clinic filter: only a checked answer matches. */
     insurance?: InsuranceFilter
-    /** A clinic filter: a clinic that takes any of these matches (#336). */
+    /** A clinic filter: a clinic that takes any of these matches. */
     payments?: PaymentType[]
 }
 
@@ -175,7 +175,7 @@ function intersects<T>(selected: readonly T[] | undefined, actual: readonly T[] 
 
 /**
  * Whether one professional matches every doctor-level filter: specialty, language, type, and
- * gender. The clinic page and the details panel use it to put matches first (#336).
+ * gender. The clinic page and the details panel use it to put matches first.
  */
 export function matchesProfessional(professional: HealthcareProfessional, filters: SearchFilters): boolean {
     return intersects(effectiveSpecialties(filters), professional.specialties)
@@ -200,7 +200,7 @@ function matchesClinic(facility: Facility, filters: SearchFilters): boolean {
     return matchesInsurance(facility, filters.insurance) && matchesPayment(facility, filters.payments)
 }
 
-/** True when the facility itself lists every requested language (#19). Facility languages name no doctor. */
+/** True when the facility itself lists every requested language. Facility languages name no doctor. */
 function facilitySpeaksAll(facility: Facility, languages: readonly Locale[]): boolean {
     const supported = facility.supportedLanguages ?? []
     return languages.every(language => supported.includes(language))
@@ -210,15 +210,15 @@ function facilitySpeaksAll(facility: Facility, languages: readonly Locale[]): bo
  * Facilities matching the location filters, each carrying the professionals who match the
  * specialty and language filters.
  *
- * A facility with no listed doctor is still a result (#21): many come from the ministry's list
+ * A facility with no listed doctor is still a result: many come from the ministry's list
  * of institutions that accept foreign patients, and feedback fills in the doctors later.
  * - No specialty or language: every facility in the location, with whatever doctors it has.
  * - Language only: a facility that lists every requested language itself, or one with a
  *   matching doctor.
  * - A specialty, a type, or a gender: only facilities with a matching doctor, since a facility
  *   has none of those. Facility languages do not count there.
- * - Insurance and payment narrow the facilities and leave their doctors alone (#336).
- * - A care area also matches a facility that offers one of its services (#430), and a picked service
+ * - Insurance and payment narrow the facilities and leave their doctors alone.
+ * - A care area also matches a facility that offers one of its services, and a picked service
  *   matches only those. Such a facility carries the doctors who match the other doctor filters.
  * Facilities with a matching doctor come first, in directory order.
  */
@@ -547,7 +547,7 @@ function facilityPlaceId(googlePlaceId: string | null | undefined, stored: strin
 
 /**
  * The "Open in Maps" link. A stored place id opens that one place; a name search would also
- * list nearby clinics with similar names (#228).
+ * list nearby clinics with similar names.
  */
 export function facilityMapsUrl(facility: {
     nameEn?: string | null

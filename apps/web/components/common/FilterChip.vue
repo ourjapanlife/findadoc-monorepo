@@ -77,7 +77,7 @@ import SvgAccordionArrow from '~/assets/icons/accordion-arrow.svg'
 import { chipSelectionAfterToggle, isChipDefaultSelection } from '~/utils/filterChip'
 
 /**
- * A filter chip with a dropdown (#313). The model is what is ticked. `defaultValue` is where the
+ * A filter chip with a dropdown. The model is what is ticked. `defaultValue` is where the
  * chip starts and what Reset returns to; with none, the default is no filter. With
  * `multiselect`, a moderator ticks more options to add them. Without it, picking one option
  * filters to it. The chip is filled while the selection is not the default, so a filter left on

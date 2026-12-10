@@ -63,7 +63,7 @@ const requestedFilters: SubmissionSearchFilters[] = []
 const isOpen = (row: Submission) => !row.isApproved && !row.isRejected
 const isListing = (row: Submission) => row.kind === SubmissionKind.Listing
 
-/** What each queue holds, as submissionService decides it (#313). */
+/** What each queue holds, as submissionService decides it. */
 const QUEUE_HOLDS: Record<SubmissionQueue, (row: Submission) => boolean> = {
     [SubmissionQueue.New]: row => isListing(row) && isOpen(row) && !row.isUnderReview,
     [SubmissionQueue.ForReview]: row => isListing(row) && row.isUnderReview,

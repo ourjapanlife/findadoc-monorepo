@@ -142,7 +142,7 @@ test.describe('Home page', () => {
             const area = page.getByTestId('home-area')
             await expect(area.locator('option[value="hiroshima"]')).toHaveText('Hiroshima (24)')
             await expect(area.locator('option[value="tokyo"]')).toHaveCount(0)
-            // Specialties are grouped (#277), and only groups with a practiced specialty are offered.
+            // Specialties are grouped, and only groups with a practiced specialty are offered.
             const specialty = page.getByTestId('home-specialty')
             await expect(specialty.locator('optgroup')).toHaveCount(2)
             await expect(specialty.locator('optgroup').first().locator('option')).toHaveAttribute('value', 'dentistry')

@@ -49,7 +49,7 @@ const NOT_FOUND_TO = ['home', 'search'] as const
 const SUBMIT_REASON = ['validation', 'server'] as const
 const CORRECTION_VARIANT = ['error', 'confirm'] as const
 
-/** The More filters on /search (#336). */
+/** The More filters on /search. */
 export const MORE_FILTER = ['type', 'gender', 'insurance', 'payment'] as const
 /** The payment types as their URL words (`paymentSearchParam`). A test keeps the two lists equal. */
 export const PAYMENT_FILTER_WORDS = ['cash', 'credit-card', 'debit-card', 'electronic-money', 'qr-code'] as const
@@ -93,7 +93,7 @@ export const eventCatalog = {
         has_payment: YES_NO
     },
     /*
-     * One More filter picked or dropped (#336). The doctor's gender here is the filter word the
+     * One More filter picked or dropped. The doctor's gender here is the filter word the
      * visitor clicked, not anything about the visitor.
      */
     'Filter clicked': {
@@ -183,7 +183,7 @@ export const eventCatalog = {
     'Submit rejected': {
         reason: SUBMIT_REASON
     },
-    // The clinic page correction form (#22). Reason flags only: the values a visitor types never leave the form.
+    // The clinic page correction form. Reason flags only: the values a visitor types never leave the form.
     'Correction opened': {
         variant: CORRECTION_VARIANT
     },
@@ -261,7 +261,7 @@ export function searchFilterFlags(filters: {
     payments?: readonly unknown[]
 }): EventProps['Filters changed'] {
     return {
-        // A care area alone is still a specialty filter (#277). Which area or service is never sent (#430).
+        // A care area alone is still a specialty filter. Which area or service is never sent.
         has_specialty: yesNo(Boolean(filters.specialties?.length || filters.careServices?.length
           || filters.specialtyGroup)),
         has_language: yesNo(Boolean(filters.languages?.length)),

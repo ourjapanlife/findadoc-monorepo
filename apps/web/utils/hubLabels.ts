@@ -54,7 +54,7 @@ export function specialtyMessageKey(specialty: Specialty): string {
 }
 
 export type HubFacetLabelSource = {
-    /** A language × specialty facet (#366) is named by its specialty; the page adds the language. */
+    /** A language × specialty facet is named by its specialty; the page adds the language. */
     kind: 'specialty' | 'language' | 'gender' | 'languageSpecialty'
     /** English facet label, as indexed today ("Dentistry", "English", "Female Doctors"). */
     label: string
@@ -63,7 +63,7 @@ export type HubFacetLabelSource = {
     gender?: DoctorGender
 }
 
-/** Message keys for "Female Doctors" and "Male Doctors" (#344). */
+/** Message keys for "Female Doctors" and "Male Doctors". */
 const GENDER_FACET_MESSAGE_KEYS: Readonly<Record<DoctorGender, string>> = {
     female: 'hubPage.femaleDoctors',
     male: 'hubPage.maleDoctors'

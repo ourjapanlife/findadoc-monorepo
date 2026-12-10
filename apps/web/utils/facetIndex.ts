@@ -14,7 +14,7 @@ import type { FacilitySearchResult } from './searchDirectory'
 import { DOCTOR_GENDERS, doctorGenderOf, type DoctorGender } from './searchMoreFilters'
 import type { HealthcareProfessional, Locale, Specialty } from '@findadoc/graphql'
 
-/** `languageSpecialty` is one professional matching both (#366): `/tokyo/english-speaking/dentistry`. */
+/** `languageSpecialty` is one professional matching both: `/tokyo/english-speaking/dentistry`. */
 export type FacetKind = 'specialty' | 'language' | 'gender' | 'languageSpecialty'
 
 export type FacetProfessional = Pick<HealthcareProfessional, 'id'> & {
@@ -210,7 +210,7 @@ export type FacetBucket = {
     specialties: FacetPage[]
     languages: FacetPage[]
     genders: FacetPage[]
-    /** Language × specialty pages (#366). */
+    /** Language × specialty pages. */
     combinations: FacetPage[]
 }
 
@@ -312,7 +312,7 @@ function facetCandidates(
         candidates.push(candidate)
     }
 
-    // A gender on record only (#344): UNKNOWN and UNSPECIFIED count toward neither page.
+    // A gender on record only: UNKNOWN and UNSPECIFIED count toward neither page.
     for (const gender of DOCTOR_GENDERS) {
         const path = genderFacetPathFromSlugs(prefectureSlug, gender)
         if (path) {

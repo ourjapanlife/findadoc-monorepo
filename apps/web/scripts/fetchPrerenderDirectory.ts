@@ -1,5 +1,5 @@
 /**
- * Fetch the directory once for a split prerender (#21). Every shard of `nuxi generate` reads this
+ * Fetch the directory once for a split prerender. Every shard of `nuxi generate` reads this
  * file through NUXT_PRERENDER_DIRECTORY_FILE, so the shards render from the same clinics and
  * doctors, and the pages they link to all exist.
  *

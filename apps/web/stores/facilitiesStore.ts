@@ -86,16 +86,16 @@ export type FacilitySectionFields = {
     japaneseInsurance: JapaneseInsuranceChoice
     japaneseInsuranceSource: string
 
-    // Payment types and brands (#20). Empty is unknown.
+    // Payment types and brands. Empty is unknown.
     paymentOptions: PaymentOption[]
 
-    // Opening hours and the bilingual visitor note (#294). Empty is unknown.
+    // Opening hours and the bilingual visitor note. Empty is unknown.
     openingHours: OpeningHours[]
     additionalInfoEn: string
     additionalInfoJa: string
-    // Languages the facility supports with no named professional (#21). Empty is none listed.
+    // Languages the facility supports with no named professional. Empty is none listed.
     supportedLanguages: Locale[]
-    // Services such as STI testing or PrEP (#430). Empty is unknown.
+    // Services such as STI testing or PrEP. Empty is unknown.
     careServices: CareService[]
     // Unverified or confirmed. Confirmed needs a city; without one the API keeps UNVERIFIED_LOCATION.
     verificationStatus: FacilityVerificationChoice
@@ -238,7 +238,7 @@ export function createFacilityInputFromFields(fields: FacilitySectionFields): Cr
     }
 }
 
-/** Changed opening hours and visitor note (#294). The API takes the two notes together, so a change to either sends both. */
+/** Changed opening hours and visitor note. The API takes the two notes together, so a change to either sends both. */
 function changedVisitorInfo(current: FacilitySectionFields, original: Facility): Partial<UpdateFacilityInput> {
     const changes: Partial<UpdateFacilityInput> = {}
     const nextHours = changedOpeningHours(current.openingHours, original.openingHours)

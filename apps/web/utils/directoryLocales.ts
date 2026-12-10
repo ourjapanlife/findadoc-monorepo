@@ -26,7 +26,7 @@ function isHubOrFacetPath(path: string): boolean {
  * Lives apart from `localePath.ts` because `hubPath.ts` imports that file.
  */
 export function directoryLocaleCodesForPath(path: string): readonly string[] {
-    // Guides are written in the hub locales too (#373).
+    // Guides are written in the hub locales too.
     return isHubOrFacetPath(path) || isGuidePath(path) ? HUB_PRERENDER_LOCALE_CODES : DIRECTORY_PRERENDER_LOCALE_CODES
 }
 

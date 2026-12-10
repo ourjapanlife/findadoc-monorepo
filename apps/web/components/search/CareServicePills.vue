@@ -22,7 +22,7 @@ import type { CareService } from '@findadoc/graphql'
 import { normalizeCareServices } from '@findadoc/utils'
 import { CARE_SERVICE_LABEL_KEYS } from '~/utils/careServices'
 
-/** The services a clinic lists, as neutral pills in display order (#430). Unknown shows nothing. */
+/** The services a clinic lists, as neutral pills in display order. Unknown shows nothing. */
 const props = defineProps<{ services: readonly CareService[] | null | undefined }>()
 
 const { t } = useI18n()

@@ -4,10 +4,10 @@ import type { FaqEntry } from './structuredData'
 type Translate = (key: string, values: Record<string, unknown>) => string
 
 /**
- * The questions a facet page answers from its own clinics (#371). A question is asked only when
+ * The questions a facet page answers from its own clinics. A question is asked only when
  * at least one clinic has an answer on record, and every answer counts the unknowns as unknown:
- * an empty payment list or hours list is not "no" (#20, #294), and unknown insurance is not
- * self-pay (#18).
+ * an empty payment list or hours list is not "no", and unknown insurance is not
+ * self-pay.
  */
 export function facetFaqEntries(
     stats: FacetIntroStats,
