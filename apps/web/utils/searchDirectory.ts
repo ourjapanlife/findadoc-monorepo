@@ -558,7 +558,9 @@ export function facilityMapsUrl(facility: {
     contact?: { googleMapsUrl?: string | null } | null
 }, preferJapanese = false): string {
     const stored = (facility.contact?.googleMapsUrl ?? '').trim()
-    const name = (preferJapanese ? facility.nameJa : facility.nameEn) || facility.nameEn || facility.nameJa
+    const nameEn = (facility.nameEn ?? '').trim()
+    const nameJa = (facility.nameJa ?? '').trim()
+    const name = (preferJapanese ? nameJa : nameEn) || nameEn || nameJa
     const { mapLatitude: lat, mapLongitude: lng } = facility
     const placeId = facilityPlaceId(facility.googlePlaceId, stored)
 

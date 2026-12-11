@@ -5,6 +5,7 @@ import type {
     PhysicalAddress
 } from '@findadoc/graphql'
 import { gqlClient } from '../graphql.js'
+import { isNotFound } from './upstreamError.js'
 
 // Shared GraphQL logic for facilities. Used by both the MCP tools and the REST
 // routes so the queries are defined once.
@@ -33,6 +34,7 @@ const SEARCH_FACILITIES = gql`
             }
             supportedLanguages
             healthcareProfessionalIds
+            verificationStatus
         }
         facilitiesTotalCount(filters: $filters)
     }
@@ -77,6 +79,7 @@ const GET_FACILITY = gql`
             }
             additionalInfoEn
             additionalInfoJa
+            verificationStatus
         }
     }
 `
@@ -86,7 +89,7 @@ const GET_FACILITY = gql`
 // stay in sync with the schema via `pnpm generate`.
 export type FacilitySummary = Pick<
     GqlFacility,
-    'id' | 'nameEn' | 'nameJa' | 'supportedLanguages' | 'healthcareProfessionalIds'
+    'id' | 'nameEn' | 'nameJa' | 'supportedLanguages' | 'healthcareProfessionalIds' | 'verificationStatus'
 > & {
     contact: Pick<Contact, 'phone' | 'website'> & {
         address?: Pick<
@@ -111,6 +114,7 @@ export type Facility = Pick<
     | 'openingHours'
     | 'additionalInfoEn'
     | 'additionalInfoJa'
+    | 'verificationStatus'
 >
 
 export interface SearchFacilitiesParams {
@@ -153,8 +157,14 @@ export async function searchFacilities(params: SearchFacilitiesParams): Promise<
     }
 }
 
+/** The facility, or null when the API has no public facility with that id. */
 export async function getFacility(id: string): Promise<Facility | null> {
-    const data = await gqlClient.request<{ facility: Facility | null }>(GET_FACILITY, { id })
+    try {
+        const data = await gqlClient.request<{ facility: Facility | null }>(GET_FACILITY, { id })
 
-    return data.facility
+        return data.facility
+    } catch (error) {
+        if (isNotFound(error)) { return null }
+        throw error
+    }
 }

@@ -1,3 +1,4 @@
+import { distanceMeters } from '@findadoc/utils'
 const AUTOCOMPLETE_URL = 'https://places.googleapis.com/v1/places:autocomplete'
 const AUTOCOMPLETE_FIELD_MASK = [
     'suggestions.placePrediction.placeId',
@@ -260,8 +261,12 @@ export async function loadPlacePreview(
     return readPlacePreview(await response.json())
 }
 
+/** A name search answer farther than this from the link's pin is some other place. */
+export const PREVIEW_PIN_MAX_METERS = 500
+
 /**
- * Find the place named in a Maps URL, biased to its pin.
+ * Find the place named in a Maps URL near its pin. With no pin there is no search: a bare name
+ * matches some other clinic too easily. An answer farther than PREVIEW_PIN_MAX_METERS is dropped.
  * The result is for the open form and is not stored.
  */
 export async function searchPlacePreview(
@@ -272,17 +277,18 @@ export async function searchPlacePreview(
     languageCode: string,
     fetchImpl: typeof fetch = fetch
 ): Promise<PlacePreview | null> {
+    if (latitude === null || longitude === null) {
+        return null
+    }
     const body: Record<string, unknown> = {
         textQuery: name,
         languageCode,
         regionCode: 'JP',
-        maxResultCount: 1
-    }
-    if (latitude !== null && longitude !== null) {
-        body.locationBias = {
+        maxResultCount: 1,
+        locationBias: {
             circle: {
                 center: { latitude, longitude },
-                radius: 500
+                radius: PREVIEW_PIN_MAX_METERS
             }
         }
     }
@@ -303,7 +309,13 @@ export async function searchPlacePreview(
 
     const payload = await response.json() as { places?: unknown }
     const first = Array.isArray(payload.places) ? payload.places[0] : null
-    return readPlacePreview(first)
+    const preview = readPlacePreview(first)
+    if (preview && preview.latitude !== null && preview.longitude !== null
+        && distanceMeters({ latitude, longitude }, { latitude: preview.latitude, longitude: preview.longitude })
+        > PREVIEW_PIN_MAX_METERS) {
+        return null
+    }
+    return preview
 }
 
 /** Up to five live matches. The caller discards the text after the screen closes. */

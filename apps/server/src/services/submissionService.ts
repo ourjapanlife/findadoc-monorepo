@@ -261,6 +261,16 @@ function createBlankContact(googleMapsUrl?: string): gqlTypes.ContactInput {
  * @param locales Possibly null or undefined list of Locale values.
  * @returns Array of unique, valid locales.
  */
+/** REQUIRED errors for a submission facility whose name is blank once trimmed, as on facility create. */
+export function blankFacilityNameErrors(
+    facility: Pick<gqlTypes.CreateFacilityInput, 'nameEn' | 'nameJa'>
+): ValidationError[] {
+    const fields = [['nameEn', facility.nameEn], ['nameJa', facility.nameJa]] as const
+    return fields
+        .filter(([, name]) => !(name ?? '').trim())
+        .map(([field]) => ({ field, errorCode: ErrorCode.REQUIRED, httpStatus: 400 }))
+}
+
 function sanitizeLocales(locales: (gqlTypes.Locale | null | undefined)[] | null | undefined): gqlTypes.Locale[] {
     if (!locales) { return [] }
     // Filter out null/undefined entries
@@ -1153,6 +1163,10 @@ export const approveSubmission = async (
                         { field: 'mapLongitude', errorCode: ErrorCode.REQUIRED, httpStatus: 400 }
                     ])
                 }
+                const nameErrors = blankFacilityNameErrors(facilityInput)
+                if (nameErrors.length > 0) {
+                    throw new SubmissionApprovalValidationError(nameErrors)
+                }
                 const storedContact = contactForStorage(
                     facilityInput.contact ?? createBlankContact(),
                     { clearLocation: isOnline }
@@ -1160,8 +1174,8 @@ export const approveSubmission = async (
                 const insertedFacility = await transaction
                     .insertInto('facilities')
                     .values({
-                        name_en: facilityInput.nameEn,
-                        name_ja: facilityInput.nameJa,
+                        name_en: facilityInput.nameEn.trim(),
+                        name_ja: facilityInput.nameJa.trim(),
                         contact: asJsonb<gqlTypes.ContactInput>(storedContact),
                         map_latitude: isOnline ? null : (facilityInput.mapLatitude ?? null),
                         map_longitude: isOnline ? null : (facilityInput.mapLongitude ?? null),

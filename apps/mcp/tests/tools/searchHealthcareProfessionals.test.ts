@@ -10,6 +10,7 @@ vi.mock('../../src/graphql.js', () => ({
 }))
 
 import { gqlClient } from '../../src/graphql.js'
+import { UPSTREAM_ERROR_MESSAGE } from '../../src/core/upstreamError.js'
 
 const mockRequest = vi.mocked(gqlClient.request)
 
@@ -93,12 +94,27 @@ describe('search_healthcare_professionals', () => {
         )
     })
 
+    it.each([
+        ['six languages', { spokenLanguages: ['en_US', 'ja_JP', 'zh_CN', 'ko_KR', 'vi_VN', 'fr_FR'] }],
+        ['six specialties', { specialties: ['A', 'B', 'C', 'D', 'E', 'F'] }],
+        ['six degrees', { degrees: ['MD', 'DO', 'PhD', 'MPH', 'DDS', 'DMD'] }],
+        ['an over-long specialty code', { specialties: ['A'.repeat(41)] }],
+        ['a fractional limit', { limit: 2.5 }],
+        ['a limit over 50', { limit: 51 }]
+    ])('rejects %s', async (label, args) => {
+        const result = await client.callTool({ name: 'search_healthcare_professionals', arguments: args })
+
+        expect(result.isError, label).toBe(true)
+        expect(mockRequest).not.toHaveBeenCalled()
+    })
+
     it('should return an error when the GraphQL request fails', async () => {
         mockRequest.mockRejectedValueOnce(new Error('Connection refused'))
 
         const result = await client.callTool({ name: 'search_healthcare_professionals', arguments: {} })
 
         expect(result.isError).toBe(true)
-        expect((result.content as Array<{ text: string }>)[0].text).toContain('Connection refused')
+        expect((result.content as Array<{ text: string }>)[0].text)
+            .toBe(`Failed to search healthcare professionals: ${UPSTREAM_ERROR_MESSAGE}`)
     })
 })

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { readPlacePreview, searchPlacePreview } from '../src/places/placesClient.js'
 import {
     allowPreviewCall,
@@ -277,5 +277,37 @@ describe('searchPlacePreview', () => {
             latitude: null,
             longitude: null
         })
+    })
+
+    function placesAnswer(location?: { latitude: number, longitude: number }): typeof fetch {
+        return (async () => new Response(JSON.stringify({
+            places: [{
+                id: 'ChIJfakeOtherClinic',
+                displayName: { text: 'Some Clinic' },
+                formattedAddress: 'Tokyo',
+                ...(location ? { location } : {})
+            }]
+        }), { status: 200 })) as typeof fetch
+    }
+
+    it('does not search a bare name with no pin', async () => {
+        const fetchImpl = vi.fn(placesAnswer())
+
+        await expect(searchPlacePreview('Some Clinic', null, null, 'test-key', 'ja', fetchImpl)).resolves.toBeNull()
+        expect(fetchImpl).not.toHaveBeenCalled()
+    })
+
+    it('drops an answer far from the link\'s pin', async () => {
+        const osaka = { latitude: 34.7025, longitude: 135.4959 }
+
+        await expect(searchPlacePreview('Some Clinic', 35.6791006, 139.767714, 'test-key', 'ja', placesAnswer(osaka)))
+            .resolves.toBeNull()
+    })
+
+    it('keeps an answer next to the link\'s pin', async () => {
+        const nextDoor = { latitude: 35.6795, longitude: 139.7680 }
+
+        await expect(searchPlacePreview('Some Clinic', 35.6791006, 139.767714, 'test-key', 'ja', placesAnswer(nextDoor)))
+            .resolves.toMatchObject({ placeId: 'ChIJfakeOtherClinic', latitude: 35.6795 })
     })
 })

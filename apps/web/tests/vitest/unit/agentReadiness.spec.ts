@@ -9,7 +9,7 @@ import {
     withAcceptVary
 } from '@/utils/markdownNegotiation'
 import { guideBodyFor, guideMarkdownPath, guidePath, publishedGuides } from '@/utils/guides'
-import { MCP_OPENAPI_URL, MCP_SERVER_URL, SITE_LOGO, SITE_ORIGIN } from '@/utils/site'
+import { MCP_OPENAPI_URL, MCP_SERVER_URL, NPO_BALANCE_SHEET_URL, SITE_LOGO, SITE_ORIGIN } from '@/utils/site'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 
@@ -48,7 +48,11 @@ describe('agent discovery files', () => {
             serverInfo: { icons: Array<{ src: string }> }
         }
         const graphql = JSON.parse(readPublic('graphql.json')) as { endpoint: string, protocol: string }
-        const openapi = JSON.parse(readPublic('openapi.json')) as { openapi: string, paths: Record<string, unknown> }
+        const openapi = JSON.parse(readPublic('openapi.json')) as {
+            openapi: string
+            servers: Array<{ url: string }>
+            paths: Record<string, { servers?: Array<{ url: string }> }>
+        }
 
         expect(manifest.endpoint).to.equal(MCP_SERVER_URL)
         expect(card.transport.url).to.equal(MCP_SERVER_URL)
@@ -57,6 +61,10 @@ describe('agent discovery files', () => {
         expect(graphql).to.deep.include({ protocol: 'graphql', endpoint: 'https://api.findadoc.jp' })
         expect(openapi.openapi).to.equal('3.0.3')
         expect(openapi.paths).to.have.property('/llms.txt')
+        // Top-level servers apply to every path, and the website paths answer only on www.
+        expect(openapi.servers.map(server => server.url)).to.deep.equal([SITE_ORIGIN])
+        expect(openapi.paths['/']?.servers?.[0]?.url).to.equal(graphql.endpoint)
+        expect(openapi.paths['/mcp']?.servers?.[0]?.url).to.equal(new URL(MCP_SERVER_URL).origin)
         expect(readPublic('llms.txt')).to.include(MCP_OPENAPI_URL)
     })
 
@@ -118,6 +126,25 @@ describe('privacy policy markdown twin', () => {
         const effectiveDate = en.privacyPage.date.replace(/^Effective date:\s*/, '')
 
         expect(readPublic('privacypolicy.md')).to.include(`Effective date published there: ${effectiveDate}.`)
+    })
+})
+
+describe('npo markdown twin', () => {
+    it('links the balance sheet the page links', () => {
+        expect(readPublic('npo.md')).to.include(NPO_BALANCE_SHEET_URL)
+    })
+
+    it('links the balance sheet without a sharing account id', () => {
+        expect(new URL(NPO_BALANCE_SHEET_URL).searchParams.has('ouid')).to.equal(false)
+    })
+})
+
+describe('about markdown twin', () => {
+    it('does not say every listing was checked by moderators', () => {
+        const about = readPublic('about.md')
+
+        expect(about).not.to.include('suggested by the public and checked by moderators')
+        expect(about).to.include('unverified')
     })
 })
 
