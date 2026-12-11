@@ -1,5 +1,5 @@
 import * as gqlTypes from '@findadoc/graphql'
-import { validateGoogleMapsUrlInput } from '@findadoc/utils'
+import { fitsFieldLimit, validateGoogleMapsUrlInput } from '@findadoc/utils'
 import { ErrorCode, Result } from '../result.js'
 import { LIST_QUERY_MAX } from '../search/listQuery.js'
 import { licenseColumnsForDegrees } from '../licenses/professionalLicense.js'
@@ -406,6 +406,33 @@ function validateLinkedIds(
  * A new doctor submission names its facility with one of ours, a Maps link, or both.
  * The Maps link is optional once a directory facility is picked.
  */
+/** True for an https URL with a host and no sign-in part, the only kind of link a clinic website may be. */
+function isHttpsWebsite(value: string): boolean {
+    try {
+        const url = new URL(value)
+        return url.protocol === 'https:' && url.hostname.includes('.') && url.username === '' && url.password === ''
+    } catch {
+        return false
+    }
+}
+
+/** An online-only clinic is named by its https website alone. Whether it runs from Japan is the moderator's check. */
+function validateOnlineClinicWebsite(website: string, namesAnotherFacility: boolean, results: Result<unknown>): void {
+    const errors: { field: string, errorCode: ErrorCode }[] = []
+    if (namesAnotherFacility) {
+        errors.push({ field: 'onlineClinicWebsite', errorCode: ErrorCode.SUBMISSION_ONLINE_CLINIC_CONFLICT })
+    }
+    if (!fitsFieldLimit('website', website)) {
+        errors.push({ field: 'onlineClinicWebsite', errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG })
+    } else if (!isHttpsWebsite(website) || hasScriptTags(website)) {
+        errors.push({ field: 'onlineClinicWebsite', errorCode: ErrorCode.INVALID_WEBSITE })
+    }
+    if (errors.length > 0) {
+        results.hasErrors = true
+        results.errors?.push(...errors.map(error => ({ ...error, httpStatus: 400 })))
+    }
+}
+
 function validateSubmissionFacilityChoice(
     input: gqlTypes.CreateSubmissionInput,
     results: Result<unknown>
@@ -418,9 +445,14 @@ function validateSubmissionFacilityChoice(
     }
 
     const mapsUrl = input.googleMapsUrl?.trim()
-    if (!facilityId && !mapsUrl) {
+    const onlineWebsite = input.onlineClinicWebsite?.trim()
+    if (!facilityId && !mapsUrl && !onlineWebsite) {
         results.hasErrors = true
         results.errors?.push({ field: 'facility', errorCode: ErrorCode.SUBMISSION_FACILITY_REQUIRED, httpStatus: 400 })
+    }
+
+    if (onlineWebsite) {
+        validateOnlineClinicWebsite(onlineWebsite, Boolean(facilityId || mapsUrl), results)
     }
 
     // The same Maps check the public form runs, so any link it takes is still accepted.
@@ -442,8 +474,8 @@ export function validateCreateSubmissionInputs(input:gqlTypes.CreateSubmissionIn
     }
 
     validateSubmissionName(input, validateSubmissionInputs)
-    // A directory facility makes the Maps link optional, so an explicit null is the same as leaving it out.
-    if (!(input.googleMapsUrl === null && input.facilityId)) {
+    // A directory facility or an online clinic makes the Maps link optional, so a null is the same as none.
+    if (!(input.googleMapsUrl === null && (input.facilityId || input.onlineClinicWebsite))) {
         validateSubmissionGoogleMapsUrl(input, validateSubmissionInputs)
     }
     validateSubmissionSpokenLanguage(input, validateSubmissionInputs)

@@ -204,6 +204,7 @@
     "notArchived": "Data ini tidak diarsipkan. Muat ulang halaman untuk melihatnya.",
     "submissionFacilityRequired": "Pilih salah satu klinik atau rumah sakit kami, atau tambahkan tautan Google Maps-nya.",
     "submissionMapsUrlInvalid": "Tempel tautan Google Maps ke klinik atau rumah sakit, atau pilih salah satu milik kami.",
+    "submissionOnlineClinicConflict": "Sebutkan klinik daring hanya dengan situs webnya, tanpa tautan Google Maps atau salah satu klinik kami.",
     "submissionFacilityLocked": "Dokter dalam kiriman ini sudah dibuat di fasilitasnya, jadi fasilitas tidak dapat diubah di sini. Ubah data dokternya saja.",
     "alreadyHidden": "Fasilitas ini sudah disembunyikan. Muat ulang halaman untuk melihatnya.",
     "notHidden": "Fasilitas ini tidak disembunyikan. Muat ulang halaman untuk melihatnya.",
@@ -420,7 +421,14 @@
     "facilityLoading": "Memuat klinik dan rumah sakit…",
     "googleMapsNotListed": "Tidak ada? Tempelkan tautan Google Maps-nya",
     "facilityLoadError": "Tidak dapat memuat klinik dan rumah sakit kami. Anda tetap bisa menempelkan tautan Google Maps.",
-    "facilityRetry": "Coba lagi"
+    "facilityRetry": "Coba lagi",
+    "onlineOnly": "Ini klinik khusus daring",
+    "onlineOnlyHint": "Kami mencantumkan klinik daring yang dijalankan dari Jepang dan melayani pasien yang tinggal di sini. Masukkan situs web klinik, bukan tautan peta.",
+    "onlineWebsite": "Situs web klinik",
+    "onlineWebsiteValidation": "Masukkan situs web klinik, diawali dengan https://",
+    "onlineInJapan": "Klinik ini dijalankan dari Jepang dan melayani pasien di Jepang",
+    "onlineInJapanValidation": "Kami hanya mencantumkan klinik daring yang dijalankan dari Jepang",
+    "previewOnlineClinic": "Klinik daring"
   },
   "searchBar": {
     "allSpecialties": "Semua perawatan",

@@ -327,7 +327,14 @@
     "facilityLoading": "Chargement des cliniques et hôpitaux…",
     "googleMapsNotListed": "Introuvable ? Collez son lien Google Maps",
     "facilityLoadError": "Impossible de charger nos cliniques et hôpitaux. Vous pouvez quand même coller un lien Google Maps.",
-    "facilityRetry": "Réessayer"
+    "facilityRetry": "Réessayer",
+    "onlineOnly": "Il s'agit d'une clinique uniquement en ligne",
+    "onlineOnlyHint": "Nous référençons les cliniques en ligne gérées depuis le Japon qui soignent des patients vivant ici. Indiquez le site de la clinique au lieu d'un lien de carte.",
+    "onlineWebsite": "Site web de la clinique",
+    "onlineWebsiteValidation": "Saisissez le site de la clinique, en commençant par https://",
+    "onlineInJapan": "La clinique est gérée depuis le Japon et soigne des patients au Japon",
+    "onlineInJapanValidation": "Nous ne référençons que les cliniques en ligne gérées depuis le Japon",
+    "previewOnlineClinic": "Clinique en ligne"
   },
   "searchBar": {
     "allSpecialties": "Tous les soins",
@@ -876,6 +883,7 @@
     "notArchived": "Cette fiche n'est pas archivée. Rechargez la page pour la voir.",
     "submissionFacilityRequired": "Choisissez l'une de nos cliniques ou l'un de nos hôpitaux, ou ajoutez son lien Google Maps.",
     "submissionMapsUrlInvalid": "Collez un lien Google Maps vers la clinique ou l'hôpital, ou choisissez l'un des nôtres.",
+    "submissionOnlineClinicConflict": "Indiquez une clinique en ligne uniquement par son site, sans lien Google Maps ni l'une de nos cliniques.",
     "submissionFacilityLocked": "Le médecin de cette soumission a déjà été créé dans son établissement : l'établissement ne peut pas être modifié ici. Modifiez plutôt le médecin.",
     "alreadyHidden": "Cet établissement est déjà masqué. Rechargez la page pour le voir.",
     "notHidden": "Cet établissement n’est pas masqué. Rechargez la page pour le voir.",

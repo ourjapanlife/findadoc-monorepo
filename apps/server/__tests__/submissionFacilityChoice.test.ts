@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import request from 'supertest'
 import { faker } from '@faker-js/faker'
+import { FIELD_LIMITS } from '@findadoc/utils'
 import { Degree, type CreateSubmissionInput, type Submission } from '@findadoc/graphql'
 import { ErrorCode, type Error } from '../src/result.js'
 import { generateRandomCreateSubmissionInput } from '../src/fakeData/fakeSubmissions.js'
@@ -105,6 +106,85 @@ describe('createSubmission facility choice', () => {
         expect(errorsOf(response.body)).toContainEqual(expect.objectContaining({
             field: 'facilityId',
             errorCode: ErrorCode.NOT_FOUND
+        }))
+    })
+})
+
+const onlineClinicSubmissionQuery = `query test_onlineClinicSubmission($id: ID!) {
+    submission(id: $id) {
+        id
+        googleMapsUrl
+        facilityId
+        facility {
+            online
+            contact { website googleMapsUrl address { postalCode } }
+        }
+    }
+}`
+
+describe('createSubmission with an online-only clinic', () => {
+    test('saves the website on a draft facility marked online', async () => {
+        const website = faker.internet.url({ protocol: 'https' })
+        const response = await createSubmission(submissionWithoutMapsUrl({ onlineClinicWebsite: website }))
+
+        expect(response.body.errors).toBeUndefined()
+        const created = response.body.data.createSubmission as Submission
+        expect(created.facilityId).toBeNull()
+        const read = await request(gqlApiUrl).post('')
+            .send({ query: onlineClinicSubmissionQuery, variables: { id: created.id } })
+        expect(read.body.errors).toBeUndefined()
+        const stored = read.body.data.submission as Submission
+        expect(stored.googleMapsUrl).toBe('')
+        expect(stored.facility?.online).toBe(true)
+        expect(stored.facility?.contact?.website).toBe(website)
+        expect(stored.facility?.contact?.address).toBeNull()
+    })
+
+    test('refuses an online clinic sent with a Maps link', async () => {
+        const response = await createSubmission({
+            ...generateRandomCreateSubmissionInput(),
+            onlineClinicWebsite: faker.internet.url({ protocol: 'https' })
+        })
+
+        expect(errorsOf(response.body)).toContainEqual(expect.objectContaining({
+            field: 'onlineClinicWebsite',
+            errorCode: ErrorCode.SUBMISSION_ONLINE_CLINIC_CONFLICT
+        }))
+    })
+
+    test('refuses an online clinic sent with a directory facility', async () => {
+        const response = await createSubmission(submissionWithoutMapsUrl({
+            facilityId: sharedFacilityIds[0],
+            onlineClinicWebsite: faker.internet.url({ protocol: 'https' })
+        }))
+
+        expect(errorsOf(response.body)).toContainEqual(expect.objectContaining({
+            field: 'onlineClinicWebsite',
+            errorCode: ErrorCode.SUBMISSION_ONLINE_CLINIC_CONFLICT
+        }))
+    })
+
+    test.each([
+        'http://online-clinic.example.jp',
+        'javascript:alert(1)',
+        'https://user:secret@online-clinic.example.jp',
+        'online-clinic'
+    ])('refuses a website that is not a plain https link: %s', website => {
+        const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ onlineClinicWebsite: website }))
+
+        expect(result.errors).toContainEqual(expect.objectContaining({
+            field: 'onlineClinicWebsite',
+            errorCode: ErrorCode.INVALID_WEBSITE
+        }))
+    })
+
+    test('refuses a website longer than the website limit', () => {
+        const website = `https://online-clinic.example.jp/${'a'.repeat(FIELD_LIMITS.website)}`
+        const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ onlineClinicWebsite: website }))
+
+        expect(result.errors).toContainEqual(expect.objectContaining({
+            field: 'onlineClinicWebsite',
+            errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG
         }))
     })
 })

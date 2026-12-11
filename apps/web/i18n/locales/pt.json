@@ -327,7 +327,14 @@
     "facilityLoading": "Carregando clínicas e hospitais…",
     "googleMapsNotListed": "Não encontrou? Cole o link do Google Maps",
     "facilityLoadError": "Não foi possível carregar nossas clínicas e hospitais. Você ainda pode colar um link do Google Maps.",
-    "facilityRetry": "Tentar novamente"
+    "facilityRetry": "Tentar novamente",
+    "onlineOnly": "Esta é uma clínica só online",
+    "onlineOnlyHint": "Listamos clínicas online operadas a partir do Japão que atendem pacientes que moram aqui. Informe o site da clínica em vez de um link de mapa.",
+    "onlineWebsite": "Site da clínica",
+    "onlineWebsiteValidation": "Digite o site da clínica, começando com https://",
+    "onlineInJapan": "A clínica é operada a partir do Japão e atende pacientes no Japão",
+    "onlineInJapanValidation": "Só listamos clínicas online operadas a partir do Japão",
+    "previewOnlineClinic": "Clínica online"
   },
   "searchBar": {
     "allSpecialties": "Qualquer cuidado",
@@ -829,6 +836,7 @@
     "notArchived": "Este registro não está arquivado. Recarregue a página para vê-lo.",
     "submissionFacilityRequired": "Escolha uma de nossas clínicas ou hospitais, ou adicione o link do Google Maps.",
     "submissionMapsUrlInvalid": "Cole um link do Google Maps da clínica ou hospital, ou escolha um dos nossos.",
+    "submissionOnlineClinicConflict": "Indique uma clínica online só pelo site, sem link do Google Maps nem uma das nossas clínicas.",
     "submissionFacilityLocked": "O médico desta submissão já foi criado no estabelecimento, então o estabelecimento não pode ser alterado aqui. Edite o médico em vez disso.",
     "alreadyHidden": "Este estabelecimento já está oculto. Recarregue a página para ver.",
     "notHidden": "Este estabelecimento não está oculto. Recarregue a página para ver.",

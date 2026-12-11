@@ -117,6 +117,27 @@ test.describe('Submit page', () => {
             await expect(page.getByTestId('submit-preview')).toContainText('Shibuya Clinic')
             await expect(page.getByTestId('submit-preview')).toContainText('日本語')
         })
+
+        test('names an online-only clinic by its website instead of a maps link', async ({ page }) => {
+            await page.getByTestId('submit-online-only').check()
+            await expect(page.getByTestId('submit-input-googlemaps')).toBeHidden()
+            await page.getByRole('button', { name: enUS.submitPage.submitButton }).click()
+            await expect(page.getByTestId('submit-facility-error')).toBeHidden()
+            await expect(page.getByTestId('submit-online-website-error'))
+                .toHaveText(enUS.submitPage.onlineWebsiteValidation)
+            await expect(page.getByTestId('submit-online-in-japan-error'))
+                .toHaveText(enUS.submitPage.onlineInJapanValidation)
+
+            // Plain http is the case: an online clinic's website must be https.
+            await page.getByTestId('submit-input-online-website').fill('http://online-clinic.example.jp')
+            await expect(page.getByTestId('submit-online-website-error')).toBeVisible()
+            await page.getByTestId('submit-input-online-website').fill('https://online-clinic.example.jp')
+            await expect(page.getByTestId('submit-online-website-error')).toBeHidden()
+            await page.getByTestId('submit-online-in-japan').check()
+            await expect(page.getByTestId('submit-online-in-japan-error')).toBeHidden()
+            await expect(page.getByTestId('submit-preview-online-website'))
+                .toHaveAttribute('href', 'https://online-clinic.example.jp')
+        })
     })
 
     test.describe('Portrait mode', () => {

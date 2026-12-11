@@ -1146,13 +1146,19 @@ export type CreateSubmissionInput = {
   facilityId?: InputMaybe<Scalars['ID']['input']>;
   /**
    * Google Maps URL for the facility. A submission names its facility with googleMapsUrl,
-   * facilityId, or both.
+   * facilityId, or both, or with onlineClinicWebsite alone.
    */
   googleMapsUrl?: InputMaybe<Scalars['String']['input']>;
   /** Name of the healthcare professional being submitted. */
   healthcareProfessionalName?: InputMaybe<Scalars['String']['input']>;
   /** Optional notes from the submitter. */
   notes?: InputMaybe<Scalars['String']['input']>;
+  /**
+   * The https website of an online-only clinic run from Japan, when the professional works there and
+   * it is not in the directory. Not with googleMapsUrl or facilityId. Stored on the draft facility,
+   * which is marked online.
+   */
+  onlineClinicWebsite?: InputMaybe<Scalars['String']['input']>;
   /** Languages spoken by the healthcare professional. */
   spokenLanguages?: InputMaybe<Array<Locale>>;
 };
@@ -1487,8 +1493,8 @@ export type FacilitySubmission = {
   /** Submitted facility name in Japanese. */
   nameJa?: Maybe<Scalars['String']['output']>;
   /**
-   * True when a moderator marked this facility as online (no street address).
-   * Absent or false means a normal facility. Not set by the public form.
+   * True when this facility is online (no street address): a moderator marked it, or the visitor
+   * named an online-only clinic. Absent or false means a normal facility.
    */
   online?: Maybe<Scalars['Boolean']['output']>;
 };

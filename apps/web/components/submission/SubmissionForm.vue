@@ -30,32 +30,119 @@
                         :invalid="hasVisibleError('facility')"
                         error-id="submit-facility-error"
                     />
-                    <div v-if="!selectedFacility">
-                        <label
-                            for="submit-googlemaps"
-                            class="field-label"
-                        >
-                            {{ t('submitPage.googleMapsNotListed') }}
-                        </label>
-                        <input
-                            id="submit-googlemaps"
-                            v-model="location"
-                            data-testid="submit-input-googlemaps"
-                            type="url"
-                            class="field"
-                            autocomplete="off"
-                            :placeholder="t('submitPage.location')"
-                            :aria-invalid="hasVisibleError('googleMapsUrl') ? 'true' : undefined"
-                            :aria-describedby="hasVisibleError('googleMapsUrl') ? 'submit-googlemaps-error' : undefined"
-                            @blur="initialValidationCheck(location, 'googleMaps')"
-                        >
-                        <p
-                            v-if="hasVisibleError('googleMapsUrl')"
-                            id="submit-googlemaps-error"
-                            class="field-error"
-                        >
-                            {{ t('submitPage.googleMapsValidation') }}
-                        </p>
+                    <div
+                        v-if="!selectedFacility"
+                        class="flex flex-col gap-4"
+                    >
+                        <div class="flex items-start gap-3">
+                            <input
+                                id="submit-online-only"
+                                v-model="onlineOnly"
+                                data-testid="submit-online-only"
+                                type="checkbox"
+                                class="mt-0.5 size-5 shrink-0 accent-primary"
+                                aria-describedby="submit-online-only-hint"
+                            >
+                            <div>
+                                <label
+                                    for="submit-online-only"
+                                    class="font-semibold text-primary-text"
+                                >
+                                    {{ t('submitPage.onlineOnly') }}
+                                </label>
+                                <p
+                                    id="submit-online-only-hint"
+                                    class="field-hint mt-1"
+                                >
+                                    {{ t('submitPage.onlineOnlyHint') }}
+                                </p>
+                            </div>
+                        </div>
+                        <div v-if="!onlineOnly">
+                            <label
+                                for="submit-googlemaps"
+                                class="field-label"
+                            >
+                                {{ t('submitPage.googleMapsNotListed') }}
+                            </label>
+                            <input
+                                id="submit-googlemaps"
+                                v-model="location"
+                                data-testid="submit-input-googlemaps"
+                                type="url"
+                                class="field"
+                                autocomplete="off"
+                                :placeholder="t('submitPage.location')"
+                                :aria-invalid="hasVisibleError('googleMapsUrl') ? 'true' : undefined"
+                                :aria-describedby="hasVisibleError('googleMapsUrl') ? 'submit-googlemaps-error' : undefined"
+                                @blur="initialValidationCheck(location, 'googleMaps')"
+                            >
+                            <p
+                                v-if="hasVisibleError('googleMapsUrl')"
+                                id="submit-googlemaps-error"
+                                class="field-error"
+                            >
+                                {{ t('submitPage.googleMapsValidation') }}
+                            </p>
+                        </div>
+                        <template v-else>
+                            <div>
+                                <label
+                                    for="submit-online-website"
+                                    class="field-label"
+                                >
+                                    {{ t('submitPage.onlineWebsite') }}
+                                </label>
+                                <input
+                                    id="submit-online-website"
+                                    v-model="onlineWebsite"
+                                    data-testid="submit-input-online-website"
+                                    type="url"
+                                    class="field"
+                                    autocomplete="off"
+                                    placeholder="https://"
+                                    :aria-invalid="hasVisibleError('onlineWebsite') ? 'true' : undefined"
+                                    :aria-describedby="onlineWebsiteErrorId"
+                                    @blur="initialValidationCheck(onlineWebsite, 'onlineWebsite')"
+                                >
+                                <p
+                                    v-if="hasVisibleError('onlineWebsite')"
+                                    id="submit-online-website-error"
+                                    data-testid="submit-online-website-error"
+                                    class="field-error"
+                                >
+                                    {{ t('submitPage.onlineWebsiteValidation') }}
+                                </p>
+                            </div>
+                            <div>
+                                <div class="flex items-start gap-3">
+                                    <input
+                                        id="submit-online-in-japan"
+                                        v-model="onlineInJapan"
+                                        data-testid="submit-online-in-japan"
+                                        type="checkbox"
+                                        class="mt-0.5 size-5 shrink-0 accent-primary"
+                                        :aria-invalid="hasVisibleError('onlineInJapan') ? 'true' : undefined"
+                                        :aria-describedby="onlineInJapanErrorId"
+                                    >
+                                    <label
+                                        for="submit-online-in-japan"
+                                        class="text-primary-text"
+                                    >
+                                        {{ t('submitPage.onlineInJapan') }}
+                                    </label>
+                                </div>
+                                <p
+                                    v-if="hasVisibleError('onlineInJapan')"
+                                    id="submit-online-in-japan-error"
+                                    data-testid="submit-online-in-japan-error"
+                                    role="alert"
+                                    class="field-error"
+                                >
+                                    {{ t('submitPage.onlineInJapanValidation') }}
+                                </p>
+                            </div>
+                        </template>
                     </div>
                     <p
                         v-if="hasVisibleError('facility')"
@@ -295,6 +382,20 @@
                                 {{ submittedFacilityLabel }}
                             </dd>
                         </div>
+                        <div v-if="onlineWebsiteIsValid">
+                            <dt class="font-semibold text-primary-text">
+                                {{ t('submitPage.previewOnlineClinic') }}
+                            </dt>
+                            <dd>
+                                <a
+                                    data-testid="submit-preview-online-website"
+                                    :href="onlineWebsite.trim()"
+                                    class="break-all text-primary"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >{{ onlineWebsite.trim() }}</a>
+                            </dd>
+                        </div>
                         <div v-if="mapsLinkIsValid">
                             <dt class="font-semibold text-primary-text">
                                 {{ t('submitPage.previewLocation') }}
@@ -376,6 +477,9 @@ const localeStore = useLocaleStore()
 
 const location = ref('')
 const selectedFacility = ref<ExistingFacilityMatch | null>(null)
+const onlineOnly = ref(false)
+const onlineWebsite = ref('')
+const onlineInJapan = ref(false)
 const firstName = ref('')
 const lastName = ref('')
 const extraLanguages = ref<Locale[]>([])
@@ -392,8 +496,11 @@ const languagesAvailableToAdd = computed(() =>
         .sort((left, right) => spokenLanguageSortKey(left).localeCompare(
             spokenLanguageSortKey(right), 'en', { sensitivity: 'base' }
         )))
+const namesOnlineClinic = computed(() => !selectedFacility.value && onlineOnly.value)
 const mapsLinkIsValid = computed(() =>
-    !selectedFacility.value && validations.validateGoogleMapsUrlInput(location.value))
+    !selectedFacility.value && !onlineOnly.value && validations.validateGoogleMapsUrlInput(location.value))
+const onlineWebsiteIsValid = computed(() =>
+    namesOnlineClinic.value && validations.validateOnlineClinicWebsite(onlineWebsite.value))
 const submittedFacilityLabel = computed(() => {
     const facility = selectedFacility.value
     if (facility) {
@@ -402,7 +509,8 @@ const submittedFacilityLabel = computed(() => {
     // A Maps link's name shows on the place card from Places. It is not sent or stored (places-storage.md).
     return ''
 })
-const showPreview = computed(() => mapsLinkIsValid.value || Boolean(submittedFacilityLabel.value))
+const showPreview = computed(() =>
+    mapsLinkIsValid.value || onlineWebsiteIsValid.value || Boolean(submittedFacilityLabel.value))
 const mapsPlace = ref<validations.MapsPlacePreview | null>(null)
 const mapsPlaceLoading = ref(false)
 const PLACE_LOOKUP_LIMIT = 8
@@ -443,6 +551,8 @@ function removeLanguage(code: Locale) {
 const validationCheckedPreviously = {
     facility: ref(false),
     googleMapsUrl: ref(false),
+    onlineWebsite: ref(false),
+    onlineInJapan: ref(false),
     lastName: ref(false),
     firstName: ref(false),
     spokenLanguages: ref(false)
@@ -451,6 +561,8 @@ const validationCheckedPreviously = {
 const isValidInput = {
     facility: ref(true),
     googleMapsUrl: ref(true),
+    onlineWebsite: ref(true),
+    onlineInJapan: ref(true),
     lastName: ref(true),
     firstName: ref(true),
     spokenLanguages: ref(false)
@@ -465,20 +577,34 @@ type ValidatedField = keyof typeof isValidInput
 const hasVisibleError = (field: ValidatedField) =>
     validationCheckedPreviously[field].value && !isValidInput[field].value
 
+const onlineWebsiteErrorId = computed(() =>
+    hasVisibleError('onlineWebsite') ? 'submit-online-website-error' : undefined)
+const onlineInJapanErrorId = computed(() =>
+    hasVisibleError('onlineInJapan') ? 'submit-online-in-japan-error' : undefined)
+
 /** Without a directory facility the Maps link is the facility, so a typed link must be a Maps link. */
 const mapsLinkIsAcceptable = () =>
-    Boolean(selectedFacility.value) || location.value.trim() === ''
+    Boolean(selectedFacility.value) || onlineOnly.value || location.value.trim() === ''
     || validations.validateGoogleMapsUrlInput(location.value)
 
-/** The doctor's facility: one of ours, or a Maps link when it is not listed. */
+/** An online-only clinic is named by its https website, and only one run from Japan is listed. */
+const onlineWebsiteIsAcceptable = () =>
+    !namesOnlineClinic.value || validations.validateOnlineClinicWebsite(onlineWebsite.value)
+const onlineInJapanIsAcceptable = () => !namesOnlineClinic.value || onlineInJapan.value
+
+/** The doctor's facility: one of ours, a Maps link, or an online clinic, whose website is checked on its own. */
 const facilityIsNamed = () =>
-    Boolean(selectedFacility.value) || validations.validateGoogleMapsUrlInput(location.value)
+    Boolean(selectedFacility.value) || onlineOnly.value || validations.validateGoogleMapsUrlInput(location.value)
 
 const validateFields = () => {
     validationCheckedPreviously.facility.value = true
     isValidInput.facility.value = facilityIsNamed()
     validationCheckedPreviously.googleMapsUrl.value = true
     isValidInput.googleMapsUrl.value = mapsLinkIsAcceptable()
+    validationCheckedPreviously.onlineWebsite.value = true
+    isValidInput.onlineWebsite.value = onlineWebsiteIsAcceptable()
+    validationCheckedPreviously.onlineInJapan.value = true
+    isValidInput.onlineInJapan.value = onlineInJapanIsAcceptable()
     validationCheckedPreviously.lastName.value = true
     isValidInput.lastName.value = validations.validateUserSubmittedLastName(lastName.value)
     validationCheckedPreviously.firstName.value = true
@@ -486,17 +612,7 @@ const validateFields = () => {
     validationCheckedPreviously.spokenLanguages.value = true
     isValidInput.spokenLanguages.value = validations.validateSubmittedSpokenLanguages(extraLanguages.value)
 
-    if (
-        !isValidInput.facility.value
-        || !isValidInput.googleMapsUrl.value
-        || !isValidInput.lastName.value
-        || !isValidInput.firstName.value
-        || !isValidInput.spokenLanguages.value
-    ) {
-        return false
-    }
-
-    return true
+    return Object.values(isValidInput).every(valid => valid.value)
 }
 
 async function submitNewSubmission() {
@@ -512,11 +628,13 @@ async function submitNewSubmission() {
     const spokenLanguages = [Locale.JaJp, ...extraLanguages.value]
 
     const facility = selectedFacility.value
-    const mapsUrl = facility ? '' : location.value.trim()
+    const website = namesOnlineClinic.value ? onlineWebsite.value.trim() : ''
+    const mapsUrl = facility || website ? '' : location.value.trim()
     const newSubmission: MutationCreateSubmissionArgs
         = { input: {
             ...(mapsUrl ? { googleMapsUrl: mapsUrl } : {}),
             ...(facility ? { facilityId: facility.id } : {}),
+            ...(website ? { onlineClinicWebsite: website } : {}),
             healthcareProfessionalName: `${firstName.value} ${lastName.value}`,
             spokenLanguages: spokenLanguages,
             notes: otherNotes.value
@@ -544,6 +662,9 @@ function resetForm() {
     submissionStore.submissionCompleted = false
     location.value = ''
     selectedFacility.value = null
+    onlineOnly.value = false
+    onlineWebsite.value = ''
+    onlineInJapan.value = false
     firstName.value = ''
     lastName.value = ''
     extraLanguages.value = []
@@ -558,6 +679,11 @@ const initialValidationCheck = async (inputValue: string, field: string) => {
             validationCheckedPreviously.googleMapsUrl.value = true
             await nextTick()
             isValidInput.googleMapsUrl.value = mapsLinkIsAcceptable()
+            break
+        case 'onlineWebsite':
+            validationCheckedPreviously.onlineWebsite.value = true
+            await nextTick()
+            isValidInput.onlineWebsite.value = onlineWebsiteIsAcceptable()
             break
         case 'lastName':
             validationCheckedPreviously.lastName.value = true
@@ -583,14 +709,30 @@ watch(() => location.value, newValue => {
     }
     scheduleMapsPlace(newValue)
 })
-watch([selectedFacility, location], () => {
+watch([selectedFacility, location, onlineOnly, onlineWebsite], () => {
     if (validationCheckedPreviously.facility.value) {
         isValidInput.facility.value = facilityIsNamed()
     }
+    if (validationCheckedPreviously.onlineWebsite.value) {
+        isValidInput.onlineWebsite.value = onlineWebsiteIsAcceptable()
+    }
+})
+watch([selectedFacility, onlineOnly, onlineInJapan], () => {
+    if (validationCheckedPreviously.onlineInJapan.value) {
+        isValidInput.onlineInJapan.value = onlineInJapanIsAcceptable()
+    }
 })
 watch(selectedFacility, facility => {
-    // A picked facility replaces the Maps link, so a link that was typed is not sent or checked.
+    // A picked facility replaces the Maps link and the online clinic, so neither is sent or checked.
     if (facility) {
+        location.value = ''
+        onlineOnly.value = false
+        isValidInput.googleMapsUrl.value = true
+    }
+})
+watch(onlineOnly, online => {
+    // An online clinic has no Maps link, so a typed link is dropped along with its preview and match.
+    if (online) {
         location.value = ''
         isValidInput.googleMapsUrl.value = true
     }
