@@ -15,7 +15,7 @@ import {
     type SymptomEntry
 } from '@findadoc/utils'
 import { matchDirectoryFacilities } from '~/utils/directoryFacilityMatch'
-import { matchRank, prepareText, type PreparedText } from '~/utils/searchTextMatch'
+import { MATCH_RANK, matchRank, prepareText, type PreparedText } from '~/utils/searchTextMatch'
 
 /**
  * The search box: one box that finds a symptom, a care area, a doctor specialty, a clinic
@@ -56,6 +56,8 @@ export type CareSearchResult = {
     suggestions: CareSuggestion[]
     /** A matched symptom can be an emergency: show the 119 / #7119 notice first. */
     emergency: boolean
+    /** Thoughts of suicide or self-harm: show the 119 and crisis-line notice first. */
+    crisis: boolean
 }
 
 /** At most this many rows in all, care first. */
@@ -72,6 +74,13 @@ export type CareSearchChoices = {
     services: readonly { code: CareService, label: string }[]
     /** A symptom's label in the reader's language. */
     symptomLabel: (key: string) => string
+    /** Words people type for a symptom in the reader's language, on top of the shared aliases. */
+    symptomWords?: (key: string) => readonly string[]
+}
+
+/** The words in a `symptomSearchWords.*` message, which separates them with semicolons. */
+export function splitSearchWords(message: string): string[] {
+    return message.split(/[;；]/).map(word => word.trim()).filter(Boolean)
 }
 
 /**
@@ -124,16 +133,54 @@ function symptomRows(entry: SymptomEntry, choices: CareSearchChoices): CareSugge
     return [...services, ...specialties].slice(0, ROWS_PER_SYMPTOM)
 }
 
-function matchSymptoms(choices: CareSearchChoices, text: PreparedText): { ranked: Ranked[], emergency: boolean } {
+type SymptomMatches = { ranked: Ranked[], emergency: boolean, crisis: boolean }
+
+function symptomNames(entry: SymptomEntry, choices: CareSearchChoices): string[] {
+    return [choices.symptomLabel(entry.key), ...entry.aliases, ...choices.symptomWords?.(entry.key) ?? []]
+}
+
+const raisesNotice = (entry: SymptomEntry) => entry.emergency === true || entry.crisis === true
+
+/**
+ * Whether the whole text is a name of a symptom that raises no notice: "ho" is cough in Vietnamese.
+ * Then an emergency or crisis entry counts only when one of its names starts with the text, so a word
+ * that is one letter from "muốn chết" or starts "hụt hơi" does not raise a notice.
+ */
+function namesOrdinarySymptom(choices: CareSearchChoices, text: PreparedText): boolean {
+    return SYMPTOMS.some(entry => !raisesNotice(entry)
+      && symptomNames(entry, choices).some(name => prepareText(name).folded === text.folded))
+}
+
+type NoticeContext = { ordinary: boolean, toned: PreparedText | undefined }
+
+/**
+ * Whether an emergency or crisis entry that matched stays a match. Text that is exactly an ordinary symptom
+ * needs a name that starts with it. Text typed with accents or tones must match with them kept, so "từ từ"
+ * (gradually) does not raise the notice for "tự tử" (suicide); text typed without them still does.
+ */
+function noticeHolds(rank: number, names: string[], context: NoticeContext): boolean {
+    if (context.ordinary && rank !== MATCH_RANK.START) return false
+    return context.toned === undefined || matchRank(names, context.toned) !== undefined
+}
+
+function matchSymptoms(choices: CareSearchChoices, text: PreparedText, typed: string): SymptomMatches {
     const ranked: Ranked[] = []
     let emergency = false
+    let crisis = false
+    const toned = prepareText(typed, true)
+    const context: NoticeContext = {
+        ordinary: namesOrdinarySymptom(choices, text),
+        toned: toned.folded === text.folded ? undefined : toned
+    }
     for (const entry of SYMPTOMS) {
-        const rank = matchRank([choices.symptomLabel(entry.key), ...entry.aliases], text)
-        if (rank === undefined) continue
+        const names = symptomNames(entry, choices)
+        const rank = matchRank(names, text)
+        if (rank === undefined || (raisesNotice(entry) && !noticeHolds(rank, names, context))) continue
         emergency ||= entry.emergency === true
+        crisis ||= entry.crisis === true
         ranked.push(...symptomRows(entry, choices).map(suggestion => ({ rank, suggestion })))
     }
-    return { ranked, emergency }
+    return { ranked, emergency, crisis }
 }
 
 function matchListed(choices: CareSearchChoices, text: PreparedText): Ranked[] {
@@ -170,10 +217,10 @@ export function careSearch(
     clinicLabel: (facility: Facility) => string
 ): CareSearchResult {
     if (!isCareSearchText(text)) {
-        return { suggestions: [], emergency: false }
+        return { suggestions: [], emergency: false, crisis: false }
     }
     const prepared = prepareText(text)
-    const symptoms = matchSymptoms(choices, prepared)
+    const symptoms = matchSymptoms(choices, prepared, text)
     // A stable sort keeps symptoms, then areas, services, and specialties, in that order within a rank.
     const ranked = [...symptoms.ranked, ...matchListed(choices, prepared)].sort((a, b) => a.rank - b.rank)
     const seen = new Set<string>()
@@ -189,7 +236,8 @@ export function careSearch(
     const shownCare = care.slice(0, careRows)
     return {
         suggestions: [...shownCare, ...clinics.slice(0, CARE_SEARCH_LIMIT - shownCare.length)],
-        emergency: symptoms.emergency
+        emergency: symptoms.emergency,
+        crisis: symptoms.crisis
     }
 }
 

@@ -456,6 +456,7 @@ import { facilityPath } from '~/utils/clinicPath'
 import {
     CARE_SUGGESTION_KIND,
     careFilterForSuggestion,
+    splitSearchWords,
     type CareSearchChoices,
     type CareSuggestion
 } from '~/utils/careSearch'
@@ -721,7 +722,8 @@ const careSearchChoices = computed((): CareSearchChoices => ({
     services: CARE_SERVICES
         .filter(code => offeredCareServices.value.has(code))
         .map(code => ({ code, label: t(CARE_SERVICE_LABEL_KEYS[code]) })),
-    symptomLabel: key => t(`symptoms.${key}`)
+    symptomLabel: key => t(`symptoms.${key}`),
+    symptomWords: key => splitSearchWords(t(`symptomSearchWords.${key}`))
 }))
 
 /**

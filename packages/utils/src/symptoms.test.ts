@@ -19,4 +19,10 @@ describe('SYMPTOMS', () => {
         const emergencies = SYMPTOMS.filter(entry => entry.emergency).map(entry => entry.key)
         expect(emergencies).toEqual(['chestPain', 'troubleBreathing', 'strokeSigns'])
     })
+
+    it('sends thoughts of suicide or self-harm to the crisis notice, apart from the 119 / #7119 notice', () => {
+        const crisis = SYMPTOMS.filter(entry => entry.crisis)
+        expect(crisis.map(entry => entry.key)).toEqual(['suicidalThoughts'])
+        expect(crisis.some(entry => entry.emergency)).toBe(false)
+    })
 })
