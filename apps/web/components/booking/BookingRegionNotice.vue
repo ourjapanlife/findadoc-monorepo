@@ -6,12 +6,17 @@
         <h2 class="text-lg font-semibold">
             {{ t('bookingPage.regionNotice.heading') }}
         </h2>
-        <p class="text-primary-text-muted">
-            {{ t('bookingPage.regionNotice.body', { clinic: clinicName }) }}
+        <p
+            class="text-primary-text-muted"
+            data-testid="clinic-booking-region-body"
+        >
+            {{ hasContact
+                ? t('bookingPage.regionNotice.body', { clinic: clinicName })
+                : t('bookingPage.regionNotice.bodyNoContact') }}
         </p>
 
         <dl
-            v-if="contact"
+            v-if="hasContact"
             class="flex flex-col gap-2 text-sm"
             data-testid="clinic-booking-region-contact"
         >
@@ -34,7 +39,7 @@
                 </dd>
             </div>
             <div
-                v-if="contact.email"
+                v-if="email"
                 class="flex flex-wrap gap-x-2"
             >
                 <dt class="font-medium">
@@ -42,13 +47,13 @@
                 </dt>
                 <dd>
                     <a
-                        :href="`mailto:${contact.email}`"
+                        :href="`mailto:${email}`"
                         class="break-all text-primary underline"
-                    >{{ contact.email }}</a>
+                    >{{ email }}</a>
                 </dd>
             </div>
             <div
-                v-if="contact.website"
+                v-if="websiteHref"
                 class="flex flex-wrap gap-x-2"
             >
                 <dt class="font-medium">
@@ -56,11 +61,12 @@
                 </dt>
                 <dd>
                     <a
-                        :href="contact.website"
+                        :href="websiteHref"
                         class="break-all text-primary underline"
                         target="_blank"
                         rel="noopener noreferrer"
-                    >{{ contact.website }}</a>
+                        data-testid="clinic-booking-region-website"
+                    >{{ websiteLabel }}</a>
                 </dd>
             </div>
         </dl>
@@ -79,12 +85,13 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { BookingForm, Contact } from '@findadoc/graphql'
+import type { BookingForm } from '@findadoc/graphql'
+import { isValidWebsite } from '@findadoc/utils'
 import { fetchClinicById } from '~/utils/clinicFacility'
 import { clinicLandingPath } from '~/utils/clinicLanding'
 import { facilityPath } from '~/utils/clinicPath'
 import { localizedPath } from '~/utils/localePath'
-import { facilityPhone, facilityPhoneHref, type FacilitySearchResult } from '~/utils/searchDirectory'
+import { facilityEmail, facilityPhone, facilityPhoneHref, type FacilitySearchResult } from '~/utils/searchDirectory'
 import { isJapaneseLocale } from '~/utils/activeLocale'
 import { patientClinicName } from '~/utils/booking/clinicBranding'
 
@@ -101,10 +108,18 @@ const { t, locale } = useI18n()
 const clinicName = computed(() => patientClinicName(props.form, String(locale.value)))
 const facility = ref<FacilitySearchResult | null>(null)
 
-const contact = computed<Pick<Contact, 'phone' | 'email' | 'website'> | null>(() => facility.value?.contact ?? null)
 // Stored as E.164: national form on Japanese pages, +81 elsewhere; the link is always E.164.
 const phone = computed(() => facility.value ? facilityPhone(facility.value, isJapaneseLocale(String(locale.value))) : '')
 const phoneHref = computed(() => facility.value ? facilityPhoneHref(facility.value) : '')
+const email = computed(() => facility.value ? facilityEmail(facility.value) : '')
+// Only an https website becomes a link. A bare host or an http address is not shown.
+const websiteHref = computed(() => {
+    const website = facility.value?.contact?.website?.trim() ?? ''
+    return website !== '' && isValidWebsite(website) ? new URL(website).toString() : ''
+})
+const websiteLabel = computed(() => websiteHref.value.replace(/^https:\/\//, '').replace(/\/$/, ''))
+// Without a phone, email, or website the body does not tell the visitor to contact the clinic.
+const hasContact = computed(() => Boolean(phone.value || email.value || websiteHref.value))
 
 const clinicPath = computed(() => {
     if (facility.value) {

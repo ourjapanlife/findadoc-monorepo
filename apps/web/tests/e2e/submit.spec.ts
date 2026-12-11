@@ -38,7 +38,7 @@ test.describe('Submit page', () => {
         })
 
         test('has form fields for location, last name, first name and submit button', async ({ page }) => {
-            await expect(page.getByPlaceholder(enUS.submitPage.location)).toBeVisible()
+            await expect(page.getByTestId('submit-input-googlemaps')).toBeVisible()
             await expect(page.getByPlaceholder(enUS.submitPage.lastName)).toBeVisible()
             await expect(page.getByPlaceholder(enUS.submitPage.firstName)).toBeVisible()
             await expect(page.getByRole('button', { name: enUS.submitPage.submitButton })).toBeVisible()
@@ -50,7 +50,7 @@ test.describe('Submit page', () => {
         })
 
         test('requires a URL starting with https://', async ({ page }) => {
-            const urlInput = page.getByPlaceholder(enUS.submitPage.location)
+            const urlInput = page.getByTestId('submit-input-googlemaps')
             await urlInput.fill('http://example.com')
             await urlInput.blur()
             await expect(page.getByText(enUS.submitPage.googleMapsValidation)).toBeVisible()
@@ -71,7 +71,7 @@ test.describe('Submit page', () => {
         test('asks for one of our clinics or a maps link', async ({ page }) => {
             await page.getByRole('button', { name: enUS.submitPage.submitButton }).click()
             await expect(page.getByTestId('submit-facility-error')).toHaveText(enUS.submitPage.facilityValidation)
-            await page.getByPlaceholder(enUS.submitPage.location).fill('https://www.google.com/maps/place/Hoshi+Hospital')
+            await page.getByTestId('submit-input-googlemaps').fill('https://www.google.com/maps/place/Hoshi+Hospital')
             await expect(page.getByTestId('submit-facility-error')).toBeHidden()
         })
 
@@ -110,12 +110,12 @@ test.describe('Submit page', () => {
         })
 
         test('shows a summary once the maps link is valid', async ({ page }) => {
-            const urlInput = page.getByPlaceholder(enUS.submitPage.location)
+            const urlInput = page.getByTestId('submit-input-googlemaps')
             await urlInput.fill('https://www.google.com/maps/place/Shibuya+Clinic')
             await urlInput.blur()
             await expect(page.getByTestId('submit-preview')).toBeVisible()
             await expect(page.getByTestId('submit-preview')).toContainText('Shibuya Clinic')
-            await expect(page.getByTestId('submit-preview')).toContainText('日本語')
+            await expect(page.getByTestId('submit-preview')).toContainText('Japanese')
         })
     })
 

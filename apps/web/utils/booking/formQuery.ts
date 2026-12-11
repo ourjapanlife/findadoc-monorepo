@@ -14,9 +14,14 @@ import { ErrorCode, type ServerResponse } from '@findadoc/web-base/typedefs/serv
  * Why a public booking call failed. `rateLimited` and `openRequestLimit` have their own
  * sentence on the form, and `regionUnavailable` means the visitor is not in Japan.
  * `smsNotOffered` means the clinic stopped offering SMS after the page loaded.
+ * `unavailable` means the API did not answer or failed on its side, so trying again may work.
  * Anything else is `failed`.
  */
 export type BookingRefusal = 'failed' | 'rateLimited' | 'openRequestLimit' | 'regionUnavailable' | 'smsNotOffered'
+  | 'unavailable'
+
+/** No answer, a timeout, a 5xx, or an error on the API's side: not a refusal of this request. */
+const UNAVAILABLE_CODES: ReadonlySet<string> = new Set([ErrorCode.NETWORK, ErrorCode.INTERNAL_SERVER_ERROR])
 
 export function bookingRefusal(response: Pick<ServerResponse<unknown>, 'errors'>): BookingRefusal {
     const codes = (response.errors ?? []).map(error => error.code)
@@ -32,6 +37,9 @@ export function bookingRefusal(response: Pick<ServerResponse<unknown>, 'errors'>
     if (codes.includes(ErrorCode.SMS_NOT_OFFERED)) {
         return 'smsNotOffered'
     }
+    if (codes.length > 0 && codes.every(code => UNAVAILABLE_CODES.has(code))) {
+        return 'unavailable'
+    }
     return 'failed'
 }
 
@@ -41,6 +49,7 @@ export function isBookingRefusal(value: unknown): value is BookingRefusal {
       || value === 'openRequestLimit'
       || value === 'regionUnavailable'
       || value === 'smsNotOffered'
+      || value === 'unavailable'
 }
 
 /** Both Book page boxes: "I am currently in Japan" and the health-data consent. */

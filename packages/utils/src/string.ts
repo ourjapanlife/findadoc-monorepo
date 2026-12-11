@@ -1,3 +1,5 @@
+import { fitsFieldLimit } from './fieldLimits.js'
+
 export function hasSpecialCharacters(str: string) {
     // eslint-disable-next-line no-useless-escape
     return /[~`!#$%\^&*+=\-\[\]\\';,/{}|\\":<>\?]/g.test(str)
@@ -27,8 +29,36 @@ export function isValidEmail(email: string) {
     return /\S+@\S+\.\S+/.test(email)
 }
 
-export function isValidWebsite(website: string) {
-    return /^((https?:\/\/)?([a-z0-9-]+\.)+[a-z0-9-]{2,}(\/[a-z0-9\-._~:/?#[\]@!$&'()*+,;=]*)?)?$/.test(website)
+/**
+ * A clinic website: an https URL on a domain name, no login, and no spaces, within the field limit.
+ * The domain ends in a letter TLD of two or more letters or an IDN (`xn--`) TLD, so an IP address is refused.
+ * It is parsed with `new URL()`, so any case, a port, a query, and a percent-encoded path pass.
+ * Empty passes because the field is optional; callers that need a value check that themselves.
+ */
+/** A top-level domain as `new URL()` writes it: letters, or punycode for an IDN TLD such as .日本. */
+const WEBSITE_TLD = /^(?:[a-z]{2,}|xn--[a-z0-9-]+)$/
+
+export function isValidWebsite(website: string): boolean {
+    if (website === '') {
+        return true
+    }
+    // `new URL()` also accepts `https:clinic.jp`, which the site cannot link as stored.
+    if (!fitsFieldLimit('website', website) || /\s/.test(website) || !/^https:\/\//i.test(website)) {
+        return false
+    }
+    let url: URL
+    try {
+        url = new URL(website)
+    } catch {
+        return false
+    }
+    const labels = url.hostname.split('.')
+    return url.protocol === 'https:'
+        && labels.length > 1
+        && labels.every(label => label !== '')
+        && WEBSITE_TLD.test(labels.at(-1) ?? '')
+        && url.username === ''
+        && url.password === ''
 }
 
 export function isFloat(float: string) {
