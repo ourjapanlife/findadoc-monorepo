@@ -327,7 +327,14 @@
     "facilityLoading": "Đang tải phòng khám và bệnh viện…",
     "googleMapsNotListed": "Không có trong danh sách? Dán liên kết Google Maps",
     "facilityLoadError": "Không thể tải danh sách phòng khám và bệnh viện. Bạn vẫn có thể dán liên kết Google Maps.",
-    "facilityRetry": "Thử lại"
+    "facilityRetry": "Thử lại",
+    "onlineOnly": "Đây là phòng khám chỉ khám trực tuyến",
+    "onlineOnlyHint": "Chúng tôi đăng các phòng khám trực tuyến được điều hành từ Nhật Bản và khám cho người bệnh sống tại đây. Hãy nhập trang web của phòng khám thay cho liên kết bản đồ.",
+    "onlineWebsite": "Trang web của phòng khám",
+    "onlineWebsiteValidation": "Nhập trang web của phòng khám, bắt đầu bằng https://",
+    "onlineInJapan": "Phòng khám được điều hành từ Nhật Bản và khám cho người bệnh ở Nhật Bản",
+    "onlineInJapanValidation": "Chúng tôi chỉ đăng các phòng khám trực tuyến được điều hành từ Nhật Bản",
+    "previewOnlineClinic": "Phòng khám trực tuyến"
   },
   "searchBar": {
     "allSpecialties": "Mọi loại chăm sóc",
@@ -829,6 +836,7 @@
     "notArchived": "Hồ sơ này chưa được lưu trữ. Tải lại trang để xem.",
     "submissionFacilityRequired": "Chọn một phòng khám hoặc bệnh viện của chúng tôi, hoặc thêm liên kết Google Maps.",
     "submissionMapsUrlInvalid": "Dán liên kết Google Maps của phòng khám hoặc bệnh viện, hoặc chọn một cơ sở của chúng tôi.",
+    "submissionOnlineClinicConflict": "Chỉ nêu phòng khám trực tuyến bằng trang web, không kèm liên kết Google Maps hay một phòng khám của chúng tôi.",
     "submissionFacilityLocked": "Bác sĩ của bài gửi này đã được tạo tại cơ sở của mình nên không thể đổi cơ sở tại đây. Hãy chỉnh sửa bác sĩ thay vào đó.",
     "alreadyHidden": "Cơ sở này đã bị ẩn. Hãy tải lại trang để xem.",
     "notHidden": "Cơ sở này không bị ẩn. Hãy tải lại trang để xem.",

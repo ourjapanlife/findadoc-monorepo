@@ -327,7 +327,14 @@
     "facilityLoading": "医療機関を読み込んでいます…",
     "googleMapsNotListed": "見つからない場合はGoogleマップのリンクを貼り付け",
     "facilityLoadError": "医療機関の一覧を読み込めませんでした。Googleマップのリンクを貼り付けることもできます。",
-    "facilityRetry": "再試行"
+    "facilityRetry": "再試行",
+    "onlineOnly": "オンライン診療のみのクリニックです",
+    "onlineOnlyHint": "日本国内で運営され、日本に住む患者を診療するオンラインクリニックを掲載しています。地図のリンクの代わりにクリニックのウェブサイトを入力してください。",
+    "onlineWebsite": "クリニックのウェブサイト",
+    "onlineWebsiteValidation": "https:// で始まるクリニックのウェブサイトを入力してください",
+    "onlineInJapan": "このクリニックは日本国内で運営され、日本にいる患者を診療しています",
+    "onlineInJapanValidation": "掲載できるのは日本国内で運営されているオンラインクリニックのみです",
+    "previewOnlineClinic": "オンラインクリニック"
   },
   "searchBar": {
     "allSpecialties": "すべての医療",
@@ -829,6 +836,7 @@
     "notArchived": "この記録はアーカイブされていません。ページを再読み込みしてください。",
     "submissionFacilityRequired": "登録済みの医療機関を選ぶか、Googleマップのリンクを追加してください。",
     "submissionMapsUrlInvalid": "医療機関のGoogleマップのリンクを貼り付けるか、登録済みの医療機関を選んでください。",
+    "submissionOnlineClinicConflict": "オンラインクリニックはウェブサイトのみで指定してください。Googleマップのリンクや登録済みの医療機関とは一緒に送れません。",
     "submissionFacilityLocked": "この投稿の医師はすでに医療機関に登録されているため、ここでは医療機関を変更できません。医師の編集画面で変更してください。",
     "alreadyHidden": "この施設はすでに非表示です。ページを再読み込みして確認してください。",
     "notHidden": "この施設は非表示ではありません。ページを再読み込みして確認してください。",

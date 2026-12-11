@@ -327,7 +327,14 @@
     "facilityLoading": "Nilo-load ang mga klinika at ospital…",
     "googleMapsNotListed": "Wala sa listahan? I-paste ang link sa Google Maps",
     "facilityLoadError": "Hindi ma-load ang aming mga klinika at ospital. Maaari ka pa ring mag-paste ng link ng Google Maps.",
-    "facilityRetry": "Subukang muli"
+    "facilityRetry": "Subukang muli",
+    "onlineOnly": "Online lang ang klinikang ito",
+    "onlineOnlyHint": "Inililista namin ang mga online na klinikang pinapatakbo mula sa Japan at tumitingin sa mga pasyenteng nakatira dito. Ilagay ang website ng klinika sa halip na link ng mapa.",
+    "onlineWebsite": "Website ng klinika",
+    "onlineWebsiteValidation": "Ilagay ang website ng klinika, na nagsisimula sa https://",
+    "onlineInJapan": "Pinapatakbo ang klinika mula sa Japan at tumitingin ito sa mga pasyente sa Japan",
+    "onlineInJapanValidation": "Online na klinikang pinapatakbo mula sa Japan lang ang inililista namin",
+    "previewOnlineClinic": "Online na klinika"
   },
   "searchBar": {
     "allSpecialties": "Anumang pangangalaga",
@@ -779,6 +786,7 @@
     "notArchived": "Hindi naka-archive ang record na ito. I-reload ang pahina para makita ito.",
     "submissionFacilityRequired": "Pumili ng isa sa aming mga klinika o ospital, o idagdag ang link nito sa Google Maps.",
     "submissionMapsUrlInvalid": "I-paste ang link ng Google Maps ng klinika o ospital, o pumili ng isa sa amin.",
+    "submissionOnlineClinicConflict": "Ilagay ang online na klinika sa website nito lang, nang walang link ng Google Maps o isa sa mga klinika namin.",
     "submissionFacilityLocked": "Nagawa na ang doktor ng submission na ito sa pasilidad nito, kaya hindi mapapalitan dito ang pasilidad. I-edit na lang ang doktor.",
     "alreadyHidden": "Nakatago na ang pasilidad na ito. I-reload ang page para makita ito.",
     "notHidden": "Hindi nakatago ang pasilidad na ito. I-reload ang page para makita ito.",

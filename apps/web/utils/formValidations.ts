@@ -1,5 +1,5 @@
 import { Locale, type LocalizedNameInput } from '@findadoc/graphql'
-import { validateGoogleMapsUrlInput } from '@findadoc/utils'
+import { fitsFieldLimit, validateGoogleMapsUrlInput } from '@findadoc/utils'
 import { hasJapaneseCharacters,
     hasOnlyValidJapaneseAndLatinCharacters,
     isValidEmail,
@@ -217,6 +217,21 @@ export function validateUserSubmittedFirstName(name: string): boolean {
         return false
     }
     return true
+}
+
+/** An online clinic's website: https, a real host, no sign-in part, and a valid facility website, as the API checks. */
+export function validateOnlineClinicWebsite(website: string): boolean {
+    const trimmed = website.trim()
+    if (!trimmed || !fitsFieldLimit('website', trimmed)) {
+        return false
+    }
+    try {
+        const url = new URL(trimmed)
+        return url.protocol === 'https:' && url.hostname.includes('.') && url.username === '' && url.password === ''
+          && isValidWebsite(trimmed)
+    } catch {
+        return false
+    }
 }
 
 export type MapsPlacePreview = {

@@ -91,6 +91,8 @@ export enum ErrorCode {
     SUBMISSION_FACILITY_REQUIRED = 'SUBMISSION_FACILITY_REQUIRED',
     /** A new doctor submission's Maps link is not an https Google Maps link. */
     SUBMISSION_MAPS_URL_INVALID = 'SUBMISSION_MAPS_URL_INVALID',
+    /** An online-only clinic is named by its website alone, never with a directory facility or a Maps link. */
+    SUBMISSION_ONLINE_CLINIC_CONFLICT = 'SUBMISSION_ONLINE_CLINIC_CONFLICT',
     /** The listing's professional already exists, so its facility cannot change from the submission. */
     SUBMISSION_FACILITY_LOCKED = 'SUBMISSION_FACILITY_LOCKED',
     /** An opening-hours block has a bad time, closes before it opens, or overlaps another. */

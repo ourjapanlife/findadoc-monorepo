@@ -245,6 +245,24 @@ function mapsUrlForApprovalFacility(submission: {
     return submission.google_maps_url ?? ''
 }
 
+/**
+ * The draft facility for an online-only clinic a visitor named by its website. It is marked online, so
+ * moderation opens it with no address or pin, and the moderator fills its names and phone from the site.
+ */
+function onlineClinicDraft(website: string | null | undefined) {
+    const trimmed = website?.trim()
+    if (!trimmed) {
+        return null
+    }
+    return asJsonb(facilityPartialForStorage({
+        nameEn: '',
+        nameJa: '',
+        online: true,
+        contact: { ...createBlankContact(), website: trimmed },
+        healthcareProfessionalIds: []
+    }))
+}
+
 function createBlankContact(googleMapsUrl?: string): gqlTypes.ContactInput {
     return {
         address: createBlankAddress(),
@@ -694,7 +712,7 @@ export const createSubmission = async (
                     google_maps_url: mapsUrl.url,
                     healthcare_professional_name: submissionInput.healthcareProfessionalName ?? '',
                     spoken_languages: asJsonb<gqlTypes.Locale[]>(submissionInput.spokenLanguages ?? []),
-                    facility_partial: null,
+                    facility_partial: onlineClinicDraft(submissionInput.onlineClinicWebsite),
                     healthcare_professionals_partial: null,
                     hps_id: null,
                     facilities_id: facilityId,
@@ -1152,6 +1170,13 @@ export const approveSubmission = async (
                         { field: 'mapLatitude', errorCode: ErrorCode.REQUIRED, httpStatus: 400 },
                         { field: 'mapLongitude', errorCode: ErrorCode.REQUIRED, httpStatus: 400 }
                     ])
+                }
+                // A visitor's online draft starts with empty names; the moderator fills them before approval.
+                const missingNames = (['nameEn', 'nameJa'] as const).filter(field => !facilityInput[field]?.trim())
+                if (missingNames.length > 0) {
+                    throw new SubmissionApprovalValidationError(missingNames.map(field => ({
+                        field, errorCode: ErrorCode.REQUIRED, httpStatus: 400
+                    })))
                 }
                 const storedContact = contactForStorage(
                     facilityInput.contact ?? createBlankContact(),

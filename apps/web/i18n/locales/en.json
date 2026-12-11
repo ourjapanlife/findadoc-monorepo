@@ -204,6 +204,7 @@
     "notArchived": "This record is not archived. Reload the page to see it.",
     "submissionFacilityRequired": "Choose one of our clinics or hospitals, or add its Google Maps link.",
     "submissionMapsUrlInvalid": "Paste a Google Maps link to the clinic or hospital, or choose one of ours.",
+    "submissionOnlineClinicConflict": "Name an online clinic by its website only, without a Google Maps link or one of our clinics.",
     "submissionFacilityLocked": "This submission's doctor was already created at its facility, so the facility cannot change here. Edit the doctor instead.",
     "alreadyHidden": "This facility is already hidden. Reload the page to see it.",
     "notHidden": "This facility is not hidden. Reload the page to see it.",
@@ -420,7 +421,14 @@
     "facilityLoading": "Loading clinics and hospitals…",
     "googleMapsNotListed": "Not listed? Paste its Google Maps link",
     "facilityLoadError": "Could not load our clinics and hospitals. You can still paste a Google Maps link.",
-    "facilityRetry": "Try again"
+    "facilityRetry": "Try again",
+    "onlineOnly": "This is an online-only clinic",
+    "onlineOnlyHint": "We list online clinics that are run from Japan and see patients who live here. Add the clinic's website instead of a map link.",
+    "onlineWebsite": "Clinic website",
+    "onlineWebsiteValidation": "Enter the clinic's website, starting with https://",
+    "onlineInJapan": "The clinic is run from Japan and sees patients in Japan",
+    "onlineInJapanValidation": "We only list online clinics that are run from Japan",
+    "previewOnlineClinic": "Online clinic"
   },
   "searchBar": {
     "allSpecialties": "Any care",

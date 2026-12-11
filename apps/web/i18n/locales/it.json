@@ -158,6 +158,7 @@
     "notArchived": "Questa scheda non è archiviata. Ricarica la pagina per vederla.",
     "submissionFacilityRequired": "Scegli una delle nostre cliniche o ospedali, oppure aggiungi il suo link di Google Maps.",
     "submissionMapsUrlInvalid": "Incolla un link di Google Maps alla clinica o all'ospedale, oppure scegline uno dei nostri.",
+    "submissionOnlineClinicConflict": "Indica una clinica online solo con il suo sito, senza un link di Google Maps né una delle nostre cliniche.",
     "submissionFacilityLocked": "Il medico di questa segnalazione è già stato creato nella sua struttura, quindi la struttura non può essere cambiata qui. Modifica invece il medico.",
     "alreadyHidden": "Questa struttura è già nascosta. Ricarica la pagina per vederlo.",
     "notHidden": "Questa struttura non è nascosta. Ricarica la pagina per vederlo.",
@@ -374,7 +375,14 @@
     "facilityLoading": "Caricamento di cliniche e ospedali…",
     "googleMapsNotListed": "Non c'è? Incolla il link di Google Maps",
     "facilityLoadError": "Impossibile caricare le nostre cliniche e ospedali. Puoi comunque incollare un link di Google Maps.",
-    "facilityRetry": "Riprova"
+    "facilityRetry": "Riprova",
+    "onlineOnly": "È una clinica solo online",
+    "onlineOnlyHint": "Inseriamo le cliniche online gestite dal Giappone che visitano pazienti che vivono qui. Inserisci il sito della clinica invece di un link alla mappa.",
+    "onlineWebsite": "Sito web della clinica",
+    "onlineWebsiteValidation": "Inserisci il sito della clinica, che inizia con https://",
+    "onlineInJapan": "La clinica è gestita dal Giappone e visita pazienti in Giappone",
+    "onlineInJapanValidation": "Inseriamo solo cliniche online gestite dal Giappone",
+    "previewOnlineClinic": "Clinica online"
   },
   "searchBar": {
     "allSpecialties": "Tutte le cure",

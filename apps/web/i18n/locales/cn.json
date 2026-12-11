@@ -321,7 +321,14 @@
     "facilityLoading": "正在加载诊所和医院…",
     "googleMapsNotListed": "没有找到？请粘贴 Google 地图链接",
     "facilityLoadError": "无法加载诊所和医院列表。您仍可粘贴 Google 地图链接。",
-    "facilityRetry": "重试"
+    "facilityRetry": "重试",
+    "onlineOnly": "这是一家仅提供线上诊疗的诊所",
+    "onlineOnlyHint": "我们收录在日本运营、为居住在日本的患者诊疗的线上诊所。请填写诊所网站，而不是地图链接。",
+    "onlineWebsite": "诊所网站",
+    "onlineWebsiteValidation": "请输入以 https:// 开头的诊所网站",
+    "onlineInJapan": "该诊所在日本运营，为在日本的患者诊疗",
+    "onlineInJapanValidation": "我们只收录在日本运营的线上诊所",
+    "previewOnlineClinic": "线上诊所"
   },
   "searchBar": {
     "allSpecialties": "所有医疗",
@@ -823,6 +830,7 @@
     "notArchived": "此记录未归档。请重新加载页面查看。",
     "submissionFacilityRequired": "请选择我们收录的诊所或医院，或添加其 Google 地图链接。",
     "submissionMapsUrlInvalid": "请粘贴诊所或医院的 Google 地图链接，或选择我们收录的诊所或医院。",
+    "submissionOnlineClinicConflict": "线上诊所只需填写其网站，不能同时填写 Google 地图链接或选择我们收录的诊所。",
     "submissionFacilityLocked": "此提交的医生已在其机构中创建，因此无法在此更改机构。请改为编辑该医生。",
     "alreadyHidden": "此机构已被隐藏。请重新加载页面查看。",
     "notHidden": "此机构未被隐藏。请重新加载页面查看。",

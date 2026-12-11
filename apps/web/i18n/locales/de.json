@@ -321,7 +321,14 @@
     "facilityLoading": "Praxen und Krankenhäuser werden geladen…",
     "googleMapsNotListed": "Nicht dabei? Google-Maps-Link einfügen",
     "facilityLoadError": "Praxen und Krankenhäuser konnten nicht geladen werden. Sie können trotzdem einen Google-Maps-Link einfügen.",
-    "facilityRetry": "Erneut versuchen"
+    "facilityRetry": "Erneut versuchen",
+    "onlineOnly": "Dies ist eine reine Online-Praxis",
+    "onlineOnlyHint": "Wir führen Online-Praxen, die von Japan aus betrieben werden und Patienten behandeln, die hier leben. Geben Sie statt eines Kartenlinks die Website der Praxis an.",
+    "onlineWebsite": "Website der Praxis",
+    "onlineWebsiteValidation": "Geben Sie die Website der Praxis ein, beginnend mit https://",
+    "onlineInJapan": "Die Praxis wird von Japan aus betrieben und behandelt Patienten in Japan",
+    "onlineInJapanValidation": "Wir führen nur Online-Praxen, die von Japan aus betrieben werden",
+    "previewOnlineClinic": "Online-Praxis"
   },
   "searchBar": {
     "allSpecialties": "Jede Versorgung",
@@ -920,6 +927,7 @@
     "notArchived": "Dieser Eintrag ist nicht archiviert. Laden Sie die Seite neu, um ihn zu sehen.",
     "submissionFacilityRequired": "Wählen Sie eine unserer Praxen oder Krankenhäuser oder fügen Sie den Google-Maps-Link hinzu.",
     "submissionMapsUrlInvalid": "Fügen Sie einen Google-Maps-Link zur Praxis oder zum Krankenhaus ein oder wählen Sie eine unserer Einrichtungen.",
+    "submissionOnlineClinicConflict": "Geben Sie eine Online-Praxis nur mit ihrer Website an, ohne Google-Maps-Link und ohne eine unserer Einrichtungen.",
     "submissionFacilityLocked": "Die Ärztin oder der Arzt dieser Einreichung wurde bereits bei der Einrichtung angelegt, daher kann die Einrichtung hier nicht geändert werden. Bearbeiten Sie stattdessen die Ärztin oder den Arzt.",
     "alreadyHidden": "Diese Einrichtung ist bereits ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
     "notHidden": "Diese Einrichtung ist nicht ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
