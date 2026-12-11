@@ -6,8 +6,12 @@ import { CareService, Specialty } from '@findadoc/graphql'
  * It is not diagnosis, triage, or advice. Our own rules, written from the departments' usual scope; do
  * not copy another site's mapping.
  *
- * An emergency entry shows the 119 / #7119 notice before any suggestion. The list improves from
- * feedback; a change keeps every emergency entry and adds a test for it.
+ * An emergency entry shows the 119 / #7119 notice before any suggestion, and a crisis entry shows the 119 and
+ * crisis-line notice. The list improves from feedback; a change keeps every emergency and crisis entry and adds
+ * a test for it.
+ *
+ * `aliases` are English and Japanese and are searched on every page. Each locale adds its own words under
+ * `symptomSearchWords.*` in its locale file.
  */
 
 export type SymptomEntry = {
@@ -18,7 +22,9 @@ export type SymptomEntry = {
     readonly services?: readonly CareService[]
     /** Show the 119 / #7119 notice first. */
     readonly emergency?: boolean
-    /** Words people type, in English and Japanese, on top of the label in each locale. */
+    /** Thoughts of suicide or self-harm: show the 119 and crisis-line notice first. */
+    readonly crisis?: boolean
+    /** Words people type, in English and Japanese, on top of the label and words in each locale. */
     readonly aliases: readonly string[]
 }
 
@@ -192,5 +198,14 @@ export const SYMPTOMS: readonly SymptomEntry[] = [
         aliases: ['tired', 'tiredness', 'always tired', 'exhausted', 'exhaustion', 'fatigue', 'fatigued', 'no energy',
             'low energy', 'sleepy all the time', 'worn out', 'run down',
             '疲れ', 'つかれ', '疲れやすい', 'だるい', 'だるさ', '倦怠感', '疲労', '元気が出ない', '体がだるい']
+    },
+    {
+        key: 'suicidalThoughts',
+        specialties: [Specialty.Psychiatry, Specialty.PsychosomaticMedicine],
+        crisis: true,
+        aliases: ['suicide', 'suicidal', 'want to die', 'wanna die', 'kill myself', 'end my life', 'end it all',
+            'no reason to live', 'self harm', 'self-harm', 'hurt myself', 'hurting myself', 'cutting myself', 'overdose',
+            '死にたい', '自殺', '消えたい', '生きていたくない', '生きるのがつらい', '自傷', 'リストカット', 'リスカ',
+            '自分を傷つけ', 'オーバードーズ']
     }
 ]

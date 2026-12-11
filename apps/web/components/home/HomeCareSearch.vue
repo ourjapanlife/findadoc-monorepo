@@ -59,6 +59,7 @@ import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
 import {
     CARE_SUGGESTION_KIND,
     careFilterForSuggestion,
+    splitSearchWords,
     type CareSearchChoices,
     type PickedCare,
     type CareSuggestion
@@ -96,7 +97,8 @@ const careSearchChoices = computed((): CareSearchChoices => {
             .map(option => ({ code: option.code, label: option.displayText })),
         services: CARE_SERVICES.filter(code => services.has(code))
             .map(code => ({ code, label: t(CARE_SERVICE_LABEL_KEYS[code]) })),
-        symptomLabel: key => t(`symptoms.${key}`)
+        symptomLabel: key => t(`symptoms.${key}`),
+        symptomWords: key => splitSearchWords(t(`symptomSearchWords.${key}`))
     }
 })
 

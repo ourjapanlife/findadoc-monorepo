@@ -15,7 +15,7 @@ import {
     type SymptomEntry
 } from '@findadoc/utils'
 import { matchDirectoryFacilities } from '~/utils/directoryFacilityMatch'
-import { matchRank, prepareText, type PreparedText } from '~/utils/searchTextMatch'
+import { MATCH_RANK, matchRank, prepareText, type PreparedText } from '~/utils/searchTextMatch'
 
 /**
  * The search box: one box that finds a symptom, a care area, a doctor specialty, a clinic
@@ -56,6 +56,8 @@ export type CareSearchResult = {
     suggestions: CareSuggestion[]
     /** A matched symptom can be an emergency: show the 119 / #7119 notice first. */
     emergency: boolean
+    /** Thoughts of suicide or self-harm: show the 119 and crisis-line notice first. */
+    crisis: boolean
 }
 
 /** At most this many rows in all, care first. */
@@ -72,6 +74,13 @@ export type CareSearchChoices = {
     services: readonly { code: CareService, label: string }[]
     /** A symptom's label in the reader's language. */
     symptomLabel: (key: string) => string
+    /** Words people type for a symptom in the reader's language, on top of the shared aliases. */
+    symptomWords?: (key: string) => readonly string[]
+}
+
+/** The words in a `symptomSearchWords.*` message, which separates them with semicolons. */
+export function splitSearchWords(message: string): string[] {
+    return message.split(/[;；]/).map(word => word.trim()).filter(Boolean)
 }
 
 /**
@@ -124,16 +133,37 @@ function symptomRows(entry: SymptomEntry, choices: CareSearchChoices): CareSugge
     return [...services, ...specialties].slice(0, ROWS_PER_SYMPTOM)
 }
 
-function matchSymptoms(choices: CareSearchChoices, text: PreparedText): { ranked: Ranked[], emergency: boolean } {
+type SymptomMatches = { ranked: Ranked[], emergency: boolean, crisis: boolean }
+
+function symptomNames(entry: SymptomEntry, choices: CareSearchChoices): string[] {
+    return [choices.symptomLabel(entry.key), ...entry.aliases, ...choices.symptomWords?.(entry.key) ?? []]
+}
+
+const raisesNotice = (entry: SymptomEntry) => entry.emergency === true || entry.crisis === true
+
+/**
+ * Whether the whole text is a name of a symptom that raises no notice: "ho" is cough in Vietnamese.
+ * Then an emergency or crisis entry counts only when one of its names starts with the text, so a word
+ * that is one letter from "muốn chết" or starts "hụt hơi" does not raise a notice.
+ */
+function namesOrdinarySymptom(choices: CareSearchChoices, text: PreparedText): boolean {
+    return SYMPTOMS.some(entry => !raisesNotice(entry)
+      && symptomNames(entry, choices).some(name => prepareText(name).folded === text.folded))
+}
+
+function matchSymptoms(choices: CareSearchChoices, text: PreparedText): SymptomMatches {
     const ranked: Ranked[] = []
     let emergency = false
+    let crisis = false
+    const ordinary = namesOrdinarySymptom(choices, text)
     for (const entry of SYMPTOMS) {
-        const rank = matchRank([choices.symptomLabel(entry.key), ...entry.aliases], text)
-        if (rank === undefined) continue
+        const rank = matchRank(symptomNames(entry, choices), text)
+        if (rank === undefined || (ordinary && raisesNotice(entry) && rank !== MATCH_RANK.START)) continue
         emergency ||= entry.emergency === true
+        crisis ||= entry.crisis === true
         ranked.push(...symptomRows(entry, choices).map(suggestion => ({ rank, suggestion })))
     }
-    return { ranked, emergency }
+    return { ranked, emergency, crisis }
 }
 
 function matchListed(choices: CareSearchChoices, text: PreparedText): Ranked[] {
@@ -170,7 +200,7 @@ export function careSearch(
     clinicLabel: (facility: Facility) => string
 ): CareSearchResult {
     if (!isCareSearchText(text)) {
-        return { suggestions: [], emergency: false }
+        return { suggestions: [], emergency: false, crisis: false }
     }
     const prepared = prepareText(text)
     const symptoms = matchSymptoms(choices, prepared)
@@ -189,7 +219,8 @@ export function careSearch(
     const shownCare = care.slice(0, careRows)
     return {
         suggestions: [...shownCare, ...clinics.slice(0, CARE_SEARCH_LIMIT - shownCare.length)],
-        emergency: symptoms.emergency
+        emergency: symptoms.emergency,
+        crisis: symptoms.crisis
     }
 }
 
