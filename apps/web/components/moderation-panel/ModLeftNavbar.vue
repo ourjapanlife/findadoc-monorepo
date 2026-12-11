@@ -1,6 +1,6 @@
 <template>
     <aside
-        class="w-full min-w-0 shrink-0 rounded-xl border
+        class="relative w-full min-w-0 shrink-0 rounded-xl border
         border-accent-bg bg-secondary-bg p-4
         shadow-sm transition-[width,padding] duration-200 ease-out md:max-h-full
         md:self-stretch md:overflow-y-auto md:py-6"

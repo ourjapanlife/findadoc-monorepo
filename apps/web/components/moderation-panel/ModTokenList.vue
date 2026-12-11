@@ -7,15 +7,20 @@
         <li
             v-for="(label, index) in labels"
             :key="`${index}-${label}`"
-            class="flex max-w-full min-w-0 items-center gap-1"
+            class="chip max-w-full min-w-0 gap-1"
+            :class="removable && isEditing ? 'pr-1' : ''"
             data-testid="mod-token"
         >
-            <ChipTag :label="label" />
+            <ChipTag
+                :label="label"
+                bare
+            />
             <button
                 v-if="removable && isEditing"
                 type="button"
-                class="inline-flex size-8 shrink-0 items-center justify-center rounded-full text-lg leading-none
-                    text-primary-text hover:bg-accent-bg"
+                class="inline-flex size-6 shrink-0 items-center justify-center rounded-full text-base leading-none
+                    text-primary-text-muted transition-colors hover:bg-accent-bg hover:text-primary-text
+                    focus-visible:outline-2 focus-visible:outline-primary"
                 :aria-label="t('modTokenList.remove', { name: label })"
                 data-testid="mod-token-remove"
                 @click="remove(index)"
@@ -40,8 +45,8 @@ import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 
 /*
  * The chosen values of a moderation picker. An empty list says "None selected" instead of
- * leaving a blank gap, and in edit mode each chip has its own × so a value can be removed
- * without reopening the search. The parent removes the value at the emitted index.
+ * leaving a blank gap, and in edit mode each chip has its own × inside it, so a value can be
+ * removed without reopening the search. The parent removes the value at the emitted index.
  */
 const props = defineProps<{
     labels: string[]
