@@ -1091,7 +1091,8 @@
     "unprotectedSex": "避妊せずに性交した",
     "stiWorry": "性感染症が心配",
     "emergencyContraceptionNeed": "緊急避妊",
-    "lowMood": "気分の落ち込み・不安・不眠"
+    "lowMood": "気分の落ち込み・不安・不眠",
+    "fatigue": "疲れ・だるさ"
   },
   "search": {
     "filters": "絞り込み",

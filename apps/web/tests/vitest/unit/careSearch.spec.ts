@@ -206,3 +206,37 @@ describe('everyday sexual-health and pregnancy phrases', () => {
         expect(codes(first('unwanted pregnancy'))).to.include(CareService.Abortion)
     })
 })
+
+describe('everyday mood and tiredness phrases', () => {
+    const GENERAL: CareSearchChoices = {
+        areas: [],
+        specialties: [Specialty.Psychiatry, Specialty.PsychosomaticMedicine, Specialty.InternalMedicine, Specialty.FamilyMedicine]
+            .map(code => ({ code, label: code })),
+        services: [],
+        symptomLabel: key => key
+    }
+    const symptomKeys = (text: string) => careSearchSuggestions(text, GENERAL, [], label)
+        .flatMap(suggestion => (suggestion.kind === 'specialty' && suggestion.symptom ? [suggestion.symptom.key] : []))
+
+    it('finds mood care for sad, said on its own or in a sentence', () => {
+        for (const text of ['sad', 'I\'m sad', 'I feel so sad', 'feeling down', '悲しい', '気分が落ち込んでいる']) {
+            expect(symptomKeys(text), text).to.include('lowMood')
+        }
+    })
+
+    it('finds a general doctor for tiredness', () => {
+        for (const text of ['tired', 'I am always tired', 'exhausted', 'no energy', 'だるい', '疲れやすい']) {
+            expect(symptomKeys(text), text).to.include('fatigue')
+            expect(codes(careSearchSuggestions(text, GENERAL, [], label)), text).to.include(Specialty.InternalMedicine)
+        }
+    })
+
+    it('still finds a family doctor for low mood when no psychiatrist is listed', () => {
+        const familyOnly = { ...GENERAL, specialties: [{ code: Specialty.FamilyMedicine, label: 'Family' }] }
+        expect(codes(careSearchSuggestions('I feel sad', familyOnly, [], label))).to.deep.equal([Specialty.FamilyMedicine])
+    })
+
+    it('does not raise the emergency notice for mood or tiredness', () => {
+        expect(careSearch('sad and tired', GENERAL, [], label).emergency).to.equal(false)
+    })
+})

@@ -176,9 +176,21 @@ export const SYMPTOMS: readonly SymptomEntry[] = [
     },
     {
         key: 'lowMood',
-        specialties: [Specialty.Psychiatry, Specialty.PsychosomaticMedicine],
-        aliases: ['depressed', 'depression', 'feel sad', 'anxious', 'anxiety', 'panic attack', 'stress', 'burnout',
+        specialties: [Specialty.Psychiatry, Specialty.PsychosomaticMedicine, Specialty.FamilyMedicine],
+        aliases: ['depressed', 'depression', 'sad', 'sadness', 'unhappy', 'feeling down', 'feel down', 'low mood',
+            'hopeless', 'lonely', 'cant stop crying', 'can\'t stop crying', 'anxious', 'anxiety',
+            'worried all the time', 'panic attack', 'stress', 'stressed', 'burnout', 'burned out', 'burnt out',
             'cant sleep', 'can\'t sleep', 'insomnia', 'counseling', 'therapist', 'mental health',
-            'うつ', '不安', 'パニック', '眠れない', '不眠', 'ストレス', 'カウンセリング']
+            'うつ', '鬱', '憂うつ', '憂鬱', '落ち込', '気分が沈む', '悲しい', '寂しい', '涙が止まらない', '不安',
+            'パニック', '眠れない', '不眠', 'ストレス', '燃え尽き', 'カウンセリング']
+    },
+    {
+        // Tiredness that lasts has many causes; a general doctor looks first, and mood is one of them.
+        key: 'fatigue',
+        specialties: [Specialty.InternalMedicine, Specialty.FamilyMedicine, Specialty.GeneralMedicine,
+            Specialty.PsychosomaticMedicine],
+        aliases: ['tired', 'tiredness', 'always tired', 'exhausted', 'exhaustion', 'fatigue', 'fatigued', 'no energy',
+            'low energy', 'sleepy all the time', 'worn out', 'run down',
+            '疲れ', 'つかれ', '疲れやすい', 'だるい', 'だるさ', '倦怠感', '疲労', '元気が出ない', '体がだるい']
     }
 ]
