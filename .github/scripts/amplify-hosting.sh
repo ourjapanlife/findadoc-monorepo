@@ -1,30 +1,36 @@
 #!/usr/bin/env bash
-# Publish apps/web/.output/public to the findadoc-web Amplify app, or delete a preview branch.
-# Usage: amplify-hosting.sh deploy <branch>
-#        amplify-hosting.sh delete <branch>
+# Publish a built site to an Amplify app made by AmplifySiteStack, or delete a preview branch.
+# Usage: amplify-hosting.sh deploy <app-name> <branch> <publish-dir>
+#        amplify-hosting.sh delete <app-name> <branch>
 set -euo pipefail
 
-APP_NAME="findadoc-web"
 REGION="${AWS_REGION:-ap-northeast-1}"
 ACTION="${1:-}"
-BRANCH="${2:-}"
+APP_NAME="${2:-}"
+BRANCH="${3:-}"
+PUBLISH_DIR="${4:-}"
 
 if [[ "$ACTION" != "deploy" && "$ACTION" != "delete" ]]; then
-    echo "usage: amplify-hosting.sh deploy|delete <branch>" >&2
+    echo "usage: amplify-hosting.sh deploy <app-name> <branch> <publish-dir> | delete <app-name> <branch>" >&2
     exit 1
 fi
-if [[ -z "$BRANCH" ]]; then
-    echo "branch name is required" >&2
+if [[ -z "$APP_NAME" || -z "$BRANCH" ]]; then
+    echo "app name and branch name are required" >&2
+    exit 1
+fi
+if [[ "$ACTION" == "deploy" && -z "$PUBLISH_DIR" ]]; then
+    echo "publish directory is required" >&2
     exit 1
 fi
 
-APP_ID="$(aws amplify list-apps --region "$REGION" --query "apps[?name=='${APP_NAME}'].appId | [0]" --output text)"
-if [[ -z "$APP_ID" || "$APP_ID" == "None" ]]; then
+# The name is compared as data, so a quote in it cannot break the lookup.
+APP_ID="$(aws amplify list-apps --region "$REGION" --output json     | jq -r --arg name "$APP_NAME" '[.apps[] | select(.name == $name) | .appId][0] // empty')"
+if [[ -z "$APP_ID" ]]; then
     if [[ "$ACTION" == "delete" ]]; then
         echo "${APP_NAME} is not deployed; nothing to delete"
         exit 0
     fi
-    echo "${APP_NAME} is not deployed. Deploy the FindadocWeb stack first." >&2
+    echo "${APP_NAME} is not deployed. Deploy its CDK stack first." >&2
     exit 1
 fi
 
@@ -40,9 +46,8 @@ if [[ "$ACTION" == "delete" ]]; then
     exit 0
 fi
 
-PUBLISH_DIR="apps/web/.output/public"
 if [[ ! -f "${PUBLISH_DIR}/index.html" ]]; then
-    echo "missing ${PUBLISH_DIR}/index.html. Run pnpm --filter @findadoc/web build first." >&2
+    echo "missing ${PUBLISH_DIR}/index.html. Build the app first." >&2
     exit 1
 fi
 

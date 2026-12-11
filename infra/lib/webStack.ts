@@ -1,20 +1,11 @@
-import { readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
-import { CfnOutput, Duration, Stack, type StackProps } from 'aws-cdk-lib'
-import { CfnApp, CfnBranch, CfnDomain } from 'aws-cdk-lib/aws-amplify'
-import { OpenIdConnectProvider, PolicyStatement, Role, WebIdentityPrincipal } from 'aws-cdk-lib/aws-iam'
+import type { CfnApp } from 'aws-cdk-lib/aws-amplify'
 import type { Construct } from 'constructs'
+import { AmplifySiteStack, amplifyCustomHeaders, type AmplifySiteStackProps, type HeaderRule } from './amplifySiteStack.js'
 
-export interface WebStackProps extends StackProps {
-    domainName: string
-    branchName: string
-    repository: string
-    // The sub claim before :ref:... or :pull_request, as GitHub issues it.
-    subjectPrefix: string
-    deployRoleName: string
-    previewRoleName: string
-}
+export { SECURITY_HEADERS } from './amplifySiteStack.js'
+
+export type WebStackProps = Pick<AmplifySiteStackProps,
+    'env' | 'domainName' | 'branchName' | 'repository' | 'subjectPrefix' | 'deployRoleName' | 'previewRoleName'>
 
 // Every site locale but the default, as in packages/web-base/i18n/localeList.ts.
 // `test/siteRules.test.ts` checks the two match.
@@ -42,162 +33,28 @@ function clientTreeRule(): { source: string, target: string, status: string } {
     }
 }
 
-const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '../..')
-
-// Hosts the site on Amplify. The apex and the wildcard are names on the
-// existing findadoc.jp zone. Amplify writes those Route 53 records because
-// the zone is in this account. The apex is an alias A record, and that write
-// replaces the A record already on findadoc.jp. A deeper name that already
-// has a record, such as www, stays on that record: the wildcard does not
-// override it.
-//
-// Pull request previews are separate Amplify branches. They are not names
-// under findadoc.jp, because the wildcard serves the production branch.
-export class WebStack extends Stack {
+/**
+ * The findadoc.jp site: the apex, which redirects to www, and every `*.findadoc.jp` name, including clinic
+ * hostnames. The apex is an alias A record that Amplify writes on the existing zone. Pull request previews
+ * are not names under findadoc.jp, because the wildcard serves the production branch.
+ */
+export class WebStack extends AmplifySiteStack {
     constructor(scope: Construct, id: string, props: WebStackProps) {
-        super(scope, id, props)
-
-        const app = new CfnApp(this, 'WebApp', {
-            name: 'findadoc-web',
-            platform: 'WEB',
-            description: 'findadoc.jp site',
-            buildSpec: siteBuildSpec(),
-            customRules: siteRules(props.domainName),
-            customHeaders: siteHeaders(),
-        })
-
-        const branch = new CfnBranch(this, 'ProductionBranch', {
-            appId: app.attrAppId,
-            branchName: props.branchName,
-            stage: 'PRODUCTION',
-            enableAutoBuild: false,
-            description: 'Production site',
-        })
-
-        const domain = new CfnDomain(this, 'SiteDomain', {
-            appId: app.attrAppId,
-            domainName: props.domainName,
+        super(scope, id, {
+            ...props,
+            appName: 'findadoc-web',
+            appDescription: 'findadoc.jp site',
+            branchDescription: 'Production site',
             // An empty prefix is the apex. The wildcard does not include it,
             // and a browser cannot open https://*.findadoc.jp.
-            subDomainSettings: [
-                {
-                    branchName: branch.attrBranchName,
-                    prefix: '',
-                },
-                {
-                    branchName: branch.attrBranchName,
-                    prefix: '*',
-                },
-            ],
+            subdomainPrefixes: ['', '*'],
+            packageName: '@findadoc/web',
+            // `nuxi generate` writes index.html here.
+            outputDirectory: 'apps/web/.output/public',
+            customRules: siteRules(props.domainName),
+            headerRules: siteHeaderRules(),
         })
-
-        const providerArn = OpenIdConnectProvider.fromOpenIdConnectProviderArn(
-            this,
-            'GithubOidcProvider',
-            `arn:aws:iam::${this.account}:oidc-provider/token.actions.githubusercontent.com`,
-        ).openIdConnectProviderArn
-
-        const deployRole = githubWebRole(this, 'DeployRole', {
-            providerArn,
-            roleName: props.deployRoleName,
-            subject: `${props.subjectPrefix}:ref:refs/heads/${props.branchName}`,
-            description: `GitHub Actions publish of ${props.repository} to the Amplify production branch`,
-        })
-        grantAmplifyBranch(deployRole, this, props.branchName, false)
-
-        const previewRole = githubWebRole(this, 'PreviewRole', {
-            providerArn,
-            roleName: props.previewRoleName,
-            subject: `${props.subjectPrefix}:pull_request`,
-            description: `GitHub Actions Amplify previews for ${props.repository}`,
-        })
-        grantAmplifyBranch(previewRole, this, 'pr-*', true)
-
-        new CfnOutput(this, 'AmplifyAppId', { value: app.attrAppId })
-        new CfnOutput(this, 'AmplifyDefaultDomain', { value: app.attrDefaultDomain })
-        new CfnOutput(this, 'ApexUrl', { value: `https://${domain.attrDomainName}` })
-        new CfnOutput(this, 'WildcardName', { value: `*.${domain.attrDomainName}` })
-        new CfnOutput(this, 'CertificateRecord', { value: domain.attrCertificateRecord })
-        new CfnOutput(this, 'WebDeployRoleArn', { value: deployRole.roleArn })
-        new CfnOutput(this, 'WebPreviewRoleArn', { value: previewRole.roleArn })
     }
-}
-
-function githubWebRole(scope: Construct, id: string, props: {
-    providerArn: string
-    roleName: string
-    subject: string
-    description: string
-}): Role {
-    return new Role(scope, id, {
-        roleName: props.roleName,
-        description: props.description,
-        maxSessionDuration: Duration.hours(1),
-        assumedBy: new WebIdentityPrincipal(props.providerArn, {
-            StringEquals: {
-                'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
-                'token.actions.githubusercontent.com:sub': props.subject,
-            },
-        }),
-    })
-}
-
-// Publishing a branch needs the deploy APIs on that branch. Creating and
-// deleting a branch is only for previews. ListApps has no resource type.
-function grantAmplifyBranch(role: Role, stack: Stack, branchName: string, manageBranch: boolean): void {
-    const appArn = `arn:aws:amplify:${stack.region}:${stack.account}:apps/*`
-    const branchArn = `${appArn}/branches/${branchName}`
-
-    role.addToPolicy(new PolicyStatement({
-        actions: ['amplify:ListApps'],
-        resources: ['*'],
-    }))
-    role.addToPolicy(new PolicyStatement({
-        actions: ['amplify:GetApp'],
-        resources: [appArn],
-    }))
-    role.addToPolicy(new PolicyStatement({
-        actions: [
-            'amplify:GetBranch',
-            'amplify:CreateDeployment',
-            'amplify:StartDeployment',
-            'amplify:GetJob',
-            'amplify:ListJobs',
-            ...(manageBranch ? ['amplify:CreateBranch', 'amplify:DeleteBranch'] : []),
-        ],
-        resources: [branchArn, `${branchArn}/*`],
-    }))
-}
-
-// `nuxi generate` writes index.html under apps/web/.output/public.
-// Versions follow the repo pin so a console build matches CI.
-function siteBuildSpec(): string {
-    const nodeVersion = readFileSync(join(repoRoot, '.nvmrc'), 'utf8').trim()
-    const rootPackage = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')) as { packageManager: string }
-    const pnpmVersion = rootPackage.packageManager.replace(/^pnpm@/, '')
-
-    return [
-        'version: 1',
-        'frontend:',
-        '  phases:',
-        '    preBuild:',
-        '      commands:',
-        `        - nvm install ${nodeVersion}`,
-        `        - nvm use ${nodeVersion}`,
-        '        - corepack enable',
-        `        - corepack prepare pnpm@${pnpmVersion} --activate`,
-        '        - pnpm install --frozen-lockfile',
-        '    build:',
-        '      commands:',
-        '        - export NODE_OPTIONS=--max-old-space-size=4096',
-        '        - pnpm --filter @findadoc/graphql build',
-        '        - pnpm --filter @findadoc/utils build',
-        '        - pnpm --filter @findadoc/web build',
-        '  artifacts:',
-        '    baseDirectory: apps/web/.output/public',
-        '    files:',
-        "      - '**/*'",
-    ].join('\n')
 }
 
 /** Any path that ends in `.md`, in Amplify's `</regex/>` source form. */
@@ -240,8 +97,6 @@ export function siteRules(domainName = 'findadoc.jp'): CfnApp.CustomRuleProperty
     ]
 }
 
-type HeaderRule = { pattern: string, headers: Array<{ key: string, value: string }> }
-
 /**
  * Markdown twins are copies of pages for agents, listed in `llms.txt`. Search engines index the HTML page
  * instead: `noindex` keeps a twin from competing with its page. Agents that fetch a twin still read it.
@@ -256,19 +111,6 @@ const TEXT_FILE_TYPES = [
 ]
 
 /**
- * Sent with every response. HSTS keeps visitors on HTTPS. The frame rules stop another site from framing the
- * booking, sign-in, and dashboard pages. A full Content-Security-Policy is a separate change: the pages run
- * inline scripts, Auth0, Google Maps and analytics.
- */
-export const SECURITY_HEADERS = [
-    { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
-    { key: 'X-Content-Type-Options', value: 'nosniff' },
-    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-    { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-    { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" },
-]
-
-/**
  * Hashed build files never change at one URL, so browsers may keep them for a year without asking again.
  * Only scripts and styles: `/_nuxt/builds/latest.json` changes with every deploy and must stay revalidated.
  */
@@ -276,11 +118,11 @@ const IMMUTABLE_ASSET_PATTERNS = ['/_nuxt/*.js', '/_nuxt/*.css']
 const IMMUTABLE_CACHE = 'public, max-age=31536000, immutable'
 
 /**
- * Specific patterns come first and the sitewide security headers last. The Amplify guide does not say whether a
- * request that matches several patterns gets all of them, so no two patterns set the same key, and the order
- * keeps the content types and asset cache right either way. `check-site-urls.sh` checks both after a deploy.
+ * The site's header rules. `amplifyCustomHeaders` adds the security headers on every path after them. No two
+ * patterns set the same key, and the order keeps the content types and asset cache right either way.
+ * `check-site-urls.sh` checks both after a deploy.
  */
-function headerRules(): HeaderRule[] {
+function siteHeaderRules(): HeaderRule[] {
     return [
         ...TEXT_FILE_TYPES.map(({ pattern, contentType }) => ({
             pattern,
@@ -293,23 +135,10 @@ function headerRules(): HeaderRule[] {
             pattern,
             headers: [{ key: 'Cache-Control', value: IMMUTABLE_CACHE }],
         })),
-        { pattern: '**', headers: SECURITY_HEADERS },
     ]
 }
 
 /** Amplify custom headers, as customHttp.yml. Exported for `test/siteRules.test.ts`. */
 export function siteHeaders(): string {
-    // Values are single-quoted YAML, where a quote is written twice.
-    const quoted = (value: string) => `'${value.replaceAll("'", "''")}'`
-    return [
-        'customHeaders:',
-        ...headerRules().flatMap(({ pattern, headers }) => [
-            `  - pattern: ${quoted(pattern)}`,
-            '    headers:',
-            ...headers.flatMap(({ key, value }) => [
-                `      - key: ${quoted(key)}`,
-                `        value: ${quoted(value)}`,
-            ]),
-        ]),
-    ].join('\n')
+    return amplifyCustomHeaders(siteHeaderRules())
 }

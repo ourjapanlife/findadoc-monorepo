@@ -43,6 +43,11 @@ describe('API CORS origins', () => {
         expect(isAllowedApiOrigin('https://main.d.*.amplifyapp.com', wildcard)).toBe(true)
     })
 
+    it('allows main and pull request branches of a second Amplify app', () => {
+        expect(isAllowedApiOrigin('https://main.d2abc3def4ghij.amplifyapp.com', production)).toBe(true)
+        expect(isAllowedApiOrigin('https://pr-7.d2abc3def4ghij.amplifyapp.com', production)).toBe(true)
+    })
+
     it('rejects other Amplify branches, lookalike hosts, and retired Netlify hosts', () => {
         expect(isAllowedApiOrigin(`https://dev.${OUR_APP}.amplifyapp.com`, production)).toBe(false)
         expect(isAllowedApiOrigin(`http://pr-12.${OUR_APP}.amplifyapp.com`, production)).toBe(false)

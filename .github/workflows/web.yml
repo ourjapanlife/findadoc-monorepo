@@ -216,9 +216,9 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            bash .github/scripts/amplify-hosting.sh deploy "pr-${PR_NUMBER}"
+            bash .github/scripts/amplify-hosting.sh deploy findadoc-web "pr-${PR_NUMBER}" apps/web/.output/public
           else
-            bash .github/scripts/amplify-hosting.sh deploy main
+            bash .github/scripts/amplify-hosting.sh deploy findadoc-web main apps/web/.output/public
           fi
 
       # Pages, slashed page URLs, and unknown paths, on the site just published: the preview on a pull
