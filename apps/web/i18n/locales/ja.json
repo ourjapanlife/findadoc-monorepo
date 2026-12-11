@@ -1145,6 +1145,7 @@
     "careSearchCrisisTell": "TELLライフラインは英語で無料で話を聴いています。受付時間は変わるので、サイトで確認してください。",
     "careSearchCrisisTellCall": "{phone}に電話",
     "careSearchCrisisTellChat": "チャット・受付時間",
+    "careSearchCrisisInochi": "いのちの電話は日本語で話を聴いています。この番号は通話料がかかります。",
     "careSearchPicked": "検索する診療：{care}",
     "careSearchRemove": "解除",
     "clearFilters": "条件をクリア",

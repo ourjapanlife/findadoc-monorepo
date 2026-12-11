@@ -69,6 +69,17 @@
                             @mousedown.prevent
                         >{{ t('search.careSearchCrisisTellChat') }}</a>
                     </p>
+                    <p class="m-0">
+                        {{ t('search.careSearchCrisisInochi') }}
+                    </p>
+                    <p class="m-0 font-semibold">
+                        <a
+                            :href="INOCHI_NO_DENWA.tel"
+                            :data-testid="`${testIdPrefix}-care-crisis-call-inochi`"
+                            class="text-primary underline underline-offset-2"
+                            @mousedown.prevent
+                        >{{ t('search.careSearchCrisisTellCall', { phone: INOCHI_NO_DENWA.phone }) }}</a>
+                    </p>
                 </div>
                 <!-- Before any suggestion, so nobody with a medical emergency scrolls past it. -->
                 <p
@@ -166,7 +177,7 @@ import {
 import { useDebouncedText } from '~/composables/useDebouncedText'
 import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
 import { hubPlaceName } from '~/utils/hubLabels'
-import { TELL_LIFELINE } from '~/utils/crisisLines'
+import { INOCHI_NO_DENWA, TELL_LIFELINE } from '~/utils/crisisLines'
 
 const props = defineProps<{
     choices: CareSearchChoices
@@ -307,7 +318,9 @@ const emptyMessage = computed(() => {
 
 const announcement = computed(() => {
     if (!searching.value) return ''
-    if (result.value.crisis) return `${t('search.careSearchCrisis')} ${t('search.careSearchCrisisTell')}`
+    if (result.value.crisis) {
+        return [t('search.careSearchCrisis'), t('search.careSearchCrisisTell'), t('search.careSearchCrisisInochi')].join(' ')
+    }
     if (result.value.emergency) return t('search.careSearchEmergency')
     if (suggestions.value.length) return t('search.careSearchCount', suggestions.value.length)
     return noMatch.value ? emptyMessage.value : ''

@@ -1145,6 +1145,7 @@
     "careSearchCrisisTell": "TELL Lifeline listens in English, for free. Its hours change, so check its site.",
     "careSearchCrisisTellCall": "Call {phone}",
     "careSearchCrisisTellChat": "Chat or see hours",
+    "careSearchCrisisInochi": "Inochi no Denwa (いのちの電話) listens in Japanese. Calls to this number are not free.",
     "careSearchPicked": "Searching for: {care}",
     "careSearchRemove": "Remove",
     "clearFilters": "Clear filters",

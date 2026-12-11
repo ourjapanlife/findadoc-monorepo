@@ -1127,6 +1127,7 @@
     "careSearchCrisisTell": "TELL Lifeline 用英语免费倾听你的心声。服务时间会有变动，请查看其网站。",
     "careSearchCrisisTellCall": "拨打 {phone}",
     "careSearchCrisisTellChat": "在线聊天或查看服务时间",
+    "careSearchCrisisInochi": "生命热线（いのちの電話）用日语倾听。拨打此号码需支付通话费。",
     "careSearchPicked": "搜索：{care}",
     "careSearchRemove": "移除",
     "clearFilters": "清除筛选",

@@ -1133,6 +1133,7 @@
     "careSearchCrisisTell": "TELL Lifeline vous écoute en anglais, gratuitement. Ses horaires changent : consultez son site.",
     "careSearchCrisisTellCall": "Appeler le {phone}",
     "careSearchCrisisTellChat": "Discuter en ligne ou voir les horaires",
+    "careSearchCrisisInochi": "Inochi no Denwa (いのちの電話) écoute en japonais. Les appels vers ce numéro sont payants.",
     "careSearchPicked": "Recherche : {care}",
     "careSearchRemove": "Retirer",
     "clearFilters": "Effacer les filtres",

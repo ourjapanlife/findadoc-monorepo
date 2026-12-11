@@ -1145,6 +1145,7 @@
     "careSearchCrisisTell": "TELL Lifeline ले अंग्रेजीमा निःशुल्क तपाईंको कुरा सुन्छ। यसको समय बदलिन सक्छ, त्यसैले यसको वेबसाइट हेर्नुहोस्।",
     "careSearchCrisisTellCall": "{phone} मा फोन गर्नुहोस्",
     "careSearchCrisisTellChat": "च्याट गर्नुहोस् वा समय हेर्नुहोस्",
+    "careSearchCrisisInochi": "इनोची नो देन्वा (いのちの電話) जापानी भाषामा कुरा सुन्छ। यो नम्बरमा फोन गर्दा शुल्क लाग्छ।",
     "careSearchPicked": "खोजिँदै: {care}",
     "careSearchRemove": "हटाउनुहोस्",
     "clearFilters": "फिल्टरहरू हटाउनुहोस्",

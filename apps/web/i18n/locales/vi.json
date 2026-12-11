@@ -1133,6 +1133,7 @@
     "careSearchCrisisTell": "TELL Lifeline lắng nghe bạn bằng tiếng Anh, miễn phí. Giờ hoạt động có thể thay đổi, vì vậy hãy xem trên trang web của họ.",
     "careSearchCrisisTellCall": "Gọi {phone}",
     "careSearchCrisisTellChat": "Trò chuyện hoặc xem giờ hoạt động",
+    "careSearchCrisisInochi": "Inochi no Denwa (いのちの電話) lắng nghe bằng tiếng Nhật. Gọi số này sẽ mất phí.",
     "careSearchPicked": "Đang tìm: {care}",
     "careSearchRemove": "Bỏ chọn",
     "clearFilters": "Xóa bộ lọc",
