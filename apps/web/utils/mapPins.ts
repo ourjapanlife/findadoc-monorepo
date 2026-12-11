@@ -49,3 +49,17 @@ export function unmappedCounts(facilities: readonly PinSource[]): { online: numb
     }
     return { online, missingPin }
 }
+
+/**
+ * The content of a cluster marker: the numbered pin image. The marker's title names the cluster for
+ * screen readers, so the image is decorative and has an empty alt.
+ */
+export function clusterMarkerContent(iconSrc: string): HTMLDivElement {
+    const content = document.createElement('div')
+    const image = document.createElement('img')
+    image.src = iconSrc
+    image.alt = ''
+    image.className = 'block h-18 w-20'
+    content.append(image)
+    return content
+}

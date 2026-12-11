@@ -1,4 +1,5 @@
 import type { QueryClient } from '@tanstack/vue-query'
+import { ref, type Ref } from 'vue'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
 // Relative imports: nuxt.config.ts loads this file through utils/nuxt, before the ~ alias exists.
 import { queryKeys } from './queryKeys'
@@ -46,38 +47,79 @@ export function parseSearchDirectorySnapshot(value: unknown): SearchDirectorySna
     return { directory: { facilities: file.facilities, professionals: file.professionals }, updatedAt }
 }
 
-/** Downloads the snapshot. A missing file (dev, a preview build) or a bad one is null. */
-export async function fetchSearchDirectorySnapshot(): Promise<SearchDirectorySnapshot | null> {
+/** How long the snapshot may take to download and read before search stops waiting for it. */
+export const SEARCH_DIRECTORY_SNAPSHOT_DEADLINE_MS = 15_000
+
+/**
+ * Downloads the snapshot. A missing file (dev, a preview build) or a bad one is null. A download
+ * that did not finish, such as offline or past the deadline, is undefined, so a later attempt can
+ * try again. The deadline matters: while the download is pending, search shows no error or Retry.
+ */
+export async function fetchSearchDirectorySnapshot(
+    deadlineMs = SEARCH_DIRECTORY_SNAPSHOT_DEADLINE_MS
+): Promise<SearchDirectorySnapshot | null | undefined> {
+    const signal = AbortSignal.timeout(deadlineMs)
+    let response: Response
     try {
-        const response = await fetch(SEARCH_DIRECTORY_SNAPSHOT_PATH, { headers: { accept: 'application/json' } })
-        if (!response.ok) {
-            return null
-        }
+        response = await fetch(SEARCH_DIRECTORY_SNAPSHOT_PATH, { headers: { accept: 'application/json' }, signal })
+    } catch {
+        return undefined
+    }
+    if (!response.ok) {
+        return null
+    }
+    try {
         return parseSearchDirectorySnapshot(await response.json())
     } catch {
-        return null
+        return undefined
     }
 }
 
 const seededClients = new WeakSet<QueryClient>()
 
+const snapshotDownloads = new WeakMap<QueryClient, Ref<boolean>>()
+
+function snapshotDownload(queryClient: QueryClient): Ref<boolean> {
+    let downloading = snapshotDownloads.get(queryClient)
+    if (downloading === undefined) {
+        downloading = ref(false)
+        snapshotDownloads.set(queryClient, downloading)
+    }
+    return downloading
+}
+
+/** True while the snapshot is downloading, so the page keeps loading instead of reporting the API failure. */
+export function searchDirectorySnapshotPending(queryClient: QueryClient): Readonly<Ref<boolean>> {
+    return snapshotDownload(queryClient)
+}
+
 /**
  * Puts the snapshot in the search directory query once per app, unless the API has already
  * answered. It carries the build time, so vue-query treats it as stale and the API
- * read still replaces it.
+ * read still replaces it. A download that did not finish is tried again on the next call.
  */
 export async function seedSearchDirectoryFromSnapshot(
     queryClient: QueryClient,
-    fetchSnapshot: () => Promise<SearchDirectorySnapshot | null> = fetchSearchDirectorySnapshot
+    fetchSnapshot: () => Promise<SearchDirectorySnapshot | null | undefined> = fetchSearchDirectorySnapshot
 ): Promise<void> {
     const key = queryKeys.searchDirectory()
-    if (seededClients.has(queryClient) || queryClient.getQueryData(key) !== undefined) {
+    const downloading = snapshotDownload(queryClient)
+    if (seededClients.has(queryClient) || downloading.value || queryClient.getQueryData(key) !== undefined) {
+        return
+    }
+
+    downloading.value = true
+    let snapshot: SearchDirectorySnapshot | null | undefined
+    try {
+        snapshot = await fetchSnapshot()
+    } finally {
+        downloading.value = false
+    }
+    if (snapshot === undefined) {
         return
     }
     seededClients.add(queryClient)
-
-    const snapshot = await fetchSnapshot()
-    if (!snapshot || queryClient.getQueryData(key) !== undefined) {
+    if (snapshot === null || queryClient.getQueryData(key) !== undefined) {
         return
     }
 

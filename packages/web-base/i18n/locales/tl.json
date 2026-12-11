@@ -2,9 +2,11 @@
   "common": {
     "menu": "Menu",
     "siteName": "Find a Doc, Japan",
+    "skipToContent": "Lumaktaw sa pangunahing nilalaman",
     "loading": "Naglo-load",
     "close": "Isara",
-    "cancel": "Kanselahin"
+    "cancel": "Kanselahin",
+    "opensInNewTab": "(magbubukas sa bagong tab)"
   },
   "themeManager": {
     "label": "Hitsura",

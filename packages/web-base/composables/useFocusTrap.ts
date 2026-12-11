@@ -37,7 +37,10 @@ function isExpandedCombobox(target: EventTarget | null): boolean {
 export interface FocusTrapOptions {
     /** Called when Escape is pressed while the trap is active. */
     onEscape?: () => void
-    /** Focused when the trap activates. Defaults to the first focusable element. */
+    /**
+     * Focused when the trap activates, unless the opener already focused something inside the
+     * container. Defaults to the first focusable element.
+     */
     initialFocus?: Ref<HTMLElement | null | undefined>
 }
 
@@ -98,6 +101,8 @@ export function useFocusTrap(
         listening = true
 
         await nextTick()
+        // The code that opened the dialog may already have focused a field in it. Keep that.
+        if (container.value?.contains(document.activeElement)) return
         const target = options.initialFocus?.value
           ?? (container.value ? focusableWithin(container.value)[0] : null)
         target?.focus()

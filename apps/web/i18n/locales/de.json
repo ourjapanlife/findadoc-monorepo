@@ -366,7 +366,6 @@
   "login": {
     "checkingauth": "Authentifizierung wird überprüft...",
     "redirectingtoauth0": "Sie werden zur Authentifizierung zu Auth0 weitergeleitet",
-    "unauthorizedline1": "Es scheint, dass Sie nicht über die erforderlichen Berechtigungen verfügen, um auf diese Seite zuzugreifen. Weiterleitung in 10 Sekunden...",
     "unauthorizedline2": "Wenn Sie Moderator werden möchten oder Fragen haben, kontaktieren Sie uns bitte ",
     "unauthorizedline3": "hier"
   },
@@ -1136,6 +1135,7 @@
     "loading": "Verzeichnis wird geladen …",
     "loadError": "Das Verzeichnis konnte nicht geladen werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
     "retry": "Erneut versuchen",
+    "offline": "Sie sind offline. Die Ergebnisse werden geladen, sobald Sie wieder verbunden sind.",
     "backToResults": "Zurück zu den Ergebnissen",
     "website": "Webseite",
     "openInMaps": "In Google Maps öffnen",
@@ -1162,6 +1162,7 @@
     "nearMeChooseArea": "Region wählen",
     "distanceAway": "{distance} entfernt",
     "youAreHere": "Ihr Standort",
+    "mapCluster": "Kliniken in diesem Bereich: {n}",
     "payment": "Zahlung",
     "clinicLanguagesCaveat": "Diese Sprachen unterstützt die Praxis nach eigenen Angaben. Nicht jede Ärztin und jeder Arzt spricht sie. Fragen Sie nach, wenn Sie die Praxis kontaktieren.",
     "onlineNotOnMap": "Alle Ergebnisse sind auf der Karte | 1 reines Online-Ergebnis ist nicht auf der Karte | {n} reine Online-Ergebnisse sind nicht auf der Karte",

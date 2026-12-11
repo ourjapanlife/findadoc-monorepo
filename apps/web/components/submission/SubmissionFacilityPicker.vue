@@ -99,6 +99,14 @@
                 </button>
             </div>
             <p
+                v-else-if="isSearching && directoryOffline"
+                data-testid="submit-facility-offline"
+                role="status"
+                class="field-hint"
+            >
+                {{ t('search.offline') }}
+            </p>
+            <p
                 v-else-if="isSearching && directoryLoading"
                 data-testid="submit-facility-loading"
                 class="field-hint"
@@ -159,7 +167,10 @@ watch(searchText, value => {
 
 const isSearching = computed(() =>
     normalizeFacilitySearchText(debouncedText.value).length >= DIRECTORY_FACILITY_SEARCH_MIN_LENGTH)
-const directoryLoading = computed(() => directory.data.value === undefined && !directory.isError.value)
+// Offline, vue-query pauses the read: say so instead of loading for ever.
+const directoryOffline = computed(() => directory.data.value === undefined && directory.fetchStatus.value === 'paused')
+const directoryLoading = computed(() => directory.data.value === undefined && !directory.isError.value
+  && !directoryOffline.value)
 // Only a directory that never loaded is an error. "Not listed" needs a list to look in.
 const directoryFailed = computed(() => directory.data.value === undefined && directory.isError.value)
 const suggestions = computed(() => matchDirectoryFacilities(directory.data.value?.facilities ?? [], debouncedText.value)
@@ -168,6 +179,7 @@ const suggestionsAnnouncement = computed(() => {
     if (!isSearching.value) return ''
     if (suggestions.value.length) return t('submitPage.facilitySuggestionsCount', { n: suggestions.value.length })
     if (directoryFailed.value) return t('submitPage.facilityLoadError')
+    if (directoryOffline.value) return t('search.offline')
     if (directoryLoading.value) return t('submitPage.facilityLoading')
     // "Not listed" waits for the pause: until then it would describe text that is no longer in the box.
     return searchPending.value ? '' : t('submitPage.facilityNoMatch')

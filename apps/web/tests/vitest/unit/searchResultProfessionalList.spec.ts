@@ -1,7 +1,7 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 import type { VueWrapper } from '@vue/test-utils'
-import { Locale, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
+import { Locale, OpeningDay, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
 import SearchResultDetails from '~/components/search/SearchResultDetails.vue'
 import type { FacilitySearchResult } from '~/utils/searchDirectory'
 
@@ -87,6 +87,32 @@ describe('the doctor list on the clinic details', () => {
 
         expect(shown(wrapper)).toHaveLength(30)
         expect(wrapper.find(SHOW_MORE).exists()).toBe(false)
+    })
+
+    it('marks the Japanese name as Japanese on an English page', async () => {
+        const wrapper = await mountSuspended(SearchResultDetails, { props: { facility: clinic('fake-clinic', 1) } })
+
+        const other = wrapper.get('[data-testid="clinic-other-name"]')
+        expect(other.text()).toBe('フェイククリニック')
+        expect(other.attributes('lang')).toBe('ja')
+    })
+
+    it('keeps each opening time range on one line', async () => {
+        const facility = {
+            ...clinic('fake-clinic', 1),
+            openingHours: [
+                { day: OpeningDay.Monday, opens: '07:00', closes: '09:00' },
+                { day: OpeningDay.Monday, opens: '10:00', closes: '12:30' },
+                { day: OpeningDay.Monday, opens: '14:00', closes: '17:00' },
+                { day: OpeningDay.Monday, opens: '18:00', closes: '22:00' }
+            ]
+        }
+        const wrapper = await mountSuspended(SearchResultDetails, { props: { facility } })
+
+        const monday = wrapper.get('[data-testid="facility-opening-hours"] dd')
+        expect(monday.findAll('.whitespace-nowrap').map(range => range.text()))
+            .toEqual(['07:00–09:00', '10:00–12:30', '14:00–17:00', '18:00–22:00'])
+        expect(monday.text()).toBe('07:00–09:00, 10:00–12:30, 14:00–17:00, 18:00–22:00')
     })
 
     it('starts from five again when another clinic opens', async () => {

@@ -465,7 +465,6 @@
   "login": {
     "checkingauth": "Memeriksa Autentikasi...",
     "redirectingtoauth0": "Mengalihkan Anda ke Auth0 untuk autentikasi",
-    "unauthorizedline1": "Sepertinya Anda tidak memiliki izin yang diperlukan untuk mengakses halaman ini. Mengalihkan dalam 10 detik...",
     "unauthorizedline2": "Jika Anda ingin menjadi moderator atau memiliki pertanyaan, silakan hubungi kami ",
     "unauthorizedline3": "di sini"
   },
@@ -1154,6 +1153,7 @@
     "loading": "Memuat direktori…",
     "loadError": "Kami tidak dapat memuat direktori. Periksa koneksi Anda dan coba lagi.",
     "retry": "Coba lagi",
+    "offline": "Anda sedang offline. Hasil akan dimuat saat Anda terhubung kembali.",
     "backToResults": "Kembali ke hasil",
     "website": "Situs web",
     "openInMaps": "Buka di Google Maps",
@@ -1180,6 +1180,7 @@
     "nearMeChooseArea": "Pilih wilayah",
     "distanceAway": "{distance} dari Anda",
     "youAreHere": "Lokasi Anda",
+    "mapCluster": "Klinik di area ini: {n}",
     "payment": "Pembayaran",
     "clinicLanguagesCaveat": "Ini adalah bahasa yang menurut klinik dapat dilayani. Belum tentu setiap dokter menguasainya, jadi tanyakan saat menghubungi klinik.",
     "onlineNotOnMap": "Semua hasil ada di peta | 1 hasil khusus daring tidak ada di peta | {n} hasil khusus daring tidak ada di peta",

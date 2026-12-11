@@ -21,7 +21,24 @@
             />
             <path d="M12 7v5l3 2" />
         </svg>
-        {{ today.text }}
+        <template v-if="today.closed">
+            {{ today.text }}
+        </template>
+        <i18n-t
+            v-else
+            :keypath="today.keypath"
+            tag="span"
+            scope="global"
+        >
+            <template #times>
+                <template
+                    v-for="(range, index) in today.ranges"
+                    :key="range"
+                >
+                    <span class="whitespace-nowrap">{{ range }}</span>{{ index < today.ranges.length - 1 ? ', ' : '' }}
+                </template>
+            </template>
+        </i18n-t>
     </p>
 </template>
 
@@ -34,7 +51,8 @@ import { todayHours } from '~/utils/openingHours'
 
 /**
  * One line with today's hours in Japan time, or "Closed today". Unknown hours show nothing, and so
- * does the prerendered HTML: the date is read in the browser (`useJapanToday`).
+ * does the prerendered HTML: the date is read in the browser (`useJapanToday`). Each time range
+ * stays on one line, so a wrap falls only between ranges.
  */
 const props = defineProps<{
     hours: readonly OpeningHours[] | null | undefined

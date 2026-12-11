@@ -465,7 +465,6 @@
   "login": {
     "checkingauth": "인증 확인 중…",
     "redirectingtoauth0": "인증을 위해 Auth0으로 이동합니다",
-    "unauthorizedline1": "이 페이지에 접근할 권한이 없는 것 같습니다. 10초 후 이동합니다…",
     "unauthorizedline2": "모더레이터가 되고 싶거나 궁금한 점이 있으면 다음으로 연락해 주세요 ",
     "unauthorizedline3": "여기"
   },
@@ -1142,6 +1141,7 @@
     "loading": "목록을 불러오는 중…",
     "loadError": "목록을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.",
     "retry": "다시 시도",
+    "offline": "오프라인 상태입니다. 다시 연결되면 결과를 불러옵니다.",
     "backToResults": "검색 결과로 돌아가기",
     "website": "웹사이트",
     "openInMaps": "Google 지도에서 열기",
@@ -1168,6 +1168,7 @@
     "nearMeChooseArea": "지역 선택",
     "distanceAway": "{distance} 거리",
     "youAreHere": "현재 위치",
+    "mapCluster": "이 지역의 병원: {n}곳",
     "payment": "결제 수단",
     "clinicLanguagesCaveat": "클리닉이 지원한다고 밝힌 언어입니다. 모든 의사가 사용하는 것은 아닐 수 있으니 연락할 때 확인하세요.",
     "onlineNotOnMap": "모든 결과가 지도에 있습니다 | 온라인 전용 결과 1건은 지도에 표시되지 않습니다 | 온라인 전용 결과 {n}건은 지도에 표시되지 않습니다",

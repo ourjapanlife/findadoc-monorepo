@@ -7,14 +7,15 @@
             <div class="flex flex-col gap-1">
                 <h1
                     id="doctor-details-title"
-                    class="text-2xl/tight font-bold text-primary-text"
+                    class="text-2xl/tight font-bold wrap-anywhere text-primary-text"
                 >
                     {{ displayName }}
                 </h1>
                 <p
                     v-if="otherLanguageName"
-                    class="m-0 text-lg text-primary-text-muted"
+                    class="m-0 text-lg wrap-anywhere text-primary-text-muted"
                     data-testid="doctor-other-name"
+                    :lang="otherName?.lang"
                 >
                     {{ otherLanguageName }}
                 </p>
@@ -92,7 +93,7 @@
             <h2 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
                 {{ t('doctorPage.additionalInfo') }}
             </h2>
-            <p class="m-0 whitespace-pre-line text-primary-text">
+            <p class="m-0 wrap-anywhere whitespace-pre-line text-primary-text">
                 {{ additionalInfo }}
             </p>
         </section>
@@ -185,13 +186,11 @@ function formatOneName(name: LocalizedName): string {
     return name.locale === Locale.JaJp ? `${last} ${first}`.trim() : `${first} ${last}`.trim()
 }
 
-const otherLanguageName = computed(() => {
-    const names = (props.professional.names ?? [])
-        .map(formatOneName)
-        .filter(name => name && name !== displayName.value)
+const otherName = computed(() => (props.professional.names ?? [])
+    .map(name => ({ text: formatOneName(name), lang: name.locale === Locale.JaJp ? 'ja' : 'en' }))
+    .find(name => name.text && name.text !== displayName.value))
 
-    return [...new Set(names)][0] ?? ''
-})
+const otherLanguageName = computed(() => otherName.value?.text ?? '')
 
 const degrees = computed(() => (props.professional.degrees ?? []).join(', '))
 

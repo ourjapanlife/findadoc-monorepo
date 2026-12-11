@@ -2,9 +2,11 @@
   "common": {
     "menu": "菜单",
     "siteName": "Find a Doc, Japan",
+    "skipToContent": "跳到主要内容",
     "loading": "加载中",
     "close": "关闭",
-    "cancel": "取消"
+    "cancel": "取消",
+    "opensInNewTab": "（在新标签页中打开）"
   },
   "themeManager": {
     "label": "外观",

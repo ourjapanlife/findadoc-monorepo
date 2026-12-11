@@ -36,6 +36,8 @@ export type OpeningHoursRow = {
     label: string
     /** "09:00–12:30, 15:00–18:00", or the closed label. */
     times: string
+    /** Each block as "09:00–12:30", so a page can keep one range on one line. Empty when closed. */
+    ranges: string[]
     closed: boolean
 }
 
@@ -48,13 +50,14 @@ export function openingHoursRows(blocks: readonly OpeningHours[] | null | undefi
     }
 
     return OPENING_DAYS.map(day => {
-        const times = known.filter(block => block.day === day).map(block => `${block.opens}–${block.closes}`)
+        const ranges = known.filter(block => block.day === day).map(block => `${block.opens}–${block.closes}`)
 
         return {
             day,
             label: openingDayLabel(day, t),
-            times: times.length ? times.join(', ') : t('openingHours.closed'),
-            closed: !times.length
+            times: ranges.length ? ranges.join(', ') : t('openingHours.closed'),
+            ranges,
+            closed: !ranges.length
         }
     })
 }
@@ -85,6 +88,9 @@ export type TodayHours = {
     day: OpeningDay
     /** "Today: 09:00–12:30, 15:00–18:30" or "Closed today", in the reader's language. */
     text: string
+    /** The message key of `text` when open, so a page can render `ranges` in its `{times}` slot. */
+    keypath: 'openingHours.today' | 'openingHours.todayHoliday'
+    ranges: string[]
     closed: boolean
 }
 
@@ -104,12 +110,21 @@ export function todayHours(
         return null
     }
     const holiday = row.day === OpeningDay.PublicHoliday
+    const keypath = holiday ? 'openingHours.todayHoliday' : 'openingHours.today'
     if (row.closed) {
-        return { day: row.day, closed: true, text: t(holiday ? 'openingHours.closedTodayHoliday' : 'openingHours.closedToday') }
+        return {
+            day: row.day,
+            closed: true,
+            keypath,
+            ranges: [],
+            text: t(holiday ? 'openingHours.closedTodayHoliday' : 'openingHours.closedToday')
+        }
     }
     return {
         day: row.day,
         closed: false,
+        keypath,
+        ranges: row.ranges,
         text: t(holiday ? 'openingHours.todayHoliday' : 'openingHours.today', { times: row.times })
     }
 }

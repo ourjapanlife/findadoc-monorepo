@@ -4,6 +4,20 @@ import ruRU from '../../i18n/locales/ru.json' with { type: 'json' }
 import { expect, type Page } from '@playwright/test'
 import { test } from './fixtures'
 
+/**
+ * Opens a page and waits until Vue has mounted and the network is quiet. WebKit lets a page that is
+ * still loading start its own navigation, which interrupts the next `goto` in a loop over pages.
+ */
+async function gotoSettled(page: Page, path: string) {
+    await page.goto(path)
+    // Vue sets `__vue_app__` on the root element once it has hydrated.
+    await page.waitForFunction(() => {
+        const root = document.querySelector('#__nuxt')
+        return root !== null && '__vue_app__' in root
+    })
+    await page.waitForLoadState('networkidle')
+}
+
 test.describe('Home page', () => {
     /**
      * The browser's location answer, the same in every engine: a position or a refusal. Asking is
@@ -332,7 +346,7 @@ test.describe('Home page', () => {
                 await page.setViewportSize({ width, height: 700 })
 
                 for (const path of ['/', '/pt-BR', '/ru-RU']) {
-                    await page.goto(path)
+                    await gotoSettled(page, path)
                     await expect(page.getByTestId('hamburger-menu-icon')).toBeVisible()
                     await expect(page.getByTestId('top-nav-desktop-links')).toBeHidden()
                     const overflows = await page.evaluate(() =>
@@ -354,7 +368,7 @@ test.describe('Home page', () => {
             await page.setViewportSize({ width: 1280, height: 720 })
 
             for (const path of ['/', '/pt-BR', '/ru-RU']) {
-                await page.goto(path)
+                await gotoSettled(page, path)
                 await expect(page.getByTestId('hamburger-menu-icon')).toBeHidden()
                 await expect(page.getByTestId('top-nav-insurance-link')).toBeVisible()
                 const overflows = await page.evaluate(() =>

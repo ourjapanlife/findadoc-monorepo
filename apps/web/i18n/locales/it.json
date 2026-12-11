@@ -419,7 +419,6 @@
   "login": {
     "checkingauth": "Verifica autenticazione...",
     "redirectingtoauth0": "Ti stiamo reindirizzando ad Auth0 per l'autenticazione",
-    "unauthorizedline1": "Sembra che non hai i permessi necessari per accedere a questa pagina. Verrai reindirizzato tra 10 secondi...",
     "unauthorizedline2": "Se desideri diventare un moderatore o hai domande, contattaci",
     "unauthorizedline3": "qui"
   },
@@ -1142,6 +1141,7 @@
     "loading": "Caricamento dell’elenco…",
     "loadError": "Impossibile caricare l’elenco. Controlla la connessione e riprova.",
     "retry": "Riprova",
+    "offline": "Sei offline. I risultati verranno caricati quando ti riconnetterai.",
     "backToResults": "Torna ai risultati",
     "website": "Sito web",
     "openInMaps": "Apri in Google Maps",
@@ -1168,6 +1168,7 @@
     "nearMeChooseArea": "Scegli una zona",
     "distanceAway": "a {distance}",
     "youAreHere": "Tu sei qui",
+    "mapCluster": "Cliniche in questa zona: {n}",
     "payment": "Pagamento",
     "clinicLanguagesCaveat": "Sono le lingue che la clinica dichiara di supportare. Non tutti i medici potrebbero parlarle: chiedi quando contatti la clinica.",
     "onlineNotOnMap": "Tutti i risultati sono sulla mappa | 1 risultato solo online non è sulla mappa | {n} risultati solo online non sono sulla mappa",

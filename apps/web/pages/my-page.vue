@@ -6,6 +6,12 @@
                 class="flex w-full flex-1 flex-col bg-primary-bg font-sans text-primary-text
                 md:h-full md:min-h-0 md:overflow-hidden"
             >
+                <h1
+                    v-if="!authStore.isLoggedIn"
+                    class="sr-only"
+                >
+                    {{ t('topNav.myPage') }}
+                </h1>
                 <div
                     v-if="authStore.isLoadingAuth"
                     class="my-16 flex size-full justify-center justify-items-center
@@ -14,14 +20,14 @@
                     {{ t('login.checkingauth') }}
                 </div>
                 <div
-                    v-if="!doesTheUserHaveAccess"
+                    v-else-if="!doesTheUserHaveAccess"
                     data-testid="unauthorized-message"
                 >
                     <div
                         class="my-16 flex size-full flex-col justify-center justify-items-center self-center
                     text-center text-2xl font-bold text-primary-text"
                     >
-                        <span>{{ t('login.unauthorizedline1') }}</span>
+                        <span>{{ t('login.redirectingtoauth0') }}</span>
                         <span>{{ t('login.unauthorizedline2') }}</span>
                         <NuxtLink
                             :to="CONTACT_MAILTO"
@@ -76,10 +82,10 @@
 import { computed, ref, type Ref, onMounted, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAuthStore } from '~/stores/authStore'
-import { definePageMeta, useI18n } from '#imports'
+import { definePageMeta, useHead, useI18n } from '#imports'
 import { unlocalizedPath } from '~/utils/localePath'
 import { hidesModerationListTopbar } from '~/utils/moderationView'
-import { CONTACT_MAILTO } from '~/utils/site'
+import { CONTACT_MAILTO, formatPageTitle } from '~/utils/site'
 import { useModerationScreenStore } from '~/stores/moderationScreenStore'
 import { provideModerationFormValidation } from '~/composables/useModerationFormValidation'
 
@@ -93,6 +99,8 @@ const { t } = useI18n()
 const authStore = useAuthStore()
 const route = useRoute()
 const doesTheUserHaveAccess: Ref<boolean> = ref(true)
+
+useHead(() => ({ title: formatPageTitle(t('topNav.myPage')) }))
 const isSettingsView = computed(() => {
     if (unlocalizedPath(route.path) !== '/my-page') {
         return false

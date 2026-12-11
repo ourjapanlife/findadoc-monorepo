@@ -3,6 +3,7 @@
         :aria-label="t('search.resultsRegion')"
         :aria-busy="isLoading"
         class="flex flex-col gap-4"
+        :class="{ 'min-h-screen': isLoading }"
     >
         <!-- Failed load -->
         <div
@@ -22,6 +23,16 @@
                 {{ t('search.retry') }}
             </button>
         </div>
+
+        <!-- Offline: the read waits for the connection, so say so instead of loading for ever. -->
+        <p
+            v-else-if="isOffline"
+            data-testid="search-offline"
+            role="status"
+            class="card m-0 p-6 text-primary-text"
+        >
+            {{ t('search.offline') }}
+        </p>
 
         <!-- Loading -->
         <ul
@@ -126,6 +137,7 @@ const { t } = useI18n()
 const searchResultsStore = useSearchResultsStore()
 const {
     isLoading,
+    isOffline,
     isReady,
     hasLoadError,
     reloadDirectory,

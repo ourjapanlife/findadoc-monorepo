@@ -3,6 +3,8 @@
     <ClientOnly>
         <RouteLoading />
     </ClientOnly>
+    <!-- Reads the new page title out after a client navigation; plugins/route-focus moves focus to <main>. -->
+    <NuxtRouteAnnouncer />
     <NuxtLayout
         v-if="hostedClinicSlug !== undefined"
         name="clinic-landing"

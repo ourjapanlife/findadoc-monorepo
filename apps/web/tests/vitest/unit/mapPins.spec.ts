@@ -1,6 +1,15 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
-import { mapPins, pinPosition, unmappedCounts } from '@/utils/mapPins'
+import { clusterMarkerContent, mapPins, pinPosition, unmappedCounts } from '@/utils/mapPins'
+
+describe('clusterMarkerContent', () => {
+    it('gives the cluster image an empty alt, because the marker title names the cluster', () => {
+        const image = clusterMarkerContent('data:image/svg+xml;base64,PHN2Zy8+').querySelector('img')
+
+        expect(image?.getAttribute('alt')).to.equal('')
+        expect(image?.getAttribute('src')).to.equal('data:image/svg+xml;base64,PHN2Zy8+')
+    })
+})
 
 describe('mapPins', () => {
     it('leaves a facility with no coordinates off the map instead of placing it in Tokyo', () => {
