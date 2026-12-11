@@ -219,7 +219,7 @@ export function validateUserSubmittedFirstName(name: string): boolean {
     return true
 }
 
-/** An online-only clinic's website: https, a real host, no sign-in part. The API runs the same check. */
+/** An online clinic's website: https, a real host, no sign-in part, and a valid facility website, as the API checks. */
 export function validateOnlineClinicWebsite(website: string): boolean {
     const trimmed = website.trim()
     if (!trimmed || !fitsFieldLimit('website', trimmed)) {
@@ -228,6 +228,7 @@ export function validateOnlineClinicWebsite(website: string): boolean {
     try {
         const url = new URL(trimmed)
         return url.protocol === 'https:' && url.hostname.includes('.') && url.username === '' && url.password === ''
+          && isValidWebsite(trimmed)
     } catch {
         return false
     }

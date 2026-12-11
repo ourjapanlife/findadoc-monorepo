@@ -3,7 +3,7 @@ import { fitsFieldLimit, validateGoogleMapsUrlInput } from '@findadoc/utils'
 import { ErrorCode, Result } from '../result.js'
 import { LIST_QUERY_MAX } from '../search/listQuery.js'
 import { licenseColumnsForDegrees } from '../licenses/professionalLicense.js'
-import { hasScriptTags, isInvalidName } from '../../utils/stringUtils.js'
+import { hasScriptTags, isInvalidName, isValidWebsite } from '../../utils/stringUtils.js'
 import {
     UUID_REGEX,
     validateCareServices,
@@ -403,14 +403,14 @@ function validateLinkedIds(
 }
 
 /**
- * A new doctor submission names its facility with one of ours, a Maps link, or both.
- * The Maps link is optional once a directory facility is picked.
+ * True for an https URL with a host and no sign-in part that the facility website check also accepts,
+ * so a moderator can save the website the visitor gave.
  */
-/** True for an https URL with a host and no sign-in part, the only kind of link a clinic website may be. */
 function isHttpsWebsite(value: string): boolean {
     try {
         const url = new URL(value)
         return url.protocol === 'https:' && url.hostname.includes('.') && url.username === '' && url.password === ''
+            && isValidWebsite(value)
     } catch {
         return false
     }
@@ -433,6 +433,10 @@ function validateOnlineClinicWebsite(website: string, namesAnotherFacility: bool
     }
 }
 
+/**
+ * A new doctor submission names its facility with one of ours, a Maps link, or an online clinic website.
+ * The Maps link is optional once a directory facility is picked.
+ */
 function validateSubmissionFacilityChoice(
     input: gqlTypes.CreateSubmissionInput,
     results: Result<unknown>

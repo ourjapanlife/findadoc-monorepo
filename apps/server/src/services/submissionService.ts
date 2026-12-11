@@ -1171,6 +1171,13 @@ export const approveSubmission = async (
                         { field: 'mapLongitude', errorCode: ErrorCode.REQUIRED, httpStatus: 400 }
                     ])
                 }
+                // A visitor's online draft starts with empty names; the moderator fills them before approval.
+                const missingNames = (['nameEn', 'nameJa'] as const).filter(field => !facilityInput[field]?.trim())
+                if (missingNames.length > 0) {
+                    throw new SubmissionApprovalValidationError(missingNames.map(field => ({
+                        field, errorCode: ErrorCode.REQUIRED, httpStatus: 400
+                    })))
+                }
                 const storedContact = contactForStorage(
                     facilityInput.contact ?? createBlankContact(),
                     { clearLocation: isOnline }
