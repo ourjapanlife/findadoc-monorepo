@@ -58,3 +58,46 @@ describe('symptomSearchWords in every locale', () => {
         })
     }
 })
+
+describe('phrases that once raised the wrong notice, or none', () => {
+    const search = (code: string, text: string) => {
+        const messages = LOCALES[code]
+        if (!messages) throw new Error(`no locale ${code}`)
+        return careSearch(text, choicesFor(messages), [], () => '')
+    }
+    const keys = (code: string, text: string) => search(code, text).suggestions
+        .flatMap(suggestion => (suggestion.kind === 'specialty' && suggestion.symptom ? [suggestion.symptom.key] : []))
+
+    it('keeps physical pain and accidents out of the crisis notice', () => {
+        expect(search('de', 'Kopfschmerzen die mir wehtun').crisis).toBe(false)
+        expect(search('it', 'mi taglio il dito').crisis).toBe(false)
+        expect(search('en', 'I hurt myself skiing').crisis).toBe(false)
+        const crisis: [string, string][] = [
+            ['de', 'Suizid'],
+            ['de', 'Selbstverletzung'],
+            ['it', 'tagliarmi le vene'],
+            ['en', 'I want to hurt myself']
+        ]
+        for (const [code, text] of crisis) {
+            expect(search(code, text).crisis, text).toBe(true)
+        }
+    })
+
+    it('tells a Vietnamese tone apart when it is typed, and stays safe when it is not', () => {
+        // "từ từ" (gradually) and "tự tử" (suicide) fold to the same letters without their tones.
+        expect(search('vi', 'đau đầu tăng từ từ').crisis).toBe(false)
+        expect(search('vi', 'tôi muốn tự tử').crisis).toBe(true)
+        expect(search('vi', 'tu tu').crisis).toBe(true)
+    })
+
+    it('finds a word inside a Chinese sentence', () => {
+        expect(keys('cn', '我很累')).toContain('fatigue')
+    })
+
+    it('finds Nepali spelled with either nasal mark', () => {
+        expect(keys('ne', 'रिंगटा लाग्यो')).toContain('dizziness')
+        expect(keys('ne', 'रिँगटा लाग्यो')).toContain('dizziness')
+        expect(keys('ne', 'थाकें')).toContain('fatigue')
+        expect(keys('ne', 'थाकेँ')).toContain('fatigue')
+    })
+})

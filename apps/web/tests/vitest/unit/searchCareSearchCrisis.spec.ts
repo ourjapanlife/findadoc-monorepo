@@ -62,6 +62,29 @@ describe('SearchCareSearch crisis notice', () => {
         expect(wrapper.find('[data-testid="search-care-crisis"]').isVisible()).toBe(false)
     })
 
+    it('closes on Escape from a crisis link, keeps the sheet open, and returns focus to the box', async () => {
+        const wrapper = await typeInBox('suicide')
+        const sheetEscape = vi.fn()
+        document.body.addEventListener('keydown', sheetEscape)
+        const call = wrapper.find('[data-testid="search-care-crisis-call"]')
+        ;(call.element as HTMLElement).focus()
+        await call.trigger('keydown', { key: 'Escape' })
+        document.body.removeEventListener('keydown', sheetEscape)
+
+        expect(sheetEscape).not.toHaveBeenCalled()
+        expect(wrapper.find('[data-testid="search-care-crisis"]').isVisible()).toBe(false)
+        expect(document.activeElement).toBe(wrapper.find('[data-testid="search-care-text"]').element)
+    })
+
+    it('announces both notices when the text raises both', async () => {
+        const wrapper = await typeInBox('I want to die and have chest pain')
+        expect(wrapper.find('[data-testid="search-care-crisis"]').exists()).toBe(true)
+        expect(wrapper.find('[data-testid="search-care-emergency"]').exists()).toBe(true)
+        const live = wrapper.find('[aria-live="polite"]').text()
+        expect(live).toContain('search.careSearchCrisis')
+        expect(live).toContain('search.careSearchEmergency')
+    })
+
     it('shows no crisis notice for other symptoms', async () => {
         const wrapper = await typeInBox('fever')
         expect(wrapper.find('[data-testid="search-care-crisis"]').exists()).toBe(false)

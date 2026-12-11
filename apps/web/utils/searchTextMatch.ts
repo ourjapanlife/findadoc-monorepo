@@ -23,25 +23,33 @@ export type PreparedText = {
     readonly words: readonly string[]
     /** Japanese, Chinese, or Korean, where a word can sit inside a longer run with no space. */
     readonly wide: boolean
+    /** Latin accents and tone marks kept, so names are folded the same way. */
+    readonly accents: boolean
 }
 
 function stripAccents(value: string): string {
     return value.normalize('NFKD').replace(/[̀-ͯ]/g, '').normalize('NFC')
 }
 
-// Marks stay: Devanagari vowel signs tell words apart (छाता, umbrella; छाती, chest). Latin accents are gone already.
-function foldedWords(value: string): string[] {
-    return stripAccents(value.normalize('NFKC').toLowerCase())
+// Marks stay: Devanagari vowel signs tell words apart (छाता, umbrella; छाती, chest). Latin accents are gone
+// already, unless they are kept on purpose.
+function foldedWords(value: string, keepAccents = false): string[] {
+    const lower = value.normalize('NFKC').toLowerCase()
+    return (keepAccents ? lower : stripAccents(lower))
         .split(/[^\p{Letter}\p{Mark}\p{Number}]+/u)
         .filter(Boolean)
 }
 
 const UNSPACED_SCRIPT = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u
 
-export function prepareText(value: string): PreparedText {
-    const words = foldedWords(value)
+/**
+ * The text folded for matching. With `keepAccents`, Latin accents and Vietnamese tones stay, so "từ từ"
+ * (gradually) and "tự tử" (suicide) stay apart; names are then folded the same way.
+ */
+export function prepareText(value: string, keepAccents = false): PreparedText {
+    const words = foldedWords(value, keepAccents)
     const folded = words.join('')
-    return { folded, words, wide: UNSPACED_SCRIPT.test(folded) }
+    return { folded, words, wide: UNSPACED_SCRIPT.test(folded), accents: keepAccents }
 }
 
 /** Letters in a word, not counting vowel signs and other marks: छाती is two. */
@@ -124,7 +132,7 @@ function wordsInside(nameWords: readonly string[], typedWords: readonly string[]
 }
 
 function rankOne(name: string, text: PreparedText): number | undefined {
-    const words = foldedWords(name)
+    const words = foldedWords(name, text.accents)
     const folded = words.join('')
     if (!folded) return undefined
     if (folded.startsWith(text.folded)) return MATCH_RANK.START

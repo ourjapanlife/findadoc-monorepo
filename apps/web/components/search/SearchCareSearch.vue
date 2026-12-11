@@ -9,6 +9,7 @@
         ref="root"
         class="relative min-w-0"
         @focusout="onFocusOut"
+        @keydown.esc="onLinkEscape"
     >
         <label
             :for="inputId"
@@ -17,6 +18,7 @@
         <div class="relative">
             <input
                 :id="inputId"
+                ref="input"
                 v-model="text"
                 :data-testid="`${testIdPrefix}-care-text`"
                 type="search"
@@ -205,6 +207,17 @@ const dismissed = ref(false)
 const root = ref<HTMLElement | null>(null)
 
 /** Focus that moves to a link in the panel (the crisis line) keeps it open; leaving the box and panel closes it. */
+const input = ref<HTMLInputElement | null>(null)
+
+/** Escape on a crisis link closes the panel, not the sheet, and returns focus to the box. */
+function onLinkEscape(event: KeyboardEvent) {
+    if (event.target === input.value || !panelOpen.value) return
+    event.stopPropagation()
+    // Focusing the box opens the panel, so it closes after.
+    input.value?.focus()
+    dismissed.value = true
+}
+
 function onFocusOut(event: FocusEvent) {
     const next = event.relatedTarget
     if (next instanceof Node && root.value?.contains(next)) return
@@ -318,10 +331,13 @@ const emptyMessage = computed(() => {
 
 const announcement = computed(() => {
     if (!searching.value) return ''
-    if (result.value.crisis) {
-        return [t('search.careSearchCrisis'), t('search.careSearchCrisisTell'), t('search.careSearchCrisisInochi')].join(' ')
-    }
-    if (result.value.emergency) return t('search.careSearchEmergency')
+    const notices = [
+        ...result.value.crisis
+            ? [t('search.careSearchCrisis'), t('search.careSearchCrisisTell'), t('search.careSearchCrisisInochi')]
+            : [],
+        ...result.value.emergency ? [t('search.careSearchEmergency')] : []
+    ]
+    if (notices.length) return notices.join(' ')
     if (suggestions.value.length) return t('search.careSearchCount', suggestions.value.length)
     return noMatch.value ? emptyMessage.value : ''
 })

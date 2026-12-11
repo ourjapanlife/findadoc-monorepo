@@ -151,14 +151,31 @@ function namesOrdinarySymptom(choices: CareSearchChoices, text: PreparedText): b
       && symptomNames(entry, choices).some(name => prepareText(name).folded === text.folded))
 }
 
-function matchSymptoms(choices: CareSearchChoices, text: PreparedText): SymptomMatches {
+type NoticeContext = { ordinary: boolean, toned: PreparedText | undefined }
+
+/**
+ * Whether an emergency or crisis entry that matched stays a match. Text that is exactly an ordinary symptom
+ * needs a name that starts with it. Text typed with accents or tones must match with them kept, so "từ từ"
+ * (gradually) does not raise the notice for "tự tử" (suicide); text typed without them still does.
+ */
+function noticeHolds(rank: number, names: string[], context: NoticeContext): boolean {
+    if (context.ordinary && rank !== MATCH_RANK.START) return false
+    return context.toned === undefined || matchRank(names, context.toned) !== undefined
+}
+
+function matchSymptoms(choices: CareSearchChoices, text: PreparedText, typed: string): SymptomMatches {
     const ranked: Ranked[] = []
     let emergency = false
     let crisis = false
-    const ordinary = namesOrdinarySymptom(choices, text)
+    const toned = prepareText(typed, true)
+    const context: NoticeContext = {
+        ordinary: namesOrdinarySymptom(choices, text),
+        toned: toned.folded === text.folded ? undefined : toned
+    }
     for (const entry of SYMPTOMS) {
-        const rank = matchRank(symptomNames(entry, choices), text)
-        if (rank === undefined || (ordinary && raisesNotice(entry) && rank !== MATCH_RANK.START)) continue
+        const names = symptomNames(entry, choices)
+        const rank = matchRank(names, text)
+        if (rank === undefined || (raisesNotice(entry) && !noticeHolds(rank, names, context))) continue
         emergency ||= entry.emergency === true
         crisis ||= entry.crisis === true
         ranked.push(...symptomRows(entry, choices).map(suggestion => ({ rank, suggestion })))
@@ -203,7 +220,7 @@ export function careSearch(
         return { suggestions: [], emergency: false, crisis: false }
     }
     const prepared = prepareText(text)
-    const symptoms = matchSymptoms(choices, prepared)
+    const symptoms = matchSymptoms(choices, prepared, text)
     // A stable sort keeps symptoms, then areas, services, and specialties, in that order within a rank.
     const ranked = [...symptoms.ranked, ...matchListed(choices, prepared)].sort((a, b) => a.rank - b.rank)
     const seen = new Set<string>()

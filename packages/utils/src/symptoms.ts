@@ -204,7 +204,8 @@ export const SYMPTOMS: readonly SymptomEntry[] = [
         specialties: [Specialty.Psychiatry, Specialty.PsychosomaticMedicine],
         crisis: true,
         aliases: ['suicide', 'suicidal', 'want to die', 'wanna die', 'kill myself', 'end my life', 'end it all',
-            'no reason to live', 'self harm', 'self-harm', 'hurt myself', 'hurting myself', 'cutting myself', 'overdose',
+            'no reason to live', 'self harm', 'self-harm', 'want to hurt myself', 'hurting myself', 'cutting myself',
+            'overdose',
             '死にたい', '自殺', '消えたい', '生きていたくない', '生きるのがつらい', '自傷', 'リストカット', 'リスカ',
             '自分を傷つけ', 'オーバードーズ']
     }
