@@ -45,6 +45,21 @@ describe('matchingFacilityId', () => {
         )).toBeNull()
     })
 
+    it('does not match a named link to a different clinic on the same block', () => {
+        // About 50 meters from A-ONE's pin, inside the 80-meter radius.
+        expect(matchingFacilityId(
+            { name: 'Sakura Oral Care', latitude: 35.7144, longitude: 139.6672 },
+            [aOne, kamitakada]
+        )).toBeNull()
+    })
+
+    it('matches a link with no place name by its pin alone', () => {
+        expect(matchingFacilityId(
+            { name: null, latitude: 35.7144, longitude: 139.6672 },
+            [aOne, kamitakada]
+        )).toBe('a-one')
+    })
+
     it('ignores a pin at 0,0', () => {
         const unset = { ...aOne, latitude: 0, longitude: 0 }
         expect(matchingFacilityId(

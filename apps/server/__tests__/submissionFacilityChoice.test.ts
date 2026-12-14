@@ -168,11 +168,8 @@ describe('approveSubmission with a directory facility', () => {
     })
 
     test('links the professional the moderator chose and creates no new one', async () => {
-        const listed = await request(gqlApiUrl).post('')
-            .send({ query: 'query { healthcareProfessionals(filters: { limit: 1 }) { id } }' })
-        const [existing] = listed.body.data.healthcareProfessionals as { id: string }[]
-        expect(existing).toBeDefined()
-        const existingId = existing?.id ?? ''
+        // Its own professional: one borrowed from the list can be deleted by a test running in parallel.
+        const existingId = await professionalId(await publicFacilityId())
         const facilityId = sharedFacilityIds[0] ?? ''
         const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
         const submissionId = (created.body.data.createSubmission as Submission).id
