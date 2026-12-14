@@ -15,7 +15,7 @@
             >
                 <NuxtLink
                     :to="localizedPath(item.path, localeCodeFromPath(route.path))"
-                    class="chip h-8 px-3 text-sm"
+                    class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
                     @click="onRelated"
                 >
                     {{ item.label }}

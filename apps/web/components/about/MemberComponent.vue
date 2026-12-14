@@ -35,7 +35,7 @@
                 :href="linkedInUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="LinkedIn"
+                :aria-label="`LinkedIn ${t('common.opensInNewTab')}`"
                 title="LinkedIn"
                 class="inline-flex size-11 items-center justify-center rounded-lg text-primary-text-muted
                        transition-colors hover:bg-accent-bg/60 hover:text-primary"
@@ -51,7 +51,7 @@
                 :href="githubUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub"
+                :aria-label="`GitHub ${t('common.opensInNewTab')}`"
                 title="GitHub"
                 class="inline-flex size-11 items-center justify-center rounded-lg text-primary-text-muted
                        transition-colors hover:bg-accent-bg/60 hover:text-primary"
@@ -67,6 +67,7 @@
 
 <script setup lang="ts">
 import type { PropType } from 'vue'
+import { useI18n } from 'vue-i18n'
 import SVGLinkedinIcon from '~/assets/icons/social-linkedin.svg'
 import SVGGithubIcon from '~/assets/icons/social-github.svg'
 
@@ -96,4 +97,6 @@ defineProps({
         required: true
     }
 })
+
+const { t } = useI18n()
 </script>

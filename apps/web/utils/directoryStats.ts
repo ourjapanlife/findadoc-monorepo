@@ -1,4 +1,5 @@
 import type { Locale } from '@findadoc/graphql'
+import { isPublishedLocale } from '@findadoc/utils'
 import type { PrefectureEntry } from './homeDirectory'
 import { listPrefectureJapanEn, listPrefectureJapanJa } from './prefectureNames'
 
@@ -41,11 +42,18 @@ function prefectureCounts(facilities: readonly StatsFacility[]): PrefectureEntry
           || left.name.localeCompare(right.name))
 }
 
+function addPublished(languages: Set<Locale>, language: Locale) {
+    if (isPublishedLocale(language)) {
+        languages.add(language)
+    }
+}
+
 /**
  * Counts from the directory this build prerenders, so the homepage and about page stay in step
  * with the site instead of a number measured by hand. Only a standard prefecture name counts
  * toward a prefecture; an online facility has no address and counts only toward the total.
- * A language counts once if any facility or professional lists it.
+ * A language counts once if any facility or professional lists it, and only when it is a search
+ * facet, so the number matches the languages a visitor can search by.
  */
 export function directoryStatsFrom(
     facilities: readonly StatsFacility[],
@@ -54,12 +62,12 @@ export function directoryStatsFrom(
     const languages = new Set<Locale>()
     for (const facility of facilities) {
         for (const language of facility.supportedLanguages ?? []) {
-            languages.add(language)
+            addPublished(languages, language)
         }
     }
     for (const professional of professionals) {
         for (const language of professional.spokenLanguages ?? []) {
-            languages.add(language)
+            addPublished(languages, language)
         }
     }
 

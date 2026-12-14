@@ -64,7 +64,7 @@
                             target="_blank"
                             rel="noopener noreferrer"
                             class="link inline-flex min-h-11 items-center"
-                        >{{ source.label }}</a>
+                        >{{ source.label }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
                     </li>
                 </ul>
             </section>

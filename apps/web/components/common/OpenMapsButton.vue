@@ -10,6 +10,7 @@
             aria-hidden="true"
         />
         {{ t('search.openInMaps') }}
+        <span class="sr-only">{{ t('common.opensInNewTab') }}</span>
     </a>
 </template>
 
