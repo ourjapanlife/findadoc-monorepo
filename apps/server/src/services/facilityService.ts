@@ -25,6 +25,7 @@ import { nameQueryWords, professionalNameMatches } from '../search/nameSearch.js
 import { databaseOrderColumn, FACILITY_ORDER_COLUMNS } from '../search/orderColumn.js'
 import { isCityRecordId, resolveFacilityPublication, verificationStatusForUpdate } from './facilityPublication.js'
 import { isAcceptedUpdatePhone, phoneForStorage } from '../validation/validatePhone.js'
+import { isAcceptedUpdateWebsite } from '../validation/validateWebsite.js'
 import { cityExists, findCityBySlug } from './cityService.js'
 import { FacilitySource } from '@findadoc/graphql'
 import { matchingFacilityId } from '../places/facilityMapsMatch.js'
@@ -1108,6 +1109,28 @@ function invalidPhone(): Result<FacilityParent> {
  * form resends a stored legacy phone with every contact edit; checking under the lock stops a
  * stale copy from overwriting a phone another moderator just fixed.
  */
+function invalidWebsite(): Result<FacilityParent> {
+    return {
+        data: {} as FacilityParent,
+        hasErrors: true,
+        errors: [{
+            field: 'website',
+            errorCode: ErrorCode.INVALID_WEBSITE,
+            httpStatus: 400
+        }]
+    }
+}
+
+/** Refuses a website that is not https unless it is the value on the locked row (`isAcceptedUpdateWebsite`). */
+function assertWebsiteAcceptedOnLockedRow(website: string | null | undefined, storedContact: unknown): void {
+    if (!website) {
+        return
+    }
+    if (!isAcceptedUpdateWebsite(website, storedContactInput(storedContact)?.website)) {
+        throw new FacilityUpdateRejected(invalidWebsite())
+    }
+}
+
 function assertPhoneAcceptedOnLockedRow(phone: string | null | undefined, storedContact: unknown): void {
     if (!phone) {
         return
@@ -1235,6 +1258,7 @@ export async function updateFacilityInTransaction(
     }
 
     assertPhoneAcceptedOnLockedRow(fields.contact?.phone, originalFacility.contact)
+    assertWebsiteAcceptedOnLockedRow(fields.contact?.website, originalFacility.contact)
 
     const becomingOnline = fields.online === true
     const goingOffline = fields.online === false && originalFacility.online === true
@@ -1381,7 +1405,10 @@ export const updateFacility = async (
 ): Promise<Result<FacilityParent>> => {
     try {
         // Validate input before attempting database operations
-        const validationResult = validateUpdateFacilityInput(fieldsToUpdate, { legacyPhoneCheckedUnderLock: true })
+        const validationResult = validateUpdateFacilityInput(fieldsToUpdate, {
+            legacyPhoneCheckedUnderLock: true,
+            legacyWebsiteCheckedUnderLock: true
+        })
 
         if (validationResult.hasErrors) {
             return validationResult as Result<FacilityParent>

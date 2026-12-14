@@ -6,6 +6,7 @@ import { hasJapaneseCharacters,
     isValidJapanPhone,
     isValidWebsite,
     isFloat,
+    isInvalidName,
     isValidPostalCode,
     toJapanE164 } from './stringUtils'
 
@@ -200,23 +201,33 @@ export function validatePassword(password: string): boolean {
     return true
 }
 
-export function validateUserSubmittedLastName(name: string): boolean {
-    // The last name cannot be an empty space like " "
-    name = name.trim()
-
-    if (name.length > 30 || name === '') {
-        return false
-    }
-    return true
+/**
+ * One part of a submitted doctor's name: required, at most 30 characters, and free of the digits
+ * and symbols the API refuses (`isInvalidName`), so the visitor sees the rule at the field.
+ */
+function isValidSubmittedNamePart(name: string): boolean {
+    const trimmed = name.trim()
+    return trimmed !== '' && trimmed.length <= 30 && !isInvalidName(trimmed)
 }
 
+export function validateUserSubmittedLastName(name: string): boolean {
+    return isValidSubmittedNamePart(name)
+}
+
+/** The first name is required, like the last name. */
 export function validateUserSubmittedFirstName(name: string): boolean {
-    // The first name is optional and may be an empty string.
-    name = name.trim()
-    if (name.length > 30 || !name.length) {
-        return false
-    }
-    return true
+    return isValidSubmittedNamePart(name)
+}
+
+/**
+ * The name sent with a submission: the trimmed parts in the order the moderation form reads them.
+ * A name in Japanese script is family name first (田中 太郎); a romaji name is given name first
+ * (Taro Tanaka), whatever the page's language.
+ */
+export function submittedProfessionalName(firstName: string, lastName: string): string {
+    const familyNameFirst = hasJapaneseCharacters(`${firstName}${lastName}`)
+    const parts = familyNameFirst ? [lastName, firstName] : [firstName, lastName]
+    return parts.map(part => part.trim()).filter(part => part !== '').join(' ')
 }
 
 export type MapsPlacePreview = {

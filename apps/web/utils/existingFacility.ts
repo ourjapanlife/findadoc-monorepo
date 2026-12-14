@@ -10,6 +10,9 @@ export type ExistingFacilityMatch = {
     nameJa: string
     prefectureEn: string
     cityEn: string
+    /** Kanji names, for Japanese and Chinese pages. Empty when the address has none. */
+    prefectureJa?: string
+    cityJa?: string
     googleMapsUrl: string
     mapLatitude: number | null
     mapLongitude: number | null
@@ -39,6 +42,8 @@ type FacilityByPlaceIdResponse = {
             address?: {
                 prefectureEn?: string | null
                 cityEn?: string | null
+                prefectureJa?: string | null
+                cityJa?: string | null
             } | null
         } | null
     } | null
@@ -97,6 +102,8 @@ export function existingFacilityFromDirectory(facility: Facility): ExistingFacil
         nameJa: facility.nameJa,
         prefectureEn: facility.contact?.address?.prefectureEn ?? '',
         cityEn: facility.contact?.address?.cityEn ?? '',
+        prefectureJa: facility.contact?.address?.prefectureJa ?? '',
+        cityJa: facility.contact?.address?.cityJa ?? '',
         googleMapsUrl: facility.contact?.googleMapsUrl ?? '',
         mapLatitude: facility.mapLatitude ?? null,
         mapLongitude: facility.mapLongitude ?? null,
@@ -115,6 +122,8 @@ function matchFromFacility(
         nameJa: facility.nameJa,
         prefectureEn: facility.contact?.address?.prefectureEn ?? '',
         cityEn: facility.contact?.address?.cityEn ?? '',
+        prefectureJa: facility.contact?.address?.prefectureJa ?? '',
+        cityJa: facility.contact?.address?.cityJa ?? '',
         googleMapsUrl: facility.contact?.googleMapsUrl ?? '',
         mapLatitude: facility.mapLatitude ?? null,
         mapLongitude: facility.mapLongitude ?? null,
