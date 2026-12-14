@@ -8,11 +8,12 @@ import {
 import { LOCALE_CODES, unlocalizedPath } from '../localePath'
 
 /**
- * Pages behind sign-in. Moderators and clinic staff are a handful of people who
- * open these all day, so their visits would drown out the visitors the dashboard
- * is for. `/dashboard` is the clinic-host bounce to the clinic dashboard.
+ * Pages behind sign-in, and `/login` that leads to them. Moderators and clinic staff
+ * are a handful of people who open these all day, so their visits would drown out the
+ * visitors the dashboard is for. `/dashboard` is the clinic-host bounce to the clinic
+ * dashboard.
  */
-export const UMAMI_SIGNED_IN_ROOTS = ['my-page', 'clinic-dashboard', 'dashboard'] as const
+export const UMAMI_SIGNED_IN_ROOTS = ['my-page', 'clinic-dashboard', 'dashboard', 'login'] as const
 
 /** Name of the `window` function the tracker calls through `data-before-send`. */
 export const UMAMI_BEFORE_SEND = 'findadocUmamiBeforeSend'

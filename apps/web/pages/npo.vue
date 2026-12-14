@@ -85,6 +85,7 @@
                             class="link inline-flex min-h-11 w-fit items-center"
                         >
                             {{ document.label }}
+                            <span class="sr-only">{{ t('common.opensInNewTab') }}</span>
                         </NuxtLink>
                         <span class="text-sm text-primary-text-muted">{{ document.note }}</span>
                     </li>

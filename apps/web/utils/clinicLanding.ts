@@ -486,3 +486,32 @@ export function clinicSiteFetchIsServer(
 ): boolean {
     return mode === 'public' && clinicLandingHostSlug(hostname) === undefined
 }
+
+/** The part of the router `redirectOnceAt` reads. */
+export interface CommittedRouteWatcher {
+    currentRoute: { value: { fullPath: string } }
+    afterEach(hook: (landed: { fullPath: string }, from: unknown, failure?: unknown) => void): () => void
+}
+
+/**
+ * Leaves for `target` if the visitor is on `path`. The list can arrive before the navigation to
+ * `path` commits (its page is still loading), so it waits for the next navigation to finish and
+ * redirects only if that one landed on `path`.
+ */
+export function redirectOnceAt(
+    router: CommittedRouteWatcher,
+    path: string,
+    target: string,
+    leave: (url: string) => void = url => window.location.replace(url)
+): void {
+    if (router.currentRoute.value.fullPath === path) {
+        leave(target)
+        return
+    }
+    const stop = router.afterEach((landed, from, failure) => {
+        stop()
+        if (failure === undefined && landed.fullPath === path) {
+            leave(target)
+        }
+    })
+}

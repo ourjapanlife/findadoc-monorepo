@@ -6,8 +6,12 @@ import { CareService, Specialty } from '@findadoc/graphql'
  * It is not diagnosis, triage, or advice. Our own rules, written from the departments' usual scope; do
  * not copy another site's mapping.
  *
- * An emergency entry shows the 119 / #7119 notice before any suggestion. The list improves from
- * feedback; a change keeps every emergency entry and adds a test for it.
+ * An emergency entry shows the 119 / #7119 notice before any suggestion, and a crisis entry shows the 119 and
+ * crisis-line notice. The list improves from feedback; a change keeps every emergency and crisis entry and adds
+ * a test for it.
+ *
+ * `aliases` are English and Japanese and are searched on every page. Each locale adds its own words under
+ * `symptomSearchWords.*` in its locale file.
  */
 
 export type SymptomEntry = {
@@ -18,7 +22,9 @@ export type SymptomEntry = {
     readonly services?: readonly CareService[]
     /** Show the 119 / #7119 notice first. */
     readonly emergency?: boolean
-    /** Words people type, in English and Japanese, on top of the label in each locale. */
+    /** Thoughts of suicide or self-harm: show the 119 and crisis-line notice first. */
+    readonly crisis?: boolean
+    /** Words people type, in English and Japanese, on top of the label and words in each locale. */
     readonly aliases: readonly string[]
 }
 
@@ -176,9 +182,31 @@ export const SYMPTOMS: readonly SymptomEntry[] = [
     },
     {
         key: 'lowMood',
-        specialties: [Specialty.Psychiatry, Specialty.PsychosomaticMedicine],
-        aliases: ['depressed', 'depression', 'feel sad', 'anxious', 'anxiety', 'panic attack', 'stress', 'burnout',
+        specialties: [Specialty.Psychiatry, Specialty.PsychosomaticMedicine, Specialty.FamilyMedicine],
+        aliases: ['depressed', 'depression', 'sad', 'sadness', 'unhappy', 'feeling down', 'feel down', 'low mood',
+            'hopeless', 'lonely', 'cant stop crying', 'can\'t stop crying', 'anxious', 'anxiety',
+            'worried all the time', 'panic attack', 'stress', 'stressed', 'burnout', 'burned out', 'burnt out',
             'cant sleep', 'can\'t sleep', 'insomnia', 'counseling', 'therapist', 'mental health',
-            'うつ', '不安', 'パニック', '眠れない', '不眠', 'ストレス', 'カウンセリング']
+            'うつ', '鬱', '憂うつ', '憂鬱', '落ち込', '気分が沈む', '悲しい', '寂しい', '涙が止まらない', '不安',
+            'パニック', '眠れない', '不眠', 'ストレス', '燃え尽き', 'カウンセリング']
+    },
+    {
+        // Tiredness that lasts has many causes; a general doctor looks first, and mood is one of them.
+        key: 'fatigue',
+        specialties: [Specialty.InternalMedicine, Specialty.FamilyMedicine, Specialty.GeneralMedicine,
+            Specialty.PsychosomaticMedicine],
+        aliases: ['tired', 'tiredness', 'always tired', 'exhausted', 'exhaustion', 'fatigue', 'fatigued', 'no energy',
+            'low energy', 'sleepy all the time', 'worn out', 'run down',
+            '疲れ', 'つかれ', '疲れやすい', 'だるい', 'だるさ', '倦怠感', '疲労', '元気が出ない', '体がだるい']
+    },
+    {
+        key: 'suicidalThoughts',
+        specialties: [Specialty.Psychiatry, Specialty.PsychosomaticMedicine],
+        crisis: true,
+        aliases: ['suicide', 'suicidal', 'want to die', 'wanna die', 'kill myself', 'end my life', 'end it all',
+            'no reason to live', 'self harm', 'self-harm', 'want to hurt myself', 'hurting myself', 'cutting myself',
+            'overdose',
+            '死にたい', '自殺', '消えたい', '生きていたくない', '生きるのがつらい', '自傷', 'リストカット', 'リスカ',
+            '自分を傷つけ', 'オーバードーズ']
     }
 ]

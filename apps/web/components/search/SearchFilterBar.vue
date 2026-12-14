@@ -175,7 +175,7 @@
         <div
             v-show="filtersOpen"
             data-testid="search-filters-frame"
-            class="pointer-events-none fixed inset-x-0 bottom-0 flex flex-col landscape:px-6"
+            class="pointer-events-none fixed inset-x-0 bottom-(--consent-banner-height,0px) flex flex-col landscape:px-6"
             :style="{ top: sheetTop }"
         >
             <form
@@ -456,6 +456,7 @@ import { facilityPath } from '~/utils/clinicPath'
 import {
     CARE_SUGGESTION_KIND,
     careFilterForSuggestion,
+    splitSearchWords,
     type CareSearchChoices,
     type CareSuggestion
 } from '~/utils/careSearch'
@@ -474,6 +475,7 @@ import {
     trackFilterClicked
 } from '~/utils/analyticsEvents'
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel } from '~/utils/homeDirectory'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
 import { hubPlaceName } from '~/utils/hubLabels'
 import { hasActiveFilters } from '~/utils/searchDirectory'
 import {
@@ -506,6 +508,7 @@ const { t, locale } = useI18n()
 const searchResultsStore = useSearchResultsStore()
 const {
     isLoading,
+    isOffline,
     hasLoadError,
     reloadDirectory,
     totalResults,
@@ -538,9 +541,11 @@ function measureSheet() {
     }
 }
 
-function onKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape') closeFilters()
-}
+/*
+ * While the sheet is open it covers the results, so Tab stays in the bar and the sheet, and Escape
+ * closes it. Focus starts on the toggle that opened it.
+ */
+useFocusTrap(barRoot, filtersOpen, { onEscape: closeFilters, initialFocus: filtersToggle })
 
 /* While the sheet is open the page behind it holds still, as under any other overlay. */
 watch(filtersOpen, async open => {
@@ -549,7 +554,6 @@ watch(filtersOpen, async open => {
         measureSheet()
         window.addEventListener('resize', measureSheet)
         window.visualViewport?.addEventListener('resize', measureSheet)
-        document.addEventListener('keydown', onKeydown)
         // Again once the page has settled under the lock.
         await nextTick()
         requestAnimationFrame(measureSheet)
@@ -561,7 +565,6 @@ watch(filtersOpen, async open => {
 function stopSheetListeners() {
     window.removeEventListener('resize', measureSheet)
     window.visualViewport?.removeEventListener('resize', measureSheet)
-    document.removeEventListener('keydown', onKeydown)
 }
 
 onBeforeUnmount(() => {
@@ -721,7 +724,8 @@ const careSearchChoices = computed((): CareSearchChoices => ({
     services: CARE_SERVICES
         .filter(code => offeredCareServices.value.has(code))
         .map(code => ({ code, label: t(CARE_SERVICE_LABEL_KEYS[code]) })),
-    symptomLabel: key => t(`symptoms.${key}`)
+    symptomLabel: key => t(`symptoms.${key}`),
+    symptomWords: key => splitSearchWords(t(`symptomSearchWords.${key}`))
 }))
 
 /**
@@ -943,7 +947,7 @@ const showResultsText = computed(() => t('search.showResults', totalResults.valu
 
 const countText = computed(() => {
     if (isLoading.value) return t('search.loading')
-    if (hasLoadError.value) return ''
+    if (hasLoadError.value || isOffline.value) return ''
     return t('searchBar.resultsFound', totalResults.value)
 })
 </script>

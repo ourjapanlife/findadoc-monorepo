@@ -10,6 +10,7 @@ import SubmissionFacilityPicker from '~/components/submission/SubmissionFacility
 
 const directoryData = ref<SearchDirectory | undefined>(undefined)
 const directoryError = ref(false)
+const directoryFetchStatus = ref<'fetching' | 'paused' | 'idle'>('idle')
 const refetch = vi.fn()
 const fetchSpy = vi.fn()
 
@@ -20,7 +21,7 @@ vi.mock('~/composables/useSearchDirectoryQuery', async () => {
     return {
         useSearchDirectoryQuery: (options: { enabled: Ref<boolean> }) => {
             watchEffect(() => directoryEnabled(toValue(options.enabled)))
-            return { data: directoryData, isError: directoryError, refetch }
+            return { data: directoryData, isError: directoryError, fetchStatus: directoryFetchStatus, refetch }
         }
     }
 })
@@ -80,6 +81,7 @@ describe('SubmissionFacilityPicker', () => {
         vi.stubGlobal('fetch', fetchSpy)
         fetchSpy.mockReset()
         directoryEnabled.mockReset()
+        directoryFetchStatus.value = 'idle'
         refetch.mockReset()
         directoryError.value = false
         directoryData.value = { facilities: [sakuraClinic], professionals: [] }
@@ -135,6 +137,18 @@ describe('SubmissionFacilityPicker', () => {
         await typeSearch(wrapper, 'Sakura')
 
         expect(wrapper.find('[data-testid="submit-facility-loading"]').exists()).toBe(true)
+    })
+
+    it('says the visitor is offline instead of loading for ever', async () => {
+        directoryData.value = undefined
+        directoryFetchStatus.value = 'paused'
+        const wrapper = mountPicker()
+
+        await typeSearch(wrapper, 'Sakura')
+
+        expect(wrapper.find('[data-testid="submit-facility-offline"]').text())
+            .toBe('You are offline. Results will load when you reconnect.')
+        expect(wrapper.find('[data-testid="submit-facility-loading"]').exists()).toBe(false)
     })
 
     it('says the list failed to load, not that the clinic is missing, and retries', async () => {

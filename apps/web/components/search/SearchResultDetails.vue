@@ -8,18 +8,19 @@
                 <component
                     :is="heading"
                     id="search-details-title"
-                    class="text-2xl/tight font-bold text-primary-text"
+                    class="text-2xl/tight font-bold wrap-anywhere text-primary-text"
                 >
                     {{ facilityName }}
                 </component>
                 <p
                     v-if="otherLanguageName"
-                    class="m-0 text-lg text-primary-text-muted"
+                    class="m-0 text-lg wrap-anywhere text-primary-text-muted"
                     data-testid="clinic-other-name"
+                    :lang="isJapanese ? 'en' : 'ja'"
                 >
                     {{ otherLanguageName }}
                 </p>
-                <p class="m-0 text-primary-text-muted">
+                <p class="m-0 wrap-anywhere text-primary-text-muted">
                     {{ addressLine1 }}
                     <template v-if="addressLine2">
                         <br>{{ addressLine2 }}
@@ -53,7 +54,7 @@
                         class="size-4 stroke-current"
                         aria-hidden="true"
                     />
-                    {{ t('search.website') }}
+                    {{ t('search.website') }}<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span>
                 </a>
                 <OpenMapsButton
                     v-if="mapsUrl"
@@ -75,7 +76,7 @@
             </div>
 
             <dl
-                v-if="phone || website || payment || facilityLanguages"
+                v-if="phone || website || payment"
                 class="m-0 flex flex-col gap-1 text-sm text-primary-text-muted"
             >
                 <div
@@ -101,25 +102,6 @@
                     </dd>
                 </div>
                 <div
-                    v-if="facilityLanguages"
-                    class="flex gap-2"
-                    data-testid="facility-languages"
-                >
-                    <dt class="shrink-0 font-semibold">
-                        {{ t('search.languagesSpoken') }}
-                    </dt>
-                    <dd class="m-0 flex flex-col gap-0.5">
-                        <span>{{ facilityLanguages }}</span>
-                        <!-- Clinic-level languages are not a promise about any one doctor. -->
-                        <span
-                            class="text-xs"
-                            data-testid="facility-languages-caveat"
-                        >
-                            {{ t('search.clinicLanguagesCaveat') }}
-                        </span>
-                    </dd>
-                </div>
-                <div
                     v-if="payment"
                     class="flex gap-2"
                     data-testid="facility-payment-options"
@@ -135,6 +117,11 @@
             <OpeningToday :hours="facility.openingHours" />
             <JapaneseInsuranceNote :value="facility.japaneseInsurance" />
             <CareServicePills :services="facility.careServices" />
+            <LanguageChips
+                :names="facilityLanguages"
+                test-id="facility-languages"
+                clinic-caveat
+            />
         </header>
 
         <!-- Hours and the note show only when a moderator has filled them. -->
@@ -144,12 +131,13 @@
             data-testid="facility-opening-hours"
             aria-labelledby="facility-opening-hours-title"
         >
-            <h3
+            <component
+                :is="sectionHeading"
                 id="facility-opening-hours-title"
                 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase"
             >
                 {{ t('openingHours.title') }}
-            </h3>
+            </component>
             <dl class="m-0 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                 <template
                     v-for="row in hoursRows"
@@ -167,7 +155,16 @@
                         class="m-0"
                         :class="hoursRowClass(row)"
                     >
-                        {{ row.times }}
+                        <template v-if="row.closed">
+                            {{ row.times }}
+                        </template>
+                        <template
+                            v-for="(range, rangeIndex) in row.ranges"
+                            v-else
+                            :key="range"
+                        >
+                            <span class="whitespace-nowrap">{{ range }}</span>{{ rangeIndex < row.ranges.length - 1 ? ', ' : '' }}
+                        </template>
                     </dd>
                 </template>
             </dl>
@@ -182,14 +179,15 @@
             data-testid="facility-additional-info"
             aria-labelledby="facility-additional-info-title"
         >
-            <h3
+            <component
+                :is="sectionHeading"
                 id="facility-additional-info-title"
                 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase"
             >
                 {{ t('facilityAdditionalInfo.title') }}
-            </h3>
+            </component>
             <p
-                class="m-0 text-sm whitespace-pre-line text-primary-text"
+                class="m-0 text-sm wrap-anywhere whitespace-pre-line text-primary-text"
                 :lang="note.lang"
             >
                 {{ note.text }}
@@ -200,9 +198,12 @@
             v-if="professionals.length || listsNoDoctors"
             class="flex flex-col gap-3"
         >
-            <h3 class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase">
+            <component
+                :is="sectionHeading"
+                class="text-sm font-semibold tracking-wide text-primary-text-muted uppercase"
+            >
                 {{ professionalsCountText }}
-            </h3>
+            </component>
             <!--
                 The clinic page narrows its own list by type and gender, even with no search.
                 Nobody is hidden: matches move up and the rest are dimmed.
@@ -274,7 +275,7 @@
                         <div class="flex items-start justify-between gap-3">
                             <NuxtLink
                                 :to="linkTo(professional.path)"
-                                class="text-lg/snug font-semibold text-primary hover:underline"
+                                class="min-w-0 text-lg/snug font-semibold wrap-anywhere text-primary hover:underline"
                                 @click="track('Doctor opened', { from: surface })"
                             >
                                 {{ professional.name }}
@@ -319,7 +320,7 @@
                     </div>
                     <p
                         v-if="professional.additionalInfo"
-                        class="m-0 text-sm whitespace-pre-line text-primary-text-muted"
+                        class="m-0 text-sm wrap-anywhere whitespace-pre-line text-primary-text-muted"
                     >
                         {{ professional.additionalInfo }}
                     </p>
@@ -377,7 +378,8 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="underline"
-                >{{ t('searchResultsDetails.sourceInstitutionList') }}</a>
+                >{{ t('searchResultsDetails.sourceInstitutionList') }}
+                    <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
             </template>
             <template #openData>
                 <a
@@ -385,7 +387,8 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="underline"
-                >{{ t('searchResultsDetails.sourceOpenData') }}</a>
+                >{{ t('searchResultsDetails.sourceOpenData') }}
+                    <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
             </template>
         </i18n-t>
         <!--
@@ -406,7 +409,8 @@
                     target="_blank"
                     rel="noopener noreferrer"
                     class="underline"
-                >{{ t('searchResultsDetails.pinSourceGsi') }}</a>
+                >{{ t('searchResultsDetails.pinSourceGsi') }}
+                    <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
             </template>
         </i18n-t>
     </div>
@@ -432,7 +436,7 @@ import { noteSearchDetailsContact, type EventProps } from '~/utils/analyticsEven
 import { professionalPath } from '~/utils/doctorPath'
 import { formatPaymentOptions } from '~/utils/paymentOptions'
 import { spokenLanguageNames } from '~/utils/languageName'
-import { joinListForLocale, listSeparator } from '~/utils/listJoin'
+import { listSeparator } from '~/utils/listJoin'
 import { openingDayOn, openingHoursRows, visitorNote, type OpeningHoursRow } from '~/utils/openingHours'
 import { useJapanToday } from '~/composables/useJapanToday'
 import { facilityEmail,
@@ -470,6 +474,9 @@ const props = withDefaults(defineProps<{
     heading: 'h2',
     surface: 'search_details'
 })
+
+/** Section headings sit one level under the clinic name. */
+const sectionHeading = computed(() => (props.heading === 'h1' ? 'h2' : 'h3'))
 
 const { t, locale } = useI18n()
 const specialtiesStore = useSpecialtiesStore()
@@ -529,10 +536,7 @@ const email = computed(() => facilityEmail(props.facility))
 const payment = computed(() => formatPaymentOptions(props.facility.paymentOptions, t))
 
 // Languages the clinic itself supports, with or without a named doctor. Empty shows nothing.
-const facilityLanguages = computed(() => joinListForLocale(
-    spokenLanguageNames(props.facility.supportedLanguages ?? [], locale.value),
-    locale.value
-))
+const facilityLanguages = computed(() => spokenLanguageNames(props.facility.supportedLanguages ?? [], locale.value))
 
 // Unknown hours are an empty list and show nothing. The note follows the reader's language.
 const hoursRows = computed(() => openingHoursRows(props.facility.openingHours, t))

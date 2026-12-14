@@ -3,7 +3,7 @@
         role="group"
         :aria-label="t('themeManager.label')"
         data-testid="theme-manager"
-        class="inline-flex items-center gap-0.5 rounded-full border border-accent-bg bg-secondary-bg p-0.5"
+        class="inline-flex max-w-full flex-wrap items-center gap-0.5 rounded-full border border-accent-bg bg-secondary-bg p-0.5"
     >
         <button
             v-for="option in options"
@@ -13,7 +13,7 @@
             :data-testid="`theme-option-${option.value}`"
             class="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors"
             :class="scheme === option.value
-                ? 'bg-primary/10 text-primary'
+                ? 'bg-primary/10 text-primary-hover'
                 : 'text-primary-text-muted hover:text-primary-text'"
             @click="setScheme(option.value)"
         >

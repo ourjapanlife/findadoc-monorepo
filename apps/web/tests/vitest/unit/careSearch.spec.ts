@@ -5,6 +5,7 @@ import {
     careFilterForSuggestion,
     careSearch,
     isCareSearchText,
+    splitSearchWords,
     type CareSearchChoices,
     type CareSuggestion
 } from '~/utils/careSearch'
@@ -204,5 +205,92 @@ describe('everyday sexual-health and pregnancy phrases', () => {
         expect(codes(first('I think I was exposed to hiv'))).to.include(CareService.Pep)
         expect(codes(first('chlamydia'))).to.include(CareService.StiTesting)
         expect(codes(first('unwanted pregnancy'))).to.include(CareService.Abortion)
+    })
+})
+
+describe('everyday mood and tiredness phrases', () => {
+    const GENERAL: CareSearchChoices = {
+        areas: [],
+        specialties: [Specialty.Psychiatry, Specialty.PsychosomaticMedicine, Specialty.InternalMedicine, Specialty.FamilyMedicine]
+            .map(code => ({ code, label: code })),
+        services: [],
+        symptomLabel: key => key
+    }
+    const symptomKeys = (text: string) => careSearchSuggestions(text, GENERAL, [], label)
+        .flatMap(suggestion => (suggestion.kind === 'specialty' && suggestion.symptom ? [suggestion.symptom.key] : []))
+
+    it('finds mood care for sad, said on its own or in a sentence', () => {
+        for (const text of ['sad', 'I\'m sad', 'I feel so sad', 'feeling down', '悲しい', '気分が落ち込んでいる']) {
+            expect(symptomKeys(text), text).to.include('lowMood')
+        }
+    })
+
+    it('finds a general doctor for tiredness', () => {
+        for (const text of ['tired', 'I am always tired', 'exhausted', 'no energy', 'だるい', '疲れやすい']) {
+            expect(symptomKeys(text), text).to.include('fatigue')
+            expect(codes(careSearchSuggestions(text, GENERAL, [], label)), text).to.include(Specialty.InternalMedicine)
+        }
+    })
+
+    it('still finds a family doctor for low mood when no psychiatrist is listed', () => {
+        const familyOnly = { ...GENERAL, specialties: [{ code: Specialty.FamilyMedicine, label: 'Family' }] }
+        expect(codes(careSearchSuggestions('I feel sad', familyOnly, [], label))).to.deep.equal([Specialty.FamilyMedicine])
+    })
+
+    it('does not raise the emergency notice for mood or tiredness', () => {
+        expect(careSearch('sad and tired', GENERAL, [], label).emergency).to.equal(false)
+    })
+})
+
+describe('thoughts of suicide or self-harm', () => {
+    const MENTAL: CareSearchChoices = {
+        areas: [],
+        specialties: [Specialty.Psychiatry, Specialty.InternalMedicine].map(code => ({ code, label: code })),
+        services: [],
+        symptomLabel: key => key
+    }
+
+    it('shows the crisis notice, not the 119 / #7119 notice, and still lists a psychiatrist', () => {
+        for (const text of ['I want to die', 'suicidal', 'I keep hurting myself', '死にたい', '消えたい']) {
+            const result = careSearch(text, MENTAL, [], label)
+            expect(result.crisis, text).to.equal(true)
+            expect(result.emergency, text).to.equal(false)
+            expect(codes(result.suggestions), text).to.include(Specialty.Psychiatry)
+        }
+    })
+
+    it('shows the crisis notice even when no psychiatrist is listed', () => {
+        const none = { ...MENTAL, specialties: [] }
+        expect(careSearch('kill myself', none, [], label).crisis).to.equal(true)
+    })
+
+    it('does not show the crisis notice for sadness or tiredness alone', () => {
+        expect(careSearch('I feel sad and tired', MENTAL, [], label).crisis).to.equal(false)
+    })
+})
+
+describe('words in the reader\'s language', () => {
+    // Korean words as a locale file gives them; English and Japanese aliases are not Korean.
+    const KOREAN: Record<string, string> = { lowMood: '슬퍼요; 우울해요', suicidalThoughts: '죽고 싶어요; 자해' }
+    const korean: CareSearchChoices = {
+        areas: [],
+        specialties: [Specialty.Psychiatry].map(code => ({ code, label: code })),
+        services: [],
+        symptomLabel: key => key,
+        symptomWords: key => splitSearchWords(KOREAN[key] ?? '')
+    }
+
+    it('finds a symptom by the words of the page\'s language', () => {
+        expect(codes(careSearchSuggestions('너무 슬퍼요', korean, [], label))).to.deep.equal([Specialty.Psychiatry])
+        expect(careSearch('죽고 싶어요', korean, [], label).crisis).to.equal(true)
+    })
+
+    it('finds nothing in that language without its words', () => {
+        const withoutWords = { ...korean, symptomWords: undefined }
+        expect(careSearchSuggestions('슬퍼요', withoutWords, [], label)).to.deep.equal([])
+    })
+
+    it('splits a message on semicolons, either width', () => {
+        expect(splitSearchWords('发烧；发热; 高烧 ;')).to.deep.equal(['发烧', '发热', '高烧'])
     })
 })

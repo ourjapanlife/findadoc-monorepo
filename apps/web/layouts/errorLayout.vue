@@ -1,8 +1,13 @@
 <template>
     <div class="flex min-h-dvh w-full flex-col bg-primary-bg font-sans text-primary-text">
+        <SkipLink />
         <TopNav class="shrink-0" />
 
-        <main class="page-section flex flex-1 items-center">
+        <main
+            :id="MAIN_CONTENT_ID"
+            tabindex="-1"
+            class="page-section flex flex-1 items-center focus:outline-none"
+        >
             <div
                 class="page-container flex flex-col items-center gap-8 text-center
                        landscape:flex-row landscape:justify-between landscape:text-left"
@@ -69,6 +74,7 @@ import { useHead } from '#imports'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { notFoundArea } from '~/utils/analyticsEvents'
 import { markClinicHostReady } from '~/utils/clinicLanding'
+import { MAIN_CONTENT_ID } from '~/utils/mainContent'
 import { formatPageTitle } from '~/utils/site'
 
 const { t, locale } = useI18n()

@@ -60,6 +60,13 @@ describe('doctor page gender (#224)', () => {
         expect(mountDoctor(Gender.Unspecified).find('[data-testid="doctor-gender"]').exists()).toBe(false)
         expect(mountDoctor(Gender.Unknown).find('[data-testid="doctor-gender"]').exists()).toBe(false)
     })
+
+    it('marks the Japanese name as Japanese on an English page', () => {
+        const other = mountDoctor(Gender.Female).get('[data-testid="doctor-other-name"]')
+
+        expect(other.text()).toBe('テスト 花')
+        expect(other.attributes('lang')).toBe('ja')
+    })
 })
 
 describe('doctor page clinic card payment (#20)', () => {

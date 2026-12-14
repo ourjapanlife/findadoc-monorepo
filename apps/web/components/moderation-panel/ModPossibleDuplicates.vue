@@ -21,6 +21,7 @@
                     data-testid="mod-possible-duplicate-link"
                 >
                     {{ item.label }}
+                    <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span>
                 </NuxtLink>
                 <span class="text-primary-text-muted">
                     {{ reasonText(item.reasons) }}

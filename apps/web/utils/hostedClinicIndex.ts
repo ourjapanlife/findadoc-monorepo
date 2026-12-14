@@ -13,14 +13,20 @@ const INDEX_QUERY = `query ClinicSites {
 
 const INDEX_TTL_MS = 30_000
 
+const INDEX_TIMEOUT_MS = 4000
+
 let indexCache: { at: number, endpoint: string, sites: HostedClinicRef[] } | undefined
 
+let indexLoad: { endpoint: string, sites: Promise<HostedClinicRef[]> } | undefined
+
 async function fetchHostedClinicIndex(endpoint: string): Promise<HostedClinicRef[] | undefined> {
+    // POST, not a GET the CDN could cache: an edge copy may be minutes old and still name a clinic
+    // that went back to draft, and the redirect would land on its 404.
     const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ query: INDEX_QUERY }),
-        signal: AbortSignal.timeout(4000)
+        signal: AbortSignal.timeout(INDEX_TIMEOUT_MS)
     })
     if (!response.ok) {
         return undefined
@@ -44,22 +50,42 @@ async function refreshHostedClinicIndex(endpoint: string, at: number): Promise<H
         sites = undefined
     }
 
-    const previous = indexCache?.sites ?? []
+    const previous = indexCache?.endpoint === endpoint ? indexCache.sites : []
     indexCache = { at, endpoint, sites: sites ?? previous }
     return indexCache.sites
 }
 
 /**
  * Preview and published clinics. Drafts are already omitted by the API.
- * Cached for 30 seconds per endpoint.
+ * Cached for 30 seconds per endpoint, and one request at a time.
  */
 export async function hostedClinicIndex(endpoint = graphqlEndpoint()): Promise<HostedClinicRef[]> {
     const now = Date.now()
     if (indexCache !== undefined && indexCache.endpoint === endpoint && now - indexCache.at < INDEX_TTL_MS) {
         return indexCache.sites
     }
+    if (indexLoad?.endpoint === endpoint) {
+        return indexLoad.sites
+    }
 
-    return refreshHostedClinicIndex(endpoint, now)
+    const sites: Promise<HostedClinicRef[]> = refreshHostedClinicIndex(endpoint, now).finally(() => {
+        if (indexLoad?.sites === sites) {
+            indexLoad = undefined
+        }
+    })
+    indexLoad = { endpoint, sites }
+    return sites
+}
+
+/**
+ * The list this page loaded for the endpoint in the last 30 seconds, or undefined. An older list
+ * may name a clinic that has gone back to draft, so it is refreshed before anyone is sent away.
+ */
+export function cachedHostedClinicIndex(endpoint = graphqlEndpoint()): HostedClinicRef[] | undefined {
+    if (indexCache?.endpoint !== endpoint || Date.now() - indexCache.at >= INDEX_TTL_MS) {
+        return undefined
+    }
+    return indexCache.sites
 }
 
 /** Published clinic pages with the site locales each one exists in. */
