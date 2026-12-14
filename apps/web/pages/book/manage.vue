@@ -166,7 +166,7 @@
                 v-if="unavailable || rateLimited"
                 type="button"
                 class="btn btn-secondary self-start"
-                :disabled="refreshing"
+                :disabled="refreshing || cancelling"
                 :aria-busy="refreshing"
                 data-testid="patient-booking-retry"
                 @click="retry"
@@ -269,6 +269,10 @@ async function loadBooking(): Promise<void> {
 
 /** Ask again with the token kept in memory. The address bar no longer holds it. */
 async function retry(): Promise<void> {
+    // A lookup started during a cancel could answer with the booking from before it.
+    if (cancelling.value) {
+        return
+    }
     const pending = booking.value === null ? loading : refreshing
     pending.value = true
     await loadBooking()
