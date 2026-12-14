@@ -556,8 +556,8 @@ type FacilitySubmission {
   """Submitted longitude coordinate."""
   mapLongitude: Float
   """
-  True when a moderator marked this facility as online (no street address).
-  Absent or false means a normal facility. Not set by the public form.
+  True when this facility is online (no street address): a moderator marked it, or the visitor
+  named an online-only clinic. Absent or false means a normal facility.
   """
   online: Boolean
 }
@@ -586,11 +586,17 @@ type HealthcareProfessionalSubmission {
 input CreateSubmissionInput {
   """
   Google Maps URL for the facility. A submission names its facility with googleMapsUrl,
-  facilityId, or both.
+  facilityId, or both, or with onlineClinicWebsite alone.
   """
   googleMapsUrl: String
   """A facility from the directory where the professional works."""
   facilityId: ID
+  """
+  The https website of an online-only clinic run from Japan, when the professional works there and
+  it is not in the directory. Not with googleMapsUrl or facilityId. Stored on the draft facility,
+  which is marked online.
+  """
+  onlineClinicWebsite: String
   """Name of the healthcare professional being submitted."""
   healthcareProfessionalName: String
   """Languages spoken by the healthcare professional."""
