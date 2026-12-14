@@ -254,10 +254,9 @@ describe('createSubmission budget', () => {
             user: { sub: 'test|moderator', name: 'Moderator', email: 'mod@example.com', roles: [Role.Moderator], scope: '' }
         }
 
+        // Valid input, so each call reaches the budget check; the sixth would be refused without the exemption.
         for (let attempt = 0; attempt < 7; attempt++) {
-            await expect(call(moderator, '198.51.100.23')).rejects.toMatchObject({
-                extensions: { errors: expect.not.arrayContaining([expect.objectContaining({ errorCode: 'TOO_MANY_REQUESTS' })]) }
-            })
+            await expect(validCall(moderator, '198.51.100.23')).resolves.toMatchObject({ id: expect.any(String) })
         }
     })
 })

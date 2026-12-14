@@ -48,27 +48,39 @@ type MeasureState = {
 const COUNT_CEILING = 1_000_000
 
 /** Rejects an operation over OPERATION_LIMITS, or one that asks for the same root list field twice. */
-export const operationLimitsRule: ValidationRule = (context: ValidationContext): ASTVisitor => ({
-    OperationDefinition(operation: OperationDefinitionNode) {
-        const fragments: Fragments = new Map()
-        for (const definition of context.getDocument().definitions) {
-            if (definition.kind === Kind.FRAGMENT_DEFINITION) {
-                fragments.set(definition.name.value, definition)
-            }
-        }
+export const operationLimitsRule: ValidationRule = (context: ValidationContext): ASTVisitor => {
+    // One index and one set of fragment shapes per document, so many operations cost no more than one each.
+    let state: MeasureState | null = null
 
-        const shape = measure(operation.selectionSet, { fragments, measured: new Map(), inProgress: new Set() })
-        const problem = operationProblem(shape, rootType(context, operation))
-        if (problem !== null) {
-            context.reportError(new GraphQLError(problem, {
-                nodes: [operation],
-                extensions: {
-                    errors: [{ field: 'operation', errorCode: ErrorCode.OPERATION_TOO_LARGE, httpStatus: 400 }]
-                }
-            }))
+    return {
+        OperationDefinition(operation: OperationDefinitionNode) {
+            state ??= { fragments: documentFragments(context), measured: new Map(), inProgress: new Set() }
+            reportProblem(context, operation, measure(operation.selectionSet, state))
         }
     }
-})
+}
+
+function documentFragments(context: ValidationContext): Fragments {
+    const fragments: Fragments = new Map()
+    for (const definition of context.getDocument().definitions) {
+        if (definition.kind === Kind.FRAGMENT_DEFINITION) {
+            fragments.set(definition.name.value, definition)
+        }
+    }
+    return fragments
+}
+
+function reportProblem(context: ValidationContext, operation: OperationDefinitionNode, shape: Shape): void {
+    const problem = operationProblem(shape, rootType(context, operation))
+    if (problem !== null) {
+        context.reportError(new GraphQLError(problem, {
+            nodes: [operation],
+            extensions: {
+                errors: [{ field: 'operation', errorCode: ErrorCode.OPERATION_TOO_LARGE, httpStatus: 400 }]
+            }
+        }))
+    }
+}
 
 function rootType(context: ValidationContext, operation: OperationDefinitionNode): GraphQLObjectType | null {
     const schema = context.getSchema()

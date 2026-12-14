@@ -86,6 +86,19 @@ describe('operation limits', () => {
         expect(errors[0]).toMatchObject(tooLarge)
     })
 
+    it('checks each of many operations in one document in linear time', () => {
+        const operations = Array.from({ length: 20000 }, (_, index) => `query Q${index} { __typename }`)
+        const fields = Array.from({ length: OPERATION_LIMITS.rootFields + 1 }, () => '__typename')
+        const document = parse(`${operations.join(' ')} query Big { ...Root } fragment Root on Query { ${fields.join(' ')} }`)
+        schema ??= buildASTSchema(loadSchema())
+        const started = performance.now()
+        const errors = validate(schema, document, [operationLimitsRule])
+
+        expect(performance.now() - started).toBeLessThan(1000)
+        expect(errors).toHaveLength(1)
+        expect(errors[0]).toMatchObject(tooLarge)
+    })
+
     it('lets a fragment spread twice under different parents through', () => {
         expect(errorsFor(`query {
             facilities(filters: { limit: 10 }) { ...Names }

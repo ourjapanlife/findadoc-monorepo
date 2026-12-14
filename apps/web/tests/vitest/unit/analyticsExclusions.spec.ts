@@ -1,9 +1,9 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
 import {
+    googleTagAfterNavigation,
     googleTagNavigation,
-    isGoogleTagExcludedPath,
-    shouldLoadGoogleTagAfter
+    isGoogleTagExcludedPath
 } from '@/utils/analyticsExclusions'
 
 describe('isGoogleTagExcludedPath', () => {
@@ -39,8 +39,21 @@ describe('google tag router guard', () => {
     })
 
     it('loads the tag after a navigation only on a public page with consent', () => {
-        expect(shouldLoadGoogleTagAfter('/search', true)).to.equal(true)
-        expect(shouldLoadGoogleTagAfter('/search', false)).to.equal(false)
-        expect(shouldLoadGoogleTagAfter('/Book/x', true)).to.equal(false)
+        const done = { failed: false, tagLoaded: false }
+        expect(googleTagAfterNavigation({ ...done, toPath: '/search', consentGranted: true })).to.equal('load')
+        expect(googleTagAfterNavigation({ ...done, toPath: '/search', consentGranted: false })).to.equal('none')
+        expect(googleTagAfterNavigation({ ...done, toPath: '/Book/x', consentGranted: true })).to.equal('none')
+    })
+
+    it('does nothing after a cancelled navigation, so a booking form left on screen stays without the tag', () => {
+        expect(googleTagAfterNavigation({ toPath: '/clinic/a', failed: true, tagLoaded: false, consentGranted: true }))
+            .to.equal('none')
+    })
+
+    it('reloads a booking page that a tag reached during the navigation', () => {
+        const loaded = { failed: false, tagLoaded: true, consentGranted: true }
+        expect(googleTagAfterNavigation({ ...loaded, toPath: '/book/x' })).to.equal('reload')
+        expect(googleTagAfterNavigation({ ...loaded, toPath: '/ja-JP/book/manage' })).to.equal('reload')
+        expect(googleTagAfterNavigation({ ...loaded, toPath: '/search' })).to.equal('none')
     })
 })

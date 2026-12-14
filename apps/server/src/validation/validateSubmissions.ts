@@ -468,6 +468,8 @@ function validateSubmissionNotes(
     if (notes.length > maxLength) {
         results.hasErrors = true
         results.errors?.push({ field: 'notes', errorCode: ErrorCode.INVALID_LENGTH_TOO_LONG, httpStatus: 400 })
+        // A note over the limit is refused already; scanning all of it would only cost time.
+        return
     }
     if (hasScriptTags(notes)) {
         results.hasErrors = true

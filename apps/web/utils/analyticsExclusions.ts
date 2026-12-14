@@ -50,7 +50,25 @@ export function googleTagNavigation(toPath: string, tagLoaded: boolean): 'contin
     return tagLoaded && isGoogleTagExcludedPath(toPath) ? 'reload' : 'continue'
 }
 
-/** Whether to load the tag after a navigation: only off excluded pages, and only with consent. */
-export function shouldLoadGoogleTagAfter(toPath: string, consentGranted: boolean): boolean {
-    return consentGranted && !isGoogleTagExcludedPath(toPath)
+/** What a finished navigation means for the tag. */
+export type GoogleTagAfterNavigation = {
+    toPath: string
+    failed: boolean
+    tagLoaded: boolean
+    consentGranted: boolean
+}
+
+/**
+ * What the router does after a navigation. A cancelled one changes nothing: the old page may still
+ * be on screen. An excluded page reached with the tag loaded (Accept clicked while it was loading)
+ * is loaded again without it. A public page loads the tag the visitor accepted.
+ */
+export function googleTagAfterNavigation(navigation: GoogleTagAfterNavigation): 'none' | 'load' | 'reload' {
+    if (navigation.failed) {
+        return 'none'
+    }
+    if (isGoogleTagExcludedPath(navigation.toPath)) {
+        return navigation.tagLoaded ? 'reload' : 'none'
+    }
+    return navigation.consentGranted && !navigation.tagLoaded ? 'load' : 'none'
 }

@@ -40,7 +40,7 @@ export function isValidPostalCode(postalCode: string) {
 }
 
 export function hasScriptTags(input: string) {
-    const tagPattern = /<script.*?>.*?<\/script>/gi
+    const tagPattern = /<script[^>]*>[\s\S]*?<\/script>/i
     return tagPattern.test(input)
 }
 
