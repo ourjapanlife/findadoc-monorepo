@@ -240,6 +240,11 @@ function errorsForFailure(error: unknown, kind: FailureKind, isMutation: boolean
         return errors
     }
 
+    // The API's per-address limit answers 429 with no GraphQL body. The request was refused, not lost.
+    if ((error as ClientErrorLike | null)?.response?.status === 429) {
+        return [{ message: 'Too many requests', code: ErrorCode.TOO_MANY_REQUESTS, field: undefined }]
+    }
+
     // A write that got no answer may still have been saved. Say so, instead of inviting a second submit.
     if (isMutation && RETRYABLE_FAILURES.has(kind)) {
         return [{ message: 'The change may have been saved', code: ErrorCode.WRITE_OUTCOME_UNKNOWN, field: undefined }]

@@ -17,9 +17,9 @@ const TAG_IDS = ['AW-18541704359', 'G-T0RE9B3PRG']
 type FakeWindow = Window & { dataLayer?: IArguments[], gtag?: (...args: unknown[]) => void }
 
 /** A window whose <head> bootstrap has run, with a spy for reload. Uses jsdom's real document. */
-function pageWithBootstrap(): { win: FakeWindow, reload: ReturnType<typeof vi.fn> } {
+function pageWithBootstrap(pathname = '/'): { win: FakeWindow, reload: ReturnType<typeof vi.fn> } {
     const reload = vi.fn()
-    const win = { location: { hostname: 'localhost', protocol: 'http:', reload } } as unknown as FakeWindow
+    const win = { location: { hostname: 'localhost', protocol: 'http:', pathname, reload } } as unknown as FakeWindow
     new Function('window', consentBootstrapScript())(win)
     return { win, reload }
 }
@@ -124,6 +124,25 @@ describe('Accept', () => {
         expect(tagScripts()).to.have.length(1)
         expect(commandIndex(win, 'consent', 'update')).to.be.lessThan(commandIndex(win, 'config'))
     })
+
+    it('configures every tag with enhanced conversions off', () => {
+        const { win } = pageWithBootstrap()
+        grantConsent(TAG_IDS, win, document)
+        for (const call of calls(win).filter(entry => entry[0] === 'config')) {
+            expect(call[2]).to.deep.equal({ allow_enhanced_conversions: false })
+        }
+    })
+
+    for (const pathname of ['/book/manage', '/ja-JP/book/8c0fbac9', '/clinic-dashboard/abc', '/my-page', '/dashboard']) {
+        it(`never loads the tag on ${pathname}, even after Accept`, () => {
+            document.cookie = 'fad_consent=granted; Path=/'
+            const { win } = pageWithBootstrap(pathname)
+            expect(restoreConsent(TAG_IDS, win, document)).to.equal('granted')
+            grantConsent(TAG_IDS, win, document)
+            expect(tagScripts()).to.have.length(0)
+            expect(commandIndex(win, 'config')).to.equal(-1)
+        })
+    }
 })
 
 describe('Decline and changing your mind', () => {

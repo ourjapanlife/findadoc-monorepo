@@ -37,6 +37,15 @@ describe('ModTokenList', () => {
         expect(wrapper.emitted('remove')).toEqual([[1]])
     })
 
+    it('puts each remove button inside its own chip', () => {
+        const wrapper = mountTokens(['English', 'Japanese'], true)
+        const chips = wrapper.findAll('[data-testid="mod-token"]')
+
+        expect(chips.map(chip => chip.classes())).toEqual([expect.arrayContaining(['chip']), expect.arrayContaining(['chip'])])
+        expect(chips.map(chip => chip.get('[data-testid="mod-token-remove"]').attributes('aria-label')))
+            .toEqual(['Remove English', 'Remove Japanese'])
+    })
+
     it('has no remove button unless the picker allows it', () => {
         const wrapper = mountTokens(['MD'])
 

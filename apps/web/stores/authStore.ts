@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { auth0 } from '../utils/auth0.js'
-import { getAuth0AuthorizationParams, resolveAuthReturnPath } from '~/utils/auth0Config'
+import { buildLoginRoute, getAuth0AuthorizationParams, resolveAuthReturnPath } from '~/utils/auth0Config'
 import { useLoadingStore } from './loadingStore.js'
 import { useCookie, useNuxtApp, useRuntimeConfig } from '#app'
 import { useTranslation } from '~/composables/useTranslation.js'
@@ -55,7 +55,7 @@ export const useAuthStore = defineStore('authStore', () => {
 
             await auth0.loginWithRedirect({
                 appState: { target: resolveAuthReturnPath(route.fullPath) },
-                authorizationParams: getAuth0AuthorizationParams()
+                authorizationParams: getAuth0AuthorizationParams(undefined, localeCodeFromPath(route.fullPath))
             })
 
             //set the loading visual state back to normal
@@ -144,13 +144,13 @@ export const useAuthStore = defineStore('authStore', () => {
             return
         }
 
+        // Signed out is not "no permission": send the visitor to sign in, then back here.
         doesTheUserHaveAccess.value = false
-        setTimeout(() => {
-            const stillGuarded = unlocalizedPath(route.path)
-            if (!isLoggedIn.value && (stillGuarded === guardedPath || stillGuarded.startsWith(`${guardedPath}/`))) {
-                router.push(localizedPath('/', localeCodeFromPath(route.path)))
-            }
-        }, 10000)
+        const loginRoute = buildLoginRoute(route.fullPath)
+        await router.replace({
+            path: localizedPath(loginRoute.path, localeCodeFromPath(route.path)),
+            query: loginRoute.query
+        })
     }
 
     return { userId,

@@ -26,6 +26,7 @@
                 >{{ facilityPlace(selected) }}</span>
             </div>
             <button
+                ref="changeButton"
                 type="button"
                 class="btn btn-secondary btn-sm"
                 data-testid="submit-facility-clear"
@@ -42,6 +43,7 @@
             >{{ t('submitPage.facilityName') }}</label>
             <input
                 id="submit-facility-search"
+                ref="searchInput"
                 v-model="searchText"
                 data-testid="submit-input-facility"
                 type="search"
@@ -99,6 +101,14 @@
                 </button>
             </div>
             <p
+                v-else-if="isSearching && directoryOffline"
+                data-testid="submit-facility-offline"
+                role="status"
+                class="field-hint"
+            >
+                {{ t('search.offline') }}
+            </p>
+            <p
                 v-else-if="isSearching && directoryLoading"
                 data-testid="submit-facility-loading"
                 class="field-hint"
@@ -117,9 +127,10 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { isJapaneseLocale } from '~/utils/activeLocale'
+import { kanjiPlaceName, usesKanjiPlaceNames } from '~/utils/hubLabels'
 import { existingFacilityFromDirectory, type ExistingFacilityMatch } from '~/utils/existingFacility'
 import {
     DIRECTORY_FACILITY_SEARCH_MIN_LENGTH,
@@ -146,6 +157,8 @@ defineProps<{
 const selected = defineModel<ExistingFacilityMatch | null>('selected', { required: true })
 
 const { t, locale } = useI18n()
+const searchInput = ref<HTMLInputElement | null>(null)
+const changeButton = ref<HTMLButtonElement | null>(null)
 // Loaded on the first search, not on every visit to the form.
 const wantsDirectory = ref(false)
 const directory = useSearchDirectoryQuery({ enabled: wantsDirectory })
@@ -159,7 +172,10 @@ watch(searchText, value => {
 
 const isSearching = computed(() =>
     normalizeFacilitySearchText(debouncedText.value).length >= DIRECTORY_FACILITY_SEARCH_MIN_LENGTH)
-const directoryLoading = computed(() => directory.data.value === undefined && !directory.isError.value)
+// Offline, vue-query pauses the read: say so instead of loading for ever.
+const directoryOffline = computed(() => directory.data.value === undefined && directory.fetchStatus.value === 'paused')
+const directoryLoading = computed(() => directory.data.value === undefined && !directory.isError.value
+  && !directoryOffline.value)
 // Only a directory that never loaded is an error. "Not listed" needs a list to look in.
 const directoryFailed = computed(() => directory.data.value === undefined && directory.isError.value)
 const suggestions = computed(() => matchDirectoryFacilities(directory.data.value?.facilities ?? [], debouncedText.value)
@@ -168,6 +184,7 @@ const suggestionsAnnouncement = computed(() => {
     if (!isSearching.value) return ''
     if (suggestions.value.length) return t('submitPage.facilitySuggestionsCount', { n: suggestions.value.length })
     if (directoryFailed.value) return t('submitPage.facilityLoadError')
+    if (directoryOffline.value) return t('search.offline')
     if (directoryLoading.value) return t('submitPage.facilityLoading')
     // "Not listed" waits for the pause: until then it would describe text that is no longer in the box.
     return searchPending.value ? '' : t('submitPage.facilityNoMatch')
@@ -182,16 +199,25 @@ function facilityLabel(facility: ExistingFacilityMatch): string {
     return (japanese ? facility.nameJa : facility.nameEn) || facility.nameEn || facility.nameJa
 }
 
+/** 東京都港区 on Japanese and Chinese pages, "Minato, Tokyo" elsewhere or when a kanji name is missing. */
 function facilityPlace(facility: ExistingFacilityMatch): string {
+    if (usesKanjiPlaceNames(String(locale.value)) && facility.prefectureJa && facility.cityJa) {
+        return kanjiPlaceName(`${facility.prefectureJa}${facility.cityJa}`, String(locale.value))
+    }
     return [facility.cityEn, facility.prefectureEn].filter(Boolean).join(', ')
 }
 
-function choose(facility: ExistingFacilityMatch) {
+// Picking or clearing swaps the search for the chosen facility, so focus moves with it instead of dropping to the page.
+async function choose(facility: ExistingFacilityMatch) {
     selected.value = facility
     searchText.value = ''
+    await nextTick()
+    changeButton.value?.focus()
 }
 
-function clearSelection() {
+async function clearSelection() {
     selected.value = null
+    await nextTick()
+    searchInput.value?.focus()
 }
 </script>

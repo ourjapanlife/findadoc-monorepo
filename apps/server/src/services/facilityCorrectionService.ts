@@ -208,7 +208,11 @@ export async function approveCorrectionInTransaction(
                 { field: 'facilityId', errorCode: ErrorCode.FACILITY_NOT_PUBLISHED, httpStatus: 409 }
             ])
         }
-        const validation = validateUpdateFacilityInput(update)
+        // updateFacilityInTransaction checks a legacy phone or website against this locked row.
+        const validation = validateUpdateFacilityInput(update, {
+            legacyPhoneCheckedUnderLock: true,
+            legacyWebsiteCheckedUnderLock: true
+        })
         if (validation.hasErrors) {
             throw new CorrectionApprovalRejected(validation.errors ?? [])
         }

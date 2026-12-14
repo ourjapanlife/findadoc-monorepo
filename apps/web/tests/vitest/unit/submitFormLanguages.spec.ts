@@ -6,9 +6,41 @@ import {
     parseMapsPlace,
     placeLabelFromMapsUrl,
     validateGoogleMapsUrlInput,
-    validateSubmittedSpokenLanguages
+    submittedProfessionalName,
+    validateSubmittedSpokenLanguages,
+    validateUserSubmittedFirstName,
+    validateUserSubmittedLastName
 } from '@/utils/formValidations'
-import { resolveMapsPlace } from '@/utils/mapsLinkPreview'
+import { namesFromSubmittedName } from '@/utils/professionalNames'
+
+describe('submit form doctor name', () => {
+    it('refuses digits and symbols in either name part, as the API does', () => {
+        for (const validate of [validateUserSubmittedLastName, validateUserSubmittedFirstName]) {
+            expect(validate('Tanaka3')).to.equal(false)
+            expect(validate('田中#')).to.equal(false)
+            expect(validate('Tanaka')).to.equal(true)
+            expect(validate('田中')).to.equal(true)
+            expect(validate("O'Brien-Smith")).to.equal(true)
+        }
+    })
+
+    it('requires both name parts', () => {
+        expect(validateUserSubmittedLastName('  ')).to.equal(false)
+        expect(validateUserSubmittedFirstName('')).to.equal(false)
+    })
+
+    it('puts a Japanese-script name family name first and a romaji name given name first', () => {
+        expect(submittedProfessionalName(' Taro ', 'Tanaka ')).to.equal('Taro Tanaka')
+        expect(submittedProfessionalName('太郎', '田中')).to.equal('田中 太郎')
+    })
+
+    it('sends names in the order the moderation form reads them', () => {
+        expect(namesFromSubmittedName(submittedProfessionalName('Taro', 'Tanaka')))
+            .to.deep.equal([{ firstName: 'Taro', lastName: 'Tanaka', locale: Locale.EnUs }])
+        expect(namesFromSubmittedName(submittedProfessionalName('太郎', '田中')))
+            .to.deep.equal([{ firstName: '太郎', lastName: '田中', locale: Locale.JaJp }])
+    })
+})
 
 describe('submit form languages and maps preview', () => {
     it('requires a language besides Japanese', () => {
@@ -71,19 +103,5 @@ describe('submit form languages and maps preview', () => {
         expect(parsed?.longitude).to.equal(139.767714)
         expect(parsed?.placeId).to.equal(featureIdToPlaceId('0x60188bf5d2aa2fe7', '0xe80be270a19ad1f8'))
         expect(parsed?.address).to.equal(null)
-    })
-
-    it('opens a share link and reads the clinic from the page it reaches', async () => {
-        const destination = 'https://www.google.com/maps/place/%E6%B8%8B%E8%B0%B7%E3%82%AF%E3%83%AA%E3%83%8B%E3%83%83%E3%82%AF/@35.66,139.70,17z/data=!3d35.66111!4d139.70222'
-        const fetchImpl = (async () => new Response(null, {
-            status: 302,
-            headers: { location: destination }
-        })) as typeof fetch
-
-        const place = await resolveMapsPlace('https://maps.app.goo.gl/abc123XYZ', fetchImpl)
-
-        expect(place?.name).to.equal('渋谷クリニック')
-        expect(place?.latitude).to.equal(35.66111)
-        expect(place?.longitude).to.equal(139.70222)
     })
 })

@@ -1,5 +1,6 @@
 <template>
     <div class="flex min-h-dvh w-full flex-col bg-primary-bg font-sans text-primary-text">
+        <SkipLink />
         <TopNav
             v-if="chrome === null"
             class="shrink-0"
@@ -18,7 +19,11 @@
                 v-if="chrome !== null"
                 :chrome="chrome"
             />
-            <main class="flex-1">
+            <main
+                :id="MAIN_CONTENT_ID"
+                tabindex="-1"
+                class="flex-1 focus:outline-none"
+            >
                 <slot />
             </main>
         </div>
@@ -39,6 +44,7 @@ import ClinicBrandedHeader from '~/components/clinic/ClinicBrandedHeader.vue'
 import ClinicCreditFooter from '~/components/clinic/ClinicCreditFooter.vue'
 import { useClinicBrandedChrome } from '~/composables/useClinicBranding'
 import { clinicThemeVars } from '~/utils/clinicTheme'
+import { MAIN_CONTENT_ID } from '~/utils/mainContent'
 
 /**
  * The clinic's own header and colour on `/book/{clinicId}`, `/book/manage`, and

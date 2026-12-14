@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import request from 'supertest'
 import { faker } from '@faker-js/faker'
-import { FIELD_LIMITS } from '@findadoc/utils'
+import { FIELD_LIMITS, isValidWebsite } from '@findadoc/utils'
 import { Degree, type CreateSubmissionInput, type Submission } from '@findadoc/graphql'
 import { ErrorCode, type Error } from '../src/result.js'
 import { generateRandomCreateSubmissionInput, generateRandomUpdateSubmissionInput } from '../src/fakeData/fakeSubmissions.js'
@@ -170,10 +170,7 @@ describe('createSubmission with an online-only clinic', () => {
         'javascript:alert(1)',
         'https://user:secret@online-clinic.example.jp',
         'online-clinic',
-        // The facility website check a moderator saves with refuses these, so the visitor retypes them.
-        'https://online-clinic.example.jp?lang=en',
-        'https://online-clinic.example.jp:8443',
-        'https://Online-Clinic.example.jp'
+        'https:online-clinic.example.jp'
     ])('refuses a website that is not a plain https link: %s', website => {
         const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ onlineClinicWebsite: website }))
 
@@ -181,6 +178,19 @@ describe('createSubmission with an online-only clinic', () => {
             field: 'onlineClinicWebsite',
             errorCode: ErrorCode.INVALID_WEBSITE
         }))
+    })
+
+    test.each([
+        'https://clinic.example.jp/Online',
+        'https://online-clinic.example.jp/%E8%A8%BA%E7%99%82',
+        'https://online-clinic.example.jp?lang=en',
+        'https://online-clinic.example.jp:8443',
+        'HTTPS://Online-Clinic.example.jp'
+    ])('accepts an https website the facility check also saves: %s', website => {
+        const result = validateCreateSubmissionInputs(submissionWithoutMapsUrl({ onlineClinicWebsite: website }))
+
+        expect(result.errors ?? []).not.toContainEqual(expect.objectContaining({ field: 'onlineClinicWebsite' }))
+        expect(isValidWebsite(website)).toBe(true)
     })
 
     test('keeps an untouched online draft saveable and refuses to approve it without clinic names', async () => {
@@ -275,11 +285,8 @@ describe('approveSubmission with a directory facility', () => {
     })
 
     test('links the professional the moderator chose and creates no new one', async () => {
-        const listed = await request(gqlApiUrl).post('')
-            .send({ query: 'query { healthcareProfessionals(filters: { limit: 1 }) { id } }' })
-        const [existing] = listed.body.data.healthcareProfessionals as { id: string }[]
-        expect(existing).toBeDefined()
-        const existingId = existing?.id ?? ''
+        // Its own professional: one borrowed from the list can be deleted by a test running in parallel.
+        const existingId = await professionalId(await publicFacilityId())
         const facilityId = sharedFacilityIds[0] ?? ''
         const created = await createSubmission(submissionWithoutMapsUrl({ facilityId }))
         const submissionId = (created.body.data.createSubmission as Submission).id

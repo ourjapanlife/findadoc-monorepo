@@ -10,9 +10,9 @@
         </div>
         <div
             v-if="moderationScreenStore.editSubmissionScreenIsActive()"
-            class="overflow-y-auto md:h-full"
+            class="relative md:h-full md:min-h-0 md:overflow-y-auto"
         >
-            <form class="p-4 md:h-full md:overflow-y-auto">
+            <form class="p-4">
                 <ModCorrectionReview v-if="selectedSubmissionIsCorrection" />
                 <template v-else-if="selectedSubmissionChecked && selectedSubmissionLoaded">
                     <ModFormErrorSummary />
@@ -23,42 +23,36 @@
         </div>
         <div
             v-if="moderationScreenStore.createFacilityScreenIsActive()"
-            class="overflow-y-auto md:h-full"
+            class="relative md:h-full md:min-h-0 md:overflow-y-auto"
         >
-            <form
-                class="p-4 md:h-full md:overflow-y-auto"
-            >
+            <form class="p-4">
                 <ModFormErrorSummary />
                 <ModCreateFacilitySection />
             </form>
         </div>
         <div
             v-if="moderationScreenStore.editFacilityScreenIsActive()"
-            class="overflow-y-auto md:h-full"
+            class="relative md:h-full md:min-h-0 md:overflow-y-auto"
         >
-            <form class="p-4 md:h-full md:overflow-y-auto">
+            <form class="p-4">
                 <ModFormErrorSummary />
                 <ModEditFacilitySection />
             </form>
         </div>
         <div
             v-if="moderationScreenStore.editHealthcareProfessionalScreenIsActive()"
-            class="overflow-y-auto md:h-full"
+            class="relative md:h-full md:min-h-0 md:overflow-y-auto"
         >
-            <form
-                class="p-4 md:h-full md:overflow-y-auto"
-            >
+            <form class="p-4">
                 <ModFormErrorSummary />
                 <ModEditHealthcareProfessionalSection />
             </form>
         </div>
         <div
             v-if="moderationScreenStore.createHealthcareProfessionalScreenIsActive()"
-            class="overflow-y-auto md:h-full"
+            class="relative md:h-full md:min-h-0 md:overflow-y-auto"
         >
-            <form
-                class="p-4 md:h-full md:overflow-y-auto"
-            >
+            <form class="p-4">
                 <ModFormErrorSummary />
                 <ModCreateHealthcareProfessionalSection />
             </form>

@@ -10,6 +10,7 @@ import SubmissionFacilityPicker from '~/components/submission/SubmissionFacility
 
 const directoryData = ref<SearchDirectory | undefined>(undefined)
 const directoryError = ref(false)
+const directoryFetchStatus = ref<'fetching' | 'paused' | 'idle'>('idle')
 const refetch = vi.fn()
 const fetchSpy = vi.fn()
 
@@ -20,7 +21,7 @@ vi.mock('~/composables/useSearchDirectoryQuery', async () => {
     return {
         useSearchDirectoryQuery: (options: { enabled: Ref<boolean> }) => {
             watchEffect(() => directoryEnabled(toValue(options.enabled)))
-            return { data: directoryData, isError: directoryError, refetch }
+            return { data: directoryData, isError: directoryError, fetchStatus: directoryFetchStatus, refetch }
         }
     }
 })
@@ -31,7 +32,10 @@ const sakuraClinic = {
     id: '00000000-0000-4000-8000-000000000001',
     nameEn: 'Sakura Clinic',
     nameJa: 'さくらクリニック',
-    contact: { googleMapsUrl: '', address: { prefectureEn: 'Tokyo', cityEn: 'Minato' } },
+    contact: {
+        googleMapsUrl: '',
+        address: { prefectureEn: 'Tokyo', cityEn: 'Minato', prefectureJa: '東京都', cityJa: '港区' }
+    },
     mapLatitude: 35.66,
     mapLongitude: 139.73,
     googlePlaceId: 'ChIJFakeSakura',
@@ -44,6 +48,8 @@ const sakuraMatch: ExistingFacilityMatch = {
     nameJa: 'さくらクリニック',
     prefectureEn: 'Tokyo',
     cityEn: 'Minato',
+    prefectureJa: '東京都',
+    cityJa: '港区',
     googleMapsUrl: '',
     mapLatitude: 35.66,
     mapLongitude: 139.73,
@@ -75,6 +81,7 @@ describe('SubmissionFacilityPicker', () => {
         vi.stubGlobal('fetch', fetchSpy)
         fetchSpy.mockReset()
         directoryEnabled.mockReset()
+        directoryFetchStatus.value = 'idle'
         refetch.mockReset()
         directoryError.value = false
         directoryData.value = { facilities: [sakuraClinic], professionals: [] }
@@ -132,6 +139,18 @@ describe('SubmissionFacilityPicker', () => {
         expect(wrapper.find('[data-testid="submit-facility-loading"]').exists()).toBe(true)
     })
 
+    it('says the visitor is offline instead of loading for ever', async () => {
+        directoryData.value = undefined
+        directoryFetchStatus.value = 'paused'
+        const wrapper = mountPicker()
+
+        await typeSearch(wrapper, 'Sakura')
+
+        expect(wrapper.find('[data-testid="submit-facility-offline"]').text())
+            .toBe('You are offline. Results will load when you reconnect.')
+        expect(wrapper.find('[data-testid="submit-facility-loading"]').exists()).toBe(false)
+    })
+
     it('says the list failed to load, not that the clinic is missing, and retries', async () => {
         directoryData.value = undefined
         directoryError.value = true
@@ -159,5 +178,45 @@ describe('SubmissionFacilityPicker', () => {
         await wrapper.get('[data-testid="submit-facility-clear"]').trigger('click')
 
         expect(wrapper.emitted('update:selected')?.[0]).toEqual([null])
+    })
+
+    it('names the place in romaji on an English page and in kanji on a Japanese one', async () => {
+        const english = mountPicker()
+        await typeSearch(english, 'Sakura')
+        expect(english.get(`[data-testid="submit-facility-option-${sakuraClinic.id}"]`).text()).toContain('Minato, Tokyo')
+
+        i18n.global.locale.value = 'ja-JP'
+        try {
+            const japanese = mountPicker()
+            await typeSearch(japanese, 'さくら')
+            const option = japanese.get(`[data-testid="submit-facility-option-${sakuraClinic.id}"]`).text()
+            expect(option).toContain('東京都港区')
+            expect(option).not.toContain('Minato')
+        } finally {
+            i18n.global.locale.value = 'en-US'
+        }
+    })
+
+    it('moves focus to the Change button after a pick, and back to the search after Change', async () => {
+        const wrapper = mount(SubmissionFacilityPicker, {
+            props: {
+                selected: null,
+                'onUpdate:selected': (value: ExistingFacilityMatch | null) => wrapper.setProps({ selected: value })
+            },
+            global: { plugins: [i18n] },
+            attachTo: document.body
+        })
+        try {
+            await typeSearch(wrapper, 'Sakura')
+            await wrapper.get(`[data-testid="submit-facility-option-${sakuraClinic.id}"]`).trigger('click')
+            await vi.runAllTimersAsync()
+            expect(document.activeElement).toBe(wrapper.get('[data-testid="submit-facility-clear"]').element)
+
+            await wrapper.get('[data-testid="submit-facility-clear"]').trigger('click')
+            await vi.runAllTimersAsync()
+            expect(document.activeElement).toBe(wrapper.get('[data-testid="submit-input-facility"]').element)
+        } finally {
+            wrapper.unmount()
+        }
     })
 })

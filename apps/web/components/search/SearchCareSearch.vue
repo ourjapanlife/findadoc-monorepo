@@ -69,7 +69,11 @@
                             rel="noopener noreferrer"
                             class="text-primary underline underline-offset-2"
                             @mousedown.prevent
-                        >{{ t('search.careSearchCrisisTellChat') }}</a>
+                        >
+                            {{ t('search.careSearchCrisisTellChat') }}<span
+                                class="sr-only"
+                            >{{ ` ${t('common.opensInNewTab')}` }}</span>
+                        </a>
                     </p>
                     <p class="m-0">
                         {{ t('search.careSearchCrisisInochi') }}

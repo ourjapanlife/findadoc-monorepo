@@ -14,6 +14,7 @@
         </p>
 
         <form
+            ref="formElement"
             novalidate
             data-testid="submit-form"
             :data-hydrated="formReady || undefined"
@@ -72,7 +73,7 @@
                                 type="url"
                                 class="field"
                                 autocomplete="off"
-                                :placeholder="t('submitPage.location')"
+                                :placeholder="MAPS_LINK_PLACEHOLDER"
                                 :aria-invalid="hasVisibleError('googleMapsUrl') ? 'true' : undefined"
                                 :aria-describedby="hasVisibleError('googleMapsUrl') ? 'submit-googlemaps-error' : undefined"
                                 @blur="initialValidationCheck(location, 'googleMaps')"
@@ -147,7 +148,6 @@
                     <p
                         v-if="hasVisibleError('facility')"
                         id="submit-facility-error"
-                        role="alert"
                         data-testid="submit-facility-error"
                         class="field-error mt-0"
                     >
@@ -269,13 +269,12 @@
                                 :key="languageOption.code"
                                 :value="languageOption.code"
                             >
-                                {{ languageOption.displayText }}
+                                {{ languageOption.label }}
                             </option>
                         </select>
                         <p
                             v-if="hasVisibleError('spokenLanguages')"
                             id="submit-languages-error"
-                            role="alert"
                             class="field-error"
                         >
                             {{ t('submitPage.spokenLanguageValidation') }}
@@ -406,7 +405,8 @@
                                     class="text-primary"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                >{{ t('submitPage.previewOpenMap') }}</a>
+                                >{{ t('submitPage.previewOpenMap') }}
+                                    <span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></a>
                             </dd>
                         </div>
                         <div v-if="submittedName">
@@ -437,13 +437,22 @@
                 </div>
             </div>
 
+            <p
+                v-if="existingFacilityLimited"
+                id="submit-existing-place-limited"
+                data-testid="submit-existing-place-limited"
+                role="alert"
+                class="field-error"
+            >
+                {{ t('submitPage.existingPlaceCheckLimited') }}
+            </p>
             <button
                 type="submit"
                 data-testid="submit-submitbutton"
                 :aria-busy="isSubmitting"
                 class="btn btn-primary w-full"
-                :disabled="isSubmitting || Boolean(existingFacility) || existingFacilityPending"
-                :aria-describedby="existingFacility ? 'submit-existing-place' : undefined"
+                :disabled="isSubmitting || Boolean(existingFacility) || existingFacilityPending || existingFacilityLimited"
+                :aria-describedby="submitDescribedBy"
             >
                 <ButtonSpinner v-if="isSubmitting" />
                 {{ t('submitPage.submitButton') }}
@@ -460,10 +469,15 @@ import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import * as validations from '~/utils/formValidations'
 import { useSubmissionStore } from '~/stores/submissionStore'
 import { Locale, type MutationCreateSubmissionArgs } from '@findadoc/graphql'
-import { spokenLanguageSortKey, useLocaleStore } from '~/stores/localeStore'
+import { useLocaleStore } from '~/stores/localeStore'
+import { spokenLanguageLabel } from '~/utils/languageName'
 import { handleServerErrorMessaging } from '~/composables/handleServerErrorMessaging'
 import { isJapaneseLocale } from '~/utils/activeLocale'
-import { fetchFacilityMatchingMapsUrl, type ExistingFacilityMatch } from '~/utils/existingFacility'
+import {
+    FacilityMatchCheckLimitedError,
+    fetchFacilityMatchingMapsUrl,
+    type ExistingFacilityMatch
+} from '~/utils/existingFacility'
 import SubmissionFacilityPicker from '~/components/submission/SubmissionFacilityPicker.vue'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { fetchMapsPlaceDetails } from '~/utils/mapsPlaceDetails'
@@ -488,14 +502,18 @@ const otherNotes = ref('')
 const isSubmitting = ref(false)
 const formReady = ref(false)
 
+/** A Maps share link, so the field does not read as a street address. Not translated: it is a URL. */
+const MAPS_LINK_PLACEHOLDER = 'https://maps.app.goo.gl/…'
+const formElement = ref<HTMLFormElement | null>(null)
+
 const japaneseLabel = computed(() => languageLabel(Locale.JaJp))
-const languagesAvailableToAdd = computed(() =>
-    localeStore.localeDisplayOptions
-        .filter(locale =>
-            locale.code !== Locale.JaJp && !extraLanguages.value.includes(locale.code as Locale))
-        .sort((left, right) => spokenLanguageSortKey(left).localeCompare(
-            spokenLanguageSortKey(right), 'en', { sensitivity: 'base' }
-        )))
+const languagesAvailableToAdd = computed(() => {
+    const collator = new Intl.Collator(String(locale.value), { sensitivity: 'base' })
+    return localeStore.localeDisplayOptions
+        .filter(option => option.code !== Locale.JaJp && !extraLanguages.value.includes(option.code as Locale))
+        .map(option => ({ code: option.code, label: languageLabel(option.code) }))
+        .sort((left, right) => collator.compare(left.label, right.label))
+})
 const namesOnlineClinic = computed(() => !selectedFacility.value && onlineOnly.value)
 const mapsLinkIsValid = computed(() =>
     !selectedFacility.value && !onlineOnly.value && validations.validateGoogleMapsUrlInput(location.value))
@@ -526,12 +544,19 @@ const existingFacility = ref<ExistingFacilityMatch | null>(null)
 let existingFacilityRequest = 0
 /** True while a Maps link waits for its existing-clinic check, so a listed clinic cannot be submitted as new. */
 const existingFacilityPending = ref(false)
-const submittedName = computed(() => [firstName.value, lastName.value].map(part => part.trim()).filter(Boolean).join(' '))
+/** True when the API refused the check for this connection; Submit waits rather than treat it as no match. */
+const existingFacilityLimited = ref(false)
+const submitDescribedBy = computed(() => {
+    if (existingFacility.value) return 'submit-existing-place'
+    return existingFacilityLimited.value ? 'submit-existing-place-limited' : undefined
+})
+const submittedName = computed(() => validations.submittedProfessionalName(firstName.value, lastName.value))
 const submittedLanguageLabels = computed(() =>
     [Locale.JaJp, ...extraLanguages.value].map(code => languageLabel(code)).join(', '))
 
+/** The language's name in the page's language, not the English table in the locale store. */
 function languageLabel(code: string): string {
-    return localeStore.localeDisplayOptions.find(locale => locale.code === code)?.displayText ?? code
+    return spokenLanguageLabel(code, String(locale.value))
 }
 
 function addLanguage() {
@@ -616,12 +641,13 @@ const validateFields = () => {
 }
 
 async function submitNewSubmission() {
-    if (isSubmitting.value || existingFacilityPending.value
+    if (isSubmitting.value || existingFacilityPending.value || existingFacilityLimited.value
       || (existingFacility.value && !selectedFacility.value)) return
 
     const isValid = validateFields()
     if (!isValid) {
         track('Submit rejected', { reason: 'validation' })
+        await focusFirstInvalidField()
         return
     }
 
@@ -635,7 +661,7 @@ async function submitNewSubmission() {
             ...(mapsUrl ? { googleMapsUrl: mapsUrl } : {}),
             ...(facility ? { facilityId: facility.id } : {}),
             ...(website ? { onlineClinicWebsite: website } : {}),
-            healthcareProfessionalName: `${firstName.value} ${lastName.value}`,
+            healthcareProfessionalName: submittedName.value,
             spokenLanguages: spokenLanguages,
             notes: otherNotes.value
         } }
@@ -656,6 +682,12 @@ async function submitNewSubmission() {
     } finally {
         isSubmitting.value = false
     }
+}
+
+/** After a refused submit, focus the first invalid field; its error is read through aria-describedby. */
+async function focusFirstInvalidField() {
+    await nextTick()
+    formElement.value?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
 }
 
 function resetForm() {
@@ -747,6 +779,7 @@ function useExistingFacility() {
 
 async function lookupExistingFacility(url: string | null) {
     const request = ++existingFacilityRequest
+    existingFacilityLimited.value = false
     if (!url || !validations.validateGoogleMapsUrlInput(url)) {
         existingFacility.value = null
         existingFacilityPending.value = false
@@ -759,9 +792,14 @@ async function lookupExistingFacility(url: string | null) {
         existingFacility.value = match
     } catch (error) {
         if (request !== existingFacilityRequest) return
+        existingFacility.value = null
+        // A refused check is not "no match": Submit waits until the visitor picks the clinic or tries later.
+        if (error instanceof FacilityMatchCheckLimitedError) {
+            existingFacilityLimited.value = true
+            return
+        }
         // A failed check must not block the form for good. The moderator still sees a match.
         console.error('Checking for an existing clinic failed', error)
-        existingFacility.value = null
     } finally {
         if (request === existingFacilityRequest) existingFacilityPending.value = false
     }
@@ -798,6 +836,7 @@ function scheduleMapsPlace(value: string) {
     // A new link: the old link's match must not stay selectable while this one is checked.
     existingFacilityRequest++
     existingFacility.value = null
+    existingFacilityLimited.value = false
     existingFacilityPending.value = true
     const canLookUp = Boolean(parsed.name || parsed.placeId || validations.isResolvableShortMapsUrl(trimmed))
       && mapsPlaceLookups < PLACE_LOOKUP_LIMIT
@@ -812,39 +851,12 @@ function scheduleMapsPlace(value: string) {
 async function loadMapsPlace(url: string, parsed: validations.MapsPlacePreview, request: number) {
     const lookupKey = placeLookupKey(url)
     try {
-        let place = parsed
-        let lookupUrl = url
-        if (validations.isResolvableShortMapsUrl(url)) {
-            try {
-                const preview = await $fetch<{
-                    name: string | null
-                    latitude: number | null
-                    longitude: number | null
-                    placeId: string | null
-                    resolvedUrl: string
-                }>('/api/maps-preview', { query: { url } })
-                if (request !== mapsPlaceRequest) return
-                place = {
-                    name: preview.name,
-                    latitude: preview.latitude,
-                    longitude: preview.longitude,
-                    placeId: preview.placeId,
-                    address: null,
-                    category: null
-                }
-                lookupUrl = preview.resolvedUrl || url
-                mapsPlace.value = place
-            } catch (error) {
-                if (request !== mapsPlaceRequest) return
-                console.error('Opening a Maps share link failed', error)
-                lookupUrl = url
-            }
-        }
-
+        const place = parsed
         if (mapsPlaceLookups >= PLACE_LOOKUP_LIMIT) return
         mapsPlaceLookups += 1
+        // The site is static, so a short share link is opened by the API's mapsPlacePreview, not here.
         const details = await fetchMapsPlaceDetails(
-            lookupUrl,
+            url,
             isJapaneseLocale(locale.value) ? 'ja' : 'en'
         )
         if (request !== mapsPlaceRequest) return

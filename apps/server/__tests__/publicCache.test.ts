@@ -228,8 +228,7 @@ describe('the public field list', () => {
         'submission',
         'submissions',
         'submissionsTotalCount',
-        'user',
-        'reservation'
+        'user'
     ]
 
     it('names only fields the schema and the resolvers have', () => {

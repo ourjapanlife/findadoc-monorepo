@@ -31,7 +31,7 @@
                 >
                     <NuxtLink
                         :to="linkTo(city.path)"
-                        class="chip h-8 px-3 text-sm"
+                        class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
                     >
                         {{ cityLabel(city) }}
                     </NuxtLink>
@@ -56,7 +56,7 @@
                 >
                     <NuxtLink
                         :to="linkTo(entry.path)"
-                        class="chip h-8 px-3 text-sm"
+                        class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
                     >
                         {{ facetLabel(entry) }}
                     </NuxtLink>
@@ -81,7 +81,7 @@
                 >
                     <NuxtLink
                         :to="linkTo(entry.path)"
-                        class="chip h-8 px-3 text-sm"
+                        class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
                     >
                         {{ t('hubPage.languageChip', { language: facetLabel(entry) }) }}
                     </NuxtLink>
@@ -106,7 +106,7 @@
                 >
                     <NuxtLink
                         :to="linkTo(entry.path)"
-                        class="chip h-8 px-3 text-sm"
+                        class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
                     >
                         {{ combinationLabel(entry) }}
                     </NuxtLink>
@@ -131,7 +131,7 @@
                 >
                     <NuxtLink
                         :to="linkTo(entry.path)"
-                        class="chip h-8 px-3 text-sm"
+                        class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
                     >
                         {{ facetLabel(entry) }}
                     </NuxtLink>

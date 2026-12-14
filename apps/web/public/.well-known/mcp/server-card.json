@@ -1,7 +1,8 @@
 {
   "serverInfo": {
-    "name": "Find a Doc, Japan",
+    "name": "findadoc-mcp",
     "title": "Find a Doc, Japan",
+    "version": "0.1.0",
     "description": "Search clinics and healthcare professionals in Japan by language, specialty, and location, and fetch one record by id.",
     "websiteUrl": "https://www.findadoc.jp",
     "icons": [
@@ -14,7 +15,7 @@
     "url": "https://mcp.findadoc.jp/mcp"
   },
   "capabilities": {
-    "tools": true
+    "tools": { "listChanged": true }
   },
   "documentation": "https://www.findadoc.jp/llms.txt",
   "openapi": "https://mcp.findadoc.jp/openapi.yaml"

@@ -17,6 +17,15 @@ test.describe('Page titles', () => {
             // /search is client-only after generate, so the HTML shell still has the
             // nuxt.config fallback until useHead runs. toHaveTitle waits for that.
             await expect(page).toHaveTitle(expected)
+            if (path === '/search') {
+                // Wait for the directory to settle: the search page's router.replace otherwise
+                // interrupts the next goto (WebKit). Results, an empty list, or an error all mean
+                // it has; the title does not need rows. The API read may take 20 seconds a try.
+                const settled = page.getByTestId('search-result-card').first()
+                    .or(page.getByTestId('search-empty'))
+                    .or(page.getByTestId('search-load-error'))
+                await expect(settled).toBeVisible({ timeout: 45_000 })
+            }
             expect(expected, path).toContain(SITE_TITLE)
             expect(expected.length, `${path}: ${expected}`).toBeLessThanOrEqual(60)
             expect(expected, path).not.toBe(`${SITE_TITLE} · ${SITE_TITLE}`)

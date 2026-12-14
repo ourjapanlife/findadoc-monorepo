@@ -19,7 +19,7 @@
         <template #default="{ labelId }">
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                 <span
-                    class="chip h-7 px-2.5 text-xs"
+                    class="chip h-auto min-h-7 max-w-full px-2.5 py-1 text-xs whitespace-normal"
                     :aria-describedby="labelId"
                     :data-testid="testId"
                 >

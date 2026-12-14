@@ -15,7 +15,8 @@ const PIN_MATCH_METERS = 80
 /**
  * One clinic for a Maps link that does not already share a stored place id.
  * The longest facility name inside the link wins, so a street token does not beat the clinic.
- * A pin within 80 meters is used only when no name matches. Two different answers are not a match.
+ * A pin within 80 meters is used only for a link that names no place: a link that names a place
+ * we do not have is a different clinic, even next door. Two different answers are not a match.
  */
 export function matchingFacilityId(
     target: Pick<MapsPreviewTarget, 'name' | 'latitude' | 'longitude'>,
@@ -36,7 +37,8 @@ export function matchingFacilityId(
         .map(facility => facility.id))
 
     if (nameId && pinId && nameId !== pinId) { return null }
-    return nameId ?? pinId ?? null
+    if (nameId) { return nameId }
+    return label ? null : pinId
 }
 
 export function normalizePlaceLabel(value: string): string {

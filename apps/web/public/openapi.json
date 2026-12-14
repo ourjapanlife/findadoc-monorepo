@@ -14,9 +14,7 @@
     "url": "https://www.findadoc.jp/llms.txt"
   },
   "servers": [
-    { "url": "https://www.findadoc.jp", "description": "Website" },
-    { "url": "https://api.findadoc.jp", "description": "GraphQL. POST a query. Public reads need no account." },
-    { "url": "https://mcp.findadoc.jp", "description": "MCP streamable HTTP at /mcp, OpenAPI at /openapi.yaml" }
+    { "url": "https://www.findadoc.jp", "description": "Website" }
   ],
   "paths": {
     "/llms.txt": {
@@ -43,8 +41,30 @@
         "responses": { "200": { "description": "Contact page" } }
       }
     },
+    "/": {
+      "servers": [{ "url": "https://api.findadoc.jp", "description": "GraphQL API. Public reads need no account." }],
+      "post": {
+        "summary": "Public GraphQL endpoint. POST a query; public reads of facilities and healthcare professionals need no account.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["query"],
+                "properties": {
+                  "query": { "type": "string" },
+                  "variables": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "GraphQL response with data and errors" } }
+      }
+    },
     "/mcp": {
-      "servers": [{ "url": "https://mcp.findadoc.jp" }],
+      "servers": [{ "url": "https://mcp.findadoc.jp", "description": "MCP server. Its REST wrappers are described at /openapi.yaml." }],
       "post": {
         "summary": "MCP streamable HTTP",
         "responses": { "200": { "description": "JSON-RPC" } }

@@ -85,6 +85,7 @@
                             class="link inline-flex min-h-11 w-fit items-center"
                         >
                             {{ document.label }}
+                            <span class="sr-only">{{ t('common.opensInNewTab') }}</span>
                         </NuxtLink>
                         <span class="text-sm text-primary-text-muted">{{ document.note }}</span>
                     </li>
@@ -105,7 +106,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { CONTACT_EMAIL, CONTACT_MAILTO, NPO_REGISTRATION_NUMBER } from '~/utils/site'
+import { CONTACT_EMAIL, CONTACT_MAILTO, NPO_BALANCE_SHEET_URL, NPO_REGISTRATION_NUMBER } from '~/utils/site'
 
 const { t } = useI18n()
 
@@ -142,7 +143,7 @@ const documents = computed(() => [
         key: 'balance-sheet',
         label: t('npoPage.balanceSheet'),
         note: t('npoPage.balanceSheetNote'),
-        url: 'https://docs.google.com/spreadsheets/d/1pt-Jqt9FrMtaFnJy-ND00Q8xXhsgMQ3a/edit?usp=sharing&ouid=117824222813147532023&rtpof=true&sd=true'
+        url: NPO_BALANCE_SHEET_URL
     }
 ])
 </script>

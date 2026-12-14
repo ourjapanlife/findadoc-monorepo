@@ -21,12 +21,15 @@ import { uniqueLocales } from '../languages/publishedLocales.js'
 import { asJsonb } from '../../utils/dbUtils.js'
 import { prefectureTranslations, resolvePrefectureKey } from '../../utils/japanesePrefectures.js'
 import { likeContainsPattern, listQueryValue } from '../search/listQuery.js'
+import { nameQueryWords, professionalNameMatches } from '../search/nameSearch.js'
 import { databaseOrderColumn, FACILITY_ORDER_COLUMNS } from '../search/orderColumn.js'
 import { isCityRecordId, resolveFacilityPublication, verificationStatusForUpdate } from './facilityPublication.js'
 import { isAcceptedUpdatePhone, phoneForStorage } from '../validation/validatePhone.js'
+import { isAcceptedUpdateWebsite } from '../validation/validateWebsite.js'
 import { cityExists, findCityBySlug } from './cityService.js'
 import { FacilitySource } from '@findadoc/graphql'
 import { matchingFacilityId } from '../places/facilityMapsMatch.js'
+import { allowBookingCall } from '../booking/rateLimits.js'
 import { canonicalMapsFields, isShortMapsUrl, previewTargetFromMapsUrl, resolveMapsPlace } from '../places/mapsLink.js'
 import { sql, type Selectable, type SelectQueryBuilder, type Transaction } from 'kysely'
 import type { Database, FacilitiesTable } from '../typeDefs/kyselyTypes.js'
@@ -79,6 +82,26 @@ function blankAddress(): gqlTypes.PhysicalAddressInput {
         cityJa: '',
         addressLine1Ja: '',
         addressLine2Ja: ''
+    }
+}
+
+/** Every address field without the spaces around it, which showed on pages. Null stays null. */
+function trimmedAddress(
+    address: gqlTypes.PhysicalAddressInput | null | undefined
+): gqlTypes.PhysicalAddressInput | null | undefined {
+    if (!address) {
+        return address
+    }
+    return {
+        postalCode: address.postalCode.trim(),
+        prefectureEn: address.prefectureEn.trim(),
+        cityEn: address.cityEn.trim(),
+        addressLine1En: address.addressLine1En.trim(),
+        addressLine2En: address.addressLine2En.trim(),
+        prefectureJa: address.prefectureJa.trim(),
+        cityJa: address.cityJa.trim(),
+        addressLine1Ja: address.addressLine1Ja.trim(),
+        addressLine2Ja: address.addressLine2Ja.trim()
     }
 }
 
@@ -171,18 +194,18 @@ export function contactForStorage(
     if (options.clearLocation) {
         return {
             phone: phoneForStorage(contact.phone),
-            email: contact.email ?? '',
-            website: contact.website ?? '',
+            email: (contact.email ?? '').trim(),
+            website: (contact.website ?? '').trim(),
             googleMapsUrl: '',
             address: null
         }
     }
     return {
         phone: phoneForStorage(contact.phone),
-        email: contact.email ?? '',
-        website: contact.website ?? '',
-        googleMapsUrl: contact.googleMapsUrl ?? '',
-        address: contact.address === undefined ? blankAddress() : contact.address
+        email: (contact.email ?? '').trim(),
+        website: (contact.website ?? '').trim(),
+        googleMapsUrl: (contact.googleMapsUrl ?? '').trim(),
+        address: contact.address === undefined ? blankAddress() : trimmedAddress(contact.address)
     }
 }
 
@@ -245,11 +268,12 @@ export function buildFacilityUpdatePatch(
     const updatePatch: Record<string, unknown> = {}
     const becomingOnline = fields.online === true
 
+    // Names are stored without surrounding spaces, which would show in titles and Maps searches.
     if (fields.nameEn !== undefined) {
-        updatePatch.name_en = fields.nameEn
+        updatePatch.name_en = typeof fields.nameEn === 'string' ? fields.nameEn.trim() : fields.nameEn
     }
     if (fields.nameJa !== undefined) {
-        updatePatch.name_ja = fields.nameJa
+        updatePatch.name_ja = typeof fields.nameJa === 'string' ? fields.nameJa.trim() : fields.nameJa
     }
     if (fields.contact !== undefined && fields.contact !== null) {
         updatePatch.contact = contactUpdateForStorage(
@@ -344,12 +368,14 @@ export function applyFacilityFilters<O>(
 ): SelectQueryBuilder<Database, 'facilities', O> {
     let filtered = applyFacilityHiddenFilter(applyFacilityArchiveFilter(query, filters.archive), options)
 
-    // Text filters (case-insensitive contains)
-    if (filters.nameEn) {
-        filtered = filtered.where('facilities.name_en', 'ilike', `%${filters.nameEn}%`)
+    // Text filters (case-insensitive contains). % and _ in a name match themselves.
+    const nameEn = listQueryValue(filters.nameEn)
+    if (nameEn) {
+        filtered = filtered.where('facilities.name_en', 'ilike', likeContainsPattern(nameEn))
     }
-    if (filters.nameJa) {
-        filtered = filtered.where('facilities.name_ja', 'ilike', `%${filters.nameJa}%`)
+    const nameJa = listQueryValue(filters.nameJa)
+    if (nameJa) {
+        filtered = filtered.where('facilities.name_ja', 'ilike', likeContainsPattern(nameJa))
     }
     const queryText = listQueryValue(filters.query)
     if (queryText) {
@@ -367,12 +393,16 @@ export function applyFacilityFilters<O>(
         ]))
     }
 
-    // A specialty filter needs one linked professional with every requested specialty,
-    // and that same professional must also speak every requested language. Language-only
-    // search is an id subset instead, so a facility language can match when there is no professional.
-    if (matchesThroughProfessional(filters)) {
+    // A specialty or professional-name filter needs one linked active professional who matches
+    // every specialty and name filter. With a specialty, that professional must also speak every
+    // requested language. Language-only search is an id subset instead, so a facility language
+    // can match when there is no professional.
+    const throughProfessional = matchesThroughProfessional(filters)
+    const nameWords = nameQueryWords(listQueryValue(filters.healthcareProfessionalName) ?? '')
+
+    if (throughProfessional || nameWords.length > 0) {
         const specialties = filters.specialties ?? []
-        const spokenLanguages = filters.spokenLanguages ?? []
+        const spokenLanguages = throughProfessional ? filters.spokenLanguages ?? [] : []
 
         filtered = filtered.where(eb => eb.exists(
             eb.selectFrom('hps_facilities')
@@ -380,9 +410,14 @@ export function applyFacilityFilters<O>(
                 .select('hps.id')
                 .whereRef('hps_facilities.facilities_id', '=', 'facilities.id')
                 .where('hps.archived_at', 'is', null)
-                .where('hps.specialties', '@>', asJsonb(specialties))
+                .$if(specialties.length > 0, professionals =>
+                    professionals.where('hps.specialties', '@>', asJsonb(specialties)))
                 .$if(spokenLanguages.length > 0, professionals =>
                     professionals.where('hps.spoken_languages', '@>', asJsonb(spokenLanguages)))
+                .$if(nameWords.length > 0, professionals => professionals.where('hps.id', 'in', eb
+                    .selectFrom('hps')
+                    .select('hps.id')
+                    .where(named => professionalNameMatches(named, nameWords))))
         ))
     }
 
@@ -484,19 +519,32 @@ export async function getFacilityByGooglePlaceId(
 /**
  * The clinic a Maps link already is.
  * A short iPhone link is opened once and read as a place id. When that id is not stored yet,
- * the clinic name inside the link, or a pin within 80 meters, is the same check.
+ * the clinic name inside the link is the same check, and a pin within 80 meters only for a link with no name.
  */
 export async function getFacilityMatchingMapsUrl(
     url: string,
-    options: ArchivedReadOptions = {}
+    options: ArchivedReadOptions & { shortLinkBudgetIp?: string } = {}
 ): Promise<Result<FacilityParent | null>> {
     const trimmed = url.trim()
     if (!trimmed || trimmed.length > 2000) {
         return { data: null, hasErrors: false }
     }
 
+    // Opening a short link is an outbound fetch. Over the caller's budget the check is refused,
+    // not answered "no match", so the form cannot take a duplicate for a new clinic.
+    const isShortLink = isShortMapsUrl(trimmed)
+    if (isShortLink && options.shortLinkBudgetIp !== undefined
+        && !allowBookingCall('mapsLink', options.shortLinkBudgetIp)) {
+        logger.warn('facilityMatchingMapsUrl refused a short link because the lookup limit was reached')
+        return {
+            data: null,
+            hasErrors: true,
+            errors: [{ field: 'url', errorCode: ErrorCode.TOO_MANY_REQUESTS, httpStatus: 429 }]
+        }
+    }
+
     try {
-        const target = isShortMapsUrl(trimmed)
+        const target = isShortLink
             ? await resolveMapsPlace(trimmed)
             : previewTargetFromMapsUrl(trimmed)
         if (!target) {
@@ -580,7 +628,7 @@ export const getFacilityById = async (
         const validationResult = validateIdInput(id)
 
         if (validationResult.hasErrors) {
-            logger.warn(`Validation Error: User passed in invalid facility id: ${id}`)
+            logger.warn('Validation Error: invalid facility id', { field: 'id', errorCode: ErrorCode.INVALID_ID })
             return {
                 data: {} as gqlTypes.Facility,
                 hasErrors: true,
@@ -730,24 +778,18 @@ async function facilityIdSubsetForFilters(
     }
 
     if (filters.spokenLanguages?.length && !matchesThroughProfessional(filters)) {
-        const languageIds = await facilityIdsAdvertisingLanguages(filters.spokenLanguages)
+        subset = intersectIds(subset, await facilityIdsAdvertisingLanguages(filters.spokenLanguages))
 
-        if (!languageIds.size) {
+        if (!subset.size) {
             return []
-        }
-
-        if (subset) {
-            subset = new Set([...subset].filter(id => languageIds.has(id)))
-
-            if (!subset.size) {
-                return []
-            }
-        } else {
-            subset = languageIds
         }
     }
 
     return subset ? Array.from(subset) : null
+}
+
+function intersectIds(subset: Set<string> | null, ids: Set<string>): Set<string> {
+    return subset ? new Set([...subset].filter(id => ids.has(id))) : ids
 }
 
 /**
@@ -824,8 +866,8 @@ export async function createFacility(
             const insertedFacility = await transaction
                 .insertInto('facilities')
                 .values({
-                    name_en: facilityInput.nameEn,
-                    name_ja: facilityInput.nameJa,
+                    name_en: facilityInput.nameEn.trim(),
+                    name_ja: facilityInput.nameJa.trim(),
                     contact: canonicalContact.contact,
                     map_latitude: isOnline ? null : (facilityInput.mapLatitude ?? null),
                     map_longitude: isOnline ? null : (facilityInput.mapLongitude ?? null),
@@ -1067,6 +1109,28 @@ function invalidPhone(): Result<FacilityParent> {
  * form resends a stored legacy phone with every contact edit; checking under the lock stops a
  * stale copy from overwriting a phone another moderator just fixed.
  */
+function invalidWebsite(): Result<FacilityParent> {
+    return {
+        data: {} as FacilityParent,
+        hasErrors: true,
+        errors: [{
+            field: 'website',
+            errorCode: ErrorCode.INVALID_WEBSITE,
+            httpStatus: 400
+        }]
+    }
+}
+
+/** Refuses a website that is not https unless it is the value on the locked row (`isAcceptedUpdateWebsite`). */
+function assertWebsiteAcceptedOnLockedRow(website: string | null | undefined, storedContact: unknown): void {
+    if (!website) {
+        return
+    }
+    if (!isAcceptedUpdateWebsite(website, storedContactInput(storedContact)?.website)) {
+        throw new FacilityUpdateRejected(invalidWebsite())
+    }
+}
+
 function assertPhoneAcceptedOnLockedRow(phone: string | null | undefined, storedContact: unknown): void {
     if (!phone) {
         return
@@ -1194,6 +1258,7 @@ export async function updateFacilityInTransaction(
     }
 
     assertPhoneAcceptedOnLockedRow(fields.contact?.phone, originalFacility.contact)
+    assertWebsiteAcceptedOnLockedRow(fields.contact?.website, originalFacility.contact)
 
     const becomingOnline = fields.online === true
     const goingOffline = fields.online === false && originalFacility.online === true
@@ -1340,7 +1405,10 @@ export const updateFacility = async (
 ): Promise<Result<FacilityParent>> => {
     try {
         // Validate input before attempting database operations
-        const validationResult = validateUpdateFacilityInput(fieldsToUpdate, { legacyPhoneCheckedUnderLock: true })
+        const validationResult = validateUpdateFacilityInput(fieldsToUpdate, {
+            legacyPhoneCheckedUnderLock: true,
+            legacyWebsiteCheckedUnderLock: true
+        })
 
         if (validationResult.hasErrors) {
             return validationResult as Result<FacilityParent>

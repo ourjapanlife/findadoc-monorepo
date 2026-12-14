@@ -123,7 +123,7 @@ import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import { useRuntimeConfig } from '#imports'
 import { useThemeColors } from '~/composables/useThemeColors'
 import pinTemplate from '~/assets/icons/map-pin-template.svg?raw'
-import { mapPins, pinPosition, unmappedCounts } from '~/utils/mapPins'
+import { clusterMarkerContent, mapPins, pinPosition, unmappedCounts } from '~/utils/mapPins'
 
 /*
  * The map is a view over the store's results and nothing more: pins mirror
@@ -181,7 +181,7 @@ interface MarkerClustererInstance {
     clusters: ClusterData[]
 }
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { track } = useUmami()
 
 // Base function to create pin icon with swappable center content
@@ -223,18 +223,7 @@ const renderMarkerIcons = () => {
 }
 
 // Build cluster marker content element
-const createClusterMarkerContent = (count: number): HTMLDivElement => {
-    const width = 45
-    const height = 73
-    const content = document.createElement('div')
-    content.innerHTML = `
-        <img
-            src="${createClusterIcon(count, width, height)}"
-            class="block h-18 w-20"
-        />
-    `
-    return content
-}
+const createClusterMarkerContent = (count: number): HTMLDivElement => clusterMarkerContent(createClusterIcon(count, 45, 73))
 
 // Update existing cluster markers with new themed icons
 const renderClusterMarkerIcons = () => {
@@ -284,7 +273,7 @@ const clusterRenderer = {
             position,
             content: createClusterMarkerContent(count),
             zIndex: 1000000 + count,
-            title: `Cluster of ${count}`
+            title: t('search.mapCluster', { n: new Intl.NumberFormat(locale.value).format(count) })
         })
     }
 }
