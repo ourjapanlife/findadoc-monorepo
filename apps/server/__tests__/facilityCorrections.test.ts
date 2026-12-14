@@ -416,6 +416,24 @@ describe('approving a correction', () => {
         expect(daysUntil(submission.retain_until)).toBe(DECIDED_NOTES_RETENTION_DAYS)
     })
 
+    it('applies a phone correction and keeps a stored website that is not https', async () => {
+        const facilityId = await insertFacility({ published: true })
+        const legacyContact = { ...CONTACT, website: 'http://clinic.example.jp' }
+        await db.updateTable('facilities').set({ contact: legacyContact }).where('id', '=', facilityId).execute()
+        const submissionId = await submitAndFind({
+            facilityId,
+            reasons: [FacilityCorrectionReason.WrongContact],
+            phone: '03-5555-0199'
+        })
+
+        const result = await updateSubmission(submissionId, { isApproved: true }, MODERATOR)
+        expect(result.errors).toBeUndefined()
+        expect(result.data.isApproved).toBe(true)
+
+        const after = await facilityRow(facilityId)
+        expect(after.contact).toEqual({ ...legacyContact, phone: '+81355550199' })
+    })
+
     it('changes nothing on the facility for a closed or duplicate report', async () => {
         const facilityId = await insertFacility({ published: true })
         const before = await facilityRow(facilityId)

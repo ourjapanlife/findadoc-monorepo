@@ -229,6 +229,8 @@ export interface UpdateFacilityValidationOptions {
      * stale, so this validator does not judge an unparseable phone in that case.
      */
     legacyPhoneCheckedUnderLock?: boolean
+    /** The same for a website that is not https: the caller checks it with `isAcceptedUpdateWebsite`. */
+    legacyWebsiteCheckedUnderLock?: boolean
 }
 
 const JAPANESE_INSURANCE_SOURCE_MAX = 500
@@ -382,8 +384,10 @@ export function validateUpdateFacilityInput(
     }
 
     if (input.contact) {
-        const legacyPhoneCheckedUnderLock = options.legacyPhoneCheckedUnderLock === true
-        const contactValidationResults = validateContactInput(input.contact, legacyPhoneCheckedUnderLock)
+        const contactValidationResults = validateContactInput(input.contact, {
+            legacyPhoneCheckedUnderLock: options.legacyPhoneCheckedUnderLock === true,
+            legacyWebsiteCheckedUnderLock: options.legacyWebsiteCheckedUnderLock === true
+        })
 
         if (contactValidationResults.hasErrors) {
             validationResults.hasErrors = true
@@ -540,8 +544,10 @@ export { hasUsableMapPin }
 
 export function validateContactInput(
     contactInput: gqlTypes.ContactInput | gqlTypes.Contact,
-    legacyPhoneCheckedUnderLock = false
+    options: UpdateFacilityValidationOptions = {}
 ): Result<unknown> {
+    const legacyPhoneCheckedUnderLock = options.legacyPhoneCheckedUnderLock === true
+    const legacyWebsiteCheckedUnderLock = options.legacyWebsiteCheckedUnderLock === true
     const validationResults: Result<unknown> = {
         data: undefined,
         hasErrors: false,
@@ -570,7 +576,7 @@ export function validateContactInput(
         })
     }
 
-    if (contactInput.website && !isValidWebsite(contactInput.website)) {
+    if (contactInput.website && !legacyWebsiteCheckedUnderLock && !isValidWebsite(contactInput.website)) {
         validationResults.hasErrors = true
         validationResults.errors?.push({
             field: 'website',

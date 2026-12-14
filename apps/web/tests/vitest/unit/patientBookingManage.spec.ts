@@ -101,6 +101,67 @@ describe('/book/manage', () => {
         expect(page.find('[data-testid="patient-booking-retry"]').exists()).toBe(false)
     })
 
+    it('does not call the booking the latest status when the reload after a failed cancel fails', async () => {
+        const cancellable = { ...BOOKING, canCancel: true }
+        fetchPatientBooking.mockResolvedValueOnce(cancellable).mockResolvedValueOnce('unavailable')
+        cancelPatientBooking.mockResolvedValueOnce('unavailable')
+        const page = await openManageLink()
+
+        await page.get('[data-testid="patient-booking-cancel"]').trigger('submit')
+        await page.get('[data-testid="patient-booking-confirm-cancel"]').trigger('click')
+        await flushPromises()
+
+        const error = page.get('[data-testid="patient-booking-cancel-error"]').text()
+        expect(error).toContain('could not reach')
+        expect(error).not.toContain('latest status is shown')
+        expect(page.find('[data-testid="patient-booking-retry"]').exists()).toBe(true)
+    })
+
+    it('drops the retry once a later cancel goes through', async () => {
+        const cancellable = { ...BOOKING, canCancel: true }
+        fetchPatientBooking.mockResolvedValueOnce(cancellable).mockResolvedValueOnce('unavailable')
+        cancelPatientBooking.mockResolvedValueOnce('unavailable')
+            .mockResolvedValueOnce({ ...BOOKING, status: BookingAppointmentStatus.Cancelled })
+        const page = await openManageLink()
+
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+            await page.get('[data-testid="patient-booking-cancel"]').trigger('submit')
+            await page.get('[data-testid="patient-booking-confirm-cancel"]').trigger('click')
+            await flushPromises()
+        }
+
+        expect(page.find('[data-testid="patient-booking-retry"]').exists()).toBe(false)
+        expect(page.find('[data-testid="patient-booking-cancel-error"]').exists()).toBe(false)
+        expect(page.find('[data-testid="patient-booking-cancel"]').exists()).toBe(false)
+    })
+
+    it('keeps a cancel that went through when an earlier retry answers late', async () => {
+        const cancellable = { ...BOOKING, canCancel: true }
+        let answerRetry: (view: PatientBookingView) => void = () => undefined
+        fetchPatientBooking.mockResolvedValueOnce(cancellable)
+            .mockResolvedValueOnce('unavailable')
+            .mockReturnValueOnce(new Promise<PatientBookingView>(resolve => {
+                answerRetry = resolve
+            }))
+        cancelPatientBooking.mockResolvedValueOnce('unavailable')
+            .mockResolvedValueOnce({ ...BOOKING, status: BookingAppointmentStatus.Cancelled })
+        const page = await openManageLink()
+
+        await page.get('[data-testid="patient-booking-cancel"]').trigger('submit')
+        await page.get('[data-testid="patient-booking-confirm-cancel"]').trigger('click')
+        await flushPromises()
+        await page.get('[data-testid="patient-booking-retry"]').trigger('click')
+        await page.get('[data-testid="patient-booking-cancel"]').trigger('submit')
+        await page.get('[data-testid="patient-booking-confirm-cancel"]').trigger('click')
+        await flushPromises()
+
+        answerRetry(cancellable)
+        await flushPromises()
+
+        expect(page.find('[data-testid="patient-booking-cancel"]').exists()).toBe(false)
+        expect(page.find('[data-testid="patient-booking-retry"]').exists()).toBe(false)
+    })
+
     it('shows the rate-limit message with a retry, not not-found', async () => {
         fetchPatientBooking.mockResolvedValue('rateLimited')
         const page = await openManageLink()

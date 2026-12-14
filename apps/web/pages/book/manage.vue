@@ -157,8 +157,9 @@
                 v-if="cancelError"
                 class="field-error"
                 role="alert"
+                data-testid="patient-booking-cancel-error"
             >
-                {{ rateLimited ? t('patientBooking.tooManyRequests') : t('patientBooking.cancelFailed') }}
+                {{ cancelErrorMessage }}
             </p>
             <!-- A reload after a failed cancel did not get through. The booking above may be out of date. -->
             <button
@@ -179,7 +180,7 @@
 
 <script setup lang="ts">
 import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookingAppointmentStatus, type PatientBookingView } from '@findadoc/graphql'
 import { definePageMeta, useHead } from '#imports'
@@ -217,11 +218,23 @@ const rateLimited = ref(false)
 const unavailable = ref(false)
 const clinicBranding = useClinicBranding()
 let token = ''
+// Counts lookups and cancels, so a slow lookup cannot replace what a later call put on screen.
+let latestCall = 0
 
 const CLOSED_STATUSES: readonly BookingAppointmentStatus[] = [
     BookingAppointmentStatus.Cancelled,
     BookingAppointmentStatus.Declined
 ]
+
+/** A failed cancel whose reload also failed has not shown the latest status, so it says so. */
+const cancelErrorMessage = computed(() => {
+    if (rateLimited.value) {
+        return t('patientBooking.tooManyRequests')
+    }
+    return unavailable.value
+        ? t('patientBooking.unavailable', { site: t('common.siteName') })
+        : t('patientBooking.cancelFailed')
+})
 
 function isClosed(view: PatientBookingView): boolean {
     return view.status !== null && view.status !== undefined && CLOSED_STATUSES.includes(view.status)
@@ -238,7 +251,11 @@ function showBranding(view: PatientBookingView | null): void {
 }
 
 async function loadBooking(): Promise<void> {
+    const call = ++latestCall
     const loaded = token === '' ? null : await fetchPatientBooking(token)
+    if (call !== latestCall) {
+        return
+    }
     rateLimited.value = loaded === 'rateLimited'
     unavailable.value = loaded === 'unavailable'
     // Only the API's answer that no booking has this token is "not found". A booking already
@@ -262,6 +279,7 @@ async function retry(): Promise<void> {
 }
 
 async function cancel(): Promise<void> {
+    latestCall += 1
     cancelling.value = true
     cancelError.value = false
     const updated = await cancelPatientBooking(token, reason.value)
@@ -278,6 +296,7 @@ async function cancel(): Promise<void> {
         return
     }
     rateLimited.value = false
+    unavailable.value = false
     booking.value = updated
     showBranding(updated)
 }
