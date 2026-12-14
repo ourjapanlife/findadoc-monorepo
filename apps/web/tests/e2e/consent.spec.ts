@@ -72,7 +72,8 @@ test.describe('Google tag consent', () => {
             ad_personalization: 'denied'
         }])
         expect(update).toBeLessThan(config)
-        expect(after[config]).toEqual(['config', tagId])
+        // Enhanced conversions would send hashed user data to Google.
+        expect(after[config]).toEqual(['config', tagId, { allow_enhanced_conversions: false }])
     })
 
     test('a returning visitor who accepted gets the tag on load, without the banner', async ({ page, context, baseURL }) => {
