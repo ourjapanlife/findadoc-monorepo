@@ -5,7 +5,12 @@
         closes the sheet. Matching waits for a pause in typing. What is typed stays on this page: no request,
         no URL, no analytics.
     -->
-    <div class="relative min-w-0">
+    <div
+        ref="root"
+        class="relative min-w-0"
+        @focusout="onFocusOut"
+        @keydown.esc="onLinkEscape"
+    >
         <label
             :for="inputId"
             class="field-label"
@@ -13,6 +18,7 @@
         <div class="relative">
             <input
                 :id="inputId"
+                ref="input"
                 v-model="text"
                 :data-testid="`${testIdPrefix}-care-text`"
                 type="search"
@@ -29,13 +35,54 @@
                 :placeholder="t('search.careSearchPlaceholder')"
                 @keydown="onKeydown"
                 @focus="dismissed = false"
-                @blur="dismissed = true"
             >
             <div
                 v-show="panelOpen"
                 class="absolute inset-x-0 top-full z-10 mt-1 flex max-h-96 flex-col overflow-y-auto rounded-md border
                        border-accent-bg bg-primary-bg p-1 shadow-overlay"
             >
+                <!-- Before any suggestion, so nobody in a crisis scrolls past it. -->
+                <div
+                    v-if="result.crisis"
+                    :data-testid="`${testIdPrefix}-care-crisis`"
+                    class="m-1 flex flex-col gap-2 rounded-md border-2 border-error bg-error/10 px-3 py-2 text-sm
+                           text-primary-text"
+                >
+                    <p class="m-0 font-semibold">
+                        {{ t('search.careSearchCrisis') }}
+                    </p>
+                    <p class="m-0">
+                        {{ t('search.careSearchCrisisTell') }}
+                    </p>
+                    <p class="m-0 flex flex-wrap gap-x-4 gap-y-1 font-semibold">
+                        <!-- mousedown keeps focus in the box, so the panel stays open until the link opens. -->
+                        <a
+                            :href="TELL_LIFELINE.tel"
+                            :data-testid="`${testIdPrefix}-care-crisis-call`"
+                            class="text-primary underline underline-offset-2"
+                            @mousedown.prevent
+                        >{{ t('search.careSearchCrisisTellCall', { phone: TELL_LIFELINE.phone }) }}</a>
+                        <a
+                            :href="TELL_LIFELINE.url"
+                            :data-testid="`${testIdPrefix}-care-crisis-chat`"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-primary underline underline-offset-2"
+                            @mousedown.prevent
+                        >{{ t('search.careSearchCrisisTellChat') }}</a>
+                    </p>
+                    <p class="m-0">
+                        {{ t('search.careSearchCrisisInochi') }}
+                    </p>
+                    <p class="m-0 font-semibold">
+                        <a
+                            :href="INOCHI_NO_DENWA.tel"
+                            :data-testid="`${testIdPrefix}-care-crisis-call-inochi`"
+                            class="text-primary underline underline-offset-2"
+                            @mousedown.prevent
+                        >{{ t('search.careSearchCrisisTellCall', { phone: INOCHI_NO_DENWA.phone }) }}</a>
+                    </p>
+                </div>
                 <!-- Before any suggestion, so nobody with a medical emergency scrolls past it. -->
                 <p
                     v-if="result.emergency"
@@ -132,6 +179,7 @@ import {
 import { useDebouncedText } from '~/composables/useDebouncedText'
 import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
 import { hubPlaceName } from '~/utils/hubLabels'
+import { INOCHI_NO_DENWA, TELL_LIFELINE } from '~/utils/crisisLines'
 
 const props = defineProps<{
     choices: CareSearchChoices
@@ -156,6 +204,25 @@ const { debounced: query, pending, flush } = useDebouncedText(text)
 const activeIndex = ref(-1)
 // The list hides while focus is elsewhere or after Escape, and comes back on the next keystroke.
 const dismissed = ref(false)
+const root = ref<HTMLElement | null>(null)
+
+/** Focus that moves to a link in the panel (the crisis line) keeps it open; leaving the box and panel closes it. */
+const input = ref<HTMLInputElement | null>(null)
+
+/** Escape on a crisis link closes the panel, not the sheet, and returns focus to the box. */
+function onLinkEscape(event: KeyboardEvent) {
+    if (event.target === input.value || !panelOpen.value) return
+    event.stopPropagation()
+    // Focusing the box opens the panel, so it closes after.
+    input.value?.focus()
+    dismissed.value = true
+}
+
+function onFocusOut(event: FocusEvent) {
+    const next = event.relatedTarget
+    if (next instanceof Node && root.value?.contains(next)) return
+    dismissed.value = true
+}
 
 function clinicLabel(facility: Facility): string {
     return locale.value === 'ja-JP' ? facility.nameJa || facility.nameEn : facility.nameEn || facility.nameJa
@@ -164,7 +231,8 @@ function clinicLabel(facility: Facility): string {
 const searching = computed(() => isCareSearchText(query.value))
 const result = computed(() => careSearch(query.value, props.choices, props.facilities, clinicLabel))
 const listOpen = computed(() => !dismissed.value && result.value.suggestions.length > 0)
-const panelOpen = computed(() => !dismissed.value && (listOpen.value || result.value.emergency))
+const notice = computed(() => result.value.emergency || result.value.crisis)
+const panelOpen = computed(() => !dismissed.value && (listOpen.value || notice.value))
 
 type Group = { key: string, heading: string, suggestions: CareSuggestion[] }
 
@@ -199,7 +267,7 @@ const grouped = computed((): Group[] => {
 /** The suggestions in the order shown, which the arrow keys follow. */
 const suggestions = computed(() => grouped.value.flatMap(group => group.suggestions))
 // "No match" waits for the pause: until then it would describe text that is no longer in the box.
-const noMatch = computed(() => searching.value && !pending.value && !suggestions.value.length && !result.value.emergency)
+const noMatch = computed(() => searching.value && !pending.value && !suggestions.value.length && !notice.value)
 
 watch(text, () => {
     dismissed.value = false
@@ -263,7 +331,13 @@ const emptyMessage = computed(() => {
 
 const announcement = computed(() => {
     if (!searching.value) return ''
-    if (result.value.emergency) return t('search.careSearchEmergency')
+    const notices = [
+        ...result.value.crisis
+            ? [t('search.careSearchCrisis'), t('search.careSearchCrisisTell'), t('search.careSearchCrisisInochi')]
+            : [],
+        ...result.value.emergency ? [t('search.careSearchEmergency')] : []
+    ]
+    if (notices.length) return notices.join(' ')
     if (suggestions.value.length) return t('search.careSearchCount', suggestions.value.length)
     return noMatch.value ? emptyMessage.value : ''
 })

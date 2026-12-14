@@ -96,12 +96,18 @@ describe('isUmamiExcludedPath', () => {
         expect(isUmamiExcludedPath('/vi-VN/dashboard')).to.equal(true)
     })
 
+    it('excludes the sign-in page that leads to them', () => {
+        expect(isUmamiExcludedPath('/login')).to.equal(true)
+        expect(isUmamiExcludedPath('/login?returnTo=%2Fmy-page')).to.equal(true)
+        expect(isUmamiExcludedPath('/ja-JP/login')).to.equal(true)
+    })
+
     it('keeps public pages', () => {
         expect(isUmamiExcludedPath('/')).to.equal(false)
         expect(isUmamiExcludedPath('/search')).to.equal(false)
         expect(isUmamiExcludedPath('/ja-JP/clinic/tokyo/minato/some-clinic')).to.equal(false)
-        expect(isUmamiExcludedPath('/login')).to.equal(false)
         expect(isUmamiExcludedPath('/my-pages')).to.equal(false)
+        expect(isUmamiExcludedPath('/logins')).to.equal(false)
     })
 })
 
@@ -111,6 +117,7 @@ describe('UMAMI_BEFORE_SEND_BOOTSTRAP', () => {
         expect(hook('pageview', { url: '/my-page' })).to.equal(false)
         expect(hook('event', { url: 'https://www.findadoc.jp/ja-JP/clinic-dashboard/abc' })).to.equal(false)
         expect(hook('pageview', { url: '/ko-KR/dashboard?x=1' })).to.equal(false)
+        expect(hook('pageview', { url: 'https://www.findadoc.jp/login?returnTo=%2Fmy-page' })).to.equal(false)
     })
 
     it('sends public pages unchanged', () => {
