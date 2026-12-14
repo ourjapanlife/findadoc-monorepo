@@ -50,6 +50,16 @@ describe('clinic landings', () => {
         }
     ]
 
+    it('does not treat a hostname held for the app split as a clinic', () => {
+        const held = ['book', 'booking', 'accounts', 'auth', 'clinics', 'cdn', 'static', 'preview', 'staging', 'app']
+
+        for (const label of held) {
+            expect(clinicLandingHostSlug(`${label}.findadoc.jp`), label).to.equal(undefined)
+            expect(clinicLandingHostSlug(`${label}.localhost:3000`), label).to.equal(undefined)
+            expect(CLINIC_HOST_BOOTSTRAP).to.include(`"${label}"`)
+        }
+    })
+
     it('reads a clinic hostname and leaves reserved names alone', () => {
         expect(clinicLandingHostSlug(`${slug}.localhost`)).to.equal(slug)
         expect(clinicLandingHostSlug(`${slug}.localhost:3000`)).to.equal(slug)
