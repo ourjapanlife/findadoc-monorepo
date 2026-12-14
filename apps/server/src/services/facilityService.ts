@@ -519,7 +519,7 @@ export async function getFacilityByGooglePlaceId(
 /**
  * The clinic a Maps link already is.
  * A short iPhone link is opened once and read as a place id. When that id is not stored yet,
- * the clinic name inside the link, or a pin within 80 meters, is the same check.
+ * the clinic name inside the link is the same check, and a pin within 80 meters only for a link with no name.
  */
 export async function getFacilityMatchingMapsUrl(
     url: string,
