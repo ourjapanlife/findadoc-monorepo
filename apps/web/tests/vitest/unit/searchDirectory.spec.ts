@@ -313,6 +313,11 @@ describe('contact normalisation', () => {
             expect(url).toBe('https://www.google.com/maps/search/Clinic/@35.6,139.7,17z')
         })
 
+        it('drops the spaces around a stored name from the search', () => {
+            const spaced = { ...withContact({}), nameEn: ' IS Dental ' } as Facility
+            expect(facilityMapsUrl(spaced)).toBe('https://www.google.com/maps/search/IS%20Dental/@35.6,139.7,17z')
+        })
+
         it('trusts a Google short link, which resolves to a place', () => {
             const short = 'https://maps.app.goo.gl/3eKxTkC4WJ3Vezob9'
             expect(facilityMapsUrl(withContact({ googleMapsUrl: short }))).toBe(short)

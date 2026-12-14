@@ -5,31 +5,12 @@ import { SpecialtyCategory } from '@findadoc/graphql'
 import { searchHealthcareProfessionals, getHealthcareProfessional } from './core/professionals.js'
 import { searchFacilities, getFacility } from './core/facilities.js'
 import { listSpecialties, listLanguages } from './core/taxonomy.js'
+import { facilitiesQuerySchema, idSchema, invalidFields, professionalsQuerySchema } from './core/inputSchemas.js'
+import { classifyUpstreamError, invalidInputMessage, upstreamFailureMessage } from './core/upstreamError.js'
 
 // REST + OpenAPI layer for clients that use REST Actions rather than MCP
 // (e.g. ChatGPT custom GPTs). These routes are thin wrappers over the same
 // core functions the MCP tools use — the GraphQL queries are not duplicated.
-
-// Normalize a query-string value into a string array. Repeated params arrive as
-// an array; a single param arrives as a string (optionally comma-separated).
-function toArray(value: unknown): string[] | undefined {
-    if (value === undefined) { return undefined }
-    if (Array.isArray(value)) { return value.map(String) }
-
-    return String(value).split(',').map(s => s.trim()).filter(Boolean)
-}
-
-function toInt(value: unknown): number | undefined {
-    if (value === undefined) { return undefined }
-
-    const n = Number(value)
-
-    return Number.isFinite(n) ? n : undefined
-}
-
-function toStr(value: unknown): string | undefined {
-    return value === undefined ? undefined : String(value)
-}
 
 /** `true` or `false`; missing is false. Anything else is null, which the route refuses. */
 function toBoolean(value: unknown): boolean | null {
@@ -45,75 +26,81 @@ function isSpecialtyCategory(value: unknown): value is SpecialtyCategory {
     return typeof value === 'string' && SPECIALTY_CATEGORIES.has(value)
 }
 
-function fail(reply: FastifyReply, status: number, error: unknown): { error: string } {
-    const message = error instanceof Error ? error.message : 'Unknown error'
-
+function fail(reply: FastifyReply, status: number, message: string): { error: string } {
     reply.code(status)
 
     return { error: message }
 }
 
+/** An API failure as 400 or 502. The upstream message holds the request and response, so it is not sent. */
+function failUpstream(reply: FastifyReply, error: unknown): { error: string } {
+    const failure = classifyUpstreamError(error)
+
+    return fail(reply, failure.status === 404 ? 502 : failure.status, upstreamFailureMessage(failure))
+}
+
+/** The `:id` path parameter when it is a UUID, otherwise null. */
+function pathId(params: unknown): string | null {
+    const id = typeof params === 'object' && params !== null && 'id' in params ? params.id : undefined
+    const parsed = idSchema.safeParse(id)
+
+    return parsed.success ? parsed.data : null
+}
+
 export async function registerRestRoutes(app: FastifyInstance): Promise<void> {
     app.get('/api/healthcare-professionals', async (req, reply) => {
-        const q = req.query as Record<string, unknown>
+        const query = professionalsQuerySchema.safeParse(req.query)
+
+        if (!query.success) { return fail(reply, 400, invalidInputMessage(invalidFields(query.error))) }
 
         try {
-            return await searchHealthcareProfessionals({
-                limit: toInt(q.limit),
-                offset: toInt(q.offset),
-                spokenLanguages: toArray(q.spokenLanguages),
-                specialties: toArray(q.specialties),
-                degrees: toArray(q.degrees)
-            })
+            return await searchHealthcareProfessionals(query.data)
         } catch (error) {
-            return fail(reply, 502, error)
+            return failUpstream(reply, error)
         }
     })
 
     app.get('/api/healthcare-professionals/:id', async (req, reply) => {
-        const { id } = req.params as { id: string }
+        const id = pathId(req.params)
+
+        if (id === null) { return fail(reply, 400, invalidInputMessage(['id'])) }
 
         try {
             const professional = await getHealthcareProfessional(id)
 
-            if (!professional) { return fail(reply, 404, new Error(`No healthcare professional found with ID "${id}".`)) }
+            if (!professional) { return fail(reply, 404, `No healthcare professional found with ID "${id}".`) }
 
             return professional
         } catch (error) {
-            return fail(reply, 502, error)
+            return failUpstream(reply, error)
         }
     })
 
     app.get('/api/facilities', async (req, reply) => {
-        const q = req.query as Record<string, unknown>
+        const query = facilitiesQuerySchema.safeParse(req.query)
+
+        if (!query.success) { return fail(reply, 400, invalidInputMessage(invalidFields(query.error))) }
 
         try {
-            return await searchFacilities({
-                limit: toInt(q.limit),
-                offset: toInt(q.offset),
-                nameEn: toStr(q.nameEn),
-                nameJa: toStr(q.nameJa),
-                healthcareProfessionalName: toStr(q.healthcareProfessionalName),
-                prefecture: toStr(q.prefecture),
-                spokenLanguages: toArray(q.spokenLanguages),
-                specialties: toArray(q.specialties)
-            })
+            return await searchFacilities(query.data)
         } catch (error) {
-            return fail(reply, 502, error)
+            return failUpstream(reply, error)
         }
     })
 
     app.get('/api/facilities/:id', async (req, reply) => {
-        const { id } = req.params as { id: string }
+        const id = pathId(req.params)
+
+        if (id === null) { return fail(reply, 400, invalidInputMessage(['id'])) }
 
         try {
             const facility = await getFacility(id)
 
-            if (!facility) { return fail(reply, 404, new Error(`No facility found with ID "${id}".`)) }
+            if (!facility) { return fail(reply, 404, `No facility found with ID "${id}".`) }
 
             return facility
         } catch (error) {
-            return fail(reply, 502, error)
+            return failUpstream(reply, error)
         }
     })
 
@@ -121,13 +108,13 @@ export async function registerRestRoutes(app: FastifyInstance): Promise<void> {
         const { category } = req.query as Record<string, unknown>
 
         if (category !== undefined && !isSpecialtyCategory(category)) {
-            return fail(reply, 400, new Error('category must be a SpecialtyCategory code, such as MENTAL_HEALTH.'))
+            return fail(reply, 400, 'category must be a SpecialtyCategory code, such as MENTAL_HEALTH.')
         }
 
         try {
             return await listSpecialties(category)
         } catch (error) {
-            return fail(reply, 502, error)
+            return failUpstream(reply, error)
         }
     })
 
@@ -135,13 +122,13 @@ export async function registerRestRoutes(app: FastifyInstance): Promise<void> {
         const includeUnpublished = toBoolean((req.query as Record<string, unknown>).includeUnpublished)
 
         if (includeUnpublished === null) {
-            return fail(reply, 400, new Error('includeUnpublished must be true or false.'))
+            return fail(reply, 400, 'includeUnpublished must be true or false.')
         }
 
         try {
             return await listLanguages(includeUnpublished)
         } catch (error) {
-            return fail(reply, 502, error)
+            return failUpstream(reply, error)
         }
     })
 
@@ -157,8 +144,8 @@ export async function registerRestRoutes(app: FastifyInstance): Promise<void> {
             reply.header('Content-Type', 'application/yaml')
 
             return yaml
-        } catch (error) {
-            return fail(reply, 500, error)
+        } catch {
+            return fail(reply, 500, 'Could not read the OpenAPI manifest.')
         }
     })
 }
