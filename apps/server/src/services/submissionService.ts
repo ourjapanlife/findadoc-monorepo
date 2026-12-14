@@ -261,6 +261,16 @@ function createBlankContact(googleMapsUrl?: string): gqlTypes.ContactInput {
  * @param locales Possibly null or undefined list of Locale values.
  * @returns Array of unique, valid locales.
  */
+/** REQUIRED errors for a submission facility whose name is blank once trimmed, as on facility create. */
+export function blankFacilityNameErrors(
+    facility: Pick<gqlTypes.CreateFacilityInput, 'nameEn' | 'nameJa'>
+): ValidationError[] {
+    const fields = [['nameEn', facility.nameEn], ['nameJa', facility.nameJa]] as const
+    return fields
+        .filter(([, name]) => !(name ?? '').trim())
+        .map(([field]) => ({ field, errorCode: ErrorCode.REQUIRED, httpStatus: 400 }))
+}
+
 function sanitizeLocales(locales: (gqlTypes.Locale | null | undefined)[] | null | undefined): gqlTypes.Locale[] {
     if (!locales) { return [] }
     // Filter out null/undefined entries
@@ -654,9 +664,14 @@ async function isActiveFacility(
     return await activeFacility(transaction, facilityId, options) !== undefined
 }
 
+/**
+ * Creates a listing submission. `allowWrite` is asked once the input is valid, before any Maps lookup
+ * or write, so a signed-out visitor's budget is spent only on a submission that could be saved.
+ */
 export const createSubmission = async (
     submissionInput: gqlTypes.CreateSubmissionInput,
-    updatedBy: string
+    updatedBy: string,
+    options: { allowWrite?: () => boolean } = {}
 ): Promise<Result<gqlTypes.Submission>> => {
     try {
         const validationResults = validateCreateSubmissionInputs(submissionInput)
@@ -669,6 +684,15 @@ export const createSubmission = async (
                 data: {} as gqlTypes.Submission,
                 hasErrors: true,
                 errors: filteredErrors
+            }
+        }
+
+        if (options.allowWrite !== undefined && !options.allowWrite()) {
+            logger.warn('Signed-out submission limit reached')
+            return {
+                data: {} as gqlTypes.Submission,
+                hasErrors: true,
+                errors: [{ field: 'clientIp', errorCode: ErrorCode.TOO_MANY_REQUESTS, httpStatus: 429 }]
             }
         }
 
@@ -1153,6 +1177,10 @@ export const approveSubmission = async (
                         { field: 'mapLongitude', errorCode: ErrorCode.REQUIRED, httpStatus: 400 }
                     ])
                 }
+                const nameErrors = blankFacilityNameErrors(facilityInput)
+                if (nameErrors.length > 0) {
+                    throw new SubmissionApprovalValidationError(nameErrors)
+                }
                 const storedContact = contactForStorage(
                     facilityInput.contact ?? createBlankContact(),
                     { clearLocation: isOnline }
@@ -1160,8 +1188,8 @@ export const approveSubmission = async (
                 const insertedFacility = await transaction
                     .insertInto('facilities')
                     .values({
-                        name_en: facilityInput.nameEn,
-                        name_ja: facilityInput.nameJa,
+                        name_en: facilityInput.nameEn.trim(),
+                        name_ja: facilityInput.nameJa.trim(),
                         contact: asJsonb<gqlTypes.ContactInput>(storedContact),
                         map_latitude: isOnline ? null : (facilityInput.mapLatitude ?? null),
                         map_longitude: isOnline ? null : (facilityInput.mapLongitude ?? null),

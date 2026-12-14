@@ -10,6 +10,7 @@ vi.mock('../../src/graphql.js', () => ({
 }))
 
 import { gqlClient } from '../../src/graphql.js'
+import { UPSTREAM_ERROR_MESSAGE } from '../../src/core/upstreamError.js'
 
 const mockRequest = vi.mocked(gqlClient.request)
 
@@ -64,6 +65,7 @@ describe('list_languages', () => {
         const result = await client.callTool({ name: 'list_languages', arguments: {} })
 
         expect(result.isError).toBe(true)
-        expect((result.content as Array<{ text: string }>)[0].text).toContain('Connection refused')
+        expect((result.content as Array<{ text: string }>)[0].text)
+            .toBe(`Failed to list languages: ${UPSTREAM_ERROR_MESSAGE}`)
     })
 })

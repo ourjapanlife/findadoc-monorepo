@@ -6,14 +6,13 @@ import {
     umamiUpstreams
 } from './umamiProxy'
 import { LOCALE_CODES, unlocalizedPath } from '../localePath'
+import { SIGNED_IN_PAGE_ROOTS } from '../analyticsExclusions'
 
 /**
- * Pages behind sign-in, and `/login` that leads to them. Moderators and clinic staff
- * are a handful of people who open these all day, so their visits would drown out the
- * visitors the dashboard is for. `/dashboard` is the clinic-host bounce to the clinic
- * dashboard.
+ * Umami skips the signed-in pages (see `SIGNED_IN_PAGE_ROOTS`) and `/login` that leads to them. Moderators and
+ * clinic staff are a handful of people who open these all day, so their visits would drown out the visitors.
  */
-export const UMAMI_SIGNED_IN_ROOTS = ['my-page', 'clinic-dashboard', 'dashboard', 'login'] as const
+export const UMAMI_SIGNED_IN_ROOTS = [...SIGNED_IN_PAGE_ROOTS, 'login'] as const
 
 /** Name of the `window` function the tracker calls through `data-before-send`. */
 export const UMAMI_BEFORE_SEND = 'findadocUmamiBeforeSend'

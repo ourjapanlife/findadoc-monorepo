@@ -1,6 +1,7 @@
 import { gql } from 'graphql-request'
 import type { HealthcareProfessional as GqlHealthcareProfessional } from '@findadoc/graphql'
 import { gqlClient } from '../graphql.js'
+import { isNotFound } from './upstreamError.js'
 
 // Shared GraphQL logic for healthcare professionals. Both the MCP tools
 // (src/tools/*) and the REST routes (src/rest.ts) call these functions so the
@@ -91,11 +92,17 @@ export async function searchHealthcareProfessionals(
     }
 }
 
+/** The professional, or null when the API has no public professional with that id. */
 export async function getHealthcareProfessional(id: string): Promise<HealthcareProfessional | null> {
-    const data = await gqlClient.request<{ healthcareProfessional: HealthcareProfessional | null }>(
-        GET_HEALTHCARE_PROFESSIONAL,
-        { id }
-    )
+    try {
+        const data = await gqlClient.request<{ healthcareProfessional: HealthcareProfessional | null }>(
+            GET_HEALTHCARE_PROFESSIONAL,
+            { id }
+        )
 
-    return data.healthcareProfessional
+        return data.healthcareProfessional
+    } catch (error) {
+        if (isNotFound(error)) { return null }
+        throw error
+    }
 }

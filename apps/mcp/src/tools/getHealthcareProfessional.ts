@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
-import { z } from 'zod'
 import { getHealthcareProfessional } from '../core/professionals.js'
+import { idSchema } from '../core/inputSchemas.js'
+import { errorResult, failureResult, jsonResult } from './toolResult.js'
 
 export function registerGetHealthcareProfessional(server: McpServer): void {
     server.registerTool(
@@ -8,7 +9,7 @@ export function registerGetHealthcareProfessional(server: McpServer): void {
         {
             description: 'Get full details for a single healthcare professional in Japan by their ID. Typically called after search_healthcare_professionals. Returns names, specialties, spoken languages, degrees, associated facility IDs, and any additional info for patients.',
             inputSchema: {
-                professionalId: z.string().describe('The unique ID of the healthcare professional (UUID)')
+                professionalId: idSchema.describe('The unique ID of the healthcare professional (UUID)')
             }
         },
         async ({ professionalId }) => {
@@ -16,22 +17,12 @@ export function registerGetHealthcareProfessional(server: McpServer): void {
                 const professional = await getHealthcareProfessional(professionalId)
 
                 if (!professional) {
-                    return {
-                        content: [{ type: 'text', text: `No healthcare professional found with ID "${professionalId}".` }],
-                        isError: true
-                    }
+                    return errorResult(`No healthcare professional found with ID "${professionalId}".`)
                 }
 
-                return {
-                    content: [{ type: 'text', text: JSON.stringify(professional, null, 2) }]
-                }
+                return jsonResult(professional)
             } catch (error) {
-                const message = error instanceof Error ? error.message : 'Unknown error'
-
-                return {
-                    content: [{ type: 'text', text: `Failed to get healthcare professional: ${message}` }],
-                    isError: true
-                }
+                return failureResult('get healthcare professional', error)
             }
         }
     )

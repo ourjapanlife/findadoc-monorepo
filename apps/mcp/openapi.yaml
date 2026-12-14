@@ -35,34 +35,41 @@ paths:
           schema:
             type: integer
             minimum: 0
+            maximum: 10000
             default: 0
         - name: spokenLanguages
           in: query
-          description: Filter by spoken language codes (e.g. "en_US"). Use /api/languages for valid values.
+          description: Filter by spoken language codes (e.g. "en_US"). Use /api/languages for valid values. Comma-separated or repeated.
           style: form
           explode: true
           schema:
             type: array
+            maxItems: 5
             items:
               type: string
+              maxLength: 10
         - name: specialties
           in: query
-          description: Filter by medical specialties (e.g. "PEDIATRICS"). Use /api/specialties for valid values.
+          description: Filter by medical specialties (e.g. "PEDIATRICS"). Use /api/specialties for valid values. Comma-separated or repeated.
           style: form
           explode: true
           schema:
             type: array
+            maxItems: 5
             items:
               type: string
+              maxLength: 40
         - name: degrees
           in: query
-          description: Filter by degrees (e.g. "MD", "DO", "PhD").
+          description: Filter by degrees (e.g. "MD", "DO", "PhD"). Comma-separated or repeated.
           style: form
           explode: true
           schema:
             type: array
+            maxItems: 5
             items:
               type: string
+              maxLength: 10
       responses:
         '200':
           description: Matching healthcare professionals.
@@ -77,6 +84,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/HealthcareProfessional'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '502':
           $ref: '#/components/responses/UpstreamError'
   /api/healthcare-professionals/{id}:
@@ -90,6 +99,7 @@ paths:
           description: The unique ID (UUID) of the healthcare professional.
           schema:
             type: string
+            format: uuid
       responses:
         '200':
           description: The healthcare professional.
@@ -97,6 +107,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthcareProfessional'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '502':
@@ -122,27 +134,32 @@ paths:
           schema:
             type: integer
             minimum: 0
+            maximum: 10000
             default: 0
         - name: nameEn
           in: query
           description: Filter by English facility name (partial match).
           schema:
             type: string
+            maxLength: 128
         - name: nameJa
           in: query
           description: Filter by Japanese facility name (partial match).
           schema:
             type: string
+            maxLength: 128
         - name: healthcareProfessionalName
           in: query
           description: Filter to facilities that have a professional matching this name.
           schema:
             type: string
+            maxLength: 128
         - name: prefecture
           in: query
           description: Prefecture as an English key (e.g. Okinawa) or Japanese name (e.g. 沖縄県).
           schema:
             type: string
+            maxLength: 20
         - name: spokenLanguages
           in: query
           description: Only facilities where all of these languages are supported (e.g. en_US). Comma-separated or repeated.
@@ -150,8 +167,10 @@ paths:
           explode: true
           schema:
             type: array
+            maxItems: 5
             items:
               type: string
+              maxLength: 10
         - name: specialties
           in: query
           description: Only facilities with a professional in all of these specialties (e.g. INTERNAL_MEDICINE). Comma-separated or repeated.
@@ -159,8 +178,10 @@ paths:
           explode: true
           schema:
             type: array
+            maxItems: 5
             items:
               type: string
+              maxLength: 40
       responses:
         '200':
           description: Matching facilities.
@@ -175,6 +196,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/FacilitySummary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '502':
           $ref: '#/components/responses/UpstreamError'
   /api/facilities/{id}:
@@ -188,6 +211,7 @@ paths:
           description: The unique ID (UUID) of the facility.
           schema:
             type: string
+            format: uuid
       responses:
         '200':
           description: The facility.
@@ -195,6 +219,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Facility'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '502':
@@ -244,12 +270,12 @@ paths:
       summary: List spoken languages
       description: >-
         Returns the valid values for the spokenLanguages filter, with names in English, Japanese,
-        and the language itself. Only codes with published true are search filters; by default only those are listed.
+        and the language itself. Codes with published true are the search filters the site offers; by default only those are listed.
       parameters:
         - name: includeUnpublished
           in: query
           required: false
-          description: Also list language codes that are not search filters.
+          description: Also list language codes that are not offered as search filters.
           schema:
             type: boolean
             default: false
@@ -280,13 +306,17 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
     BadRequest:
-      description: A query parameter has a value the route does not accept.
+      description: >-
+        A parameter has a value the route or the API does not accept. The error
+        names the field, e.g. "Invalid input: limit.".
       content:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
     UpstreamError:
-      description: The upstream Find a Doc GraphQL API returned an error.
+      description: >-
+        The upstream Find a Doc GraphQL API could not answer. The message is
+        fixed and does not repeat the upstream response.
       content:
         application/json:
           schema:
@@ -303,7 +333,7 @@ components:
         firstName:
           type: string
         middleName:
-          type: string
+          type: ['string', 'null']
         lastName:
           type: string
         locale:
@@ -320,7 +350,7 @@ components:
         addressLine1En:
           type: string
         addressLine2En:
-          type: string
+          type: ['string', 'null']
         prefectureJa:
           type: string
         cityJa:
@@ -328,7 +358,7 @@ components:
         addressLine1Ja:
           type: string
         addressLine2Ja:
-          type: string
+          type: ['string', 'null']
     HealthcareProfessional:
       type: object
       properties:
@@ -373,7 +403,10 @@ components:
             website:
               type: ['string', 'null']
             address:
-              $ref: '#/components/schemas/Address'
+              description: Null on an online facility, which has no street address.
+              oneOf:
+                - $ref: '#/components/schemas/Address'
+                - type: 'null'
         supportedLanguages:
           type: array
           description: >-
@@ -385,6 +418,8 @@ components:
           type: array
           items:
             type: string
+        verificationStatus:
+          $ref: '#/components/schemas/VerificationStatus'
     Facility:
       type: object
       properties:
@@ -406,20 +441,25 @@ components:
             googleMapsUrl:
               type: string
             address:
-              $ref: '#/components/schemas/Address'
+              description: Null on an online facility, which has no street address.
+              oneOf:
+                - $ref: '#/components/schemas/Address'
+                - type: 'null'
         mapLatitude:
-          type: number
+          type: ['number', 'null']
+          description: Null on an online facility.
         mapLongitude:
-          type: number
+          type: ['number', 'null']
+          description: Null on an online facility.
         healthcareProfessionalIds:
           type: array
           items:
             type: string
         paymentOptions:
-          type: array
+          type: ['array', 'null']
           description: >-
-            Payment methods the clinic accepts. An empty list is unknown, not
-            cash only.
+            Payment methods the clinic accepts. An empty list or null is
+            unknown, not cash only.
           items:
             type: object
             properties:
@@ -470,6 +510,16 @@ components:
         additionalInfoJa:
           type: ['string', 'null']
           description: Short visitor note in Japanese. Set together with additionalInfoEn.
+        verificationStatus:
+          $ref: '#/components/schemas/VerificationStatus'
+    VerificationStatus:
+      type: string
+      enum: ['CONFIRMED', 'UNVERIFIED', 'UNVERIFIED_LOCATION']
+      description: >-
+        CONFIRMED means a moderator or the clinic confirmed the listing.
+        UNVERIFIED (often a clinic imported from a public list) and
+        UNVERIFIED_LOCATION mean it has not been confirmed: check the details
+        with the clinic before relying on them.
     Specialty:
       type: object
       properties:
@@ -515,4 +565,7 @@ components:
           description: The language in its own name, e.g. 日本語.
         published:
           type: boolean
-          description: True when the code is a search filter. Other codes return no results.
+          description: >-
+            True when the code is a search filter the site offers. Another code
+            is not offered as a filter, but it still matches the few
+            professionals who list it.

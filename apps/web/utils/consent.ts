@@ -1,4 +1,6 @@
 /* eslint-disable camelcase -- Google consent mode field names (ad_storage, ad_user_data). */
+import { isGoogleTagExcludedPath } from './analyticsExclusions'
+
 /**
  * Google tag (Ads, and Analytics when it is on) behind explicit consent.
  *
@@ -12,6 +14,8 @@
  *   already running, the page reloads so gtag.js is gone.
  * - Ad personalization is never granted. Find a Doc is a health directory, and
  *   Google does not allow remarketing on health browsing.
+ * - The tag never loads on booking or signed-in pages (`isGoogleTagExcludedPath`),
+ *   and enhanced conversions stay off, so it cannot read a patient's email or phone.
  */
 
 export type ConsentChoice = 'granted' | 'denied'
@@ -96,15 +100,18 @@ export function isGoogleTagLoaded(doc: Document): boolean {
     return doc.querySelector('script[data-google-tag]') !== null
 }
 
-/** Queues `js` and `config`, then adds gtag.js once. Call only after consent is granted. */
+/**
+ * Queues `js` and `config`, then adds gtag.js once. Call only after consent is granted.
+ * Does nothing on a booking or signed-in page.
+ */
 export function loadGoogleTag(tagIds: readonly string[], win: TagWindow, doc: Document): void {
-    if (tagIds.length === 0 || isGoogleTagLoaded(doc)) {
+    if (tagIds.length === 0 || isGoogleTagLoaded(doc) || isGoogleTagExcludedPath(win.location.pathname)) {
         return
     }
     const gtag = tagFunction(win)
     gtag('js', new Date())
     for (const id of tagIds) {
-        gtag('config', id)
+        gtag('config', id, { allow_enhanced_conversions: false })
     }
     const script = doc.createElement('script')
     script.async = true

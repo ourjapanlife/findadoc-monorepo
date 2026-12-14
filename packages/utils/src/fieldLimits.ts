@@ -15,7 +15,9 @@ export const FIELD_LIMITS = {
     /** The other Find a Doc listing named in a duplicate report. */
     listingUrl: 512,
     /** The free-text note a visitor adds to a clinic correction. */
-    correctionNotes: 1000
+    correctionNotes: 1000,
+    /** The free-text note a visitor adds to a new doctor submission. */
+    submissionNotes: 300
 } as const
 
 export type FieldLimit = keyof typeof FIELD_LIMITS
