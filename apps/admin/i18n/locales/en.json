@@ -1,6 +1,7 @@
 {
   "admin": {
     "appName": "Find a Doc admin",
+    "badge": "Admin",
     "signOut": "Sign out",
     "nav": {
       "label": "Admin",

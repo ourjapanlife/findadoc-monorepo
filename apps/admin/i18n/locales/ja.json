@@ -1,6 +1,7 @@
 {
   "admin": {
     "appName": "Find a Doc 管理",
+    "badge": "管理",
     "signOut": "ログアウト",
     "nav": {
       "label": "管理",
