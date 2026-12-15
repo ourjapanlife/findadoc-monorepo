@@ -70,7 +70,7 @@ admin's `write:clinic_memberships`. A role does not name a clinic, so every serv
 still checks the facility through `src/booking/access.ts`. Another clinic's
 booking reads as missing. `myBookingClinics` needs only a signed-in session: it
 claims invites and returns an empty list to someone with no clinic.
-`currentUserAccess` shows the derived roles on My Page.
+`currentUserAccess` returns the derived roles; the admin app's session gate reads its effective scopes.
 
 ### Invites
 

@@ -147,7 +147,7 @@ Find a Doc holds patient booking requests, insurance documents, and health infor
 
 ## Admin app
 
-`apps/admin` is `admin.findadoc.jp`, the app moderators and admins sign in to (#422). It is a static Nuxt SPA on `packages/web-base` with its own Amplify app (`FindadocAdmin`) and workflow (`admin.yml`). It signs in with the site's Auth0 application until Cognito (#215). It is English and Japanese only. The session gate renders no page until `currentUserAccess` shows a moderation or admin scope, and the menu comes from effective scopes (`apps/admin/utils/adminAccess.ts`); the API stays the real check. Every page is `noindex`, and no analytics loads. The CSP allows scripts from its own origin only: do not add an inline script or an import map, and do not loosen `ADMIN_CONTENT_SECURITY_POLICY` to get one through. Moderation runs here on real routes (`/submissions/{id}`, `/facilities/new`; `apps/admin/utils/moderationRoutes.ts`), and clinic accounts open the clinic's dashboard on the site. The site keeps its `/my-page` copy until it is removed (#423); a moderation fix goes in both until then.
+`apps/admin` is `admin.findadoc.jp`, the app moderators and admins sign in to (#422). It is a static Nuxt SPA on `packages/web-base` with its own Amplify app (`FindadocAdmin`) and workflow (`admin.yml`). It signs in with the site's Auth0 application until Cognito (#215). It is English and Japanese only. The session gate renders no page until `currentUserAccess` shows a moderation or admin scope, and the menu comes from effective scopes (`apps/admin/utils/adminAccess.ts`); the API stays the real check. Every page is `noindex`, and no analytics loads. The CSP allows scripts from its own origin only: do not add an inline script or an import map, and do not loosen `ADMIN_CONTENT_SECURITY_POLICY` to get one through. Moderation runs here on real routes (`/submissions/{id}`, `/facilities/new`; `apps/admin/utils/moderationRoutes.ts`), and clinic accounts open the clinic's dashboard on the site. Moderation lives only here: the site has no My page and no moderation code (#423). Its unit tests are in `apps/admin/tests/vitest/` (a Nuxt environment, `vitest.nuxt.config.ts`) and its Playwright specs in `apps/admin/tests/e2e/`. Those specs sign in through testing mode, where the e2e build reads the Auth0 test user's token from the `auth_token` cookie (`apps/admin/utils/testingMode.ts`); only the e2e workflow sets `NUXT_IS_TESTING_MODE`, and a test fails if `admin.yml` ever does.
 
 ## MCP server
 
@@ -160,7 +160,7 @@ The MCP server is a public read-only client of the public API. Keep it that way.
 ## Tests
 
 - New behavior gets a test. A bug fix gets a test that fails without the fix.
-- API tests are Vitest in `apps/server/__tests__/<subject>.test.ts`. Web unit tests are in `apps/web/tests/vitest/`. Browser tests are Playwright in `apps/web/tests/e2e/<page>.spec.ts`. MCP tests mirror `apps/mcp/src/` under `apps/mcp/tests/`.
+- API tests are Vitest in `apps/server/__tests__/<subject>.test.ts`. Web unit tests are in `apps/web/tests/vitest/`. Browser tests are Playwright in `apps/web/tests/e2e/<page>.spec.ts`, and moderation's are in `apps/admin/tests/e2e/`. MCP tests mirror `apps/mcp/src/` under `apps/mcp/tests/`.
 - Test the rule, not the implementation: `describe` the subject, and name each `it` by what should happen (`'refuses other countries in production mode'`).
 - Authorization changes need a test for the user who is allowed and for the user who is not.
 - Tests use fake data. No real names, emails, phone numbers, or clinic patients.

@@ -462,7 +462,7 @@
     "submit": "Tambahkan Dokter",
     "logout": "Keluar",
     "login": "Masuk",
-    "myPage": "Halaman Saya",
+    "account": "Akun",
     "logoutToast": "Berhasil keluar",
     "search": "Cari",
     "insurance": "Asuransi"
@@ -570,67 +570,6 @@
     "shikoku": "Shikoku",
     "kyushu": "Kyushu dan Okinawa"
   },
-  "modCreateFacilityOrHPTopbar": {
-    "confirmExit": "Keluar tanpa menyimpan",
-    "create": "Buat",
-    "exit": "Keluar",
-    "unsavedChangesMessage": "Anda akan keluar tanpa menyimpan entri ini. Semua data yang belum disimpan akan hilang.",
-    "facilityCreatedSuccessfully": "Fasilitas berhasil dibuat",
-    "healthcareProfessionalCreatedSuccessfully": "Tenaga kesehatan berhasil dibuat"
-  },
-  "modDashboardLeftNav": {
-    "facilities": "Fasilitas",
-    "healthcareProfessionals": "Tenaga Kesehatan",
-    "forReview": "Untuk Ditinjau",
-    "new": "Baru",
-    "approved": "Disetujui",
-    "rejected": "Ditolak",
-    "submissions": "Pengajuan",
-    "collapse": "Ciutkan bilah samping",
-    "expand": "Bentangkan bilah samping",
-    "userFeedback": "Masukan pengguna",
-    "clinicAccounts": "Akun klinik"
-  },
-  "accessPanel": {
-    "loading": "Memuat izin…",
-    "loadError": "Tidak dapat memuat izin dari server.",
-    "signedInAs": "Masuk sebagai",
-    "roles": "Peran:",
-    "sections": {
-      "settings": "Pengaturan",
-      "moderation": "Moderasi",
-      "clinic": "Klinik"
-    },
-    "none": "—"
-  },
-  "modPanelSubmissionLeftNavbar": {
-    "facilityNameUnknown": "Nama Fasilitas Tidak Diketahui",
-    "healthcareProfessionalName": "Nama Tenaga Kesehatan",
-    "healthcareProfessionalMedicalInfo": "Detail Tenaga Kesehatan",
-    "healthcareProfessionalFacilities": "Fasilitas Tenaga Kesehatan"
-  },
-  "modDashboardTopbar": {
-    "addHealthcareProfessional": "Tambahkan Tenaga Kesehatan",
-    "addFacility": "Tambahkan Fasilitas",
-    "placeholderText": "Masukkan nama atau ID untuk mencari",
-    "healthcareProfessionals": "Tenaga Kesehatan",
-    "facilities": "Fasilitas",
-    "licenseReview": "Perlu peninjauan lisensi",
-    "openClinicDashboard": "Buka dasbor klinik",
-    "clinicAccountsHelp": "Buka klinik untuk mengundang pemilik dan stafnya, atau untuk mengaktifkan layanan juru bahasa. Anda tidak melihat pemesanan klinik kecuali Anda anggota klinik tersebut.",
-    "chooseClinic": "Pilih klinik",
-    "noBookingClinics": "Belum ada klinik yang menerima reservasi",
-    "clinicsLoadError": "Tidak dapat memuat klinik",
-    "nameReview": "Nama perlu diperiksa",
-    "statusFilter": "Status",
-    "reviewFilter": "Tinjauan",
-    "archiveFilter": "Arsip",
-    "archiveFilterActive": "Hanya yang aktif",
-    "archiveFilterArchived": "Hanya yang diarsipkan",
-    "archiveFilterAll": "Aktif dan diarsipkan",
-    "archivedBadge": "Diarsipkan",
-    "hiddenBadge": "Disembunyikan"
-  },
   "modEditFacilityOrHPTopbar": {
     "update": "Perbarui",
     "updateAndExit": "Perbarui & Keluar",
@@ -672,125 +611,6 @@
     "unhideConfirmationFacility": "Tampilkan lagi fasilitas {facility} (ID: {id}) di direktori publik?",
     "hiddenBannerTitle": "Disembunyikan",
     "hiddenBannerFacility": "Fasilitas ini tidak ada di direktori publik. Fasilitas ini tetap menerima pemesanan."
-  },
-  "modCopyId": {
-    "facilityId": "ID fasilitas",
-    "healthcareProfessionalId": "ID tenaga kesehatan",
-    "copy": "Salin",
-    "copied": "Disalin",
-    "copyFailed": "ID tidak dapat disalin. Pilih lalu salin secara manual.",
-    "copyLabel": "Salin {label} {id}",
-    "submissionId": "ID kiriman"
-  },
-  "modEditSubmissionTopNav": {
-    "update": "Perbarui",
-    "updateAndExit": "Perbarui & Keluar",
-    "approve": "Setujui",
-    "reject": "Tolak",
-    "approveAndNext": "Setujui & berikutnya",
-    "rejectAndNext": "Tolak & berikutnya"
-  },
-  "modCorrectionReview": {
-    "reportedOn": "Dilaporkan pada {date}",
-    "facilityMissing": "Klinik ini tidak dapat dimuat. Mungkin sudah dihapus dari direktori.",
-    "openClinicPage": "Buka halaman klinik",
-    "editFacility": "Edit fasilitas ini",
-    "startReview": "Mulai tinjauan",
-    "startedReview": "Ditandai sedang ditinjau.",
-    "reasonsHeading": "Yang menurut pengunjung salah",
-    "changesHeading": "Sebelum dan sesudah",
-    "changesHint": "Menyetujui hanya menulis kolom-kolom ini ke klinik. Selebihnya tetap sama.",
-    "before": "Sekarang",
-    "after": "Menurut pengunjung",
-    "added": "ditambahkan",
-    "removed": "dihapus",
-    "emptyValue": "Tidak tercantum",
-    "noChanges": "Pengunjung tidak mengirim nilai baru. Periksa klinik sebelum memutuskan.",
-    "fieldAddress": "Alamat",
-    "fieldPhone": "Telepon",
-    "fieldWebsite": "Situs web",
-    "fieldLanguages": "Bahasa yang didukung klinik",
-    "fieldPayment": "Pembayaran yang diterima klinik",
-    "cityHint": "Alamat baru memerlukan kota. Pilih dari daftar: kota yang diketik pengunjung tidak pernah dipakai sebagai kota.",
-    "currentCity": "Kota sekarang: {city}",
-    "cityLabel": "Kota untuk alamat baru",
-    "closedNotice": "Tutup atau pindah: menyetujui tidak mengubah halaman klinik. Untuk menurunkan klinik dari situs, edit fasilitasnya.",
-    "duplicateNotice": "Duplikat: menyetujui tidak menggabungkan apa pun. Bandingkan kedua daftar dan edit secara manual.",
-    "duplicateOtherListing": "Daftar yang lain",
-    "duplicateNoLink": "Pengunjung tidak menautkan daftar yang lain.",
-    "notesHeading": "Catatan pengunjung",
-    "noNotes": "Tidak ada catatan.",
-    "relationHeading": "Sumber informasi",
-    "relationUnknown": "Tidak disebutkan",
-    "retentionNote": "Catatan pengunjung dihapus 90 hari setelah koreksi disetujui atau ditolak.",
-    "approveConfirm": "Setujui koreksi ini? Hanya kolom yang ditampilkan di sini yang berubah di halaman klinik.",
-    "approveConfirmButton": "Ya, setujui",
-    "approved": "Koreksi disetujui. Perubahan disimpan ke klinik.",
-    "declineConfirm": "Tolak koreksi ini? Halaman klinik tidak berubah.",
-    "declineConfirmButton": "Ya, tolak",
-    "declined": "Koreksi ditolak.",
-    "submissionMissing": "Pengajuan ini tidak dapat dimuat.",
-    "otherReportsHeading": "Laporan terbuka lain untuk klinik ini",
-    "otherReportsHint": "Tinjau bersama agar perubahan yang sama tidak diperiksa dua kali.",
-    "openOtherReport": "Laporan dari {date}"
-  },
-  "modPanelSubmissionList": {
-    "emptyNew": "Tidak ada kiriman baru. Antrean kosong.",
-    "emptyForReview": "Tidak ada kiriman yang menunggu tinjauan.",
-    "emptyApproved": "Belum ada kiriman yang disetujui.",
-    "emptyRejected": "Tidak ada kiriman yang ditolak.",
-    "emptyUserFeedback": "Tidak ada masukan pengguna yang terbuka.",
-    "emptyQueues": "Tidak ada kiriman di antrean yang dipilih."
-  },
-  "modHealthcareProfessionalSection": {
-    "errorMessageHealthcareProfessionalId": "ID Tenaga Kesehatan tidak ditemukan",
-    "healthcareProfessionalMedicalInfoHeading": "Detail Tenaga Kesehatan",
-    "healthcareProfessionalNameHeading": "Nama Tenaga Kesehatan",
-    "labelHealthcareProfessionalFirstName": "Nama Depan",
-    "labelHealthcareProfessionalLastName": "Nama Belakang",
-    "labelHealthcareProfessionalMiddleName": "Nama Tengah",
-    "labelAdditionalNotesForPatients": "Catatan Tambahan untuk Pasien",
-    "placeholderTextHealthcareProfessionalFirstName": "mis. John",
-    "placeholderTextHealthcareProfessionalLastName": "mis. Doe",
-    "placeholderTextHealthcareProfessionalMiddleName": "mis. Bronson",
-    "placeholderAdditionalNotesForPatients": "mis. Dokter berbahasa Inggris hanya tersedia pukul 2-4",
-    "genderLabel": "Jenis kelamin",
-    "genderHint": "Isi hanya dari situs klinik, lewat telepon, atau pencarian lisensi MHLW (医師等資格確認検索). Jangan menebak dari nama atau foto.",
-    "genderUnknown": "Tidak diketahui (belum diperiksa)",
-    "genderFemale": "Perempuan",
-    "genderMale": "Laki-laki",
-    "genderUnspecified": "Memilih tidak menyebutkan",
-    "selectPrimaryLicense": "Lisensi utama",
-    "selectAdditionalCredentials": "Kredensial tambahan",
-    "placeholderPrimaryLicense": "Pilih lisensi utama",
-    "placeholderAdditionalCredentials": "Cari kredensial seperti PhD atau MPH",
-    "licenseRecommendationMd": "Saran lisensi utama: MD. Pasien tetap melihat gelar yang tersimpan sampai Anda memilih.",
-    "licenseRecommendationDental": "Saran penggabungan: satu lisensi dokter gigi. Pasien tetap melihat gelar yang tersimpan sampai Anda memilih.",
-    "licenseRecommendationConfirm": "Tersimpan lebih dari satu lisensi klinis. Pilih satu lisensi utama.",
-    "storedHiddenDegrees": "Juga tersimpan, dan masih ditampilkan di daftar publik: {degrees}",
-    "listingShowsSavedDegrees": "Daftar publik menampilkan semua gelar yang tersimpan di sini.",
-    "selectLocales": "Bahasa yang Digunakan",
-    "selectSpecialties": "Spesialisasi",
-    "facilities": "Fasilitas terkait",
-    "placeholderTextSpecialties": "Cari berdasarkan spesialisasi",
-    "placeholderTextLocales": "Cari berdasarkan bahasa",
-    "placeholderTextFacilitySearchBar": "Cari berdasarkan nama atau ID Fasilitas",
-    "removeFacility": "Hapus {name}",
-    "noFacilitiesWereFound": "Tidak ada Fasilitas yang ditemukan",
-    "noFacilitiesLinked": "Belum ada fasilitas terkait. Cari di atas untuk menambahkannya.",
-    "noSpecialtiesWereFound": "Tidak ada spesialisasi yang ditemukan",
-    "noDegreesWereFound": "Tidak ada gelar yang ditemukan",
-    "noLocalesWereFound": "Tidak ada bahasa yang ditemukan",
-    "romajiName": "Nama dalam romaji",
-    "japaneseName": "Nama dalam bahasa Jepang",
-    "japaneseNameHint": "Kanji atau kana. Tulis nama yang bukan nama Jepang dalam katakana.",
-    "placeholderTextJapaneseLastName": "mis. 山田",
-    "placeholderTextJapaneseFirstName": "mis. 花子",
-    "nameNeedsReview": "Periksa nama-nama ini. Salah satunya diisi otomatis atau masih kosong.",
-    "otherLocaleNamesRemoved": "Nama dalam bahasa lain dihapus saat Anda menyimpan.",
-    "specialtyGroupLabel": "Kelompok spesialis",
-    "allSpecialtyGroups": "Semua kelompok",
-    "specialtySearchHint": "Cari dalam bahasa Inggris atau Jepang. Nama poli dari situs klinik juga bisa, misalnya 胃腸内科."
   },
   "modFacilitySection": {
     "addresses": "Alamat",
@@ -981,39 +801,6 @@
     "duplicateReasonName": "nama sama",
     "duplicateReasonPhone": "telepon sama"
   },
-  "modForm": {
-    "edit": "Ubah",
-    "preview": "Pratinjau",
-    "previewHint": "Pratinjau. Beralih ke mode edit sebelum mengubah apa pun.",
-    "editHint": "Sedang mengedit. Kembali ke pratinjau jika Anda hanya perlu membaca.",
-    "notFoundTitle": "Data ini tidak dapat dimuat",
-    "notFoundMessage": "Data ini mungkin tidak ada, atau koneksi gagal. Kembali dan buka dari daftar. Tidak ada yang bisa disimpan di sini.",
-    "modeLabel": "Mode formulir",
-    "switchToEdit": "Beralih ke Edit untuk mengubah",
-    "requiredLegend": "Semua kolom wajib diisi kecuali yang ditandai opsional.",
-    "errorSummaryHeading": "Perbaiki kolom berikut sebelum menyimpan:"
-  },
-  "modInputField": {
-    "optional": "Opsional",
-    "required": "Kolom ini wajib diisi.",
-    "invalid": "Periksa nilai ini.",
-    "chooseOne": "Pilih salah satu.",
-    "chooseAtLeastOne": "Pilih setidaknya satu."
-  },
-  "modListContainerItem": {
-    "newSubmission": "Baru",
-    "underReviewSubmission": "Sedang Ditinjau",
-    "approvedSubmission": "Disetujui",
-    "rejectedSubmission": "Ditolak",
-    "createdDate": "Dibuat pada",
-    "updatedDate": "Terakhir diperbarui",
-    "feedbackSubmission": "Masukan",
-    "moreReportsOnClinic": "+{count} di klinik ini"
-  },
-  "pagination": {
-    "of": "dari",
-    "results": "hasil"
-  },
   "errorPage": {
     "title": "404 - Diagnosis: Halaman Tidak Ditemukan",
     "description": "Halaman ini gagal dalam pemeriksaan kesehatannya. Mari menuju halaman yang sehat!",
@@ -1021,46 +808,6 @@
     "sitemap": "Peta situs",
     "guide": "Panduan agen",
     "recovery": "Alamat klinik dan dokter tercantum di peta situs. Jika ada tautan yang rusak di situs ini, kirimkan pesan kepada kami dari halaman kontak."
-  },
-  "modListContainer": {
-    "resultsPerPage": "Hasil per halaman"
-  },
-  "moderationTable": {
-    "name": "Nama",
-    "facility": "Fasilitas",
-    "status": "Status",
-    "englishName": "Nama bahasa Inggris",
-    "japaneseName": "Nama bahasa Jepang",
-    "selectRow": "Pilih {name}",
-    "selectPage": "Pilih semua baris di halaman ini",
-    "selectedRows": "{count} dipilih: {names}",
-    "rejectSelected": "Tolak yang dipilih",
-    "rejectConfirm": "Tidak ada kiriman yang dipilih | Tolak 1 kiriman yang dipilih? Kiriman pindah ke Ditolak dan keluar dari antrean kerja. | Tolak {n} kiriman yang dipilih? Kiriman pindah ke Ditolak dan keluar dari antrean kerja.",
-    "rowRejected": "{name} ditolak",
-    "rowFailed": "{name} tidak ditolak: {reason}",
-    "sortBy": "Urutkan berdasarkan {column}",
-    "dragColumn": "Seret untuk memindahkan {column}",
-    "page": "Halaman {page}",
-    "working": "Memperbarui baris yang dipilih",
-    "city": "Kota",
-    "unverifiedCity": "Kota belum diverifikasi",
-    "specialty": "Spesialisasi",
-    "licenseReview": "Tinjauan lisensi",
-    "licenseNeedsReview": "Perlu ditinjau",
-    "licenseConfirmed": "Dikonfirmasi",
-    "retry": "Coba lagi",
-    "clearSearch": "Hapus pencarian",
-    "noResults": "Tidak ada hasil untuk '{q}'",
-    "loading": "Memuat daftar",
-    "emptyFacilities": "Tidak ada fasilitas untuk ditampilkan.",
-    "emptyProfessionals": "Tidak ada tenaga kesehatan untuk ditampilkan."
-  },
-  "settingsPage": {
-    "heading": "Pengaturan",
-    "subheading": "Kelola pengaturan akun Anda",
-    "displayName": "Nama Tampilan",
-    "healthcareProfessionalName": "Foto Profil",
-    "updateButton": "Perbarui Pengaturan"
   },
   "profile": {
     "edit": "Edit Profil",
@@ -1885,16 +1632,6 @@
     "decline": "Tolak",
     "settings": "Pengaturan cookie"
   },
-  "moderationSubmissionErrors": {
-    "unableToApprove": "Pengajuan ini tidak dapat disetujui karena tidak lagi terbuka.",
-    "unableToReject": "Pengajuan ini tidak dapat ditolak karena tidak lagi terbuka."
-  },
-  "moderationListErrors": {
-    "submissions": "Pengajuan tidak dapat dimuat. Coba lagi.",
-    "facilities": "Klinik tidak dapat dimuat. Coba lagi.",
-    "professionals": "Tenaga kesehatan tidak dapat dimuat. Coba lagi.",
-    "linkedProfessionals": "Tenaga kesehatan di fasilitas ini tidak dapat dimuat. Muat ulang halaman untuk mencoba lagi."
-  },
   "paymentOptions": {
     "types": {
       "cash": "Tunai",
@@ -1938,10 +1675,6 @@
   "facilityAdditionalInfo": {
     "title": "Perlu diketahui"
   },
-  "filterChip": {
-    "reset": "Atur ulang",
-    "selected": "{count} dipilih"
-  },
   "guidePage": {
     "reviewed": "Ditinjau oleh {reviewer} ({role}) pada {date}.",
     "disclaimer": "Panduan ini adalah informasi umum, bukan nasihat medis atau hukum. Aturan bisa berubah, jadi periksa halaman resmi di bawah dan tanyakan kepada dokter atau apoteker tentang kondisi Anda.",
@@ -1950,37 +1683,6 @@
   },
   "legalPages": {
     "japaneseGoverns": "Halaman ini juga tersedia dalam bahasa lain untuk kemudahan. Jika terjemahan berbeda dari versi bahasa Jepang, versi bahasa Jepang yang berlaku."
-  },
-  "modSearchBar": {
-    "searching": "Mencari…",
-    "searchFailed": "Pencarian gagal. Coba lagi.",
-    "resultCount": "Tidak ada hasil | {count} hasil | {count} hasil"
-  },
-  "modTokenList": {
-    "noneSelected": "Belum ada yang dipilih",
-    "remove": "Hapus {name}"
-  },
-  "degreeNames": {
-    "CNM": "Bidan perawat bersertifikat",
-    "DC": "Doktor kiropraktik",
-    "DDS": "Doktor bedah gigi",
-    "DMD": "Doktor kedokteran gigi",
-    "DNP": "Doktor praktik keperawatan",
-    "DO": "Doktor kedokteran osteopati",
-    "DPM": "Doktor kedokteran podiatri",
-    "DPT": "Doktor terapi fisik",
-    "DSW": "Doktor pekerjaan sosial",
-    "DSc": "Doktor sains",
-    "DVM": "Doktor kedokteran hewan",
-    "EdD": "Doktor pendidikan",
-    "MD": "Dokter medis",
-    "MPH": "Magister kesehatan masyarakat",
-    "NP": "Perawat praktisi",
-    "OD": "Doktor optometri",
-    "PA": "Asisten dokter",
-    "PhD": "Doktor filsafat",
-    "PharmD": "Doktor farmasi",
-    "PsyD": "Doktor psikologi"
   },
   "careServices": {
     "listLabel": "Layanan",

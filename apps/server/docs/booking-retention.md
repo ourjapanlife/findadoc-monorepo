@@ -155,8 +155,7 @@ Number) must not be collected or kept from a card photo.
 
 ## Dashboard
 
-Booking submissions appear as a read-only table on my-page (same list pattern
-as directory submissions). Answers and metadata are visible until the answers
+Booking submissions appear as a read-only table on the clinic dashboard. Answers and metadata are visible until the answers
 are erased; files stay behind the download mutation. There is no edit path for
 patient answers.
 

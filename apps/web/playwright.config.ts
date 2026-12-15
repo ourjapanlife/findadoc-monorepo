@@ -1,16 +1,17 @@
 import { defineConfig, devices } from '@playwright/test'
 
-// Load .env so AUTH0_* etc. are available for shouldRunModerationTests() when running locally
+// Load .env so AUTH0_* etc. are available for shouldRunSignedInTests() when running locally
 import 'dotenv/config'
 
-import { consentDeniedCookie, shouldRunModerationTests } from './tests/e2e/fixtures'
+import { consentDeniedCookie, shouldRunSignedInTests } from './tests/e2e/fixtures'
 
-// Specs that need the Auth0 test user: moderation, and the clinic dashboard it owns in the local seed.
-const signedInSpecGlobs = ['**/moderation*.spec.ts', '**/clinicDashboard.spec.ts']
-const moderationSetupGlob = '**/moderation-auth.setup.ts'
+// Specs that need the Auth0 test user: the clinic dashboard it owns in the local seed.
+// Moderation specs are in apps/admin.
+const signedInSpecGlobs = ['**/clinicDashboard.spec.ts']
+const signedInSetupGlob = '**/signed-in.setup.ts'
 
-/** CI always runs moderation (expects secrets); locally only when Auth0 env is complete. */
-const runModerationSuite = Boolean(process.env.CI) || shouldRunModerationTests()
+/** CI always runs the signed-in specs (expects secrets); locally only when Auth0 env is complete. */
+const runSignedInSuite = Boolean(process.env.CI) || shouldRunSignedInTests()
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:4242'
 
@@ -33,33 +34,33 @@ function buildProjects(ciBrowsers: boolean) {
         ]
         : [{ name: 'chromium', device: devices['Desktop Chrome'] }]
 
-    if (!runModerationSuite) {
+    if (!runSignedInSuite) {
         return browserDefs.map(({ name, device }) => ({
             name,
             use: { ...device, storageState: consentDecided },
-            testIgnore: [moderationSetupGlob, ...signedInSpecGlobs]
+            testIgnore: [signedInSetupGlob, ...signedInSpecGlobs]
         }))
     }
 
     return [
         {
-            name: 'setup-moderation',
-            testMatch: moderationSetupGlob,
+            name: 'setup-signed-in',
+            testMatch: signedInSetupGlob,
             use: { ...devices['Desktop Chrome'] }
         },
         ...browserDefs.map(({ name, device }) => ({
             name,
             use: { ...device, storageState: consentDecided },
-            testIgnore: [...signedInSpecGlobs, moderationSetupGlob]
+            testIgnore: [...signedInSpecGlobs, signedInSetupGlob]
         })),
         {
-            name: 'chromium-moderation',
-            dependencies: ['setup-moderation'],
+            name: 'chromium-signed-in',
+            dependencies: ['setup-signed-in'],
             testMatch: signedInSpecGlobs,
-            testIgnore: [moderationSetupGlob],
+            testIgnore: [signedInSetupGlob],
             use: {
                 ...devices['Desktop Chrome'],
-                storageState: 'playwright/.auth/moderation.json'
+                storageState: 'playwright/.auth/signed-in.json'
             }
         }
     ]

@@ -41,15 +41,25 @@ const adminScopes = useAdminScopes()
 const scopes = ref<string[] | null | undefined>(undefined)
 const signInFailed = ref(false)
 const signOut = useAdminSignOut()
+const testToken = useTestAccessToken()
+
+const authenticated = computed(() => testToken === null
+    ? auth0.isAuthenticated.value
+    : typeof testToken.value === 'string' && testToken.value !== '')
 
 const state = computed(() => adminSessionState({
-    authLoading: auth0.isLoading.value,
+    authLoading: testToken === null && auth0.isLoading.value,
     authFailed: signInFailed.value || (auth0.error.value !== undefined && auth0.error.value !== null),
-    authenticated: auth0.isAuthenticated.value,
+    authenticated: authenticated.value,
     scopes: scopes.value
 }))
 
 async function signIn() {
+    // Testing mode never leaves for Auth0: a spec without the token cookie sees the error screen.
+    if (testToken !== null) {
+        signInFailed.value = true
+        return
+    }
     const started = await startSignIn(() => auth0.loginWithRedirect({
         appState: { target: safeReturnPath(route.fullPath) }
     }))
@@ -63,7 +73,7 @@ const loadScopes = singleFlight(async () => {
 })
 
 watchAdminSession(
-    { state, authenticated: auth0.isAuthenticated, scopesLoaded: () => scopes.value !== undefined },
+    { state, authenticated, scopesLoaded: () => scopes.value !== undefined },
     { signIn, loadScopes }
 )
 </script>

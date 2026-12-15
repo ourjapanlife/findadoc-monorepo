@@ -35,33 +35,33 @@ describe('the signed-in page guard', () => {
     })
 
     it('sends a signed-out visitor to sign in, with the page to come back to', async () => {
-        visit('/ja-JP/my-page?view=facilities')
+        visit('/ja-JP/clinic-dashboard?view=facilities')
         const hasAccess = ref(true)
 
-        await useAuthStore().redirectIfUnauthenticatedUser('/my-page', hasAccess)
+        await useAuthStore().redirectIfUnauthenticatedUser('/clinic-dashboard', hasAccess)
 
         expect(replace).toHaveBeenCalledWith({
             path: '/ja-JP/login',
-            query: { returnTo: '/ja-JP/my-page?view=facilities' }
+            query: { returnTo: '/ja-JP/clinic-dashboard?view=facilities' }
         })
         expect(hasAccess.value).toBe(false)
     })
 
     it('comes back to the page from the localized login page', async () => {
-        visit('/ja-JP/my-page?view=facilities')
+        visit('/ja-JP/clinic-dashboard?view=facilities')
 
-        await useAuthStore().redirectIfUnauthenticatedUser('/my-page', ref(true))
+        await useAuthStore().redirectIfUnauthenticatedUser('/clinic-dashboard', ref(true))
 
-        const loginTarget = new URLSearchParams({ returnTo: '/ja-JP/my-page?view=facilities' })
-        expect(resolveAuthReturnPath(`/ja-JP/login?${loginTarget.toString()}`)).toBe('/ja-JP/my-page?view=facilities')
+        const loginTarget = new URLSearchParams({ returnTo: '/ja-JP/clinic-dashboard?view=facilities' })
+        expect(resolveAuthReturnPath(`/ja-JP/login?${loginTarget.toString()}`)).toBe('/ja-JP/clinic-dashboard?view=facilities')
     })
 
     it('lets a signed-in visitor stay', async () => {
         fakeAuth0.isAuthenticated.value = true
-        visit('/my-page')
+        visit('/clinic-dashboard')
         const hasAccess = ref(false)
 
-        await useAuthStore().redirectIfUnauthenticatedUser('/my-page', hasAccess)
+        await useAuthStore().redirectIfUnauthenticatedUser('/clinic-dashboard', hasAccess)
 
         expect(replace).not.toHaveBeenCalled()
         expect(hasAccess.value).toBe(true)

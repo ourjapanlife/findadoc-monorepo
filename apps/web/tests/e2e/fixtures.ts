@@ -3,17 +3,6 @@ import { test as base, expect, type BrowserContext, type Page, type Request } fr
 import { PRODUCTION_GRAPHQL_URL } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { graphqlOperation } from './graphqlRequest'
 
-/**
- * Match moderation success toast: translated copy or lazy i18n key still on screen.
- */
-export function moderationSuccessToastPattern(expectedMessage: string, keySuffix: string): RegExp {
-    // 1. Escape special regex characters (like dots, brackets, and wildcards) so they match literally
-    const escapedMessage = expectedMessage.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    const escapedKeySuffix = keySuffix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-    // 2. 🛡️ Combine into a strict alternation group with a case-insensitive 'i' flag
-    return new RegExp(`(${escapedMessage}|${escapedKeySuffix})`, 'i')
-}
-
 /** A stored "denied" cookie choice, so the consent banner stays closed in specs that are not about it. */
 export function consentDeniedCookie(domain: string) {
     return {
@@ -28,8 +17,8 @@ export function consentDeniedCookie(domain: string) {
     }
 }
 
-/** Run moderation tests: always in CI; locally only when Auth0 credentials are present. */
-export function shouldRunModerationTests(): boolean {
+/** Run the signed-in specs: always in CI; locally only when Auth0 credentials are present. */
+export function shouldRunSignedInTests(): boolean {
     if (process.env.CI) return true
     return !!process.env.AUTH0_USERNAME
       && !!process.env.AUTH0_PASSWORD
@@ -42,7 +31,7 @@ const auth0Host = (process.env.AUTH0_DOMAIN || 'findadoc.jp.auth0.com')
     .replace(/^https?:\/\//, '')
     .replace(/\/$/, '')
 
-/** Default API scopes for moderation e2e (must match Auth0 API + app grants). Override with AUTH0_SCOPE. */
+/** Default API scopes for the signed-in e2e user (must match Auth0 API + app grants). Override with AUTH0_SCOPE. */
 const defaultAuth0ResourceOwnerScope = [
     'openid',
     'profile',

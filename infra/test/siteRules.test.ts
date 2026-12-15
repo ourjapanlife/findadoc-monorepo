@@ -58,7 +58,7 @@ describe('siteRules', () => {
 
     it('serves the app shell under a client tree but never for a .md path there', () => {
         for (const locale of ['', '/ja-JP', '/de-DE']) {
-            for (const tree of ['/u', '/login', '/my-page', '/book', '/clinic-dashboard']) {
+            for (const tree of ['/u', '/login', '/book', '/clinic-dashboard']) {
                 assert.equal(firstMatch(`${locale}${tree}/x`)?.target, '/200.html', `${locale}${tree}/x`)
                 assert.equal(firstMatch(`${locale}${tree}/a/b`)?.target, '/200.html', `${locale}${tree}/a/b`)
                 // Amplify applies a 200 rewrite before a 404 rule, so the rewrite itself must not match.
@@ -107,9 +107,15 @@ describe('siteRules', () => {
 
     it('serves the app shell for client-only pages in every locale', () => {
         for (const locale of ['', ...PREFIXED_LOCALES.map(code => `/${code}`)]) {
-            for (const path of ['/login', '/my-page/bookings', '/book/some-clinic', '/u/someone']) {
+            for (const path of ['/login', '/clinic-dashboard/some-clinic', '/book/some-clinic', '/u/someone']) {
                 assert.equal(firstMatch(`${locale}${path}`)?.target, '/200.html', `${locale}${path}`)
             }
+        }
+    })
+
+    it('answers the removed My page with the 404 page, not the app shell', () => {
+        for (const path of ['/my-page', '/my-page/edit-facility/x', '/ja-JP/my-page']) {
+            assert.equal(firstMatch(path)?.target, '/404.html', path)
         }
     })
 

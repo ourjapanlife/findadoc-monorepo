@@ -12,7 +12,6 @@
                     data-testid="site-logo"
                     :aria-current="isActive('/') ? 'page' : undefined"
                     class="group flex shrink-0 items-center gap-2 rounded-lg"
-                    @click="handleHomeClick"
                 >
                     <SVGSiteLogo
                         role="img"
@@ -92,22 +91,9 @@
                             v-if="profileMenuIsOpen"
                             id="topnav-profile-menu"
                             role="group"
-                            :aria-label="t('topNav.myPage')"
+                            :aria-label="t('topNav.account')"
                             class="card absolute right-0 mt-2 min-w-56 p-2 shadow-raised"
                         >
-                            <NuxtLink
-                                :to="linkTo('/my-page')"
-                                data-testid="top-nav-mod-link"
-                                class="flex h-11 items-center gap-2 rounded-lg px-3 text-primary-text
-                                   transition-colors hover:bg-primary/10"
-                                @click="closeProfileMenu"
-                            >
-                                <SVGUserIcon
-                                    class="size-5 text-user-icon"
-                                    aria-hidden="true"
-                                />
-                                {{ t('topNav.myPage') }}
-                            </NuxtLink>
                             <NuxtLink
                                 v-if="myBookingClinicsStore.hasClinics"
                                 :to="localizedPath('/clinic-dashboard', localeCodeFromPath(route.path))"
@@ -162,14 +148,10 @@ import SVGUserIcon from '@findadoc/web-base/assets/icons/user-icon.svg'
 import SVGSignOutIcon from '~/assets/icons/sign-out-icon.svg'
 import SVGFacilityIcon from '@findadoc/web-base/assets/icons/hospital-facility-icon.svg'
 import { useAuthStore } from '~/stores/authStore'
-import { useModalStore } from '@findadoc/web-base/stores/modalStore'
 import { useMyBookingClinicsStore } from '~/stores/myBookingClinicsStore'
-import { useModerationScreenStore } from '~/stores/moderationScreenStore'
-import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
 import { vCloseOnOutsideClick } from '@findadoc/web-base/composables/closeOnOutsideClick'
 import { INSURANCE_GUIDE_PATH } from '@findadoc/web-base/utils/japaneseInsurance'
 import { localeCodeFromPath, localizedPath, routeMatchesPath } from '@findadoc/web-base/utils/localePath'
-import { isMyPageFormRoute, leaveToAppHome } from '~/utils/moderationUtils'
 
 const { t } = useI18n()
 const toast = useAppToast()
@@ -180,13 +162,10 @@ const { linkTo } = useLocaleLink()
 const authStore = useAuthStore()
 // Auth state exists only in the browser; the prerendered HTML has no account menu.
 const hasMounted = useHasMounted()
-const moderationScreenStore = useModerationScreenStore()
-const moderationSubmissionUnsavedStore = useModerationSubmissionUnsavedStore()
-const modalStore = useModalStore()
 const myBookingClinicsStore = useMyBookingClinicsStore()
 
 const profileMenuIsOpen = ref(false)
-const profileMenuLabel = computed(() => authStore.userId || t('topNav.myPage'))
+const profileMenuLabel = computed(() => authStore.userId || t('topNav.account'))
 
 // No Home link: the logo is the home link, and the header row has no room to spare in
 // Portuguese or Russian. The hamburger keeps Home.
@@ -220,20 +199,6 @@ function toggleProfileMenu() {
 
 function closeProfileMenu() {
     profileMenuIsOpen.value = false
-}
-
-/**
- * Leaving a half-edited moderation form goes through the unsaved-changes guard rather
- * than straight to the homepage.
- */
-function handleHomeClick(event: MouseEvent) {
-    if (!isMyPageFormRoute(route.path)) {
-        return
-    }
-
-    event.preventDefault()
-    moderationSubmissionUnsavedStore.runLeaveOr(() =>
-        leaveToAppHome(router, moderationScreenStore, modalStore))
 }
 
 async function logout() {

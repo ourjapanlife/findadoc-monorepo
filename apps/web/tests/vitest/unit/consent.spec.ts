@@ -133,7 +133,7 @@ describe('Accept', () => {
         }
     })
 
-    for (const pathname of ['/book/manage', '/ja-JP/book/8c0fbac9', '/clinic-dashboard/abc', '/my-page', '/dashboard']) {
+    for (const pathname of ['/book/manage', '/ja-JP/book/8c0fbac9', '/clinic-dashboard/abc', '/clinic-dashboard', '/dashboard']) {
         it(`never loads the tag on ${pathname}, even after Accept`, () => {
             document.cookie = 'fad_consent=granted; Path=/'
             const { win } = pageWithBootstrap(pathname)

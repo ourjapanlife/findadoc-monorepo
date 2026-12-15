@@ -50,26 +50,23 @@
     "submitPage.previewName",
     "submitPage.optional",
     "submitPage.previewLocation",
-    "moderationTable.name",
-    "moderationTable.status",
     "clinicPage.onlineBreadcrumb",
     "clinicDashboard.tabs.team",
     "bookingPage.options.consultationLanguage.tl",
     "clinicDashboard.export.columns.status",
-    "clinicCorrection.optional",
-    "modDashboardTopbar.statusFilter"
+    "clinicCorrection.optional"
   ],
   "it": [
     "footer.privacy",
     "submitPage.previewLocation",
     "clinicPage.onlineBreadcrumb",
     "bookingPage.options.consultationLanguage.tl",
-    "clinicDashboard.export.values.no"
+    "clinicDashboard.export.values.no",
+    "topNav.account"
   ],
   "pt": [
     "submitPage.previewLocation",
-    "clinicPage.onlineBreadcrumb",
-    "modDashboardTopbar.statusFilter"
+    "clinicPage.onlineBreadcrumb"
   ],
   "tl": [
     "submitPage.previewLocation",
@@ -89,8 +86,7 @@
     "clinicCorrection.paymentDebitCard",
     "clinicCorrection.paymentElectronicMoney",
     "clinicCorrection.website",
-    "modCorrectionReview.fieldAddress",
-    "modCorrectionReview.fieldWebsite"
+    "topNav.account"
   ],
   "vi": [
     "submitPage.previewLocation"
@@ -100,9 +96,7 @@
     "bookingPage.regionNotice.email",
     "clinicPage.onlineBreadcrumb",
     "contactPage.emailLabel",
-    "moderationTable.status",
     "search.email",
-    "submitPage.previewLocation",
-    "modDashboardTopbar.statusFilter"
+    "submitPage.previewLocation"
   ]
 }

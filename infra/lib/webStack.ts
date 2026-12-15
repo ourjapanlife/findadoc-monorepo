@@ -15,8 +15,8 @@ export const PREFIXED_LOCALES = [
 // Client routes that `nuxi generate` does not write, in every locale. Same set as apps/web/public/_redirects.
 // `search` is not one: generate writes it in every locale, and a rewrite here would win over that file.
 // Client-only pages, in every locale. A tree (`login/…`) is one regular expression in `clientTreeRule`.
-const CLIENT_PATHS = ['login', 'my-page', 'book', 'dashboard', 'clinic-dashboard']
-const CLIENT_TREES = ['u', 'login', 'my-page', 'book', 'clinic-dashboard']
+const CLIENT_PATHS = ['login', 'book', 'dashboard', 'clinic-dashboard']
+const CLIENT_TREES = ['u', 'login', 'book', 'clinic-dashboard']
 
 /**
  * The app shell for any path under a client tree, in any locale, except a path that ends in `.md`. Amplify

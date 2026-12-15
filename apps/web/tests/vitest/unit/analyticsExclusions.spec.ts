@@ -8,14 +8,14 @@ import {
 
 describe('isGoogleTagExcludedPath', () => {
     it('excludes booking and signed-in pages with or without a locale prefix', () => {
-        const paths = ['/book/x', '/ja-JP/book/x', '/book/manage?token=t', '/my-page', '/clinic-dashboard/a', '/dashboard']
+        const paths = ['/book/x', '/ja-JP/book/x', '/book/manage?token=t', '/ja-JP/clinic-dashboard', '/dashboard']
         for (const path of paths) {
             expect(isGoogleTagExcludedPath(path), path).to.equal(true)
         }
     })
 
     it('excludes booking paths in any letter case, as the router matches them', () => {
-        for (const path of ['/Book/x', '/ja-jp/book/x', '/JA-JP/Book/x', '/BOOK', '/zh-cn/My-Page', '/%62ook/x']) {
+        for (const path of ['/Book/x', '/ja-jp/book/x', '/JA-JP/Book/x', '/BOOK', '/zh-cn/Clinic-Dashboard', '/%62ook/x']) {
             expect(isGoogleTagExcludedPath(path), path).to.equal(true)
         }
     })

@@ -21,22 +21,22 @@ describe('sanitizeAuthReturnPath', () => {
 
     it('allows internal app paths', () => {
         expect(sanitizeAuthReturnPath('/')).to.equal('/')
-        expect(sanitizeAuthReturnPath('/my-page?view=settings')).to.equal('/my-page?view=settings')
+        expect(sanitizeAuthReturnPath('/clinic-dashboard?view=settings')).to.equal('/clinic-dashboard?view=settings')
     })
 })
 
 describe('resolveAuthReturnPath', () => {
     it('uses returnTo on the login page', () => {
-        expect(resolveAuthReturnPath('/login?returnTo=%2Fmy-page')).to.equal('/my-page')
-        expect(resolveAuthReturnPath('/login?returnTo=%2Fmy-page%3Fview%3Dsettings'))
-            .to.equal('/my-page?view=settings')
+        expect(resolveAuthReturnPath('/login?returnTo=%2Fclinic-dashboard')).to.equal('/clinic-dashboard')
+        expect(resolveAuthReturnPath('/login?returnTo=%2Fclinic-dashboard%3Fview%3Dsettings'))
+            .to.equal('/clinic-dashboard?view=settings')
     })
 
     it('keeps the query of a return target the router left unescaped', () => {
         const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:path(.*)*', component: {} }] })
-        const login = router.resolve({ path: '/ja-JP/login', query: { returnTo: '/ja-JP/my-page?view=facilities' } })
+        const login = router.resolve({ path: '/ja-JP/login', query: { returnTo: '/ja-JP/clinic-dashboard?view=facilities' } })
 
-        expect(resolveAuthReturnPath(login.fullPath)).to.equal('/ja-JP/my-page?view=facilities')
+        expect(resolveAuthReturnPath(login.fullPath)).to.equal('/ja-JP/clinic-dashboard?view=facilities')
     })
 
     it('falls back to home when login has no return target', () => {
@@ -45,7 +45,7 @@ describe('resolveAuthReturnPath', () => {
     })
 
     it('uses returnTo on a locale-prefixed login page', () => {
-        expect(resolveAuthReturnPath('/ja-JP/login?returnTo=%2Fja-JP%2Fmy-page')).to.equal('/ja-JP/my-page')
+        expect(resolveAuthReturnPath('/ja-JP/login?returnTo=%2Fja-JP%2Fclinic-dashboard')).to.equal('/ja-JP/clinic-dashboard')
     })
 
     it('falls back to the locale home when a locale-prefixed login has no return target', () => {
@@ -59,8 +59,8 @@ describe('resolveAuthReturnPath', () => {
     })
 
     it('preserves the current route outside login', () => {
-        expect(resolveAuthReturnPath('/my-page')).to.equal('/my-page')
-        expect(resolveAuthReturnPath('/my-page?view=settings')).to.equal('/my-page?view=settings')
+        expect(resolveAuthReturnPath('/clinic-dashboard')).to.equal('/clinic-dashboard')
+        expect(resolveAuthReturnPath('/clinic-dashboard?view=settings')).to.equal('/clinic-dashboard?view=settings')
     })
 })
 
@@ -81,9 +81,9 @@ describe('getAuth0ClientOptions', () => {
 
 describe('buildLoginRoute', () => {
     it('encodes the current page as returnTo', () => {
-        expect(buildLoginRoute('/my-page?view=settings')).to.deep.equal({
+        expect(buildLoginRoute('/clinic-dashboard?view=settings')).to.deep.equal({
             path: '/login',
-            query: { returnTo: '/my-page?view=settings' }
+            query: { returnTo: '/clinic-dashboard?view=settings' }
         })
     })
 })

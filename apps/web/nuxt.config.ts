@@ -202,15 +202,11 @@ export default defineNuxtConfig({
          * generate in the nitro:config hook, not here, so unknown IDs and locations stay a real 404.
          */
         '/login': { ssr: false },
-        '/my-page': { ssr: false },
-        '/my-page/**': { ssr: false },
         // Booking loads the form from the API for a clinic id/host. No static HTML.
         '/book': { ssr: false },
         '/book/**': { ssr: false },
         // prefix_except_default: the same SPA surfaces under /ja-JP/login and so on.
         '/:locale/login': { ssr: false },
-        '/:locale/my-page': { ssr: false },
-        '/:locale/my-page/**': { ssr: false },
         '/:locale/book': { ssr: false },
         '/:locale/book/**': { ssr: false }
         // `/clinic/:slug` is not `ssr: false`. Nuxt treats that rule as covering

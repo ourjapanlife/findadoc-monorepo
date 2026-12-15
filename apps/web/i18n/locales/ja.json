@@ -368,7 +368,7 @@
     "submit": "医師情報の追加",
     "logout": "ログアウト",
     "login": "ログイン",
-    "myPage": "マイページ",
+    "account": "アカウント",
     "logoutToast": "ログアウトしました",
     "search": "検索",
     "insurance": "保険"
@@ -378,149 +378,6 @@
     "redirectingtoauth0": "Auth0ログインページにリダイレクトします",
     "unauthorizedline2": "モデレーターになりたい場合やご質問がある場合は、お問い合わせください",
     "unauthorizedline3": "こちらからお問い合わせ"
-  },
-  "modCreateFacilityOrHPTopbar": {
-    "confirmExit": "保存せずに終了",
-    "create": "作成",
-    "exit": "終了",
-    "unsavedChangesMessage": "保存せずに終了します。未保存の内容は失われます。",
-    "facilityCreatedSuccessfully": "医療機関を作成しました",
-    "healthcareProfessionalCreatedSuccessfully": "医療従事者を作成しました"
-  },
-  "modDashboardLeftNav": {
-    "facilities": "医療機関",
-    "healthcareProfessionals": "医療従事者",
-    "forReview": "確認待ち",
-    "new": "新規",
-    "approved": "承認済み",
-    "rejected": "却下",
-    "submissions": "投稿",
-    "collapse": "サイドバーを折りたたむ",
-    "expand": "サイドバーを開く",
-    "userFeedback": "利用者からの報告",
-    "clinicAccounts": "クリニックアカウント"
-  },
-  "accessPanel": {
-    "loading": "権限を読み込み中…",
-    "loadError": "サーバーから権限を読み込めませんでした。",
-    "signedInAs": "サインイン中",
-    "roles": "ロール：",
-    "none": "—",
-    "sections": {
-      "settings": "設定",
-      "moderation": "モデレーション",
-      "clinic": "クリニック"
-    }
-  },
-  "modEditSubmissionTopNav": {
-    "updateAndExit": "更新して終了",
-    "approve": "承認",
-    "reject": "見送る",
-    "update": "更新",
-    "approveAndNext": "承認して次へ",
-    "rejectAndNext": "見送って次へ"
-  },
-  "modCorrectionReview": {
-    "reportedOn": "{date}に報告",
-    "facilityMissing": "このクリニックを読み込めませんでした。掲載から削除された可能性があります。",
-    "openClinicPage": "クリニックのページを開く",
-    "editFacility": "この施設を編集",
-    "startReview": "確認を始める",
-    "startedReview": "確認中にしました。",
-    "reasonsHeading": "利用者が指摘している点",
-    "changesHeading": "変更前と変更後",
-    "changesHint": "承認すると、ここに表示された項目だけがクリニックに反映されます。そのほかの情報は変わりません。",
-    "before": "現在",
-    "after": "利用者の報告",
-    "added": "追加",
-    "removed": "削除",
-    "emptyValue": "掲載なし",
-    "noChanges": "利用者は新しい内容を送っていません。判断する前にクリニックの情報を確認してください。",
-    "fieldAddress": "住所",
-    "fieldPhone": "電話番号",
-    "fieldWebsite": "ウェブサイト",
-    "fieldLanguages": "クリニックの対応言語",
-    "fieldPayment": "クリニックで使える支払い方法",
-    "cityHint": "新しい住所には市区町村が必要です。一覧から選んでください。利用者が入力した市区町村名はそのまま使いません。",
-    "currentCity": "現在の市区町村：{city}",
-    "cityLabel": "新しい住所の市区町村",
-    "closedNotice": "閉院・移転：承認してもクリニックのページは変わりません。掲載をやめる場合は施設を編集してください。",
-    "duplicateNotice": "重複：承認しても統合はされません。2つの掲載を比べて、手作業で編集してください。",
-    "duplicateOtherListing": "もう一方の掲載",
-    "duplicateNoLink": "利用者はもう一方の掲載のリンクを送っていません。",
-    "notesHeading": "利用者のメモ",
-    "noNotes": "メモはありません。",
-    "relationHeading": "情報の確認方法",
-    "relationUnknown": "回答なし",
-    "retentionNote": "利用者のメモは、承認または見送りの90日後に削除されます。",
-    "approveConfirm": "この修正を承認しますか？ここに表示された項目だけがクリニックのページで変わります。",
-    "approveConfirmButton": "承認する",
-    "approved": "修正を承認しました。変更はクリニックに保存されました。",
-    "declineConfirm": "この修正を見送りますか？クリニックのページは変わりません。",
-    "declineConfirmButton": "見送る",
-    "declined": "修正を見送りました。",
-    "submissionMissing": "この申請を読み込めませんでした。",
-    "otherReportsHeading": "このクリニックへの未処理の報告",
-    "otherReportsHint": "同じ変更を二度確認しないよう、まとめて確認してください。",
-    "openOtherReport": "{date}の報告"
-  },
-  "modPanelSubmissionList": {
-    "emptyNew": "新しい投稿はありません。キューは空です。",
-    "emptyForReview": "確認待ちの投稿はありません。",
-    "emptyApproved": "承認済みの投稿はまだありません。",
-    "emptyRejected": "却下された投稿はありません。",
-    "emptyUserFeedback": "未対応のユーザーフィードバックはありません。",
-    "emptyQueues": "選んだキューに投稿はありません。"
-  },
-  "modHealthcareProfessionalSection": {
-    "healthcareProfessionalMedicalInfoHeading": "医療従事者の詳細",
-    "healthcareProfessionalNameHeading": "医療従事者の氏名",
-    "labelHealthcareProfessionalFirstName": "名",
-    "labelHealthcareProfessionalLastName": "姓",
-    "labelHealthcareProfessionalMiddleName": "ミドルネーム",
-    "placeholderTextHealthcareProfessionalFirstName": "例：John",
-    "placeholderTextHealthcareProfessionalLastName": "例：Doe",
-    "placeholderTextHealthcareProfessionalMiddleName": "例：Bronson",
-    "genderLabel": "性別",
-    "genderHint": "クリニックのサイト、電話、または厚生労働省の医師等資格確認検索で確認できたときだけ設定してください。名前や写真から推測しないでください。",
-    "genderUnknown": "不明（未確認）",
-    "genderFemale": "女性",
-    "genderMale": "男性",
-    "genderUnspecified": "本人が回答しないことを選択",
-    "selectLocales": "対応言語",
-    "selectSpecialties": "専門",
-    "facilities": "関連する医療機関",
-    "placeholderTextFacilitySearchBar": "医療機関名またはIDで検索",
-    "removeFacility": "{name}を外す",
-    "noFacilitiesWereFound": "医療機関は見つかりませんでした",
-    "noFacilitiesLinked": "関連する医療機関はまだありません。上で検索して追加してください。",
-    "errorMessageHealthcareProfessionalId": "医療従事者の ID が見つかりません",
-    "placeholderTextSpecialties": "専門で検索",
-    "placeholderTextLocales": "言語で検索",
-    "noSpecialtiesWereFound": "専門は見つかりませんでした",
-    "noDegreesWereFound": "学位は見つかりませんでした",
-    "noLocalesWereFound": "No language were found",
-    "labelAdditionalNotesForPatients": "患者向けの補足",
-    "placeholderAdditionalNotesForPatients": "例：英語対応の医師は14時から16時まで",
-    "selectPrimaryLicense": "主な免許",
-    "selectAdditionalCredentials": "その他の資格",
-    "placeholderPrimaryLicense": "主な免許を選んでください",
-    "placeholderAdditionalCredentials": "PhD や MPH などの資格を検索",
-    "licenseRecommendationMd": "主な免許の提案：MD。選ぶまでは、保存されている学位が公開ページに表示されます。",
-    "licenseRecommendationDental": "提案：歯科免許は一つにまとめる。選ぶまでは、保存されている学位が公開ページに表示されます。",
-    "licenseRecommendationConfirm": "臨床免許が複数保存されています。主な免許を1つ選んでください。",
-    "storedHiddenDegrees": "ほかに保存されていて、公開ページにも表示される学位：{degrees}",
-    "listingShowsSavedDegrees": "公開ページには、ここで保存したすべての学位が表示されます。",
-    "romajiName": "ローマ字の名前",
-    "japaneseName": "日本語の名前",
-    "japaneseNameHint": "漢字またはかな。日本人以外の名前はカタカナで書いてください。",
-    "placeholderTextJapaneseLastName": "例：山田",
-    "placeholderTextJapaneseFirstName": "例：花子",
-    "nameNeedsReview": "この名前を確認してください。どちらかが自動で入力されたか、まだ入力されていません。",
-    "otherLocaleNamesRemoved": "他の言語の名前は保存すると削除されます。",
-    "specialtyGroupLabel": "診療科グループ",
-    "allSpecialtyGroups": "すべてのグループ",
-    "specialtySearchHint": "英語または日本語で検索できます。胃腸内科など、クリニックのサイトに書かれた診療科名でも探せます。"
   },
   "modSubmissionForm": {
     "healthcareProfessionalId": "医療従事者の ID",
@@ -579,34 +436,6 @@
     "useExistingDoctor": "この医師を使う",
     "duplicateReasonName": "名前が同じ",
     "duplicateReasonPhone": "電話番号が同じ"
-  },
-  "modPanelSubmissionLeftNavbar": {
-    "facilityNameUnknown": "医療機関名が不明",
-    "healthcareProfessionalName": "医療従事者の氏名",
-    "healthcareProfessionalMedicalInfo": "医療従事者の詳細",
-    "healthcareProfessionalFacilities": "医療従事者の勤務先"
-  },
-  "modDashboardTopbar": {
-    "addFacility": "医療機関を追加",
-    "placeholderText": "名前または ID で検索",
-    "healthcareProfessionals": "医療従事者",
-    "facilities": "医療機関",
-    "addHealthcareProfessional": "医療従事者を追加",
-    "licenseReview": "免許の確認が必要",
-    "openClinicDashboard": "クリニックダッシュボードを開く",
-    "clinicAccountsHelp": "クリニックを開いて、オーナーやスタッフを招待したり、通訳を有効にしたりできます。そのクリニックのメンバーでない限り、予約は表示されません。",
-    "chooseClinic": "クリニックを選択",
-    "noBookingClinics": "予約を受け付けているクリニックはまだありません",
-    "clinicsLoadError": "クリニックを読み込めませんでした",
-    "nameReview": "名前の確認が必要",
-    "statusFilter": "ステータス",
-    "reviewFilter": "レビュー",
-    "archiveFilter": "アーカイブ",
-    "archiveFilterActive": "有効なもののみ",
-    "archiveFilterArchived": "アーカイブ済みのみ",
-    "archiveFilterAll": "公開中とアーカイブ済み",
-    "archivedBadge": "アーカイブ済み",
-    "hiddenBadge": "非表示"
   },
   "modFacilitySection": {
     "addresses": "住所",
@@ -781,15 +610,6 @@
     "hiddenBannerTitle": "非表示",
     "hiddenBannerFacility": "この施設は公開ディレクトリに表示されていません。予約は引き続き受け付けます。"
   },
-  "modCopyId": {
-    "facilityId": "施設ID",
-    "healthcareProfessionalId": "医療従事者ID",
-    "copy": "コピー",
-    "copied": "コピーしました",
-    "copyFailed": "IDをコピーできませんでした。選択して手動でコピーしてください。",
-    "copyLabel": "{label} {id} をコピー",
-    "submissionId": "投稿ID"
-  },
   "serverErrorMessages": {
     "genericErrorMessage": "うまくいきませんでした。もう一度お試しください。",
     "facilityFieldsIncomplete": "続ける前に、必須の医療機関の項目を入力してください。",
@@ -935,62 +755,6 @@
     "shikoku": "四国",
     "kyushu": "九州・沖縄"
   },
-  "modForm": {
-    "edit": "編集",
-    "preview": "プレビュー",
-    "previewHint": "プレビューです。変更する前に編集に切り替えてください。",
-    "editHint": "編集中です。読むだけならプレビューに戻してください。",
-    "notFoundTitle": "このレコードを読み込めませんでした",
-    "notFoundMessage": "存在しないか、接続に失敗した可能性があります。戻って一覧から開いてください。この画面では保存できません。",
-    "modeLabel": "フォームのモード",
-    "switchToEdit": "変更するには編集に切り替えてください",
-    "requiredLegend": "「任意」と書かれた項目以外はすべて必須です。",
-    "errorSummaryHeading": "保存する前に次の項目を直してください:"
-  },
-  "modInputField": {
-    "optional": "任意",
-    "required": "この項目は必須です。",
-    "invalid": "この値を確認してください。",
-    "chooseOne": "1つ選んでください。",
-    "chooseAtLeastOne": "1つ以上選んでください。"
-  },
-  "pagination": {
-    "of": "/",
-    "results": "件"
-  },
-  "modListContainer": {
-    "resultsPerPage": "1ページの件数"
-  },
-  "moderationTable": {
-    "name": "名前",
-    "facility": "医療機関",
-    "status": "状態",
-    "englishName": "英語名",
-    "japaneseName": "日本語名",
-    "selectRow": "{name}を選択",
-    "selectPage": "このページの行をすべて選択",
-    "selectedRows": "{count}件を選択：{names}",
-    "rejectSelected": "選択した投稿を却下",
-    "rejectConfirm": "投稿が選択されていません | 選択した1件の投稿を却下しますか？却下済みに移り、作業キューから外れます。 | 選択した{n}件の投稿を却下しますか？却下済みに移り、作業キューから外れます。",
-    "rowRejected": "{name}を却下しました",
-    "rowFailed": "{name}を却下できませんでした：{reason}",
-    "sortBy": "{column}で並べ替え",
-    "dragColumn": "{column}をドラッグして列を移動",
-    "page": "{page}ページ",
-    "working": "選択した行を更新しています",
-    "city": "市区町村",
-    "unverifiedCity": "市区町村未確認",
-    "specialty": "診療科",
-    "licenseReview": "免許の確認",
-    "licenseNeedsReview": "要確認",
-    "licenseConfirmed": "確認済み",
-    "retry": "再試行",
-    "clearSearch": "検索をクリア",
-    "noResults": "「{q}」の結果はありません",
-    "loading": "一覧を読み込んでいます",
-    "emptyFacilities": "表示する施設はありません。",
-    "emptyProfessionals": "表示する医療従事者はいません。"
-  },
   "errorPage": {
     "title": "404 - 診断：ページが見つかりません",
     "description": "このページは健康診断に合格しませんでした。代わりに健康なページにご案内します！",
@@ -998,23 +762,6 @@
     "sitemap": "サイトマップ",
     "guide": "利用案内",
     "recovery": "クリニックと医師のURLはサイトマップにあります。このサイトのリンクが切れているときは、お問い合わせから書いてください。"
-  },
-  "modListContainerItem": {
-    "newSubmission": "新規",
-    "underReviewSubmission": "確認中",
-    "approvedSubmission": "承認済み",
-    "rejectedSubmission": "却下",
-    "createdDate": "作成日",
-    "updatedDate": "最終更新",
-    "feedbackSubmission": "報告",
-    "moreReportsOnClinic": "このクリニックに他{count}件"
-  },
-  "settingsPage": {
-    "heading": "設定",
-    "subheading": "アカウント設定を管理します",
-    "displayName": "表示名",
-    "healthcareProfessionalName": "プロフィール画像",
-    "updateButton": "設定を更新"
   },
   "profile": {
     "edit": "プロフィールを編集",
@@ -1885,16 +1632,6 @@
     "decline": "拒否する",
     "settings": "Cookie設定"
   },
-  "moderationSubmissionErrors": {
-    "unableToApprove": "この申請は開いていないため、承認できません。",
-    "unableToReject": "この申請は開いていないため、却下できません。"
-  },
-  "moderationListErrors": {
-    "submissions": "申請を読み込めませんでした。もう一度お試しください。",
-    "facilities": "医療機関を読み込めませんでした。もう一度お試しください。",
-    "professionals": "医療従事者を読み込めませんでした。もう一度お試しください。",
-    "linkedProfessionals": "この医療機関の医療従事者を読み込めませんでした。ページを再読み込みしてもう一度お試しください。"
-  },
   "paymentOptions": {
     "types": {
       "cash": "現金",
@@ -1938,10 +1675,6 @@
   "facilityAdditionalInfo": {
     "title": "ご案内"
   },
-  "filterChip": {
-    "reset": "リセット",
-    "selected": "{count}件を選択中"
-  },
   "guidePage": {
     "reviewed": "{date}に{reviewer}（{role}）が確認しました。",
     "disclaimer": "このガイドは一般的な情報で、医療や法律の助言ではありません。制度は変わるため、下の公式ページで確認し、ご自身の状況は医師や薬剤師に相談してください。",
@@ -1950,37 +1683,6 @@
   },
   "legalPages": {
     "japaneseGoverns": "このページは日本語版が正本です。各言語の翻訳は参考のためのもので、内容が異なる場合は日本語版が優先します。"
-  },
-  "modSearchBar": {
-    "searching": "検索中…",
-    "searchFailed": "検索できませんでした。もう一度お試しください。",
-    "resultCount": "結果なし | {count}件の結果 | {count}件の結果"
-  },
-  "modTokenList": {
-    "noneSelected": "未選択",
-    "remove": "{name}を削除"
-  },
-  "degreeNames": {
-    "CNM": "認定看護助産師",
-    "DC": "カイロプラクティック博士",
-    "DDS": "歯科外科学博士",
-    "DMD": "歯科医学博士",
-    "DNP": "看護実践博士",
-    "DO": "オステオパシー医学博士",
-    "DPM": "足病医学博士",
-    "DPT": "理学療法博士",
-    "DSW": "ソーシャルワーク博士",
-    "DSc": "理学博士",
-    "DVM": "獣医学博士",
-    "EdD": "教育学博士",
-    "MD": "医師",
-    "MPH": "公衆衛生学修士",
-    "NP": "ナース・プラクティショナー",
-    "OD": "検眼医",
-    "PA": "フィジシャン・アシスタント",
-    "PhD": "博士（PhD）",
-    "PharmD": "薬学博士",
-    "PsyD": "心理学博士"
   },
   "careServices": {
     "listLabel": "対応している診療",

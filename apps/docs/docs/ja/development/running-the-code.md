@@ -95,7 +95,7 @@ DNSゾーンは Route 53 のままにします。ネームサーバーは変え�
 
 ページはスラッシュなしのファイル（`about.html`）で、Amplify は `/about` に `about.html` を自分で返すので、ページを書き換えるルールはありません。最後のルールは、ファイルのないパスに `/404.html` をステータス404（`404-200`）で返します。その前に存在しないパスを `/<*>.html` へ書き換えるルールを置いてはいけません。書き換え先もないため、Amplify が空の404を返します。存在しない `.md` のURLには、クライアント用ルートの書き換えより前のルールが `/404.md` をステータス404で返します。マークダウン版を求めるエージェントに、`/login/<*>` の下でもHTMLを返さないためです。Amplify は `<*>` をソースの末尾でしか扱わないので、このルールのソースは正規表現（`</^.*\.md$/>`）です。最初のルールは、ドメインのみのアドレス `findadoc.jp` を `www.findadoc.jp` へ301でリダイレクトします。ドメインのソースにはパスを書けません（書くと Amplify はルールを無視します）。リクエストのパスは Amplify が引き継ぎます。クリニックのホスト名はこのルールに一致しません。Amplify はファイルのないスラッシュなしのパスをスラッシュ付きのパスへ301するので、スラッシュ付きのURLをスラッシュなしへリダイレクトするルールはループになり、作れません。代わりに、`Web` ワークフローが Amplify に公開する前に、サイトに対して `pnpm --filter @findadoc/web prerender:slash-redirects` を実行します。これがすべてのページに `about/index.html` を書き出します。`/about` へすぐ移動するページで、canonical は `/about` です（`apps/web/utils/nuxt/slashRedirects.ts`）。generate はこのファイルを書き出しません。ローカルの `serve` は `/about` に `about/index.html` を返すので、ページが自分自身へリダイレクトし続けるためです。`.github/scripts/check-site-urls.sh` はページ、スラッシュ付きのページURL、存在しないパス、マークダウンの404、ドメインのみのアドレスからのリダイレクトを確認します。`Web` ワークフローはプルリクエストのプレビューごとと、デプロイ後の www.findadoc.jp に対して実行し、`Infra` ワークフローはインフラのデプロイ後に実行します。
 
-クライアント用ルートには、アプリのシェルである `/200.html` をステータス200で返します。対象は `/login`、`/my-page`、`/book`、`/dashboard`、`/clinic-dashboard` と、`/u`、`/login`、`/my-page`、`/book`、`/clinic-dashboard` の下のすべてのパスです。Amplify は順番にかかわらず、200のリライトを404-200のルールより先に適用します。そのため、これらのツリーのルールは `.md` を除く正規表現です。スラッシュのリダイレクトを書き出す手順は、`200.html` に `lang="en-US"` と `noindex` の robots タグも付けます。リダイレクト用の各ページには、そのページの `lang` とサイト名のタイトルが入ります。`robots.txt` はログインが必要なパスを禁止します。このファイルは `apps/web/utils/seo.ts` の `robotsTxt()` から作るので、そちらを変えてからファイルを書き出し直します。
+クライアント用ルートには、アプリのシェルである `/200.html` をステータス200で返します。対象は `/login`、`/book`、`/dashboard`、`/clinic-dashboard` と、`/u`、`/login`、`/book`、`/clinic-dashboard` の下のすべてのパスです。Amplify は順番にかかわらず、200のリライトを404-200のルールより先に適用します。そのため、これらのツリーのルールは `.md` を除く正規表現です。スラッシュのリダイレクトを書き出す手順は、`200.html` に `lang="en-US"` と `noindex` の robots タグも付けます。リダイレクト用の各ページには、そのページの `lang` とサイト名のタイトルが入ります。`robots.txt` はログインが必要なパスを禁止します。このファイルは `apps/web/utils/seo.ts` の `robotsTxt()` から作るので、そちらを変えてからファイルを書き出し直します。
 
 カスタムヘッダーも `webStack.ts` の `siteHeaderRules()` にあります。テキストファイルのコンテンツタイプ、`.md` の対になるファイルへの `X-Robots-Tag: noindex`（検索エンジンがコピーではなく HTML ページを登録するため）、`/_nuxt/*.js` と `/_nuxt/*.css` への1年間の `immutable` キャッシュを設定します。セキュリティヘッダー（HSTS、`X-Content-Type-Options: nosniff`、`Referrer-Policy`、`X-Frame-Options: SAMEORIGIN`、`Content-Security-Policy: frame-ancestors 'self'`）は、`infra/lib/amplifySiteStack.ts` の `SECURITY_HEADERS` がすべてのアプリのすべてのパスに同じものを付けます。`/_nuxt/builds/latest.json` はデプロイのたびに変わるので、immutable としてキャッシュしません。`HEADERS=1` を付けると `check-site-urls.sh` がヘッダーも確認します。Amplify は新しいカスタムヘッダーを次のサイト公開で初めて反映します。そのため `Infra` ワークフローはデプロイ後に main で `Web` ワークフローを起動してサイトを公開し直します。続いて `Check the live headers` ジョブが、デプロイ後の公開でヘッダーが反映されるまで最大1時間確認を繰り返します。待機中の `Web` の実行は main への新しい push で置き換わることがありますが、その場合は新しい実行が公開します。
 
@@ -219,10 +219,10 @@ pnpm lint:fix
 pnpm typecheck           # ロケールキーのチェックを含む
 pnpm test                # web、MCP、utilsのユニットテスト（カバレッジ付き）
 pnpm test:server         # APIのテスト（カバレッジ付き、ローカルデータベースが必要）
-pnpm test:e2e            # ウェブサイトのPlaywright
+pnpm test:e2e            # ウェブサイトと管理アプリのPlaywright
 ```
 
-Playwright はモデレーター権限を持つ Auth0 テストユーザーでサインインし、モデレーションのスペックは実際に編集を保存します。接続先はローカル API だけにしてください。テストモード（`NUXT_IS_TESTING_MODE`）では、サイトのクエリは常に `http://127.0.0.1:4000` に送られます。すべてのスペックは `apps/web/tests/e2e/fixtures.ts` から `test` を読み込み、これが `api.findadoc.jp` への通信をブロックして、呼び出したテストを失敗させます。ページのモックは `api.findadoc.jp` に一致させないでください。その `route.continue()` がこのブロックを飛ばしてしまいます。
+Playwright はモデレーター権限を持つ Auth0 テストユーザーでサインインし、管理アプリのモデレーションのスペックは実際に編集を保存します。接続先はローカル API だけにしてください。テストモード（`NUXT_IS_TESTING_MODE`）では、クエリは常に `http://127.0.0.1:4000` に送られます。すべてのスペックは、それぞれのアプリの `tests/e2e/fixtures.ts` から `test` を読み込み、これが `api.findadoc.jp` への通信をブロックして、呼び出したテストを失敗させます。ページのモックは `api.findadoc.jp` に一致させないでください。その `route.continue()` がこのブロックを飛ばしてしまいます。
 
 ウェブサイトのリントは、`eslint-plugin-better-tailwindcss` で Tailwind のクラスを `packages/web-base/assets/css/tailwind.css` と照合します。Tailwind v4 の正規の書き方があるクラス（`h-5 w-5` は `size-5`）、非推奨や不明なクラス、矛盾・重複するクラス、余分な空白、Tailwind の順序に沿わないクラス（`btn` などのコンポーネントクラスが先頭）があると失敗します。ほとんどは `pnpm lint:fix` で直ります。Tailwind ではないフック用のクラスは、`apps/web/eslint.config.js` のルールの `ignore` に加えます。
 

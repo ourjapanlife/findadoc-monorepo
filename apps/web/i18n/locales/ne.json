@@ -462,7 +462,7 @@
     "submit": "डाक्टर थप्नुहोस्",
     "logout": "लग आउट",
     "login": "लग इन",
-    "myPage": "मेरो पेज",
+    "account": "खाता",
     "logoutToast": "सफलतापूर्वक लग आउट भयो",
     "search": "खोज",
     "insurance": "बीमा"
@@ -570,67 +570,6 @@
     "shikoku": "सिकोकु",
     "kyushu": "क्युशु र ओकिनावा"
   },
-  "modCreateFacilityOrHPTopbar": {
-    "confirmExit": "सेभ नगरी बाहिर निस्कनुहोस्",
-    "create": "बनाउनुहोस्",
-    "exit": "बाहिर निस्कनुहोस्",
-    "unsavedChangesMessage": "यसले तपाईंको प्रविष्टि सेभ नगरी बाहिर निकाल्छ। सेभ नगरिएका सबै डाटा हराउनेछन्।",
-    "facilityCreatedSuccessfully": "संस्था सफलतापूर्वक बनाइयो",
-    "healthcareProfessionalCreatedSuccessfully": "स्वास्थ्यकर्मी सफलतापूर्वक बनाइयो"
-  },
-  "modDashboardLeftNav": {
-    "facilities": "संस्थाहरू",
-    "healthcareProfessionals": "स्वास्थ्यकर्मीहरू",
-    "forReview": "समीक्षाका लागि",
-    "new": "नयाँ",
-    "approved": "स्वीकृत",
-    "rejected": "अस्वीकृत",
-    "submissions": "पेस गरिएका विवरणहरू",
-    "collapse": "साइडबार साँघुरो पार्नुहोस्",
-    "expand": "साइडबार फैलाउनुहोस्",
-    "userFeedback": "प्रयोगकर्ताको प्रतिक्रिया",
-    "clinicAccounts": "क्लिनिक खाताहरू"
-  },
-  "accessPanel": {
-    "loading": "अनुमतिहरू लोड हुँदैछन्…",
-    "loadError": "सर्भरबाट अनुमतिहरू लोड गर्न सकिएन।",
-    "signedInAs": "यस रूपमा साइन इन",
-    "roles": "भूमिकाहरू:",
-    "sections": {
-      "settings": "सेटिङ",
-      "moderation": "मोडरेसन",
-      "clinic": "क्लिनिक"
-    },
-    "none": "—"
-  },
-  "modPanelSubmissionLeftNavbar": {
-    "facilityNameUnknown": "संस्थाको नाम थाहा छैन",
-    "healthcareProfessionalName": "स्वास्थ्यकर्मीको नाम",
-    "healthcareProfessionalMedicalInfo": "स्वास्थ्यकर्मीको विवरण",
-    "healthcareProfessionalFacilities": "स्वास्थ्यकर्मीका संस्थाहरू"
-  },
-  "modDashboardTopbar": {
-    "addHealthcareProfessional": "स्वास्थ्यकर्मी थप्नुहोस्",
-    "addFacility": "संस्था थप्नुहोस्",
-    "placeholderText": "खोज्न नाम वा ID लेख्नुहोस्",
-    "healthcareProfessionals": "स्वास्थ्यकर्मीहरू",
-    "facilities": "संस्थाहरू",
-    "licenseReview": "लाइसेन्स समीक्षा आवश्यक",
-    "openClinicDashboard": "क्लिनिक ड्यासबोर्ड खोल्नुहोस्",
-    "clinicAccountsHelp": "क्लिनिकको मालिक र कर्मचारीलाई निम्तो दिन, वा दोभाषे सेवा सुरु गर्न क्लिनिक खोल्नुहोस्। तपाईं त्यो क्लिनिकको सदस्य नभएसम्म त्यसको बुकिङ देख्नुहुन्न।",
-    "chooseClinic": "क्लिनिक छान्नुहोस्",
-    "noBookingClinics": "अहिलेसम्म कुनै क्लिनिकले बुकिङ लिँदैन",
-    "clinicsLoadError": "क्लिनिकहरू लोड गर्न सकिएन",
-    "nameReview": "नाम जाँच आवश्यक",
-    "statusFilter": "स्थिति",
-    "reviewFilter": "समीक्षा",
-    "archiveFilter": "अभिलेख",
-    "archiveFilterActive": "सक्रिय मात्र",
-    "archiveFilterArchived": "अभिलेखमा राखिएका मात्र",
-    "archiveFilterAll": "सक्रिय र अभिलेखमा राखिएका",
-    "archivedBadge": "अभिलेखमा राखिएको",
-    "hiddenBadge": "लुकाइएको"
-  },
   "modEditFacilityOrHPTopbar": {
     "update": "अद्यावधिक गर्नुहोस्",
     "updateAndExit": "अद्यावधिक गरेर बाहिर निस्कनुहोस्",
@@ -672,125 +611,6 @@
     "unhideConfirmationFacility": "सुविधा {facility} (ID: {id}) लाई सार्वजनिक निर्देशिकामा फेरि देखाउने हो?",
     "hiddenBannerTitle": "लुकाइएको",
     "hiddenBannerFacility": "यो सुविधा सार्वजनिक निर्देशिकामा छैन। यसले अझै बुकिङ लिन्छ।"
-  },
-  "modCopyId": {
-    "facilityId": "सुविधा ID",
-    "healthcareProfessionalId": "स्वास्थ्यकर्मी ID",
-    "copy": "प्रतिलिपि",
-    "copied": "प्रतिलिपि गरियो",
-    "copyFailed": "ID प्रतिलिपि गर्न सकिएन। छानेर आफैं प्रतिलिपि गर्नुहोस्।",
-    "copyLabel": "{label} {id} प्रतिलिपि गर्नुहोस्",
-    "submissionId": "पेस गरिएको ID"
-  },
-  "modEditSubmissionTopNav": {
-    "update": "अद्यावधिक गर्नुहोस्",
-    "updateAndExit": "अद्यावधिक गरेर बाहिर निस्कनुहोस्",
-    "approve": "स्वीकृत गर्नुहोस्",
-    "reject": "अस्वीकार गर्नुहोस्",
-    "approveAndNext": "स्वीकृत गरेर अर्को",
-    "rejectAndNext": "अस्वीकार गरेर अर्को"
-  },
-  "modCorrectionReview": {
-    "reportedOn": "{date} मा रिपोर्ट गरिएको",
-    "facilityMissing": "यो क्लिनिक लोड गर्न सकिएन। यो सूचीबाट हटाइएको हुन सक्छ।",
-    "openClinicPage": "क्लिनिकको पृष्ठ खोल्नुहोस्",
-    "editFacility": "यो संस्था सम्पादन गर्नुहोस्",
-    "startReview": "समीक्षा सुरु गर्नुहोस्",
-    "startedReview": "समीक्षा हुँदै भनी चिन्ह लगाइयो।",
-    "reasonsHeading": "आगन्तुकले गलत भनेको कुरा",
-    "changesHeading": "पहिले र पछि",
-    "changesHint": "स्वीकृत गर्दा यी फिल्डहरू मात्र क्लिनिकमा लेखिन्छन्। बाँकी सबै उस्तै रहन्छ।",
-    "before": "अहिले",
-    "after": "आगन्तुकका अनुसार",
-    "added": "थपिएको",
-    "removed": "हटाइएको",
-    "emptyValue": "सूचीमा छैन",
-    "noChanges": "आगन्तुकले नयाँ मान पठाएनन्। निर्णय गर्नुअघि क्लिनिक जाँच गर्नुहोस्।",
-    "fieldAddress": "ठेगाना",
-    "fieldPhone": "फोन",
-    "fieldWebsite": "वेबसाइट",
-    "fieldLanguages": "क्लिनिकले सहयोग गर्ने भाषाहरू",
-    "fieldPayment": "क्लिनिकले स्वीकार गर्ने भुक्तानी",
-    "cityHint": "नयाँ ठेगानालाई सहर चाहिन्छ। सूचीबाट छान्नुहोस्: आगन्तुकले टाइप गरेको सहर कहिल्यै सहरको रूपमा प्रयोग हुँदैन।",
-    "currentCity": "अहिलेको सहर: {city}",
-    "cityLabel": "नयाँ ठेगानाको सहर",
-    "closedNotice": "बन्द वा सरेको: स्वीकृत गर्दा क्लिनिकको पृष्ठमा केही परिवर्तन हुँदैन। क्लिनिकलाई साइटबाट हटाउन संस्था सम्पादन गर्नुहोस्।",
-    "duplicateNotice": "दोहोरिएको सूची: स्वीकृत गर्दा केही पनि गाभिँदैन। दुवै सूची तुलना गरेर हातैले सम्पादन गर्नुहोस्।",
-    "duplicateOtherListing": "अर्को सूची",
-    "duplicateNoLink": "आगन्तुकले अर्को सूचीको लिङ्क पठाएनन्।",
-    "notesHeading": "आगन्तुकको टिप्पणी",
-    "noNotes": "टिप्पणी छैन।",
-    "relationHeading": "जानकारीको स्रोत",
-    "relationUnknown": "भनिएको छैन",
-    "retentionNote": "सुधार स्वीकृत वा अस्वीकृत भएको 90 दिनपछि आगन्तुकको टिप्पणी मेटाइन्छ।",
-    "approveConfirm": "यो सुधार स्वीकृत गर्ने? यहाँ देखाइएका फिल्डहरू मात्र क्लिनिकको पृष्ठमा बदलिन्छन्।",
-    "approveConfirmButton": "हो, स्वीकृत गर्नुहोस्",
-    "approved": "सुधार स्वीकृत भयो। परिवर्तन क्लिनिकमा सुरक्षित गरियो।",
-    "declineConfirm": "यो सुधार अस्वीकार गर्ने? क्लिनिकको पृष्ठमा केही परिवर्तन हुँदैन।",
-    "declineConfirmButton": "हो, अस्वीकार गर्नुहोस्",
-    "declined": "सुधार अस्वीकार गरियो।",
-    "submissionMissing": "यो आवेदन लोड गर्न सकिएन।",
-    "otherReportsHeading": "यस क्लिनिकका अन्य खुला रिपोर्टहरू",
-    "otherReportsHint": "एउटै परिवर्तन दुई पटक नजाँचियोस् भनेर सँगै समीक्षा गर्नुहोस्।",
-    "openOtherReport": "{date} को रिपोर्ट"
-  },
-  "modPanelSubmissionList": {
-    "emptyNew": "कुनै नयाँ पेशी छैन। लाइन खाली छ।",
-    "emptyForReview": "समीक्षाको पर्खाइमा कुनै पेशी छैन।",
-    "emptyApproved": "अहिलेसम्म कुनै स्वीकृत पेशी छैन।",
-    "emptyRejected": "कुनै अस्वीकृत पेशी छैन।",
-    "emptyUserFeedback": "कुनै खुला प्रयोगकर्ता प्रतिक्रिया छैन।",
-    "emptyQueues": "छानिएका लाइनहरूमा कुनै पेशी छैन।"
-  },
-  "modHealthcareProfessionalSection": {
-    "errorMessageHealthcareProfessionalId": "स्वास्थ्यकर्मीको ID भेटिएन",
-    "healthcareProfessionalMedicalInfoHeading": "स्वास्थ्यकर्मीको विवरण",
-    "healthcareProfessionalNameHeading": "स्वास्थ्यकर्मीको नाम",
-    "labelHealthcareProfessionalFirstName": "नाम",
-    "labelHealthcareProfessionalLastName": "थर",
-    "labelHealthcareProfessionalMiddleName": "बीचको नाम",
-    "labelAdditionalNotesForPatients": "बिरामीका लागि थप टिप्पणी",
-    "placeholderTextHealthcareProfessionalFirstName": "जस्तै: राम",
-    "placeholderTextHealthcareProfessionalLastName": "जस्तै: श्रेष्ठ",
-    "placeholderTextHealthcareProfessionalMiddleName": "जस्तै: प्रसाद",
-    "placeholderAdditionalNotesForPatients": "जस्तै: अंग्रेजी बोल्ने डाक्टर 2 देखि 4 बजेसम्म मात्र उपलब्ध",
-    "genderLabel": "लिङ्ग",
-    "genderHint": "क्लिनिकको वेबसाइट, फोन, वा MHLW को इजाजतपत्र खोज (医師等資格確認検索) बाट पुष्टि भएपछि मात्र सेट गर्नुहोस्। नाम वा फोटोबाट अनुमान नगर्नुहोस्।",
-    "genderUnknown": "थाहा छैन (अझै जाँच गरिएको छैन)",
-    "genderFemale": "महिला",
-    "genderMale": "पुरुष",
-    "genderUnspecified": "नभन्ने रोजेको",
-    "selectPrimaryLicense": "मुख्य लाइसेन्स",
-    "selectAdditionalCredentials": "थप योग्यताहरू",
-    "placeholderPrimaryLicense": "मुख्य लाइसेन्स छान्नुहोस्",
-    "placeholderAdditionalCredentials": "PhD वा MPH जस्ता योग्यता खोज्नुहोस्",
-    "licenseRecommendationMd": "सुझाव गरिएको मुख्य लाइसेन्स: MD। तपाईंले नछानेसम्म बिरामीहरूले सेभ गरिएका डिग्रीहरू नै देख्छन्।",
-    "licenseRecommendationDental": "सुझाव: एउटै दन्त लाइसेन्समा मिलाउनुहोस्। तपाईंले नछानेसम्म बिरामीहरूले सेभ गरिएका डिग्रीहरू नै देख्छन्।",
-    "licenseRecommendationConfirm": "एकभन्दा बढी क्लिनिकल लाइसेन्स सेभ गरिएका छन्। एउटा मुख्य लाइसेन्स छान्नुहोस्।",
-    "storedHiddenDegrees": "यी पनि सेभ गरिएका छन्, र सार्वजनिक सूचीमा अझै देखिन्छन्: {degrees}",
-    "listingShowsSavedDegrees": "सार्वजनिक सूचीमा यहाँ सेभ गरिएका सबै डिग्रीहरू देखिन्छन्।",
-    "selectLocales": "बोल्ने भाषाहरू",
-    "selectSpecialties": "विशेषज्ञताहरू",
-    "facilities": "सम्बन्धित संस्थाहरू",
-    "placeholderTextSpecialties": "विशेषज्ञता अनुसार खोज्नुहोस्",
-    "placeholderTextLocales": "भाषा अनुसार खोज्नुहोस्",
-    "placeholderTextFacilitySearchBar": "संस्थाको नाम वा ID बाट खोज्नुहोस्",
-    "removeFacility": "{name} हटाउनुहोस्",
-    "noFacilitiesWereFound": "कुनै संस्था भेटिएन",
-    "noFacilitiesLinked": "अहिलेसम्म कुनै संस्था जोडिएको छैन। थप्न माथि खोज्नुहोस्।",
-    "noSpecialtiesWereFound": "कुनै विशेषज्ञता भेटिएन",
-    "noDegreesWereFound": "कुनै डिग्री भेटिएन",
-    "noLocalesWereFound": "कुनै भाषा भेटिएन",
-    "romajiName": "रोमाजीमा नाम",
-    "japaneseName": "जापानीमा नाम",
-    "japaneseNameHint": "कान्जी वा काना। जापानी नभएको नाम काताकानामा लेख्नुहोस्।",
-    "placeholderTextJapaneseLastName": "जस्तै: 山田",
-    "placeholderTextJapaneseFirstName": "जस्तै: 花子",
-    "nameNeedsReview": "यी नामहरू जाँच गर्नुहोस्। एउटा स्वतः भरिएको छ वा अझै छैन।",
-    "otherLocaleNamesRemoved": "सेभ गर्दा अन्य भाषाका नामहरू हटाइन्छन्।",
-    "specialtyGroupLabel": "विशेषज्ञता समूह",
-    "allSpecialtyGroups": "सबै समूह",
-    "specialtySearchHint": "अंग्रेजी वा जापानीमा खोज्नुहोस्। क्लिनिकको साइटमा लेखिएको विभागको नाम, जस्तै 胃腸内科, पनि चल्छ।"
   },
   "modFacilitySection": {
     "addresses": "ठेगानाहरू",
@@ -981,39 +801,6 @@
     "duplicateReasonName": "उही नाम",
     "duplicateReasonPhone": "उही फोन"
   },
-  "modForm": {
-    "edit": "सम्पादन",
-    "preview": "पूर्वावलोकन",
-    "previewHint": "पूर्वावलोकन। केही बदल्नुअघि सम्पादनमा जानुहोस्।",
-    "editHint": "सम्पादन हुँदैछ। पढ्न मात्र परे पूर्वावलोकनमा फर्कनुहोस्।",
-    "notFoundTitle": "यो रेकर्ड लोड गर्न सकिएन",
-    "notFoundMessage": "यो नहुन सक्छ, वा जडान असफल भयो। फर्केर सूचीबाट खोल्नुहोस्। यहाँ केही पनि सेभ गर्न सकिँदैन।",
-    "modeLabel": "फारमको मोड",
-    "switchToEdit": "बदल्न सम्पादनमा जानुहोस्",
-    "requiredLegend": "ऐच्छिक भनी चिनो नलगाइएका सबै फिल्ड आवश्यक छन्।",
-    "errorSummaryHeading": "सेभ गर्नुअघि यी फिल्ड सच्याउनुहोस्:"
-  },
-  "modInputField": {
-    "optional": "ऐच्छिक",
-    "required": "यो फिल्ड आवश्यक छ।",
-    "invalid": "यो मान जाँच गर्नुहोस्।",
-    "chooseOne": "एउटा छान्नुहोस्।",
-    "chooseAtLeastOne": "कम्तीमा एउटा छान्नुहोस्।"
-  },
-  "modListContainerItem": {
-    "newSubmission": "नयाँ",
-    "underReviewSubmission": "समीक्षा हुँदै",
-    "approvedSubmission": "स्वीकृत",
-    "rejectedSubmission": "अस्वीकृत",
-    "createdDate": "बनाइएको मिति",
-    "updatedDate": "अन्तिम अद्यावधिक",
-    "feedbackSubmission": "प्रतिक्रिया",
-    "moreReportsOnClinic": "यस क्लिनिकमा +{count}"
-  },
-  "pagination": {
-    "of": "मध्ये",
-    "results": "नतिजा"
-  },
   "errorPage": {
     "title": "404 - निदान: पेज भेटिएन",
     "description": "यो पेज स्वास्थ्य जाँचमा फेल भयो। बरु स्वस्थ पेजतिर जाऔं!",
@@ -1021,46 +808,6 @@
     "sitemap": "साइटम्याप",
     "guide": "एजेन्ट गाइड",
     "recovery": "क्लिनिक र डाक्टरका ठेगानाहरू साइटम्यापमा सूचीबद्ध छन्। यो साइटको कुनै लिंक बिग्रिएको छ भने, सम्पर्क पेजबाट हामीलाई लेख्नुहोस्।"
-  },
-  "modListContainer": {
-    "resultsPerPage": "प्रति पेज नतिजा"
-  },
-  "moderationTable": {
-    "name": "नाम",
-    "facility": "संस्था",
-    "status": "स्थिति",
-    "englishName": "अंग्रेजी नाम",
-    "japaneseName": "जापानी नाम",
-    "selectRow": "{name} छान्नुहोस्",
-    "selectPage": "यस पेजका सबै पङ्क्ति छान्नुहोस्",
-    "selectedRows": "{count} छानियो: {names}",
-    "rejectSelected": "छानिएका अस्वीकार गर्नुहोस्",
-    "rejectConfirm": "कुनै पेस गरिएको छानिएको छैन | छानिएको 1 पेस अस्वीकार गर्ने? यो अस्वीकृतमा जान्छ र कामको लाइनबाट हट्छ। | छानिएका {n} पेस अस्वीकार गर्ने? यी अस्वीकृतमा जान्छन् र कामको लाइनबाट हट्छन्।",
-    "rowRejected": "{name} अस्वीकृत भयो",
-    "rowFailed": "{name} अस्वीकार गर्न सकिएन: {reason}",
-    "sortBy": "{column} अनुसार क्रम मिलाउनुहोस्",
-    "dragColumn": "{column} सार्न तान्नुहोस्",
-    "page": "पेज {page}",
-    "working": "छानिएका पङ्क्तिहरू अद्यावधिक हुँदैछन्",
-    "city": "शहर",
-    "unverifiedCity": "शहर प्रमाणित छैन",
-    "specialty": "विशेषज्ञता",
-    "licenseReview": "इजाजतपत्र समीक्षा",
-    "licenseNeedsReview": "समीक्षा चाहिन्छ",
-    "licenseConfirmed": "पुष्टि भयो",
-    "retry": "फेरि प्रयास गर्नुहोस्",
-    "clearSearch": "खोज हटाउनुहोस्",
-    "noResults": "'{q}' का लागि कुनै नतिजा छैन",
-    "loading": "सूची लोड हुँदैछ",
-    "emptyFacilities": "देखाउन कुनै सुविधा छैन।",
-    "emptyProfessionals": "देखाउन कुनै स्वास्थ्यकर्मी छैनन्।"
-  },
-  "settingsPage": {
-    "heading": "सेटिङ",
-    "subheading": "आफ्नो खाताको सेटिङ व्यवस्थापन गर्नुहोस्",
-    "displayName": "देखिने नाम",
-    "healthcareProfessionalName": "प्रोफाइल तस्बिर",
-    "updateButton": "सेटिङ अद्यावधिक गर्नुहोस्"
   },
   "profile": {
     "edit": "प्रोफाइल सम्पादन गर्नुहोस्",
@@ -1885,16 +1632,6 @@
     "decline": "अस्वीकार गर्नुहोस्",
     "settings": "कुकी सेटिङ"
   },
-  "moderationSubmissionErrors": {
-    "unableToApprove": "यो आवेदन खुला नभएकाले स्वीकृत गर्न सकिँदैन।",
-    "unableToReject": "यो आवेदन खुला नभएकाले अस्वीकार गर्न सकिँदैन।"
-  },
-  "moderationListErrors": {
-    "submissions": "आवेदनहरू लोड हुन सकेनन्। फेरि प्रयास गर्नुहोस्।",
-    "facilities": "क्लिनिकहरू लोड हुन सकेनन्। फेरि प्रयास गर्नुहोस्।",
-    "professionals": "स्वास्थ्यकर्मीहरू लोड हुन सकेनन्। फेरि प्रयास गर्नुहोस्।",
-    "linkedProfessionals": "यस संस्थाका स्वास्थ्यकर्मीहरू लोड गर्न सकिएन। फेरि प्रयास गर्न पृष्ठ पुनः लोड गर्नुहोस्।"
-  },
   "paymentOptions": {
     "types": {
       "cash": "नगद",
@@ -1938,10 +1675,6 @@
   "facilityAdditionalInfo": {
     "title": "थाहा पाउनुपर्ने कुरा"
   },
-  "filterChip": {
-    "reset": "रिसेट गर्नुहोस्",
-    "selected": "{count} छानिएको"
-  },
   "guidePage": {
     "reviewed": "{date} मा {reviewer} ({role}) ले समीक्षा गर्नुभयो।",
     "disclaimer": "यो गाइड सामान्य जानकारी हो, चिकित्सा वा कानुनी सल्लाह होइन। नियम बदलिन सक्छन्, त्यसैले तलका आधिकारिक पृष्ठ हेर्नुहोस् र आफ्नो अवस्थाबारे डाक्टर वा फार्मासिस्टसँग सोध्नुहोस्।",
@@ -1950,37 +1683,6 @@
   },
   "legalPages": {
     "japaneseGoverns": "यो पृष्ठ सुविधाका लागि अन्य भाषामा पनि उपलब्ध छ। अनुवाद जापानी संस्करणभन्दा फरक भएमा जापानी संस्करण मान्य हुन्छ।"
-  },
-  "modSearchBar": {
-    "searching": "खोजिँदै…",
-    "searchFailed": "खोज असफल भयो। फेरि प्रयास गर्नुहोस्।",
-    "resultCount": "कुनै नतिजा छैन | {count} नतिजा | {count} नतिजाहरू"
-  },
-  "modTokenList": {
-    "noneSelected": "केही छानिएको छैन",
-    "remove": "{name} हटाउनुहोस्"
-  },
-  "degreeNames": {
-    "CNM": "प्रमाणित नर्स मिडवाइफ",
-    "DC": "काइरोप्र्याक्टिक डाक्टर",
-    "DDS": "दन्त शल्यचिकित्सा डाक्टर",
-    "DMD": "दन्त चिकित्सा डाक्टर",
-    "DNP": "नर्सिङ अभ्यास डाक्टर",
-    "DO": "अस्टियोप्याथिक चिकित्सा डाक्टर",
-    "DPM": "पोडियाट्रिक चिकित्सा डाक्टर",
-    "DPT": "फिजिकल थेरापी डाक्टर",
-    "DSW": "सामाजिक कार्य डाक्टर",
-    "DSc": "विज्ञान डाक्टर",
-    "DVM": "पशु चिकित्सा डाक्टर",
-    "EdD": "शिक्षा डाक्टर",
-    "MD": "चिकित्सा डाक्टर",
-    "MPH": "जनस्वास्थ्य स्नातकोत्तर",
-    "NP": "नर्स प्राक्टिसनर",
-    "OD": "अप्टोमेट्री डाक्टर",
-    "PA": "फिजिसियन सहायक",
-    "PhD": "विद्यावारिधि",
-    "PharmD": "फार्मेसी डाक्टर",
-    "PsyD": "मनोविज्ञान डाक्टर"
   },
   "careServices": {
     "listLabel": "सेवाहरू",

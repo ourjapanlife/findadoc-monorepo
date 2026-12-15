@@ -462,7 +462,7 @@
     "submit": "의사 추가",
     "logout": "로그아웃",
     "login": "로그인",
-    "myPage": "마이페이지",
+    "account": "계정",
     "logoutToast": "로그아웃되었습니다",
     "search": "검색",
     "insurance": "보험"
@@ -570,67 +570,6 @@
     "shikoku": "시코쿠",
     "kyushu": "규슈·오키나와"
   },
-  "modCreateFacilityOrHPTopbar": {
-    "confirmExit": "저장하지 않고 나가기",
-    "create": "만들기",
-    "exit": "나가기",
-    "unsavedChangesMessage": "저장하지 않고 나갑니다. 입력한 내용이 모두 사라집니다.",
-    "facilityCreatedSuccessfully": "의료기관을 만들었습니다",
-    "healthcareProfessionalCreatedSuccessfully": "의료인을 만들었습니다"
-  },
-  "modDashboardLeftNav": {
-    "facilities": "의료기관",
-    "healthcareProfessionals": "의료인",
-    "forReview": "검토 중",
-    "new": "신규",
-    "approved": "승인됨",
-    "rejected": "거절됨",
-    "submissions": "제보",
-    "collapse": "사이드바 접기",
-    "expand": "사이드바 펼치기",
-    "userFeedback": "사용자 피드백",
-    "clinicAccounts": "클리닉 계정"
-  },
-  "accessPanel": {
-    "loading": "권한을 불러오는 중…",
-    "loadError": "서버에서 권한을 불러오지 못했습니다.",
-    "signedInAs": "로그인 계정",
-    "roles": "역할:",
-    "sections": {
-      "settings": "설정",
-      "moderation": "모더레이션",
-      "clinic": "클리닉"
-    },
-    "none": "—"
-  },
-  "modPanelSubmissionLeftNavbar": {
-    "facilityNameUnknown": "의료기관 이름 미상",
-    "healthcareProfessionalName": "의료인 이름",
-    "healthcareProfessionalMedicalInfo": "의료인 상세 정보",
-    "healthcareProfessionalFacilities": "의료인 소속 기관"
-  },
-  "modDashboardTopbar": {
-    "addHealthcareProfessional": "의료인 추가",
-    "addFacility": "의료기관 추가",
-    "placeholderText": "이름 또는 ID로 검색",
-    "healthcareProfessionals": "의료인",
-    "facilities": "의료기관",
-    "licenseReview": "면허 확인이 필요함",
-    "openClinicDashboard": "클리닉 대시보드 열기",
-    "clinicAccountsHelp": "클리닉을 열어 소유자와 직원을 초대하거나 통역을 켤 수 있습니다. 해당 클리닉의 구성원이 아니면 예약은 보이지 않습니다.",
-    "chooseClinic": "클리닉 선택",
-    "noBookingClinics": "아직 예약을 받는 클리닉이 없습니다",
-    "clinicsLoadError": "클리닉을 불러올 수 없습니다",
-    "nameReview": "이름 확인이 필요함",
-    "statusFilter": "상태",
-    "reviewFilter": "검토",
-    "archiveFilter": "보관",
-    "archiveFilterActive": "활성 항목만",
-    "archiveFilterArchived": "보관된 항목만",
-    "archiveFilterAll": "공개 및 보관된 항목",
-    "archivedBadge": "보관됨",
-    "hiddenBadge": "숨김"
-  },
   "modEditFacilityOrHPTopbar": {
     "update": "업데이트",
     "updateAndExit": "업데이트 후 나가기",
@@ -672,125 +611,6 @@
     "unhideConfirmationFacility": "시설 {facility}(ID: {id})을(를) 공개 디렉터리에 다시 표시하시겠습니까?",
     "hiddenBannerTitle": "숨김",
     "hiddenBannerFacility": "이 시설은 공개 디렉터리에 표시되지 않습니다. 예약은 계속 받습니다."
-  },
-  "modCopyId": {
-    "facilityId": "시설 ID",
-    "healthcareProfessionalId": "의료인 ID",
-    "copy": "복사",
-    "copied": "복사됨",
-    "copyFailed": "ID를 복사할 수 없습니다. 선택해서 직접 복사하세요.",
-    "copyLabel": "{label} {id} 복사",
-    "submissionId": "제출 ID"
-  },
-  "modEditSubmissionTopNav": {
-    "update": "업데이트",
-    "updateAndExit": "업데이트 후 나가기",
-    "approve": "승인",
-    "reject": "거절",
-    "approveAndNext": "승인 후 다음",
-    "rejectAndNext": "거절 후 다음"
-  },
-  "modCorrectionReview": {
-    "reportedOn": "{date}에 신고됨",
-    "facilityMissing": "이 병원을 불러올 수 없습니다. 목록에서 삭제되었을 수 있습니다.",
-    "openClinicPage": "병원 페이지 열기",
-    "editFacility": "이 기관 편집",
-    "startReview": "검토 시작",
-    "startedReview": "검토 중으로 표시했습니다.",
-    "reasonsHeading": "방문자가 지적한 문제",
-    "changesHeading": "변경 전과 후",
-    "changesHint": "승인하면 이 항목만 병원 정보에 반영됩니다. 나머지는 그대로 유지됩니다.",
-    "before": "현재",
-    "after": "방문자 제보",
-    "added": "추가됨",
-    "removed": "삭제됨",
-    "emptyValue": "등록 안 됨",
-    "noChanges": "방문자가 새 값을 보내지 않았습니다. 결정하기 전에 병원 정보를 확인하세요.",
-    "fieldAddress": "주소",
-    "fieldPhone": "전화번호",
-    "fieldWebsite": "웹사이트",
-    "fieldLanguages": "병원 지원 언어",
-    "fieldPayment": "병원 결제 수단",
-    "cityHint": "새 주소에는 시구정촌이 필요합니다. 목록에서 선택하세요. 방문자가 입력한 지명은 그대로 쓰지 않습니다.",
-    "currentCity": "현재 시: {city}",
-    "cityLabel": "새 주소의 시",
-    "closedNotice": "폐업 또는 이전: 승인해도 병원 페이지는 바뀌지 않습니다. 게시를 내리려면 기관을 편집하세요.",
-    "duplicateNotice": "중복 등록: 승인해도 병합되지 않습니다. 두 등록을 비교한 뒤 직접 편집하세요.",
-    "duplicateOtherListing": "다른 등록",
-    "duplicateNoLink": "방문자가 다른 등록의 링크를 보내지 않았습니다.",
-    "notesHeading": "방문자 메모",
-    "noNotes": "메모가 없습니다.",
-    "relationHeading": "정보 출처",
-    "relationUnknown": "응답 없음",
-    "retentionNote": "방문자 메모는 수정이 승인되거나 거절된 지 90일 후에 삭제됩니다.",
-    "approveConfirm": "이 수정을 승인하시겠습니까? 여기 표시된 항목만 병원 페이지에서 바뀝니다.",
-    "approveConfirmButton": "예, 승인합니다",
-    "approved": "수정을 승인했습니다. 변경 내용이 병원에 저장되었습니다.",
-    "declineConfirm": "이 수정을 거절하시겠습니까? 병원 페이지는 바뀌지 않습니다.",
-    "declineConfirmButton": "예, 거절합니다",
-    "declined": "수정을 거절했습니다.",
-    "submissionMissing": "이 제출을 불러올 수 없습니다.",
-    "otherReportsHeading": "이 클리닉의 다른 미처리 신고",
-    "otherReportsHint": "같은 변경을 두 번 확인하지 않도록 함께 검토하세요.",
-    "openOtherReport": "{date} 신고"
-  },
-  "modPanelSubmissionList": {
-    "emptyNew": "새 제출이 없습니다. 대기열이 비었습니다.",
-    "emptyForReview": "검토를 기다리는 제출이 없습니다.",
-    "emptyApproved": "아직 승인된 제출이 없습니다.",
-    "emptyRejected": "거절된 제출이 없습니다.",
-    "emptyUserFeedback": "처리할 사용자 피드백이 없습니다.",
-    "emptyQueues": "선택한 대기열에 제출이 없습니다."
-  },
-  "modHealthcareProfessionalSection": {
-    "errorMessageHealthcareProfessionalId": "의료인 ID를 찾을 수 없습니다",
-    "healthcareProfessionalMedicalInfoHeading": "의료인 상세 정보",
-    "healthcareProfessionalNameHeading": "의료인 이름",
-    "labelHealthcareProfessionalFirstName": "이름",
-    "labelHealthcareProfessionalLastName": "성",
-    "labelHealthcareProfessionalMiddleName": "중간 이름",
-    "labelAdditionalNotesForPatients": "환자를 위한 추가 안내",
-    "placeholderTextHealthcareProfessionalFirstName": "예: John",
-    "placeholderTextHealthcareProfessionalLastName": "예: Doe",
-    "placeholderTextHealthcareProfessionalMiddleName": "예: Bronson",
-    "placeholderAdditionalNotesForPatients": "예: 영어 가능 의사는 14–16시에만 진료",
-    "genderLabel": "성별",
-    "genderHint": "클리닉 웹사이트, 전화 또는 후생노동성 의사 자격 확인 검색(医師等資格確認検索)으로 확인한 경우에만 설정하세요. 이름이나 사진으로 추측하지 마세요.",
-    "genderUnknown": "알 수 없음(아직 확인 안 함)",
-    "genderFemale": "여성",
-    "genderMale": "남성",
-    "genderUnspecified": "본인이 밝히지 않기로 선택함",
-    "selectLocales": "구사 언어",
-    "selectSpecialties": "전문 과목",
-    "facilities": "연결된 의료기관",
-    "placeholderTextSpecialties": "전문 과목으로 검색",
-    "placeholderTextLocales": "언어로 검색",
-    "placeholderTextFacilitySearchBar": "의료기관 이름 또는 ID로 검색",
-    "removeFacility": "{name} 제거",
-    "noFacilitiesWereFound": "의료기관을 찾을 수 없습니다",
-    "noFacilitiesLinked": "아직 연결된 의료기관이 없습니다. 위에서 검색해 추가하세요.",
-    "noSpecialtiesWereFound": "전문 과목을 찾을 수 없습니다",
-    "noDegreesWereFound": "학위를 찾을 수 없습니다",
-    "noLocalesWereFound": "언어를 찾을 수 없습니다",
-    "selectPrimaryLicense": "주 면허",
-    "selectAdditionalCredentials": "추가 자격",
-    "placeholderPrimaryLicense": "주 면허를 선택하세요",
-    "placeholderAdditionalCredentials": "PhD, MPH 같은 자격을 검색",
-    "licenseRecommendationMd": "제안된 주 면허: MD. 선택할 때까지 저장된 학위가 공개됩니다.",
-    "licenseRecommendationDental": "제안: 치과 면허를 하나로 정리. 선택할 때까지 저장된 학위가 공개됩니다.",
-    "licenseRecommendationConfirm": "임상 면허가 둘 이상 저장되어 있습니다. 주 면허 하나를 고르세요.",
-    "storedHiddenDegrees": "함께 저장되어 공개 목록에 계속 표시됨: {degrees}",
-    "listingShowsSavedDegrees": "공개 목록에는 여기에 저장된 모든 학위가 표시됩니다.",
-    "romajiName": "로마자 이름",
-    "japaneseName": "일본어 이름",
-    "japaneseNameHint": "한자 또는 가나. 일본 이름이 아니면 가타카나로 적어 주세요.",
-    "placeholderTextJapaneseLastName": "예: 山田",
-    "placeholderTextJapaneseFirstName": "예: 花子",
-    "nameNeedsReview": "이름을 확인해 주세요. 둘 중 하나가 자동으로 입력되었거나 아직 비어 있습니다.",
-    "otherLocaleNamesRemoved": "저장하면 다른 언어의 이름은 삭제됩니다.",
-    "specialtyGroupLabel": "진료과 분류",
-    "allSpecialtyGroups": "모든 분류",
-    "specialtySearchHint": "영어나 일본어로 검색하세요. 胃腸内科처럼 클리닉 사이트에 적힌 진료과 이름으로도 찾을 수 있습니다."
   },
   "modFacilitySection": {
     "addresses": "주소",
@@ -981,27 +801,6 @@
     "duplicateReasonName": "같은 이름",
     "duplicateReasonPhone": "같은 전화번호"
   },
-  "modInputField": {
-    "optional": "선택",
-    "required": "필수 항목입니다.",
-    "invalid": "이 값을 확인하세요.",
-    "chooseOne": "하나를 선택하세요.",
-    "chooseAtLeastOne": "하나 이상 선택하세요."
-  },
-  "modListContainerItem": {
-    "newSubmission": "신규",
-    "underReviewSubmission": "검토 중",
-    "approvedSubmission": "승인됨",
-    "rejectedSubmission": "거절됨",
-    "createdDate": "작성일",
-    "updatedDate": "최종 수정일",
-    "feedbackSubmission": "피드백",
-    "moreReportsOnClinic": "이 클리닉에 {count}건 더"
-  },
-  "pagination": {
-    "of": "/",
-    "results": "건"
-  },
   "errorPage": {
     "title": "404 - 진단: 페이지를 찾을 수 없음",
     "description": "이 페이지는 상태 확인에 실패했습니다. 정상적인 페이지로 이동해 보세요!",
@@ -1009,46 +808,6 @@
     "sitemap": "사이트맵",
     "guide": "이용 안내",
     "recovery": "병원과 의사 주소는 사이트맵에 있습니다. 이 사이트의 링크가 깨졌다면 문의 페이지에서 알려 주세요."
-  },
-  "modListContainer": {
-    "resultsPerPage": "페이지당 결과"
-  },
-  "moderationTable": {
-    "name": "이름",
-    "facility": "의료기관",
-    "status": "상태",
-    "englishName": "영어 이름",
-    "japaneseName": "일본어 이름",
-    "selectRow": "{name} 선택",
-    "selectPage": "이 페이지의 모든 행 선택",
-    "selectedRows": "{count}개 선택: {names}",
-    "rejectSelected": "선택한 제보 거절",
-    "rejectConfirm": "선택한 제보가 없습니다 | 선택한 제보 1건을 거절할까요? 거절됨으로 이동하고 작업 대기열에서 빠집니다. | 선택한 제보 {n}건을 거절할까요? 거절됨으로 이동하고 작업 대기열에서 빠집니다.",
-    "rowRejected": "{name} 거절됨",
-    "rowFailed": "{name} 거절 실패: {reason}",
-    "sortBy": "{column} 기준 정렬",
-    "dragColumn": "{column} 열을 끌어 옮기기",
-    "page": "{page}페이지",
-    "working": "선택한 행을 업데이트하는 중",
-    "city": "시/구",
-    "unverifiedCity": "시/구 미확인",
-    "specialty": "진료과",
-    "licenseReview": "면허 검토",
-    "licenseNeedsReview": "검토 필요",
-    "licenseConfirmed": "확인됨",
-    "retry": "다시 시도",
-    "clearSearch": "검색 지우기",
-    "noResults": "'{q}'에 대한 결과가 없습니다",
-    "loading": "목록을 불러오는 중",
-    "emptyFacilities": "표시할 시설이 없습니다.",
-    "emptyProfessionals": "표시할 의료 전문가가 없습니다."
-  },
-  "settingsPage": {
-    "heading": "설정",
-    "subheading": "계정 설정을 관리하세요",
-    "displayName": "표시 이름",
-    "healthcareProfessionalName": "프로필 이미지",
-    "updateButton": "설정 업데이트"
   },
   "profile": {
     "edit": "프로필 편집",
@@ -1374,18 +1133,6 @@
     "faqCardAnswer": "신용카드 가능: {card}곳. 다른 결제 수단은 기록되어 있으나 신용카드 표시 없음: {noCard}곳. 결제 수단 아직 모름: {unknown}곳. 방문 전에 병원에 확인하세요.",
     "faqWeekendQuestion": "주말에 진료하는 병원이 있나요?",
     "faqWeekendAnswer": "토요일 또는 일요일 진료: {weekend}곳. 주말 진료 시간 표시 없음: {weekday}곳. 진료 시간 아직 모름: {unknown}곳."
-  },
-  "modForm": {
-    "edit": "편집",
-    "preview": "미리보기",
-    "previewHint": "미리보기입니다. 바꾸기 전에 편집으로 전환하세요.",
-    "editHint": "편집 중입니다. 읽기만 할 때는 미리보기로 돌아가세요.",
-    "notFoundTitle": "이 기록을 불러올 수 없습니다",
-    "notFoundMessage": "존재하지 않거나 연결에 실패했을 수 있습니다. 돌아가서 목록에서 여세요. 이 화면에서는 저장할 수 없습니다.",
-    "modeLabel": "양식 모드",
-    "switchToEdit": "바꾸려면 편집으로 전환하세요",
-    "requiredLegend": "\"선택\"으로 표시된 항목을 제외한 모든 항목은 필수입니다.",
-    "errorSummaryHeading": "저장하기 전에 다음 항목을 고치세요:"
   },
   "bookingPage": {
     "documentTitle": "예약 · {clinic}",
@@ -1885,16 +1632,6 @@
     "decline": "거부",
     "settings": "쿠키 설정"
   },
-  "moderationSubmissionErrors": {
-    "unableToApprove": "이 제출은 열려 있지 않아 승인할 수 없습니다.",
-    "unableToReject": "이 제출은 열려 있지 않아 거절할 수 없습니다."
-  },
-  "moderationListErrors": {
-    "submissions": "제출 목록을 불러오지 못했습니다. 다시 시도해 주세요.",
-    "facilities": "의료기관을 불러오지 못했습니다. 다시 시도해 주세요.",
-    "professionals": "의료인을 불러오지 못했습니다. 다시 시도해 주세요.",
-    "linkedProfessionals": "이 시설의 의료인을 불러오지 못했습니다. 페이지를 새로 고친 후 다시 시도하세요."
-  },
   "paymentOptions": {
     "types": {
       "cash": "현금",
@@ -1938,10 +1675,6 @@
   "facilityAdditionalInfo": {
     "title": "알아두기"
   },
-  "filterChip": {
-    "reset": "초기화",
-    "selected": "{count}개 선택됨"
-  },
   "guidePage": {
     "reviewed": "{date}에 {reviewer}({role})이(가) 검토했습니다.",
     "disclaimer": "이 안내는 일반적인 정보이며 의료나 법률 조언이 아닙니다. 제도는 바뀔 수 있으니 아래 공식 페이지를 확인하고, 본인 상황은 의사나 약사와 상담하세요.",
@@ -1950,37 +1683,6 @@
   },
   "legalPages": {
     "japaneseGoverns": "이 페이지의 다른 언어 번역은 편의를 위한 것입니다. 번역이 일본어판과 다를 경우 일본어판이 우선합니다."
-  },
-  "modSearchBar": {
-    "searching": "검색 중…",
-    "searchFailed": "검색에 실패했습니다. 다시 시도해 주세요.",
-    "resultCount": "결과 없음 | 결과 {count}개 | 결과 {count}개"
-  },
-  "modTokenList": {
-    "noneSelected": "선택 안 함",
-    "remove": "{name} 삭제"
-  },
-  "degreeNames": {
-    "CNM": "공인 간호조산사",
-    "DC": "카이로프랙틱 박사",
-    "DDS": "치과외과 박사",
-    "DMD": "치의학 박사",
-    "DNP": "간호실무 박사",
-    "DO": "정골의학 박사",
-    "DPM": "족부의학 박사",
-    "DPT": "물리치료 박사",
-    "DSW": "사회복지 박사",
-    "DSc": "이학 박사",
-    "DVM": "수의학 박사",
-    "EdD": "교육학 박사",
-    "MD": "의학 박사",
-    "MPH": "보건학 석사",
-    "NP": "전문간호사",
-    "OD": "검안학 박사",
-    "PA": "의사 보조인",
-    "PhD": "철학 박사",
-    "PharmD": "약학 박사",
-    "PsyD": "심리학 박사"
   },
   "careServices": {
     "listLabel": "제공 서비스",
