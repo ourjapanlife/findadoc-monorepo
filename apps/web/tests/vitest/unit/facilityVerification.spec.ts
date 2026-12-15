@@ -8,6 +8,7 @@ import { FacilityVerificationStatus, type Facility } from '@findadoc/graphql'
 import ModFacilityVerificationField from '~/components/moderation-panel/ModFacilityVerificationField.vue'
 import { getChangedFacilityFieldsForUpdate, type FacilitySectionFields } from '~/stores/facilitiesStore'
 import {
+    canConfirmFacility,
     changedVerificationStatus,
     facilityVerificationChoice,
     type FacilityVerificationChoice
@@ -29,6 +30,11 @@ const i18n = createI18n({
 const CITY = '00000000-0000-4000-8000-000000000001'
 const OTHER_CITY = '00000000-0000-4000-8000-000000000002'
 const { Confirmed, Unverified, UnverifiedLocation } = FacilityVerificationStatus
+const WEBSITE = 'https://clinic.example.jp'
+
+function inPerson(cityId: string) {
+    return { online: false, cityId }
+}
 
 describe('facility verification helpers', () => {
     it('starts every status but confirmed as unverified', () => {
@@ -38,23 +44,51 @@ describe('facility verification helpers', () => {
     })
 
     it('sends confirmed when the moderator confirms a facility with a city', () => {
-        expect(changedVerificationStatus(Confirmed, CITY, { verificationStatus: Unverified, cityId: CITY }))
+        expect(changedVerificationStatus(Confirmed, inPerson(CITY), { verificationStatus: Unverified, cityId: CITY }))
             .toBe(Confirmed)
     })
 
     it('sends nothing when the choice and the city are unchanged', () => {
-        expect(changedVerificationStatus(Confirmed, CITY, { verificationStatus: Confirmed, cityId: CITY }))
+        expect(changedVerificationStatus(Confirmed, inPerson(CITY), { verificationStatus: Confirmed, cityId: CITY }))
             .toBeUndefined()
     })
 
     it('sends nothing without a city, so the API keeps the location unverified', () => {
-        expect(changedVerificationStatus(Confirmed, ' ', { verificationStatus: UnverifiedLocation, cityId: null }))
+        expect(changedVerificationStatus(Confirmed, inPerson(' '), { verificationStatus: UnverifiedLocation, cityId: null }))
             .toBeUndefined()
     })
 
     it('resends the choice when the city changes, so a confirmed facility stays confirmed', () => {
-        expect(changedVerificationStatus(Confirmed, OTHER_CITY, { verificationStatus: Confirmed, cityId: CITY }))
+        expect(changedVerificationStatus(Confirmed, inPerson(OTHER_CITY), { verificationStatus: Confirmed, cityId: CITY }))
             .toBe(Confirmed)
+    })
+
+    it('sends confirmed for an online facility, which has no city', () => {
+        const original = { verificationStatus: UnverifiedLocation, cityId: null, online: true }
+        expect(changedVerificationStatus(Confirmed, { online: true, cityId: '' }, original)).toBe(Confirmed)
+    })
+
+    it('sends nothing for an unverified online facility left unverified', () => {
+        const original = { verificationStatus: UnverifiedLocation, cityId: null, online: true }
+        expect(changedVerificationStatus(Unverified, { online: true, cityId: '' }, original)).toBeUndefined()
+    })
+
+    it('sends the choice when a facility becomes online, so the API does not keep the old one', () => {
+        const original = { verificationStatus: Confirmed, cityId: CITY, online: false }
+        expect(changedVerificationStatus(Unverified, { online: true, cityId: '' }, original)).toBe(Unverified)
+    })
+})
+
+describe('canConfirmFacility', () => {
+    it('needs a city for an in-person facility', () => {
+        expect(canConfirmFacility({ online: false, cityId: CITY, website: '' })).toBe(true)
+        expect(canConfirmFacility({ online: false, cityId: ' ', website: WEBSITE })).toBe(false)
+    })
+
+    it('needs an https website for an online facility', () => {
+        expect(canConfirmFacility({ online: true, cityId: '', website: WEBSITE })).toBe(true)
+        expect(canConfirmFacility({ online: true, cityId: '', website: '' })).toBe(false)
+        expect(canConfirmFacility({ online: true, cityId: '', website: 'http://clinic.example.jp' })).toBe(false)
     })
 })
 
@@ -136,11 +170,12 @@ describe('facility update with verification', () => {
 })
 
 describe('ModFacilityVerificationField', () => {
-    function mountField(modelValue: FacilityVerificationChoice, hasCity: boolean) {
+    function mountField(modelValue: FacilityVerificationChoice, canConfirm: boolean, online = false) {
         const wrapper = mount(ModFacilityVerificationField, {
             props: {
                 modelValue,
-                hasCity,
+                canConfirm,
+                online,
                 'onUpdate:modelValue': (value: FacilityVerificationChoice) => wrapper.setProps({ modelValue: value })
             },
             global: { plugins: [i18n] }
@@ -163,7 +198,29 @@ describe('ModFacilityVerificationField', () => {
 
     it('drops the confirmation when the city is cleared', async () => {
         const wrapper = mountField(Confirmed, true)
-        await wrapper.setProps({ hasCity: false })
+        await wrapper.setProps({ canConfirm: false })
+        expect(wrapper.props('modelValue')).toBe(Unverified)
+    })
+
+    it('lets the moderator confirm an online facility and says what to check', async () => {
+        const wrapper = mountField(Unverified, true, true)
+        expect(wrapper.get('[data-testid="mod-facility-section-verification-hint"]').text())
+            .toBe(en.modFacilitySection.verificationOnlineHint)
+        await wrapper.get('[data-testid="mod-facility-section-verification-confirmed"]').setValue(true)
+        expect(wrapper.props('modelValue')).toBe(Confirmed)
+    })
+
+    it('asks for the website, not a city, when an online facility cannot be confirmed', () => {
+        const wrapper = mountField(Unverified, false, true)
+        const confirmed = wrapper.get<HTMLInputElement>('[data-testid="mod-facility-section-verification-confirmed"]')
+        expect(confirmed.element.disabled).toBe(true)
+        expect(wrapper.find('[data-testid="mod-facility-section-verification-needs-website"]').exists()).toBe(true)
+        expect(wrapper.find('[data-testid="mod-facility-section-verification-needs-city"]').exists()).toBe(false)
+    })
+
+    it('drops the confirmation when the moderator switches the facility to online', async () => {
+        const wrapper = mountField(Confirmed, true)
+        await wrapper.setProps({ online: true })
         expect(wrapper.props('modelValue')).toBe(Unverified)
     })
 })
