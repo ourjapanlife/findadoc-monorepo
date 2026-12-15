@@ -31,6 +31,7 @@
 import { useAuth0 } from '@auth0/auth0-vue'
 import { safeReturnPath } from '~/utils/auth0Config'
 import { ADMIN_SESSION_STATE, adminSessionState } from '~/utils/adminSession'
+import { singleFlight, startSignIn } from '~/utils/adminSignIn'
 import { fetchEffectiveScopes } from '~/utils/currentUserAccess'
 
 const { t } = useI18n()
@@ -40,7 +41,6 @@ const adminScopes = useAdminScopes()
 const scopes = ref<string[] | null | undefined>(undefined)
 const signInFailed = ref(false)
 const signOut = useAdminSignOut()
-let scopeRequest: Promise<void> | undefined
 
 const state = computed(() => adminSessionState({
     authLoading: auth0.isLoading.value,
@@ -50,19 +50,17 @@ const state = computed(() => adminSessionState({
 }))
 
 async function signIn() {
-    try {
-        await auth0.loginWithRedirect({ appState: { target: safeReturnPath(route.fullPath) } })
-    } catch {
-        // Auth0 rejects before leaving the page, for example when storage is blocked.
-        signInFailed.value = true
-    }
+    const started = await startSignIn(() => auth0.loginWithRedirect({
+        appState: { target: safeReturnPath(route.fullPath) }
+    }))
+    signInFailed.value = !started
 }
 
-async function loadScopes() {
+const loadScopes = singleFlight(async () => {
     const loaded = await fetchEffectiveScopes()
     adminScopes.value = loaded ?? []
     scopes.value = loaded
-}
+})
 
 // Signed in and loading share one state, so watch Auth0 too: its sign-in settles after mount.
 watch([state, auth0.isAuthenticated], async ([next, authenticated]) => {
@@ -70,11 +68,8 @@ watch([state, auth0.isAuthenticated], async ([next, authenticated]) => {
         await signIn()
         return
     }
-    if (next === ADMIN_SESSION_STATE.loading && authenticated && scopes.value === undefined && !scopeRequest) {
-        scopeRequest = loadScopes().finally(() => {
-            scopeRequest = undefined
-        })
-        await scopeRequest
+    if (next === ADMIN_SESSION_STATE.loading && authenticated && scopes.value === undefined) {
+        await loadScopes()
     }
 }, { immediate: true })
 </script>
