@@ -34,9 +34,9 @@
                     </NuxtLink>
                     <nav
                         :aria-label="t('admin.nav.label')"
-                        class="order-last w-full overflow-x-auto lg:order-0 lg:w-auto"
+                        class="order-last w-full lg:order-0 lg:w-auto"
                     >
-                        <ul class="flex items-center gap-1">
+                        <ul class="flex flex-wrap items-center gap-1">
                             <li
                                 v-for="entry in entries"
                                 :key="entry.id"
