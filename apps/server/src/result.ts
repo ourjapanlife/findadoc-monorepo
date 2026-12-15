@@ -73,6 +73,8 @@ export enum ErrorCode {
     PRIMARY_LICENSE_REQUIRED = 'PRIMARY_LICENSE_REQUIRED',
     /** A facility that is not online needs a Google place id. */
     PLACE_ID_REQUIRED = 'PLACE_ID_REQUIRED',
+    /** A confirmed online facility needs an https website, where the moderator checked it is run from Japan. */
+    ONLINE_WEBSITE_REQUIRED = 'ONLINE_WEBSITE_REQUIRED',
     /** A PayPay QR that is not a PNG, JPEG, or WebP up to 1 MB, or not this clinic's upload (online consult v2 §3.3). */
     PAYMENT_QR_INVALID = 'PAYMENT_QR_INVALID',
     /** A correction changed a field without the reason that field belongs to. */

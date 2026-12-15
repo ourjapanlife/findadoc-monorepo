@@ -42,6 +42,23 @@ describe('language names on the clinic card and details', () => {
     })
 })
 
+describe('the clinic language caveat on the search card', () => {
+    const caveat = '[data-testid="facility-languages-caveat"]'
+
+    it('shows it when the clinic lists a language none of the doctors shown speaks', async () => {
+        const interpreters = { ...result([]), supportedLanguages: [Locale.JaJp, Locale.ZhCn] }
+        const card = await mountSuspended(SearchResultCard, { props: { result: interpreters, from: 'hub' } })
+
+        expect(card.find(caveat).exists()).toBe(true)
+    })
+
+    it('leaves it out when a doctor shown speaks every language the clinic lists', async () => {
+        const card = await mountSuspended(SearchResultCard, { props: { result: result([doctor]), from: 'results' } })
+
+        expect(card.find(caveat).exists()).toBe(false)
+    })
+})
+
 describe('a clinic with no listed doctor (#21)', () => {
     it('says on the search card that no doctors are listed yet', async () => {
         const wrapper = await mountSuspended(SearchResultCard, { props: { result: result([]), from: 'results' } })

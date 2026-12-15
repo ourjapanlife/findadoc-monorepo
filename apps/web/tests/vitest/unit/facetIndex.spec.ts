@@ -130,6 +130,47 @@ describe('buildFacetIndex', () => {
         expect(facetPathsFromFacilities([online])).to.deep.equal([])
     })
 
+    it('lists a clinic on a language page by its own languages, with no doctor beside it', () => {
+        const interpreters = {
+            ...facility('f3', 'Osaka', 'Kita', [professional('p3', [Specialty.InternalMedicine], [Locale.JaJp])]),
+            supportedLanguages: [Locale.JaJp, Locale.ZhCn]
+        }
+        const { facets } = buildFacetIndex([
+            facility('f1', 'Osaka', 'Kita', [professional('p1', [Specialty.Dentistry], [Locale.ZhCn])]),
+            facility('f2', 'Osaka', 'Kita', [professional('p2', [Specialty.Dentistry], [Locale.ZhCn])]),
+            interpreters
+        ])
+
+        const chinese = facets.find(facet => facet.path === '/osaka/chinese-cn-speaking')
+        // Two doctors and one clinic make the three results a page needs.
+        expect(chinese?.professionalCount).to.equal(2)
+        expect(chinese?.facilities.map(listed => listed.id)).to.have.members(['f1', 'f2', 'f3'])
+        // The clinic's Japanese-speaking doctor does not speak Chinese, so the card names nobody.
+        expect(chinese?.facilities.find(listed => listed.id === 'f3')?.healthcareProfessionals).to.deep.equal([])
+    })
+
+    it('makes a language page from clinics alone when three support the language', () => {
+        const clinic = (id: string) => ({ ...facility(id, 'Osaka', 'Kita', []), supportedLanguages: [Locale.ZhCn] })
+
+        expect(facetPathsFromFacilities([clinic('f1'), clinic('f2')])).to.deep.equal([])
+        expect(facetPathsFromFacilities([clinic('f1'), clinic('f2'), clinic('f3')]))
+            .to.deep.equal(['/osaka/chinese-cn-speaking'])
+    })
+
+    it('leaves a clinic language off a language × specialty page', () => {
+        const dentists = [
+            professional('p1', [Specialty.Dentistry], [Locale.JaJp]),
+            professional('p2', [Specialty.Dentistry], [Locale.JaJp]),
+            professional('p3', [Specialty.Dentistry], [Locale.JaJp])
+        ]
+        const paths = facetPathsFromFacilities([
+            { ...facility('f1', 'Osaka', 'Kita', dentists), supportedLanguages: [Locale.ZhCn] }
+        ])
+
+        // The same doctor must speak the language and practise the specialty.
+        expect(paths).not.to.include('/osaka/chinese-cn-speaking/dentistry')
+    })
+
     it('counts a professional once even when they appear on two facilities', () => {
         const dentist = professional('p-same', [Specialty.Psychiatry], [Locale.EnUs])
         const { facets } = buildFacetIndex([

@@ -27,6 +27,8 @@ const SENTENCE_BY_CODE: Readonly<Record<string, string>> = {
     SUBMISSION_ALREADY_APPROVED: 'serverErrorMessages.submissionAlreadyApproved',
     // A clinic with an address needs its Google place.
     PLACE_ID_REQUIRED: 'serverErrorMessages.placeIdRequired',
+    // A confirmed online clinic needs its https website.
+    ONLINE_WEBSITE_REQUIRED: 'serverErrorMessages.onlineWebsiteRequired',
     PRIMARY_LICENSE_REQUIRED: 'serverErrorMessages.primaryLicenseRequired',
     // Facility opening hours and the bilingual visitor note.
     INVALID_OPENING_HOURS: 'serverErrorMessages.invalidOpeningHours',

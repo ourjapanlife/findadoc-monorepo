@@ -10,6 +10,11 @@ were confirmed by a one-off backfill, which has run on production and is removed
 `UNVERIFIED` rows that had a city and a `MANUAL` or empty source, so imported rows stay unverified
 and get the card. `UNVERIFIED_LOCATION` rows were left alone.
 
+A moderator confirms an in-person clinic once it has a city. An online clinic has no address or
+city: it is confirmed once it has an https website and both names, after the moderator has
+checked on that website that it is run from Japan and sees patients in Japan. Until then it is
+`UNVERIFIED_LOCATION`. `facilities_confirmed_requires_city` holds both rules in the database.
+
 ## What the visitor sends
 
 `submitFacilityCorrection` takes the facility id, at least one reason, and only the fields the

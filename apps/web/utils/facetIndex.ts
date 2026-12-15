@@ -31,6 +31,8 @@ export type FacetFacilitySource = {
     updatedDate?: string | null
     /** Online clinics are not prefecture specialty/language facets. */
     online?: boolean | null
+    /** Languages the clinic itself supports, such as through interpreters, with or without a doctor who speaks them. */
+    supportedLanguages?: readonly Locale[] | null
     contact?: {
         address?: {
             cityEn?: string | null
@@ -70,9 +72,13 @@ type MutableFacet = {
     gender?: DoctorGender
     label: string
     professionalIds: Set<string>
+    /** Clinics listed for their own language support, with no doctor on the page. */
+    clinicOnlyIds: Set<string>
     facilitiesById: Map<string, FacilitySearchResult>
     updatedDates: string[]
 }
+
+type FacetCounters = 'professionalIds' | 'clinicOnlyIds' | 'facilitiesById' | 'updatedDates'
 
 function compareName(left: string, right: string): number {
     return left.localeCompare(right, 'en', { sensitivity: 'base' })
@@ -133,7 +139,7 @@ function matchingProfessionals(
 function ensureFacet(
     facets: Map<string, MutableFacet>,
     key: string,
-    init: Omit<MutableFacet, 'professionalIds' | 'facilitiesById' | 'updatedDates'>
+    init: Omit<MutableFacet, FacetCounters>
 ): MutableFacet {
     const existing = facets.get(key)
     if (existing) {
@@ -146,6 +152,7 @@ function ensureFacet(
         prefectureEnLabels: [],
         prefectureJaLabels: [],
         professionalIds: new Set(),
+        clinicOnlyIds: new Set(),
         facilitiesById: new Map(),
         updatedDates: []
     }
@@ -153,14 +160,22 @@ function ensureFacet(
     return created
 }
 
+/**
+ * Adds a facility with its matching staff. A clinic that supports the language itself is
+ * added with no matching staff too: its card shows the clinic's own languages.
+ */
 function addToFacet(
     facet: MutableFacet,
     facility: FacetFacilitySource,
     professionals: FacetProfessional[],
-    address: NonNullable<NonNullable<FacetFacilitySource['contact']>['address']> | undefined
+    address: NonNullable<NonNullable<FacetFacilitySource['contact']>['address']> | undefined,
+    clinicMatches: boolean
 ) {
-    if (!professionals.length) {
+    if (!professionals.length && !clinicMatches) {
         return
+    }
+    if (!professionals.length) {
+        facet.clinicOnlyIds.add(facility.id)
     }
 
     for (const professional of professionals) {
@@ -182,7 +197,8 @@ function addToFacet(
 }
 
 function finishFacet(facet: MutableFacet): FacetPage | undefined {
-    if (!isIndexableFacet(facet.professionalIds.size)) {
+    // A clinic listed by its own languages counts as one result, like one doctor.
+    if (!isIndexableFacet(facet.professionalIds.size + facet.clinicOnlyIds.size)) {
         return undefined
     }
 
@@ -218,11 +234,15 @@ export function emptyFacetBucket(): FacetBucket {
     return { specialties: [], languages: [], genders: [], combinations: [] }
 }
 
-/** One facet a facility may add its staff to: a key, the page it fills, and who on staff counts. */
+/**
+ * One facet a facility may add its staff to: a key, the page it fills, who on staff counts,
+ * and for a language page, whether the clinic's own languages put it on the page.
+ */
 type FacetCandidate = {
     key: string
-    init: Omit<MutableFacet, 'professionalIds' | 'facilitiesById' | 'updatedDates'>
+    init: Omit<MutableFacet, FacetCounters>
     matches: (professional: FacetProfessional) => boolean
+    clinicMatches?: (facility: FacetFacilitySource) => boolean
 }
 
 function languageSpecialtyCandidates(
@@ -266,7 +286,8 @@ function languageSpecialtyCandidates(
 function facetCandidates(
     prefectureSlug: string,
     prefecturePath: string,
-    professionals: readonly FacetProfessional[]
+    professionals: readonly FacetProfessional[],
+    clinicLanguages: readonly Locale[]
 ): FacetCandidate[] {
     const shared = { prefectureSlug, prefectureEnLabels: [], prefectureJaLabels: [] }
     const slugOf = (path: string) => path.slice(prefecturePath.length + 1)
@@ -290,7 +311,8 @@ function facetCandidates(
         }
     }
 
-    for (const locale of new Set(professionals.flatMap(professional => professional.spokenLanguages ?? []))) {
+    const languages = [...professionals.flatMap(professional => professional.spokenLanguages ?? []), ...clinicLanguages]
+    for (const locale of new Set(languages)) {
         const path = languageFacetPathFromSlugs(prefectureSlug, locale)
         if (path) {
             candidates.push({
@@ -303,7 +325,8 @@ function facetCandidates(
                     locale,
                     label: languageFacetDisplayName(locale)
                 },
-                matches: professional => (professional.spokenLanguages ?? []).includes(locale)
+                matches: professional => (professional.spokenLanguages ?? []).includes(locale),
+                clinicMatches: facility => (facility.supportedLanguages ?? []).includes(locale)
             })
         }
     }
@@ -379,12 +402,19 @@ export function buildFacetIndex(
             continue
         }
 
-        for (const candidate of facetCandidates(prefectureSlug, prefecturePath, facility.healthcareProfessionals ?? [])) {
+        const candidates = facetCandidates(
+            prefectureSlug,
+            prefecturePath,
+            facility.healthcareProfessionals ?? [],
+            facility.supportedLanguages ?? []
+        )
+        for (const candidate of candidates) {
             addToFacet(
                 ensureFacet(facets, candidate.key, candidate.init),
                 facility,
                 matchingProfessionals(facility, candidate.matches),
-                address ?? undefined
+                address ?? undefined,
+                candidate.clinicMatches?.(facility) === true
             )
         }
     }

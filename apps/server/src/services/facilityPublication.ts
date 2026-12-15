@@ -1,5 +1,6 @@
 import { ErrorCode, Result } from '../result.js'
 import { FacilityVerificationStatus } from '@findadoc/graphql'
+import { isValidWebsite } from '../../utils/stringUtils.js'
 
 const CITY_RECORD_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -100,4 +101,44 @@ export function resolveFacilityPublication(input: {
         },
         hasErrors: false
     }
+}
+
+/**
+ * Status for an online facility. It has no city, so it is UNVERIFIED_LOCATION until a moderator
+ * confirms it. CONFIRMED needs an https website and both names: the moderator checked on that
+ * website that the clinic is run from Japan and sees patients in Japan. An omitted status keeps
+ * the current one for a facility that was already online and starts unverified for one that
+ * becomes online. A kept CONFIRMED is checked again, so clearing the website is refused.
+ */
+export function resolveOnlineFacilityStatus(input: {
+    requested: FacilityVerificationStatus | null | undefined
+    currentStatus: FacilityVerificationStatus | null
+    website: string | null | undefined
+    nameEn: string | null | undefined
+    nameJa: string | null | undefined
+}): Result<FacilityVerificationStatus> {
+    const status = (input.requested === undefined ? input.currentStatus : input.requested)
+        === FacilityVerificationStatus.Confirmed
+        ? FacilityVerificationStatus.Confirmed
+        : FacilityVerificationStatus.UnverifiedLocation
+
+    if (status !== FacilityVerificationStatus.Confirmed) {
+        return { data: status, hasErrors: false }
+    }
+
+    const website = (input.website ?? '').trim()
+    const errors: { field: string, errorCode: ErrorCode, httpStatus: number }[] = []
+
+    if (website === '' || !isValidWebsite(website)) {
+        errors.push({ field: 'contact.website', errorCode: ErrorCode.ONLINE_WEBSITE_REQUIRED, httpStatus: 400 })
+    }
+    for (const [field, name] of [['nameEn', input.nameEn], ['nameJa', input.nameJa]] as const) {
+        if ((name ?? '').trim() === '') {
+            errors.push({ field, errorCode: ErrorCode.REQUIRED, httpStatus: 400 })
+        }
+    }
+
+    return errors.length > 0
+        ? { data: FacilityVerificationStatus.UnverifiedLocation, hasErrors: true, errors }
+        : { data: status, hasErrors: false }
 }

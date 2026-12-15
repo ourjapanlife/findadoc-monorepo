@@ -17,13 +17,15 @@ test.describe('Moderation layout', () => {
         await page.setViewportSize({ width: 1440, height: 900 })
     })
 
+    // The admin page scrolls as a whole under its sticky header. What must never happen is a
+    // second scroller inside it, which traps the wheel and hides the form's end.
     for (const path of ['/healthcare-professionals/new', '/facilities/new']) {
-        test(`${path} scrolls in one panel, never the page as well`, async ({ page }) => {
+        test(`${path} scrolls once, never a panel inside the page as well`, async ({ page }) => {
             await page.goto(path)
             await expect(page.getByTestId('moderation-page')).toBeVisible({ timeout: 30_000 })
             await expect(page.locator('form')).toBeVisible()
 
-            await expect.poll(() => verticalScrollers(page)).toEqual(['div'])
+            await expect.poll(() => verticalScrollers(page)).toEqual(['html'])
         })
     }
 })

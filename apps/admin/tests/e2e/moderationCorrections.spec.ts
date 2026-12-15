@@ -58,7 +58,7 @@ test.describe('Moderation user feedback', () => {
         // reach its edit form when the list does not hold it.
         await showOnlySubmissionQueue(page, 'NEW')
         const href = await page.getByTestId('mod-submission-list-item-1').getAttribute('href')
-        expect(href).toMatch(/\/edit-submission\//)
+        expect(href).toMatch(/^\/submissions\/[0-9a-f-]+$/)
 
         await page.goto(href ?? '')
 
@@ -66,18 +66,21 @@ test.describe('Moderation user feedback', () => {
         await expect(page.getByTestId('mod-correction-review')).toHaveCount(0)
     })
 
-    test('starts on New, adds queues, and Reset goes back to New (#313)', async ({ page }) => {
+    test('starts on New and User feedback, adds queues, and Reset goes back to them', async ({ page }) => {
         const chip = page.getByTestId('mod-submission-status-filter')
         await expect(chip).toHaveAttribute('data-active', 'false')
         await expect(chip).toContainText(enUS.modSections.new)
+        await expect(chip).toContainText(enUS.modSections.userFeedback)
 
         await chip.click()
         await page.getByTestId('mod-submission-status-filter-option-APPROVED').click()
         await expect(page.getByTestId('mod-submission-status-filter-option-NEW')).toBeChecked()
+        await expect(page.getByTestId('mod-submission-status-filter-option-USER_FEEDBACK')).toBeChecked()
         await expect(page.getByTestId('mod-submission-status-filter-option-APPROVED')).toBeChecked()
         await page.keyboard.press('Escape')
         await expect(chip).toHaveAttribute('data-active', 'true')
-        await expect(chip).toContainText(enUS.modSections.approved)
+        // Three queues are counted instead of named.
+        await expect(chip).toContainText(enUS.filterChip.selected.replace('{count}', '3'))
 
         await chip.click()
         await page.getByTestId('mod-submission-status-filter-reset').click()

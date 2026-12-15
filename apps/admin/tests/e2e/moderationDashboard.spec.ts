@@ -1,7 +1,7 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
 import { expect, type Page, type Route } from '@playwright/test'
 import { test } from './fixtures'
-import { submissionStatusChip } from './moderationFilters'
+import { showOnlySubmissionQueue, submissionStatusChip } from './moderationFilters'
 
 function isApiRequest(url: URL): boolean {
     return (url.hostname === '127.0.0.1' && url.port === '4000')
@@ -151,12 +151,15 @@ test.describe('Moderation work queue', () => {
         await expect(page.getByTestId('mod-submission-list-item-1')).toBeVisible({ timeout: 30_000 })
     })
 
-    test('says the New queue is empty when it is', async ({ page }) => {
+    test('says the queues are empty when they are, and names the queue when only one is shown', async ({ page }) => {
         await routeSubmissionLists(page, () => ({ data: { submissions: [], submissionsTotalCount: 0 } }))
         await openDashboard(page, '')
 
-        await expect(page.getByTestId('mod-table-empty')).toContainText(enUS.modPanelSubmissionList.emptyNew)
+        await expect(page.getByTestId('mod-table-empty')).toContainText(enUS.modPanelSubmissionList.emptyQueues)
         await expect(page.getByTestId('mod-table-clear-search')).toHaveCount(0)
+
+        await showOnlySubmissionQueue(page, 'NEW')
+        await expect(page.getByTestId('mod-table-empty')).toContainText(enUS.modPanelSubmissionList.emptyNew)
     })
 
     test('names a search with no results and clears it', async ({ page }) => {
