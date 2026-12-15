@@ -31,7 +31,7 @@
 import { useAuth0 } from '@auth0/auth0-vue'
 import { safeReturnPath } from '~/utils/auth0Config'
 import { ADMIN_SESSION_STATE, adminSessionState } from '~/utils/adminSession'
-import { singleFlight, startSignIn } from '~/utils/adminSignIn'
+import { singleFlight, startSignIn, watchAdminSession } from '~/utils/adminSignIn'
 import { fetchEffectiveScopes } from '~/utils/currentUserAccess'
 
 const { t } = useI18n()
@@ -62,14 +62,8 @@ const loadScopes = singleFlight(async () => {
     scopes.value = loaded
 })
 
-// Signed in and loading share one state, so watch Auth0 too: its sign-in settles after mount.
-watch([state, auth0.isAuthenticated], async ([next, authenticated]) => {
-    if (next === ADMIN_SESSION_STATE.signingIn) {
-        await signIn()
-        return
-    }
-    if (next === ADMIN_SESSION_STATE.loading && authenticated && scopes.value === undefined) {
-        await loadScopes()
-    }
-}, { immediate: true })
+watchAdminSession(
+    { state, authenticated: auth0.isAuthenticated, scopesLoaded: () => scopes.value !== undefined },
+    { signIn, loadScopes }
+)
 </script>
