@@ -92,6 +92,29 @@ describe('ModClinicAccount', () => {
         expect((page.get(interpretationBox).element as HTMLInputElement).checked).toBe(true)
     })
 
+    it('ignores a save that answers after the page moved to another clinic', async () => {
+        const save = deferred<ClinicAddOns>()
+        setClinicAddOn.mockReturnValue(save.promise)
+        const other: ClinicAccountDetail = {
+            clinic: { facilityId: 'fake-clinic-2', clinicName: 'Other Clinic' },
+            members: [STAFF],
+            addOns: ADD_ONS_OFF
+        }
+        const page = await mountAccount()
+
+        await page.get(interpretationBox).setValue(true)
+        fetchClinicAccount.mockResolvedValue(other)
+        await page.setProps({ facilityId: other.clinic.facilityId })
+        await flushPromises()
+        expect(page.get(smsBox).attributes('disabled')).toBeUndefined()
+
+        save.resolve({ ...ADD_ONS_OFF, offersInterpretation: true })
+        await flushPromises()
+        expect(page.get('[data-testid="mod-clinic-account-name"]').text()).toBe('Other Clinic')
+        expect((page.get(interpretationBox).element as HTMLInputElement).checked).toBe(false)
+        expect(page.find(`[data-testid="mod-clinic-member-${OWNER.id}"]`).exists()).toBe(false)
+    })
+
     it('refreshes only the members after a member change, never the add-ons', async () => {
         setClinicAddOn.mockResolvedValue({ ...ADD_ONS_OFF, offersSms: true })
         fetchClinicMembers.mockResolvedValue([OWNER, STAFF])

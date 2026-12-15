@@ -127,7 +127,8 @@ const account = ref<ClinicAccountDetail | null | undefined>(undefined)
 const notFound = ref(false)
 const savingAddOn = ref<ClinicAddOn | null>(null)
 
-// Moving to another clinic starts a second load. Only the last one may fill the page.
+// Each clinic opened is a new load. Only the last one may fill the page, and a request started for an
+// earlier one changes nothing when it answers.
 let loads = 0
 
 async function load(): Promise<void> {
@@ -149,8 +150,9 @@ function shownAccount(facilityId: string): ClinicAccountDetail | null {
 // A member change refreshes the members alone, so it never puts back add-ons read before a save.
 async function reloadMembers(): Promise<void> {
     const facilityId = props.facilityId
+    const current = loads
     const members = await fetchClinicMembers(facilityId)
-    const shown = shownAccount(facilityId)
+    const shown = current === loads ? shownAccount(facilityId) : null
     if (members !== null && shown !== null) {
         account.value = { ...shown, members }
     }
@@ -164,7 +166,11 @@ async function saveAddOn(addOn: ClinicAddOn, enabled: boolean): Promise<void> {
         return
     }
     savingAddOn.value = addOn
+    const current = loads
     const saved = await setClinicAddOn(facilityId, addOn, enabled)
+    if (current !== loads) {
+        return
+    }
     savingAddOn.value = null
     if (saved === null) {
         toast.error(t('clinicAccount.saveFailed'))
@@ -187,6 +193,7 @@ function saveSms(enabled: boolean): void {
 
 watch(() => props.facilityId, () => {
     account.value = undefined
+    savingAddOn.value = null
     notFound.value = false
     void load()
 })
