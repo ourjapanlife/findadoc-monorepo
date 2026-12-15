@@ -111,7 +111,7 @@ export const useHealthcareProfessionalsStore = defineStore(
         // Used for store the total number of healthcare professionals found by the current search query.
         const totalHealthcareProfessionalsCount: Ref<number> = ref(0)
         // Used for store the starting index (offset) for the current page of results.
-        // The page lives in the URL (?page=), not in storage. The dashboard restores it from there.
+        // The page lives in the URL (?page=), not in storage. The list restores it from there.
         const currentOffset: Ref<number> = ref(0)
         const itemsPerPage = usePersistentFilters(
             'professionals',
@@ -550,7 +550,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             return loadHealthcareProfessionalList()
         }
 
-        // Japanese in the Japanese dashboard, romaji in every other language. Every professional has
+        // Japanese in the Japanese app, romaji in every other language. Every professional has
         // both names, so there is no fallback to the other one.
         const displayChosenLocaleForHealthcareProfessional = (
             healthcareProfessional: HealthcareProfessional | CreateHealthcareProfessionalInput

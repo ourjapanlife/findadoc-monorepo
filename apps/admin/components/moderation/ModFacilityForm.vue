@@ -277,10 +277,10 @@ import {
 } from '~/utils/mapsAutofill'
 import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch'
 import type { ExistingFacilityMatch } from '@findadoc/web-base/utils/existingFacility'
-import ModFacilityCityField from '~/components/moderation-panel/ModFacilityCityField.vue'
-import ModFacilityLocationKind from '~/components/moderation-panel/ModFacilityLocationKind.vue'
-import ModFacilityProfessionalsField from '~/components/moderation-panel/ModFacilityProfessionalsField.vue'
-import ModPrefectureSelect from '~/components/moderation-panel/ModPrefectureSelect.vue'
+import ModFacilityCityField from '~/components/moderation/ModFacilityCityField.vue'
+import ModFacilityLocationKind from '~/components/moderation/ModFacilityLocationKind.vue'
+import ModFacilityProfessionalsField from '~/components/moderation/ModFacilityProfessionalsField.vue'
+import ModPrefectureSelect from '~/components/moderation/ModPrefectureSelect.vue'
 
 /**
  * The facility form for create and edit, in the order a moderator enters a clinic: where it is

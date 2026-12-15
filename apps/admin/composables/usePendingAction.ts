@@ -13,6 +13,11 @@ export function usePendingAction() {
         return pendingKey.value === key
     }
 
+    // Only `run` sets the key, and a second run returns before it does, so this reset is not a race.
+    function release() {
+        pendingKey.value = null
+    }
+
     async function run<T>(key: string, action: () => Promise<T>): Promise<T | undefined> {
         if (pendingKey.value !== null) {
             return undefined
@@ -21,7 +26,7 @@ export function usePendingAction() {
         try {
             return await action()
         } finally {
-            pendingKey.value = null
+            release()
         }
     }
 

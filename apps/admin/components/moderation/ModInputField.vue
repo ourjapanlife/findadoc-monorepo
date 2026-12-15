@@ -43,7 +43,7 @@ import { computed, nextTick, type PropType } from 'vue'
 import { useI18n } from '#imports'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { useModerationFormField, type ModerationFieldValidateOn } from '~/composables/useModerationFormValidation'
-import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
+import ModFieldError from '~/components/moderation/ModFieldError.vue'
 
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()

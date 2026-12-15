@@ -61,7 +61,7 @@ Find a Doc is three apps in one monorepo, sharing the types generated from one G
 | `packages/graphql` | `@findadoc/graphql`, TypeScript types generated from the schema. Regenerate with `pnpm generate` |
 | `packages/utils` | `@findadoc/utils`, checks, helpers, and the specialty and language vocabulary shared by the site and the API |
 | `packages/tsconfig` | Shared TypeScript config |
-| `packages/web-base` | `@findadoc/web-base`, the Nuxt layer every web app extends: the theme and fonts, i18n with the shared messages, the GraphQL client and selections, vue-query, Sentry, toasts, the confirmation dialog, SVG icons, and the directory helpers the site and the admin app both use (`utils/`, `stores/`, `composables/`). Sign-in, analytics, and consent are not in it. An app that signs people in registers a token provider (`setAuthTokenProvider` in `utils/authToken.ts`) |
+| `packages/web-base` | `@findadoc/web-base`, the Nuxt layer every web app extends: the theme and fonts, i18n with the shared messages, the GraphQL client and selections, vue-query, Sentry, toasts, the confirmation dialog, the unsaved-changes guard, SVG icons, and the directory helpers the site and the admin app both use (`utils/`, `stores/`, `composables/`). Sign-in, analytics, and consent are not in it. An app that signs people in registers a token provider (`setAuthTokenProvider` in `utils/authToken.ts`) |
 
 ## Website Directory Structure
 

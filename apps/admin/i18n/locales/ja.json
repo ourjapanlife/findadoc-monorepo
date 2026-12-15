@@ -260,20 +260,17 @@
         "facilityCreatedSuccessfully": "医療機関を作成しました",
         "healthcareProfessionalCreatedSuccessfully": "医療従事者を作成しました"
     },
-    "modDashboardLeftNav": {
-        "facilities": "医療機関",
+    "modSections": {
         "healthcareProfessionals": "医療従事者",
         "forReview": "確認待ち",
         "new": "新規",
         "approved": "承認済み",
         "rejected": "却下",
         "submissions": "投稿",
-        "collapse": "サイドバーを折りたたむ",
-        "expand": "サイドバーを開く",
         "userFeedback": "利用者からの報告",
         "clinicAccounts": "クリニックアカウント"
     },
-    "modDashboardTopbar": {
+    "modListTopbar": {
         "addFacility": "医療機関を追加",
         "placeholderText": "名前または ID で検索",
         "healthcareProfessionals": "医療従事者",
@@ -301,7 +298,6 @@
         "facilityUpdatedSuccessfully": "医療機関を更新しました",
         "healthcareProfessionalUpdatedSuccessfully": "医療従事者を更新しました",
         "back": "戻る",
-        "hasUnsavedChanges": "保存していない変更があります。このページを離れますか？",
         "archive": "アーカイブ",
         "unarchive": "アーカイブを解除",
         "archiveButtonText": "アーカイブして非公開にする",
@@ -337,7 +333,7 @@
         "hiddenBannerTitle": "非表示",
         "hiddenBannerFacility": "この施設は公開ディレクトリに表示されていません。予約は引き続き受け付けます。"
     },
-    "modEditSubmissionTopNav": {
+    "modEditSubmissionTopbar": {
         "updateAndExit": "更新して終了",
         "approve": "承認",
         "reject": "見送る",
@@ -391,7 +387,6 @@
         "placeholderTextFacilityAddressLine2En": "建物名・部屋番号など",
         "placeholderTextFacilityAddressLine1Ja": "番地以降",
         "placeholderTextFacilityAddressLine2Ja": "建物名・部屋番号など",
-        "placeholderSelectCity": "市区町村を選択",
         "cityListUnavailable": "市区町村の一覧を読み込めません",
         "citySuggestionLabel": "市区町村を探す",
         "citySuggestionPlaceholder": "日本の市区町村を検索",

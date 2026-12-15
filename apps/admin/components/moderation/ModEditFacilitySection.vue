@@ -34,7 +34,7 @@ import { useI18n } from '#imports'
 import { stableStringify } from '@findadoc/web-base/utils/stableStringify'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
 import { provideModerationFormEditing, useModerationFormEditing } from '~/composables/useModerationFormMode'
-import ModFacilityForm from '~/components/moderation-panel/ModFacilityForm.vue'
+import ModFacilityForm from '~/components/moderation/ModFacilityForm.vue'
 import type { ExistingFacilityMatch } from '@findadoc/web-base/utils/existingFacility'
 
 defineProps<{

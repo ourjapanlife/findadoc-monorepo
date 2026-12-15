@@ -17,7 +17,7 @@ import { type Ref, ref, onBeforeMount, nextTick } from 'vue'
 import { useModerationScreenStore, ModerationScreen } from '~/stores/moderationScreenStore'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useLoadingStore } from '@findadoc/web-base/stores/loadingStore'
-import ModFacilityForm from '~/components/moderation-panel/ModFacilityForm.vue'
+import ModFacilityForm from '~/components/moderation/ModFacilityForm.vue'
 
 const { t } = useI18n()
 

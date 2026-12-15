@@ -260,20 +260,17 @@
         "facilityCreatedSuccessfully": "Facility created successfully",
         "healthcareProfessionalCreatedSuccessfully": "Healthcare professional created successfully"
     },
-    "modDashboardLeftNav": {
-        "facilities": "Facilities",
+    "modSections": {
         "healthcareProfessionals": "Healthcare Professionals",
         "forReview": "For Review",
         "new": "New",
         "approved": "Approved",
         "rejected": "Rejected",
         "submissions": "Submissions",
-        "collapse": "Collapse sidebar",
-        "expand": "Expand sidebar",
         "userFeedback": "User feedback",
         "clinicAccounts": "Clinic accounts"
     },
-    "modDashboardTopbar": {
+    "modListTopbar": {
         "addHealthcareProfessional": "Add Healthcare Professional",
         "addFacility": "Add Facility",
         "placeholderText": "Enter name or ID to search",
@@ -301,7 +298,6 @@
         "facilityUpdatedSuccessfully": "Facility updated successfully",
         "healthcareProfessionalUpdatedSuccessfully": "Healthcare Professional updated successfully",
         "back": "Back",
-        "hasUnsavedChanges": "You have unsaved changes. Are you sure you want to leave?",
         "archive": "Archive",
         "unarchive": "Unarchive",
         "archiveButtonText": "Archive and hide",
@@ -337,7 +333,7 @@
         "hiddenBannerTitle": "Hidden",
         "hiddenBannerFacility": "This facility is left out of the public directory. It still takes bookings."
     },
-    "modEditSubmissionTopNav": {
+    "modEditSubmissionTopbar": {
         "update": "Update",
         "updateAndExit": "Update & Exit",
         "approve": "Approve",
@@ -394,7 +390,6 @@
         "placeholderTextFacilityAddressLine2En": "Apartment, building, room...",
         "placeholderTextFacilityAddressLine1Ja": "Street address",
         "placeholderTextFacilityAddressLine2Ja": "Apartment, building, room...",
-        "placeholderSelectCity": "Select a city",
         "cityListUnavailable": "City list is unavailable",
         "citySuggestionLabel": "Find a city",
         "citySuggestionPlaceholder": "Search cities in Japan",

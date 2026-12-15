@@ -12,9 +12,9 @@ import {
 
 describe('moderationRoute', () => {
     it('opens each list at its own path', () => {
-        expect(moderationRoute('/submissions')).toEqual({ screen: ModerationScreen.Dashboard, view: 'submissions', id: '' })
+        expect(moderationRoute('/submissions')).toEqual({ screen: ModerationScreen.List, view: 'submissions', id: '' })
         expect(moderationRoute('/facilities/')?.view).toBe('facilities')
-        expect(moderationRoute('/healthcare-professionals')?.screen).toBe(ModerationScreen.Dashboard)
+        expect(moderationRoute('/healthcare-professionals')?.screen).toBe(ModerationScreen.List)
         expect(moderationRoute('/clinics')?.view).toBe('clinics')
     })
 

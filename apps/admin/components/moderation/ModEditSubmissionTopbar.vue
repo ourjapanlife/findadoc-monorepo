@@ -7,7 +7,7 @@
             type="button"
             data-testid="mod-edit-submission-back-to-dashboard"
             :class="[buttonBaseClass, backButtonClass, buttonOutlineClass, buttonPaddingClass]"
-            @click="goToDashboard"
+            @click="goToList"
         >
             {{ t('modEditFacilityOrHPTopbar.back') }}
         </button>
@@ -26,7 +26,7 @@
                     @click="requestUpdate"
                 >
                     <ButtonSpinner v-if="isActionPending(ModerationSubmissionActionType.Update)" />
-                    {{ t('modEditSubmissionTopNav.update') }}
+                    {{ t('modEditSubmissionTopbar.update') }}
                 </button>
                 <button
                     type="button"
@@ -37,7 +37,7 @@
                     @click="requestUpdateAndExit"
                 >
                     <ButtonSpinner v-if="isActionPending(ModerationSubmissionActionType.UpdateAndExit)" />
-                    {{ t('modEditSubmissionTopNav.updateAndExit') }}
+                    {{ t('modEditSubmissionTopbar.updateAndExit') }}
                 </button>
             </template>
             <button
@@ -50,7 +50,7 @@
                 @click="emitModerationSubmissionAction(ModerationSubmissionActionType.RejectAndNext)"
             >
                 <ButtonSpinner v-if="isActionPending(ModerationSubmissionActionType.RejectAndNext)" />
-                {{ t('modEditSubmissionTopNav.rejectAndNext') }}
+                {{ t('modEditSubmissionTopbar.rejectAndNext') }}
             </button>
             <button
                 data-testid="mod-edit-submission-reject-button"
@@ -61,7 +61,7 @@
                 @click="requestRejectConfirmation"
             >
                 <ButtonSpinner v-if="isActionPending(ModerationSubmissionActionType.Reject)" />
-                {{ t('modEditSubmissionTopNav.reject') }}
+                {{ t('modEditSubmissionTopbar.reject') }}
             </button>
             <button
                 type="button"
@@ -72,7 +72,7 @@
                 @click="requestApproveConfirmation"
             >
                 <ButtonSpinner v-if="isActionPending(ModerationSubmissionActionType.Approve)" />
-                {{ t('modEditSubmissionTopNav.approve') }}
+                {{ t('modEditSubmissionTopbar.approve') }}
             </button>
             <button
                 v-if="!isCorrectionSelected"
@@ -84,7 +84,7 @@
                 @click="emitModerationSubmissionAction(ModerationSubmissionActionType.ApproveAndNext)"
             >
                 <ButtonSpinner v-if="isActionPending(ModerationSubmissionActionType.ApproveAndNext)" />
-                {{ t('modEditSubmissionTopNav.approveAndNext') }}
+                {{ t('modEditSubmissionTopbar.approveAndNext') }}
             </button>
         </div>
     </div>
@@ -96,7 +96,7 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
 import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
-import { leaveToModerationDashboard } from '~/utils/moderationUtils'
+import { leaveToModerationList } from '~/utils/moderationUtils'
 import { isCorrection } from '~/utils/moderationSubmissionStatus'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
 
@@ -132,9 +132,9 @@ const actionsDisabled = computed(() => actionPending.value
   || !selectedLoaded.value
   || (!isCorrectionSelected.value && !moderationSubmissionUnsavedStore.isEditSubmissionFormReady))
 
-const goToDashboard = () => {
+const goToList = () => {
     moderationSubmissionUnsavedStore.runLeaveOr(() =>
-        leaveToModerationDashboard(router, moderationScreenStore, modalStore, 'submissions'))
+        leaveToModerationList(router, moderationScreenStore, modalStore, 'submissions'))
 }
 
 const buttonBaseClass = 'inline-flex min-h-11 min-w-0 max-w-full items-center justify-center gap-2 rounded-full border-2'

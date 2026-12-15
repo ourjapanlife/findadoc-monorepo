@@ -1,7 +1,7 @@
 <template>
     <div class="flex flex-col md:h-full md:min-h-0 md:overflow-hidden">
         <div
-            v-if="moderationScreenStore.dashboardScreenIsActive()"
+            v-if="moderationScreenStore.listScreenIsActive()"
             class="flex flex-col md:h-full md:min-h-0"
         >
             <ModClinicAccounts v-if="isClinicAccountsView" />
@@ -67,7 +67,7 @@ import { SelectedModerationListView, useModerationSubmissionsStore } from '~/sto
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { isCorrection } from '~/utils/moderationSubmissionStatus'
-import { MODERATION_VIEW, moderationRoute, type ModerationDashboardView } from '~/utils/moderationRoutes'
+import { MODERATION_SECTION, moderationRoute, type ModerationSection } from '~/utils/moderationRoutes'
 
 const route = useRoute()
 
@@ -77,7 +77,7 @@ const facilitiesStore = useFacilitiesStore()
 const healthcareProfessionalsStore = useHealthcareProfessionalsStore()
 
 const currentRoute = computed(() => moderationRoute(route.path))
-const isClinicAccountsView = computed(() => currentRoute.value?.view === MODERATION_VIEW.clinics)
+const isClinicAccountsView = computed(() => currentRoute.value?.view === MODERATION_SECTION.clinics)
 
 // A visitor correction opens the before → after review, a listing opens the edit form.
 // The kind is known only once the submission is loaded, so neither screen mounts before that.
@@ -102,15 +102,15 @@ async function loadSelectedSubmission(submissionId: string) {
     }
 }
 
-const LIST_VIEW: Record<ModerationDashboardView, SelectedModerationListView> = {
-    [MODERATION_VIEW.submissions]: SelectedModerationListView.Submissions,
-    [MODERATION_VIEW.facilities]: SelectedModerationListView.Facilities,
-    [MODERATION_VIEW.healthcareProfessionals]: SelectedModerationListView.HealthcareProfessionals,
-    [MODERATION_VIEW.clinics]: SelectedModerationListView.ClinicAccounts
+const LIST_VIEW: Record<ModerationSection, SelectedModerationListView> = {
+    [MODERATION_SECTION.submissions]: SelectedModerationListView.Submissions,
+    [MODERATION_SECTION.facilities]: SelectedModerationListView.Facilities,
+    [MODERATION_SECTION.healthcareProfessionals]: SelectedModerationListView.HealthcareProfessionals,
+    [MODERATION_SECTION.clinics]: SelectedModerationListView.ClinicAccounts
 }
 
-function showDashboard(view: ModerationDashboardView) {
-    moderationScreenStore.setActiveScreen(ModerationScreen.Dashboard)
+function showList(view: ModerationSection) {
+    moderationScreenStore.setActiveScreen(ModerationScreen.List)
     moderationSubmissionsStore.setSelectedModerationListViewChosen(LIST_VIEW[view])
     moderationSubmissionsStore.selectedSubmissionId = ''
     facilitiesStore.selectedFacilityId = ''
@@ -148,7 +148,7 @@ async function setActiveScreenBasedOnRoute() {
             moderationScreenStore.setActiveScreen(target.screen)
             break
         default:
-            showDashboard(target.view)
+            showList(target.view)
     }
 }
 

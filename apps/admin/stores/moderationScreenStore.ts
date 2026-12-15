@@ -3,14 +3,14 @@ import { ref, type Ref } from 'vue'
 
 export enum ModerationScreen {
     CreateHealthcareProfessional = 'CREATE_HEALTHCARE_PROFESSIONAL',
-    Dashboard = 'DASHBOARD',
+    List = 'LIST',
     EditSubmission = 'EDIT_SUBMISSION',
     CreateFacility = 'CREATE_FACILITY',
     EditHealthcareProfessional = 'EDIT_HEALTHCARE_PROFESSIONAL',
     EditFacility = 'EDIT_FACILITY'
 }
 
-export enum ModSubmissionLeftNavbarSectionIDs {
+export enum ModSubmissionSectionIds {
     Addresses = 'ADDRESSES',
     ChangeLog = 'CHANGE_LOG',
     ContactInformation = 'CONTACT_INFORMATION',
@@ -20,7 +20,7 @@ export enum ModSubmissionLeftNavbarSectionIDs {
     HealthcareProfessionalName = 'HEALTHCARE_PROFESSIONAL_NAME'
 }
 
-export enum ModHealthcareProfessionalsLeftNavbarSections {
+export enum ModHealthcareProfessionalSectionIds {
     HealthcareProfessionalIds = 'HEALTHCARE_PROFESSIONAL_IDS',
     HealthcareProfessionalMedicalInfo = 'HEALTHCARE_PROFESSIONAL_MEDICAL_INFO',
     HealthcareProfessionalName = 'HEALTHCARE_PROFESSIONAL_NAME',
@@ -30,7 +30,7 @@ export enum ModHealthcareProfessionalsLeftNavbarSections {
 export const useModerationScreenStore = defineStore(
     'moderationScreenStore',
     () => {
-        const activeScreen: Ref<ModerationScreen> = ref(ModerationScreen.Dashboard)
+        const activeScreen: Ref<ModerationScreen> = ref(ModerationScreen.List)
 
         function setActiveScreen(newValue: ModerationScreen) {
             activeScreen.value = newValue
@@ -40,8 +40,8 @@ export const useModerationScreenStore = defineStore(
             return activeScreen.value === ModerationScreen.CreateHealthcareProfessional
         }
 
-        function dashboardScreenIsActive() {
-            return activeScreen.value === ModerationScreen.Dashboard
+        function listScreenIsActive() {
+            return activeScreen.value === ModerationScreen.List
         }
 
         function createFacilityScreenIsActive() {
@@ -65,7 +65,7 @@ export const useModerationScreenStore = defineStore(
             ModerationScreen,
             setActiveScreen,
             createHealthcareProfessionalScreenIsActive,
-            dashboardScreenIsActive,
+            listScreenIsActive,
             createFacilityScreenIsActive,
             editSubmissionScreenIsActive,
             editHealthcareProfessionalScreenIsActive,

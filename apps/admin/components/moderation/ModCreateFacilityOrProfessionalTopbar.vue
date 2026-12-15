@@ -41,7 +41,7 @@ import { returnWithSuccessToast } from '~/composables/useModerationActionFeedbac
 import { guardWithFieldErrors } from '~/composables/useModerationGuardFeedback'
 import { formErrorKey } from '@findadoc/web-base/utils/formErrorMessage'
 import { hasBothProfessionalNames } from '~/utils/professionalNames'
-import { leaveToModerationDashboard } from '~/utils/moderationUtils'
+import { leaveToModerationList } from '~/utils/moderationUtils'
 import { useModerationFormValidation } from '~/composables/useModerationFormValidation'
 import {
     hasRequiredHealthcareProfessionalSelections,
@@ -126,7 +126,7 @@ const createFacilityOrHealthcareProfessionalUnchecked = async () => {
             t,
             'modCreateFacilityOrHPTopbar.healthcareProfessionalCreatedSuccessfully'
         )
-        await leaveToModerationDashboard(router, moderationScreenStore)
+        await leaveToModerationList(router, moderationScreenStore)
         healthcareProfessionalsStore.resetCreateHealthcareProfessionalFields()
         return response
     }
@@ -154,25 +154,25 @@ const createFacilityOrHealthcareProfessionalUnchecked = async () => {
             t,
             'modCreateFacilityOrHPTopbar.facilityCreatedSuccessfully'
         )
-        await leaveToModerationDashboard(router, moderationScreenStore)
+        await leaveToModerationList(router, moderationScreenStore)
         facilitiesStore.resetCreateFacilityFields()
         return response
     }
 }
 
-const navigateBackToDashboardWithoutCreation = async () => {
+const navigateBackToListWithoutCreation = async () => {
     if (moderationScreenStore.createHealthcareProfessionalScreenIsActive()) {
         healthcareProfessionalsStore.resetCreateHealthcareProfessionalFields()
     }
     if (moderationScreenStore.createFacilityScreenIsActive()) {
         facilitiesStore.resetCreateFacilityFields()
     }
-    await leaveToModerationDashboard(router, moderationScreenStore, modalStore)
+    await leaveToModerationList(router, moderationScreenStore, modalStore)
 }
 
 const openExitConfirmation = () => {
     useNuxtApp().$withConfirmation(() => {
-        void navigateBackToDashboardWithoutCreation()
+        void navigateBackToListWithoutCreation()
     }, {
         title: t('unsavedChanges.create.title'),
         message: t('modCreateFacilityOrHPTopbar.unsavedChangesMessage'),

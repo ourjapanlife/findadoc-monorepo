@@ -9,12 +9,12 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
             <ModFormKind
                 kind="healthcare"
-                :label="t('modDashboardLeftNav.healthcareProfessionals')"
+                :label="t('modSections.healthcareProfessionals')"
             />
             <ModFormModeToggle v-if="ownsFormMode" />
         </div>
         <ModAccordion
-            :id="ModHealthcareProfessionalsLeftNavbarSections.HealthcareProfessionalName"
+            :id="ModHealthcareProfessionalSectionIds.HealthcareProfessionalName"
             tone="healthcare"
             class="mod-healthcare-professional-section"
             :title="t('modHealthcareProfessionalSection.healthcareProfessionalNameHeading')"
@@ -25,7 +25,7 @@
             />
         </ModAccordion>
         <ModAccordion
-            :id="ModHealthcareProfessionalsLeftNavbarSections.HealthcareProfessionalMedicalInfo"
+            :id="ModHealthcareProfessionalSectionIds.HealthcareProfessionalMedicalInfo"
             tone="healthcare"
             :title="t('modHealthcareProfessionalSection.healthcareProfessionalMedicalInfoHeading')"
         >
@@ -80,7 +80,7 @@
         </ModAccordion>
         <ModAccordion
             v-if="moderationScreenStore.editHealthcareProfessionalScreenIsActive()"
-            :id="ModHealthcareProfessionalsLeftNavbarSections.HealthcareProfessionalFacilities"
+            :id="ModHealthcareProfessionalSectionIds.HealthcareProfessionalFacilities"
             tone="healthcare"
             :title="t('modHealthcareProfessionalSection.facilities')"
         >
@@ -110,7 +110,7 @@ import { SPOKEN_LANGUAGE_CHOICES, spokenLanguageMatches } from '~/utils/spokenLa
 import { withoutIndex } from '~/utils/moderationSearchUtils'
 import { useI18n } from '#imports'
 import { useModerationFormField } from '~/composables/useModerationFormValidation'
-import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
+import ModFieldError from '~/components/moderation/ModFieldError.vue'
 import { stableStringify } from '@findadoc/web-base/utils/stableStringify'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
 import { provideModerationFormEditing, useModerationFormEditing } from '~/composables/useModerationFormMode'

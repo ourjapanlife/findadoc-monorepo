@@ -9,7 +9,7 @@
                     type="button"
                     :class="[buttonBaseClass, backButtonClass, buttonOutlineClass, buttonPaddingClass]"
                     data-testid="mod-edit-facility-hp-topbar-back"
-                    @click="navigateBackToDashboard"
+                    @click="navigateBackToList"
                 >
                     {{ t('modEditFacilityOrHPTopbar.back') }}
                 </button>
@@ -175,8 +175,8 @@ import { storeToRefs } from 'pinia'
 import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { usePendingAction } from '~/composables/usePendingAction'
 import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
-import ModCopyId from '~/components/moderation-panel/ModCopyId.vue'
-import ModArchiveDialog from '~/components/moderation-panel/ModArchiveDialog.vue'
+import ModCopyId from '~/components/moderation/ModCopyId.vue'
+import ModArchiveDialog from '~/components/moderation/ModArchiveDialog.vue'
 import { isArchived, isHidden } from '~/utils/archive'
 import { useRouter } from 'vue-router'
 import { useI18n } from '#imports'
@@ -195,7 +195,7 @@ import { arraysAreEqual } from '@findadoc/web-base/utils/arrayUtils'
 import { hasBothProfessionalNames } from '~/utils/professionalNames'
 import { bilingualName, formatHealthcareProfessionalName } from '@findadoc/web-base/utils/nameUtils'
 import { toGqlLocale } from '@findadoc/web-base/utils/activeLocale'
-import { hasServerErrors, leaveToModerationDashboard, getModerationDashboardViewForScreen } from '~/utils/moderationUtils'
+import { hasServerErrors, leaveToModerationList, moderationSectionForScreen } from '~/utils/moderationUtils'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
 
 const router = useRouter()
@@ -400,7 +400,7 @@ const saveChanges = async () => {
 }
 
 const saveChangesAndExit = async () => {
-    const dashboardView = getModerationDashboardViewForScreen(moderationScreenStore.activeScreen)
+    const listSection = moderationSectionForScreen(moderationScreenStore.activeScreen)
 
     if (moderationScreenStore.editFacilityScreenIsActive()) {
         if (hasPendingFormChanges()) {
@@ -409,7 +409,7 @@ const saveChangesAndExit = async () => {
                 return
             }
         }
-        await leaveToModerationDashboard(router, moderationScreenStore, modalStore, dashboardView)
+        await leaveToModerationList(router, moderationScreenStore, modalStore, listSection)
         return
     }
     if (moderationScreenStore.editHealthcareProfessionalScreenIsActive()) {
@@ -419,7 +419,7 @@ const saveChangesAndExit = async () => {
                 return
             }
         }
-        await leaveToModerationDashboard(router, moderationScreenStore, modalStore, dashboardView)
+        await leaveToModerationList(router, moderationScreenStore, modalStore, listSection)
     }
 }
 
@@ -574,9 +574,9 @@ const openUnhideConfirmation = () => {
     })
 }
 
-const navigateBackToDashboard = () => {
-    const dashboardView = getModerationDashboardViewForScreen(moderationScreenStore.activeScreen)
+const navigateBackToList = () => {
+    const listSection = moderationSectionForScreen(moderationScreenStore.activeScreen)
     moderationSubmissionUnsavedStore.runLeaveOr(() =>
-        leaveToModerationDashboard(router, moderationScreenStore, modalStore, dashboardView))
+        leaveToModerationList(router, moderationScreenStore, modalStore, listSection))
 }
 </script>

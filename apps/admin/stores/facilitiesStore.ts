@@ -395,7 +395,7 @@ export const useFacilitiesStore = defineStore('facilitiesStore', () => {
     // Used for store the total number of facility found by the current search query.
     const totalFacilitiesCount: Ref<number> = ref(0)
     // Used for store the starting index (offset) for the current page of results.
-    // The page lives in the URL (?page=), not in storage. The dashboard restores it from there.
+    // The page lives in the URL (?page=), not in storage. The list restores it from there.
     const currentOffset: Ref<number> = ref(0)
     const itemsPerPage = usePersistentFilters(
         'facilities',

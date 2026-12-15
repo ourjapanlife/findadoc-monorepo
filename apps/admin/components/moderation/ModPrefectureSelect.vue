@@ -43,7 +43,7 @@ import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { useModerationFormField } from '~/composables/useModerationFormValidation'
 import { checkPrefectureNameMatch } from '~/utils/facilitiesUtils'
 import { PREFECTURE_OPTIONS, prefectureOptionValue, prefecturePair } from '~/utils/facilityFormLocation'
-import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
+import ModFieldError from '~/components/moderation/ModFieldError.vue'
 
 /** One prefecture select. A pick sets the English and the Japanese name together. */
 const props = defineProps<{

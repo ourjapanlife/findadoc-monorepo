@@ -36,7 +36,7 @@ import { useI18n } from '#imports'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { useModerationFormField } from '~/composables/useModerationFormValidation'
 import { vAutoGrow } from '~/composables/useAutoGrowTextarea'
-import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
+import ModFieldError from '~/components/moderation/ModFieldError.vue'
 
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()

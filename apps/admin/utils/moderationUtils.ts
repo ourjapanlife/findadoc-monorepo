@@ -11,7 +11,7 @@ import {
     healthcareProfessionalPath,
     moderationListPath,
     submissionPath,
-    type ModerationDashboardView
+    type ModerationSection
 } from '~/utils/moderationRoutes'
 
 /**
@@ -26,7 +26,7 @@ export function hasServerErrors(
     return (response.errors?.length ?? 0) > 0
 }
 
-export function getModerationDashboardViewForScreen(activeScreen: ModerationScreen): ModerationDashboardView {
+export function moderationSectionForScreen(activeScreen: ModerationScreen): ModerationSection {
     switch (activeScreen) {
         case ModerationScreen.EditFacility:
         case ModerationScreen.CreateFacility:
@@ -39,7 +39,7 @@ export function getModerationDashboardViewForScreen(activeScreen: ModerationScre
     }
 }
 
-function syncModerationListView(view: ModerationDashboardView) {
+function syncModerationListView(view: ModerationSection) {
     const moderationSubmissionsStore = useModerationSubmissionsStore()
     switch (view) {
         case 'facilities':
@@ -69,24 +69,24 @@ export function clearModerationNavigationBlockers() {
  * Leave an edit/create form and return to its list, on the page, search, and sort
  * the list had. Sets screen + list tab first, clears unsaved blockers, then updates the URL.
  */
-export async function leaveToModerationDashboard(
+export async function leaveToModerationList(
     router: Router,
     moderationScreenStore: {
         setActiveScreen: (screen: ModerationScreen) => void
         activeScreen: ModerationScreen
     },
     modalStore?: { hideModal: () => void },
-    view?: ModerationDashboardView
+    view?: ModerationSection
 ) {
-    const targetView = view ?? getModerationDashboardViewForScreen(moderationScreenStore.activeScreen)
+    const targetView = view ?? moderationSectionForScreen(moderationScreenStore.activeScreen)
 
     syncModerationListView(targetView)
     clearModerationNavigationBlockers()
-    moderationScreenStore.setActiveScreen(ModerationScreen.Dashboard)
+    moderationScreenStore.setActiveScreen(ModerationScreen.List)
     modalStore?.hideModal()
 
     // The page, search, and sort the list had when the form was opened.
-    const listQuery = useModerationSubmissionsStore().dashboardListQueries[targetView] ?? {}
+    const listQuery = useModerationSubmissionsStore().listQueries[targetView] ?? {}
     const navigationResult = await router.push({
         path: moderationListPath(targetView),
         query: listQuery
@@ -124,7 +124,7 @@ export async function leaveToAppHome(
     modalStore?: { hideModal: () => void }
 ) {
     clearModerationNavigationBlockers()
-    moderationScreenStore.setActiveScreen(ModerationScreen.Dashboard)
+    moderationScreenStore.setActiveScreen(ModerationScreen.List)
     modalStore?.hideModal()
 
     const navigationResult = await router.push(
@@ -136,11 +136,11 @@ export async function leaveToAppHome(
     }
 }
 
-/** @deprecated Use leaveToModerationDashboard */
-export const exitToModerationDashboard = leaveToModerationDashboard
+/** @deprecated Use leaveToModerationList */
+export const exitToModerationList = leaveToModerationList
 
-/** @deprecated Use leaveToModerationDashboard */
-export const navigateToModerationDashboard = leaveToModerationDashboard
+/** @deprecated Use leaveToModerationList */
+export const navigateToModerationList = leaveToModerationList
 
 /** @deprecated Use leaveToAppHome */
 export const navigateToAppHome = leaveToAppHome

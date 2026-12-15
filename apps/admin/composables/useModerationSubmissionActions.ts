@@ -30,6 +30,11 @@ export function useModerationSubmissionActions() {
         () => null
     )
 
+    // A second action returns before it sets the action, so this reset is not a race.
+    const releaseAction = () => {
+        pendingAction.value = null
+    }
+
     /** Runs the request for a topbar action. A second action while one runs is ignored. */
     const runModerationSubmissionAction = async (
         type: ModerationSubmissionActionType,
@@ -42,7 +47,7 @@ export function useModerationSubmissionActions() {
         try {
             await action()
         } finally {
-            pendingAction.value = null
+            releaseAction()
         }
     }
 

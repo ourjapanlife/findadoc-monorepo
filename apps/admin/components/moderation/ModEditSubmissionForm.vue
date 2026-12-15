@@ -199,7 +199,7 @@ import { useDirectoryPickerSearch } from '~/composables/useDirectoryPickerSearch
 import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch'
 import { formatFirstLocalizedFullName } from '@findadoc/web-base/utils/nameUtils'
 import { namesFromSubmittedName } from '~/utils/professionalNames'
-import { leaveToModerationDashboard, moderationFacilityPath, openSubmissionForReview } from '~/utils/moderationUtils'
+import { leaveToModerationList, moderationFacilityPath, openSubmissionForReview } from '~/utils/moderationUtils'
 import { leaveIfAlreadyApproved, onlyAlreadyApproved, statusFlagsForUpdate } from '~/utils/moderationSubmissionStatus'
 import { provideModerationFormEditing } from '~/composables/useModerationFormMode'
 import { useSearchDirectoryQuery } from '@findadoc/web-base/composables/useSearchDirectoryQuery'
@@ -800,7 +800,7 @@ async function saveSubmissionDraft(
     const leftApproved = await leaveIfAlreadyApproved(result, {
         t,
         showInfo: message => toast.info(message),
-        leave: () => leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+        leave: () => leaveToModerationList(router, screenStore, modalStore, 'submissions')
     })
     if (leftApproved) {
         return false
@@ -832,7 +832,7 @@ async function saveSubmissionDraft(
         returnWithSuccessToast(result, toast, t, 'modSubmissionForm.successMessageUpdated')
     }
     if (options.shouldExitAfterUpdate) {
-        await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+        await leaveToModerationList(router, screenStore, modalStore, 'submissions')
         return true
     }
 
@@ -858,7 +858,7 @@ async function leaveAfterDecision(goToNext: boolean, previousOrder: readonly str
         }
         toast.info(t('modSubmissionForm.queueEmpty'))
     }
-    await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+    await leaveToModerationList(router, screenStore, modalStore, 'submissions')
 }
 
 function toastApproved(facilityId: string | null | undefined) {
@@ -961,7 +961,7 @@ async function requestApprove(type: ModerationSubmissionActionType) {
         // Awaited so the dialog keeps its spinner until the request finishes.
         await runModerationSubmissionAction(type, () => confirmAndApproveSubmission(goToNext))
     }, {
-        title: t('modEditSubmissionTopNav.approve'),
+        title: t('modEditSubmissionTopbar.approve'),
         message: approveConfirmationMessage.value,
         textConfirm: t('modSubmissionForm.approveConfirmButton'),
         textCancel: t('common.cancel')
@@ -974,7 +974,7 @@ function requestReject(type: ModerationSubmissionActionType) {
         // Awaited so the dialog keeps its spinner until the request finishes.
         await runModerationSubmissionAction(type, () => rejectSubmission(goToNext))
     }, {
-        title: t('modEditSubmissionTopNav.reject'),
+        title: t('modEditSubmissionTopbar.reject'),
         message: t('modSubmissionForm.rejectSubmissionConfirmationMessage'),
         textConfirm: t('modSubmissionForm.rejectSubmissionConfirmationButton'),
         textCancel: t('common.cancel'),

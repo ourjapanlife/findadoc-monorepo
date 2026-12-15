@@ -2,7 +2,7 @@
     <div class="mod-sheet">
         <ModFormKind
             kind="healthcare"
-            :label="t('modDashboardLeftNav.healthcareProfessionals')"
+            :label="t('modSections.healthcareProfessionals')"
         />
         <ModAccordion
             tone="healthcare"
@@ -94,7 +94,7 @@ import { SPOKEN_LANGUAGE_CHOICES, spokenLanguageMatches } from '~/utils/spokenLa
 import { withoutIndex } from '~/utils/moderationSearchUtils'
 import { useI18n } from '#imports'
 import { useModerationFormField } from '~/composables/useModerationFormValidation'
-import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
+import ModFieldError from '~/components/moderation/ModFieldError.vue'
 
 const { t } = useI18n()
 

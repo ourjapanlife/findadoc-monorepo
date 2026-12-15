@@ -6,8 +6,8 @@
                     :value="search"
                     type="search"
                     :maxlength="MODERATION_SEARCH_MAX"
-                    :placeholder="t('modDashboardTopbar.placeholderText')"
-                    :aria-label="t('modDashboardTopbar.placeholderText')"
+                    :placeholder="t('modListTopbar.placeholderText')"
+                    :aria-label="t('modListTopbar.placeholderText')"
                     class="w-full rounded-lg border border-accent-bg bg-secondary-bg py-2.5 pr-3
                     pl-10 font-sans text-sm font-normal text-primary-text
                     placeholder-primary-text-muted"

@@ -1,7 +1,7 @@
 <template>
     <div class="flex w-full flex-col gap-3">
-        <div v-if="moderationScreenStore.dashboardScreenIsActive()">
-            <ModDashboardTopbar />
+        <div v-if="moderationScreenStore.listScreenIsActive()">
+            <ModListTopbar />
         </div>
         <div
             v-if="moderationScreenStore.editSubmissionScreenIsActive()"

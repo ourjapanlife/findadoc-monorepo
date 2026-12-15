@@ -243,7 +243,7 @@ import {
 } from '~/utils/facilityCorrectionReview'
 import { fetchCorrectionFacility } from '~/utils/moderationCorrections'
 import { MODERATION_STATUS, moderationPills, moderationStatus } from '~/utils/moderationSubmissionStatus'
-import { leaveToModerationDashboard } from '~/utils/moderationUtils'
+import { leaveToModerationList } from '~/utils/moderationUtils'
 import { GENERIC_FORM_ERROR_KEY, translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
 import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
 
@@ -380,7 +380,7 @@ async function approve() {
             return
         }
         toast.success(t('modCorrectionReview.approved'))
-        await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+        await leaveToModerationList(router, screenStore, modalStore, 'submissions')
     } finally {
         isBusy.value = false
         await closeModal()
@@ -395,7 +395,7 @@ async function decline() {
             return
         }
         toast.success(t('modCorrectionReview.declined'))
-        await leaveToModerationDashboard(router, screenStore, modalStore, 'submissions')
+        await leaveToModerationList(router, screenStore, modalStore, 'submissions')
     } finally {
         isBusy.value = false
         await closeModal()
@@ -414,7 +414,7 @@ watch(moderationSubmissionAction, action => {
             // Awaited so the dialog keeps its spinner until the request finishes.
             await runModerationSubmissionAction(ModerationSubmissionActionType.Approve, approve)
         }, {
-            title: t('modEditSubmissionTopNav.approve'),
+            title: t('modEditSubmissionTopbar.approve'),
             message: t('modCorrectionReview.approveConfirm'),
             textConfirm: t('modCorrectionReview.approveConfirmButton'),
             textCancel: t('common.cancel')
@@ -426,7 +426,7 @@ watch(moderationSubmissionAction, action => {
             // Awaited so the dialog keeps its spinner until the request finishes.
             await runModerationSubmissionAction(ModerationSubmissionActionType.Reject, decline)
         }, {
-            title: t('modEditSubmissionTopNav.reject'),
+            title: t('modEditSubmissionTopbar.reject'),
             message: t('modCorrectionReview.declineConfirm'),
             textConfirm: t('modCorrectionReview.declineConfirmButton'),
             textCancel: t('common.cancel'),

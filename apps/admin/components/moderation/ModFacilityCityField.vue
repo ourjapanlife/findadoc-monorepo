@@ -45,8 +45,8 @@ import {
     unverifiedCityLabel,
     type FacilityCityFields
 } from '~/utils/facilityFormLocation'
-import ModCityPicker from '~/components/moderation-panel/ModCityPicker.vue'
-import ModCitySuggest from '~/components/moderation-panel/ModCitySuggest.vue'
+import ModCityPicker from '~/components/moderation/ModCityPicker.vue'
+import ModCitySuggest from '~/components/moderation/ModCitySuggest.vue'
 
 /**
  * The facility's city: one searchable list of the prefecture's official cities, with Google's

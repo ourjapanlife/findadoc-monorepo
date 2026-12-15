@@ -112,7 +112,7 @@ import {
     removeProfessionalLink,
     undoProfessionalRemoval
 } from '~/utils/facilityProfessionalLinks'
-import ModSearchBar from '~/components/moderation-panel/ModSearchBar.vue'
+import ModSearchBar from '~/components/moderation/ModSearchBar.vue'
 
 /**
  * One list of the professionals at this clinic. Saved links show first. A new link is tagged New

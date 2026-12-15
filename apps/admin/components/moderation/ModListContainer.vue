@@ -42,11 +42,8 @@ import {
     type HealthcareProfessional,
     type Submission
 } from '@findadoc/graphql'
-import {
-    DEFAULT_SUBMISSION_QUEUES,
-    SelectedModerationListView,
-    useModerationSubmissionsStore
-} from '~/stores/moderationSubmissionsStore'
+import { SelectedModerationListView, useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
+import { DEFAULT_SUBMISSION_QUEUES } from '~/utils/submissionQueues'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import { useCurrentUserAccessStore } from '~/stores/currentUserAccessStore'
@@ -416,7 +413,7 @@ watch(listQuery, query => {
     if (!listsRequested.value || !routeShowsList.value || routeView.value !== viewKey.value) {
         return
     }
-    modSubmissionsStore.rememberDashboardListQuery(viewKey.value, query)
+    modSubmissionsStore.rememberListQuery(viewKey.value, query)
     if (moderationListQueryMatches(route.query, query)) {
         return
     }
@@ -493,14 +490,14 @@ function linkedFacilitiesCell(professional: HealthcareProfessional): string {
 /** Archived rows only appear when the moderator asks for them, and they say so. */
 function archivedBadges(record: { archivedAt?: string | null }): ModerationTableBadge[] {
     return isArchived(record)
-        ? [{ label: t('modDashboardTopbar.archivedBadge'), className: 'bg-warning/80' }]
+        ? [{ label: t('modListTopbar.archivedBadge'), className: 'bg-warning/80' }]
         : []
 }
 
 /** A hidden facility is in the moderator's list but not the public directory, and says so. */
 function hiddenBadges(record: { hiddenAt?: string | null }): ModerationTableBadge[] {
     return isHidden(record)
-        ? [{ label: t('modDashboardTopbar.hiddenBadge'), className: 'bg-info/80' }]
+        ? [{ label: t('modListTopbar.hiddenBadge'), className: 'bg-info/80' }]
         : []
 }
 

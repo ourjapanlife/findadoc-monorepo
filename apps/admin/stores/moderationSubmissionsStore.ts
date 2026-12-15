@@ -3,13 +3,19 @@ import { defineStore } from 'pinia'
 import { computed, ref, type Ref } from 'vue'
 import { fetchSubmissionsWithCount } from '../utils/graphqlHelpers'
 import { submissionSelection } from '@findadoc/web-base/utils/graphqlSelection'
-import { SubmissionQueue } from '@findadoc/graphql'
-import type { Submission, MutationUpdateSubmissionArgs, Mutation, SubmissionSearchFilters } from '@findadoc/graphql'
+import type {
+    Mutation,
+    MutationUpdateSubmissionArgs,
+    Submission,
+    SubmissionQueue,
+    SubmissionSearchFilters
+} from '@findadoc/graphql'
 import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
 import { useTranslation } from '@findadoc/web-base/composables/useTranslation'
 import { hasServerErrors } from '~/utils/moderationUtils'
+import { DEFAULT_SUBMISSION_QUEUES, SUBMISSION_QUEUES } from '~/utils/submissionQueues'
 import { isCorrection } from '~/utils/moderationSubmissionStatus'
 import {
     fetchCorrectionFacilityNames,
@@ -36,22 +42,6 @@ export enum SelectedModerationListView {
     /** Admins: pick a clinic to set up its account. */
     ClinicAccounts = 'CLINIC_ACCOUNTS'
 }
-
-/**
- * The moderation queues, in the order the status chip lists them. The API decides what
- * each holds: New and For review are listings, User feedback is open corrections, and
- * Approved and Declined hold both kinds.
- */
-export const SUBMISSION_QUEUES: readonly SubmissionQueue[] = [
-    SubmissionQueue.New,
-    SubmissionQueue.ForReview,
-    SubmissionQueue.Approved,
-    SubmissionQueue.Rejected,
-    SubmissionQueue.UserFeedback
-]
-
-/** The status chip starts on New and Reset goes back to it. A moderator ticks more queues to add them. */
-export const DEFAULT_SUBMISSION_QUEUES: readonly SubmissionQueue[] = [SubmissionQueue.New]
 
 type SubmissionQueueCounts = Record<SubmissionQueue, number>
 
@@ -80,7 +70,7 @@ export const useModerationSubmissionsStore = defineStore(
         const openCorrectionCounts: Ref<Record<string, number>> = ref({})
 
         const totalSubmissionsCount: Ref<number> = ref(0)
-        // The page lives in the URL (?page=), not in storage. The dashboard restores it from there.
+        // The page lives in the URL (?page=), not in storage. The list restores it from there.
         const currentOffset: Ref<number> = ref(0)
         const itemsPerPage = usePersistentFilters(
             'submissions',
@@ -89,8 +79,8 @@ export const useModerationSubmissionsStore = defineStore(
             MODERATION_PAGE_SIZES
         )
         const listOrder: Ref<ListOrder | null> = ref(null)
-        // The last list query each dashboard view had, so leaving an edit form returns to the same page.
-        const dashboardListQueries: Ref<Record<string, Record<string, string>>> = ref({})
+        // The last list query each section had, so leaving an edit form returns to the same page.
+        const listQueries: Ref<Record<string, Record<string, string>>> = ref({})
         let submissionListRequest = 0
         let submissionSearchTimer: ReturnType<typeof setTimeout> | undefined
         /** True while the latest list request is in flight, so the table shows skeleton rows instead of "no results". */
@@ -295,8 +285,8 @@ export const useModerationSubmissionsStore = defineStore(
             }, SEARCH_DEBOUNCE_MS)
         }
 
-        function rememberDashboardListQuery(view: string, query: Record<string, string>) {
-            dashboardListQueries.value = { ...dashboardListQueries.value, [view]: query }
+        function rememberListQuery(view: string, query: Record<string, string>) {
+            listQueries.value = { ...listQueries.value, [view]: query }
         }
 
         /** Takes the list state from the URL without loading. A pending search is dropped. */
@@ -415,8 +405,8 @@ export const useModerationSubmissionsStore = defineStore(
             isListSearchPending,
             listError,
             restoreListState,
-            dashboardListQueries,
-            rememberDashboardListQuery,
+            listQueries,
+            rememberListQuery,
             fetchStatusCounts,
             submissionsData,
             filteredSubmissionDataForListComponent,

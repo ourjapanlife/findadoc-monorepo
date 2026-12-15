@@ -4,10 +4,10 @@
         data-testid="mod-clinic-accounts"
     >
         <p class="text-sm text-primary-text-muted">
-            {{ t('modDashboardTopbar.clinicAccountsHelp') }}
+            {{ t('modListTopbar.clinicAccountsHelp') }}
         </p>
         <label class="flex w-full min-w-0 flex-col gap-1 text-sm">
-            <span class="font-medium text-primary-text">{{ t('modDashboardTopbar.openClinicDashboard') }}</span>
+            <span class="font-medium text-primary-text">{{ t('modListTopbar.openClinicDashboard') }}</span>
             <select
                 v-model="pickedClinicId"
                 class="field max-w-md"
@@ -59,11 +59,11 @@ const placeholderLabel = computed(() => {
         return t('common.loading')
     }
     if (clinics.value === null) {
-        return t('modDashboardTopbar.clinicsLoadError')
+        return t('modListTopbar.clinicsLoadError')
     }
     return clinics.value.length === 0
-        ? t('modDashboardTopbar.noBookingClinics')
-        : t('modDashboardTopbar.chooseClinic')
+        ? t('modListTopbar.noBookingClinics')
+        : t('modListTopbar.chooseClinic')
 })
 const pickedClinicId = ref('')
 

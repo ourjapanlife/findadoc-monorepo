@@ -94,7 +94,7 @@ import {
 import { useI18n } from '#imports'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { useModerationFormField } from '~/composables/useModerationFormValidation'
-import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
+import ModFieldError from '~/components/moderation/ModFieldError.vue'
 
 /*
  * Every professional has exactly one primary clinical license. Picking one keeps only that

@@ -111,7 +111,7 @@ import { computed, ref, watch } from 'vue'
 import { fetchCities, filterCityOptions, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { useModerationFormField } from '~/composables/useModerationFormValidation'
-import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
+import ModFieldError from '~/components/moderation/ModFieldError.vue'
 
 /**
  * A searchable city field. It lists the official cities of one prefecture, and typing narrows the list.
