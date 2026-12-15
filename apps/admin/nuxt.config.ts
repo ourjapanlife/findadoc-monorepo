@@ -18,12 +18,6 @@ export default defineNuxtConfig({
             meta: [{ name: 'robots', content: 'noindex, nofollow' }]
         }
     },
-    runtimeConfig: {
-        public: {
-            // The admin app's own Auth0 application. Not a secret: it ships to the browser.
-            auth0ClientId: process.env.NUXT_PUBLIC_AUTH0_CLIENT_ID ?? ''
-        }
-    },
     devServer: {
         port: 3001
     },

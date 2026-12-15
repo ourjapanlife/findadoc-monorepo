@@ -25,13 +25,7 @@ Start the admin app and the local API:
 pnpm dev:admin
 ```
 
-The app runs at `http://localhost:3001`. Sign-in needs the admin app's Auth0 client id. Put it in `apps/admin/.env`:
-
-```bash
-NUXT_PUBLIC_AUTH0_CLIENT_ID=<the admin app's client id>
-```
-
-The client id is not a secret, but `.env` files stay out of git. Without one, the app says sign-in is not set up. On localhost, Auth0 keeps the session in localStorage, so a reload keeps you signed in. The deployed app keeps it in memory.
+The app runs at `http://localhost:3001`. It signs in with the site's Auth0 application, so a moderator account on the site works here too. On localhost, Auth0 keeps the session in localStorage, so a reload keeps you signed in. The deployed app keeps it in memory.
 
 The menu links to the local site (`http://localhost:3000`) when the app runs on the local API. Start the site too with `pnpm dev:web` if you want to follow them.
 
@@ -55,9 +49,11 @@ The unit tests in `apps/admin/tests/` cover who may open the app, the menu for e
 
 Publishing waits until the Amplify app exists. The one-time setup is:
 
-1. Create the admin app's Auth0 application (single-page app, same tenant and API). Allow `https://admin.findadoc.jp`, `http://localhost:3001`, and the preview domain `https://*.<admin app id>.amplifyapp.com` as callback, logout, and web origins.
+1. In the site's Auth0 application, add `https://admin.findadoc.jp` and `http://localhost:3001` to Allowed Callback URLs, Allowed Logout URLs, and Allowed Web Origins.
 2. Merge the change. The infra workflow deploys the `FindadocAdmin` stack.
-3. In the repository settings, add the variables `ADMIN_AUTH0_CLIENT_ID` (the client id) and `ADMIN_APP_DEPLOYED` (`true`).
-4. Add the admin app id to `API_AMPLIFY_APP_IDS` in `infra/lib/environment.ts`, so the API accepts its previews.
+3. In the repository settings, add the variable `ADMIN_APP_DEPLOYED` with the value `true`.
+4. Add the admin app id (the stack's `AmplifyAppId` output) to `API_AMPLIFY_APP_IDS` in `infra/lib/environment.ts`, so the API accepts its previews, and add `https://*.<admin app id>.amplifyapp.com` to the same three Auth0 lists.
+
+The admin app shares the site's Auth0 application until sign-in moves to Cognito. A second factor for admin sign-in only comes with that move.
 
 `infra/README.md` has the hosting details.

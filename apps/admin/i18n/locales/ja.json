@@ -23,9 +23,7 @@
       "noAccessTitle": "アクセス権がありません",
       "noAccessMessage": "このアカウントでは Find a Doc のモデレーションや管理はできません。必要な場合は管理者に連絡してください。",
       "errorTitle": "アカウントを確認できませんでした",
-      "errorMessage": "ログインまたは API から応答がありませんでした。ページを再読み込みしてください。",
-      "unconfiguredTitle": "ログインが設定されていません",
-      "unconfiguredMessage": "このビルドには Auth0 のクライアント ID がありません。NUXT_PUBLIC_AUTH0_CLIENT_ID を設定して再ビルドしてください。"
+      "errorMessage": "ログインまたは API から応答がありませんでした。ページを再読み込みしてください。"
     },
     "notFound": {
       "title": "ページが見つかりません",

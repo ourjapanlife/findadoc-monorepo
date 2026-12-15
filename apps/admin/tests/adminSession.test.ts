@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import { ADMIN_SESSION_STATE, adminSessionState, type AdminSessionInput } from '../utils/adminSession'
 
 const signedIn: AdminSessionInput = {
-    configured: true,
     authLoading: false,
     authFailed: false,
     authenticated: true,
@@ -30,9 +29,5 @@ describe('admin session gate', () => {
     it('shows an error when sign-in or the API fails, and never the pages', () => {
         expect(adminSessionState({ ...signedIn, authFailed: true })).toBe(ADMIN_SESSION_STATE.error)
         expect(adminSessionState({ ...signedIn, scopes: null })).toBe(ADMIN_SESSION_STATE.error)
-    })
-
-    it('says sign-in is not set up when the build has no client id', () => {
-        expect(adminSessionState({ ...signedIn, configured: false })).toBe(ADMIN_SESSION_STATE.unconfigured)
     })
 })

@@ -56,8 +56,6 @@ jobs:
           pnpm --filter @findadoc/admin build
         env:
           NODE_OPTIONS: --max-old-space-size=4096
-          # The admin app's Auth0 application. Not a secret: it ships to the browser.
-          NUXT_PUBLIC_AUTH0_CLIENT_ID: ${{ vars.ADMIN_AUTH0_CLIENT_ID }}
           NUXT_PUBLIC_SENTRY_DSN: ${{ secrets.NUXT_PUBLIC_SENTRY_DSN }}
           NUXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ secrets.NUXT_PUBLIC_SENTRY_ENVIRONMENT }}
           NUXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE: ${{ secrets.NUXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE }}

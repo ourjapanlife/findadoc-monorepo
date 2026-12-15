@@ -41,7 +41,6 @@ const scopes = ref<string[] | null | undefined>(undefined)
 const signOut = useAdminSignOut()
 
 const state = computed(() => adminSessionState({
-    configured: true,
     authLoading: auth0.isLoading.value,
     authFailed: auth0.error.value !== undefined && auth0.error.value !== null,
     authenticated: auth0.isAuthenticated.value,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { auth0CacheLocation, auth0ClientId, auth0ClientOptions, safeReturnPath } from '../utils/auth0Config'
+import { AUTH0_CLIENT_ID, auth0CacheLocation, auth0ClientOptions, safeReturnPath } from '../utils/auth0Config'
 
 describe('admin Auth0 settings', () => {
     it('keeps tokens in memory on the deployed origin and in localStorage only on localhost', () => {
@@ -9,16 +9,10 @@ describe('admin Auth0 settings', () => {
         expect(auth0CacheLocation('not a url')).toBe('memory')
     })
 
-    it('treats an empty client id as not configured', () => {
-        expect(auth0ClientId('')).toBeNull()
-        expect(auth0ClientId('   ')).toBeNull()
-        expect(auth0ClientId(undefined)).toBeNull()
-        expect(auth0ClientId('abc123')).toBe('abc123')
-    })
+    it('signs in with the site application and sends the user back to this app', () => {
+        const options = auth0ClientOptions('https://admin.findadoc.jp')
 
-    it('sends the user back to this app', () => {
-        const options = auth0ClientOptions('abc123', 'https://admin.findadoc.jp')
-
+        expect(options.clientId).toBe(AUTH0_CLIENT_ID)
         expect(options.authorizationParams.redirect_uri).toBe('https://admin.findadoc.jp')
         expect(options.authorizationParams.audience).toBe('findadoc')
     })

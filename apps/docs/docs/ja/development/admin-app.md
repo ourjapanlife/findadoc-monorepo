@@ -25,13 +25,7 @@
 pnpm dev:admin
 ```
 
-アプリは `http://localhost:3001` で動きます。ログインには管理アプリの Auth0 クライアント ID が必要です。`apps/admin/.env` に書きます。
-
-```bash
-NUXT_PUBLIC_AUTH0_CLIENT_ID=<管理アプリのクライアント ID>
-```
-
-クライアント ID は秘密ではありませんが、`.env` ファイルは git に入れません。ID がないと、ログインが設定されていないと表示されます。localhost では Auth0 がセッションを localStorage に保存するので、再読み込みしてもログインしたままです。デプロイしたアプリではメモリに保存します。
+アプリは `http://localhost:3001` で動きます。サイトと同じ Auth0 アプリケーションでログインするので、サイトのモデレーターのアカウントがそのまま使えます。localhost では Auth0 がセッションを localStorage に保存するので、再読み込みしてもログインしたままです。デプロイしたアプリではメモリに保存します。
 
 ローカル API で動かしているとき、メニューはローカルのサイト（`http://localhost:3000`）にリンクします。リンク先も開くなら、`pnpm dev:web` でサイトも起動してください。
 
@@ -55,9 +49,11 @@ pnpm --filter @findadoc/admin test
 
 公開は Amplify アプリができるまで待ちます。最初に一度だけ次の作業をします。
 
-1. 管理アプリ用の Auth0 アプリケーション（シングルページアプリ、同じテナントと API）を作ります。コールバック、ログアウト、Web オリジンとして `https://admin.findadoc.jp`、`http://localhost:3001`、プレビューのドメイン `https://*.<管理アプリの ID>.amplifyapp.com` を許可します。
+1. サイトの Auth0 アプリケーションで、Allowed Callback URLs、Allowed Logout URLs、Allowed Web Origins に `https://admin.findadoc.jp` と `http://localhost:3001` を追加します。
 2. 変更をマージします。インフラのワークフローが `FindadocAdmin` スタックをデプロイします。
-3. リポジトリの設定で、変数 `ADMIN_AUTH0_CLIENT_ID`（クライアント ID）と `ADMIN_APP_DEPLOYED`（`true`）を追加します。
-4. API がプレビューを受け付けるように、`infra/lib/environment.ts` の `API_AMPLIFY_APP_IDS` に管理アプリの ID を追加します。
+3. リポジトリの設定で、変数 `ADMIN_APP_DEPLOYED` を値 `true` で追加します。
+4. API がプレビューを受け付けるように、`infra/lib/environment.ts` の `API_AMPLIFY_APP_IDS` に管理アプリの ID（スタックの `AmplifyAppId` 出力）を追加し、同じ三つの Auth0 の一覧に `https://*.<管理アプリの ID>.amplifyapp.com` を追加します。
+
+ログインが Cognito に移るまで、管理アプリはサイトの Auth0 アプリケーションを共有します。管理アプリだけの二要素認証はその移行で入ります。
 
 ホスティングの詳細は `infra/README.md` にあります。

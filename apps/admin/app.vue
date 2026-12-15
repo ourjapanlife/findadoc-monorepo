@@ -1,9 +1,9 @@
 <template>
-    <AdminGate>
+    <AdminSession>
         <NuxtLayout>
             <NuxtPage />
         </NuxtLayout>
-    </AdminGate>
+    </AdminSession>
     <AppToast />
 </template>
 

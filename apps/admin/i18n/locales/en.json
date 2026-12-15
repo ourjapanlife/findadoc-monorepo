@@ -23,9 +23,7 @@
       "noAccessTitle": "No access",
       "noAccessMessage": "This account cannot moderate or manage Find a Doc. If you think it should, ask an admin.",
       "errorTitle": "We could not check your account",
-      "errorMessage": "Sign-in or the API did not answer. Reload the page to try again.",
-      "unconfiguredTitle": "Sign-in is not set up",
-      "unconfiguredMessage": "This build has no Auth0 client id. Set NUXT_PUBLIC_AUTH0_CLIENT_ID and build again."
+      "errorMessage": "Sign-in or the API did not answer. Reload the page to try again."
     },
     "notFound": {
       "title": "Page not found",

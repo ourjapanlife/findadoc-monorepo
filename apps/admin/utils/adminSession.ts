@@ -3,7 +3,6 @@ import { hasAdminAppAccess } from './adminAccess'
 /** What the app shows before any page: nothing renders until the session is `ready`. */
 export const ADMIN_SESSION_STATE = {
     loading: 'loading',
-    unconfigured: 'unconfigured',
     signingIn: 'signing-in',
     noAccess: 'no-access',
     error: 'error',
@@ -13,8 +12,6 @@ export const ADMIN_SESSION_STATE = {
 export type AdminSessionState = typeof ADMIN_SESSION_STATE[keyof typeof ADMIN_SESSION_STATE]
 
 export type AdminSessionInput = {
-    /** A client id is set, so Auth0 is installed. */
-    configured: boolean
     authLoading: boolean
     authFailed: boolean
     authenticated: boolean
@@ -27,9 +24,6 @@ export type AdminSessionInput = {
  * without a moderation or admin scope sees "no access", and no page loads data.
  */
 export function adminSessionState(input: AdminSessionInput): AdminSessionState {
-    if (!input.configured) {
-        return ADMIN_SESSION_STATE.unconfigured
-    }
     if (input.authLoading) {
         return ADMIN_SESSION_STATE.loading
     }
