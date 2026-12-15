@@ -35,8 +35,9 @@ const ID_SEPARATOR = '--'
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 /**
- * Names that already belong to another service. `admin` is held for the staff
- * site that will manage every clinic. A clinic slug cannot use one of these.
+ * Names that belong to another service or are held for the app split: `book`,
+ * `app`, `admin`, and `accounts` are separate apps. A clinic slug cannot use
+ * one of these. `clinic_sites_slug_not_reserved` keeps the same list.
  */
 const RESERVED_HOST_LABELS = new Set([
     'www',
@@ -46,7 +47,16 @@ const RESERVED_HOST_LABELS = new Set([
     'admin',
     'mail',
     'app',
-    'localhost'
+    'localhost',
+    'book',
+    'booking',
+    'accounts',
+    'auth',
+    'clinics',
+    'cdn',
+    'static',
+    'preview',
+    'staging'
 ])
 
 const CLINIC_HOST_PARENTS = ['localhost', 'findadoc.jp'] as const

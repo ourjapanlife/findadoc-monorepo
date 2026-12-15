@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { pendingMigrations, readMigrationFiles } from '../scripts/db/migrations.js'
 import { clinicSiteSeeds, SHOWCASE_CLINIC_SITE_ID, SHOWCASE_FACILITY_ID } from '../scripts/seed/clinicSiteContent.js'
@@ -53,6 +54,16 @@ async function showcaseMigrationSql(): Promise<string> {
         throw new Error('showcase_clinic_site migration is missing')
     }
     return readFile(showcase.file, 'utf8')
+}
+
+/** Quoted names inside the first `<marker> ... )` in a file. */
+function quotedNamesAfter(source: string, marker: string): string[] {
+    const start = source.indexOf(marker)
+    const end = source.indexOf(')', start)
+    if (start === -1 || end === -1) {
+        throw new Error(`${marker} is missing`)
+    }
+    return [...source.slice(start, end).matchAll(/'([a-z]+)'/g)].map(match => match[1] ?? '').sort()
 }
 
 describe('migration files', () => {
@@ -113,5 +124,17 @@ describe('migration files', () => {
             expect(row?.description, locale).toBe(copy.description)
             expect(row?.document, locale).toEqual(JSON.parse(JSON.stringify(copy)))
         }
+    })
+
+    it('reserves the same clinic host labels as the web app', async () => {
+        const files = await readMigrationFiles()
+        const reserved = files.find(file => file.name === 'reserve_clinic_host_labels')
+        if (reserved === undefined) {
+            throw new Error('reserve_clinic_host_labels migration is missing')
+        }
+        const sql = await readFile(reserved.file, 'utf8')
+        const web = await readFile(fileURLToPath(new URL('../../web/utils/clinicLanding.ts', import.meta.url)), 'utf8')
+
+        expect(quotedNamesAfter(sql, 'slug NOT IN (')).toEqual(quotedNamesAfter(web, 'RESERVED_HOST_LABELS = new Set(['))
     })
 })
