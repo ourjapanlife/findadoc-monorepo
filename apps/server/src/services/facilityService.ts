@@ -23,7 +23,12 @@ import { prefectureTranslations, resolvePrefectureKey } from '../../utils/japane
 import { likeContainsPattern, listQueryValue } from '../search/listQuery.js'
 import { nameQueryWords, professionalNameMatches } from '../search/nameSearch.js'
 import { databaseOrderColumn, FACILITY_ORDER_COLUMNS } from '../search/orderColumn.js'
-import { isCityRecordId, resolveFacilityPublication, verificationStatusForUpdate } from './facilityPublication.js'
+import {
+    isCityRecordId,
+    resolveFacilityPublication,
+    resolveOnlineFacilityStatus,
+    verificationStatusForUpdate
+} from './facilityPublication.js'
 import { isAcceptedUpdatePhone, phoneForStorage } from '../validation/validatePhone.js'
 import { isAcceptedUpdateWebsite } from '../validation/validateWebsite.js'
 import { cityExists, findCityBySlug } from './cityService.js'
@@ -815,7 +820,21 @@ export async function createFacility(
         let cityId: string | null = null
         let verificationStatus: string = 'UNVERIFIED_LOCATION'
 
-        if (!isOnline) {
+        if (isOnline) {
+            const onlineStatus = resolveOnlineFacilityStatus({
+                requested: facilityInput.verificationStatus,
+                currentStatus: null,
+                website: facilityInput.contact.website,
+                nameEn: facilityInput.nameEn,
+                nameJa: facilityInput.nameJa
+            })
+
+            if (onlineStatus.hasErrors) {
+                return { data: {} as gqlTypes.Facility, hasErrors: true, errors: onlineStatus.errors }
+            }
+
+            verificationStatus = onlineStatus.data
+        } else {
             const publication = resolveFacilityPublication({
                 cityId: facilityInput.cityId,
                 verificationStatus: facilityInput.verificationStatus
@@ -1232,6 +1251,83 @@ function assertOfflineLocationComplete(
     }
 }
 
+type PublicationPatch = { city_id: string | null, verification_status: string }
+
+/**
+ * City and status to store on an update, or undefined to leave both. An online facility, or one
+ * becoming online, follows resolveOnlineFacilityStatus. An in-person one needs a city to be
+ * confirmed. Throws FacilityUpdateRejected for an expected refusal.
+ */
+async function publicationPatchForUpdate(
+    fields: Partial<gqlTypes.UpdateFacilityInput>,
+    originalFacility: Selectable<FacilitiesTable>
+): Promise<PublicationPatch | undefined> {
+    const online = fields.online ?? originalFacility.online === true
+
+    if (online) {
+        return onlinePublicationPatch(fields, originalFacility)
+    }
+
+    if (fields.cityId === undefined && fields.verificationStatus === undefined) {
+        return undefined
+    }
+
+    const requestedStatus = verificationStatusForUpdate(
+        originalFacility.city_id,
+        originalFacility.verification_status as gqlTypes.FacilityVerificationStatus,
+        fields.cityId,
+        fields.verificationStatus
+    )
+    const publication = resolveFacilityPublication({
+        cityId: fields.cityId !== undefined
+            ? fields.cityId
+            : originalFacility.city_id,
+        verificationStatus: requestedStatus
+    })
+
+    if (publication.hasErrors) {
+        throw new FacilityUpdateRejected({
+            data: {} as gqlTypes.Facility,
+            hasErrors: true,
+            errors: publication.errors
+        })
+    }
+
+    const nextCityId = publication.data.cityId
+
+    if (nextCityId && (!isCityRecordId(nextCityId) || !(await cityExists(nextCityId)))) {
+        throw new FacilityUpdateRejected(invalidCityId())
+    }
+
+    return {
+        city_id: publication.data.cityId,
+        verification_status: publication.data.verificationStatus
+    }
+}
+
+function onlinePublicationPatch(
+    fields: Partial<gqlTypes.UpdateFacilityInput>,
+    originalFacility: Selectable<FacilitiesTable>
+): PublicationPatch {
+    const wasOnline = originalFacility.online === true
+    const storedWebsite = storedContactInput(originalFacility.contact)?.website
+    const status = resolveOnlineFacilityStatus({
+        requested: fields.verificationStatus,
+        currentStatus: wasOnline
+            ? originalFacility.verification_status as gqlTypes.FacilityVerificationStatus
+            : null,
+        website: fields.contact?.website !== undefined ? fields.contact.website : storedWebsite,
+        nameEn: typeof fields.nameEn === 'string' ? fields.nameEn : originalFacility.name_en,
+        nameJa: typeof fields.nameJa === 'string' ? fields.nameJa : originalFacility.name_ja
+    })
+
+    if (status.hasErrors) {
+        throw new FacilityUpdateRejected({ data: {} as gqlTypes.Facility, hasErrors: true, errors: status.errors })
+    }
+
+    return { city_id: null, verification_status: status.data }
+}
+
 /**
  * The write half of updateFacility, inside a caller's transaction. It locks the row, applies the
  * city rules, updates only the fields given, and writes the audit log. An approved correction
@@ -1268,44 +1364,7 @@ export async function updateFacilityInTransaction(
         assertInPersonPinOnLockedRow(fields, originalFacility)
     }
 
-    let publicationPatch: { city_id: string | null, verification_status: string } | undefined
-
-    if (
-        !becomingOnline
-        && (fields.cityId !== undefined || fields.verificationStatus !== undefined)
-    ) {
-        const requestedStatus = verificationStatusForUpdate(
-            originalFacility.city_id,
-            originalFacility.verification_status as gqlTypes.FacilityVerificationStatus,
-            fields.cityId,
-            fields.verificationStatus
-        )
-        const publication = resolveFacilityPublication({
-            cityId: fields.cityId !== undefined
-                ? fields.cityId
-                : originalFacility.city_id,
-            verificationStatus: requestedStatus
-        })
-
-        if (publication.hasErrors) {
-            throw new FacilityUpdateRejected({
-                data: {} as gqlTypes.Facility,
-                hasErrors: true,
-                errors: publication.errors
-            })
-        }
-
-        const nextCityId = publication.data.cityId
-
-        if (nextCityId && (!isCityRecordId(nextCityId) || !(await cityExists(nextCityId)))) {
-            throw new FacilityUpdateRejected(invalidCityId())
-        }
-
-        publicationPatch = {
-            city_id: publication.data.cityId,
-            verification_status: publication.data.verificationStatus
-        }
-    }
+    const publicationPatch = await publicationPatchForUpdate(fields, originalFacility)
 
     // Fetch original HP relations
     const originalRelations = await transaction

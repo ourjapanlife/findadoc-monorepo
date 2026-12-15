@@ -29,6 +29,10 @@ describe('sentenceKeyForServerCode', () => {
     it('tells a moderator that a clinic with an address needs its Google place (#228)', () => {
         expect(sentenceKeyForServerCode(ErrorCode.PLACE_ID_REQUIRED)).toBe('serverErrorMessages.placeIdRequired')
     })
+
+    it('tells a moderator that a confirmed online clinic needs its https website', () => {
+        expect(sentenceKeyForServerCode(ErrorCode.ONLINE_WEBSITE_REQUIRED)).toBe('serverErrorMessages.onlineWebsiteRequired')
+    })
 })
 
 describe('translatedFormError', () => {

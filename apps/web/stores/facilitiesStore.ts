@@ -97,7 +97,7 @@ export type FacilitySectionFields = {
     supportedLanguages: Locale[]
     // Services such as STI testing or PrEP. Empty is unknown.
     careServices: CareService[]
-    // Unverified or confirmed. Confirmed needs a city; without one the API keeps UNVERIFIED_LOCATION.
+    // Unverified or confirmed. Confirmed needs a city, or an https website for an online facility.
     verificationStatus: FacilityVerificationChoice
 
     healthcareProfessionalIds: string[]
@@ -298,7 +298,11 @@ export function getChangedFacilityFieldsForUpdate(
         updatedFields.careServices = nextServices
     }
 
-    const nextVerification = changedVerificationStatus(current.verificationStatus, current.cityId, original)
+    const nextVerification = changedVerificationStatus(
+        current.verificationStatus,
+        { online: current.online === true, cityId: current.cityId },
+        original
+    )
     if (nextVerification) {
         updatedFields.verificationStatus = nextVerification
     }
