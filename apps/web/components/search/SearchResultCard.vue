@@ -64,7 +64,10 @@
             :guide-link="false"
         />
         <CareServicePills :services="result.careServices" />
-        <LanguageChips :names="languages" />
+        <LanguageChips
+            :names="languages"
+            :clinic-caveat="listsClinicOnlyLanguage"
+        />
 
         <!-- With a doctor filter set, say how many of the clinic's doctors it left. -->
         <DoctorMatchMeter
@@ -188,6 +191,12 @@ const languages = computed(() => {
 
     // Named in the reader's language; codes the directory does not list are dropped.
     return spokenLanguageNames([...counts.entries()].sort((a, b) => b[1] - a[1]).map(([code]) => code), locale.value)
+})
+
+/** A language only the clinic lists, which none of the doctors shown speaks, carries the clinic caveat. */
+const listsClinicOnlyLanguage = computed(() => {
+    const spoken = new Set(props.result.healthcareProfessionals.flatMap(professional => professional.spokenLanguages ?? []))
+    return (props.result.supportedLanguages ?? []).some(code => !spoken.has(code))
 })
 
 const professionals = computed(() => props.result.healthcareProfessionals.map(professional => ({

@@ -352,6 +352,15 @@ describe('facilityFacetLinks', () => {
             healthcareProfessionals: []
         }, byPrefecture)).to.deep.equal([])
     })
+
+    it('links the language pages the clinic itself supports', () => {
+        const clinic = (id: string) => ({ ...facility(id, 'Osaka', 'Kita', []), supportedLanguages: [Locale.ZhCn] })
+        const first = clinic('o1')
+        const { byPrefecture } = buildFacetIndex([first, clinic('o2'), clinic('o3')])
+
+        expect(facilityFacetLinks(first, byPrefecture).map(link => link.path))
+            .to.deep.equal(['/osaka/chinese-cn-speaking'])
+    })
 })
 
 describe('combinationFacetLinks (#367)', () => {
