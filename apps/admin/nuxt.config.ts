@@ -28,6 +28,8 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-01-17',
     i18n: {
         locales: i18nLocales.filter(locale => ADMIN_LOCALE_CODES.includes(locale.code)),
+        // The layer adds every site locale; this trims the merged list.
+        bundle: { onlyLocales: ADMIN_LOCALE_CODES },
         strategy: 'no_prefix',
         detectBrowserLanguage: {
             useCookie: false,

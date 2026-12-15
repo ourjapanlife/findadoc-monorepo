@@ -83,7 +83,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-      # Starts the Web workflow after the deploy.
+      # Starts the Web and Admin workflows after the deploy.
       actions: write
     steps:
       - name: Checkout
@@ -130,6 +130,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run web.yml --ref main
+
+      # The same for the admin app, once its Amplify app exists.
+      - name: Publish the admin app
+        if: vars.ADMIN_APP_DEPLOYED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run admin.yml --ref main
 
   headers:
     name: Check the live headers

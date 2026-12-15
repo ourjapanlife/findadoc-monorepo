@@ -27,7 +27,7 @@ pnpm dev:admin
 
 アプリは `http://localhost:3001` で動きます。サイトと同じ Auth0 アプリケーションでログインするので、サイトのモデレーターのアカウントがそのまま使えます。localhost では Auth0 がセッションを localStorage に保存するので、再読み込みしてもログインしたままです。デプロイしたアプリではメモリに保存します。
 
-ローカル API で動かしているとき、メニューはローカルのサイト（`http://localhost:3000`）にリンクします。リンク先も開くなら、`pnpm dev:web` でサイトも起動してください。
+ローカル API で動かしているとき、メニューはローカルのサイト（`http://localhost:3000`）にリンクします。リンク先も開くなら、`pnpm --filter @findadoc/web dev` でサイトだけを起動してください。`pnpm dev:web` は同じポートで二つ目の API を起動してしまいます。
 
 ## テスト
 
@@ -51,7 +51,7 @@ pnpm --filter @findadoc/admin test
 
 1. サイトの Auth0 アプリケーションで、Allowed Callback URLs、Allowed Logout URLs、Allowed Web Origins に `https://admin.findadoc.jp` と `http://localhost:3001` を追加します。
 2. 変更をマージします。インフラのワークフローが `FindadocAdmin` スタックをデプロイします。
-3. リポジトリの設定で、変数 `ADMIN_APP_DEPLOYED` を値 `true` で追加します。
+3. リポジトリの設定で、変数 `ADMIN_APP_DEPLOYED` を値 `true` で追加します。変数を設定しても何も動かないので、一度だけ手で公開します：`gh workflow run admin.yml --ref main`。それ以降は、アプリに触れる `main` への push と、インフラのデプロイのたびに公開されます。
 4. API がプレビューを受け付けるように、`infra/lib/environment.ts` の `API_AMPLIFY_APP_IDS` に管理アプリの ID（スタックの `AmplifyAppId` 出力）を追加し、同じ三つの Auth0 の一覧に `https://*.<管理アプリの ID>.amplifyapp.com` を追加します。
 
 ログインが Cognito に移るまで、管理アプリはサイトの Auth0 アプリケーションを共有します。管理アプリだけの二要素認証はその移行で入ります。

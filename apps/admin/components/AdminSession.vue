@@ -38,24 +38,43 @@ const route = useRoute()
 const auth0 = useAuth0()
 const adminScopes = useAdminScopes()
 const scopes = ref<string[] | null | undefined>(undefined)
+const signInFailed = ref(false)
 const signOut = useAdminSignOut()
+let scopeRequest: Promise<void> | undefined
 
 const state = computed(() => adminSessionState({
     authLoading: auth0.isLoading.value,
-    authFailed: auth0.error.value !== undefined && auth0.error.value !== null,
+    authFailed: signInFailed.value || (auth0.error.value !== undefined && auth0.error.value !== null),
     authenticated: auth0.isAuthenticated.value,
     scopes: scopes.value
 }))
 
-watch(state, async next => {
-    if (next === ADMIN_SESSION_STATE.signingIn) {
+async function signIn() {
+    try {
         await auth0.loginWithRedirect({ appState: { target: safeReturnPath(route.fullPath) } })
+    } catch {
+        // Auth0 rejects before leaving the page, for example when storage is blocked.
+        signInFailed.value = true
+    }
+}
+
+async function loadScopes() {
+    const loaded = await fetchEffectiveScopes()
+    adminScopes.value = loaded ?? []
+    scopes.value = loaded
+}
+
+// Signed in and loading share one state, so watch Auth0 too: its sign-in settles after mount.
+watch([state, auth0.isAuthenticated], async ([next, authenticated]) => {
+    if (next === ADMIN_SESSION_STATE.signingIn) {
+        await signIn()
         return
     }
-    if (next === ADMIN_SESSION_STATE.loading && auth0.isAuthenticated.value && scopes.value === undefined) {
-        const loaded = await fetchEffectiveScopes()
-        adminScopes.value = loaded ?? []
-        scopes.value = loaded
+    if (next === ADMIN_SESSION_STATE.loading && authenticated && scopes.value === undefined && !scopeRequest) {
+        scopeRequest = loadScopes().finally(() => {
+            scopeRequest = undefined
+        })
+        await scopeRequest
     }
 }, { immediate: true })
 </script>

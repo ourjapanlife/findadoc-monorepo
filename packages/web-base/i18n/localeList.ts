@@ -40,7 +40,8 @@ const Locale = {
  * in Japan (Immigration Services Agency, end of 2025): Chinese, Vietnamese, Korean,
  * Tagalog, Nepali, Indonesian, Portuguese, then smaller European communities.
  */
-const i18n: LocaleObject[] = [
+// Typed by string: an app on the layer may bundle only some of them (`bundle.onlyLocales`).
+const i18n: LocaleObject<string>[] = [
     {
         code: Locale.EnUs,
         language: Locale.EnUs,
