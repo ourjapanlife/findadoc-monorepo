@@ -32,17 +32,20 @@ const OWNER = { id: 'member-1', facilityId: FACILITY_ID, email: 'owner@example.c
 const STAFF = { id: 'member-2', facilityId: FACILITY_ID, email: 'staff@example.com', role: ClinicMemberRole.Staff }
 
 function members(): ClinicMember[] {
-    return [OWNER, STAFF].map(member => ({ ...member, claimed: true, createdDate: '' }) as ClinicMember)
+    return [OWNER, STAFF].map(member => ({ ...member, claimed: true, createdDate: '' }))
 }
 
+// An admin who is not a member has role null; a member here is not an admin.
 function clinic(role: ClinicMemberRole | null): BookingClinic {
     return {
         facilityId: FACILITY_ID,
         clinicName: 'Example Clinic',
         role,
+        isAdmin: role === null,
         requestedCount: 0,
+        takesPayment: false,
         branding: null
-    } as unknown as BookingClinic
+    } satisfies BookingClinic
 }
 
 describe('ClinicTeamPanel', () => {

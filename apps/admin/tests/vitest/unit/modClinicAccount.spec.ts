@@ -115,6 +115,43 @@ describe('ModClinicAccount', () => {
         expect(page.find(`[data-testid="mod-clinic-member-${OWNER.id}"]`).exists()).toBe(false)
     })
 
+    it('keeps the latest member refresh when an older one answers last', async () => {
+        const older = deferred<ClinicMemberRow[]>()
+        const newer = deferred<ClinicMemberRow[]>()
+        fetchClinicMembers.mockReturnValueOnce(older.promise).mockReturnValueOnce(newer.promise)
+        const page = await mountAccount()
+        const members = page.findComponent({ name: 'ModClinicMembers' })
+
+        // An invite adds staff, then a removal takes them away again before the first refresh answers.
+        members.vm.$emit('changed')
+        members.vm.$emit('changed')
+        newer.resolve([OWNER])
+        await flushPromises()
+        older.resolve([OWNER, STAFF])
+        await flushPromises()
+
+        expect(page.find(`[data-testid="mod-clinic-member-${STAFF.id}"]`).exists()).toBe(false)
+    })
+
+    it('says when the member list could not be refreshed, and its retry updates only the members', async () => {
+        setClinicAddOn.mockResolvedValue({ ...ADD_ONS_OFF, offersSms: true })
+        fetchClinicMembers.mockResolvedValueOnce(null).mockResolvedValueOnce([OWNER, STAFF])
+        const page = await mountAccount()
+        await page.get(smsBox).setValue(true)
+        await flushPromises()
+
+        page.findComponent({ name: 'ModClinicMembers' }).vm.$emit('changed')
+        await flushPromises()
+        expect(page.find('[data-testid="mod-clinic-members-refresh-error"]').exists()).toBe(true)
+        expect(page.find(`[data-testid="mod-clinic-member-${OWNER.id}"]`).exists()).toBe(true)
+
+        await page.get('[data-testid="mod-clinic-members-refresh-retry"]').trigger('click')
+        await flushPromises()
+        expect(page.find('[data-testid="mod-clinic-members-refresh-error"]').exists()).toBe(false)
+        expect(page.find(`[data-testid="mod-clinic-member-${STAFF.id}"]`).exists()).toBe(true)
+        expect((page.get(smsBox).element as HTMLInputElement).checked).toBe(true)
+    })
+
     it('refreshes only the members after a member change, never the add-ons', async () => {
         setClinicAddOn.mockResolvedValue({ ...ADD_ONS_OFF, offersSms: true })
         fetchClinicMembers.mockResolvedValue([OWNER, STAFF])

@@ -48,6 +48,22 @@
                 />
             </header>
 
+            <div
+                v-if="membersStale"
+                role="alert"
+                class="flex flex-wrap items-center gap-3 rounded-xl border border-error bg-error/10 p-3 text-sm text-primary-text"
+                data-testid="mod-clinic-members-refresh-error"
+            >
+                <span class="min-w-0 flex-1">{{ t('clinicAccount.membersRefreshFailed') }}</span>
+                <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    data-testid="mod-clinic-members-refresh-retry"
+                    @click="reloadMembers"
+                >
+                    {{ t('clinicAccount.retry') }}
+                </button>
+            </div>
             <ModClinicMembers
                 :facility-id="account.clinic.facilityId"
                 :members="account.members"
@@ -126,10 +142,14 @@ const toast = useAppToast()
 const account = ref<ClinicAccountDetail | null | undefined>(undefined)
 const notFound = ref(false)
 const savingAddOn = ref<ClinicAddOn | null>(null)
+// A member change saved, but the list could not be read again: the shown list may be out of date.
+const membersStale = ref(false)
 
 // Each clinic opened is a new load. Only the last one may fill the page, and a request started for an
 // earlier one changes nothing when it answers.
 let loads = 0
+// Member refreshes can overlap (an invite, then a removal). Only the latest one may fill the list.
+let memberRefreshes = 0
 
 async function load(): Promise<void> {
     const current = ++loads
@@ -151,9 +171,14 @@ function shownAccount(facilityId: string): ClinicAccountDetail | null {
 async function reloadMembers(): Promise<void> {
     const facilityId = props.facilityId
     const current = loads
+    const refresh = ++memberRefreshes
     const members = await fetchClinicMembers(facilityId)
-    const shown = current === loads ? shownAccount(facilityId) : null
-    if (members !== null && shown !== null) {
+    const shown = current === loads && refresh === memberRefreshes ? shownAccount(facilityId) : null
+    if (shown === null) {
+        return
+    }
+    membersStale.value = members === null
+    if (members !== null) {
         account.value = { ...shown, members }
     }
 }
@@ -194,6 +219,7 @@ function saveSms(enabled: boolean): void {
 watch(() => props.facilityId, () => {
     account.value = undefined
     savingAddOn.value = null
+    membersStale.value = false
     notFound.value = false
     void load()
 })
