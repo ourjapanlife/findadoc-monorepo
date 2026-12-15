@@ -145,6 +145,10 @@ Find a Doc holds patient booking requests, insurance documents, and health infor
 - Add `data-testid` to anything a Playwright spec selects.
 - GraphQL calls go through `packages/web-base/utils/graphql.ts` and the selections in `graphqlSelection.ts` (see GraphQL types above).
 
+## Admin app
+
+`apps/admin` is `admin.findadoc.jp`, the app moderators and admins sign in to (#422). It is a static Nuxt SPA on `packages/web-base` with its own Auth0 application, Amplify app (`FindadocAdmin`), and workflow (`admin.yml`). It is English and Japanese only. The session gate renders no page until `currentUserAccess` shows a moderation or admin scope, and the menu comes from effective scopes (`apps/admin/utils/adminAccess.ts`); the API stays the real check. Every page is `noindex`, and no analytics loads. The CSP allows scripts from its own origin only: do not add an inline script or an import map, and do not loosen `ADMIN_CONTENT_SECURITY_POLICY` to get one through. Until moderation moves in (#423), its menu links to the site's `/my-page` views.
+
 ## MCP server
 
 The MCP server is a public read-only client of the public API. Keep it that way.

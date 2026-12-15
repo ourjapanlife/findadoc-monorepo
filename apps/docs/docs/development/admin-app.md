@@ -1,0 +1,63 @@
+# Admin App
+
+`apps/admin` is the app moderators and admins sign in to, at `admin.findadoc.jp`. It is a static Nuxt single-page app on the shared layer (`packages/web-base`), with its own Amplify app and its own deploy workflow. It uses the same API as the site.
+
+For now it is a shell: it signs you in, checks what you may do, and links each section to moderation on the site. The moderation pages move into it next.
+
+## Who can use it
+
+- The app checks the session before it shows any page. A signed-out visitor goes to Auth0 and comes back to the same path.
+- A signed-in user needs a moderation or admin scope (`read:submissions`, `write:clinic_memberships`, `read:users`, or `read:logs`). Anyone else sees a "No access" page and the app loads no data.
+- The menu comes from your effective scopes (`currentUserAccess`). Clinic accounts need `write:clinic_memberships`, so a moderator never sees them.
+- The API checks every call again. The app only decides what to show.
+
+The rules live in `apps/admin/utils/adminAccess.ts` and `apps/admin/utils/adminSession.ts`.
+
+## Languages
+
+English and Japanese only. Moderators and admins work in those two languages, and the directory data is held in them. Locale files are `apps/admin/i18n/locales/en.json` and `ja.json`, and `pnpm lint:locales` checks them like the site's. The app picks the language from the browser and keeps no cookie.
+
+## Run it locally
+
+Start the admin app and the local API:
+
+```bash
+pnpm dev:admin
+```
+
+The app runs at `http://localhost:3001`. Sign-in needs the admin app's Auth0 client id. Put it in `apps/admin/.env`:
+
+```bash
+NUXT_PUBLIC_AUTH0_CLIENT_ID=<the admin app's client id>
+```
+
+The client id is not a secret, but `.env` files stay out of git. Without one, the app says sign-in is not set up. On localhost, Auth0 keeps the session in localStorage, so a reload keeps you signed in. The deployed app keeps it in memory.
+
+The menu links to the local site (`http://localhost:3000`) when the app runs on the local API. Start the site too with `pnpm dev:web` if you want to follow them.
+
+## Tests
+
+```bash
+pnpm --filter @findadoc/admin test
+```
+
+The unit tests in `apps/admin/tests/` cover who may open the app, the menu for each role, the sign-in settings, and the inline-script step.
+
+## Security
+
+- Every page is `noindex`, `robots.txt` disallows everything, and Amplify sends `X-Robots-Tag: noindex, nofollow`. No page on the site links to the app.
+- No analytics loads. Sentry uses the same settings as the site (`sendDefaultPii: false`).
+- The Content-Security-Policy is `ADMIN_CONTENT_SECURITY_POLICY` in `infra/lib/adminStack.ts`. Scripts load from the app's own origin only. The build moves every inline script into a file under `/_nuxt/` (`apps/admin/modules/externalInlineScripts.ts`), and it fails if one is left. The only other origins are the API, Auth0, and Sentry.
+
+## Deploy
+
+`.github/workflows/admin.yml` builds the app on every pull request and every push to `main` that touches `apps/admin`, the shared packages, or the workspace files. It publishes to the `findadoc-admin` Amplify app: `main` on a push, and a `pr-<number>` preview on a pull request. `web-preview-cleanup.yml` deletes the preview when the pull request closes. A change only under `apps/admin` does not run the site's workflow. A change in `packages/web-base` runs both.
+
+Publishing waits until the Amplify app exists. The one-time setup is:
+
+1. Create the admin app's Auth0 application (single-page app, same tenant and API). Allow `https://admin.findadoc.jp`, `http://localhost:3001`, and the preview domain `https://*.<admin app id>.amplifyapp.com` as callback, logout, and web origins.
+2. Merge the change. The infra workflow deploys the `FindadocAdmin` stack.
+3. In the repository settings, add the variables `ADMIN_AUTH0_CLIENT_ID` (the client id) and `ADMIN_APP_DEPLOYED` (`true`).
+4. Add the admin app id to `API_AMPLIFY_APP_IDS` in `infra/lib/environment.ts`, so the API accepts its previews.
+
+`infra/README.md` has the hosting details.

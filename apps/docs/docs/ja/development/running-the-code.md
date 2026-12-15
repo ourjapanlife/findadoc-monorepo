@@ -50,6 +50,7 @@ pnpm dev
 | `pnpm dev:web` | サイトとローカルAPI（MCPサーバーなし） |
 | `pnpm dev:seeded` | ローカルデータベースをリセット・シードしてから、サイトとAPI |
 | `pnpm dev:server` | ローカルAPIのみ |
+| `pnpm dev:admin` | 管理アプリとローカルAPI（[管理アプリ](admin-app.md)） |
 | `pnpm dev:mcp` | STDIOのMCPサーバー |
 | `pnpm dev:mcp:http` | Streamable HTTPのMCPサーバー |
 

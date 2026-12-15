@@ -24,6 +24,8 @@ export interface AmplifySiteStackProps extends StackProps {
     customRules: CfnApp.CustomRuleProperty[]
     /** The app's own header rules. The security headers are added to them for every app. */
     headerRules: HeaderRule[]
+    /** A full Content-Security-Policy for every path. Without one, the policy only sets `frame-ancestors`. */
+    contentSecurityPolicy?: string
     repository: string
     // The sub claim before :ref:... or :pull_request, as GitHub issues it.
     subjectPrefix: string
@@ -33,7 +35,7 @@ export interface AmplifySiteStackProps extends StackProps {
 
 /**
  * Sent with every response of every app. HSTS keeps visitors on HTTPS. The frame rules stop another site from
- * framing the booking, sign-in, and dashboard pages. A full Content-Security-Policy is a separate change per app.
+ * framing the booking, sign-in, and dashboard pages. An app may replace the Content-Security-Policy with a full one.
  */
 export const SECURITY_HEADERS = [
     { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
@@ -67,7 +69,7 @@ export class AmplifySiteStack extends Stack {
             description: props.appDescription,
             buildSpec: amplifyBuildSpec(props.packageName, props.outputDirectory),
             customRules: props.customRules,
-            customHeaders: amplifyCustomHeaders(props.headerRules),
+            customHeaders: amplifyCustomHeaders(props.headerRules, props.contentSecurityPolicy),
         })
 
         const branch = new CfnBranch(this, 'ProductionBranch', {
@@ -214,17 +216,28 @@ export function amplifyBuildSpec(packageName: string, outputDirectory: string): 
     ].join('\n')
 }
 
+/** The security headers, with the app's own Content-Security-Policy when it has one. */
+export function securityHeaders(contentSecurityPolicy?: string): HeaderRule['headers'] {
+    if (contentSecurityPolicy === undefined) {
+        return SECURITY_HEADERS
+    }
+    return SECURITY_HEADERS.map(header => header.key === 'Content-Security-Policy'
+        ? { key: header.key, value: contentSecurityPolicy }
+        : header)
+}
+
 /**
  * Amplify custom headers, as customHttp.yml: the app's rules, then the security headers on every path. The
  * Amplify guide does not say whether a request that matches several patterns gets all of them, so an app's
  * rules must not set a security header key.
  */
-export function amplifyCustomHeaders(rules: HeaderRule[]): string {
+export function amplifyCustomHeaders(rules: HeaderRule[], contentSecurityPolicy?: string): string {
     // Values are single-quoted YAML, where a quote is written twice.
     const quoted = (value: string) => `'${value.replaceAll("'", "''")}'`
+    const blocks = [...rules, { pattern: '**', headers: securityHeaders(contentSecurityPolicy) }]
     return [
         'customHeaders:',
-        ...[...rules, { pattern: '**', headers: SECURITY_HEADERS }].flatMap(({ pattern, headers }) => [
+        ...blocks.flatMap(({ pattern, headers }) => [
             `  - pattern: ${quoted(pattern)}`,
             '    headers:',
             ...headers.flatMap(({ key, value }) => [

@@ -50,6 +50,7 @@ This starts the website, the GraphQL API against a local database, and the MCP s
 | `pnpm dev:web` | Site and local API, without the MCP server |
 | `pnpm dev:seeded` | Resets and seeds the local database, then the site and API |
 | `pnpm dev:server` | Local API only |
+| `pnpm dev:admin` | Admin app and local API ([Admin App](admin-app.md)) |
 | `pnpm dev:mcp` | MCP server over STDIO |
 | `pnpm dev:mcp:http` | MCP server over Streamable HTTP |
 

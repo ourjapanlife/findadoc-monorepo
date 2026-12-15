@@ -1,0 +1,36 @@
+{
+  "admin": {
+    "appName": "Find a Doc 管理",
+    "signOut": "ログアウト",
+    "nav": {
+      "label": "管理",
+      "submissions": "投稿",
+      "facilities": "医療機関",
+      "healthcare-professionals": "医療従事者",
+      "clinics": "クリニックのアカウント"
+    },
+    "home": {
+      "title": "モデレーションと管理",
+      "lead": "作業する項目を選んでください。現在、各項目は Find a Doc のサイトで開きます。",
+      "submissions": "公開フォームから届いた新しい掲載と変更を確認します。",
+      "facilities": "クリニックと病院を編集、非表示、アーカイブします。",
+      "healthcare-professionals": "医師と歯科医師、その名前と免許を編集します。",
+      "clinics": "クリニックのアカウントを設定します：メンバーと通訳。"
+    },
+    "session": {
+      "loadingTitle": "アカウントを確認しています",
+      "loadingMessage": "管理アプリを使えるか確認しています。しばらくお待ちください。",
+      "noAccessTitle": "アクセス権がありません",
+      "noAccessMessage": "このアカウントでは Find a Doc のモデレーションや管理はできません。必要な場合は管理者に連絡してください。",
+      "errorTitle": "アカウントを確認できませんでした",
+      "errorMessage": "ログインまたは API から応答がありませんでした。ページを再読み込みしてください。",
+      "unconfiguredTitle": "ログインが設定されていません",
+      "unconfiguredMessage": "このビルドには Auth0 のクライアント ID がありません。NUXT_PUBLIC_AUTH0_CLIENT_ID を設定して再ビルドしてください。"
+    },
+    "notFound": {
+      "title": "ページが見つかりません",
+      "message": "このアドレスに管理ページはありません。",
+      "home": "管理ホームへ"
+    }
+  }
+}
