@@ -233,7 +233,8 @@
         <ModFacilityVerificationField
             v-if="isEditFacilityScreen"
             v-model="fields.verificationStatus"
-            :has-city="Boolean(fields.cityId.trim())"
+            :online="fields.online"
+            :can-confirm="canConfirmFacility(fields)"
         />
     </template>
     <ModAccordion
@@ -270,6 +271,7 @@ import {
 import { formErrorKey } from '@findadoc/web-base/utils/formErrorMessage'
 import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
 import { cityAfterPick, type SavedFacilityAddress } from '~/utils/facilityFormLocation'
+import { canConfirmFacility } from '~/utils/facilityVerification'
 import {
     mapsFilledFieldsUnchanged,
     type FacilityMapsFillTarget,

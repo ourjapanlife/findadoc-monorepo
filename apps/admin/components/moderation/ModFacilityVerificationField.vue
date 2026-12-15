@@ -6,8 +6,11 @@
         <legend class="mb-2 text-sm font-medium text-primary-text">
             {{ t('modFacilitySection.verificationLabel') }}
         </legend>
-        <p class="m-0 text-sm text-primary-text-muted">
-            {{ t('modFacilitySection.verificationHint') }}
+        <p
+            class="m-0 text-sm text-primary-text-muted"
+            data-testid="mod-facility-section-verification-hint"
+        >
+            {{ online ? t('modFacilitySection.verificationOnlineHint') : t('modFacilitySection.verificationHint') }}
         </p>
         <label
             v-for="option in options"
@@ -26,7 +29,14 @@
             <span>{{ option.label }}</span>
         </label>
         <p
-            v-if="!hasCity"
+            v-if="!canConfirm && online"
+            class="m-0 text-sm text-primary-text-muted"
+            data-testid="mod-facility-section-verification-needs-website"
+        >
+            {{ t('modFacilitySection.verificationNeedsWebsite') }}
+        </p>
+        <p
+            v-else-if="!canConfirm"
             class="m-0 text-sm text-primary-text-muted"
             data-testid="mod-facility-section-verification-needs-city"
         >
@@ -44,10 +54,11 @@ import type { FacilityVerificationChoice } from '~/utils/facilityVerification'
 
 /**
  * Unverified or confirmed. A confirmed clinic shows the small "See an error?" link instead of the
- * "Help us confirm this listing" card (docs/facility-corrections.md). The API confirms only a
- * facility with a city, so confirmed is unavailable until the form has one.
+ * "Help us confirm this listing" card (docs/facility-corrections.md). The API confirms an
+ * in-person facility only with a city, and an online one only with its https website, so
+ * confirmed is unavailable until the form has it (`canConfirmFacility`).
  */
-const props = defineProps<{ hasCity: boolean }>()
+const props = defineProps<{ canConfirm: boolean, online: boolean }>()
 
 const { t } = useI18n()
 const isEditing = useModerationFormEditing()
@@ -55,9 +66,16 @@ const radioName = `facility-verification-${useId()}`
 
 const choice = defineModel<FacilityVerificationChoice>({ required: true })
 
-// Clearing the city takes the confirmation with it, as the API would.
-watch(() => props.hasCity, hasCity => {
-    if (!hasCity) {
+// Clearing what confirmed needs takes the confirmation with it, as the API would. A moderator
+// who switches between in person and online confirms again: the two check different things.
+// Loading saved data happens in preview, so only an edit resets the choice.
+watch(() => props.canConfirm, canConfirm => {
+    if (!canConfirm) {
+        choice.value = FacilityVerificationStatus.Unverified
+    }
+})
+watch(() => props.online, () => {
+    if (isEditing.value) {
         choice.value = FacilityVerificationStatus.Unverified
     }
 })
@@ -73,7 +91,7 @@ const options = computed(() => [
         value: FacilityVerificationStatus.Confirmed,
         label: t('modFacilitySection.verificationConfirmed'),
         testId: 'mod-facility-section-verification-confirmed',
-        disabled: !props.hasCity
+        disabled: !props.canConfirm
     }
 ])
 </script>
