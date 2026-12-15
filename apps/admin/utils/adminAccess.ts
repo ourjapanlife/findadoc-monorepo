@@ -74,3 +74,8 @@ export const LOCAL_SITE_ORIGIN = 'http://localhost:3000'
 export function siteOrigin(useLocalApi: boolean): string {
     return useLocalApi ? LOCAL_SITE_ORIGIN : PRODUCTION_SITE_ORIGIN
 }
+
+/** Whether a nav entry is the current page. A link to the site never is. */
+export function isAdminNavActive(path: string, href: string): boolean {
+    return href.startsWith('/') && (path === href || path.startsWith(`${href}/`))
+}

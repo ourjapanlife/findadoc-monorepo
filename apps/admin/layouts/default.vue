@@ -9,7 +9,7 @@
             class="sticky top-0 z-30 w-full border-b border-accent-bg bg-primary-bg/90 backdrop-blur-md"
         >
             <div class="px-6 landscape:px-12">
-                <div class="page-container flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
+                <div class="page-container flex h-16 items-center justify-between gap-4">
                     <NuxtLink
                         to="/"
                         data-testid="admin-logo"
@@ -20,8 +20,8 @@
                             class="size-9 shrink-0 fill-primary transition-colors group-hover:fill-primary-hover"
                         />
                         <span
-                            class="sr-only text-base leading-none font-semibold text-primary transition-colors
-                                group-hover:text-primary-hover sm:not-sr-only"
+                            class="text-base leading-none font-semibold text-primary transition-colors
+                                group-hover:text-primary-hover"
                         >
                             {{ t('common.siteName') }}
                         </span>
@@ -34,9 +34,9 @@
                     </NuxtLink>
                     <nav
                         :aria-label="t('admin.nav.label')"
-                        class="order-last w-full lg:order-0 lg:w-auto"
+                        class="hidden lg:block"
                     >
-                        <ul class="flex flex-wrap items-center gap-1">
+                        <ul class="flex items-center gap-1">
                             <li
                                 v-for="entry in entries"
                                 :key="entry.id"
@@ -45,7 +45,7 @@
                                     :to="entry.href"
                                     :external="entry.external"
                                     :class="navLinkClass(entry.href)"
-                                    :aria-current="isActive(entry.href) ? 'page' : undefined"
+                                    :aria-current="isAdminNavActive(route.path, entry.href) ? 'page' : undefined"
                                     :data-testid="`admin-nav-${entry.id}`"
                                 >
                                     {{ t(`admin.nav.${entry.id}`) }}
@@ -55,13 +55,14 @@
                     </nav>
                     <button
                         type="button"
-                        class="inline-flex h-10 items-center rounded-lg px-3 font-medium text-primary-text-muted
-                            transition-colors hover:bg-accent-bg/60 hover:text-primary-text"
+                        class="hidden h-10 items-center rounded-lg px-3 font-medium text-primary-text-muted
+                            transition-colors hover:bg-accent-bg/60 hover:text-primary-text lg:inline-flex"
                         data-testid="admin-sign-out"
                         @click="signOut"
                     >
                         {{ t('admin.signOut') }}
                     </button>
+                    <AdminMenu class="lg:hidden" />
                 </div>
             </div>
         </header>
@@ -70,19 +71,17 @@
 </template>
 
 <script setup lang="ts">
+import { isAdminNavActive } from '~/utils/adminAccess'
+
 const { t } = useI18n()
 const route = useRoute()
 const signOut = useAdminSignOut()
 const entries = useAdminNavEntries()
 
-function isActive(href: string): boolean {
-    return href.startsWith('/') && (route.path === href || route.path.startsWith(`${href}/`))
-}
-
 function navLinkClass(href: string): string {
     const base = 'inline-flex h-10 items-center whitespace-nowrap rounded-lg px-3 font-medium transition-colors'
 
-    return isActive(href)
+    return isAdminNavActive(route.path, href)
         ? `${base} bg-primary/10 text-primary-hover`
         : `${base} text-primary-text-muted hover:bg-accent-bg/60 hover:text-primary-text`
 }

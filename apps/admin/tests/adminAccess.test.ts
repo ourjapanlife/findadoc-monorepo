@@ -3,6 +3,7 @@ import {
     ADMIN_NAV_ID,
     adminNavEntries,
     hasAdminAppAccess,
+    isAdminNavActive,
     LOCAL_SITE_ORIGIN,
     PRODUCTION_SITE_ORIGIN,
     siteOrigin
@@ -55,5 +56,20 @@ describe('admin menu', () => {
         expect(first?.href).toBe('https://www.findadoc.jp/my-page?view=submissions')
         expect(siteOrigin(true)).toBe(LOCAL_SITE_ORIGIN)
         expect(siteOrigin(false)).toBe(PRODUCTION_SITE_ORIGIN)
+    })
+})
+
+describe('isAdminNavActive', () => {
+    it('marks the section and the pages under it', () => {
+        expect(isAdminNavActive('/submissions', '/submissions')).toBe(true)
+        expect(isAdminNavActive('/submissions/abc', '/submissions')).toBe(true)
+    })
+
+    it('does not mark a section that only shares a prefix', () => {
+        expect(isAdminNavActive('/submissions-archive', '/submissions')).toBe(false)
+    })
+
+    it('never marks a link to the site', () => {
+        expect(isAdminNavActive('/my-page', `${PRODUCTION_SITE_ORIGIN}/my-page?view=submissions`)).toBe(false)
     })
 })
