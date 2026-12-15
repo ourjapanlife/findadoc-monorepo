@@ -154,6 +154,7 @@ type SitemapFacilityRow = {
     nameEn?: string | null
     updatedDate?: string | null
     online?: boolean | null
+    supportedLanguages?: Locale[] | null
     contact?: {
         address?: {
             cityEn?: string | null

@@ -367,13 +367,15 @@ export function professionalFacetLinks(
 }
 
 /**
- * Facet pages this facility's staff qualify for in its prefecture. Uses the same
- * thresholded catalog as professional pages so thin combinations stay unlinkable.
+ * Facet pages this facility qualifies for in its prefecture: its staff's specialties and
+ * languages, and the clinic's own languages. Uses the same thresholded catalog as professional
+ * pages so thin combinations stay unlinkable.
  */
 export function facilityFacetLinks(
     facility: {
         online?: boolean | null
         contact?: { address?: { prefectureEn?: string | null } | null } | null
+        supportedLanguages?: readonly Locale[] | null
         healthcareProfessionals?: readonly {
             specialties?: Specialty[] | null
             spokenLanguages?: Locale[] | null
@@ -386,14 +388,19 @@ export function facilityFacetLinks(
     }
 
     const professionals = facility.healthcareProfessionals ?? []
-    if (!professionals.length) {
+    // The clinic's own languages put it on those language pages, so link them too.
+    const languages = [
+        ...professionals.flatMap(professional => professional.spokenLanguages ?? []),
+        ...facility.supportedLanguages ?? []
+    ]
+    if (!professionals.length && !languages.length) {
         return []
     }
 
     return professionalFacetLinks(
         {
             specialties: [...new Set(professionals.flatMap(professional => professional.specialties ?? []))],
-            spokenLanguages: [...new Set(professionals.flatMap(professional => professional.spokenLanguages ?? []))]
+            spokenLanguages: [...new Set(languages)]
         },
         [facility],
         byPrefecture
