@@ -89,10 +89,15 @@ import type { BookingForm } from '@findadoc/graphql'
 import { isValidWebsite } from '@findadoc/utils'
 import { fetchClinicById } from '~/utils/clinicFacility'
 import { clinicLandingPath } from '~/utils/clinicLanding'
-import { facilityPath } from '~/utils/clinicPath'
-import { localizedPath } from '~/utils/localePath'
-import { facilityEmail, facilityPhone, facilityPhoneHref, type FacilitySearchResult } from '~/utils/searchDirectory'
-import { isJapaneseLocale } from '~/utils/activeLocale'
+import { facilityPath } from '@findadoc/web-base/utils/clinicPath'
+import { localizedPath } from '@findadoc/web-base/utils/localePath'
+import {
+    facilityEmail,
+    facilityPhone,
+    facilityPhoneHref,
+    type FacilitySearchResult
+} from '@findadoc/web-base/utils/searchDirectory'
+import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
 import { patientClinicName } from '~/utils/booking/clinicBranding'
 
 /**

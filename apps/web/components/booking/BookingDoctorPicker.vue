@@ -126,7 +126,7 @@ import {
     sortedPractitioners,
     type InterpreterLanguages
 } from '~/utils/booking/practitioners'
-import { languageName } from '~/utils/languageName'
+import { languageName } from '@findadoc/web-base/utils/languageName'
 
 /**
  * The patient picks the languages they need and, optionally, a doctor. Only

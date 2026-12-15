@@ -65,7 +65,7 @@ import { useClinicBranding } from '~/composables/useClinicBranding'
 import { patientClinicName } from '~/utils/booking/clinicBranding'
 import { fetchBookingAvailable, fetchBookingForm } from '~/utils/booking/formQuery'
 import { bookingClinicPath, bookingQueryFromRoute } from '~/utils/booking/paths'
-import { formatPageTitle } from '~/utils/site'
+import { formatPageTitle } from '@findadoc/web-base/utils/site'
 
 /**
  * Find a Doc Book surface: `/book/{facility-id}`. Behind the same preview cookie as the

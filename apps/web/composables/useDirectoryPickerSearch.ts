@@ -1,5 +1,5 @@
 import { onScopeDispose, ref, type Ref } from 'vue'
-import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
+import { SEARCH_DEBOUNCE_MS } from '@findadoc/web-base/utils/searchDelay'
 
 type PickerSearch<T> = ((filteredItems: Ref<T[]>, inputValue: string) => void) & {
     cancel: () => void

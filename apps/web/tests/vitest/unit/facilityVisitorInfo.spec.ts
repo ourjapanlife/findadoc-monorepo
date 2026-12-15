@@ -2,7 +2,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 import { Locale, OpeningDay, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
 import SearchResultDetails from '~/components/search/SearchResultDetails.vue'
-import type { FacilitySearchResult } from '~/utils/searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 function facility(fields: Partial<Facility> = {}): FacilitySearchResult {
     return {

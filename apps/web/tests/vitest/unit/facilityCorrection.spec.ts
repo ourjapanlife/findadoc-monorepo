@@ -22,7 +22,7 @@ import {
     toggleCorrectionReason,
     visibleCorrectionFields,
     type CorrectionBaseline
-} from '@/utils/facilityCorrection'
+} from '@findadoc/web-base/utils/facilityCorrection'
 import { correctionSubmittedProps } from '@/utils/analyticsEvents'
 import { ErrorCode } from '@findadoc/web-base/typedefs/serverResponse'
 

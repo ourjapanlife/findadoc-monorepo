@@ -15,7 +15,8 @@ export default defineNuxtConfig({
     modules: [
         '@nuxtjs/i18n',
         '@pinia/nuxt',
-        '@nuxt/eslint'
+        '@nuxt/eslint',
+        'nuxt-svgo'
     ],
     components: [
         {
@@ -82,5 +83,9 @@ export default defineNuxtConfig({
         defaultLocale: 'en-US',
         langDir: 'locales',
         vueI18n: './i18n.config.ts'
+    },
+    // `import Icon from '...svg'` is a Vue component.
+    svgo: {
+        defaultImport: 'component'
     }
 })

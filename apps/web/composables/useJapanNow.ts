@@ -1,5 +1,5 @@
 import { onMounted, onUnmounted, ref, type Ref } from 'vue'
-import { japanMoment, type JapanMoment } from '~/utils/searchOpenTime'
+import { japanMoment, type JapanMoment } from '@findadoc/web-base/utils/searchOpenTime'
 
 const REFRESH_MS = 60 * 1000
 

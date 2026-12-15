@@ -91,6 +91,7 @@
 </template>
 
 <script setup lang="ts">
+import { useModalStore } from '@findadoc/web-base/stores/modalStore'
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'

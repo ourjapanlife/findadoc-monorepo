@@ -7,7 +7,7 @@ import {
     switchableLocaleCodes,
     withDirectoryLocaleVariants
 } from '@/utils/directoryLocales'
-import { DIRECTORY_PRERENDER_LOCALE_CODES, HUB_PRERENDER_LOCALE_CODES, LOCALE_CODES } from '@/utils/localePath'
+import { DIRECTORY_PRERENDER_LOCALE_CODES, HUB_PRERENDER_LOCALE_CODES, LOCALE_CODES } from '@findadoc/web-base/utils/localePath'
 
 describe('directoryLocaleCodesForPath', () => {
     it('gives hub and facet pages the wider locale list', () => {

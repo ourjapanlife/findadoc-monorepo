@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
 import { computed, ref, watch, type Ref } from 'vue'
-import type { SearchFilters } from '~/utils/searchDirectory'
-import type { JapanRegion } from '~/utils/japanRegions'
-import type { SearchSort } from '~/utils/nearMe'
-import { DEFAULT_OPEN_TIME, type OpenTime } from '~/utils/searchOpenTime'
-import type { DoctorGender, InsuranceFilter, ProfessionalType } from '~/utils/searchMoreFilters'
+import type { SearchFilters } from '@findadoc/web-base/utils/searchDirectory'
+import type { JapanRegion } from '@findadoc/web-base/utils/japanRegions'
+import type { SearchSort } from '@findadoc/web-base/utils/nearMe'
+import { DEFAULT_OPEN_TIME, type OpenTime } from '@findadoc/web-base/utils/searchOpenTime'
+import type { DoctorGender, InsuranceFilter, ProfessionalType } from '@findadoc/web-base/utils/searchMoreFilters'
 import type { CareService, Locale, PaymentType, Specialty, SpecialtyCategory } from '@findadoc/graphql'
 
 /** Results shown per "load more" step. */

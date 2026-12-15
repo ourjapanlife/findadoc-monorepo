@@ -9,7 +9,7 @@ import {
 import { directoryStatsFrom } from '../directoryStats'
 import { prefectureHubPaths } from '../hubIndex'
 import { withDirectoryLocaleVariants } from '../directoryLocales'
-import { DIRECTORY_PRERENDER_LOCALE_CODES, HUB_PRERENDER_LOCALE_CODES } from '../localePath'
+import { DIRECTORY_PRERENDER_LOCALE_CODES, HUB_PRERENDER_LOCALE_CODES } from '@findadoc/web-base/utils/localePath'
 import { PRERENDER_DIRECTORY_FILE_ENV, readPrerenderDirectorySnapshot } from '../prerenderDirectorySnapshot'
 import { isPrimaryPrerenderShard, pathsForShard, prerenderShardFromEnv } from '../prerenderShard'
 

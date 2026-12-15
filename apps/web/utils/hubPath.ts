@@ -1,5 +1,5 @@
-import { locationCitySlug, locationPrefectureSlug } from './clinicPath'
-import { LOCALE_CODES } from './localePath'
+import { locationCitySlug, locationPrefectureSlug } from '@findadoc/web-base/utils/clinicPath'
+import { LOCALE_CODES } from '@findadoc/web-base/utils/localePath'
 
 /**
  * First path segments that already belong to a real page. A geography hub at

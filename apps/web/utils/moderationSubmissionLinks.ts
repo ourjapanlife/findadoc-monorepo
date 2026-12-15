@@ -1,4 +1,4 @@
-import { stableStringify } from '~/utils/stableStringify'
+import { stableStringify } from '@findadoc/web-base/utils/stableStringify'
 
 /** The facility section keys that linking a clinic changes by itself: only the link list. */
 export const FACILITY_LINK_KEYS = ['healthcareProfessionalIds'] as const

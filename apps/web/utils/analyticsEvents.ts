@@ -8,7 +8,7 @@ import {
     facilityPhone,
     facilityWebsiteUrl,
     type FacilitySearchResult
-} from '~/utils/searchDirectory'
+} from '@findadoc/web-base/utils/searchDirectory'
 import {
     DOCTOR_GENDERS,
     INSURANCE_FILTERS,
@@ -17,7 +17,7 @@ import {
     type DoctorGender,
     type InsuranceFilter,
     type ProfessionalType
-} from '~/utils/searchMoreFilters'
+} from '@findadoc/web-base/utils/searchMoreFilters'
 
 /**
  * Every product event and the only properties it may carry.

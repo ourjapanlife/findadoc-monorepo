@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { Locale, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
 import SearchResultCard from '~/components/search/SearchResultCard.vue'
 import SearchResultDetails from '~/components/search/SearchResultDetails.vue'
-import type { FacilitySearchResult } from '~/utils/searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 function result(healthcareProfessionals: HealthcareProfessional[]): FacilitySearchResult {
     return {

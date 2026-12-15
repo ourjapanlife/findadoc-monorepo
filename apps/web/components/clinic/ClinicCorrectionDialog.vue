@@ -241,7 +241,7 @@ import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
 import { useScrollLock } from '@findadoc/web-base/composables/useScrollLock'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { useFacilityCorrectionStore } from '~/stores/facilityCorrectionStore'
-import { isJapaneseLocale } from '~/utils/activeLocale'
+import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
 import { correctionSubmittedProps } from '~/utils/analyticsEvents'
 import {
     CORRECTION_REASON_OPTIONS,
@@ -257,7 +257,7 @@ import {
     type CorrectionBaseline,
     type CorrectionDraft,
     type CorrectionRefusal
-} from '~/utils/facilityCorrection'
+} from '@findadoc/web-base/utils/facilityCorrection'
 
 /**
  * The correction form as a modal, so the visitor stays on the clinic page.

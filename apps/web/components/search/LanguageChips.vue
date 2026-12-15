@@ -38,7 +38,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import LabeledChipGroup from '~/components/search/LabeledChipGroup.vue'
-import SVGTranslateIcon from '~/assets/icons/translate-icon.svg'
+import SVGTranslateIcon from '@findadoc/web-base/assets/icons/translate-icon.svg'
 
 /**
  * Language names as neutral chips under a "Languages spoken" heading. `clinicCaveat` adds the

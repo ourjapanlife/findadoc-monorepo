@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { isValidWebsite } from '@findadoc/utils'
-import { validateOnlineClinicWebsite } from '~/utils/formValidations'
+import { validateOnlineClinicWebsite } from '@findadoc/web-base/utils/formValidations'
 
 describe('validateOnlineClinicWebsite', () => {
     it.each([

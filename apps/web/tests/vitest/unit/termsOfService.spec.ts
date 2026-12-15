@@ -2,7 +2,7 @@
 import { expect } from 'chai'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { localizedPath } from '@/utils/localePath'
+import { localizedPath } from '@findadoc/web-base/utils/localePath'
 import { pageDescriptionKeyForPath } from '@/utils/pageTitles'
 import { TERMS_SECTIONS, termsBlocks, termsSectionKeys } from '@/utils/termsOfService'
 

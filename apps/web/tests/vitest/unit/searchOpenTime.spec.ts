@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { OpeningDay, type OpeningHours } from '@findadoc/graphql'
-import { buildSearchQuery, parseSearchQuery } from '~/utils/searchDirectory'
+import { buildSearchQuery, parseSearchQuery } from '@findadoc/web-base/utils/searchDirectory'
 import {
     openStatusLabelKey,
     availableOpenTimesFor,
@@ -9,7 +9,7 @@ import {
     OPEN_TIME,
     openStatus,
     sortByOpenTime
-} from '~/utils/searchOpenTime'
+} from '@findadoc/web-base/utils/searchOpenTime'
 
 function block(day: OpeningDay, opens: string, closes: string): OpeningHours {
     return { day, opens, closes } as OpeningHours

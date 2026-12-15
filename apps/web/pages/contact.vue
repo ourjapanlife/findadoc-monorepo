@@ -56,7 +56,7 @@
 <script setup lang="ts">
 import { useLocaleLink } from '~/composables/useLocaleLink'
 import { useI18n } from 'vue-i18n'
-import { CONTACT_EMAIL, CONTACT_MAILTO } from '~/utils/site'
+import { CONTACT_EMAIL, CONTACT_MAILTO } from '@findadoc/web-base/utils/site'
 
 const { linkTo } = useLocaleLink()
 

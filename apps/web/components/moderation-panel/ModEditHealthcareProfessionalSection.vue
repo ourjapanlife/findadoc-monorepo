@@ -97,20 +97,21 @@
 </template>
 
 <script lang="ts" setup>
+import { useLoadingStore } from '@findadoc/web-base/stores/loadingStore'
 import { computed, nextTick, onUnmounted, ref, watch, type Ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import { useModerationScreenStore } from '~/stores/moderationScreenStore'
-import { useLocaleStore } from '~/stores/localeStore'
+import { useLocaleStore } from '@findadoc/web-base/stores/localeStore'
 import { NameReviewStatus, type Locale } from '@findadoc/graphql'
 import { SPOKEN_LANGUAGE_CHOICES, spokenLanguageMatches } from '~/utils/spokenLanguagePicker'
 import { withoutIndex } from '~/utils/moderationSearchUtils'
 import { useI18n } from '#imports'
 import { useModerationFormField } from '~/composables/useModerationFormValidation'
 import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
-import { stableStringify } from '~/utils/stableStringify'
+import { stableStringify } from '@findadoc/web-base/utils/stableStringify'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
 import { provideModerationFormEditing, useModerationFormEditing } from '~/composables/useModerationFormMode'
 // Keeps track of if the search bar inputs have been autofilled with existing facilities

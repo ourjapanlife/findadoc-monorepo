@@ -62,7 +62,7 @@ import {
     paymentTypeLabel,
     togglePaymentBrand,
     togglePaymentType
-} from '~/utils/paymentOptions'
+} from '@findadoc/web-base/utils/paymentOptions'
 
 /**
  * Payment types and card or app brands from the controlled list. Nothing checked is

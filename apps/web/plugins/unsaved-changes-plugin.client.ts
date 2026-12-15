@@ -1,7 +1,7 @@
 import type { Pinia } from 'pinia'
 import type { Router } from 'vue-router'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
-import { isLocaleOnlyNavigation } from '~/utils/localePath'
+import { isLocaleOnlyNavigation } from '@findadoc/web-base/utils/localePath'
 
 export default defineNuxtPlugin({
     name: 'unsaved-changes',

@@ -147,7 +147,7 @@ import {
     fetchClinicPractitioners
 } from '~/utils/booking/staffQuery'
 import { practitionerName } from '~/utils/booking/practitioners'
-import { expandWeeklyHours, JAPAN_TIME_ZONE, jstMidnight, subtractRanges } from '~/utils/booking/japanTime'
+import { expandWeeklyHours, JAPAN_TIME_ZONE, jstMidnight, subtractRanges } from '@findadoc/web-base/utils/booking/japanTime'
 import { appointmentStatusLabelKey } from '~/utils/booking/appointmentStatus'
 import { repeatLabel } from '~/utils/booking/weeklyHoursBlocks'
 import { intlLocale } from '~/utils/intlLocale'

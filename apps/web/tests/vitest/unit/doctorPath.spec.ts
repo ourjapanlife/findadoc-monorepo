@@ -7,7 +7,7 @@ import {
     professionalPath,
     professionalSlugName
 } from '@/utils/doctorPath'
-import { formatPageTitle, SITE_TITLE } from '@/utils/site'
+import { formatPageTitle, SITE_TITLE } from '@findadoc/web-base/utils/site'
 import { joinDoctorDirectory } from '@/utils/clinicPrerender'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
 import { Locale } from '@findadoc/graphql'

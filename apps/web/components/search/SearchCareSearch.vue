@@ -181,8 +181,8 @@ import {
     type CareSuggestion
 } from '~/utils/careSearch'
 import { useDebouncedText } from '~/composables/useDebouncedText'
-import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
-import { hubPlaceName } from '~/utils/hubLabels'
+import { CATEGORY_LABEL_KEYS } from '@findadoc/web-base/utils/specialtyLabelKeys'
+import { hubPlaceName } from '@findadoc/web-base/utils/hubLabels'
 import { INOCHI_NO_DENWA, TELL_LIFELINE } from '~/utils/crisisLines'
 
 const props = defineProps<{

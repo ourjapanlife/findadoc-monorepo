@@ -67,8 +67,8 @@ import { definePageMeta, navigateTo, useHead } from '#imports'
 import ClinicRequestCountBadge from '~/components/booking/ClinicRequestCountBadge.vue'
 import { useAuthStore } from '~/stores/authStore'
 import { useMyBookingClinicsStore } from '~/stores/myBookingClinicsStore'
-import { localizedPath } from '~/utils/localePath'
-import { formatPageTitle } from '~/utils/site'
+import { localizedPath } from '@findadoc/web-base/utils/localePath'
+import { formatPageTitle } from '@findadoc/web-base/utils/site'
 
 /**
  * `/clinic-dashboard`: the clinics this account belongs to. Loading it claims

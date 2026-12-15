@@ -1,4 +1,4 @@
-import { isLocaleOnlyNavigation } from './localePath'
+import { isLocaleOnlyNavigation } from '@findadoc/web-base/utils/localePath'
 
 type RouteLike = { path: string, fullPath: string, matched: readonly unknown[] }
 

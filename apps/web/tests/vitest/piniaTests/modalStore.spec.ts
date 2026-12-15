@@ -1,6 +1,6 @@
 import { setActivePinia, createPinia } from 'pinia'
 import { expect } from 'chai'
-import { useModalStore } from '@/stores/modalStore'
+import { useModalStore } from '@findadoc/web-base/stores/modalStore'
 
 describe('ModalStore', () => {
     beforeEach(() => {

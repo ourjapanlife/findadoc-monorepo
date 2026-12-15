@@ -43,8 +43,8 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { JapaneseInsurance } from '@findadoc/graphql'
 import LabeledChipGroup from '~/components/search/LabeledChipGroup.vue'
-import { INSURANCE_GUIDE_PATH } from '~/utils/japaneseInsurance'
-import { localizedPath } from '~/utils/localePath'
+import { INSURANCE_GUIDE_PATH } from '@findadoc/web-base/utils/japaneseInsurance'
+import { localizedPath } from '@findadoc/web-base/utils/localePath'
 
 /**
  * A clinic's Japanese public health insurance answer: one neutral pill under a "Japanese health

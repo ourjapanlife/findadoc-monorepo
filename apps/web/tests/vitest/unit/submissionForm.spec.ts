@@ -12,10 +12,10 @@ import { useSubmissionStore } from '~/stores/submissionStore'
 
 const fetchMapsPlaceDetails = vi.fn()
 
-vi.mock('~/utils/mapsPlaceDetails', () => ({
+vi.mock('@findadoc/web-base/utils/mapsPlaceDetails', () => ({
     fetchMapsPlaceDetails: (...args: unknown[]) => fetchMapsPlaceDetails(...args)
 }))
-vi.mock('~/utils/existingFacility', () => ({
+vi.mock('@findadoc/web-base/utils/existingFacility', () => ({
     fetchFacilityMatchingMapsUrl: vi.fn(async () => null)
 }))
 vi.mock('~/composables/useUmamiTracking', () => ({

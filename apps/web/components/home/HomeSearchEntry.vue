@@ -238,21 +238,21 @@ import type { PrefectureEntry } from '~/utils/homeDirectory'
 import type { PickedCare } from '~/utils/careSearch'
 import { useI18n } from 'vue-i18n'
 import { navigateTo } from '#imports'
-import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
+import SVGAccordionArrow from '@findadoc/web-base/assets/icons/accordion-arrow.svg'
 import FilterSegments from '~/components/search/FilterSegments.vue'
 import { genderOptions, insuranceOptions, professionalTypeOptions } from '~/utils/searchMoreFilterLabels'
 import { useLocaleLink } from '~/composables/useLocaleLink'
 import { NEAR_ME_STATUS, useNearMeStore } from '~/stores/nearMeStore'
-import { NEAR_ME_SORT } from '~/utils/nearMe'
+import { NEAR_ME_SORT } from '@findadoc/web-base/utils/nearMe'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { searchSubmittedProps } from '~/utils/analyticsEvents'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
-import { localeDisplayOptions } from '~/stores/localeStore'
-import { languageName } from '~/utils/languageName'
+import { localeDisplayOptions } from '@findadoc/web-base/stores/localeStore'
+import { languageName } from '@findadoc/web-base/utils/languageName'
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel, totalFacilities } from '~/utils/homeDirectory'
 import { availableSpecialtyOptions } from '~/utils/directoryCoverage'
-import { groupOptions, specialtiesForGroup } from '~/utils/specialtyPicker'
-import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
+import { groupOptions, specialtiesForGroup } from '@findadoc/web-base/utils/specialtyPicker'
+import { CATEGORY_LABEL_KEYS } from '@findadoc/web-base/utils/specialtyLabelKeys'
 import { useDirectoryCoverage } from '~/composables/useDirectoryCoverage'
 import {
     REGION_LABEL_KEYS,
@@ -262,7 +262,7 @@ import {
     regionSearchParam,
     regionsWithPrefectures,
     type JapanRegion
-} from '~/utils/japanRegions'
+} from '@findadoc/web-base/utils/japanRegions'
 
 // The template compares vue-i18n's locale, not localeStore: the store only updates when someone
 // uses the language picker, so a direct Japanese load would still read en-US. i18n says "ja-JP".

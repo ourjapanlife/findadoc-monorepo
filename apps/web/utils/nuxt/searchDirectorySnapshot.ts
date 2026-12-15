@@ -5,7 +5,7 @@ import {
     SEARCH_DIRECTORY_SNAPSHOT_PATH,
     SEARCH_DIRECTORY_SNAPSHOT_VERSION,
     type SearchDirectorySnapshotFile
-} from '../searchDirectorySnapshot'
+} from '@findadoc/web-base/utils/searchDirectorySnapshot'
 
 /**
  * Writes the /search snapshot into the publish dir at the end of `nuxi generate`.

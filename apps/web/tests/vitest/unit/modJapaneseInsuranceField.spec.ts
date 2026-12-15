@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { createI18n } from 'vue-i18n'
 import { JapaneseInsurance } from '@findadoc/graphql'
 import ModJapaneseInsuranceField from '~/components/moderation-panel/ModJapaneseInsuranceField.vue'
-import type { JapaneseInsuranceChoice } from '~/utils/japaneseInsurance'
+import type { JapaneseInsuranceChoice } from '@findadoc/web-base/utils/japaneseInsurance'
 
 const i18n = createI18n({ legacy: false, locale: 'en-US', missingWarn: false, fallbackWarn: false })
 

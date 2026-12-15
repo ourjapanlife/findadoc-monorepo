@@ -1,6 +1,6 @@
 import { professionalDocumentTitle, professionalPath } from '../../utils/doctorPath'
 import { professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
-import { formatPageTitle } from '../../utils/site'
+import { formatPageTitle } from '@findadoc/web-base/utils/site'
 import type { HealthcareProfessional } from '@findadoc/graphql'
 import { expect } from '@playwright/test'
 import { test } from './fixtures'

@@ -1,5 +1,5 @@
 import { computed, onScopeDispose, ref, watch, type ComputedRef, type Ref } from 'vue'
-import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
+import { SEARCH_DEBOUNCE_MS } from '@findadoc/web-base/utils/searchDelay'
 
 type DebouncedText = {
     /** The text once typing has paused. Cleared text applies at once, so an old list never lingers. */

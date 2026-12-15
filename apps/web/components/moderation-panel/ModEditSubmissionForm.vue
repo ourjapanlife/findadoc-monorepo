@@ -164,6 +164,8 @@
 </template>
 
 <script lang="ts" setup>
+import { useModalStore } from '@findadoc/web-base/stores/modalStore'
+import { useLoadingStore } from '@findadoc/web-base/stores/loadingStore'
 import { type Ref, computed, ref, watch, onMounted, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useRouter } from 'vue-router'
@@ -180,7 +182,7 @@ import type { Submission,
     HealthcareProfessional } from '@findadoc/graphql'
 import { Gender } from '@findadoc/graphql'
 import { useI18n } from '#imports'
-import { stableStringify } from '~/utils/stableStringify'
+import { stableStringify } from '@findadoc/web-base/utils/stableStringify'
 import { returnWithSuccessToast } from '~/composables/useModerationActionFeedback'
 import { formErrorKey, GENERIC_FORM_ERROR_KEY, translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
@@ -195,12 +197,12 @@ import {
 import { fetchFacilityById, fetchHealthcareProfessionalsWithCount } from '~/utils/graphqlHelpers'
 import { useDirectoryPickerSearch } from '~/composables/useDirectoryPickerSearch'
 import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch'
-import { formatFirstLocalizedFullName } from '~/utils/nameUtils'
+import { formatFirstLocalizedFullName } from '@findadoc/web-base/utils/nameUtils'
 import { namesFromSubmittedName } from '~/utils/professionalNames'
 import { leaveToModerationDashboard, moderationFacilityPath, openSubmissionForReview } from '~/utils/moderationUtils'
 import { leaveIfAlreadyApproved, onlyAlreadyApproved, statusFlagsForUpdate } from '~/utils/moderationSubmissionStatus'
 import { provideModerationFormEditing } from '~/composables/useModerationFormMode'
-import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
+import { useSearchDirectoryQuery } from '@findadoc/web-base/composables/useSearchDirectoryQuery'
 import { useModerationFormValidation } from '~/composables/useModerationFormValidation'
 import {
     approveOutcomeKind,

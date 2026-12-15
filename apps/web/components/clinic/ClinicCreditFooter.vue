@@ -39,7 +39,7 @@ import { useI18n } from 'vue-i18n'
 import SVGSiteLogo from '~/assets/icons/site-logo.svg'
 import { useConsent } from '~/composables/useConsent'
 import { CONSENT_SETTINGS_HASH } from '~/utils/consent'
-import { SITE_ORIGIN } from '~/utils/site'
+import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 
 /**
  * "Powered by Find a Doc, Japan" for pages a clinic brands: the hosted landing and the

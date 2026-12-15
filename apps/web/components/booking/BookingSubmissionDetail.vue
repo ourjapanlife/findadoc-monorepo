@@ -348,10 +348,10 @@ import {
     type BookingSubmissionDetail as Detail,
     type BookingUploadView
 } from '@findadoc/graphql'
-import { formatToReadableDate } from '~/utils/dateUtils'
-import { languageName } from '~/utils/languageName'
+import { formatToReadableDate } from '@findadoc/web-base/utils/dateUtils'
+import { languageName } from '@findadoc/web-base/utils/languageName'
 import { practitionerName } from '~/utils/booking/practitioners'
-import { formatJapanDateTime } from '~/utils/booking/japanTime'
+import { formatJapanDateTime } from '@findadoc/web-base/utils/booking/japanTime'
 import { intlLocale } from '~/utils/intlLocale'
 import {
     actionTakesReason,

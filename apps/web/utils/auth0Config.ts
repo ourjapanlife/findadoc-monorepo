@@ -1,4 +1,4 @@
-import { localeCodeFromPath, localizedPath, unlocalizedPath } from './localePath'
+import { localeCodeFromPath, localizedPath, unlocalizedPath } from '@findadoc/web-base/utils/localePath'
 
 /** Auth0 API identifier — must match the findadoc API in Auth0 and the server JWT audience. */
 export const AUTH0_API_AUDIENCE = 'findadoc'

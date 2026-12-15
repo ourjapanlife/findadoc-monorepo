@@ -1,6 +1,6 @@
-import { pairedPrefectureEn, pairedPrefectureJa } from '~/stores/locationsStore'
-import { listPrefectureJapanEn, listPrefectureJapanJa } from '~/utils/prefectureNames'
-import { matchOfficialCity, type CityOption } from '~/utils/cityOptions'
+import { pairedPrefectureEn, pairedPrefectureJa } from '@findadoc/web-base/stores/locationsStore'
+import { listPrefectureJapanEn, listPrefectureJapanJa } from '@findadoc/web-base/utils/prefectureNames'
+import { matchOfficialCity, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 
 export type FacilityMapsFillTarget = {
     nameEn: string

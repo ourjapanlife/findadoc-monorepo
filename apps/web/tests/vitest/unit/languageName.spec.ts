@@ -1,5 +1,5 @@
 import { expect } from 'chai'
-import { languageName, spokenLanguageNames } from '~/utils/languageName'
+import { languageName, spokenLanguageNames } from '@findadoc/web-base/utils/languageName'
 
 describe('languageName', () => {
     it('names a language in the reader\'s language', () => {

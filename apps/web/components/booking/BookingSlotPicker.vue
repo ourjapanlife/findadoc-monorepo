@@ -203,7 +203,7 @@ import {
     viewerTimeLabel,
     viewerTimeZone,
     weekStartKey
-} from '~/utils/booking/japanTime'
+} from '@findadoc/web-base/utils/booking/japanTime'
 import { intlLocale } from '~/utils/intlLocale'
 
 /**

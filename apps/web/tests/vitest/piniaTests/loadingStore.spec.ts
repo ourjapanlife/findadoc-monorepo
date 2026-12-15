@@ -1,7 +1,7 @@
 import { setActivePinia, createPinia } from 'pinia'
 import { expect } from 'chai'
 import { vi } from 'vitest'
-import { useLoadingStore } from '@/stores/loadingStore'
+import { useLoadingStore } from '@findadoc/web-base/stores/loadingStore'
 
 describe('LoadingStore', () => {
     beforeEach(() => {

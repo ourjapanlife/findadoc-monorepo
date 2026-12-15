@@ -1,4 +1,4 @@
-import { facilityPath, normaliseRoutePath } from './clinicPath'
+import { facilityPath, normaliseRoutePath } from '@findadoc/web-base/utils/clinicPath'
 import { professionalPath } from './doctorPath'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
 

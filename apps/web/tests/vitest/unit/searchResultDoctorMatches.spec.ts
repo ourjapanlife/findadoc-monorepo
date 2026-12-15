@@ -9,7 +9,7 @@ import {
     type HealthcareProfessional
 } from '@findadoc/graphql'
 import SearchResultDetails from '~/components/search/SearchResultDetails.vue'
-import type { FacilitySearchResult } from '~/utils/searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 const FAKE_DATE = '2026-11-01T00:00:00.000Z'
 

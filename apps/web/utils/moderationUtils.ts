@@ -6,7 +6,7 @@ import {
 } from '~/stores/moderationSubmissionsStore'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
 import type { ServerError } from '@findadoc/web-base/typedefs/serverResponse'
-import { localeCodeFromPath, localizedPath, unlocalizedPath } from './localePath'
+import { localeCodeFromPath, localizedPath, unlocalizedPath } from '@findadoc/web-base/utils/localePath'
 
 export type ModerationDashboardView
     = 'submissions' | 'facilities' | 'healthcare-professionals' | 'clinics'

@@ -4,8 +4,8 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect } from 'chai'
 import { Locale, Specialty } from '@findadoc/graphql'
-import { chinesePlaceName, PLACE_NAME_FORM_COUNTS } from '@/utils/chinesePlaceName'
-import { cardAddressSummary, hubFacetLabel, hubPlaceName, specialtyMessageKey } from '@/utils/hubLabels'
+import { chinesePlaceName, PLACE_NAME_FORM_COUNTS } from '@findadoc/web-base/utils/chinesePlaceName'
+import { cardAddressSummary, hubFacetLabel, hubPlaceName, specialtyMessageKey } from '@findadoc/web-base/utils/hubLabels'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 type SpecialtyMessages = { specialties: Record<string, string> }

@@ -8,7 +8,7 @@ import {
     localizedPath,
     unlocalizedPath,
     withLocales
-} from './localePath'
+} from '@findadoc/web-base/utils/localePath'
 
 /** First segments that are never a hub, even though `RESERVED_HUB_SEGMENTS` does not name all of them. */
 const NON_HUB_DIRECTORY_SEGMENTS = new Set(['clinic', 'doctor', 'book'])

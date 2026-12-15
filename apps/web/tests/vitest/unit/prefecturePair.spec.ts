@@ -1,6 +1,6 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
-import { pairedPrefectureEn, pairedPrefectureJa } from '@/stores/locationsStore'
+import { pairedPrefectureEn, pairedPrefectureJa } from '@findadoc/web-base/stores/locationsStore'
 
 describe('prefecture language pair', () => {
     it('fills the Japanese prefecture from the English name', () => {

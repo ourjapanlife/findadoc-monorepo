@@ -46,9 +46,9 @@
 import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { computed, ref } from 'vue'
 import { useI18n } from '#imports'
-import OpenMapsButton from '~/components/common/OpenMapsButton.vue'
-import { fetchCities } from '~/utils/cityOptions'
-import { parseMapsPlace, validateGoogleMapsUrlInput } from '~/utils/formValidations'
+import OpenMapsButton from '@findadoc/web-base/components/common/OpenMapsButton.vue'
+import { fetchCities } from '@findadoc/web-base/utils/cityOptions'
+import { parseMapsPlace, validateGoogleMapsUrlInput } from '@findadoc/web-base/utils/formValidations'
 import {
     fillEmptyFacilityFields,
     mapsFilledFields,
@@ -58,7 +58,7 @@ import {
     type FacilityMapsFillTarget,
     type MapsFillField
 } from '~/utils/mapsAutofill'
-import { fetchMapsPlaceDetails, type MapsPlaceDetails } from '~/utils/mapsPlaceDetails'
+import { fetchMapsPlaceDetails, type MapsPlaceDetails } from '@findadoc/web-base/utils/mapsPlaceDetails'
 
 const props = defineProps<{
     url: string

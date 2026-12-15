@@ -13,7 +13,7 @@ import {
     ROBOTS_DISALLOW_PATHS,
     socialImageForPath
 } from '@/utils/seo'
-import { HUB_PRERENDER_LOCALE_CODES } from '@/utils/localePath'
+import { HUB_PRERENDER_LOCALE_CODES } from '@findadoc/web-base/utils/localePath'
 import {
     PAGE_SOCIAL_IMAGES,
     SITE_DEFAULT_TITLE,
@@ -24,7 +24,7 @@ import {
     SITE_SOCIAL_IMAGE_ALT,
     SITE_SOCIAL_IMAGE_HEIGHT,
     SITE_SOCIAL_IMAGE_WIDTH
-} from '@/utils/site'
+} from '@findadoc/web-base/utils/site'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 

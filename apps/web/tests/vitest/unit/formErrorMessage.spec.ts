@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { handleServerErrorMessaging } from '~/composables/handleServerErrorMessaging'
+import { handleServerErrorMessaging } from '@findadoc/web-base/composables/handleServerErrorMessaging'
 import { ErrorCode, type ServerError } from '@findadoc/web-base/typedefs/serverResponse'
 import {
     formErrorKey,

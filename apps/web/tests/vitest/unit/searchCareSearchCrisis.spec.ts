@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import SearchCareSearch from '~/components/search/SearchCareSearch.vue'
 import type { CareSearchChoices } from '~/utils/careSearch'
 import { INOCHI_NO_DENWA, TELL_LIFELINE } from '~/utils/crisisLines'
-import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
+import { SEARCH_DEBOUNCE_MS } from '@findadoc/web-base/utils/searchDelay'
 
 const i18n = createI18n({ legacy: false, locale: 'en-US', missingWarn: false, fallbackWarn: false, messages: { 'en-US': {} } })
 

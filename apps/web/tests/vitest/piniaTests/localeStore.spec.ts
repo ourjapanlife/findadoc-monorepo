@@ -1,6 +1,10 @@
 import { setActivePinia, createPinia } from 'pinia'
 import { expect } from 'chai'
-import { localeDisplayOptions as spokenLanguageOptions, spokenLanguageSortKey, useLocaleStore } from '@/stores/localeStore'
+import {
+    localeDisplayOptions as spokenLanguageOptions,
+    spokenLanguageSortKey,
+    useLocaleStore
+} from '@findadoc/web-base/stores/localeStore'
 import { Locale } from '@findadoc/graphql'
 
 describe('LocalStore', () => {

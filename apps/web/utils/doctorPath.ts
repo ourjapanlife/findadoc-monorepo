@@ -1,6 +1,6 @@
 import type { HealthcareProfessional, LocalizedName } from '@findadoc/graphql'
-import { FACILITY_ID_SEPARATOR, facilityIdFromSlugParam, slugifySegment } from './clinicPath'
-import { directoryDocumentTitle } from './site'
+import { FACILITY_ID_SEPARATOR, facilityIdFromSlugParam, slugifySegment } from '@findadoc/web-base/utils/clinicPath'
+import { directoryDocumentTitle } from '@findadoc/web-base/utils/site'
 
 /**
  * Same `--` join as clinic URLs: professional IDs are UUIDs, so a single hyphen

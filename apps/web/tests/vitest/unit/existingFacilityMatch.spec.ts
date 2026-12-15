@@ -1,6 +1,6 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
-import type { ExistingFacilityMatch } from '~/utils/existingFacility'
+import type { ExistingFacilityMatch } from '@findadoc/web-base/utils/existingFacility'
 import { facilityMatchToShow } from '~/utils/existingFacilityMatch'
 
 function clinic(id: string): ExistingFacilityMatch {

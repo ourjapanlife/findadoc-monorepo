@@ -10,7 +10,7 @@ import {
     validateSubmittedSpokenLanguages,
     validateUserSubmittedFirstName,
     validateUserSubmittedLastName
-} from '@/utils/formValidations'
+} from '@findadoc/web-base/utils/formValidations'
 import { namesFromSubmittedName } from '@/utils/professionalNames'
 
 describe('submit form doctor name', () => {

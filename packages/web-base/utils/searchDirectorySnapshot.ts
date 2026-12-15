@@ -2,8 +2,8 @@ import type { QueryClient } from '@tanstack/vue-query'
 import { ref, type Ref } from 'vue'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
 // Relative imports: nuxt.config.ts loads this file through utils/nuxt, before the ~ alias exists.
-import { queryKeys } from './queryKeys'
-import type { SearchDirectory } from './searchDirectoryQuery'
+import { queryKeys } from '@findadoc/web-base/utils/queryKeys'
+import type { SearchDirectory } from '@findadoc/web-base/utils/searchDirectoryQuery'
 
 /**
  * The directory as the last `nuxi generate` saw it, served from the site's CDN.

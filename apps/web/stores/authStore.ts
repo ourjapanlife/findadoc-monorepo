@@ -3,10 +3,10 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { auth0 } from '../utils/auth0.js'
 import { buildLoginRoute, getAuth0AuthorizationParams, resolveAuthReturnPath } from '~/utils/auth0Config'
-import { useLoadingStore } from './loadingStore.js'
+import { useLoadingStore } from '@findadoc/web-base/stores/loadingStore'
 import { useCookie, useNuxtApp, useRuntimeConfig } from '#app'
-import { useTranslation } from '~/composables/useTranslation.js'
-import { localeCodeFromPath, localizedPath, unlocalizedPath } from '~/utils/localePath'
+import { useTranslation } from '@findadoc/web-base/composables/useTranslation'
+import { localeCodeFromPath, localizedPath, unlocalizedPath } from '@findadoc/web-base/utils/localePath'
 import { clearQueryCache } from '@findadoc/web-base/utils/queryClient'
 
 export const useAuthStore = defineStore('authStore', () => {

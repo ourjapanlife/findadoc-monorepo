@@ -1,6 +1,6 @@
 import { defineNuxtPlugin } from 'nuxt/app'
 import { isSearchCrawler } from '~/utils/crawler'
-import { DEFAULT_LOCALE_CODE, localeCodeFromPath } from '~/utils/localePath'
+import { DEFAULT_LOCALE_CODE, localeCodeFromPath } from '@findadoc/web-base/utils/localePath'
 
 /**
  * Server middleware already hides detection signals from the first HTML.

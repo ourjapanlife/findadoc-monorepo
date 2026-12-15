@@ -1,7 +1,7 @@
 import type { Locale } from '@findadoc/graphql'
 import { isPublishedLocale } from '@findadoc/utils'
 import type { PrefectureEntry } from './homeDirectory'
-import { listPrefectureJapanEn, listPrefectureJapanJa } from './prefectureNames'
+import { listPrefectureJapanEn, listPrefectureJapanJa } from '@findadoc/web-base/utils/prefectureNames'
 
 /** The directory counts the homepage, the about page, and the prefecture pickers show. */
 export interface DirectoryStats {

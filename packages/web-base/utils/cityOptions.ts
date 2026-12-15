@@ -1,4 +1,4 @@
-import { locationCitySlug } from './clinicPath'
+import { locationCitySlug } from '@findadoc/web-base/utils/clinicPath'
 import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 
 /** One row from the city table. English names have no City or Ward suffix. */

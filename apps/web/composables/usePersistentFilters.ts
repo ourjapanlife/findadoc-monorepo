@@ -5,7 +5,7 @@ import {
     type FilterKeyFor,
     type FilterScope
 } from '~/composables/persistentFiltersRegistry'
-import { stableStringify } from '~/utils/stableStringify'
+import { stableStringify } from '@findadoc/web-base/utils/stableStringify'
 
 function storedValueFits<T>(value: unknown, defaultValue: T): value is T {
     if (Array.isArray(defaultValue)) {

@@ -50,8 +50,8 @@ import {
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import { useCurrentUserAccessStore } from '~/stores/currentUserAccessStore'
-import { useLocaleStore } from '~/stores/localeStore'
-import { formatToReadableDate } from '~/utils/dateUtils'
+import { useLocaleStore } from '@findadoc/web-base/stores/localeStore'
+import { formatToReadableDate } from '@findadoc/web-base/utils/dateUtils'
 import {
     bulkSelectableRows,
     pageSelectionState,
@@ -66,7 +66,7 @@ import {
     withModerationListQuery,
     type ModerationListState
 } from '~/utils/moderationListQuery'
-import { specialtyMessageKey } from '~/utils/hubLabels'
+import { specialtyMessageKey } from '@findadoc/web-base/utils/hubLabels'
 import { isMyPageFormRoute } from '~/utils/moderationUtils'
 import {
     isCorrection,
@@ -74,7 +74,7 @@ import {
     moderationPills,
     otherOpenReportsOnClinic
 } from '~/utils/moderationSubmissionStatus'
-import { CORRECTION_REASON_OPTIONS } from '~/utils/facilityCorrection'
+import { CORRECTION_REASON_OPTIONS } from '@findadoc/web-base/utils/facilityCorrection'
 import { isBulkRejectable, runBulkSubmissionAction } from '~/utils/moderationTable'
 import { sentenceKeyForServerCode, translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
 import { isArchived, isHidden } from '~/utils/archive'

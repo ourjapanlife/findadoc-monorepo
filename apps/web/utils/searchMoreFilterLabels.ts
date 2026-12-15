@@ -1,5 +1,5 @@
 import { PAYMENT_TYPES } from '@findadoc/utils'
-import { paymentTypeLabel } from './paymentOptions'
+import { paymentTypeLabel } from '@findadoc/web-base/utils/paymentOptions'
 import {
     DOCTOR_GENDER,
     INSURANCE_FILTER,
@@ -7,8 +7,8 @@ import {
     type DoctorGender,
     type InsuranceFilter,
     type ProfessionalType
-} from './searchMoreFilters'
-import { OPEN_TIME, type OpenTime } from './searchOpenTime'
+} from '@findadoc/web-base/utils/searchMoreFilters'
+import { OPEN_TIME, type OpenTime } from '@findadoc/web-base/utils/searchOpenTime'
 
 type Translate = (key: string) => string
 

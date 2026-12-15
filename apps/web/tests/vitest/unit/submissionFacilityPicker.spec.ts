@@ -4,8 +4,8 @@ import { ref, type Ref } from 'vue'
 import { createI18n } from 'vue-i18n'
 import type { Facility } from '@findadoc/graphql'
 import enUS from '~/i18n/locales/en.json'
-import type { ExistingFacilityMatch } from '~/utils/existingFacility'
-import type { SearchDirectory } from '~/utils/searchDirectoryQuery'
+import type { ExistingFacilityMatch } from '@findadoc/web-base/utils/existingFacility'
+import type { SearchDirectory } from '@findadoc/web-base/utils/searchDirectoryQuery'
 import SubmissionFacilityPicker from '~/components/submission/SubmissionFacilityPicker.vue'
 
 const directoryData = ref<SearchDirectory | undefined>(undefined)
@@ -16,7 +16,7 @@ const fetchSpy = vi.fn()
 
 const directoryEnabled = vi.fn<(enabled: boolean) => void>()
 
-vi.mock('~/composables/useSearchDirectoryQuery', async () => {
+vi.mock('@findadoc/web-base/composables/useSearchDirectoryQuery', async () => {
     const { toValue, watchEffect } = await import('vue')
     return {
         useSearchDirectoryQuery: (options: { enabled: Ref<boolean> }) => {

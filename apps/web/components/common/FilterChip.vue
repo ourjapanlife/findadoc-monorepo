@@ -73,7 +73,7 @@
 import { computed, ref } from 'vue'
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { useI18n } from '#imports'
-import SvgAccordionArrow from '~/assets/icons/accordion-arrow.svg'
+import SvgAccordionArrow from '@findadoc/web-base/assets/icons/accordion-arrow.svg'
 import { chipSelectionAfterToggle, isChipDefaultSelection } from '~/utils/filterChip'
 
 /**

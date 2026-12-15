@@ -38,7 +38,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from '#imports'
-import type { CityOption } from '~/utils/cityOptions'
+import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
 import {
     cityPickRequired,
     hasUnverifiedCity,

@@ -1,5 +1,5 @@
-import { DEFAULT_LOCALE_CODE, LOCALE_CODES, localeCodeFromPath, unlocalizedPath } from './localePath.ts'
-import { SITE_ORIGIN } from './site.ts'
+import { DEFAULT_LOCALE_CODE, LOCALE_CODES, localeCodeFromPath, unlocalizedPath } from '@findadoc/web-base/utils/localePath'
+import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 
 /**
  * Hosted clinic pages live in `clinic_sites`. This module only knows the URL

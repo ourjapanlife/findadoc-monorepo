@@ -1,4 +1,4 @@
-import { stableStringify } from '~/utils/stableStringify'
+import { stableStringify } from '@findadoc/web-base/utils/stableStringify'
 import type { Ref } from 'vue'
 
 type Equivalence<T> = (entityOne: T, entityTwo: T) => boolean

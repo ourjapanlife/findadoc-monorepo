@@ -1,7 +1,7 @@
 import { computed, onUnmounted, ref, toValue, watch, type MaybeRefOrGetter } from 'vue'
-import { fetchFacilityMatchingMapsUrl, type ExistingFacilityMatch } from '~/utils/existingFacility'
+import { fetchFacilityMatchingMapsUrl, type ExistingFacilityMatch } from '@findadoc/web-base/utils/existingFacility'
 import { facilityMatchToShow } from '~/utils/existingFacilityMatch'
-import { validateGoogleMapsUrlInput } from '~/utils/formValidations'
+import { validateGoogleMapsUrlInput } from '@findadoc/web-base/utils/formValidations'
 
 const LOOKUP_DELAY_MS = 800
 

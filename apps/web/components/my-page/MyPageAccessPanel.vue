@@ -225,16 +225,16 @@ import { useMyBookingClinicsStore } from '~/stores/myBookingClinicsStore'
 import ClinicRequestCountBadge from '~/components/booking/ClinicRequestCountBadge.vue'
 import SVGSettingsIcon from '~/assets/icons/settings-icon.svg'
 import SVGInbox from '~/assets/icons/inbox.svg'
-import SVGFacilityIcon from '~/assets/icons/hospital-facility-icon.svg'
-import SVGProfessionalIcon from '~/assets/icons/user-icon.svg'
+import SVGFacilityIcon from '@findadoc/web-base/assets/icons/hospital-facility-icon.svg'
+import SVGProfessionalIcon from '@findadoc/web-base/assets/icons/user-icon.svg'
 import {
     SelectedModerationListView,
     type SelectedModerationListView as SelectedModerationListViewType
 } from '~/stores/moderationSubmissionsStore'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
 import { ModerationScreen, useModerationScreenStore } from '~/stores/moderationScreenStore'
-import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
-import { localeCodeFromPath, localizedPath, unlocalizedPath } from '~/utils/localePath'
+import SVGAccordionArrow from '@findadoc/web-base/assets/icons/accordion-arrow.svg'
+import { localeCodeFromPath, localizedPath, unlocalizedPath } from '@findadoc/web-base/utils/localePath'
 
 interface NavPage {
     id: string

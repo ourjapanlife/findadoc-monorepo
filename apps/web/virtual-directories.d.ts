@@ -1,5 +1,5 @@
 declare module '#clinic-directory' {
-    import type { FacilitySearchResult } from './utils/searchDirectory'
+    import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
     const directory: Record<string, FacilitySearchResult>
     export default directory
@@ -13,7 +13,7 @@ declare module '#doctor-directory' {
 }
 
 declare module '#prerender-cities' {
-    import type { CityOption } from './utils/cityOptions'
+    import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
 
     /** The official city list fetched for this generate. `baked` is false outside generate and in the browser. */
     const cities: { baked: boolean, cities: CityOption[] }

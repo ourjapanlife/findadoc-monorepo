@@ -1,4 +1,4 @@
-import type { ExistingFacilityMatch } from '~/utils/existingFacility'
+import type { ExistingFacilityMatch } from '@findadoc/web-base/utils/existingFacility'
 
 /** A match of the clinic already open for editing is not a second clinic. */
 export function facilityMatchToShow(

@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs'
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises'
 import { join, relative, sep } from 'node:path'
-import { localeCodeFromPath } from '../localePath'
-import { SITE_ORIGIN, SITE_TITLE } from '../site'
+import { localeCodeFromPath } from '@findadoc/web-base/utils/localePath'
+import { SITE_ORIGIN, SITE_TITLE } from '@findadoc/web-base/utils/site'
 
 /** Files every shard writes the same, which are not pages with a URL of their own. */
 const NOT_PAGES = new Set(['200.html', '404.html'])

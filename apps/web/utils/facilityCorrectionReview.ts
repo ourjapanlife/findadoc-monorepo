@@ -4,7 +4,7 @@ import {
     type FacilityCorrection,
     type PhysicalAddress
 } from '@findadoc/graphql'
-import { CORRECTION_REASON_OPTIONS, isValidListingUrl } from '~/utils/facilityCorrection'
+import { CORRECTION_REASON_OPTIONS, isValidListingUrl } from '@findadoc/web-base/utils/facilityCorrection'
 
 /**
  * The moderation review of a clinic correction. Pure functions only: the review screen

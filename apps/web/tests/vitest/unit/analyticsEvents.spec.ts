@@ -18,8 +18,8 @@ import {
     track,
     noteSearchDetailsContact
 } from '@/utils/analyticsEvents'
-import type { FacilitySearchResult } from '@/utils/searchDirectory'
-import { paymentSearchParam } from '@/utils/searchMoreFilters'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
+import { paymentSearchParam } from '@findadoc/web-base/utils/searchMoreFilters'
 
 type SentEvent = { name: string, data?: Record<string, unknown> }
 

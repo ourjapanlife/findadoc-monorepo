@@ -12,7 +12,7 @@
 
 <script setup lang="ts">
 import ChikoLoader from '@findadoc/web-base/components/common/ChikoLoader.vue'
-import { useLoadingStore } from '~/stores/loadingStore'
+import { useLoadingStore } from '@findadoc/web-base/stores/loadingStore'
 
 const loadingStore = useLoadingStore()
 </script>

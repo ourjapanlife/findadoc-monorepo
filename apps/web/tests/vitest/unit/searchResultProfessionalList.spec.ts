@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { VueWrapper } from '@vue/test-utils'
 import { Locale, OpeningDay, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
 import SearchResultDetails from '~/components/search/SearchResultDetails.vue'
-import type { FacilitySearchResult } from '~/utils/searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 function doctors(count: number): HealthcareProfessional[] {
     return Array.from({ length: count }, (_, index) => ({

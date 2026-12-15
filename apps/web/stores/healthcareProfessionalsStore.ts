@@ -21,7 +21,7 @@ import { ArchiveFilter,
     type MutationCreateHealthcareProfessionalArgs,
     type UpdateHealthcareProfessionalInput } from '@findadoc/graphql'
 import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
-import { stableStringify } from '~/utils/stableStringify'
+import { stableStringify } from '@findadoc/web-base/utils/stableStringify'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
 import {
     DEFAULT_MODERATION_PAGE_SIZE,
@@ -31,11 +31,11 @@ import {
     orderByInput,
     type ListOrder
 } from '~/utils/moderationTable'
-import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
+import { SEARCH_DEBOUNCE_MS } from '@findadoc/web-base/utils/searchDelay'
 import type { ModerationListState } from '~/utils/moderationListQuery'
-import { useLocaleStore } from '~/stores/localeStore'
+import { useLocaleStore } from '@findadoc/web-base/stores/localeStore'
 import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
-import { useTranslation } from '~/composables/useTranslation'
+import { useTranslation } from '@findadoc/web-base/composables/useTranslation'
 import { toastModerationLoadError } from '~/utils/moderationListToast'
 import { fetchCorrectionFacilityNames, type CorrectionFacilityName } from '~/utils/moderationCorrections'
 import { hasServerErrors } from '~/utils/moderationUtils'

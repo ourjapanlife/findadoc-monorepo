@@ -10,7 +10,7 @@ import {
     type GuideBody
 } from '@/utils/guides'
 import { directoryLocaleCodesForPath } from '@/utils/directoryLocales'
-import { HUB_PRERENDER_LOCALE_CODES } from '@/utils/localePath'
+import { HUB_PRERENDER_LOCALE_CODES } from '@findadoc/web-base/utils/localePath'
 import { guideSitemapUrls } from '@/utils/sitemap'
 import { isEntityRoute } from '@/utils/pageTitles'
 import { medicalWebPageJsonLd } from '@/utils/structuredData'

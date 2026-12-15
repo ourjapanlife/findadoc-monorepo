@@ -17,7 +17,7 @@ import {
     placeKeepingTitle,
     SITE_TITLE,
     titleDisplayWidth
-} from '@/utils/site'
+} from '@findadoc/web-base/utils/site'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 const localesDir = join(rootDir, 'i18n/locales')

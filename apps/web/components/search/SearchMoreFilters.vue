@@ -91,8 +91,8 @@ import {
     paymentFilterOptions,
     professionalTypeOptions
 } from '~/utils/searchMoreFilterLabels'
-import { isDoctorGender, isInsuranceFilter, isProfessionalType } from '~/utils/searchMoreFilters'
-import { DEFAULT_OPEN_TIME, isOpenTime, OPEN_TIME, type OpenTime } from '~/utils/searchOpenTime'
+import { isDoctorGender, isInsuranceFilter, isProfessionalType } from '@findadoc/web-base/utils/searchMoreFilters'
+import { DEFAULT_OPEN_TIME, isOpenTime, OPEN_TIME, type OpenTime } from '@findadoc/web-base/utils/searchOpenTime'
 import {
     paymentFilterClickedProps,
     segmentFilterClickedProps,

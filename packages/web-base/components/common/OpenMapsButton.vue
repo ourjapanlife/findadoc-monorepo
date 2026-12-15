@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import SVGMapPinIcon from '~/assets/icons/map-pin-icon.svg'
+import SVGMapPinIcon from '@findadoc/web-base/assets/icons/map-pin-icon.svg'
 
 /** One Open in Google Maps button for search results and moderation. Listeners and data-testid fall through. */
 defineProps<{

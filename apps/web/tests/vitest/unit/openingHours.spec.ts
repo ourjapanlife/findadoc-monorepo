@@ -13,7 +13,7 @@ import {
     openingHoursRows,
     visitorInfoProblems,
     visitorNote
-} from '~/utils/openingHours'
+} from '@findadoc/web-base/utils/openingHours'
 
 const i18n = createI18n({ legacy: false, locale: 'en-US', missingWarn: false, fallbackWarn: false })
 

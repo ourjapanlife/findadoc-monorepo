@@ -1,7 +1,7 @@
 import type { BookingPractitioner, LocalizedName } from '@findadoc/graphql'
-import { toGqlLocale } from '~/utils/activeLocale'
-import { localeCollator } from '~/utils/localeCollator'
-import { formatHealthcareProfessionalName } from '~/utils/nameUtils'
+import { toGqlLocale } from '@findadoc/web-base/utils/activeLocale'
+import { localeCollator } from '@findadoc/web-base/utils/localeCollator'
+import { formatHealthcareProfessionalName } from '@findadoc/web-base/utils/nameUtils'
 
 /** A doctor's name for the reader's language, or '' when the row has no name. */
 export function practitionerName(names: readonly LocalizedName[] | undefined, i18nLocale: string): string {

@@ -8,7 +8,7 @@ export const SERVER_VERSION = '0.1.0'
  * icon reads `title`, `websiteUrl`, and `icons` from the initialize result, so it shows our
  * mark from our own domain instead of guessing one. Every URL is on www.findadoc.jp, which
  * serves the files from `apps/web/public`. Keep them in step with `SITE_LOGO` in
- * `apps/web/utils/site.ts` and with `.well-known/mcp/server-card.json`.
+ * `packages/web-base/utils/site.ts` and with `.well-known/mcp/server-card.json`.
  */
 export const SERVER_TITLE = 'Find a Doc, Japan'
 

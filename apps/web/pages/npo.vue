@@ -106,7 +106,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { CONTACT_EMAIL, CONTACT_MAILTO, NPO_BALANCE_SHEET_URL, NPO_REGISTRATION_NUMBER } from '~/utils/site'
+import { CONTACT_EMAIL, CONTACT_MAILTO, NPO_BALANCE_SHEET_URL, NPO_REGISTRATION_NUMBER } from '@findadoc/web-base/utils/site'
 
 const { t } = useI18n()
 

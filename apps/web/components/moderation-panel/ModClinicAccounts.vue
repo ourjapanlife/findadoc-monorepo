@@ -45,7 +45,7 @@ import type { BookingClinic } from '@findadoc/graphql'
 import { navigateTo, useI18n } from '#imports'
 import ChikoLoader from '@findadoc/web-base/components/common/ChikoLoader.vue'
 import { fetchAllBookingClinics } from '~/utils/booking/staffQuery'
-import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
+import { localeCodeFromPath, localizedPath } from '@findadoc/web-base/utils/localePath'
 
 /**
  * Admins pick a clinic and open its dashboard to invite the owner and staff, or to turn

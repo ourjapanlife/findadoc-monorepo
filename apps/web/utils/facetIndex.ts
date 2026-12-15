@@ -8,10 +8,10 @@ import {
     specialtyFacetDisplayName,
     specialtyFacetPathFromSlugs
 } from './facetPath'
-import { locationPrefectureSlug } from './clinicPath'
+import { locationPrefectureSlug } from '@findadoc/web-base/utils/clinicPath'
 import { prefectureHubPathFromSlug } from './hubPath'
-import type { FacilitySearchResult } from './searchDirectory'
-import { DOCTOR_GENDERS, doctorGenderOf, type DoctorGender } from './searchMoreFilters'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
+import { DOCTOR_GENDERS, doctorGenderOf, type DoctorGender } from '@findadoc/web-base/utils/searchMoreFilters'
 import type { HealthcareProfessional, Locale, Specialty } from '@findadoc/graphql'
 
 /** `languageSpecialty` is one professional matching both: `/tokyo/english-speaking/dentistry`. */

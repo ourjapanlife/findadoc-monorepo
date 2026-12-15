@@ -5,7 +5,7 @@ import {
     umamiDataDomains,
     umamiUpstreams
 } from './umamiProxy'
-import { LOCALE_CODES, unlocalizedPath } from '../localePath'
+import { LOCALE_CODES, unlocalizedPath } from '@findadoc/web-base/utils/localePath'
 import { SIGNED_IN_PAGE_ROOTS } from '../analyticsExclusions'
 
 /**

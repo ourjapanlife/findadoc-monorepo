@@ -15,9 +15,15 @@ import {
     SPECIALTY_CATEGORY_MEMBERS,
     toJapanE164
 } from '@findadoc/utils'
-import { isSearchSort, type SearchSort } from './nearMe'
-import { openTimeSearchParam, parseOpenTime, type OpenStatus, type OpenTime } from './searchOpenTime'
-import { parseRegion, regionFromAreaValue, regionOfPrefecture, regionSearchParam, type JapanRegion } from './japanRegions'
+import { isSearchSort, type SearchSort } from '@findadoc/web-base/utils/nearMe'
+import { openTimeSearchParam, parseOpenTime, type OpenStatus, type OpenTime } from '@findadoc/web-base/utils/searchOpenTime'
+import {
+    parseRegion,
+    regionFromAreaValue,
+    regionOfPrefecture,
+    regionSearchParam,
+    type JapanRegion
+} from '@findadoc/web-base/utils/japanRegions'
 import {
     buildPaymentParam,
     isDoctorGender,
@@ -32,7 +38,7 @@ import {
     type DoctorGender,
     type InsuranceFilter,
     type ProfessionalType
-} from './searchMoreFilters'
+} from '@findadoc/web-base/utils/searchMoreFilters'
 
 /**
  * Client-side search over the whole directory.

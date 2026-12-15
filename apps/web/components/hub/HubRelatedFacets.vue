@@ -29,7 +29,7 @@
 import { useRoute } from 'vue-router'
 import { useUmami } from '~/composables/useUmamiTracking'
 import type { EventProps } from '~/utils/analyticsEvents'
-import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
+import { localeCodeFromPath, localizedPath } from '@findadoc/web-base/utils/localePath'
 
 const props = defineProps<{
     heading: string

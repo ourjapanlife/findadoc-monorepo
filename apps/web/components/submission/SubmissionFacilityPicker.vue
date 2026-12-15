@@ -129,16 +129,16 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { isJapaneseLocale } from '~/utils/activeLocale'
-import { kanjiPlaceName, usesKanjiPlaceNames } from '~/utils/hubLabels'
-import { existingFacilityFromDirectory, type ExistingFacilityMatch } from '~/utils/existingFacility'
+import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
+import { kanjiPlaceName, usesKanjiPlaceNames } from '@findadoc/web-base/utils/hubLabels'
+import { existingFacilityFromDirectory, type ExistingFacilityMatch } from '@findadoc/web-base/utils/existingFacility'
 import {
     DIRECTORY_FACILITY_SEARCH_MIN_LENGTH,
     matchDirectoryFacilities,
     normalizeFacilitySearchText
 } from '~/utils/directoryFacilityMatch'
 import { useDebouncedText } from '~/composables/useDebouncedText'
-import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
+import { useSearchDirectoryQuery } from '@findadoc/web-base/composables/useSearchDirectoryQuery'
 
 /**
  * Where the submitted doctor works: one of our facilities. When it is not listed, the

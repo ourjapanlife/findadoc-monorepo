@@ -131,7 +131,7 @@ import { useSearchResultsStore } from '~/stores/searchResultsStore'
 import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { resultsShownProps } from '~/utils/analyticsEvents'
-import { hasActiveFilters, hasProfessionalFilters } from '~/utils/searchDirectory'
+import { hasActiveFilters, hasProfessionalFilters } from '@findadoc/web-base/utils/searchDirectory'
 
 const { t } = useI18n()
 const searchResultsStore = useSearchResultsStore()

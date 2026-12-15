@@ -2,7 +2,7 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import LocaleSelector from '~/components/common/LocaleSelector.vue'
-import { useLocaleStore } from '~/stores/localeStore'
+import { useLocaleStore } from '@findadoc/web-base/stores/localeStore'
 import { isSelectBrowseKey } from '~/utils/selectKeyboard'
 
 function key(value: string, modifiers: { altKey?: boolean, ctrlKey?: boolean, metaKey?: boolean } = {}) {

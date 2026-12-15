@@ -107,8 +107,8 @@
 </template>
 
 <script setup lang="ts">
-import { localeDisplayOptions } from '~/stores/localeStore'
-import { PAYMENT_TYPE_OPTIONS } from '~/utils/facilityCorrection'
+import { localeDisplayOptions } from '@findadoc/web-base/stores/localeStore'
+import { PAYMENT_TYPE_OPTIONS } from '@findadoc/web-base/utils/facilityCorrection'
 import type { CorrectionChangeRow } from '~/utils/facilityCorrectionReview'
 
 /** One field of a clinic correction: what the clinic page says now, and what the visitor sent. */

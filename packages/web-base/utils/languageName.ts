@@ -1,4 +1,4 @@
-import { localeDisplayOptions } from '~/stores/localeStore'
+import { localeDisplayOptions } from '@findadoc/web-base/stores/localeStore'
 
 const KNOWN_LANGUAGE_CODES = new Set<string>(localeDisplayOptions.map(option => option.code))
 

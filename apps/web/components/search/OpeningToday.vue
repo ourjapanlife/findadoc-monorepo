@@ -47,7 +47,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { OpeningHours } from '@findadoc/graphql'
 import { useJapanToday } from '~/composables/useJapanToday'
-import { todayHours } from '~/utils/openingHours'
+import { todayHours } from '@findadoc/web-base/utils/openingHours'
 
 /**
  * One line with today's hours in Japan time, or "Closed today". Unknown hours show nothing, and so

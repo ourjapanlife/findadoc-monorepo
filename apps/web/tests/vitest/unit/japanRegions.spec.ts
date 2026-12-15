@@ -8,8 +8,8 @@ import {
     regionOfPrefecture,
     regionSearchParam,
     regionsWithPrefectures
-} from '~/utils/japanRegions'
-import { listPrefectureJapanEn } from '~/utils/prefectureNames'
+} from '@findadoc/web-base/utils/japanRegions'
+import { listPrefectureJapanEn } from '@findadoc/web-base/utils/prefectureNames'
 
 describe('japanRegions', () => {
     it('files every one of the 47 prefectures under exactly one region', () => {

@@ -68,14 +68,14 @@ import { SPECIALTY_DISPLAY_ORDER, HIDDEN_SPECIALTIES } from '@findadoc/utils'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { useModerationFormField } from '~/composables/useModerationFormValidation'
 import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'
-import { CATEGORY_LABEL_KEYS, SPECIALTY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
+import { CATEGORY_LABEL_KEYS, SPECIALTY_LABEL_KEYS } from '@findadoc/web-base/utils/specialtyLabelKeys'
 import {
     bilingualSpecialtyLabel,
     groupOptions,
     specialtiesForGroup,
     specialtyMatchesQuery
-} from '~/utils/specialtyPicker'
-import { sortByDisplayText } from '~/utils/localeCollator'
+} from '@findadoc/web-base/utils/specialtyPicker'
+import { sortByDisplayText } from '@findadoc/web-base/utils/localeCollator'
 import { withoutIndex } from '~/utils/moderationSearchUtils'
 
 /*

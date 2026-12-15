@@ -192,7 +192,7 @@ import { useI18n } from '#imports'
 import type { OpeningDay, OpeningHours } from '@findadoc/graphql'
 import { MAX_OPENING_BLOCKS_PER_DAY, OPENING_DAYS, openingHoursProblem } from '@findadoc/utils'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
-import { openingDayLabel } from '~/utils/openingHours'
+import { openingDayLabel } from '@findadoc/web-base/utils/openingHours'
 import {
     addBreak,
     blocksForDay,

@@ -452,10 +452,10 @@ import {
 import { bookingClinicPath, findadocBookUrl } from '~/utils/booking/paths'
 import { fetchClinicSite } from '~/utils/clinicSiteQuery'
 import { clinicThemeVars } from '~/utils/clinicTheme'
-import { DEFAULT_LOCALE_CODE, localizedPath } from '~/utils/localePath'
+import { DEFAULT_LOCALE_CODE, localizedPath } from '@findadoc/web-base/utils/localePath'
 import { MAIN_CONTENT_ID } from '~/utils/mainContent'
 import { openGraphLocale } from '~/utils/seo'
-import { formatPageTitle } from '~/utils/site'
+import { formatPageTitle } from '@findadoc/web-base/utils/site'
 import { jsonLdScript, medicalClinicJsonLd } from '~/utils/structuredData'
 
 /**

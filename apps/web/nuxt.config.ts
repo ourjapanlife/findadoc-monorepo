@@ -1,7 +1,7 @@
 import { defineNuxtConfig } from 'nuxt/config'
 import i18nLocales from '@findadoc/web-base/i18n/localeList'
 import { VIEWPORT_BREAKPOINTS, VIEWPORT_FALLBACK_BREAKPOINT } from './utils/viewport'
-import { withLocaleVariants } from './utils/localePath'
+import { withLocaleVariants } from '@findadoc/web-base/utils/localePath'
 import { withDirectoryLocaleVariants } from './utils/directoryLocales'
 import { guidePath, publishedGuides } from './utils/guides'
 import { applyPublishedClinicSites } from './utils/nuxt/clinicSitePrerender'
@@ -13,7 +13,7 @@ import {
     SITE_SOCIAL_IMAGE,
     SITE_SOCIAL_IMAGE_ALT,
     SITE_TITLE
-} from './utils/site'
+} from '@findadoc/web-base/utils/site'
 import { umamiScript } from './utils/nuxt/appHead'
 import { consentBootstrapScript } from './utils/consent'
 import { CLINIC_HOST_BOOTSTRAP, CLINIC_LANDING_MODE, CLINIC_PREVIEW_SHELL_SLUGS } from './utils/clinicLanding'
@@ -50,7 +50,6 @@ export default defineNuxtConfig({
     modules: [
         '@nuxtjs/sitemap',
         'nuxt-viewport',
-        'nuxt-svgo',
         '@nuxt/test-utils/module',
         '@nuxtjs/storybook'
     ],
@@ -343,9 +342,6 @@ export default defineNuxtConfig({
         enabled: !!process.env.NUXT_STORYBOOK
     },
 
-    svgo: {
-        defaultImport: 'component'
-    },
     viewport: {
         breakpoints: { ...VIEWPORT_BREAKPOINTS },
 

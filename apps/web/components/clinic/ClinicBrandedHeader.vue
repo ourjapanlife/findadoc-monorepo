@@ -53,7 +53,7 @@ import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import type { ClinicBrandedChrome } from '~/composables/useClinicBranding'
 import { useAuthStore } from '~/stores/authStore'
 import { clinicLogoSrc, clinicWordmark } from '~/utils/booking/clinicBranding'
-import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
+import { localeCodeFromPath, localizedPath } from '@findadoc/web-base/utils/localePath'
 
 /**
  * The clinic's logo, or its wordmark in the page language (ja on Japanese pages, en on every

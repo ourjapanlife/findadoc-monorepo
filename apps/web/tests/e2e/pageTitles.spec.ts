@@ -2,7 +2,7 @@ import enUS from '../../i18n/locales/en.json' with { type: 'json' }
 import { expect } from '@playwright/test'
 import { test } from './fixtures'
 import { PAGE_META_TITLE_ROUTES, type PageMetaTitleKey } from '../../utils/pageTitles'
-import { formatPageTitle, SITE_TITLE } from '../../utils/site'
+import { formatPageTitle, SITE_TITLE } from '@findadoc/web-base/utils/site'
 
 const titledPages = Object.entries(PAGE_META_TITLE_ROUTES) as [PageMetaTitleKey, string][]
 

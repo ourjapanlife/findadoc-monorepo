@@ -1,5 +1,5 @@
 import type { AppToast } from '@findadoc/web-base/composables/useAppToast'
-import { handleServerErrorMessaging } from '~/composables/handleServerErrorMessaging'
+import { handleServerErrorMessaging } from '@findadoc/web-base/composables/handleServerErrorMessaging'
 import type { ServerError } from '@findadoc/web-base/typedefs/serverResponse'
 import { GENERIC_FORM_ERROR_KEY, translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
 import { FacilityFieldError, facilityFieldErrorText } from '~/utils/facilitiesUtils'

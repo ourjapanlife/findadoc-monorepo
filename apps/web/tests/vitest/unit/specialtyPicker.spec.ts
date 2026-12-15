@@ -7,7 +7,7 @@ import {
     groupOptions,
     specialtiesForGroup,
     specialtyMatchesQuery
-} from '@/utils/specialtyPicker'
+} from '@findadoc/web-base/utils/specialtyPicker'
 
 const label = (code: string) => code
 

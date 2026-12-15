@@ -18,7 +18,7 @@ const {
     requestQueryData,
     shouldRetryQuery
 } = await import('@findadoc/web-base/utils/queryClient')
-const { queryKeys } = await import('~/utils/queryKeys')
+const { queryKeys } = await import('@findadoc/web-base/utils/queryKeys')
 
 const networkErrors = [{ message: 'Request timed out', code: ErrorCode.NETWORK, field: undefined }]
 const temporaryError = () => new QueryRequestError(networkErrors, true)

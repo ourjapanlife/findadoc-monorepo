@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatToReadableDate } from '../../../utils/dateUtils'
+import { formatToReadableDate } from '@findadoc/web-base/utils/dateUtils'
 
 describe('formatToReadableDate', () => {
     it('shows the time in Japan whatever the reader\'s time zone', () => {

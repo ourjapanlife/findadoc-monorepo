@@ -4,8 +4,8 @@ import {
     type BookingExportColumn,
     type BookingExportLabel
 } from '@findadoc/graphql'
-import { isJapaneseLocale } from '~/utils/activeLocale'
-import { addDaysToKey, jstDateKey } from '~/utils/booking/japanTime'
+import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
+import { addDaysToKey, jstDateKey } from '@findadoc/web-base/utils/booking/japanTime'
 
 /**
  * The Export tab. The API builds the file; the site names the columns and sends the

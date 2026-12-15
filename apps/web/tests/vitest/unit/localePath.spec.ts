@@ -8,7 +8,7 @@ import {
     unlocalizedPath,
     DIRECTORY_PRERENDER_LOCALE_CODES,
     withLocaleVariants
-} from '@/utils/localePath'
+} from '@findadoc/web-base/utils/localePath'
 import { withDirectoryLocaleVariants } from '@/utils/directoryLocales'
 
 describe('locale paths', () => {

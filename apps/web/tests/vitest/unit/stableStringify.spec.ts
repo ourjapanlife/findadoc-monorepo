@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { stableStringify } from '~/utils/stableStringify'
+import { stableStringify } from '@findadoc/web-base/utils/stableStringify'
 
 describe('stableStringify', () => {
     it('stringifies primitives consistently', () => {

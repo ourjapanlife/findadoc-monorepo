@@ -1,5 +1,5 @@
 import type { Specialty } from '@findadoc/graphql'
-import type { CityOption } from './cityOptions'
+import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
 import { publicGetRequest } from '@findadoc/web-base/utils/graphql'
 import type { PrefectureEntry } from './homeDirectory'
 

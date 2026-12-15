@@ -7,9 +7,9 @@ import {
     type Facility,
     type HealthcareProfessional
 } from '@findadoc/graphql'
-import { buildSearchQuery, filterDirectory, offeredCare, parseSearchQuery } from '~/utils/searchDirectory'
-import { careAreaOptions, careServicesForArea } from '~/utils/specialtyPicker'
-import { changedCareServices, toggleCareService } from '~/utils/careServices'
+import { buildSearchQuery, filterDirectory, offeredCare, parseSearchQuery } from '@findadoc/web-base/utils/searchDirectory'
+import { careAreaOptions, careServicesForArea } from '@findadoc/web-base/utils/specialtyPicker'
+import { changedCareServices, toggleCareService } from '@findadoc/web-base/utils/careServices'
 
 function facility(id: string, professionalIds: string[], careServices: CareService[] = []): Facility {
     return {

@@ -3,11 +3,17 @@ import {
     LOCALE_CODES,
     localizedPath,
     unlocalizedPath
-} from './localePath'
+} from '@findadoc/web-base/utils/localePath'
 import { directoryLocaleCodesForPath, isPrerenderedDirectoryPath } from './directoryLocales'
 import { CLINIC_LANDING_MODE, clinicLandingMode, isClinicLandingPath } from './clinicLanding'
 import { isEntityRoute } from './pageTitles'
-import { PAGE_SOCIAL_IMAGES, SITE_ORIGIN, SITE_SITEMAP_URL, SITE_SOCIAL_IMAGE, SITE_SOCIAL_IMAGE_ALT_KEY } from './site'
+import {
+    PAGE_SOCIAL_IMAGES,
+    SITE_ORIGIN,
+    SITE_SITEMAP_URL,
+    SITE_SOCIAL_IMAGE,
+    SITE_SOCIAL_IMAGE_ALT_KEY
+} from '@findadoc/web-base/utils/site'
 
 /**
  * Paths crawlers must not index. `public/robots.txt` Disallow lines are kept in

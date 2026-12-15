@@ -10,9 +10,9 @@ import {
     type PhysicalAddressInput
 } from '@findadoc/graphql'
 import { fitsFieldLimit, isValidWebsite, PUBLISHED_LOCALE_VALUES } from '@findadoc/utils'
-import { pairedPrefectureEn, pairedPrefectureJa } from '~/stores/locationsStore'
+import { pairedPrefectureEn, pairedPrefectureJa } from '@findadoc/web-base/stores/locationsStore'
 import { ErrorCode, type ServerError } from '@findadoc/web-base/typedefs/serverResponse'
-import { validatePhoneNumber } from '~/utils/formValidations'
+import { validatePhoneNumber } from '@findadoc/web-base/utils/formValidations'
 
 /**
  * The clinic page correction form. Pure functions only: the component keeps the draft,
