@@ -4,36 +4,66 @@
             href="#main-content"
             class="sr-only focus:not-sr-only"
         >{{ t('common.skipToContent') }}</a>
-        <header class="border-b border-border-strong">
-            <div class="page-container flex flex-wrap items-center justify-between gap-4 py-3">
-                <NuxtLink
-                    to="/"
-                    class="font-semibold"
-                >
-                    {{ t('admin.appName') }}
-                </NuxtLink>
-                <nav :aria-label="t('admin.nav.label')">
-                    <ul class="flex flex-wrap gap-4">
-                        <li
-                            v-for="entry in entries"
-                            :key="entry.id"
+        <header
+            data-testid="admin-top-nav"
+            class="sticky top-0 z-30 w-full border-b border-accent-bg bg-primary-bg/90 backdrop-blur-md"
+        >
+            <div class="px-6 landscape:px-12">
+                <div class="page-container flex h-16 items-center justify-between gap-4">
+                    <NuxtLink
+                        to="/"
+                        data-testid="admin-logo"
+                        :aria-current="route.path === '/' ? 'page' : undefined"
+                        class="group flex shrink-0 items-center gap-2 rounded-lg"
+                    >
+                        <AdminLogo
+                            class="size-9 shrink-0 fill-primary transition-colors group-hover:fill-primary-hover"
+                        />
+                        <span
+                            class="text-base leading-none font-semibold text-primary transition-colors
+                                group-hover:text-primary-hover"
                         >
-                            <a
-                                :href="entry.href"
-                                class="link"
-                                :data-testid="`admin-nav-${entry.id}`"
-                            >{{ t(`admin.nav.${entry.id}`) }}</a>
-                        </li>
-                    </ul>
-                </nav>
-                <button
-                    type="button"
-                    class="btn btn-ghost btn-sm"
-                    data-testid="admin-sign-out"
-                    @click="signOut"
-                >
-                    {{ t('admin.signOut') }}
-                </button>
+                            {{ t('common.siteName') }}
+                        </span>
+                        <span
+                            class="rounded-md bg-primary/10 px-2 py-1 text-xs leading-none font-semibold
+                                text-primary-hover"
+                        >
+                            {{ t('admin.badge') }}
+                        </span>
+                    </NuxtLink>
+                    <nav
+                        :aria-label="t('admin.nav.label')"
+                        class="hidden lg:block"
+                    >
+                        <ul class="flex items-center gap-1">
+                            <li
+                                v-for="entry in entries"
+                                :key="entry.id"
+                            >
+                                <NuxtLink
+                                    :to="entry.href"
+                                    :external="entry.external"
+                                    :class="navLinkClass(entry.href)"
+                                    :aria-current="isAdminNavActive(route.path, entry.href) ? 'page' : undefined"
+                                    :data-testid="`admin-nav-${entry.id}`"
+                                >
+                                    {{ t(`admin.nav.${entry.id}`) }}
+                                </NuxtLink>
+                            </li>
+                        </ul>
+                    </nav>
+                    <button
+                        type="button"
+                        class="hidden h-10 items-center rounded-lg px-3 font-medium text-primary-text-muted
+                            transition-colors hover:bg-accent-bg/60 hover:text-primary-text lg:inline-flex"
+                        data-testid="admin-sign-out"
+                        @click="signOut"
+                    >
+                        {{ t('admin.signOut') }}
+                    </button>
+                    <AdminMenu class="lg:hidden" />
+                </div>
             </div>
         </header>
         <slot />
@@ -41,7 +71,18 @@
 </template>
 
 <script setup lang="ts">
+import { isAdminNavActive } from '~/utils/adminAccess'
+
 const { t } = useI18n()
+const route = useRoute()
 const signOut = useAdminSignOut()
 const entries = useAdminNavEntries()
+
+function navLinkClass(href: string): string {
+    const base = 'inline-flex h-10 items-center whitespace-nowrap rounded-lg px-3 font-medium transition-colors'
+
+    return isAdminNavActive(route.path, href)
+        ? `${base} bg-primary/10 text-primary-hover`
+        : `${base} text-primary-text-muted hover:bg-accent-bg/60 hover:text-primary-text`
+}
 </script>

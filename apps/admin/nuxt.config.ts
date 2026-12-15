@@ -15,7 +15,12 @@ export default defineNuxtConfig({
     ssr: false,
     app: {
         head: {
-            meta: [{ name: 'robots', content: 'noindex, nofollow' }]
+            meta: [{ name: 'robots', content: 'noindex, nofollow' }],
+            link: [
+                { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+                { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+                { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }
+            ]
         }
     },
     devServer: {
