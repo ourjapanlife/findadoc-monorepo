@@ -1,6 +1,6 @@
 <template>
     <section
-        class="flex flex-col gap-4 p-4 md:p-5"
+        class="relative flex flex-col gap-4 p-4 md:h-full md:min-h-0 md:overflow-y-auto md:p-5"
         data-testid="mod-clinic-accounts"
     >
         <p class="max-w-2xl text-sm text-primary-text-muted">

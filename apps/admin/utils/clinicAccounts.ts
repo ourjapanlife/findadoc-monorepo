@@ -60,6 +60,14 @@ const clinicAccountQuery = gql`
     }
 `
 
+const clinicMembersQuery = gql`
+    query AdminClinicMembers($facilityId: ID!) {
+        clinicMembers(facilityId: $facilityId) {
+            ${MEMBER_FIELDS}
+        }
+    }
+`
+
 const inviteMutation = gql`
     mutation AdminInviteClinicMember($input: InviteClinicMemberInput!) {
         inviteClinicMember(input: $input) {
@@ -129,6 +137,12 @@ export async function fetchClinicAccount(facilityId: string): Promise<ClinicAcco
         return undefined
     }
     return { clinic: data.bookingClinic, members: data.clinicMembers ?? [], addOns: data.bookingSettings }
+}
+
+/** The clinic's members alone, to refresh them after an invite or a removal. Null when the API refused. */
+export async function fetchClinicMembers(facilityId: string): Promise<ClinicMemberRow[] | null> {
+    const data = await request<{ clinicMembers: ClinicMemberRow[] | null }>(clinicMembersQuery, { facilityId }, READ)
+    return data === null ? null : data.clinicMembers ?? []
 }
 
 /** Invites an email as the clinic's owner or staff. Null when the API refused. */

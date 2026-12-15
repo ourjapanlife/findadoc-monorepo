@@ -51,7 +51,7 @@
             <ModClinicMembers
                 :facility-id="account.clinic.facilityId"
                 :members="account.members"
-                @changed="load"
+                @changed="reloadMembers"
             />
 
             <section
@@ -76,6 +76,7 @@
                     :checked="account.addOns.offersInterpretation"
                     :can-change="account.addOns.canChangeInterpretation"
                     :saving="savingAddOn === 'interpretation'"
+                    :locked="savingAddOn !== null"
                     test-id="mod-clinic-interpretation-toggle"
                     @toggle="saveInterpretation"
                 />
@@ -85,6 +86,7 @@
                     :checked="account.addOns.offersSms"
                     :can-change="account.addOns.canChangeSms"
                     :saving="savingAddOn === 'sms'"
+                    :locked="savingAddOn !== null"
                     test-id="mod-clinic-sms-toggle"
                     @toggle="saveSms"
                 />
@@ -104,6 +106,7 @@ import ModCopyId from '~/components/moderation/ModCopyId.vue'
 import {
     CLINIC_ADD_ON,
     fetchClinicAccount,
+    fetchClinicMembers,
     setClinicAddOn,
     type ClinicAccountDetail,
     type ClinicAddOn
@@ -137,19 +140,40 @@ async function load(): Promise<void> {
     account.value = loaded
 }
 
-async function saveAddOn(addOn: ClinicAddOn, enabled: boolean): Promise<void> {
+/** The shown account, when it is still the clinic a request was made for. */
+function shownAccount(facilityId: string): ClinicAccountDetail | null {
     const shown = account.value
-    if (shown === null || shown === undefined || savingAddOn.value !== null) {
+    return shown !== null && shown !== undefined && shown.clinic.facilityId === facilityId ? shown : null
+}
+
+// A member change refreshes the members alone, so it never puts back add-ons read before a save.
+async function reloadMembers(): Promise<void> {
+    const facilityId = props.facilityId
+    const members = await fetchClinicMembers(facilityId)
+    const shown = shownAccount(facilityId)
+    if (members !== null && shown !== null) {
+        account.value = { ...shown, members }
+    }
+}
+
+// One add-on saves at a time: both switches are locked until the save answers. The answer changes
+// only the add-ons, so members refreshed meanwhile stay.
+async function saveAddOn(addOn: ClinicAddOn, enabled: boolean): Promise<void> {
+    const facilityId = props.facilityId
+    if (shownAccount(facilityId) === null || savingAddOn.value !== null) {
         return
     }
     savingAddOn.value = addOn
-    const saved = await setClinicAddOn(shown.clinic.facilityId, addOn, enabled)
+    const saved = await setClinicAddOn(facilityId, addOn, enabled)
     savingAddOn.value = null
     if (saved === null) {
         toast.error(t('clinicAccount.saveFailed'))
         return
     }
-    account.value = { ...shown, addOns: saved }
+    const shown = shownAccount(facilityId)
+    if (shown !== null) {
+        account.value = { ...shown, addOns: saved }
+    }
     toast.success(t('clinicAccount.saved'))
 }
 

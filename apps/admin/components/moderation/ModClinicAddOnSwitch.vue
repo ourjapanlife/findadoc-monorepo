@@ -8,7 +8,7 @@
                 type="checkbox"
                 class="mt-0.5 size-5 shrink-0 accent-primary"
                 :checked="props.checked"
-                :disabled="!props.canChange || props.saving"
+                :disabled="!props.canChange || props.locked"
                 :aria-describedby="helpId"
                 :aria-busy="props.saving"
                 :data-testid="props.testId"
@@ -43,7 +43,10 @@ const props = defineProps<{
     help: string
     checked: boolean
     canChange: boolean
+    /** This add-on's save is in flight: shows the spinner. */
     saving: boolean
+    /** Any add-on's save is in flight: the box waits for it. */
+    locked: boolean
     testId: string
 }>()
 

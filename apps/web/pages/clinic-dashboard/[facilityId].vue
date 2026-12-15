@@ -107,9 +107,9 @@ import { fetchBookingClinic } from '~/utils/booking/staffQuery'
 import { formatPageTitle } from '@findadoc/web-base/utils/site'
 
 /**
- * `/clinic-dashboard/{facilityId}`: one clinic's booking requests, calendar,
- * export, settings (owners), and team (owners and admins). An admin who is not a member
- * sees the team and the interpretation switch only, never a booking. A clinic subdomain's
+ * `/clinic-dashboard/{facilityId}`: one clinic's booking requests, calendar, export, and, for its
+ * owners, settings and team. An admin who is not a member gets the no-access message: admins set up
+ * clinic accounts in the admin app. A clinic subdomain's
  * `/dashboard` redirects here so sign-in stays on one origin.
  * A clinic with a clinic page gets its own header (online consult v2 §4), which keeps
  * sign-out and the way back to the clinic picker. Signed out, it is the Find a Doc layout.
@@ -169,8 +169,9 @@ watchEffect(() => {
     clinicBranding.show({
         branding,
         staff: true,
-        // A member of one clinic has nowhere to switch to.
-        canSwitchClinic: (myBookingClinicsStore.clinics?.length ?? 0) > 1,
+        // A member of one clinic has nowhere to switch to. While the list is unknown (loading, or its
+        // load failed) the link stays, and the picker it opens loads the list again.
+        canSwitchClinic: myBookingClinicsStore.clinics === null || myBookingClinicsStore.clinics.length > 1,
         localeSelector: true
     })
 })

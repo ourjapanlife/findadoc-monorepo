@@ -25,6 +25,9 @@ function fakeClinicApi(options: { failAddOns?: boolean } = {}) {
         if (query.includes('AdminClinicAccounts')) {
             return { bookingClinics: [CLINIC] }
         }
+        if (query.includes('AdminClinicMembers')) {
+            return { clinicMembers: members }
+        }
         if (query.includes('AdminClinicAccount')) {
             return { bookingClinic: CLINIC, bookingSettings: addOns, clinicMembers: members }
         }
@@ -39,7 +42,12 @@ function fakeClinicApi(options: { failAddOns?: boolean } = {}) {
             return { inviteClinicMember: member }
         }
         if (query.includes('AdminRemoveClinicMember')) {
-            members.splice(members.findIndex(member => member.id === variables.id), 1)
+            // Like the API, an unknown id removes nothing.
+            const index = members.findIndex(member => member.id === variables.id)
+            if (index === -1) {
+                return { removeClinicMember: { isSuccessful: false } }
+            }
+            members.splice(index, 1)
             return { removeClinicMember: { isSuccessful: true } }
         }
         if (query.includes('AdminSetBookingInterpretation') && options.failAddOns !== true) {

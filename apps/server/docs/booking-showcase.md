@@ -89,7 +89,7 @@ From the repo root, on this branch.
 3. **Two browser windows:**
    - **Patient window**: a private or incognito window, signed out.
    - **Clinic window**: a normal window. Sign in at `http://localhost:3000`. Local runs use real Auth0; there is no auth bypass. Admins no longer see bookings (#192), so make your account an owner of the showcase clinic, either way:
-     - As an admin: the admin app (`pnpm dev:admin`) → **Clinic accounts** → the showcase → invite your own verified email as **Owner**, then reload the clinic dashboard on the site. Your sign-in claims it.
+     - As an admin: the admin app (`pnpm --filter @findadoc/admin dev`, against the API already running) → **Clinic accounts** → the showcase → invite your own verified email as **Owner**, then reload the clinic dashboard on the site. Your sign-in claims it.
      - Any account: copy your Auth0 sub (Auth0 dashboard → User Management → Users), then run `pnpm --filter @findadoc/server e2e:clinic-owner '<your Auth0 sub>' c32c316a-a368-499b-abaf-c5c973cb67e5`. It only runs against the local database.
      `pnpm dev:seeded` resets the database, so do this again after each reseed.
 4. **Unlock the clinic page.** It's in preview, and the preview cookie is per host. In **both** windows open
