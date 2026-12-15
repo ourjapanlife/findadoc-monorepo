@@ -1,0 +1,34 @@
+{
+  "admin": {
+    "appName": "Find a Doc admin",
+    "signOut": "Sign out",
+    "nav": {
+      "label": "Admin",
+      "submissions": "Submissions",
+      "facilities": "Facilities",
+      "healthcare-professionals": "Healthcare professionals",
+      "clinics": "Clinic accounts"
+    },
+    "home": {
+      "title": "Moderation and admin",
+      "lead": "Choose what to work on. Each section opens on the Find a Doc site for now.",
+      "submissions": "Review new and changed listings from the public form.",
+      "facilities": "Edit, hide, and archive clinics and hospitals.",
+      "healthcare-professionals": "Edit doctors and dentists, their names, and their licenses.",
+      "clinics": "Set up clinic accounts: members and interpretation."
+    },
+    "session": {
+      "loadingTitle": "Checking your account",
+      "loadingMessage": "One moment while we check that you can use the admin app.",
+      "noAccessTitle": "No access",
+      "noAccessMessage": "This account cannot moderate or manage Find a Doc. If you think it should, ask an admin.",
+      "errorTitle": "We could not check your account",
+      "errorMessage": "Sign-in or the API did not answer. Reload the page to try again."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "message": "There is no admin page at this address.",
+      "home": "Go to the admin home"
+    }
+  }
+}

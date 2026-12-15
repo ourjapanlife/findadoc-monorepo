@@ -43,6 +43,12 @@ Find a Doc is three apps in one monorepo, sharing the types generated from one G
 - **Filter vocabulary**: `specialties`, `specialtyCategories`, and `languages` return the specialty, category, and language codes with English and Japanese labels (#24). Clients read them instead of introspecting the schema. `languages` returns only the search facets unless `publishedOnly` is false. The labels and the category map live in `packages/utils`, so these queries read no database and are on the public list
 - **Edge**: the API's CloudFront distribution caches a GET only when the API marked it `public` (`infra/lib/functionUrlEdge.ts`, `cachePublicReads`). The cache key is the query string, `Origin`, and `Authorization`. Error responses are never cached. POST, OPTIONS, booking, and signed-in reads always reach the API. The MCP server sends its reads as GET, so they share the cache
 
+### Admin App (`apps/admin`)
+
+- **Host**: `admin.findadoc.jp`, its own Amplify app and deploy workflow
+- **Framework**: a static Nuxt single-page app on `packages/web-base`, signed in with Auth0
+- **Purpose**: moderation and admin work for signed-in moderators and admins. See [Admin App](admin-app.md)
+
 ### MCP Server (`apps/mcp`)
 
 - **Protocol**: Model Context Protocol over Streamable HTTP and STDIO

@@ -1,4 +1,5 @@
 import { App, Tags } from 'aws-cdk-lib'
+import { AdminStack } from '../lib/adminStack.js'
 import { AlertsStack } from '../lib/alertsStack.js'
 import { ApiSecretsStack } from '../lib/apiSecretsStack.js'
 import { ApiStack } from '../lib/apiStack.js'
@@ -18,6 +19,8 @@ import {
     FINDADOC_DOMAIN,
     FINDADOC_ENV,
     FINDADOC_HOSTED_ZONE_ID,
+    GITHUB_ADMIN_DEPLOY_ROLE_NAME,
+    GITHUB_ADMIN_PREVIEW_ROLE_NAME,
     GITHUB_DEPLOY_ROLE_NAME,
     GITHUB_OIDC_SUBJECT_PREFIX,
     GITHUB_REPOSITORY,
@@ -55,6 +58,16 @@ new WebStack(app, 'FindadocWeb', {
     subjectPrefix: GITHUB_OIDC_SUBJECT_PREFIX,
     deployRoleName: GITHUB_WEB_DEPLOY_ROLE_NAME,
     previewRoleName: GITHUB_WEB_PREVIEW_ROLE_NAME,
+})
+
+new AdminStack(app, 'FindadocAdmin', {
+    env: FINDADOC_ENV,
+    domainName: FINDADOC_DOMAIN,
+    branchName: 'main',
+    repository: GITHUB_REPOSITORY,
+    subjectPrefix: GITHUB_OIDC_SUBJECT_PREFIX,
+    deployRoleName: GITHUB_ADMIN_DEPLOY_ROLE_NAME,
+    previewRoleName: GITHUB_ADMIN_PREVIEW_ROLE_NAME,
 })
 
 const network = new NetworkStack(app, 'FindadocNetwork', {

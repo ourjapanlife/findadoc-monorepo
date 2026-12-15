@@ -1,0 +1,38 @@
+{
+    "name": "@findadoc/admin",
+    "version": "0.0.0",
+    "private": true,
+    "description": "admin.findadoc.jp: the moderator and admin app. A static Nuxt SPA on the shared layer.",
+    "type": "module",
+    "scripts": {
+        "dev": "wait-on -t 60000 http-get://127.0.0.1:4000/health && cross-env NUXT_USE_LOCAL_API=true nuxi dev --port 3001",
+        "build": "nuxi generate",
+        "lint": "nuxi prepare && eslint . -c eslint.config.js",
+        "lint:fix": "nuxi prepare && eslint . -c eslint.config.js --fix",
+        "lint:locales": "node ../../packages/web-base/i18n/checkLocaleKeys.js ../../packages/web-base/i18n i18n",
+        "typecheck": "pnpm lint:locales && nuxi prepare && nuxi typecheck",
+        "test": "nuxi prepare && vitest run"
+    },
+    "engines": {
+        "node": "^22.21.0 || ^24.11.0 || >=26.0.0"
+    },
+    "dependencies": {
+        "@auth0/auth0-vue": "^2.5.0",
+        "@findadoc/graphql": "workspace:*",
+        "@findadoc/utils": "workspace:*",
+        "@findadoc/web-base": "workspace:*",
+        "graphql": "catalog:",
+        "graphql-request": "^7.4.0",
+        "vue": "^3.5.26"
+    },
+    "devDependencies": {
+        "@nuxt/eslint": "^1.12.1",
+        "cross-env": "^10.1.0",
+        "eslint": "^9.39.2",
+        "nuxt": "^4.6.4",
+        "typescript": "catalog:",
+        "vitest": "^4.0.16",
+        "vue-tsc": "^3.3.11",
+        "wait-on": "^8.0.1"
+    }
+}

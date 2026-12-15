@@ -30,3 +30,28 @@ jobs:
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: bash .github/scripts/amplify-hosting.sh delete findadoc-web "pr-${PR_NUMBER}"
+
+  admin:
+    name: Delete admin preview branch
+    # Same rule as admin.yml: the admin roles exist once FindadocAdmin is deployed.
+    if: vars.ADMIN_APP_DEPLOYED == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::677501681118:role/findadoc-github-admin-preview
+          aws-region: ap-northeast-1
+
+      # A pull request that never touched the admin app has no branch there. The script says so and succeeds.
+      - name: Delete Amplify preview
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bash .github/scripts/amplify-hosting.sh delete findadoc-admin "pr-${PR_NUMBER}"

@@ -43,6 +43,12 @@ Find a Docは1つのモノレポにある3つのアプリで構成され、1つ�
 - **絞り込み用の語彙**：`specialties`、`specialtyCategories`、`languages` は、診療科、カテゴリ、言語のコードを英語と日本語のラベル付きで返します（#24）。クライアントはスキーマのイントロスペクションではなく、これらを読みます。`languages` は `publishedOnly` が false でない限り、検索ファセットの言語だけを返します。ラベルとカテゴリの対応表は `packages/utils` にあるため、これらのクエリはデータベースを読まず、公開リストに入っています
 - **エッジ**：APIのCloudFrontディストリビューションは、APIが`public`と付けたGETだけをキャッシュします（`infra/lib/functionUrlEdge.ts`の`cachePublicReads`）。キャッシュキーはクエリ文字列、`Origin`、`Authorization`です。エラーのレスポンスはキャッシュしません。POST、OPTIONS、予約、サインイン中の読み込みは、常にAPIまで届きます。MCPサーバーも読み込みをGETで送るので、同じキャッシュを使います
 
+### 管理アプリ（`apps/admin`）
+
+- **ホスト**: `admin.findadoc.jp`。専用の Amplify アプリとデプロイ用ワークフロー
+- **フレームワーク**: `packages/web-base` の上に作った静的な Nuxt のシングルページアプリ。Auth0 でログイン
+- **目的**: ログインしたモデレーターと管理者のためのモデレーションと管理。[管理アプリ](admin-app.md)を参照
+
 ### MCPサーバー（`apps/mcp`）
 
 - **プロトコル**：Streamable HTTPとSTDIOによるModel Context Protocol
