@@ -22,10 +22,12 @@ const defaultEquivalence = <T>(): Equivalence<T> =>
 // Deep-clone to produce an immutable baseline that won't share identity with reactive proxies.
 const snapshot = <V>(val: V): V => JSON.parse(stableStringify(val ?? null)) as V
 
+/**
+ * Tracks whether a form differs from its saved state. While it does, the unsaved-changes plugin
+ * asks before the page is left; `tryLeave` asks before a button leaves the form.
+ */
 export const useUnsavedChanges = <T>(config: Config<T>) => {
     const { $unsavedChangesRegistry } = useNuxtApp()
-
-    const { t } = useI18n()
     const instanceId = Symbol('unsaved-changes-instance')
 
     const eq = config.data.equivalence ?? defaultEquivalence<T>()
@@ -69,8 +71,7 @@ export const useUnsavedChanges = <T>(config: Config<T>) => {
                 void onLeave()
             }, {
                 mode: config.mode,
-                onCancel: config.onCancel,
-                message: t('modEditFacilityOrHPTopbar.hasUnsavedChanges')
+                onCancel: config.onCancel
             })
         } else {
             void onLeave()

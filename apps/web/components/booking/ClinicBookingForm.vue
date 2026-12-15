@@ -373,7 +373,7 @@ import {
     type BookingFormField,
     type Locale
 } from '@findadoc/graphql'
-import { useUnsavedChanges } from '~/composables/useUnsavedChanges'
+import { useUnsavedChanges } from '@findadoc/web-base/composables/useUnsavedChanges'
 import {
     clearBookingAutofill,
     isBookingAutofillHost,

@@ -85,7 +85,6 @@
                             v-for="entry in entries"
                             :key="entry.id"
                             :to="entry.href"
-                            :external="entry.external"
                             :class="linkClass(entry.href)"
                             :aria-current="isAdminNavActive(route.path, entry.href) ? 'page' : undefined"
                             :data-testid="`admin-menu-${entry.id}`"

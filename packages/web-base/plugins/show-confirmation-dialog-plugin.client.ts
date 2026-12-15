@@ -58,6 +58,11 @@ export default defineNuxtPlugin(() => {
         if (confirmation.value?.id === id) confirmation.value = undefined
     }
 
+    // confirmAction returns early while pending, so only one call ever resets it.
+    const release = () => {
+        pending.value = false
+    }
+
     const confirmAction = async () => {
         const current = confirmation.value
         if (!current || pending.value) return
@@ -66,7 +71,7 @@ export default defineNuxtPlugin(() => {
         try {
             await current.onConfirm()
         } finally {
-            pending.value = false
+            release()
             clearIfCurrent(current.id)
         }
     }

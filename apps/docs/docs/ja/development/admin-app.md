@@ -2,13 +2,22 @@
 
 `apps/admin` は、モデレーターと管理者がログインするアプリで、`admin.findadoc.jp` で動きます。共有レイヤー（`packages/web-base`）の上に作った静的な Nuxt のシングルページアプリで、専用の Amplify アプリとデプロイ用ワークフローを持ちます。API はサイトと同じものを使います。
 
-現時点では土台だけです。ログインし、できることを確認し、各項目をサイト上のモデレーションにリンクします。モデレーションのページは次の変更でここに移ります。
+モデレーションはこのアプリで行います。一覧ごとにパスがあり、記録ごとにページがあります。
+
+| パス | ページ |
+| --- | --- |
+| `/submissions`、`/submissions/{id}` | 投稿の一覧と、一件の確認フォーム |
+| `/facilities`、`/facilities/new`、`/facilities/{id}` | 施設の一覧、作成フォーム、編集フォーム |
+| `/healthcare-professionals`、`/healthcare-professionals/new`、`/healthcare-professionals/{id}` | 医療従事者の一覧、作成フォーム、編集フォーム |
+| `/clinics` | クリニックのアカウント（管理者のみ）。クリニックを選ぶと、サイト上のそのクリニックのダッシュボードが開きます。 |
+
+パスと画面の対応は `apps/admin/utils/moderationRoutes.ts` の `moderationRoute` が決めます。サイトの `/my-page` にあるモデレーションは、削除されるまでそのまま残ります。
 
 ## 使える人
 
 - アプリはページを表示する前にセッションを確認します。ログインしていない人は Auth0 に移動し、同じパスに戻ってきます。
 - ログインした人には、モデレーションまたは管理のスコープ（`read:submissions`、`write:clinic_memberships`、`read:users`、`read:logs` のいずれか）が必要です。それ以外の人には「アクセス権がありません」と表示され、データは読み込まれません。
-- メニューは有効なスコープ（`currentUserAccess`）から作られます。クリニックのアカウントには `write:clinic_memberships` が必要なので、モデレーターには表示されません。
+- メニューは有効なスコープ（`currentUserAccess`）から作られます。クリニックのアカウントには `write:clinic_memberships` が必要なので、モデレーターには表示されず、モデレーターが `/clinics` を開くと「ページが見つかりません」と表示されます。
 - API はすべての呼び出しを改めて確認します。アプリが決めるのは表示する内容だけです。
 
 ルールは `apps/admin/utils/adminAccess.ts` と `apps/admin/utils/adminSession.ts` にあります。
@@ -27,7 +36,7 @@ pnpm dev:admin
 
 アプリは `http://localhost:3001` で動きます。サイトと同じ Auth0 アプリケーションでログインするので、サイトのモデレーターのアカウントがそのまま使えます。localhost では Auth0 がセッションを localStorage に保存するので、再読み込みしてもログインしたままです。デプロイしたアプリではメモリに保存します。
 
-ローカル API で動かしているとき、メニューはローカルのサイト（`http://localhost:3000`）にリンクします。リンク先も開くなら、`pnpm --filter @findadoc/web dev` でサイトだけを起動してください。`pnpm dev:web` は同じポートで二つ目の API を起動してしまいます。
+ローカル API で動かしているとき、クリニックのページやダッシュボードなどアプリの外へのリンクは、ローカルのサイト（`http://localhost:3000`）に向かいます。リンク先も開くなら、`pnpm --filter @findadoc/web dev` でサイトだけを起動してください。`pnpm dev:web` は同じポートで二つ目の API を起動してしまいます。
 
 ## テスト
 
@@ -35,7 +44,7 @@ pnpm dev:admin
 pnpm --filter @findadoc/admin test
 ```
 
-`apps/admin/tests/` のユニットテストは、アプリを開ける人、ロールごとのメニュー、ログインの設定、インラインスクリプトの処理を確認します。
+`apps/admin/tests/` のユニットテストは、アプリと各項目を開ける人、ロールごとのメニュー、モデレーションのパス、ログインの設定、インラインスクリプトの処理を確認します。
 
 ## セキュリティ
 

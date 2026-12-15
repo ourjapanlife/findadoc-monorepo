@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
     ADMIN_NAV_ID,
     adminNavEntries,
+    canOpenAdminSection,
     hasAdminAppAccess,
     isAdminNavActive,
     LOCAL_SITE_ORIGIN,
@@ -35,25 +36,34 @@ describe('admin app access', () => {
 
 describe('admin menu', () => {
     it('never shows clinic accounts to a moderator', () => {
-        const ids = adminNavEntries(MODERATOR, PRODUCTION_SITE_ORIGIN).map(entry => entry.id)
+        const ids = adminNavEntries(MODERATOR).map(entry => entry.id)
 
         expect(ids).toEqual([ADMIN_NAV_ID.submissions, ADMIN_NAV_ID.facilities, ADMIN_NAV_ID.healthcareProfessionals])
     })
 
     it('shows clinic accounts to an admin', () => {
-        const ids = adminNavEntries(ADMIN, PRODUCTION_SITE_ORIGIN).map(entry => entry.id)
+        const ids = adminNavEntries(ADMIN).map(entry => entry.id)
 
         expect(ids).toContain(ADMIN_NAV_ID.clinicAccounts)
     })
 
     it('is empty for a user who cannot open the app, even with read scopes', () => {
-        expect(adminNavEntries(USER, PRODUCTION_SITE_ORIGIN)).toEqual([])
+        expect(adminNavEntries(USER)).toEqual([])
     })
 
-    it('opens each view on the site until moderation moves here', () => {
-        const [first] = adminNavEntries(MODERATOR, PRODUCTION_SITE_ORIGIN)
+    it('opens each list in this app', () => {
+        expect(adminNavEntries(ADMIN).map(entry => entry.href))
+            .toEqual(['/submissions', '/facilities', '/healthcare-professionals', '/clinics'])
+    })
 
-        expect(first?.href).toBe('https://www.findadoc.jp/my-page?view=submissions')
+    it('lets a moderator open moderation lists but not clinic accounts', () => {
+        expect(canOpenAdminSection(MODERATOR, ADMIN_NAV_ID.submissions)).toBe(true)
+        expect(canOpenAdminSection(MODERATOR, ADMIN_NAV_ID.clinicAccounts)).toBe(false)
+        expect(canOpenAdminSection(ADMIN, ADMIN_NAV_ID.clinicAccounts)).toBe(true)
+        expect(canOpenAdminSection(USER, ADMIN_NAV_ID.facilities)).toBe(false)
+    })
+
+    it('links to the local site on the local API', () => {
         expect(siteOrigin(true)).toBe(LOCAL_SITE_ORIGIN)
         expect(siteOrigin(false)).toBe(PRODUCTION_SITE_ORIGIN)
     })
@@ -67,9 +77,5 @@ describe('isAdminNavActive', () => {
 
     it('does not mark a section that only shares a prefix', () => {
         expect(isAdminNavActive('/submissions-archive', '/submissions')).toBe(false)
-    })
-
-    it('never marks a link to the site', () => {
-        expect(isAdminNavActive('/my-page', `${PRODUCTION_SITE_ORIGIN}/my-page?view=submissions`)).toBe(false)
     })
 })

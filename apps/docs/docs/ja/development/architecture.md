@@ -61,7 +61,7 @@ Find a Docは1つのモノレポにある3つのアプリで構成され、1つ�
 | `packages/graphql` | `@findadoc/graphql`。スキーマから生成したTypeScript型。`pnpm generate`で再生成 |
 | `packages/utils` | `@findadoc/utils`。サイトとAPIで共有するチェック、ヘルパー、診療科と言語の語彙 |
 | `packages/tsconfig` | 共有TypeScript設定 |
-| `packages/web-base` | `@findadoc/web-base`。すべてのウェブアプリが継承するNuxtレイヤー。テーマとフォント、共通メッセージを含むi18n、GraphQLクライアントとセレクション、vue-query、Sentry、トースト、確認ダイアログ、SVG アイコン、サイトと管理アプリの両方が使うディレクトリ用のヘルパー（`utils/`、`stores/`、`composables/`）を持ちます。サインイン、アナリティクス、同意管理は含みません。サインインするアプリはトークンの提供元を登録します（`utils/authToken.ts`の`setAuthTokenProvider`） |
+| `packages/web-base` | `@findadoc/web-base`。すべてのウェブアプリが継承するNuxtレイヤー。テーマとフォント、共通メッセージを含むi18n、GraphQLクライアントとセレクション、vue-query、Sentry、トースト、確認ダイアログ、未保存の変更の確認、SVG アイコン、サイトと管理アプリの両方が使うディレクトリ用のヘルパー（`utils/`、`stores/`、`composables/`）を持ちます。サインイン、アナリティクス、同意管理は含みません。サインインするアプリはトークンの提供元を登録します（`utils/authToken.ts`の`setAuthTokenProvider`） |
 
 ## ウェブサイトのディレクトリ構成
 
