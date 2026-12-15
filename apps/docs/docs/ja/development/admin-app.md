@@ -11,7 +11,7 @@
 | `/healthcare-professionals`、`/healthcare-professionals/new`、`/healthcare-professionals/{id}` | 医療従事者の一覧、作成フォーム、編集フォーム |
 | `/clinics` | クリニックのアカウント（管理者のみ）。クリニックを選ぶと、サイト上のそのクリニックのダッシュボードが開きます。 |
 
-パスと画面の対応は `apps/admin/utils/moderationRoutes.ts` の `moderationRoute` が決めます。サイトの `/my-page` にあるモデレーションは、削除されるまでそのまま残ります。
+パスと画面の対応は `apps/admin/utils/moderationRoutes.ts` の `moderationRoute` が決めます。モデレーションはこのアプリにしかありません。サイトにはマイページがなく、`/my-page` は404です。サイトにサインインするのは、自分のクリニックのダッシュボードを使うクリニックのオーナーとスタッフだけです。投稿の一覧は、モデレーターの対応を待っている「新規」と「ユーザーからの指摘」を表示した状態で開きます。
 
 ## 使える人
 
@@ -44,7 +44,18 @@ pnpm dev:admin
 pnpm --filter @findadoc/admin test
 ```
 
-`apps/admin/tests/` のユニットテストは、アプリと各項目を開ける人、ロールごとのメニュー、モデレーションのパス、ログインの設定、インラインスクリプトの処理を確認します。
+このコマンドは二つのテストを実行します。
+
+- `apps/admin/tests/*.test.ts` は通常の Node で動きます。アプリと各項目を開ける人、ロールごとのメニュー、モデレーションのパス、ログインの設定、テストモード、インラインスクリプトの処理を確認します。
+- `apps/admin/tests/vitest/` は jsdom 上の Nuxt 環境（`vitest.nuxt.config.ts`）で動きます。モデレーションのコンポーネント、コンポーザブル、Pinia ストアを確認します。
+
+`apps/admin/tests/e2e/` の Playwright のスペックは Auth0 のテストユーザーでサインインし、ローカルのシードに実際に編集を保存します。ローカル API を起動し、Auth0 テストユーザーの認証情報を `apps/admin/.env` に入れてから実行します。
+
+```bash
+pnpm --filter @findadoc/admin test:e2e:headless
+```
+
+Playwright は管理アプリの `dev:e2e` スクリプト（ポート3001のテストモードのビルド）を起動します。テストモードでは、アプリは Auth0 のページではなく、セットアップが書き込む `auth_token` Cookie からアクセストークンを読みます。そのトークンは API が引き続き検証します。`NUXT_IS_TESTING_MODE` を設定するのは Playwright のワークフローだけです。`admin.yml` が設定すると `tests/testingMode.test.ts` が失敗します。
 
 ## セキュリティ
 

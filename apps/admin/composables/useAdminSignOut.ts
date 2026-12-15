@@ -11,11 +11,15 @@ export function useAdminSignOut(): () => void {
     const { $queryClient } = useNuxtApp()
     const adminScopes = useAdminScopes()
     const unsavedStore = useModerationSubmissionUnsavedStore()
+    const testToken = useTestAccessToken()
 
     return () => {
         unsavedStore.runLeaveOr(async () => {
             clearQueryCache($queryClient)
             adminScopes.value = []
+            if (testToken !== null) {
+                testToken.value = null
+            }
             await auth0.logout({ logoutParams: { returnTo: window.location.origin } })
         })
     }

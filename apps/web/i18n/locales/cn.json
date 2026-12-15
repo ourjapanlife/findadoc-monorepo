@@ -362,7 +362,7 @@
     "submit": "添加医师",
     "logout": "退出登录",
     "login": "登录",
-    "myPage": "我的页面",
+    "account": "账户",
     "logoutToast": "已退出登录",
     "search": "搜索",
     "insurance": "保险"
@@ -372,149 +372,6 @@
     "redirectingtoauth0": "引导您至 Auth0 以完成认证",
     "unauthorizedline2": "如果您想成为审核员或有任何疑问，请联系我们。",
     "unauthorizedline3": "这里"
-  },
-  "modCreateFacilityOrHPTopbar": {
-    "confirmExit": "不保存并退出",
-    "create": "创建",
-    "exit": "退出",
-    "unsavedChangesMessage": "将不保存并退出。未保存的内容会丢失。",
-    "facilityCreatedSuccessfully": "医疗机构已创建",
-    "healthcareProfessionalCreatedSuccessfully": "医疗人员已创建"
-  },
-  "modDashboardLeftNav": {
-    "facilities": "机构",
-    "healthcareProfessionals": "医师",
-    "forReview": "待审核",
-    "new": "新建",
-    "approved": "已批准",
-    "rejected": "已驳回",
-    "submissions": "提交",
-    "collapse": "收起侧边栏",
-    "expand": "展开侧边栏",
-    "userFeedback": "用户反馈",
-    "clinicAccounts": "诊所账户"
-  },
-  "accessPanel": {
-    "loading": "正在加载权限…",
-    "loadError": "无法从服务器加载权限。",
-    "signedInAs": "登录身份",
-    "roles": "角色：",
-    "none": "—",
-    "sections": {
-      "settings": "设置",
-      "moderation": "审核",
-      "clinic": "诊所"
-    }
-  },
-  "modEditSubmissionTopNav": {
-    "updateAndExit": "保存并退出",
-    "approve": "批准",
-    "reject": "驳回",
-    "update": "更新",
-    "approveAndNext": "批准并下一条",
-    "rejectAndNext": "驳回并下一条"
-  },
-  "modCorrectionReview": {
-    "reportedOn": "报告于 {date}",
-    "facilityMissing": "无法加载此诊所。它可能已从目录中删除。",
-    "openClinicPage": "打开诊所页面",
-    "editFacility": "编辑此机构",
-    "startReview": "开始审核",
-    "startedReview": "已标记为审核中。",
-    "reasonsHeading": "访客指出的问题",
-    "changesHeading": "修改前后",
-    "changesHint": "批准后只会将这些字段写入诊所，其他信息保持不变。",
-    "before": "当前",
-    "after": "访客提供",
-    "added": "新增",
-    "removed": "删除",
-    "emptyValue": "未列出",
-    "noChanges": "访客没有提供新的内容。请先核实诊所信息再做决定。",
-    "fieldAddress": "地址",
-    "fieldPhone": "电话",
-    "fieldWebsite": "网站",
-    "fieldLanguages": "诊所支持的语言",
-    "fieldPayment": "诊所接受的付款方式",
-    "cityHint": "新地址需要市区町村。请从列表中选择：不会直接使用访客输入的城市名称。",
-    "currentCity": "当前城市：{city}",
-    "cityLabel": "新地址所在城市",
-    "closedNotice": "已停业或搬迁：批准不会改变诊所页面。如需下架诊所，请编辑机构。",
-    "duplicateNotice": "重复条目：批准不会合并条目。请比较两个条目并手动编辑。",
-    "duplicateOtherListing": "另一个条目",
-    "duplicateNoLink": "访客没有提供另一个条目的链接。",
-    "notesHeading": "访客备注",
-    "noNotes": "没有备注。",
-    "relationHeading": "信息来源",
-    "relationUnknown": "未提供",
-    "retentionNote": "访客备注会在修正被批准或驳回 90 天后删除。",
-    "approveConfirm": "批准此修正吗？诊所页面上只会更改这里显示的字段。",
-    "approveConfirmButton": "确认批准",
-    "approved": "修正已批准。更改已保存到诊所。",
-    "declineConfirm": "驳回此修正吗？诊所页面不会有任何变化。",
-    "declineConfirmButton": "确认驳回",
-    "declined": "修正已驳回。",
-    "submissionMissing": "无法加载此提交。",
-    "otherReportsHeading": "该诊所的其他待处理报告",
-    "otherReportsHint": "请一并审核，避免重复检查同一处修改。",
-    "openOtherReport": "{date} 的报告"
-  },
-  "modPanelSubmissionList": {
-    "emptyNew": "没有新提交。队列已清空。",
-    "emptyForReview": "没有等待审核的提交。",
-    "emptyApproved": "还没有已批准的提交。",
-    "emptyRejected": "没有已驳回的提交。",
-    "emptyUserFeedback": "没有未处理的用户反馈。",
-    "emptyQueues": "所选队列中没有提交。"
-  },
-  "modHealthcareProfessionalSection": {
-    "healthcareProfessionalMedicalInfoHeading": "医疗人员详情",
-    "healthcareProfessionalNameHeading": "医疗人员姓名",
-    "labelHealthcareProfessionalFirstName": "名",
-    "labelHealthcareProfessionalLastName": "姓",
-    "labelHealthcareProfessionalMiddleName": "中间名",
-    "placeholderTextHealthcareProfessionalFirstName": "例如 John",
-    "placeholderTextHealthcareProfessionalLastName": "例如 Doe",
-    "placeholderTextHealthcareProfessionalMiddleName": "例如 Bronson",
-    "selectSpecialties": "专科",
-    "genderLabel": "性别",
-    "genderHint": "只在通过诊所网站、电话或厚生劳动省的医师资格查询（医師等資格確認検索）确认后设置。不要根据姓名或照片猜测。",
-    "genderUnknown": "未知（尚未确认）",
-    "genderFemale": "女",
-    "genderMale": "男",
-    "genderUnspecified": "不愿透露",
-    "selectLocales": "使用语言",
-    "facilities": "关联机构",
-    "placeholderTextFacilitySearchBar": "按医疗机构名称或 ID 搜索",
-    "removeFacility": "移除{name}",
-    "noFacilitiesWereFound": "未找到医疗机构",
-    "noFacilitiesLinked": "尚未关联任何机构。请在上方搜索并添加。",
-    "errorMessageHealthcareProfessionalId": "未找到医疗人员 ID",
-    "placeholderTextSpecialties": "按专科搜索",
-    "placeholderTextLocales": "按语言搜索",
-    "noSpecialtiesWereFound": "未找到专科",
-    "noDegreesWereFound": "未找到学位",
-    "noLocalesWereFound": "未找到语言",
-    "labelAdditionalNotesForPatients": "给患者的补充说明",
-    "placeholderAdditionalNotesForPatients": "例如：英语医生仅在 14:00–16:00 出诊",
-    "selectPrimaryLicense": "主要执照",
-    "selectAdditionalCredentials": "其他资格",
-    "placeholderPrimaryLicense": "请选择主要执照",
-    "placeholderAdditionalCredentials": "搜索 PhD、MPH 等资格",
-    "licenseRecommendationMd": "建议的主要执照：MD。在你做出选择之前，患者仍会看到已保存的学位。",
-    "licenseRecommendationDental": "建议合并为一个牙科执照。在你做出选择之前，患者仍会看到已保存的学位。",
-    "licenseRecommendationConfirm": "保存了多个临床执照。请选择一个主要执照。",
-    "storedHiddenDegrees": "另外保存、并且仍显示在公开页面上的学位：{degrees}",
-    "listingShowsSavedDegrees": "公开页面会显示这里保存的全部学位。",
-    "romajiName": "罗马字姓名",
-    "japaneseName": "日文姓名",
-    "japaneseNameHint": "汉字或假名。非日本人的名字请用片假名书写。",
-    "placeholderTextJapaneseLastName": "例如 山田",
-    "placeholderTextJapaneseFirstName": "例如 花子",
-    "nameNeedsReview": "请核对这些姓名。其中一个是自动填写的，或者仍然缺失。",
-    "otherLocaleNamesRemoved": "保存时会删除其他语言的姓名。",
-    "specialtyGroupLabel": "专科类别",
-    "allSpecialtyGroups": "全部类别",
-    "specialtySearchHint": "可用英语或日语搜索，也可以输入诊所网站上的科室名称，例如“胃腸内科”。"
   },
   "modSubmissionForm": {
     "healthcareProfessionalId": "医师ID",
@@ -573,34 +430,6 @@
     "useExistingDoctor": "使用此医生",
     "duplicateReasonName": "名称相同",
     "duplicateReasonPhone": "电话相同"
-  },
-  "modPanelSubmissionLeftNavbar": {
-    "facilityNameUnknown": "医疗机构名称未知",
-    "healthcareProfessionalName": "医疗人员姓名",
-    "healthcareProfessionalMedicalInfo": "医疗人员详情",
-    "healthcareProfessionalFacilities": "医疗人员所在机构"
-  },
-  "modDashboardTopbar": {
-    "addFacility": "添加医疗机构",
-    "placeholderText": "输入姓名或 ID 搜索",
-    "healthcareProfessionals": "医疗人员",
-    "facilities": "医疗机构",
-    "addHealthcareProfessional": "添加医疗人员",
-    "licenseReview": "需要核对执照",
-    "openClinicDashboard": "打开诊所控制面板",
-    "clinicAccountsHelp": "打开一家诊所，邀请其所有者和员工，或开启口译服务。除非您是该诊所的成员，否则看不到其预约。",
-    "chooseClinic": "选择诊所",
-    "noBookingClinics": "目前还没有接受预约的诊所",
-    "clinicsLoadError": "无法加载诊所",
-    "nameReview": "需要核对姓名",
-    "statusFilter": "状态",
-    "reviewFilter": "审核",
-    "archiveFilter": "归档",
-    "archiveFilterActive": "仅有效",
-    "archiveFilterArchived": "仅已归档",
-    "archiveFilterAll": "公开和已归档",
-    "archivedBadge": "已归档",
-    "hiddenBadge": "已隐藏"
   },
   "modFacilitySection": {
     "addresses": "地址",
@@ -777,15 +606,6 @@
     "hiddenBannerTitle": "已隐藏",
     "hiddenBannerFacility": "此机构不在公开目录中，但仍接受预约。"
   },
-  "modCopyId": {
-    "facilityId": "机构 ID",
-    "healthcareProfessionalId": "医疗人员 ID",
-    "copy": "复制",
-    "copied": "已复制",
-    "copyFailed": "无法复制 ID。请选中后手动复制。",
-    "copyLabel": "复制{label} {id}",
-    "submissionId": "提交 ID"
-  },
   "serverErrorMessages": {
     "genericErrorMessage": "操作未成功，请重试。",
     "facilityFieldsIncomplete": "继续之前，请填写必填的医疗机构项目。",
@@ -932,50 +752,6 @@
     "shikoku": "四国",
     "kyushu": "九州・冲绳"
   },
-  "modInputField": {
-    "optional": "可选",
-    "required": "此字段为必填项。",
-    "invalid": "请检查此值。",
-    "chooseOne": "请选择一项。",
-    "chooseAtLeastOne": "请至少选择一项。"
-  },
-  "pagination": {
-    "of": "/",
-    "results": "条结果"
-  },
-  "modListContainer": {
-    "resultsPerPage": "每页条数"
-  },
-  "moderationTable": {
-    "name": "名称",
-    "facility": "医疗机构",
-    "status": "状态",
-    "englishName": "英文名称",
-    "japaneseName": "日文名称",
-    "selectRow": "选择{name}",
-    "selectPage": "选择本页的全部行",
-    "selectedRows": "已选择 {count} 项：{names}",
-    "rejectSelected": "拒绝所选提交",
-    "rejectConfirm": "未选择任何提交 | 要拒绝所选的1条提交吗？它将移至已拒绝，并离开工作队列。 | 要拒绝所选的{n}条提交吗？它们将移至已拒绝，并离开工作队列。",
-    "rowRejected": "已拒绝{name}",
-    "rowFailed": "未能拒绝{name}：{reason}",
-    "sortBy": "按{column}排序",
-    "dragColumn": "拖动以移动{column}列",
-    "page": "第{page}页",
-    "working": "正在更新所选的行",
-    "city": "城市",
-    "unverifiedCity": "城市未核实",
-    "specialty": "专科",
-    "licenseReview": "执照审核",
-    "licenseNeedsReview": "需要审核",
-    "licenseConfirmed": "已确认",
-    "retry": "重试",
-    "clearSearch": "清除搜索",
-    "noResults": "没有“{q}”的结果",
-    "loading": "正在加载列表",
-    "emptyFacilities": "没有可显示的机构。",
-    "emptyProfessionals": "没有可显示的医护人员。"
-  },
   "errorPage": {
     "title": "404 - 诊断：页面未找到",
     "description": "此页面未通过健康检查。让我们带您到一个健康的页面吧！",
@@ -983,23 +759,6 @@
     "sitemap": "网站地图",
     "guide": "使用说明",
     "recovery": "诊所和医生的网址列在网站地图中。如果本站链接失效，请从联系页面写信告诉我们。"
-  },
-  "modListContainerItem": {
-    "newSubmission": "新建",
-    "underReviewSubmission": "审核中",
-    "approvedSubmission": "已批准",
-    "rejectedSubmission": "已驳回",
-    "createdDate": "创建于",
-    "updatedDate": "最近更新",
-    "feedbackSubmission": "反馈",
-    "moreReportsOnClinic": "该诊所另有 {count} 条"
-  },
-  "settingsPage": {
-    "heading": "设置",
-    "subheading": "管理您的账户设置",
-    "displayName": "显示名称",
-    "healthcareProfessionalName": "个人资料图片",
-    "updateButton": "更新设置"
   },
   "profile": {
     "edit": "编辑资料",
@@ -1371,18 +1130,6 @@
   "breadcrumbs": {
     "navLabel": "面包屑导航",
     "home": "首页"
-  },
-  "modForm": {
-    "edit": "编辑",
-    "preview": "预览",
-    "previewHint": "当前为预览。修改前请切换到编辑。",
-    "editHint": "当前为编辑。只需查看时请切换回预览。",
-    "notFoundTitle": "无法加载此记录",
-    "notFoundMessage": "它可能不存在，或连接失败。请返回并从列表中打开。此处无法保存任何内容。",
-    "modeLabel": "表单模式",
-    "switchToEdit": "切换到编辑后才能修改",
-    "requiredLegend": "除标注“可选”的字段外，其余均为必填。",
-    "errorSummaryHeading": "保存前请修正以下字段："
   },
   "bookingPage": {
     "documentTitle": "预约 · {clinic}",
@@ -1882,16 +1629,6 @@
     "decline": "拒绝",
     "settings": "Cookie 设置"
   },
-  "moderationSubmissionErrors": {
-    "unableToApprove": "这条提交未处于可处理状态，无法批准。",
-    "unableToReject": "这条提交未处于可处理状态，无法拒绝。"
-  },
-  "moderationListErrors": {
-    "submissions": "无法加载提交。请重试。",
-    "facilities": "无法加载医疗机构。请重试。",
-    "professionals": "无法加载医疗人员。请重试。",
-    "linkedProfessionals": "无法加载该机构的医疗人员。请刷新页面后重试。"
-  },
   "paymentOptions": {
     "types": {
       "cash": "现金",
@@ -1935,10 +1672,6 @@
   "facilityAdditionalInfo": {
     "title": "须知"
   },
-  "filterChip": {
-    "reset": "重置",
-    "selected": "已选 {count} 项"
-  },
   "guidePage": {
     "reviewed": "由{reviewer}（{role}）于{date}审核。",
     "disclaimer": "本指南为一般信息，不构成医疗或法律建议。规定可能变化，请查看下方链接的官方页面，并就您自身的情况咨询医生或药剂师。",
@@ -1953,37 +1686,6 @@
     "aboutAlt": "{site}：在日本，用您的语言获得医疗服务",
     "insuranceAlt": "{site}：在日本看医生怎么付费？阅读指南",
     "submitAlt": "{site}：认识会说您的语言的医生吗？添加医生"
-  },
-  "modSearchBar": {
-    "searching": "正在搜索…",
-    "searchFailed": "搜索失败，请重试。",
-    "resultCount": "没有结果 | {count} 个结果 | {count} 个结果"
-  },
-  "modTokenList": {
-    "noneSelected": "未选择",
-    "remove": "删除{name}"
-  },
-  "degreeNames": {
-    "CNM": "注册护士助产士",
-    "DC": "脊椎矫正医学博士",
-    "DDS": "牙外科博士",
-    "DMD": "牙医学博士",
-    "DNP": "护理实践博士",
-    "DO": "整骨医学博士",
-    "DPM": "足病医学博士",
-    "DPT": "物理治疗博士",
-    "DSW": "社会工作博士",
-    "DSc": "科学博士",
-    "DVM": "兽医学博士",
-    "EdD": "教育学博士",
-    "MD": "医学博士",
-    "MPH": "公共卫生硕士",
-    "NP": "执业护士",
-    "OD": "视光学博士",
-    "PA": "医师助理",
-    "PhD": "哲学博士",
-    "PharmD": "药学博士",
-    "PsyD": "心理学博士"
   },
   "careServices": {
     "listLabel": "提供的服务",

@@ -1,12 +1,18 @@
 <template>
-    <div class="min-h-screen bg-primary-bg text-primary-text">
+    <div class="flex min-h-dvh flex-col bg-primary-bg text-primary-text md:h-dvh md:overflow-hidden">
+        <!--
+            Tablet and desktop: the app fits the screen, and only one panel inside it scrolls (a
+            list's rows or a form), so the header and actions stay in view and the window never
+            shows a second scrollbar. Phones keep normal document scroll: a fixed panel would leave
+            too little of a small screen for the rows.
+        -->
         <a
             href="#main-content"
             class="sr-only focus:not-sr-only"
         >{{ t('common.skipToContent') }}</a>
         <header
             data-testid="admin-top-nav"
-            class="sticky top-0 z-30 w-full border-b border-accent-bg bg-primary-bg/90 backdrop-blur-md"
+            class="sticky top-0 z-30 w-full shrink-0 border-b border-accent-bg bg-primary-bg/90 backdrop-blur-md"
         >
             <div class="px-6 landscape:px-12">
                 <div class="page-container flex h-16 items-center justify-between gap-4">
@@ -66,7 +72,10 @@
                 </div>
             </div>
         </header>
-        <slot />
+        <!-- A page taller than the screen, such as a notice, scrolls here; moderation fills it exactly. -->
+        <div class="flex flex-1 flex-col md:min-h-0 md:overflow-y-auto">
+            <slot />
+        </div>
     </div>
 </template>
 

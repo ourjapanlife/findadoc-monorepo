@@ -368,7 +368,7 @@
     "submit": "Magdagdag ng Doktor",
     "logout": "Mag-logout",
     "login": "Mag-login",
-    "myPage": "Aking Pahina",
+    "account": "Account",
     "logoutToast": "Naka-logout na",
     "search": "Hanapin",
     "insurance": "Seguro"
@@ -378,67 +378,6 @@
     "redirectingtoauth0": "Iri-redirect ka sa Auth0 para sa authentication",
     "unauthorizedline2": "Kung nais mong maging isang tagapamagitan o may mga katanungan, mangyaring makipag-ugnayan sa amin.",
     "unauthorizedline3": "dito"
-  },
-  "modCreateFacilityOrHPTopbar": {
-    "confirmExit": "Lumabas nang hindi sine-save",
-    "create": "Gumawa",
-    "exit": "Lumabas",
-    "unsavedChangesMessage": "Lalabas ka nang hindi sine-save. Mawawala ang hindi naka-save na datos.",
-    "facilityCreatedSuccessfully": "Nagawa ang pasilidad",
-    "healthcareProfessionalCreatedSuccessfully": "Nagawa ang propesyonal sa kalusugan"
-  },
-  "modDashboardLeftNav": {
-    "facilities": "Pasilidad",
-    "healthcareProfessionals": "Mga Propesyonal sa Pangangalagang Pangkalusugan",
-    "forReview": "Para sa Pagsusuri",
-    "new": "Bago",
-    "approved": "Aprubado",
-    "rejected": "Hindi na-aprubahan",
-    "submissions": "Mga Isinumite",
-    "collapse": "Tiklupin ang gilid na menu",
-    "expand": "Palawakin ang gilid na menu",
-    "userFeedback": "Puna ng mga user",
-    "clinicAccounts": "Mga account ng klinika"
-  },
-  "accessPanel": {
-    "loading": "Nilo-load ang mga pahintulot…",
-    "loadError": "Hindi ma-load ang mga pahintulot mula sa server.",
-    "signedInAs": "Naka-sign in bilang",
-    "roles": "Mga papel:",
-    "none": "—",
-    "sections": {
-      "settings": "Mga Setting",
-      "moderation": "Moderasyon",
-      "clinic": "Klinika"
-    }
-  },
-  "modPanelSubmissionLeftNavbar": {
-    "facilityNameUnknown": "Walang impormasyon sa pangalan ng pasilidad",
-    "healthcareProfessionalName": "Pangalan ng propesyonal sa Pangangalagang Pangkalusugan",
-    "healthcareProfessionalMedicalInfo": "Medikal na impormasyon ng propesyonal sa Pangangalagang Pangkalusugan",
-    "healthcareProfessionalFacilities": "Mga pasilidad ng propesyonal"
-  },
-  "modDashboardTopbar": {
-    "addFacility": "Magdagdag ng pasilidad",
-    "placeholderText": "Maglagay ng pangalan o ID upang mahanap",
-    "healthcareProfessionals": "Propesyonal sa Pangangalagang Pangkalusugan",
-    "facilities": "Pasilidad",
-    "addHealthcareProfessional": "Magdagdag ng propesyonal sa kalusugan",
-    "licenseReview": "Kailangang suriin ang lisensya",
-    "openClinicDashboard": "Buksan ang dashboard ng isang klinika",
-    "clinicAccountsHelp": "Magbukas ng klinika para imbitahan ang may-ari at mga tauhan nito, o para buksan ang interpretasyon. Hindi mo makikita ang mga booking ng klinika maliban kung miyembro ka nito.",
-    "chooseClinic": "Pumili ng klinika",
-    "noBookingClinics": "Wala pang klinikang tumatanggap ng booking",
-    "clinicsLoadError": "Hindi ma-load ang mga klinika",
-    "nameReview": "Kailangang suriin ang pangalan",
-    "statusFilter": "Katayuan",
-    "reviewFilter": "Pagsusuri",
-    "archiveFilter": "Mga naka-archive",
-    "archiveFilterActive": "Aktibo lang",
-    "archiveFilterArchived": "Naka-archive lang",
-    "archiveFilterAll": "Aktibo at naka-archive",
-    "archivedBadge": "Naka-archive",
-    "hiddenBadge": "Nakatago"
   },
   "modEditFacilityOrHPTopbar": {
     "updateAndExit": "I-update at I-Exit",
@@ -481,75 +420,6 @@
     "unhideConfirmationFacility": "Ipakita muli ang pasilidad na {facility} (ID: {id}) sa pampublikong direktoryo?",
     "hiddenBannerTitle": "Nakatago",
     "hiddenBannerFacility": "Wala ang pasilidad na ito sa pampublikong direktoryo. Tumatanggap pa rin ito ng booking."
-  },
-  "modCopyId": {
-    "facilityId": "ID ng pasilidad",
-    "healthcareProfessionalId": "ID ng propesyonal",
-    "copy": "Kopyahin",
-    "copied": "Nakopya",
-    "copyFailed": "Hindi makopya ang ID. Piliin ito at kopyahin nang mano-mano.",
-    "copyLabel": "Kopyahin ang {label} {id}",
-    "submissionId": "ID ng isinumite"
-  },
-  "modEditSubmissionTopNav": {
-    "updateAndExit": "I-Update at I-Exit",
-    "approve": "Aprubado",
-    "reject": "Tanggihan",
-    "update": "I-update",
-    "approveAndNext": "Aprubahan at susunod",
-    "rejectAndNext": "Tanggihan at susunod"
-  },
-  "modCorrectionReview": {
-    "reportedOn": "Iniulat noong {date}",
-    "facilityMissing": "Hindi ma-load ang klinikang ito. Maaaring tinanggal na ito sa direktoryo.",
-    "openClinicPage": "Buksan ang pahina ng klinika",
-    "editFacility": "I-edit ang pasilidad na ito",
-    "startReview": "Simulan ang pagsusuri",
-    "startedReview": "Minarkahan bilang sinusuri.",
-    "reasonsHeading": "Ang sinasabi ng bisita na mali",
-    "changesHeading": "Bago at pagkatapos",
-    "changesHint": "Kapag inaprubahan, ang mga field na ito lang ang isusulat sa klinika. Hindi nagbabago ang iba.",
-    "before": "Ngayon",
-    "after": "Ayon sa bisita",
-    "added": "idinagdag",
-    "removed": "tinanggal",
-    "emptyValue": "Hindi nakalista",
-    "noChanges": "Walang ipinadalang bagong halaga ang bisita. Suriin ang klinika bago magpasya.",
-    "fieldAddress": "Address",
-    "fieldPhone": "Telepono",
-    "fieldWebsite": "Website",
-    "fieldLanguages": "Mga wikang sinusuportahan ng klinika",
-    "fieldPayment": "Mga bayad na tinatanggap ng klinika",
-    "cityHint": "Kailangan ng lungsod ang bagong address. Piliin ito sa listahan: hindi kailanman ginagamit bilang lungsod ang itinipa ng bisita.",
-    "currentCity": "Lungsod ngayon: {city}",
-    "cityLabel": "Lungsod ng bagong address",
-    "closedNotice": "Sarado o lumipat: walang binabago ang pag-apruba sa pahina ng klinika. Para alisin ang klinika sa site, i-edit ang pasilidad.",
-    "duplicateNotice": "Dobleng listahan: walang pinagsasama ang pag-apruba. Ihambing ang dalawang listahan at i-edit nang mano-mano.",
-    "duplicateOtherListing": "Ang isa pang listahan",
-    "duplicateNoLink": "Hindi nag-link ang bisita sa isa pang listahan.",
-    "notesHeading": "Tala ng bisita",
-    "noNotes": "Walang tala.",
-    "relationHeading": "Paano nila nalaman",
-    "relationUnknown": "Hindi sinabi",
-    "retentionNote": "Binubura ang tala ng bisita 90 araw matapos aprubahan o tanggihan ang pagwawasto.",
-    "approveConfirm": "Aprubahan ang pagwawastong ito? Ang mga field na nakikita rito lang ang magbabago sa pahina ng klinika.",
-    "approveConfirmButton": "Oo, aprubahan",
-    "approved": "Naaprubahan ang pagwawasto. Naka-save na sa klinika ang pagbabago.",
-    "declineConfirm": "Tanggihan ang pagwawastong ito? Walang magbabago sa pahina ng klinika.",
-    "declineConfirmButton": "Oo, tanggihan",
-    "declined": "Tinanggihan ang pagwawasto.",
-    "submissionMissing": "Hindi ma-load ang pagsusumiteng ito.",
-    "otherReportsHeading": "Iba pang bukas na ulat sa klinikang ito",
-    "otherReportsHint": "Suriin ang mga ito nang sabay para hindi masuri nang dalawang beses ang parehong pagbabago.",
-    "openOtherReport": "Ulat mula {date}"
-  },
-  "modPanelSubmissionList": {
-    "emptyNew": "Walang bagong submission. Malinis ang pila.",
-    "emptyForReview": "Walang submission na naghihintay ng pagsusuri.",
-    "emptyApproved": "Wala pang naaprubahang submission.",
-    "emptyRejected": "Walang hindi na-aprubahang submission.",
-    "emptyUserFeedback": "Walang bukas na feedback ng user.",
-    "emptyQueues": "Walang submission sa mga napiling pila."
   },
   "modFacilitySection": {
     "addresses": "Mga Address",
@@ -791,56 +661,6 @@
     "notHidden": "Hindi nakatago ang pasilidad na ito. I-reload ang page para makita ito.",
     "facilityHidden": "Nakatago ang pasilidad na ito. Ipakita muli ito bago mo i-archive."
   },
-  "modHealthcareProfessionalSection": {
-    "healthcareProfessionalMedicalInfoHeading": "Detalye ng propesyonal sa kalusugan",
-    "healthcareProfessionalNameHeading": "Pangalan ng propesyonal sa kalusugan",
-    "labelHealthcareProfessionalFirstName": "Pangalan",
-    "labelHealthcareProfessionalLastName": "Apelyido",
-    "labelHealthcareProfessionalMiddleName": "Gitnang pangalan",
-    "placeholderTextHealthcareProfessionalFirstName": "hal. John",
-    "placeholderTextHealthcareProfessionalLastName": "hal. Doe",
-    "placeholderTextHealthcareProfessionalMiddleName": "hal. Bronson",
-    "genderLabel": "Kasarian",
-    "genderHint": "Itakda lang mula sa site ng klinika, sa isang tawag, o sa paghahanap ng lisensya ng MHLW (医師等資格確認検索). Huwag hulaan mula sa pangalan o larawan.",
-    "genderUnknown": "Hindi alam (hindi pa nasusuri)",
-    "genderFemale": "Babae",
-    "genderMale": "Lalaki",
-    "genderUnspecified": "Piniling hindi sabihin",
-    "selectLocales": "Mga wikang sinasalita",
-    "selectSpecialties": "Mga espesyalidad",
-    "facilities": "Mga kaugnay na pasilidad",
-    "placeholderTextFacilitySearchBar": "Maghanap ayon sa pangalan o ID ng pasilidad",
-    "removeFacility": "Alisin ang {name}",
-    "noFacilitiesWereFound": "Walang nahanap na pasilidad",
-    "noFacilitiesLinked": "Wala pang kaugnay na pasilidad. Maghanap sa itaas para magdagdag.",
-    "errorMessageHealthcareProfessionalId": "Hindi nahanap ang ID ng propesyonal sa kalusugan",
-    "placeholderTextSpecialties": "Hanapin ayon sa espesyalidad",
-    "placeholderTextLocales": "Hanapin ayon sa wika",
-    "noSpecialtiesWereFound": "Walang nahanap na espesyalidad",
-    "noDegreesWereFound": "Walang nahanap na digri",
-    "noLocalesWereFound": "No language were found",
-    "labelAdditionalNotesForPatients": "Karagdagang tala para sa mga pasyente",
-    "placeholderAdditionalNotesForPatients": "hal. doktor na nagsasalita ng Ingles, 2–4 lang",
-    "selectPrimaryLicense": "Pangunahing lisensya",
-    "selectAdditionalCredentials": "Karagdagang kredensyal",
-    "placeholderPrimaryLicense": "Pumili ng pangunahing lisensya",
-    "placeholderAdditionalCredentials": "Hanapin ang kredensyal gaya ng PhD o MPH",
-    "licenseRecommendationMd": "Iminumungkahing pangunahing lisensya: MD. Makikita pa rin ang naka-save na mga digri hanggang pumili ka.",
-    "licenseRecommendationDental": "Mungkahi: isang lisensyang dental. Makikita pa rin ang naka-save na mga digri hanggang pumili ka.",
-    "licenseRecommendationConfirm": "Mahigit isang klinikal na lisensya ang naka-save. Piliin ang isang pangunahing lisensya.",
-    "storedHiddenDegrees": "Naka-save din at makikita pa rin sa pampublikong listahan: {degrees}",
-    "listingShowsSavedDegrees": "Ipinapakita ng pampublikong listahan ang bawat digring naka-save dito.",
-    "romajiName": "Pangalan sa romaji",
-    "japaneseName": "Pangalan sa wikang Hapon",
-    "japaneseNameHint": "Kanji o kana. Isulat sa katakana ang pangalang hindi Hapon.",
-    "placeholderTextJapaneseLastName": "hal. 山田",
-    "placeholderTextJapaneseFirstName": "hal. 花子",
-    "nameNeedsReview": "Suriin ang mga pangalang ito. Awtomatikong napunan ang isa o wala pa ito.",
-    "otherLocaleNamesRemoved": "Matatanggal ang mga pangalan sa ibang wika kapag nag-save ka.",
-    "specialtyGroupLabel": "Grupo ng espesyalidad",
-    "allSpecialtyGroups": "Lahat ng grupo",
-    "specialtySearchHint": "Maghanap sa Ingles o Hapon. Gumagana rin ang pangalan ng departamento mula sa site ng klinika, gaya ng 胃腸内科."
-  },
   "specialties": {
     "allergyAndImmunology": "Alerhiya at Immunolohiya",
     "anesthesiology": "Anestesiyologo",
@@ -938,50 +758,6 @@
     "shikoku": "Shikoku",
     "kyushu": "Kyushu at Okinawa"
   },
-  "modInputField": {
-    "optional": "Opsyonal",
-    "required": "Kailangan ang field na ito.",
-    "invalid": "Suriin ang value na ito.",
-    "chooseOne": "Pumili ng isa.",
-    "chooseAtLeastOne": "Pumili ng kahit isa."
-  },
-  "pagination": {
-    "of": "sa",
-    "results": "mga resulta"
-  },
-  "modListContainer": {
-    "resultsPerPage": "Mga resulta bawat pahina"
-  },
-  "moderationTable": {
-    "name": "Pangalan",
-    "facility": "Pasilidad",
-    "status": "Katayuan",
-    "englishName": "Pangalang Ingles",
-    "japaneseName": "Pangalang Hapones",
-    "selectRow": "Piliin si {name}",
-    "selectPage": "Piliin ang bawat hilera sa pahinang ito",
-    "selectedRows": "{count} ang napili: {names}",
-    "rejectSelected": "Tanggihan ang napili",
-    "rejectConfirm": "Walang napiling submission | Tanggihan ang 1 napiling submission? Lilipat ito sa Tinanggihan at aalis sa work queue. | Tanggihan ang {n} napiling submission? Lilipat ang mga ito sa Tinanggihan at aalis sa work queue.",
-    "rowRejected": "Tinanggihan si {name}",
-    "rowFailed": "Hindi natanggihan si {name}: {reason}",
-    "sortBy": "Ayusin ayon sa {column}",
-    "dragColumn": "I-drag para ilipat ang {column}",
-    "page": "Pahina {page}",
-    "working": "Ina-update ang mga napiling hilera",
-    "city": "Lungsod",
-    "unverifiedCity": "Hindi pa beripikado ang lungsod",
-    "specialty": "Espesyalidad",
-    "licenseReview": "Pagsusuri ng lisensya",
-    "licenseNeedsReview": "Kailangang suriin",
-    "licenseConfirmed": "Kumpirmado",
-    "retry": "Subukan muli",
-    "clearSearch": "I-clear ang paghahanap",
-    "noResults": "Walang resulta para sa '{q}'",
-    "loading": "Nilo-load ang listahan",
-    "emptyFacilities": "Walang pasilidad na maipapakita.",
-    "emptyProfessionals": "Walang healthcare professional na maipapakita."
-  },
   "errorPage": {
     "title": "404 - Diagnosis: Hindi Nahanap ang Pahina",
     "description": "Hindi nakapasa ang pahinang ito sa wellness exam. Dalhin ka namin sa malusog na pahina!",
@@ -989,23 +765,6 @@
     "sitemap": "Mapa ng site",
     "guide": "Gabay",
     "recovery": "Nasa sitemap ang mga address ng klinik at doktor. Kung sira ang isang link sa site na ito, sumulat sa amin mula sa pahina ng contact."
-  },
-  "modListContainerItem": {
-    "newSubmission": "Bago",
-    "underReviewSubmission": "Sinusuri",
-    "approvedSubmission": "Aprubado",
-    "rejectedSubmission": "Hindi na-aprubahan",
-    "createdDate": "Ginawa noong",
-    "updatedDate": "Huling na-update",
-    "feedbackSubmission": "Puna",
-    "moreReportsOnClinic": "+{count} sa klinikang ito"
-  },
-  "settingsPage": {
-    "heading": "Mga setting",
-    "subheading": "Pamahalaan ang mga setting ng account",
-    "displayName": "Ipinapakitang pangalan",
-    "healthcareProfessionalName": "Larawan ng profile",
-    "updateButton": "I-update ang mga setting"
   },
   "profile": {
     "edit": "I-edit ang profile",
@@ -1377,18 +1136,6 @@
   "breadcrumbs": {
     "navLabel": "Landas ng pahina",
     "home": "Bahay"
-  },
-  "modForm": {
-    "edit": "I-edit",
-    "preview": "Paunang tingin",
-    "previewHint": "Preview. Lumipat sa edit bago baguhin ang anuman.",
-    "editHint": "Ine-edit. Bumalik sa preview kung babasahin mo lang.",
-    "notFoundTitle": "Hindi ma-load ang record na ito",
-    "notFoundMessage": "Maaaring wala ito, o pumalya ang koneksyon. Bumalik at buksan ito mula sa listahan. Walang maise-save dito.",
-    "modeLabel": "Mode ng form",
-    "switchToEdit": "Lumipat sa Edit para magbago",
-    "requiredLegend": "Kailangan ang lahat ng field maliban sa may markang opsyonal.",
-    "errorSummaryHeading": "Ayusin ang mga field na ito bago mag-save:"
   },
   "bookingPage": {
     "documentTitle": "Mag-book · {clinic}",
@@ -1888,16 +1635,6 @@
     "decline": "Tanggihan",
     "settings": "Mga setting ng cookie"
   },
-  "moderationSubmissionErrors": {
-    "unableToApprove": "Hindi maaaprubahan ang pagsusumiteng ito dahil hindi ito bukas.",
-    "unableToReject": "Hindi matatanggihan ang pagsusumiteng ito dahil hindi ito bukas."
-  },
-  "moderationListErrors": {
-    "submissions": "Hindi ma-load ang mga pagsusumite. Subukan muli.",
-    "facilities": "Hindi ma-load ang mga klinika. Subukan muli.",
-    "professionals": "Hindi ma-load ang mga propesyonal sa kalusugan. Subukan muli.",
-    "linkedProfessionals": "Hindi ma-load ang mga propesyonal sa pasilidad na ito. I-reload ang page para subukan muli."
-  },
   "paymentOptions": {
     "types": {
       "cash": "Cash",
@@ -1941,10 +1678,6 @@
   "facilityAdditionalInfo": {
     "title": "Mabuting malaman"
   },
-  "filterChip": {
-    "reset": "I-reset",
-    "selected": "{count} ang napili"
-  },
   "guidePage": {
     "reviewed": "Sinuri ni {reviewer} ({role}) noong {date}.",
     "disclaimer": "Pangkalahatang impormasyon ang gabay na ito, hindi payong medikal o legal. Nagbabago ang mga patakaran, kaya tingnan ang mga opisyal na pahina sa ibaba at magtanong sa doktor o parmasyutiko tungkol sa iyong sitwasyon.",
@@ -1953,37 +1686,6 @@
   },
   "legalPages": {
     "japaneseGoverns": "Inaalok din ang pahinang ito sa ibang wika para sa kaginhawahan. Kapag naiiba ang salin sa bersyong Hapon, ang bersyong Hapon ang masusunod."
-  },
-  "modSearchBar": {
-    "searching": "Naghahanap…",
-    "searchFailed": "Hindi natuloy ang paghahanap. Subukan muli.",
-    "resultCount": "Walang resulta | {count} resulta | {count} na resulta"
-  },
-  "modTokenList": {
-    "noneSelected": "Walang napili",
-    "remove": "Alisin ang {name}"
-  },
-  "degreeNames": {
-    "CNM": "Sertipikadong nars-komadrona",
-    "DC": "Doktor ng kiropraktika",
-    "DDS": "Doktor ng dental na operasyon",
-    "DMD": "Doktor ng medisinang dental",
-    "DNP": "Doktor ng praktika ng pag-aalaga",
-    "DO": "Doktor ng osteopatikong medisina",
-    "DPM": "Doktor ng podiatrikong medisina",
-    "DPT": "Doktor ng pisikal na terapiya",
-    "DSW": "Doktor ng gawaing panlipunan",
-    "DSc": "Doktor ng agham",
-    "DVM": "Doktor ng medisinang pambeterinaryo",
-    "EdD": "Doktor ng edukasyon",
-    "MD": "Doktor ng medisina",
-    "MPH": "Master ng pampublikong kalusugan",
-    "NP": "Nars na praktisyoner",
-    "OD": "Doktor ng optometriya",
-    "PA": "Katuwang ng manggagamot",
-    "PhD": "Doktor ng pilosopiya",
-    "PharmD": "Doktor ng parmasya",
-    "PsyD": "Doktor ng sikolohiya"
   },
   "careServices": {
     "listLabel": "Mga serbisyo",

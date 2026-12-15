@@ -89,8 +89,8 @@ From the repo root, on this branch.
 3. **Two browser windows:**
    - **Patient window**: a private or incognito window, signed out.
    - **Clinic window**: a normal window. Sign in at `http://localhost:3000`. Local runs use real Auth0; there is no auth bypass. Admins no longer see bookings (#192), so make your account an owner of the showcase clinic, either way:
-     - As an admin: My Page → **Clinic accounts** → the showcase → Team → invite your own verified email as **Owner**, then reload. Your sign-in claims it.
-     - Any account: copy your Auth0 sub (My Page → Access), then run `pnpm --filter @findadoc/server e2e:clinic-owner '<your Auth0 sub>' c32c316a-a368-499b-abaf-c5c973cb67e5`. It only runs against the local database.
+     - As an admin: the admin app (`pnpm dev:admin`) → **Clinic accounts** → the showcase → Team → invite your own verified email as **Owner**, then reload. Your sign-in claims it.
+     - Any account: copy your Auth0 sub (Auth0 dashboard → User Management → Users), then run `pnpm --filter @findadoc/server e2e:clinic-owner '<your Auth0 sub>' c32c316a-a368-499b-abaf-c5c973cb67e5`. It only runs against the local database.
      `pnpm dev:seeded` resets the database, so do this again after each reseed.
 4. **Unlock the clinic page.** It's in preview, and the preview cookie is per host. In **both** windows open
    `http://multilingual-online-clinic.localhost:3000/?preview=1` once.
@@ -176,8 +176,8 @@ Playwright runs 1, 5, 6, 7, 8, 10, and 12 on every pull request against the seed
 | 20 | Signed out dashboard | Patient window → `/clinic-dashboard/c32c316a-…` | Sign-in screen, no data |
 | 21 | Admin has no bookings | As an admin who is not a member, open the showcase dashboard, then add `?tab=requests` and `&booking=<any id>` | Only the Team tab and the interpretation switch; no requests, calendar, or booking. A moderator sees no Clinic accounts link |
 | 22 | Languages | Book in Japanese and one other language | All new screens translated; the manage link keeps the language |
-| 23 | Account menu | Sign in as a clinic owner or staff | Account menu and My Page show **Clinic dashboard** with the number of requested appointments; confirming one lowers it |
-| 24 | Admin clinic accounts | `/my-page?view=clinics` as an admin, choose a clinic | That clinic's Team tab opens; inviting yourself as owner shows the bookings after a reload |
+| 23 | Account menu | Sign in as a clinic owner or staff | The account menu shows **Clinic dashboard** with the number of requested appointments; confirming one lowers it |
+| 24 | Admin clinic accounts | `/clinics` in the admin app as an admin, choose a clinic | That clinic's Team tab opens; inviting yourself as owner shows the bookings after a reload |
 
 Clinic-member tests need a membership. Invite claiming needs the Auth0 email claims (see booking-access.md). To attach your Auth0 user id directly instead (local database only):
 
@@ -185,7 +185,7 @@ Clinic-member tests need a membership. Invite claiming needs the Auth0 email cla
 pnpm --filter @findadoc/server e2e:clinic-owner '<your Auth0 sub>' c32c316a-a368-499b-abaf-c5c973cb67e5
 ```
 
-Sign in with that account (admin or not). You see only the showcase clinic. Any other `/clinic-dashboard/{id}` says you don't have access. My Page → Access lists `FacilityOwner` (or `FacilityStaff` for a staff row). The API adds that role from the row on each request, so deleting the row removes it on the next request.
+Sign in with that account (admin or not). You see only the showcase clinic. Any other `/clinic-dashboard/{id}` says you don't have access. The API adds that role from the row on each request, so deleting the row removes it on the next request.
 
 ## 8. Troubleshooting
 

@@ -11,7 +11,7 @@ Moderation lives here. Each list has its own path, and each record its own page:
 | `/healthcare-professionals`, `/healthcare-professionals/new`, `/healthcare-professionals/{id}` | Healthcare professionals, the create form, and the edit form |
 | `/clinics` | Clinic accounts (admins only). Picking a clinic opens its dashboard on the site. |
 
-`moderationRoute` in `apps/admin/utils/moderationRoutes.ts` maps a path to its screen. The site still has its own copy of moderation under `/my-page` until it is removed.
+`moderationRoute` in `apps/admin/utils/moderationRoutes.ts` maps a path to its screen. Moderation lives only here. The site has no My page: `/my-page` is a 404, and only clinic owners and staff sign in there, for their clinic dashboard. The submissions list opens on New and User feedback, the work waiting for a moderator.
 
 ## Who can use it
 
@@ -44,7 +44,18 @@ Links that leave the app, such as a clinic page or a clinic dashboard, go to the
 pnpm --filter @findadoc/admin test
 ```
 
-The unit tests in `apps/admin/tests/` cover who may open the app and each section, the menu for each role, the moderation paths, the sign-in settings, and the inline-script step.
+This runs two sets of tests:
+
+- `apps/admin/tests/*.test.ts` run in plain Node. They cover who may open the app and each section, the menu for each role, the moderation paths, the sign-in settings, testing mode, and the inline-script step.
+- `apps/admin/tests/vitest/` runs in a Nuxt environment on jsdom (`vitest.nuxt.config.ts`). It covers the moderation components, composables, and Pinia stores.
+
+The Playwright specs in `apps/admin/tests/e2e/` sign in as the Auth0 test user and save real edits to the local seed. Run them with the local API up and the Auth0 test credentials in `apps/admin/.env`:
+
+```bash
+pnpm --filter @findadoc/admin test:e2e:headless
+```
+
+Playwright starts the admin app's `dev:e2e` script, a testing-mode build on port 3001. In testing mode the app takes the access token from the `auth_token` cookie that the setup writes, instead of the Auth0 page, and the API still checks that token. Only the Playwright workflow sets `NUXT_IS_TESTING_MODE`. `tests/testingMode.test.ts` fails if `admin.yml` ever sets it.
 
 ## Security
 

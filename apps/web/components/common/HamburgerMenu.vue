@@ -107,7 +107,7 @@
                                 :key="item.to"
                                 :to="linkTo(item.to)"
                                 :class="menuLinkClass(item.to)"
-                                @click="item.to === '/' ? handleHomeClick($event) : closeMenu()"
+                                @click="closeMenu"
                             >
                                 {{ item.label }}
                             </NuxtLink>
@@ -132,13 +132,6 @@
                                 />
                                 <span class="truncate font-semibold">{{ authStore.userId }}</span>
                             </div>
-                            <NuxtLink
-                                :to="linkTo('/my-page')"
-                                :class="menuLinkClass('/my-page')"
-                                @click="closeMenu"
-                            >
-                                {{ t('topNav.myPage') }}
-                            </NuxtLink>
                             <NuxtLink
                                 v-if="myBookingClinicsStore.hasClinics"
                                 :to="localizedPath('/clinic-dashboard', localeCodeFromPath(route.path))"
@@ -236,13 +229,9 @@ import SVGGithubIcon from '~/assets/icons/social-github.svg'
 import SVGUserIcon from '@findadoc/web-base/assets/icons/user-icon.svg'
 import ClinicRequestCountBadge from '~/components/booking/ClinicRequestCountBadge.vue'
 import { useAuthStore } from '~/stores/authStore'
-import { useModalStore } from '@findadoc/web-base/stores/modalStore'
 import { useMyBookingClinicsStore } from '~/stores/myBookingClinicsStore'
-import { useModerationScreenStore } from '~/stores/moderationScreenStore'
-import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
 import { localeCodeFromPath, localizedPath, routeMatchesPath } from '@findadoc/web-base/utils/localePath'
 import { INSURANCE_GUIDE_PATH } from '@findadoc/web-base/utils/japaneseInsurance'
-import { isMyPageFormRoute, leaveToAppHome } from '~/utils/moderationUtils'
 import { GITHUB_ORGANIZATION_URL } from '@findadoc/web-base/utils/site'
 
 const { t } = useI18n()
@@ -254,9 +243,6 @@ const { linkTo } = useLocaleLink()
 const authStore = useAuthStore()
 // Auth state exists only in the browser; the prerendered HTML has no account menu.
 const hasMounted = useHasMounted()
-const moderationScreenStore = useModerationScreenStore()
-const moderationSubmissionUnsavedStore = useModerationSubmissionUnsavedStore()
-const modalStore = useModalStore()
 const myBookingClinicsStore = useMyBookingClinicsStore()
 
 const isMenuOpen = ref(false)
@@ -308,18 +294,6 @@ useFocusTrap(panelRef, isMenuOpen, { onEscape: closeMenu, initialFocus: closeBut
 // Released on unmount as well as on close, and reference-counted so closing this sheet cannot
 // unlock the page while the search details panel is still open.
 useScrollLock(isMenuOpen)
-
-function handleHomeClick(event: MouseEvent) {
-    closeMenu()
-
-    if (!isMyPageFormRoute(route.path)) {
-        return
-    }
-
-    event.preventDefault()
-    moderationSubmissionUnsavedStore.runLeaveOr(() =>
-        leaveToAppHome(router, moderationScreenStore, modalStore))
-}
 
 async function logout() {
     closeMenu()

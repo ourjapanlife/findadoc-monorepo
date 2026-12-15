@@ -1,6 +1,7 @@
 <template>
     <div
         ref="root"
+        data-testid="mod-table-pagination"
         class="flex flex-wrap items-center justify-center gap-1 py-1 sm:gap-2"
     >
         <button

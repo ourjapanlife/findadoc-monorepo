@@ -17,8 +17,8 @@ import {
 
 /**
  * Paths crawlers must not index. `public/robots.txt` Disallow lines are kept in
- * lockstep by `tests/vitest/unit/seo.spec.ts`. `/moderation` is listed even
- * though that page tree is gone, so leftover inbound links stay out of the index.
+ * lockstep by `tests/vitest/unit/seo.spec.ts`. `/moderation` and `/my-page` are
+ * listed even though those pages are gone, so leftover inbound links stay out of the index.
  *
  * `/u` is a public profile and is intentionally not here.
  */

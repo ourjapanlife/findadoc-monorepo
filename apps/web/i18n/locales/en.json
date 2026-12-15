@@ -463,7 +463,7 @@
     "submit": "Add a Doctor",
     "logout": "Log out",
     "login": "Login",
-    "myPage": "My Page",
+    "account": "Account",
     "logoutToast": "Successfully logged out",
     "search": "Search",
     "insurance": "Insurance"
@@ -571,67 +571,6 @@
     "shikoku": "Shikoku",
     "kyushu": "Kyushu & Okinawa"
   },
-  "modCreateFacilityOrHPTopbar": {
-    "confirmExit": "Exit without saving",
-    "create": "Create",
-    "exit": "Exit",
-    "unsavedChangesMessage": "This will exit without saving your entry. All unsaved data will be lost.",
-    "facilityCreatedSuccessfully": "Facility created successfully",
-    "healthcareProfessionalCreatedSuccessfully": "Healthcare professional created successfully"
-  },
-  "modDashboardLeftNav": {
-    "facilities": "Facilities",
-    "healthcareProfessionals": "Healthcare Professionals",
-    "forReview": "For Review",
-    "new": "New",
-    "approved": "Approved",
-    "rejected": "Rejected",
-    "submissions": "Submissions",
-    "collapse": "Collapse sidebar",
-    "expand": "Expand sidebar",
-    "userFeedback": "User feedback",
-    "clinicAccounts": "Clinic accounts"
-  },
-  "accessPanel": {
-    "loading": "Loading permissions…",
-    "loadError": "Could not load permissions from the server.",
-    "signedInAs": "Signed in as",
-    "roles": "Roles:",
-    "sections": {
-      "settings": "Settings",
-      "moderation": "Moderation",
-      "clinic": "Clinic"
-    },
-    "none": "—"
-  },
-  "modPanelSubmissionLeftNavbar": {
-    "facilityNameUnknown": "Facility Name Unknown",
-    "healthcareProfessionalName": "Healthcare Professional Name",
-    "healthcareProfessionalMedicalInfo": "Healthcare Professional Details",
-    "healthcareProfessionalFacilities": "Healthcare Professional Facilities"
-  },
-  "modDashboardTopbar": {
-    "addHealthcareProfessional": "Add Healthcare Professional",
-    "addFacility": "Add Facility",
-    "placeholderText": "Enter name or ID to search",
-    "healthcareProfessionals": "Healthcare Professionals",
-    "facilities": "Facilities",
-    "licenseReview": "Needs license review",
-    "openClinicDashboard": "Open a clinic dashboard",
-    "clinicAccountsHelp": "Open a clinic to invite its owner and staff, or to turn interpretation on. You do not see a clinic's bookings unless you are a member of that clinic.",
-    "chooseClinic": "Choose a clinic",
-    "noBookingClinics": "No clinics take bookings yet",
-    "clinicsLoadError": "Could not load clinics",
-    "nameReview": "Needs name review",
-    "statusFilter": "Status",
-    "reviewFilter": "Review",
-    "archiveFilter": "Archive",
-    "archiveFilterActive": "Active only",
-    "archiveFilterArchived": "Archived only",
-    "archiveFilterAll": "Active and archived",
-    "archivedBadge": "Archived",
-    "hiddenBadge": "Hidden"
-  },
   "modEditFacilityOrHPTopbar": {
     "update": "Update",
     "updateAndExit": "Update and exit",
@@ -673,125 +612,6 @@
     "unhideConfirmationFacility": "Show the facility {facility} (ID: {id}) in the public directory again?",
     "hiddenBannerTitle": "Hidden",
     "hiddenBannerFacility": "This facility is left out of the public directory. It still takes bookings."
-  },
-  "modCopyId": {
-    "facilityId": "Facility ID",
-    "healthcareProfessionalId": "Professional ID",
-    "copy": "Copy",
-    "copied": "Copied",
-    "copyFailed": "The ID could not be copied. Select it and copy it by hand.",
-    "copyLabel": "Copy {label} {id}",
-    "submissionId": "Submission ID"
-  },
-  "modEditSubmissionTopNav": {
-    "update": "Update",
-    "updateAndExit": "Update & Exit",
-    "approve": "Approve",
-    "reject": "Reject",
-    "approveAndNext": "Approve & next",
-    "rejectAndNext": "Reject & next"
-  },
-  "modCorrectionReview": {
-    "reportedOn": "Reported on {date}",
-    "facilityMissing": "This clinic could not be loaded. It may have been removed from the directory.",
-    "openClinicPage": "Open the clinic page",
-    "editFacility": "Edit this facility",
-    "startReview": "Start review",
-    "startedReview": "Marked as under review.",
-    "reasonsHeading": "What the visitor says is wrong",
-    "changesHeading": "Before and after",
-    "changesHint": "Approving writes only these fields to the clinic. Everything else stays the same.",
-    "before": "Now",
-    "after": "Visitor says",
-    "added": "added",
-    "removed": "removed",
-    "emptyValue": "Not listed",
-    "noChanges": "The visitor did not send a new value. Check the clinic before you decide.",
-    "fieldAddress": "Address",
-    "fieldPhone": "Phone",
-    "fieldWebsite": "Website",
-    "fieldLanguages": "Languages the clinic supports",
-    "fieldPayment": "Payment the clinic accepts",
-    "cityHint": "The new address needs a city. Pick it from the list: a city the visitor typed is never used as the city.",
-    "currentCity": "City now: {city}",
-    "cityLabel": "City for the new address",
-    "closedNotice": "Closed or moved: approving changes nothing on the clinic page. To take the clinic off the site, edit the facility.",
-    "duplicateNotice": "Duplicate listing: approving merges nothing. Compare the two listings and edit them by hand.",
-    "duplicateOtherListing": "The other listing",
-    "duplicateNoLink": "The visitor did not link the other listing.",
-    "notesHeading": "Visitor's note",
-    "noNotes": "No note.",
-    "relationHeading": "How they know",
-    "relationUnknown": "Not given",
-    "retentionNote": "The visitor's note is deleted 90 days after the correction is approved or declined.",
-    "approveConfirm": "Approve this correction? Only the fields shown here change on the clinic page.",
-    "approveConfirmButton": "Yes, approve",
-    "approved": "Correction approved. The change is saved to the clinic.",
-    "declineConfirm": "Decline this correction? Nothing changes on the clinic page.",
-    "declineConfirmButton": "Yes, decline",
-    "declined": "Correction declined.",
-    "submissionMissing": "This submission could not be loaded.",
-    "otherReportsHeading": "Other open reports on this clinic",
-    "otherReportsHint": "Review them together, so the same change is not checked twice.",
-    "openOtherReport": "Report from {date}"
-  },
-  "modPanelSubmissionList": {
-    "emptyNew": "No new submissions. The queue is clear.",
-    "emptyForReview": "No submissions are waiting for review.",
-    "emptyApproved": "No approved submissions yet.",
-    "emptyRejected": "No rejected submissions.",
-    "emptyUserFeedback": "No open user feedback.",
-    "emptyQueues": "No submissions in the chosen queues."
-  },
-  "modHealthcareProfessionalSection": {
-    "errorMessageHealthcareProfessionalId": "Healthcare Professional ID was not found",
-    "healthcareProfessionalMedicalInfoHeading": "Healthcare professional details",
-    "healthcareProfessionalNameHeading": "Healthcare professional name",
-    "labelHealthcareProfessionalFirstName": "First name",
-    "labelHealthcareProfessionalLastName": "Last name",
-    "labelHealthcareProfessionalMiddleName": "Middle name",
-    "labelAdditionalNotesForPatients": "Additional notes for patients",
-    "placeholderTextHealthcareProfessionalFirstName": "e.g. John",
-    "placeholderTextHealthcareProfessionalLastName": "e.g. Doe",
-    "placeholderTextHealthcareProfessionalMiddleName": "e.g. Bronson",
-    "placeholderAdditionalNotesForPatients": "e.g. English speaking doctors only available from 2-4",
-    "genderLabel": "Gender",
-    "genderHint": "Set this only from the clinic's site, a call, or the MHLW license search (医師等資格確認検索). Never guess from a name or a photo.",
-    "genderUnknown": "Unknown (not checked yet)",
-    "genderFemale": "Female",
-    "genderMale": "Male",
-    "genderUnspecified": "Chose not to say",
-    "selectPrimaryLicense": "Primary license",
-    "selectAdditionalCredentials": "Additional credentials",
-    "placeholderPrimaryLicense": "Choose a primary license",
-    "placeholderAdditionalCredentials": "Search credentials such as PhD or MPH",
-    "licenseRecommendationMd": "Suggested primary license: MD. Patients still see the saved degrees until you choose.",
-    "licenseRecommendationDental": "Suggested collapse: one dental license. Patients still see the saved degrees until you choose.",
-    "licenseRecommendationConfirm": "More than one clinical license is stored. Choose the one primary license.",
-    "storedHiddenDegrees": "Also stored, and still shown on the public listing: {degrees}",
-    "listingShowsSavedDegrees": "The public listing shows every degree saved here.",
-    "selectLocales": "Spoken languages",
-    "selectSpecialties": "Specialties",
-    "facilities": "Associated facilities",
-    "placeholderTextSpecialties": "Search by specialty",
-    "placeholderTextLocales": "Search by language",
-    "placeholderTextFacilitySearchBar": "Search by Facility name or ID",
-    "removeFacility": "Remove {name}",
-    "noFacilitiesWereFound": "No Facilities were found",
-    "noFacilitiesLinked": "No facilities are associated yet. Search above to add one.",
-    "noSpecialtiesWereFound": "No specialties were found",
-    "noDegreesWereFound": "No degrees were found",
-    "noLocalesWereFound": "No languages were found",
-    "romajiName": "Name in romaji",
-    "japaneseName": "Name in Japanese",
-    "japaneseNameHint": "Kanji or kana. Write a name that is not Japanese in katakana.",
-    "placeholderTextJapaneseLastName": "e.g. 山田",
-    "placeholderTextJapaneseFirstName": "e.g. 花子",
-    "nameNeedsReview": "Check these names. One of them was filled in automatically or is still missing.",
-    "otherLocaleNamesRemoved": "Names in other languages are removed when you save.",
-    "specialtyGroupLabel": "Specialty group",
-    "allSpecialtyGroups": "All groups",
-    "specialtySearchHint": "Search in English or Japanese. A department name from the clinic's site works too, such as 胃腸内科."
   },
   "modFacilitySection": {
     "addresses": "Addresses",
@@ -984,39 +804,6 @@
     "duplicateReasonName": "same name",
     "duplicateReasonPhone": "same phone"
   },
-  "modForm": {
-    "edit": "Edit",
-    "preview": "Preview",
-    "previewHint": "Preview. Switch to edit before changing anything.",
-    "editHint": "Editing. Switch back to preview when you only need to read.",
-    "notFoundTitle": "This record could not be loaded",
-    "notFoundMessage": "It may not exist, or the connection failed. Go back and open it from the list. Nothing here can be saved.",
-    "modeLabel": "Form mode",
-    "switchToEdit": "Switch to Edit to change",
-    "requiredLegend": "All fields are required unless marked optional.",
-    "errorSummaryHeading": "Fix these fields before saving:"
-  },
-  "modInputField": {
-    "optional": "Optional",
-    "required": "This field is required.",
-    "invalid": "Check this value.",
-    "chooseOne": "Choose one.",
-    "chooseAtLeastOne": "Choose at least one."
-  },
-  "modListContainerItem": {
-    "newSubmission": "New",
-    "underReviewSubmission": "Under Review",
-    "approvedSubmission": "Approved",
-    "rejectedSubmission": "Rejected",
-    "createdDate": "Created on",
-    "updatedDate": "Updated last",
-    "feedbackSubmission": "Feedback",
-    "moreReportsOnClinic": "+{count} on this clinic"
-  },
-  "pagination": {
-    "of": "of",
-    "results": "results"
-  },
   "errorPage": {
     "title": "404 - Diagnosis: Page Not Found",
     "description": "This page has failed its health check. Let's head to a healthy page instead!",
@@ -1024,46 +811,6 @@
     "sitemap": "Sitemap",
     "guide": "Agent guide",
     "recovery": "Clinic and doctor addresses are listed in the sitemap. If a link on this site is broken, write to us from the contact page."
-  },
-  "modListContainer": {
-    "resultsPerPage": "Results per page"
-  },
-  "moderationTable": {
-    "name": "Name",
-    "facility": "Facility",
-    "status": "Status",
-    "englishName": "English name",
-    "japaneseName": "Japanese name",
-    "selectRow": "Select {name}",
-    "selectPage": "Select every row on this page",
-    "selectedRows": "{count} selected: {names}",
-    "rejectSelected": "Reject selected",
-    "rejectConfirm": "No submissions selected | Reject 1 selected submission? It moves to Rejected and leaves the work queue. | Reject {n} selected submissions? They move to Rejected and leave the work queue.",
-    "rowRejected": "{name} rejected",
-    "rowFailed": "{name} was not rejected: {reason}",
-    "sortBy": "Sort by {column}",
-    "dragColumn": "Drag to move {column}",
-    "page": "Page {page}",
-    "working": "Updating the selected rows",
-    "city": "City",
-    "unverifiedCity": "City unverified",
-    "specialty": "Specialty",
-    "licenseReview": "License review",
-    "licenseNeedsReview": "Needs review",
-    "licenseConfirmed": "Confirmed",
-    "retry": "Retry",
-    "clearSearch": "Clear search",
-    "noResults": "No results for '{q}'",
-    "loading": "Loading the list",
-    "emptyFacilities": "No facilities to show.",
-    "emptyProfessionals": "No healthcare professionals to show."
-  },
-  "settingsPage": {
-    "heading": "Settings",
-    "subheading": "Manage your account settings",
-    "displayName": "Display Name",
-    "healthcareProfessionalName": "Profile Image",
-    "updateButton": "Update Settings"
   },
   "profile": {
     "edit": "Edit Profile",
@@ -1888,16 +1635,6 @@
     "decline": "Decline",
     "settings": "Cookie settings"
   },
-  "moderationSubmissionErrors": {
-    "unableToApprove": "This submission cannot be approved because it is not open.",
-    "unableToReject": "This submission cannot be rejected because it is not open."
-  },
-  "moderationListErrors": {
-    "submissions": "Submissions could not be loaded. Try again.",
-    "facilities": "Clinics could not be loaded. Try again.",
-    "professionals": "Healthcare professionals could not be loaded. Try again.",
-    "linkedProfessionals": "The professionals at this clinic could not be loaded. Reload the page to try again."
-  },
   "paymentOptions": {
     "types": {
       "cash": "Cash",
@@ -1941,10 +1678,6 @@
   "facilityAdditionalInfo": {
     "title": "Good to know"
   },
-  "filterChip": {
-    "reset": "Reset",
-    "selected": "{count} selected"
-  },
   "guidePage": {
     "reviewed": "Reviewed by {reviewer} ({role}) on {date}.",
     "disclaimer": "This guide is general information, not medical or legal advice. Rules change, so check the official pages linked below, and ask a doctor or pharmacist about your own situation.",
@@ -1953,37 +1686,6 @@
   },
   "legalPages": {
     "japaneseGoverns": "This page is also offered in other languages for convenience. If a translation differs from the Japanese version, the Japanese version governs."
-  },
-  "modSearchBar": {
-    "searching": "Searching…",
-    "searchFailed": "Search failed. Try again.",
-    "resultCount": "No results | {count} result | {count} results"
-  },
-  "modTokenList": {
-    "noneSelected": "None selected",
-    "remove": "Remove {name}"
-  },
-  "degreeNames": {
-    "CNM": "Certified Nurse Midwife",
-    "DC": "Doctor of Chiropractic",
-    "DDS": "Doctor of Dental Surgery",
-    "DMD": "Doctor of Dental Medicine",
-    "DNP": "Doctor of Nursing Practice",
-    "DO": "Doctor of Osteopathic Medicine",
-    "DPM": "Doctor of Podiatric Medicine",
-    "DPT": "Doctor of Physical Therapy",
-    "DSW": "Doctor of Social Work",
-    "DSc": "Doctor of Science",
-    "DVM": "Doctor of Veterinary Medicine",
-    "EdD": "Doctor of Education",
-    "MD": "Doctor of Medicine",
-    "MPH": "Master of Public Health",
-    "NP": "Nurse Practitioner",
-    "OD": "Doctor of Optometry",
-    "PA": "Physician Assistant",
-    "PhD": "Doctor of Philosophy",
-    "PharmD": "Doctor of Pharmacy",
-    "PsyD": "Doctor of Psychology"
   },
   "careServices": {
     "listLabel": "Services",

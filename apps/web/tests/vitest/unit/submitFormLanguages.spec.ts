@@ -11,7 +11,6 @@ import {
     validateUserSubmittedFirstName,
     validateUserSubmittedLastName
 } from '@findadoc/web-base/utils/formValidations'
-import { namesFromSubmittedName } from '@/utils/professionalNames'
 
 describe('submit form doctor name', () => {
     it('refuses digits and symbols in either name part, as the API does', () => {
@@ -32,13 +31,6 @@ describe('submit form doctor name', () => {
     it('puts a Japanese-script name family name first and a romaji name given name first', () => {
         expect(submittedProfessionalName(' Taro ', 'Tanaka ')).to.equal('Taro Tanaka')
         expect(submittedProfessionalName('太郎', '田中')).to.equal('田中 太郎')
-    })
-
-    it('sends names in the order the moderation form reads them', () => {
-        expect(namesFromSubmittedName(submittedProfessionalName('Taro', 'Tanaka')))
-            .to.deep.equal([{ firstName: 'Taro', lastName: 'Tanaka', locale: Locale.EnUs }])
-        expect(namesFromSubmittedName(submittedProfessionalName('太郎', '田中')))
-            .to.deep.equal([{ firstName: '太郎', lastName: '田中', locale: Locale.JaJp }])
     })
 })
 

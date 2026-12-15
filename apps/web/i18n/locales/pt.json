@@ -368,153 +368,10 @@
     "submit": "Adicionar um profissional de saúde",
     "logout": "Sair",
     "login": "Entrar",
-    "myPage": "Minha página",
+    "account": "Conta",
     "logoutToast": "Sessão encerrada",
     "search": "Pesquisar",
     "insurance": "Seguro"
-  },
-  "modCreateFacilityOrHPTopbar": {
-    "confirmExit": "Sair sem salvar",
-    "create": "Criar",
-    "exit": "Sair",
-    "unsavedChangesMessage": "Você sairá sem salvar. Os dados não salvos serão perdidos.",
-    "facilityCreatedSuccessfully": "Unidade criada",
-    "healthcareProfessionalCreatedSuccessfully": "Profissional de saúde criado"
-  },
-  "modDashboardLeftNav": {
-    "facilities": "Instalações",
-    "healthcareProfessionals": "Profissionais de saúde",
-    "forReview": "Para Revisão",
-    "new": "Novo",
-    "approved": "Aprovado",
-    "rejected": "Rejeitado",
-    "submissions": "Envios",
-    "collapse": "Recolher a barra lateral",
-    "expand": "Expandir a barra lateral",
-    "userFeedback": "Retorno dos usuários",
-    "clinicAccounts": "Contas das clínicas"
-  },
-  "accessPanel": {
-    "loading": "Carregando permissões…",
-    "loadError": "Não foi possível carregar as permissões do servidor.",
-    "signedInAs": "Conectado como",
-    "roles": "Funções:",
-    "none": "—",
-    "sections": {
-      "settings": "Configurações",
-      "moderation": "Moderação",
-      "clinic": "Clínica"
-    }
-  },
-  "modEditSubmissionTopNav": {
-    "approve": "Aprovar",
-    "reject": "Recusar",
-    "update": "Salvar",
-    "updateAndExit": "Atualizar e sair",
-    "approveAndNext": "Aprovar e próximo",
-    "rejectAndNext": "Recusar e próximo"
-  },
-  "modCorrectionReview": {
-    "reportedOn": "Relatado em {date}",
-    "facilityMissing": "Não foi possível carregar esta clínica. Ela pode ter sido removida do diretório.",
-    "openClinicPage": "Abrir a página da clínica",
-    "editFacility": "Editar este estabelecimento",
-    "startReview": "Iniciar análise",
-    "startedReview": "Marcado como em análise.",
-    "reasonsHeading": "O que o visitante diz estar errado",
-    "changesHeading": "Antes e depois",
-    "changesHint": "Ao aprovar, só estes campos são gravados na clínica. Todo o resto continua igual.",
-    "before": "Agora",
-    "after": "Segundo o visitante",
-    "added": "adicionado",
-    "removed": "removido",
-    "emptyValue": "Não informado",
-    "noChanges": "O visitante não enviou um valor novo. Verifique a clínica antes de decidir.",
-    "fieldAddress": "Endereço",
-    "fieldPhone": "Telefone",
-    "fieldWebsite": "Site",
-    "fieldLanguages": "Idiomas atendidos pela clínica",
-    "fieldPayment": "Pagamentos aceitos pela clínica",
-    "cityHint": "O novo endereço precisa de uma cidade. Escolha na lista: uma cidade digitada pelo visitante nunca é usada como cidade.",
-    "currentCity": "Cidade atual: {city}",
-    "cityLabel": "Cidade do novo endereço",
-    "closedNotice": "Fechado ou mudou: aprovar não muda nada na página da clínica. Para tirar a clínica do site, edite o estabelecimento.",
-    "duplicateNotice": "Cadastro duplicado: aprovar não une nada. Compare os dois cadastros e edite-os manualmente.",
-    "duplicateOtherListing": "O outro cadastro",
-    "duplicateNoLink": "O visitante não informou o link do outro cadastro.",
-    "notesHeading": "Nota do visitante",
-    "noNotes": "Sem nota.",
-    "relationHeading": "Como sabe",
-    "relationUnknown": "Não informado",
-    "retentionNote": "A nota do visitante é apagada 90 dias depois que a correção é aprovada ou recusada.",
-    "approveConfirm": "Aprovar esta correção? Só os campos mostrados aqui mudam na página da clínica.",
-    "approveConfirmButton": "Sim, aprovar",
-    "approved": "Correção aprovada. A alteração foi salva na clínica.",
-    "declineConfirm": "Recusar esta correção? Nada muda na página da clínica.",
-    "declineConfirmButton": "Sim, recusar",
-    "declined": "Correção recusada.",
-    "submissionMissing": "Não foi possível carregar este envio.",
-    "otherReportsHeading": "Outros relatos abertos sobre esta clínica",
-    "otherReportsHint": "Revise-os juntos, para não verificar a mesma alteração duas vezes.",
-    "openOtherReport": "Relato de {date}"
-  },
-  "modPanelSubmissionList": {
-    "emptyNew": "Nenhum envio novo. A fila está vazia.",
-    "emptyForReview": "Nenhum envio aguardando revisão.",
-    "emptyApproved": "Ainda não há envios aprovados.",
-    "emptyRejected": "Nenhum envio rejeitado.",
-    "emptyUserFeedback": "Nenhum feedback de usuário em aberto.",
-    "emptyQueues": "Nenhum envio nas filas escolhidas."
-  },
-  "modHealthcareProfessionalSection": {
-    "healthcareProfessionalMedicalInfoHeading": "Dados do profissional de saúde",
-    "healthcareProfessionalNameHeading": "Nome do profissional de saúde",
-    "labelHealthcareProfessionalFirstName": "Nome",
-    "labelHealthcareProfessionalLastName": "Sobrenome",
-    "labelHealthcareProfessionalMiddleName": "Nome do meio",
-    "placeholderTextHealthcareProfessionalFirstName": "p. ex. John",
-    "placeholderTextHealthcareProfessionalLastName": "p. ex. Doe",
-    "placeholderTextHealthcareProfessionalMiddleName": "p. ex. Bronson",
-    "selectSpecialties": "Especialidades",
-    "genderLabel": "Gênero",
-    "genderHint": "Preencha só a partir do site da clínica, de uma ligação ou da busca de licenças do MHLW (医師等資格確認検索). Nunca adivinhe pelo nome ou pela foto.",
-    "genderUnknown": "Desconhecido (ainda não verificado)",
-    "genderFemale": "Feminino",
-    "genderMale": "Masculino",
-    "genderUnspecified": "Preferiu não dizer",
-    "selectLocales": "Idiomas falados",
-    "facilities": "Unidades associadas",
-    "placeholderTextFacilitySearchBar": "Pesquisar por nome ou ID da unidade",
-    "removeFacility": "Remover {name}",
-    "noFacilitiesWereFound": "Nenhuma unidade encontrada",
-    "noFacilitiesLinked": "Nenhuma unidade associada ainda. Pesquise acima para adicionar.",
-    "errorMessageHealthcareProfessionalId": "ID do profissional de saúde não encontrado",
-    "placeholderTextSpecialties": "Pesquisar por especialidade",
-    "placeholderTextLocales": "Pesquisar por idioma",
-    "noSpecialtiesWereFound": "Nenhuma especialidade encontrada",
-    "noDegreesWereFound": "Nenhum título encontrado",
-    "noLocalesWereFound": "No language were found",
-    "labelAdditionalNotesForPatients": "Notas adicionais para pacientes",
-    "placeholderAdditionalNotesForPatients": "p. ex. médicos que falam inglês apenas das 14 às 16",
-    "selectPrimaryLicense": "Licença principal",
-    "selectAdditionalCredentials": "Outras credenciais",
-    "placeholderPrimaryLicense": "Escolha a licença principal",
-    "placeholderAdditionalCredentials": "Pesquisar credenciais como PhD ou MPH",
-    "licenseRecommendationMd": "Licença principal sugerida: MD. Os títulos salvos continuam visíveis até você escolher.",
-    "licenseRecommendationDental": "Sugestão: uma licença odontológica. Os títulos salvos continuam visíveis até você escolher.",
-    "licenseRecommendationConfirm": "Há mais de uma licença clínica salva. Escolha a licença principal.",
-    "storedHiddenDegrees": "Também salvos e ainda exibidos publicamente: {degrees}",
-    "listingShowsSavedDegrees": "A ficha pública mostra todos os títulos salvos aqui.",
-    "romajiName": "Nome em romaji",
-    "japaneseName": "Nome em japonês",
-    "japaneseNameHint": "Kanji ou kana. Escreva em katakana um nome que não é japonês.",
-    "placeholderTextJapaneseLastName": "p. ex. 山田",
-    "placeholderTextJapaneseFirstName": "p. ex. 花子",
-    "nameNeedsReview": "Confira estes nomes. Um deles foi preenchido automaticamente ou ainda está faltando.",
-    "otherLocaleNamesRemoved": "Nomes em outros idiomas são removidos ao salvar.",
-    "specialtyGroupLabel": "Grupo de especialidades",
-    "allSpecialtyGroups": "Todos os grupos",
-    "specialtySearchHint": "Pesquise em inglês ou japonês. O nome do departamento no site da clínica também funciona, por exemplo 胃腸内科."
   },
   "modSubmissionForm": {
     "healthcareProfessionalId": "ID do profissional de saúde",
@@ -579,34 +436,6 @@
     "redirectingtoauth0": "Redirecionando você ao Auth0 para autenticação",
     "unauthorizedline2": "Se quiser ser moderador ou tiver dúvidas, fale conosco ",
     "unauthorizedline3": "aqui"
-  },
-  "modPanelSubmissionLeftNavbar": {
-    "facilityNameUnknown": "Nome da unidade desconhecido",
-    "healthcareProfessionalName": "Nome do profissional de saúde",
-    "healthcareProfessionalMedicalInfo": "Dados do profissional de saúde",
-    "healthcareProfessionalFacilities": "Unidades do profissional de saúde"
-  },
-  "modDashboardTopbar": {
-    "addFacility": "Adicionar unidade",
-    "placeholderText": "Digite o nome ou o ID para pesquisar",
-    "healthcareProfessionals": "Profissionais de saúde",
-    "facilities": "Unidades",
-    "addHealthcareProfessional": "Adicionar profissional de saúde",
-    "licenseReview": "Licença a revisar",
-    "openClinicDashboard": "Abrir o painel de uma clínica",
-    "clinicAccountsHelp": "Abra uma clínica para convidar o responsável e a equipe, ou para ativar a interpretação. Você só vê os agendamentos de uma clínica se for membro dela.",
-    "chooseClinic": "Escolha uma clínica",
-    "noBookingClinics": "Nenhuma clínica aceita agendamentos ainda",
-    "clinicsLoadError": "Não foi possível carregar as clínicas",
-    "nameReview": "Nome a revisar",
-    "statusFilter": "Status",
-    "reviewFilter": "Revisão",
-    "archiveFilter": "Arquivo",
-    "archiveFilterActive": "Somente ativos",
-    "archiveFilterArchived": "Somente arquivados",
-    "archiveFilterAll": "Ativos e arquivados",
-    "archivedBadge": "Arquivado",
-    "hiddenBadge": "Oculto"
   },
   "modFacilitySection": {
     "addresses": "Endereços",
@@ -783,15 +612,6 @@
     "hiddenBannerTitle": "Oculto",
     "hiddenBannerFacility": "Este estabelecimento não está no diretório público. Ele continua aceitando agendamentos."
   },
-  "modCopyId": {
-    "facilityId": "ID da instituição",
-    "healthcareProfessionalId": "ID do profissional",
-    "copy": "Copiar",
-    "copied": "Copiado",
-    "copyFailed": "Não foi possível copiar o ID. Selecione e copie manualmente.",
-    "copyLabel": "Copiar {label} {id}",
-    "submissionId": "ID do envio"
-  },
   "serverErrorMessages": {
     "genericErrorMessage": "Não foi possível concluir. Tente novamente.",
     "facilityFieldsIncomplete": "Preencha os campos obrigatórios da clínica antes de continuar.",
@@ -938,50 +758,6 @@
     "shikoku": "Shikoku",
     "kyushu": "Kyushu e Okinawa"
   },
-  "modInputField": {
-    "optional": "Opcional",
-    "required": "Este campo é obrigatório.",
-    "invalid": "Verifique este valor.",
-    "chooseOne": "Escolha uma opção.",
-    "chooseAtLeastOne": "Escolha pelo menos uma opção."
-  },
-  "pagination": {
-    "of": "de",
-    "results": "resultados"
-  },
-  "modListContainer": {
-    "resultsPerPage": "Resultados por página"
-  },
-  "moderationTable": {
-    "name": "Nome",
-    "facility": "Estabelecimento",
-    "status": "Estado",
-    "englishName": "Nome em inglês",
-    "japaneseName": "Nome em japonês",
-    "selectRow": "Selecionar {name}",
-    "selectPage": "Selecionar cada linha desta página",
-    "selectedRows": "{count} selecionados: {names}",
-    "rejectSelected": "Rejeitar os selecionados",
-    "rejectConfirm": "Nenhum envio selecionado | Rejeitar 1 envio selecionado? Ele vai para Rejeitados e sai da fila de trabalho. | Rejeitar {n} envios selecionados? Eles vão para Rejeitados e saem da fila de trabalho.",
-    "rowRejected": "{name} rejeitado",
-    "rowFailed": "{name} não foi rejeitado: {reason}",
-    "sortBy": "Ordenar por {column}",
-    "dragColumn": "Arrastar para mover {column}",
-    "page": "Página {page}",
-    "working": "A atualizar as linhas selecionadas",
-    "city": "Cidade",
-    "unverifiedCity": "Cidade não verificada",
-    "specialty": "Especialidade",
-    "licenseReview": "Revisão de licença",
-    "licenseNeedsReview": "Precisa de revisão",
-    "licenseConfirmed": "Confirmado",
-    "retry": "Tentar novamente",
-    "clearSearch": "Limpar pesquisa",
-    "noResults": "Nenhum resultado para '{q}'",
-    "loading": "Carregando a lista",
-    "emptyFacilities": "Nenhuma instituição para mostrar.",
-    "emptyProfessionals": "Nenhum profissional de saúde para mostrar."
-  },
   "errorPage": {
     "title": "404 - Diagnóstico: Página não encontrada",
     "description": "Esta página não passou no seu exame de saúde. Vamos levá-lo a uma página saudável!",
@@ -989,23 +765,6 @@
     "sitemap": "Mapa do site",
     "guide": "Guia",
     "recovery": "Os endereços de clínicas e médicos estão no mapa do site. Se um link deste site estiver quebrado, escreva pela página de contato."
-  },
-  "modListContainerItem": {
-    "newSubmission": "Novo",
-    "underReviewSubmission": "Em análise",
-    "approvedSubmission": "Aprovado",
-    "rejectedSubmission": "Rejeitado",
-    "createdDate": "Criado em",
-    "updatedDate": "Atualizado por último",
-    "feedbackSubmission": "Retorno",
-    "moreReportsOnClinic": "+{count} nesta clínica"
-  },
-  "settingsPage": {
-    "heading": "Configurações",
-    "subheading": "Gerencie as configurações da conta",
-    "displayName": "Nome de exibição",
-    "healthcareProfessionalName": "Imagem do perfil",
-    "updateButton": "Atualizar configurações"
   },
   "profile": {
     "edit": "Editar perfil",
@@ -1377,18 +1136,6 @@
   "breadcrumbs": {
     "navLabel": "Trilha",
     "home": "Início"
-  },
-  "modForm": {
-    "edit": "Editar",
-    "preview": "Pré-visualização",
-    "previewHint": "Pré-visualização. Mude para editar antes de alterar algo.",
-    "editHint": "A editar. Volte à pré-visualização se só precisar de ler.",
-    "notFoundTitle": "Não foi possível carregar este registro",
-    "notFoundMessage": "Ele pode não existir, ou a conexão falhou. Volte e abra-o pela lista. Nada pode ser salvo aqui.",
-    "modeLabel": "Modo do formulário",
-    "switchToEdit": "Mude para Editar para alterar",
-    "requiredLegend": "Todos os campos são obrigatórios, exceto os marcados como opcionais.",
-    "errorSummaryHeading": "Corrija estes campos antes de salvar:"
   },
   "bookingPage": {
     "documentTitle": "Agendar · {clinic}",
@@ -1888,16 +1635,6 @@
     "decline": "Recusar",
     "settings": "Configurações de cookies"
   },
-  "moderationSubmissionErrors": {
-    "unableToApprove": "Este envio não pode ser aprovado porque não está aberto.",
-    "unableToReject": "Este envio não pode ser rejeitado porque não está aberto."
-  },
-  "moderationListErrors": {
-    "submissions": "Não foi possível carregar os envios. Tente novamente.",
-    "facilities": "Não foi possível carregar as clínicas. Tente novamente.",
-    "professionals": "Não foi possível carregar os profissionais de saúde. Tente novamente.",
-    "linkedProfessionals": "Não foi possível carregar os profissionais deste estabelecimento. Recarregue a página para tentar novamente."
-  },
   "paymentOptions": {
     "types": {
       "cash": "Dinheiro",
@@ -1941,10 +1678,6 @@
   "facilityAdditionalInfo": {
     "title": "Bom saber"
   },
-  "filterChip": {
-    "reset": "Redefinir",
-    "selected": "{count} selecionados"
-  },
   "guidePage": {
     "reviewed": "Revisado por {reviewer} ({role}) em {date}.",
     "disclaimer": "Este guia é informação geral, não aconselhamento médico ou jurídico. As regras mudam, então confira as páginas oficiais abaixo e pergunte a um médico ou farmacêutico sobre a sua situação.",
@@ -1953,37 +1686,6 @@
   },
   "legalPages": {
     "japaneseGoverns": "Esta página também é oferecida em outros idiomas por conveniência. Se uma tradução divergir da versão em japonês, prevalece a versão em japonês."
-  },
-  "modSearchBar": {
-    "searching": "Pesquisando…",
-    "searchFailed": "A pesquisa falhou. Tente novamente.",
-    "resultCount": "Nenhum resultado | {count} resultado | {count} resultados"
-  },
-  "modTokenList": {
-    "noneSelected": "Nenhuma seleção",
-    "remove": "Remover {name}"
-  },
-  "degreeNames": {
-    "CNM": "Enfermeira obstetra certificada",
-    "DC": "Doutor em quiropraxia",
-    "DDS": "Doutor em cirurgia dentária",
-    "DMD": "Doutor em medicina dentária",
-    "DNP": "Doutor em prática de enfermagem",
-    "DO": "Doutor em medicina osteopática",
-    "DPM": "Doutor em medicina podológica",
-    "DPT": "Doutor em fisioterapia",
-    "DSW": "Doutor em serviço social",
-    "DSc": "Doutor em ciências",
-    "DVM": "Doutor em medicina veterinária",
-    "EdD": "Doutor em educação",
-    "MD": "Doutor em medicina",
-    "MPH": "Mestre em saúde pública",
-    "NP": "Enfermeiro especialista",
-    "OD": "Doutor em optometria",
-    "PA": "Assistente médico",
-    "PhD": "Doutor em filosofia",
-    "PharmD": "Doutor em farmácia",
-    "PsyD": "Doutor em psicologia"
   },
   "careServices": {
     "listLabel": "Serviços",

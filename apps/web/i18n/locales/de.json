@@ -362,7 +362,7 @@
     "submit": "Arzt hinzufügen",
     "logout": "Abmelden",
     "login": "Anmelden",
-    "myPage": "Meine Seite",
+    "account": "Konto",
     "logoutToast": "Erfolgreich abgemeldet",
     "search": "Suche",
     "insurance": "Versicherung"
@@ -470,149 +470,6 @@
     "shikoku": "Shikoku",
     "kyushu": "Kyushu und Okinawa"
   },
-  "modCreateFacilityOrHPTopbar": {
-    "confirmExit": "Verlassen ohne zu Speichern",
-    "create": "Erstellen",
-    "exit": "Verlassen",
-    "unsavedChangesMessage": "Die Seite wird verlassen, ohne dass Ihr Eintrag gespeichert wird. Alle nicht gespeicherten Daten gehen verloren.",
-    "facilityCreatedSuccessfully": "Einrichtung erstellt",
-    "healthcareProfessionalCreatedSuccessfully": "Gesundheitsfachkraft erstellt"
-  },
-  "modDashboardLeftNav": {
-    "facilities": "Einrichtungen",
-    "healthcareProfessionals": "Gesundheitsfachkräfte",
-    "forReview": "Zur Überprüfung",
-    "new": "Neu",
-    "approved": "Genehmigt",
-    "rejected": "Abgelehnt",
-    "submissions": "Einreichungen",
-    "collapse": "Seitenleiste einklappen",
-    "expand": "Seitenleiste ausklappen",
-    "userFeedback": "Rückmeldungen",
-    "clinicAccounts": "Praxiskonten"
-  },
-  "accessPanel": {
-    "loading": "Berechtigungen werden geladen…",
-    "loadError": "Berechtigungen konnten nicht vom Server geladen werden.",
-    "signedInAs": "Angemeldet als",
-    "roles": "Rollen:",
-    "none": "—",
-    "sections": {
-      "settings": "Einstellungen",
-      "moderation": "Prüfung",
-      "clinic": "Praxis"
-    }
-  },
-  "modEditSubmissionTopNav": {
-    "updateAndExit": "Sichern & Beenden",
-    "approve": "Genehmigen",
-    "reject": "Ablehnen",
-    "update": "Aktualisieren",
-    "approveAndNext": "Genehmigen & weiter",
-    "rejectAndNext": "Ablehnen & weiter"
-  },
-  "modCorrectionReview": {
-    "reportedOn": "Gemeldet am {date}",
-    "facilityMissing": "Diese Praxis konnte nicht geladen werden. Sie wurde möglicherweise aus dem Verzeichnis entfernt.",
-    "openClinicPage": "Praxisseite öffnen",
-    "editFacility": "Diese Einrichtung bearbeiten",
-    "startReview": "Prüfung starten",
-    "startedReview": "Als „In Prüfung“ markiert.",
-    "reasonsHeading": "Was laut Besucher falsch ist",
-    "changesHeading": "Vorher und nachher",
-    "changesHint": "Beim Freigeben werden nur diese Felder in die Praxis übernommen. Alles andere bleibt gleich.",
-    "before": "Jetzt",
-    "after": "Laut Besucher",
-    "added": "hinzugefügt",
-    "removed": "entfernt",
-    "emptyValue": "Nicht angegeben",
-    "noChanges": "Der Besucher hat keinen neuen Wert geschickt. Prüfen Sie die Praxis, bevor Sie entscheiden.",
-    "fieldAddress": "Adresse",
-    "fieldPhone": "Telefon",
-    "fieldWebsite": "Webseite",
-    "fieldLanguages": "Sprachen der Praxis",
-    "fieldPayment": "Zahlungsarten der Praxis",
-    "cityHint": "Die neue Adresse braucht eine Stadt. Wählen Sie sie aus der Liste: Eine vom Besucher eingegebene Stadt wird nie übernommen.",
-    "currentCity": "Stadt jetzt: {city}",
-    "cityLabel": "Stadt der neuen Adresse",
-    "closedNotice": "Geschlossen oder umgezogen: Die Freigabe ändert nichts an der Praxisseite. Um die Praxis von der Seite zu nehmen, bearbeiten Sie die Einrichtung.",
-    "duplicateNotice": "Doppelter Eintrag: Die Freigabe führt nichts zusammen. Vergleichen Sie beide Einträge und bearbeiten Sie sie von Hand.",
-    "duplicateOtherListing": "Der andere Eintrag",
-    "duplicateNoLink": "Der Besucher hat keinen Link zum anderen Eintrag geschickt.",
-    "notesHeading": "Notiz des Besuchers",
-    "noNotes": "Keine Notiz.",
-    "relationHeading": "Woher die Information stammt",
-    "relationUnknown": "Keine Angabe",
-    "retentionNote": "Die Notiz des Besuchers wird 90 Tage nach Freigabe oder Ablehnung der Korrektur gelöscht.",
-    "approveConfirm": "Diese Korrektur freigeben? Nur die hier gezeigten Felder ändern sich auf der Praxisseite.",
-    "approveConfirmButton": "Ja, freigeben",
-    "approved": "Korrektur freigegeben. Die Änderung ist in der Praxis gespeichert.",
-    "declineConfirm": "Diese Korrektur ablehnen? Auf der Praxisseite ändert sich nichts.",
-    "declineConfirmButton": "Ja, ablehnen",
-    "declined": "Korrektur abgelehnt.",
-    "submissionMissing": "Diese Einreichung konnte nicht geladen werden.",
-    "otherReportsHeading": "Weitere offene Meldungen zu dieser Praxis",
-    "otherReportsHint": "Prüfen Sie sie gemeinsam, damit dieselbe Änderung nicht zweimal geprüft wird.",
-    "openOtherReport": "Meldung vom {date}"
-  },
-  "modPanelSubmissionList": {
-    "emptyNew": "Keine neuen Einreichungen. Die Warteschlange ist leer.",
-    "emptyForReview": "Keine Einreichungen warten auf Prüfung.",
-    "emptyApproved": "Noch keine genehmigten Einreichungen.",
-    "emptyRejected": "Keine abgelehnten Einreichungen.",
-    "emptyUserFeedback": "Kein offenes Nutzerfeedback.",
-    "emptyQueues": "Keine Einreichungen in den gewählten Warteschlangen."
-  },
-  "modHealthcareProfessionalSection": {
-    "healthcareProfessionalMedicalInfoHeading": "Angaben zur Gesundheitsfachkraft",
-    "healthcareProfessionalNameHeading": "Name der Gesundheitsfachkraft",
-    "labelHealthcareProfessionalFirstName": "Vorname",
-    "labelHealthcareProfessionalLastName": "Nachname",
-    "labelHealthcareProfessionalMiddleName": "Zweiter Vorname",
-    "placeholderTextHealthcareProfessionalFirstName": "z. B. John",
-    "placeholderTextHealthcareProfessionalLastName": "z. B. Doe",
-    "placeholderTextHealthcareProfessionalMiddleName": "z. B. Bronson",
-    "selectSpecialties": "Fachgebiete",
-    "genderLabel": "Geschlecht",
-    "genderHint": "Nur nach der Website der Praxis, einem Anruf oder der Approbationssuche des MHLW (医師等資格確認検索) setzen. Nie nach Name oder Foto raten.",
-    "genderUnknown": "Unbekannt (noch nicht geprüft)",
-    "genderFemale": "Weiblich",
-    "genderMale": "Männlich",
-    "genderUnspecified": "Möchte es nicht angeben",
-    "selectLocales": "Gesprochene Sprachen",
-    "facilities": "Zugehörige Einrichtungen",
-    "placeholderTextFacilitySearchBar": "Nach Name oder ID der Einrichtung suchen",
-    "removeFacility": "{name} entfernen",
-    "noFacilitiesWereFound": "Keine Einrichtungen gefunden",
-    "noFacilitiesLinked": "Noch keine Einrichtungen zugeordnet. Oben suchen, um eine hinzuzufügen.",
-    "errorMessageHealthcareProfessionalId": "ID der Gesundheitsfachkraft wurde nicht gefunden",
-    "placeholderTextSpecialties": "Nach Fachgebiet suchen",
-    "placeholderTextLocales": "Nach Sprache suchen",
-    "noSpecialtiesWereFound": "Keine Fachgebiete gefunden",
-    "noDegreesWereFound": "Keine Abschlüsse gefunden",
-    "noLocalesWereFound": "Keine Sprachen gefunden",
-    "labelAdditionalNotesForPatients": "Zusätzliche Hinweise für Patientinnen und Patienten",
-    "placeholderAdditionalNotesForPatients": "z. B. englischsprachige Ärztinnen nur von 14 bis 16 Uhr",
-    "selectPrimaryLicense": "Hauptlizenz",
-    "selectAdditionalCredentials": "Weitere Qualifikationen",
-    "placeholderPrimaryLicense": "Hauptlizenz wählen",
-    "placeholderAdditionalCredentials": "Qualifikationen wie PhD oder MPH suchen",
-    "licenseRecommendationMd": "Vorgeschlagene Hauptlizenz: MD. Bis zur Auswahl sehen Patientinnen die gespeicherten Abschlüsse.",
-    "licenseRecommendationDental": "Vorschlag: eine zahnärztliche Lizenz. Bis zur Auswahl bleiben die gespeicherten Abschlüsse sichtbar.",
-    "licenseRecommendationConfirm": "Es sind mehrere klinische Lizenzen gespeichert. Wählen Sie eine Hauptlizenz.",
-    "storedHiddenDegrees": "Ebenfalls gespeichert und weiter öffentlich sichtbar: {degrees}",
-    "listingShowsSavedDegrees": "Die öffentliche Ansicht zeigt alle hier gespeicherten Abschlüsse.",
-    "romajiName": "Name in Lateinschrift (Romaji)",
-    "japaneseName": "Name auf Japanisch",
-    "japaneseNameHint": "Kanji oder Kana. Einen nicht japanischen Namen in Katakana schreiben.",
-    "placeholderTextJapaneseLastName": "z. B. 山田",
-    "placeholderTextJapaneseFirstName": "z. B. 花子",
-    "nameNeedsReview": "Diese Namen prüfen. Einer wurde automatisch ausgefüllt oder fehlt noch.",
-    "otherLocaleNamesRemoved": "Namen in anderen Sprachen werden beim Speichern entfernt.",
-    "specialtyGroupLabel": "Fachbereich",
-    "allSpecialtyGroups": "Alle Bereiche",
-    "specialtySearchHint": "Suchen Sie auf Englisch oder Japanisch. Auch die Fachbezeichnung von der Website der Praxis funktioniert, zum Beispiel 胃腸内科."
-  },
   "modSubmissionForm": {
     "healthcareProfessionalId": "Gesundheitsfachkraft-IDs",
     "placeholderTextHealthcareProfessionalSearchbar": "Nach Name oder ID suchen, um einen Arzt hinzuzufügen",
@@ -670,34 +527,6 @@
     "useExistingDoctor": "Diese Person verwenden",
     "duplicateReasonName": "gleicher Name",
     "duplicateReasonPhone": "gleiche Telefonnummer"
-  },
-  "modPanelSubmissionLeftNavbar": {
-    "facilityNameUnknown": "Name der Einrichtung unbekannt",
-    "healthcareProfessionalName": "Name der Gesundheitsfachkraft",
-    "healthcareProfessionalMedicalInfo": "Angaben zur Gesundheitsfachkraft",
-    "healthcareProfessionalFacilities": "Einrichtungen der Gesundheitsfachkraft"
-  },
-  "modDashboardTopbar": {
-    "addFacility": "Einrichtung hinzufügen",
-    "placeholderText": "Name oder ID zum Suchen eingeben",
-    "healthcareProfessionals": "Gesundheitsfachkräfte",
-    "facilities": "Einrichtungen",
-    "addHealthcareProfessional": "Gesundheitsfachkraft hinzufügen",
-    "licenseReview": "Lizenz prüfen",
-    "openClinicDashboard": "Praxis-Dashboard öffnen",
-    "clinicAccountsHelp": "Öffnen Sie eine Praxis, um Inhaber und Mitarbeitende einzuladen oder die Dolmetschleistung einzuschalten. Die Buchungen einer Praxis sehen Sie nur, wenn Sie Mitglied dieser Praxis sind.",
-    "chooseClinic": "Praxis auswählen",
-    "noBookingClinics": "Noch keine Praxis nimmt Buchungen an",
-    "clinicsLoadError": "Praxen konnten nicht geladen werden",
-    "nameReview": "Name muss geprüft werden",
-    "statusFilter": "Status",
-    "reviewFilter": "Prüfung",
-    "archiveFilter": "Archiv",
-    "archiveFilterActive": "Nur aktive",
-    "archiveFilterArchived": "Nur archivierte",
-    "archiveFilterAll": "Aktive und archivierte",
-    "archivedBadge": "Archiviert",
-    "hiddenBadge": "Ausgeblendet"
   },
   "modFacilitySection": {
     "addresses": "Adressen",
@@ -874,15 +703,6 @@
     "hiddenBannerTitle": "Ausgeblendet",
     "hiddenBannerFacility": "Diese Einrichtung ist nicht im öffentlichen Verzeichnis. Sie nimmt weiterhin Buchungen an."
   },
-  "modCopyId": {
-    "facilityId": "Einrichtungs-ID",
-    "healthcareProfessionalId": "Fachkraft-ID",
-    "copy": "Kopieren",
-    "copied": "Kopiert",
-    "copyFailed": "Die ID konnte nicht kopiert werden. Markieren und kopieren Sie sie von Hand.",
-    "copyLabel": "{label} {id} kopieren",
-    "submissionId": "Einreichungs-ID"
-  },
   "serverErrorMessages": {
     "genericErrorMessage": "Das hat nicht funktioniert. Bitte versuchen Sie es erneut.",
     "facilityFieldsIncomplete": "Füllen Sie die Pflichtfelder der Praxis aus, bevor Sie fortfahren.",
@@ -932,50 +752,6 @@
     "notHidden": "Diese Einrichtung ist nicht ausgeblendet. Laden Sie die Seite neu, um es zu sehen.",
     "facilityHidden": "Diese Einrichtung ist ausgeblendet. Blenden Sie sie ein, bevor Sie sie archivieren."
   },
-  "modInputField": {
-    "optional": "Freiwillig",
-    "required": "Dieses Feld ist erforderlich.",
-    "invalid": "Bitte prüfen Sie diesen Wert.",
-    "chooseOne": "Bitte wählen Sie eine Option.",
-    "chooseAtLeastOne": "Bitte wählen Sie mindestens eine Option."
-  },
-  "pagination": {
-    "of": "von",
-    "results": "Ergebnisse"
-  },
-  "modListContainer": {
-    "resultsPerPage": "Ergebnisse pro Seite"
-  },
-  "moderationTable": {
-    "name": "Name",
-    "facility": "Einrichtung",
-    "status": "Status",
-    "englishName": "Englischer Name",
-    "japaneseName": "Japanischer Name",
-    "selectRow": "{name} auswählen",
-    "selectPage": "Alle Zeilen auf dieser Seite auswählen",
-    "selectedRows": "{count} ausgewählt: {names}",
-    "rejectSelected": "Auswahl ablehnen",
-    "rejectConfirm": "Keine Einreichungen ausgewählt | 1 ausgewählte Einreichung ablehnen? Sie wird zu Abgelehnt verschoben und verlässt die Arbeitsliste. | {n} ausgewählte Einreichungen ablehnen? Sie werden zu Abgelehnt verschoben und verlassen die Arbeitsliste.",
-    "rowRejected": "{name} abgelehnt",
-    "rowFailed": "{name} wurde nicht abgelehnt: {reason}",
-    "sortBy": "Nach {column} sortieren",
-    "dragColumn": "{column} ziehen, um die Spalte zu verschieben",
-    "page": "Seite {page}",
-    "working": "Ausgewählte Zeilen werden aktualisiert",
-    "city": "Stadt",
-    "unverifiedCity": "Stadt nicht bestätigt",
-    "specialty": "Fachrichtung",
-    "licenseReview": "Zulassungsprüfung",
-    "licenseNeedsReview": "Prüfung nötig",
-    "licenseConfirmed": "Bestätigt",
-    "retry": "Erneut versuchen",
-    "clearSearch": "Suche löschen",
-    "noResults": "Keine Ergebnisse für '{q}'",
-    "loading": "Liste wird geladen",
-    "emptyFacilities": "Keine Einrichtungen vorhanden.",
-    "emptyProfessionals": "Keine Gesundheitsfachkräfte vorhanden."
-  },
   "errorPage": {
     "title": "404 - Diagnose: Seite nicht gefunden",
     "description": "Diese Seite hat ihre Gesundheitsprüfung nicht bestanden. Lassen Sie uns Sie stattdessen zu einer gesunden Seite bringen!",
@@ -983,23 +759,6 @@
     "sitemap": "Seitenübersicht",
     "guide": "Leitfaden",
     "recovery": "Adressen von Praxen und Ärzten stehen in der Sitemap. Wenn ein Link auf dieser Website kaputt ist, schreiben Sie uns über die Kontaktseite."
-  },
-  "modListContainerItem": {
-    "newSubmission": "Neu",
-    "underReviewSubmission": "In Prüfung",
-    "approvedSubmission": "Genehmigt",
-    "rejectedSubmission": "Abgelehnt",
-    "createdDate": "Erstellt am",
-    "updatedDate": "Zuletzt aktualisiert",
-    "feedbackSubmission": "Rückmeldung",
-    "moreReportsOnClinic": "+{count} zu dieser Praxis"
-  },
-  "settingsPage": {
-    "heading": "Einstellungen",
-    "subheading": "Verwalten Sie Ihre Kontoeinstellungen",
-    "displayName": "Anzeigename",
-    "healthcareProfessionalName": "Profilbild",
-    "updateButton": "Einstellungen aktualisieren"
   },
   "profile": {
     "edit": "Profil bearbeiten",
@@ -1371,18 +1130,6 @@
   "breadcrumbs": {
     "navLabel": "Brotkrumen",
     "home": "Startseite"
-  },
-  "modForm": {
-    "edit": "Bearbeiten",
-    "preview": "Vorschau",
-    "previewHint": "Vorschau. Wechseln Sie zum Bearbeiten, bevor Sie etwas ändern.",
-    "editHint": "Bearbeitung. Wechseln Sie zurück zur Vorschau, wenn Sie nur lesen.",
-    "notFoundTitle": "Dieser Eintrag konnte nicht geladen werden",
-    "notFoundMessage": "Er existiert vielleicht nicht, oder die Verbindung ist fehlgeschlagen. Gehen Sie zurück und öffnen Sie ihn aus der Liste. Hier kann nichts gespeichert werden.",
-    "modeLabel": "Formularmodus",
-    "switchToEdit": "Zum Ändern auf Bearbeiten wechseln",
-    "requiredLegend": "Alle Felder sind Pflichtfelder, sofern sie nicht als freiwillig markiert sind.",
-    "errorSummaryHeading": "Korrigieren Sie vor dem Speichern diese Felder:"
   },
   "bookingPage": {
     "documentTitle": "Termin · {clinic}",
@@ -1882,16 +1629,6 @@
     "decline": "Ablehnen",
     "settings": "Cookie-Einstellungen"
   },
-  "moderationSubmissionErrors": {
-    "unableToApprove": "Diese Einreichung kann nicht freigegeben werden, weil sie nicht offen ist.",
-    "unableToReject": "Diese Einreichung kann nicht abgelehnt werden, weil sie nicht offen ist."
-  },
-  "moderationListErrors": {
-    "submissions": "Die Einreichungen konnten nicht geladen werden. Versuchen Sie es erneut.",
-    "facilities": "Die Praxen konnten nicht geladen werden. Versuchen Sie es erneut.",
-    "professionals": "Die Gesundheitsfachkräfte konnten nicht geladen werden. Versuchen Sie es erneut.",
-    "linkedProfessionals": "Die Fachkräfte dieser Einrichtung konnten nicht geladen werden. Laden Sie die Seite neu und versuchen Sie es erneut."
-  },
   "paymentOptions": {
     "types": {
       "cash": "Bargeld",
@@ -1935,10 +1672,6 @@
   "facilityAdditionalInfo": {
     "title": "Gut zu wissen"
   },
-  "filterChip": {
-    "reset": "Zurücksetzen",
-    "selected": "{count} ausgewählt"
-  },
   "guidePage": {
     "reviewed": "Geprüft von {reviewer} ({role}) am {date}.",
     "disclaimer": "Dieser Leitfaden ist eine allgemeine Information, keine medizinische oder rechtliche Beratung. Regeln ändern sich, prüfen Sie also die unten verlinkten offiziellen Seiten und fragen Sie einen Arzt oder Apotheker zu Ihrer Situation.",
@@ -1953,37 +1686,6 @@
     "aboutAlt": "{site}: Gesundheitsversorgung in Japan in Ihrer Sprache",
     "insuranceAlt": "{site}: Arztbesuch in Japan bezahlen? Lesen Sie den Ratgeber",
     "submitAlt": "{site}: Kennen Sie einen Arzt, der Ihre Sprache spricht? Arzt hinzufügen"
-  },
-  "modSearchBar": {
-    "searching": "Suche läuft…",
-    "searchFailed": "Die Suche ist fehlgeschlagen. Bitte erneut versuchen.",
-    "resultCount": "Keine Ergebnisse | {count} Ergebnis | {count} Ergebnisse"
-  },
-  "modTokenList": {
-    "noneSelected": "Nichts ausgewählt",
-    "remove": "{name} entfernen"
-  },
-  "degreeNames": {
-    "CNM": "Zertifizierte Pflegehebamme",
-    "DC": "Doktor der Chiropraktik",
-    "DDS": "Doktor der Zahnchirurgie",
-    "DMD": "Doktor der Zahnmedizin",
-    "DNP": "Doktor der Pflegepraxis",
-    "DO": "Doktor der osteopathischen Medizin",
-    "DPM": "Doktor der Podologie",
-    "DPT": "Doktor der Physiotherapie",
-    "DSW": "Doktor der Sozialarbeit",
-    "DSc": "Doktor der Naturwissenschaften",
-    "DVM": "Doktor der Veterinärmedizin",
-    "EdD": "Doktor der Erziehungswissenschaften",
-    "MD": "Doktor der Medizin",
-    "MPH": "Master in öffentlicher Gesundheit",
-    "NP": "Pflegefachperson mit erweiterter Praxis",
-    "OD": "Doktor der Optometrie",
-    "PA": "Arztassistent",
-    "PhD": "Doktor der Philosophie",
-    "PharmD": "Doktor der Pharmazie",
-    "PsyD": "Doktor der Psychologie"
   },
   "careServices": {
     "listLabel": "Leistungen",

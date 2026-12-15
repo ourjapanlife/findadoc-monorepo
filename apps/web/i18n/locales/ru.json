@@ -368,153 +368,10 @@
     "submit": "Добавить врача",
     "logout": "Выйти",
     "login": "Войти",
-    "myPage": "Моя страница",
+    "account": "Аккаунт",
     "logoutToast": "Вы вышли из системы",
     "search": "Поиск",
     "insurance": "Страховка"
-  },
-  "modCreateFacilityOrHPTopbar": {
-    "confirmExit": "Выйти без сохранения",
-    "create": "Создать",
-    "exit": "Выйти",
-    "unsavedChangesMessage": "Выход без сохранения. Несохранённые данные будут потеряны.",
-    "facilityCreatedSuccessfully": "Учреждение создано",
-    "healthcareProfessionalCreatedSuccessfully": "Специалист создан"
-  },
-  "modDashboardLeftNav": {
-    "facilities": "Услуги",
-    "healthcareProfessionals": "Медицинские специалисты",
-    "forReview": "Для рассмотрения",
-    "new": "Новое",
-    "approved": "Одобрено",
-    "rejected": "Отклонено",
-    "submissions": "Заявки",
-    "collapse": "Свернуть боковую панель",
-    "expand": "Развернуть боковую панель",
-    "userFeedback": "Отзывы пользователей",
-    "clinicAccounts": "Аккаунты клиник"
-  },
-  "accessPanel": {
-    "loading": "Загрузка прав доступа…",
-    "loadError": "Не удалось загрузить права доступа с сервера.",
-    "signedInAs": "Вы вошли как",
-    "roles": "Роли:",
-    "none": "—",
-    "sections": {
-      "settings": "Настройки",
-      "moderation": "Модерация",
-      "clinic": "Клиника"
-    }
-  },
-  "modEditSubmissionTopNav": {
-    "updateAndExit": "Сохранить и выцйи",
-    "approve": "Одобрить",
-    "reject": "Отклонить",
-    "update": "Обновить",
-    "approveAndNext": "Одобрить и далее",
-    "rejectAndNext": "Отклонить и далее"
-  },
-  "modCorrectionReview": {
-    "reportedOn": "Сообщено {date}",
-    "facilityMissing": "Не удалось загрузить эту клинику. Возможно, её удалили из справочника.",
-    "openClinicPage": "Открыть страницу клиники",
-    "editFacility": "Изменить это учреждение",
-    "startReview": "Начать проверку",
-    "startedReview": "Отмечено как «На проверке».",
-    "reasonsHeading": "Что, по словам посетителя, неверно",
-    "changesHeading": "До и после",
-    "changesHint": "При одобрении в клинику записываются только эти поля. Всё остальное не меняется.",
-    "before": "Сейчас",
-    "after": "По словам посетителя",
-    "added": "добавлено",
-    "removed": "удалено",
-    "emptyValue": "Не указано",
-    "noChanges": "Посетитель не прислал нового значения. Проверьте клинику, прежде чем решать.",
-    "fieldAddress": "Адрес",
-    "fieldPhone": "Телефон",
-    "fieldWebsite": "Сайт",
-    "fieldLanguages": "Языки, на которых помогает клиника",
-    "fieldPayment": "Способы оплаты в клинике",
-    "cityHint": "Для нового адреса нужен город. Выберите его из списка: город, введённый посетителем, никогда не используется как город.",
-    "currentCity": "Сейчас город: {city}",
-    "cityLabel": "Город нового адреса",
-    "closedNotice": "Закрыта или переехала: одобрение ничего не меняет на странице клиники. Чтобы убрать клинику с сайта, измените учреждение.",
-    "duplicateNotice": "Дубликат: одобрение ничего не объединяет. Сравните две записи и исправьте их вручную.",
-    "duplicateOtherListing": "Другая запись",
-    "duplicateNoLink": "Посетитель не указал ссылку на другую запись.",
-    "notesHeading": "Заметка посетителя",
-    "noNotes": "Заметки нет.",
-    "relationHeading": "Откуда известно",
-    "relationUnknown": "Не указано",
-    "retentionNote": "Заметка посетителя удаляется через 90 дней после одобрения или отклонения исправления.",
-    "approveConfirm": "Одобрить это исправление? На странице клиники изменятся только показанные здесь поля.",
-    "approveConfirmButton": "Да, одобрить",
-    "approved": "Исправление одобрено. Изменение сохранено в клинике.",
-    "declineConfirm": "Отклонить это исправление? На странице клиники ничего не изменится.",
-    "declineConfirmButton": "Да, отклонить",
-    "declined": "Исправление отклонено.",
-    "submissionMissing": "Не удалось загрузить эту заявку.",
-    "otherReportsHeading": "Другие открытые сообщения об этой клинике",
-    "otherReportsHint": "Проверьте их вместе, чтобы не проверять одно изменение дважды.",
-    "openOtherReport": "Сообщение от {date}"
-  },
-  "modPanelSubmissionList": {
-    "emptyNew": "Новых заявок нет. Очередь пуста.",
-    "emptyForReview": "Нет заявок, ожидающих проверки.",
-    "emptyApproved": "Одобренных заявок пока нет.",
-    "emptyRejected": "Отклонённых заявок нет.",
-    "emptyUserFeedback": "Нет открытых отзывов пользователей.",
-    "emptyQueues": "В выбранных очередях нет заявок."
-  },
-  "modHealthcareProfessionalSection": {
-    "healthcareProfessionalMedicalInfoHeading": "Сведения о медицинском специалисте",
-    "healthcareProfessionalNameHeading": "Имя медицинского специалиста",
-    "labelHealthcareProfessionalFirstName": "Имя",
-    "labelHealthcareProfessionalLastName": "Фамилия",
-    "labelHealthcareProfessionalMiddleName": "Отчество или второе имя",
-    "placeholderTextHealthcareProfessionalFirstName": "напр. John",
-    "placeholderTextHealthcareProfessionalLastName": "напр. Doe",
-    "placeholderTextHealthcareProfessionalMiddleName": "напр. Bronson",
-    "selectSpecialties": "Специальности",
-    "genderLabel": "Пол",
-    "genderHint": "Указывайте только по сайту клиники, после звонка или по поиску лицензий MHLW (医師等資格確認検索). Не угадывайте по имени или фото.",
-    "genderUnknown": "Неизвестно (ещё не проверено)",
-    "genderFemale": "Женский",
-    "genderMale": "Мужской",
-    "genderUnspecified": "Не указано по желанию",
-    "selectLocales": "Языки общения",
-    "facilities": "Связанные учреждения",
-    "placeholderTextFacilitySearchBar": "Поиск по названию или ID учреждения",
-    "removeFacility": "Убрать {name}",
-    "noFacilitiesWereFound": "Учреждения не найдены",
-    "noFacilitiesLinked": "Связанных учреждений пока нет. Найдите учреждение выше, чтобы добавить его.",
-    "errorMessageHealthcareProfessionalId": "ID специалиста не найден",
-    "placeholderTextSpecialties": "Поиск по специальности",
-    "placeholderTextLocales": "Поиск по языку",
-    "noSpecialtiesWereFound": "Специальности не найдены",
-    "noDegreesWereFound": "Степени не найдены",
-    "noLocalesWereFound": "No language were found",
-    "labelAdditionalNotesForPatients": "Дополнительные сведения для пациентов",
-    "placeholderAdditionalNotesForPatients": "напр. англоязычные врачи только с 14 до 16",
-    "selectPrimaryLicense": "Основная лицензия",
-    "selectAdditionalCredentials": "Дополнительные квалификации",
-    "placeholderPrimaryLicense": "Выберите основную лицензию",
-    "placeholderAdditionalCredentials": "Ищите квалификации, например PhD или MPH",
-    "licenseRecommendationMd": "Предлагаемая основная лицензия: MD. Сохранённые степени видны, пока вы не выберете.",
-    "licenseRecommendationDental": "Предложение: одна стоматологическая лицензия. Сохранённые степени видны, пока вы не выберете.",
-    "licenseRecommendationConfirm": "Сохранено несколько клинических лицензий. Выберите одну основную.",
-    "storedHiddenDegrees": "Также сохранено и видно в публичной карточке: {degrees}",
-    "listingShowsSavedDegrees": "Публичная карточка показывает все степени, сохранённые здесь.",
-    "romajiName": "Имя ромадзи (латиницей)",
-    "japaneseName": "Имя на японском",
-    "japaneseNameHint": "Кандзи или кана. Неяпонское имя пишите катаканой.",
-    "placeholderTextJapaneseLastName": "напр. 山田",
-    "placeholderTextJapaneseFirstName": "напр. 花子",
-    "nameNeedsReview": "Проверьте эти имена. Одно из них заполнено автоматически или ещё отсутствует.",
-    "otherLocaleNamesRemoved": "Имена на других языках удаляются при сохранении.",
-    "specialtyGroupLabel": "Группа специальностей",
-    "allSpecialtyGroups": "Все группы",
-    "specialtySearchHint": "Ищите на английском или японском. Подойдёт и название отделения с сайта клиники, например 胃腸内科."
   },
   "modSubmissionForm": {
     "healthcareProfessionalId": "ID Медицинских специалистов",
@@ -579,34 +436,6 @@
     "redirectingtoauth0": "Переход в Auth0 для входа",
     "unauthorizedline2": "Если вы хотите стать модератором или у вас есть вопросы, свяжитесь с нами ",
     "unauthorizedline3": "здесь"
-  },
-  "modPanelSubmissionLeftNavbar": {
-    "facilityNameUnknown": "Название учреждения неизвестно",
-    "healthcareProfessionalName": "Имя медицинского специалиста",
-    "healthcareProfessionalMedicalInfo": "Сведения о медицинском специалисте",
-    "healthcareProfessionalFacilities": "Учреждения медицинского специалиста"
-  },
-  "modDashboardTopbar": {
-    "addFacility": "Добавить учреждение",
-    "placeholderText": "Введите имя или ID для поиска",
-    "healthcareProfessionals": "Медицинские специалисты",
-    "facilities": "Учреждения",
-    "addHealthcareProfessional": "Добавить медицинского специалиста",
-    "licenseReview": "Нужно проверить лицензию",
-    "openClinicDashboard": "Открыть панель клиники",
-    "clinicAccountsHelp": "Откройте клинику, чтобы пригласить владельца и сотрудников или включить услуги переводчика. Записи клиники видны только её участникам.",
-    "chooseClinic": "Выберите клинику",
-    "noBookingClinics": "Пока ни одна клиника не принимает записи",
-    "clinicsLoadError": "Не удалось загрузить клиники",
-    "nameReview": "Нужно проверить имя",
-    "statusFilter": "Статус",
-    "reviewFilter": "Проверка",
-    "archiveFilter": "Архив",
-    "archiveFilterActive": "Только активные",
-    "archiveFilterArchived": "Только архивные",
-    "archiveFilterAll": "Активные и архивные",
-    "archivedBadge": "В архиве",
-    "hiddenBadge": "Скрыто"
   },
   "modFacilitySection": {
     "addresses": "Адреса",
@@ -783,15 +612,6 @@
     "hiddenBannerTitle": "Скрыто",
     "hiddenBannerFacility": "Этого учреждения нет в общедоступном каталоге. Оно по-прежнему принимает записи."
   },
-  "modCopyId": {
-    "facilityId": "ID учреждения",
-    "healthcareProfessionalId": "ID специалиста",
-    "copy": "Копировать",
-    "copied": "Скопировано",
-    "copyFailed": "Не удалось скопировать ID. Выделите и скопируйте его вручную.",
-    "copyLabel": "Копировать {label} {id}",
-    "submissionId": "ID заявки"
-  },
   "serverErrorMessages": {
     "genericErrorMessage": "Не удалось выполнить действие. Попробуйте ещё раз.",
     "facilityFieldsIncomplete": "Заполните обязательные поля клиники, прежде чем продолжить.",
@@ -938,50 +758,6 @@
     "shikoku": "Сикоку",
     "kyushu": "Кюсю и Окинава"
   },
-  "modInputField": {
-    "optional": "Необязательно",
-    "required": "Это поле обязательно.",
-    "invalid": "Проверьте это значение.",
-    "chooseOne": "Выберите вариант.",
-    "chooseAtLeastOne": "Выберите хотя бы один вариант."
-  },
-  "pagination": {
-    "of": "из",
-    "results": "результатов"
-  },
-  "modListContainer": {
-    "resultsPerPage": "На странице"
-  },
-  "moderationTable": {
-    "name": "Имя",
-    "facility": "Учреждение",
-    "status": "Статус",
-    "englishName": "Имя на английском",
-    "japaneseName": "Имя на японском",
-    "selectRow": "Выбрать {name}",
-    "selectPage": "Выбрать все строки на этой странице",
-    "selectedRows": "Выбрано {count}: {names}",
-    "rejectSelected": "Отклонить выбранные",
-    "rejectConfirm": "Ничего не выбрано | Отклонить 1 выбранную заявку? Она перейдёт в «Отклонённые» и уйдёт из очереди. | Отклонить выбранные заявки ({n})? Они перейдут в «Отклонённые» и уйдут из очереди.",
-    "rowRejected": "{name} отклонено",
-    "rowFailed": "{name}: не удалось отклонить. {reason}",
-    "sortBy": "Сортировать по полю {column}",
-    "dragColumn": "Перетащите, чтобы переместить {column}",
-    "page": "Страница {page}",
-    "working": "Обновление выбранных строк",
-    "city": "Город",
-    "unverifiedCity": "Город не подтверждён",
-    "specialty": "Специальность",
-    "licenseReview": "Проверка лицензии",
-    "licenseNeedsReview": "Нужна проверка",
-    "licenseConfirmed": "Подтверждено",
-    "retry": "Повторить",
-    "clearSearch": "Очистить поиск",
-    "noResults": "Нет результатов по запросу «{q}»",
-    "loading": "Загрузка списка",
-    "emptyFacilities": "Нет учреждений для показа.",
-    "emptyProfessionals": "Нет медицинских специалистов для показа."
-  },
   "errorPage": {
     "title": "404 - Диагноз: Страница не найдена",
     "description": "Эта страница не прошла медосмотр. Давайте направим вас на здоровую страницу!",
@@ -989,23 +765,6 @@
     "sitemap": "Карта сайта",
     "guide": "Руководство",
     "recovery": "Адреса клиник и врачей есть в карте сайта. Если ссылка на этом сайте сломана, напишите нам со страницы контактов."
-  },
-  "modListContainerItem": {
-    "newSubmission": "Новое",
-    "underReviewSubmission": "На проверке",
-    "approvedSubmission": "Одобрено",
-    "rejectedSubmission": "Отклонено",
-    "createdDate": "Создано",
-    "updatedDate": "Обновлено",
-    "feedbackSubmission": "Отзыв",
-    "moreReportsOnClinic": "+{count} по этой клинике"
-  },
-  "settingsPage": {
-    "heading": "Настройки",
-    "subheading": "Управление настройками учётной записи",
-    "displayName": "Отображаемое имя",
-    "healthcareProfessionalName": "Изображение профиля",
-    "updateButton": "Обновить настройки"
   },
   "profile": {
     "edit": "Изменить профиль",
@@ -1377,18 +1136,6 @@
   "breadcrumbs": {
     "navLabel": "Навигационная цепочка",
     "home": "Главная"
-  },
-  "modForm": {
-    "edit": "Изменить",
-    "preview": "Просмотр",
-    "previewHint": "Просмотр. Переключитесь на изменение, прежде чем что-либо править.",
-    "editHint": "Изменение. Вернитесь к просмотру, если нужно только читать.",
-    "notFoundTitle": "Не удалось загрузить эту запись",
-    "notFoundMessage": "Возможно, её нет, или соединение не удалось. Вернитесь и откройте её из списка. Здесь ничего нельзя сохранить.",
-    "modeLabel": "Режим формы",
-    "switchToEdit": "Чтобы изменить, переключитесь на изменение",
-    "requiredLegend": "Все поля обязательны, кроме отмеченных как необязательные.",
-    "errorSummaryHeading": "Исправьте эти поля перед сохранением:"
   },
   "bookingPage": {
     "documentTitle": "Запись · {clinic}",
@@ -1888,16 +1635,6 @@
     "decline": "Отклонить",
     "settings": "Настройки cookie"
   },
-  "moderationSubmissionErrors": {
-    "unableToApprove": "Эту заявку нельзя одобрить, потому что она не открыта.",
-    "unableToReject": "Эту заявку нельзя отклонить, потому что она не открыта."
-  },
-  "moderationListErrors": {
-    "submissions": "Не удалось загрузить заявки. Попробуйте снова.",
-    "facilities": "Не удалось загрузить клиники. Попробуйте снова.",
-    "professionals": "Не удалось загрузить медицинских специалистов. Попробуйте снова.",
-    "linkedProfessionals": "Не удалось загрузить специалистов этого учреждения. Перезагрузите страницу и попробуйте снова."
-  },
   "paymentOptions": {
     "types": {
       "cash": "Наличные",
@@ -1941,10 +1678,6 @@
   "facilityAdditionalInfo": {
     "title": "Полезно знать"
   },
-  "filterChip": {
-    "reset": "Сбросить",
-    "selected": "Выбрано: {count}"
-  },
   "guidePage": {
     "reviewed": "Проверено: {reviewer} ({role}), {date}.",
     "disclaimer": "Это общая информация, а не медицинская или юридическая консультация. Правила меняются: проверьте официальные страницы ниже и спросите врача или фармацевта о вашей ситуации.",
@@ -1953,37 +1686,6 @@
   },
   "legalPages": {
     "japaneseGoverns": "Эта страница доступна и на других языках для удобства. Если перевод расходится с японской версией, действует японская версия."
-  },
-  "modSearchBar": {
-    "searching": "Поиск…",
-    "searchFailed": "Не удалось выполнить поиск. Попробуйте ещё раз.",
-    "resultCount": "Нет результатов | {count} результат | Результатов: {count}"
-  },
-  "modTokenList": {
-    "noneSelected": "Ничего не выбрано",
-    "remove": "Удалить {name}"
-  },
-  "degreeNames": {
-    "CNM": "Сертифицированная медсестра-акушерка",
-    "DC": "Доктор хиропрактики",
-    "DDS": "Доктор стоматологической хирургии",
-    "DMD": "Доктор стоматологии",
-    "DNP": "Доктор сестринской практики",
-    "DO": "Доктор остеопатической медицины",
-    "DPM": "Доктор подиатрии",
-    "DPT": "Доктор физиотерапии",
-    "DSW": "Доктор социальной работы",
-    "DSc": "Доктор наук",
-    "DVM": "Доктор ветеринарной медицины",
-    "EdD": "Доктор педагогики",
-    "MD": "Доктор медицины",
-    "MPH": "Магистр общественного здравоохранения",
-    "NP": "Практикующая медсестра",
-    "OD": "Доктор оптометрии",
-    "PA": "Помощник врача",
-    "PhD": "Доктор философии",
-    "PharmD": "Доктор фармации",
-    "PsyD": "Доктор психологии"
   },
   "careServices": {
     "listLabel": "Услуги",

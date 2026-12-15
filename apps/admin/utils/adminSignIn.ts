@@ -30,7 +30,7 @@ export function singleFlight(load: () => Promise<void>): () => Promise<void> {
 
 type SessionSources = {
     state: Ref<AdminSessionState>
-    authenticated: Ref<boolean>
+    authenticated: Readonly<Ref<boolean>>
     scopesLoaded: () => boolean
 }
 

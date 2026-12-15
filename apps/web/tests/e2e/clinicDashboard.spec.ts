@@ -26,7 +26,7 @@ import {
  * booking access (booking-access.md), so the moderation role alone would not do.
  */
 
-const STORAGE_STATE = 'playwright/.auth/moderation.json'
+const STORAGE_STATE = 'playwright/.auth/signed-in.json'
 const dashboardPath = `/clinic-dashboard/${SHOWCASE_FACILITY_ID}`
 
 // bookingFlow.spec.ts books on another weekday.

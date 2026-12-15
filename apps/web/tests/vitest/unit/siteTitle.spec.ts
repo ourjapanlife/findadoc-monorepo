@@ -264,7 +264,6 @@ describe('pageTitleKeyForPath', () => {
     })
 
     it('returns undefined for untitled and unknown routes', () => {
-        expect(pageTitleKeyForPath('/my-page')).to.equal(undefined)
         expect(pageTitleKeyForPath('/login')).to.equal(undefined)
         expect(pageTitleKeyForPath('/clinic/tokyo/nakano/a-one--f1')).to.equal(undefined)
         expect(pageTitleKeyForPath('/doctor/aiko-tanaka--p1')).to.equal(undefined)
@@ -293,8 +292,6 @@ describe('isEntityRoute', () => {
 
 describe('isUntitledRoute', () => {
     it('treats authenticated and Auth0 surfaces as untitled, including nested paths', () => {
-        expect(isUntitledRoute('/my-page')).to.equal(true)
-        expect(isUntitledRoute('/my-page/edit-facility/1')).to.equal(true)
         expect(isUntitledRoute('/u/someone/')).to.equal(true)
         expect(isUntitledRoute('/login')).to.equal(true)
         expect(isUntitledRoute('/404')).to.equal(true)

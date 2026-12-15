@@ -1,12 +1,12 @@
 import { DEFAULT_LOCALE_CODE, LOCALE_CODES } from '@findadoc/web-base/utils/localePath'
 
 /**
- * Pages behind sign-in. Moderators and clinic staff are a handful of people who
- * open these all day, so their visits would drown out the visitors analytics is for,
- * and the clinic dashboard shows patient bookings. `/dashboard` is the clinic-host
+ * Pages behind sign-in. Clinic staff are a handful of people who open these all day,
+ * so their visits would drown out the visitors analytics is for, and the clinic
+ * dashboard shows patient bookings. `/dashboard` is the clinic-host
  * bounce to the clinic dashboard.
  */
-export const SIGNED_IN_PAGE_ROOTS = ['my-page', 'clinic-dashboard', 'dashboard'] as const
+export const SIGNED_IN_PAGE_ROOTS = ['clinic-dashboard', 'dashboard'] as const
 
 /**
  * Pages the Google tag never runs on: the signed-in pages, and booking (`/book/[clinicId]`

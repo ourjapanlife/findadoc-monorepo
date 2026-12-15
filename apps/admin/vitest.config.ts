@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
-// Unit tests cover the plain functions in utils/. They need no Nuxt environment.
+// Plain-function tests in tests/*.test.ts. They need no Nuxt environment; vitest.nuxt.config.ts runs the rest.
 export default defineConfig({
     resolve: {
         alias: { '~': fileURLToPath(new URL('.', import.meta.url)) }
