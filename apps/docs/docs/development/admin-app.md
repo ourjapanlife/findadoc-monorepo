@@ -2,13 +2,22 @@
 
 `apps/admin` is the app moderators and admins sign in to, at `admin.findadoc.jp`. It is a static Nuxt single-page app on the shared layer (`packages/web-base`), with its own Amplify app and its own deploy workflow. It uses the same API as the site.
 
-For now it is a shell: it signs you in, checks what you may do, and links each section to moderation on the site. The moderation pages move into it next.
+Moderation lives here. Each list has its own path, and each record its own page:
+
+| Path | Page |
+| --- | --- |
+| `/submissions`, `/submissions/{id}` | Submissions, and the review form for one |
+| `/facilities`, `/facilities/new`, `/facilities/{id}` | Facilities, the create form, and the edit form |
+| `/healthcare-professionals`, `/healthcare-professionals/new`, `/healthcare-professionals/{id}` | Healthcare professionals, the create form, and the edit form |
+| `/clinics` | Clinic accounts (admins only). Picking a clinic opens its dashboard on the site. |
+
+`moderationRoute` in `apps/admin/utils/moderationRoutes.ts` maps a path to its screen. The site still has its own copy of moderation under `/my-page` until it is removed.
 
 ## Who can use it
 
 - The app checks the session before it shows any page. A signed-out visitor goes to Auth0 and comes back to the same path.
 - A signed-in user needs a moderation or admin scope (`read:submissions`, `write:clinic_memberships`, `read:users`, or `read:logs`). Anyone else sees a "No access" page and the app loads no data.
-- The menu comes from your effective scopes (`currentUserAccess`). Clinic accounts need `write:clinic_memberships`, so a moderator never sees them.
+- The menu comes from your effective scopes (`currentUserAccess`). Clinic accounts need `write:clinic_memberships`, so a moderator never sees them, and `/clinics` shows a moderator "Page not found".
 - The API checks every call again. The app only decides what to show.
 
 The rules live in `apps/admin/utils/adminAccess.ts` and `apps/admin/utils/adminSession.ts`.
@@ -27,7 +36,7 @@ pnpm dev:admin
 
 The app runs at `http://localhost:3001`. It signs in with the site's Auth0 application, so a moderator account on the site works here too. On localhost, Auth0 keeps the session in localStorage, so a reload keeps you signed in. The deployed app keeps it in memory.
 
-The menu links to the local site (`http://localhost:3000`) when the app runs on the local API. To follow them, start the site alone with `pnpm --filter @findadoc/web dev`. `pnpm dev:web` would start a second API on the same port.
+Links that leave the app, such as a clinic page or a clinic dashboard, go to the local site (`http://localhost:3000`) when the app runs on the local API. To follow them, start the site alone with `pnpm --filter @findadoc/web dev`. `pnpm dev:web` would start a second API on the same port.
 
 ## Tests
 
@@ -35,7 +44,7 @@ The menu links to the local site (`http://localhost:3000`) when the app runs on 
 pnpm --filter @findadoc/admin test
 ```
 
-The unit tests in `apps/admin/tests/` cover who may open the app, the menu for each role, the sign-in settings, and the inline-script step.
+The unit tests in `apps/admin/tests/` cover who may open the app and each section, the menu for each role, the moderation paths, the sign-in settings, and the inline-script step.
 
 ## Security
 

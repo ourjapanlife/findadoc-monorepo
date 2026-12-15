@@ -43,7 +43,6 @@
                             >
                                 <NuxtLink
                                     :to="entry.href"
-                                    :external="entry.external"
                                     :class="navLinkClass(entry.href)"
                                     :aria-current="isAdminNavActive(route.path, entry.href) ? 'page' : undefined"
                                     :data-testid="`admin-nav-${entry.id}`"
@@ -55,8 +54,9 @@
                     </nav>
                     <button
                         type="button"
-                        class="hidden h-10 items-center rounded-lg px-3 font-medium text-primary-text-muted
-                            transition-colors hover:bg-accent-bg/60 hover:text-primary-text lg:inline-flex"
+                        class="hidden h-10 shrink-0 items-center rounded-lg px-3 font-medium whitespace-nowrap
+                            text-primary-text-muted transition-colors hover:bg-accent-bg/60 hover:text-primary-text
+                            lg:inline-flex"
                         data-testid="admin-sign-out"
                         @click="signOut"
                     >

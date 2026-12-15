@@ -15,11 +15,13 @@
                 :key="entry.id"
                 class="card p-5"
             >
-                <a
-                    :href="entry.href"
+                <NuxtLink
+                    :to="entry.href"
                     class="link font-semibold"
                     :data-testid="`admin-home-${entry.id}`"
-                >{{ t(`admin.nav.${entry.id}`) }}</a>
+                >
+                    {{ t(`admin.nav.${entry.id}`) }}
+                </NuxtLink>
                 <p class="mt-1 text-sm text-primary-text-muted">
                     {{ t(`admin.home.${entry.id}`) }}
                 </p>

@@ -13,6 +13,8 @@ export default defineNuxtConfig({
     extends: ['@findadoc/web-base'],
     modules: ['./modules/externalInlineScripts'],
     ssr: false,
+    // Moderation components are named without their folder (`<ModTopbar />`), as on the site.
+    components: [{ path: '~/components', pathPrefix: false }],
     app: {
         head: {
             meta: [{ name: 'robots', content: 'noindex, nofollow' }],

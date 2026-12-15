@@ -5,6 +5,7 @@
         </NuxtLayout>
     </AdminSession>
     <AppToast />
+    <ConfirmationDialog />
 </template>
 
 <script setup lang="ts">
