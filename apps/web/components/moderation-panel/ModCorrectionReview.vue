@@ -221,6 +221,8 @@
 </template>
 
 <script setup lang="ts">
+import { useModalStore } from '@findadoc/web-base/stores/modalStore'
+import { useLoadingStore } from '@findadoc/web-base/stores/loadingStore'
 import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
@@ -229,9 +231,9 @@ import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { handleModerationResponseErrors } from '~/composables/useModerationResponseHandling'
 import { ModerationSubmissionActionType, useModerationSubmissionActions } from '~/composables/useModerationSubmissionActions'
 import { useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
-import { facilityPath } from '~/utils/clinicPath'
-import { formatToReadableDate } from '~/utils/dateUtils'
-import { CORRECTION_REASON_OPTIONS, CORRECTION_RELATION_OPTIONS } from '~/utils/facilityCorrection'
+import { facilityPath } from '@findadoc/web-base/utils/clinicPath'
+import { formatToReadableDate } from '@findadoc/web-base/utils/dateUtils'
+import { CORRECTION_REASON_OPTIONS, CORRECTION_RELATION_OPTIONS } from '@findadoc/web-base/utils/facilityCorrection'
 import {
     correctionChangeRows,
     correctionHandOffReasons,
@@ -242,7 +244,7 @@ import { fetchCorrectionFacility } from '~/utils/moderationCorrections'
 import { MODERATION_STATUS, moderationPills, moderationStatus } from '~/utils/moderationSubmissionStatus'
 import { leaveToModerationDashboard } from '~/utils/moderationUtils'
 import { GENERIC_FORM_ERROR_KEY, translatedFormError } from '@findadoc/web-base/utils/formErrorMessage'
-import type { CityOption } from '~/utils/cityOptions'
+import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
 
 /**
  * A visitor's correction in moderation: the reasons, then before → after for each field the

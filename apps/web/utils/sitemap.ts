@@ -1,5 +1,5 @@
 import { guidePath, publishedGuides, type Guide } from './guides'
-import { localizedPath } from './localePath'
+import { localizedPath } from '@findadoc/web-base/utils/localePath'
 import { PAGE_META_TITLE_ROUTES, type PageMetaTitleKey } from './pageTitles'
 import { hreflangAlternates, indexableLocaleCodes, ROBOTS_DISALLOW_PATHS, type HreflangAlternate } from './seo'
 

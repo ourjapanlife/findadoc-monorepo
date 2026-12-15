@@ -5,7 +5,7 @@ import {
     LOCALE_CODES,
     localizedPath,
     unlocalizedPath
-} from '@/utils/localePath'
+} from '@findadoc/web-base/utils/localePath'
 import { hreflangAlternates, isNoindexRoute, ROBOTS_DISALLOW_PATHS } from '@/utils/seo'
 import { indexableMarketingPaths, publicSitemapUrls, SITEMAP_EXCLUDE } from '@/utils/sitemap'
 import {
@@ -22,8 +22,8 @@ import { Locale, Specialty } from '@findadoc/graphql'
 // Outside generate, the sitemap reads the official city list from the API. A unit test must not
 // call production: the request made this file time out on a slow runner. With no official list,
 // hub names stay as stored, which is what these tests check.
-vi.mock('@/utils/cityOptions', async importOriginal => ({
-    ...await importOriginal<typeof import('@/utils/cityOptions')>(),
+vi.mock('@findadoc/web-base/utils/cityOptions', async importOriginal => ({
+    ...await importOriginal<typeof import('@findadoc/web-base/utils/cityOptions')>(),
     fetchCities: vi.fn(async () => [])
 }))
 

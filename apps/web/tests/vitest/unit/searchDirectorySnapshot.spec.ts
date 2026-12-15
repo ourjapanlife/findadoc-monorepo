@@ -22,10 +22,10 @@ const {
     parseSearchDirectorySnapshot,
     searchDirectorySnapshotPending,
     seedSearchDirectoryFromSnapshot
-} = await import('~/utils/searchDirectorySnapshot')
+} = await import('@findadoc/web-base/utils/searchDirectorySnapshot')
 const { writeSearchDirectorySnapshot } = await import('~/utils/nuxt/searchDirectorySnapshot')
 const { createAppQueryClient } = await import('@findadoc/web-base/utils/queryClient')
-const { queryKeys } = await import('~/utils/queryKeys')
+const { queryKeys } = await import('@findadoc/web-base/utils/queryKeys')
 const { useSearchDirectory } = await import('~/composables/useSearchDirectory')
 
 const facility = {

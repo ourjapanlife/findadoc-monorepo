@@ -3,7 +3,7 @@ import { createI18n } from 'vue-i18n'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import SearchCareSearch from '~/components/search/SearchCareSearch.vue'
 import type { CareSearchChoices } from '~/utils/careSearch'
-import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
+import { SEARCH_DEBOUNCE_MS } from '@findadoc/web-base/utils/searchDelay'
 
 const i18n = createI18n({ legacy: false, locale: 'en-US', missingWarn: false, fallbackWarn: false, messages: { 'en-US': {} } })
 

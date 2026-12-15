@@ -421,23 +421,23 @@ import { useLocaleLink } from '~/composables/useLocaleLink'
 import { computed, nextTick, ref, watch, type ComponentPublicInstance } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FacilitySource } from '@findadoc/graphql'
-import OpenMapsButton from '~/components/common/OpenMapsButton.vue'
+import OpenMapsButton from '@findadoc/web-base/components/common/OpenMapsButton.vue'
 import DoctorMatchMeter from '~/components/search/DoctorMatchMeter.vue'
 import FilterSegments from '~/components/search/FilterSegments.vue'
 import SVGGlobeIcon from '~/assets/icons/globe-icon.svg'
-import SVGPhoneIcon from '~/assets/icons/phone-icon.svg'
+import SVGPhoneIcon from '@findadoc/web-base/assets/icons/phone-icon.svg'
 import SVGEmailIcon from '~/assets/icons/email-icon.svg'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
-import { formatHealthcareProfessionalName } from '~/utils/nameUtils'
-import { isJapaneseLocale, toGqlLocale } from '~/utils/activeLocale'
-import { formatToReadableDate } from '~/utils/dateUtils'
+import { formatHealthcareProfessionalName } from '@findadoc/web-base/utils/nameUtils'
+import { isJapaneseLocale, toGqlLocale } from '@findadoc/web-base/utils/activeLocale'
+import { formatToReadableDate } from '@findadoc/web-base/utils/dateUtils'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { noteSearchDetailsContact, type EventProps } from '~/utils/analyticsEvents'
 import { professionalPath } from '~/utils/doctorPath'
-import { formatPaymentOptions } from '~/utils/paymentOptions'
-import { spokenLanguageNames } from '~/utils/languageName'
+import { formatPaymentOptions } from '@findadoc/web-base/utils/paymentOptions'
+import { spokenLanguageNames } from '@findadoc/web-base/utils/languageName'
 import { listSeparator } from '~/utils/listJoin'
-import { openingDayOn, openingHoursRows, visitorNote, type OpeningHoursRow } from '~/utils/openingHours'
+import { openingDayOn, openingHoursRows, visitorNote, type OpeningHoursRow } from '@findadoc/web-base/utils/openingHours'
 import { useJapanToday } from '~/composables/useJapanToday'
 import { facilityEmail,
     facilityMapsUrl,
@@ -448,7 +448,7 @@ import { facilityEmail,
     hasProfessionalFilters,
     matchesProfessional,
     type FacilitySearchResult,
-    type SearchFilters } from '~/utils/searchDirectory'
+    type SearchFilters } from '@findadoc/web-base/utils/searchDirectory'
 import { genderOptions, professionalTypeOptions } from '~/utils/searchMoreFilterLabels'
 import {
     PROFESSIONAL_TYPE,
@@ -457,7 +457,7 @@ import {
     professionalTypeOf,
     type DoctorGender,
     type ProfessionalType
-} from '~/utils/searchMoreFilters'
+} from '@findadoc/web-base/utils/searchMoreFilters'
 
 const { linkTo } = useLocaleLink()
 

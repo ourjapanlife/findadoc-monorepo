@@ -444,15 +444,15 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import SVGAccordionArrow from '~/assets/icons/accordion-arrow.svg'
+import SVGAccordionArrow from '@findadoc/web-base/assets/icons/accordion-arrow.svg'
 import SVGFiltersIcon from '~/assets/icons/equalizer-icon.svg'
-import SVGMapPinIcon from '~/assets/icons/map-pin-icon.svg'
+import SVGMapPinIcon from '@findadoc/web-base/assets/icons/map-pin-icon.svg'
 import SearchActiveFilterChips from '~/components/search/SearchActiveFilterChips.vue'
 import SearchMoreFilters from '~/components/search/SearchMoreFilters.vue'
 import SearchCareSearch from '~/components/search/SearchCareSearch.vue'
 import FilterSegments from '~/components/search/FilterSegments.vue'
 import { useLocaleLink } from '~/composables/useLocaleLink'
-import { facilityPath } from '~/utils/clinicPath'
+import { facilityPath } from '@findadoc/web-base/utils/clinicPath'
 import {
     CARE_SUGGESTION_KIND,
     careFilterForSuggestion,
@@ -462,11 +462,11 @@ import {
 } from '~/utils/careSearch'
 import { NEAR_ME_STATUS, useNearMeStore } from '~/stores/nearMeStore'
 import { useSearchResultsStore } from '~/stores/searchResultsStore'
-import { NEAR_ME_SORT } from '~/utils/nearMe'
+import { NEAR_ME_SORT } from '@findadoc/web-base/utils/nearMe'
 import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
-import { localeDisplayOptions } from '~/stores/localeStore'
-import { languageName } from '~/utils/languageName'
+import { localeDisplayOptions } from '@findadoc/web-base/stores/localeStore'
+import { languageName } from '@findadoc/web-base/utils/languageName'
 import { useUmami } from '~/composables/useUmamiTracking'
 import {
     paymentFilterClickedProps,
@@ -476,27 +476,32 @@ import {
 } from '~/utils/analyticsEvents'
 import { SEARCHABLE_LANGUAGES, prefectureOptionLabel } from '~/utils/homeDirectory'
 import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
-import { hubPlaceName } from '~/utils/hubLabels'
-import { hasActiveFilters } from '~/utils/searchDirectory'
+import { hubPlaceName } from '@findadoc/web-base/utils/hubLabels'
+import { hasActiveFilters } from '@findadoc/web-base/utils/searchDirectory'
 import {
     genderChipLabel,
     insuranceChipLabel,
     openTimeChipLabel,
     professionalTypeChipLabel
 } from '~/utils/searchMoreFilterLabels'
-import { DEFAULT_OPEN_TIME } from '~/utils/searchOpenTime'
-import { paymentTypeLabel } from '~/utils/paymentOptions'
+import { DEFAULT_OPEN_TIME } from '@findadoc/web-base/utils/searchOpenTime'
+import { paymentTypeLabel } from '@findadoc/web-base/utils/paymentOptions'
 import {
     REGION_LABEL_KEYS,
     isJapanRegion,
     prefecturesInRegion,
     regionOfPrefecture,
     regionsWithPrefectures
-} from '~/utils/japanRegions'
+} from '@findadoc/web-base/utils/japanRegions'
 import { availableSpecialtyOptions } from '~/utils/directoryCoverage'
-import { careAreaOptions, careServicesForArea, groupOfSpecialty, specialtiesForGroup } from '~/utils/specialtyPicker'
-import { CATEGORY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
-import { CARE_SERVICE_LABEL_KEYS } from '~/utils/careServices'
+import {
+    careAreaOptions,
+    careServicesForArea,
+    groupOfSpecialty,
+    specialtiesForGroup
+} from '@findadoc/web-base/utils/specialtyPicker'
+import { CATEGORY_LABEL_KEYS } from '@findadoc/web-base/utils/specialtyLabelKeys'
+import { CARE_SERVICE_LABEL_KEYS } from '@findadoc/web-base/utils/careServices'
 import { useDirectoryCoverage } from '~/composables/useDirectoryCoverage'
 import { CARE_SERVICES, isCareService } from '@findadoc/utils'
 import type { Locale, Specialty, SpecialtyCategory } from '@findadoc/graphql'

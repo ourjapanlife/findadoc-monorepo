@@ -3,7 +3,7 @@ import { Calendar, type DateSelectArg } from '@fullcalendar/core'
 import timeGridPlugin from '@fullcalendar/timegrid'
 import interactionPlugin from '@fullcalendar/interaction'
 import luxonPlugin from '@fullcalendar/luxon3'
-import { JAPAN_TIME_ZONE, formatJapanDateTime, viewerTimeLabel } from '@/utils/booking/japanTime'
+import { JAPAN_TIME_ZONE, formatJapanDateTime, viewerTimeLabel } from '@findadoc/web-base/utils/booking/japanTime'
 import { intlLocale } from '@/utils/intlLocale'
 
 // 09:00 on Monday 2 November 2026 in Japan is 19:00 on Sunday 1 November in New York.

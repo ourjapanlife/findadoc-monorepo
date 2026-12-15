@@ -1,8 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
-import { useLoadingStore } from './loadingStore.js'
-import { fetchCities } from '~/utils/cityOptions'
-import { listPrefectureJapanEn } from '~/utils/prefectureNames'
+import { useLoadingStore } from './loadingStore'
+import { fetchCities } from '@findadoc/web-base/utils/cityOptions'
+import { listPrefectureJapanEn } from '@findadoc/web-base/utils/prefectureNames'
 
 export const useLocationsStore = defineStore('locationsStore', () => {
     const allCitiesEnglishList = ref<string[]>([])

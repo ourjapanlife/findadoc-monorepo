@@ -16,7 +16,7 @@ import {
     type PrefectureEntry
 } from '@/utils/homeDirectory'
 import { Specialty, Locale } from '@findadoc/graphql'
-import { listPrefectureJapanEn, listPrefectureJapanJa } from '@/utils/prefectureNames'
+import { listPrefectureJapanEn, listPrefectureJapanJa } from '@findadoc/web-base/utils/prefectureNames'
 
 function prefecture(name: string): PrefectureEntry {
     const entry = ALL_PREFECTURES.find(item => item.name === name)

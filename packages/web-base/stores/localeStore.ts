@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, type Ref } from 'vue'
 import { Locale } from '@findadoc/graphql'
-import { useTranslation } from '~/composables/useTranslation'
+import { useTranslation } from '@findadoc/web-base/composables/useTranslation'
 
 export type LocaleDisplay = {
     displayText: string

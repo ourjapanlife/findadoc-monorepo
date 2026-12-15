@@ -25,7 +25,7 @@
 import { computed } from 'vue'
 import type { Submission } from '@findadoc/graphql'
 import { useI18n } from '#imports'
-import { formatToReadableDate } from '~/utils/dateUtils'
+import { formatToReadableDate } from '@findadoc/web-base/utils/dateUtils'
 import { moderationPills } from '~/utils/moderationSubmissionStatus'
 
 /** Status, submitted date, and a copyable id above a submission under review. */

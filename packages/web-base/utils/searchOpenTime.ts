@@ -1,7 +1,7 @@
 import { OpeningDay, type OpeningHours } from '@findadoc/graphql'
 import { normalizeOpeningHours, openingMinutes } from '@findadoc/utils'
-import { jstDateKey } from './booking/japanTime'
-import { openingDayOn } from './openingHours'
+import { jstDateKey } from '@findadoc/web-base/utils/booking/japanTime'
+import { openingDayOn } from '@findadoc/web-base/utils/openingHours'
 
 /*
  * The "Open" pills in More filters on /search. Unlike the other more filters, these never hide a

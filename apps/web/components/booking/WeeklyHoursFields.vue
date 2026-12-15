@@ -160,7 +160,7 @@ import { computed, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { HoursRecurrence } from '@findadoc/graphql'
 import { WEEKS_OF_MONTH } from '@findadoc/utils'
-import { addDaysToKey, dateFromKey, jstDateKey, minutesLabel } from '~/utils/booking/japanTime'
+import { addDaysToKey, dateFromKey, jstDateKey, minutesLabel } from '@findadoc/web-base/utils/booking/japanTime'
 import {
     DAY_MINUTES,
     HOURS_STEP_MINUTES,

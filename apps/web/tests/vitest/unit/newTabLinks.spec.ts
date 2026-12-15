@@ -1,7 +1,7 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 import Footer from '~/components/common/Footer.vue'
-import OpenMapsButton from '~/components/common/OpenMapsButton.vue'
+import OpenMapsButton from '@findadoc/web-base/components/common/OpenMapsButton.vue'
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'

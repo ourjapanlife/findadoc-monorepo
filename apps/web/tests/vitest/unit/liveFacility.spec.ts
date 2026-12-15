@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FacilityVerificationStatus, JapaneseInsurance } from '@findadoc/graphql'
-import { correctionPromptVariant } from '~/utils/facilityCorrection'
+import { correctionPromptVariant } from '@findadoc/web-base/utils/facilityCorrection'
 import { withLiveFacility, type LiveFacilityFields } from '~/utils/liveFacility'
 
 function liveFor(fields: Partial<LiveFacilityFields>) {

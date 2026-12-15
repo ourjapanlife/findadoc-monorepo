@@ -62,7 +62,7 @@ import {
     socialImageForPath
 } from '~/utils/seo'
 import { jsonLdScript, organizationJsonLd } from '~/utils/structuredData'
-import { formatPageTitle, SITE_SOCIAL_IMAGE_HEIGHT, SITE_SOCIAL_IMAGE_WIDTH, SITE_TITLE } from '~/utils/site'
+import { formatPageTitle, SITE_SOCIAL_IMAGE_HEIGHT, SITE_SOCIAL_IMAGE_WIDTH, SITE_TITLE } from '@findadoc/web-base/utils/site'
 import { useHead, useRoute } from '#imports'
 
 initializeGqlClient()

@@ -188,10 +188,10 @@ import { useClinicBranding } from '~/composables/useClinicBranding'
 import { appointmentStatusLabelKey } from '~/utils/booking/appointmentStatus'
 import { patientClinicName } from '~/utils/booking/clinicBranding'
 import { cancelPatientBooking, fetchPatientBooking, isBookingRefusal } from '~/utils/booking/formQuery'
-import { formatJapanDateTime } from '~/utils/booking/japanTime'
+import { formatJapanDateTime } from '@findadoc/web-base/utils/booking/japanTime'
 import { intlLocale } from '~/utils/intlLocale'
-import { localizedPath } from '~/utils/localePath'
-import { formatPageTitle } from '~/utils/site'
+import { localizedPath } from '@findadoc/web-base/utils/localePath'
+import { formatPageTitle } from '@findadoc/web-base/utils/site'
 
 /**
  * `/book/manage#{token}`: the private link from the confirmation email.

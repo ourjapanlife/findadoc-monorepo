@@ -22,6 +22,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useLoadingStore } from '@findadoc/web-base/stores/loadingStore'
 import { type Ref, ref, computed, onUnmounted, nextTick, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
@@ -30,11 +31,11 @@ import { useModerationScreenStore } from '~/stores/moderationScreenStore'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useI18n } from '#imports'
-import { stableStringify } from '~/utils/stableStringify'
+import { stableStringify } from '@findadoc/web-base/utils/stableStringify'
 import { useModerationSubmissionUnsavedStore } from '~/stores/moderationSubmissionUnsavedStore'
 import { provideModerationFormEditing, useModerationFormEditing } from '~/composables/useModerationFormMode'
 import ModFacilityForm from '~/components/moderation-panel/ModFacilityForm.vue'
-import type { ExistingFacilityMatch } from '~/utils/existingFacility'
+import type { ExistingFacilityMatch } from '@findadoc/web-base/utils/existingFacility'
 
 defineProps<{
     /** Set by the submission form, which owns the lookup. Undefined means the form looks it up. */

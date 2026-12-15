@@ -8,7 +8,7 @@ import { hasJapaneseCharacters,
     isFloat,
     isInvalidName,
     isValidPostalCode,
-    toJapanE164 } from './stringUtils'
+    toJapanE164 } from '@findadoc/web-base/utils/stringUtils'
 
 export { validateGoogleMapsUrlInput }
 

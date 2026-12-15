@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { Facility } from '@findadoc/graphql'
-import { buildSearchQuery, parseSearchQuery, sameSearchQueryState, type FacilitySearchResult } from '~/utils/searchDirectory'
-import { formatDistance, sortByDistance } from '~/utils/nearMe'
+import {
+    buildSearchQuery,
+    parseSearchQuery,
+    sameSearchQueryState,
+    type FacilitySearchResult
+} from '@findadoc/web-base/utils/searchDirectory'
+import { formatDistance, sortByDistance } from '@findadoc/web-base/utils/nearMe'
 
 function result(id: string, mapLatitude: number | null, mapLongitude: number | null): FacilitySearchResult {
     return {

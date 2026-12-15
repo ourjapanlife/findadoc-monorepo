@@ -18,8 +18,8 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { FacetPage } from '~/utils/facetIndex'
 import { facetIntroStats } from '~/utils/facetIntro'
-import { hubPlaceName } from '~/utils/hubLabels'
-import { languageName } from '~/utils/languageName'
+import { hubPlaceName } from '@findadoc/web-base/utils/hubLabels'
+import { languageName } from '@findadoc/web-base/utils/languageName'
 
 const props = defineProps<{
     facet: FacetPage

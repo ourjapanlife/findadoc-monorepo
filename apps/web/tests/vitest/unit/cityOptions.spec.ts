@@ -1,6 +1,6 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
-import { matchOfficialCity, type CityOption } from '@/utils/cityOptions'
+import { matchOfficialCity, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 
 const tokyoChuo: CityOption = {
     id: 'tokyo-chuo',

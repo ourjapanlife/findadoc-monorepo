@@ -1,6 +1,6 @@
 import { useRoute } from '#imports'
 import { linkPathInLocale } from '~/utils/directoryLocales'
-import { localeCodeFromPath } from '~/utils/localePath'
+import { localeCodeFromPath } from '@findadoc/web-base/utils/localePath'
 
 /**
  * Internal links in the current page's language, where the site has that page (`linkPathInLocale`).

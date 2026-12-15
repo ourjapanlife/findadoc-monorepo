@@ -204,7 +204,7 @@ import { useI18n } from 'vue-i18n'
 import { BookingAppointmentStatus, type BookingSubmissionListItem } from '@findadoc/graphql'
 import { appointmentStatusLabelKey, paymentMethodLabelKey } from '~/utils/booking/appointmentStatus'
 import { fetchBookingSubmissions } from '~/utils/booking/staffQuery'
-import { JAPAN_TIME_ZONE } from '~/utils/booking/japanTime'
+import { JAPAN_TIME_ZONE } from '@findadoc/web-base/utils/booking/japanTime'
 
 const PAGE_SIZE = 25
 

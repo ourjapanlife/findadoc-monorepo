@@ -33,8 +33,8 @@ import { useI18n } from 'vue-i18n'
 import type { CareService } from '@findadoc/graphql'
 import { normalizeCareServices } from '@findadoc/utils'
 import LabeledChipGroup from '~/components/search/LabeledChipGroup.vue'
-import SVGHospitalIcon from '~/assets/icons/hospital-facility-icon.svg'
-import { CARE_SERVICE_LABEL_KEYS } from '~/utils/careServices'
+import SVGHospitalIcon from '@findadoc/web-base/assets/icons/hospital-facility-icon.svg'
+import { CARE_SERVICE_LABEL_KEYS } from '@findadoc/web-base/utils/careServices'
 
 /** The services a clinic lists under a "Services" heading, tinted apart from the language chips. Unknown shows nothing. */
 const props = defineProps<{ services: readonly CareService[] | null | undefined }>()

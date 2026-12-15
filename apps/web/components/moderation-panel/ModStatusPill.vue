@@ -19,7 +19,7 @@
 import { computed } from 'vue'
 import SvgChatBubbles from '~/assets/icons/chat-bubbles.svg'
 import SvgCheckMark from '~/assets/icons/check-mark.svg'
-import SvgClose from '~/assets/icons/x-close-symbol.svg'
+import SvgClose from '@findadoc/web-base/assets/icons/x-close-symbol.svg'
 import SvgTime from '~/assets/icons/time-icon.svg'
 import SvgInbox from '~/assets/icons/inbox.svg'
 import { MODERATION_PILL_LABEL_KEYS, type ModerationPill } from '~/utils/moderationSubmissionStatus'

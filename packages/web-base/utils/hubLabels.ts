@@ -1,8 +1,8 @@
 import type { Locale, Specialty } from '@findadoc/graphql'
-import type { DoctorGender } from './searchMoreFilters'
-import { chinesePlaceName } from './chinesePlaceName'
-import { DEFAULT_LOCALE_CODE } from './localePath'
-import { languageName } from './languageName'
+import type { DoctorGender } from '@findadoc/web-base/utils/searchMoreFilters'
+import { chinesePlaceName } from '@findadoc/web-base/utils/chinesePlaceName'
+import { DEFAULT_LOCALE_CODE } from '@findadoc/web-base/utils/localePath'
+import { languageName } from '@findadoc/web-base/utils/languageName'
 
 const KANJI_PLACE_NAME_LOCALE_CODES = new Set(['ja-JP', 'zh-CN'])
 

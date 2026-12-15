@@ -3,14 +3,14 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect } from 'chai'
 import { OpeningDay, Specialty, type Facility } from '@findadoc/graphql'
-import { facilityPhone, facilityWebsiteUrl } from '@/utils/searchDirectory'
+import { facilityPhone, facilityWebsiteUrl } from '@findadoc/web-base/utils/searchDirectory'
 import {
     CONTACT_EMAIL,
     NPO_LEGAL_NAME,
     NPO_REGISTRATION_NUMBER,
     SITE_ORIGIN,
     SITE_TITLE
-} from '@/utils/site'
+} from '@findadoc/web-base/utils/site'
 import {
     breadcrumbListJsonLd,
     displayedLanguageCodes,

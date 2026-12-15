@@ -75,7 +75,7 @@ import { useUmami } from '~/composables/useUmamiTracking'
 import { notFoundArea } from '~/utils/analyticsEvents'
 import { markClinicHostReady } from '~/utils/clinicLanding'
 import { MAIN_CONTENT_ID } from '~/utils/mainContent'
-import { formatPageTitle } from '~/utils/site'
+import { formatPageTitle } from '@findadoc/web-base/utils/site'
 
 const { t, locale } = useI18n()
 const { track } = useUmami()

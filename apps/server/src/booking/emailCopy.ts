@@ -396,7 +396,7 @@ export function formatVisitLength(minutes: number, locale: SiteLocale): string {
 /**
  * Requested languages in the reader's language, such as "Nepali and Japanese".
  * Only the language subtag of a Locale (ne_NP) is named, as on the site
- * (apps/web/utils/languageName.ts), so the region does not read as "Nepali (Nepal)".
+ * (packages/web-base/utils/languageName.ts), so the region does not read as "Nepali (Nepal)".
  */
 export function formatLanguages(languages: readonly string[], locale: SiteLocale): string {
     const names = new Intl.DisplayNames(locale, { type: 'language', fallback: 'code' })

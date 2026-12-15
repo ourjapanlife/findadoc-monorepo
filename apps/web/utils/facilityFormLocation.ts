@@ -1,7 +1,7 @@
-import { pairedPrefectureJa } from '~/stores/locationsStore'
-import { listPrefectureJapanEn } from '~/utils/prefectureNames'
-import type { CityOption } from '~/utils/cityOptions'
-import { validateCityEn, validateCityJa } from '~/utils/formValidations'
+import { pairedPrefectureJa } from '@findadoc/web-base/stores/locationsStore'
+import { listPrefectureJapanEn } from '@findadoc/web-base/utils/prefectureNames'
+import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
+import { validateCityEn, validateCityJa } from '@findadoc/web-base/utils/formValidations'
 
 export type FacilityCityFields = {
     cityId: string

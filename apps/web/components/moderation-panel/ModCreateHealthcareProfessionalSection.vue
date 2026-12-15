@@ -84,10 +84,11 @@
 </template>
 
 <script lang="ts" setup>
+import { useLoadingStore } from '@findadoc/web-base/stores/loadingStore'
 import { computed, type Ref } from 'vue'
 import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessionalsStore'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
-import { useLocaleStore } from '~/stores/localeStore'
+import { useLocaleStore } from '@findadoc/web-base/stores/localeStore'
 import { Gender, type Locale } from '@findadoc/graphql'
 import { SPOKEN_LANGUAGE_CHOICES, spokenLanguageMatches } from '~/utils/spokenLanguagePicker'
 import { withoutIndex } from '~/utils/moderationSearchUtils'

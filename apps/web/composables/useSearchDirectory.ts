@@ -3,12 +3,12 @@ import { useQueryClient } from '@tanstack/vue-query'
 import type { CareService, HealthcareProfessional } from '@findadoc/graphql'
 import { useNearMeStore } from '~/stores/nearMeStore'
 import { SEARCH_RESULTS_PER_PAGE, useSearchResultsStore } from '~/stores/searchResultsStore'
-import { NEAR_ME_SORT, sortByDistance } from '~/utils/nearMe'
-import { filterDirectory, offeredCare, type FacilitySearchResult } from '~/utils/searchDirectory'
-import { useSearchDirectoryQuery } from '~/composables/useSearchDirectoryQuery'
-import { searchDirectorySnapshotPending, seedSearchDirectoryFromSnapshot } from '~/utils/searchDirectorySnapshot'
+import { NEAR_ME_SORT, sortByDistance } from '@findadoc/web-base/utils/nearMe'
+import { filterDirectory, offeredCare, type FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
+import { useSearchDirectoryQuery } from '@findadoc/web-base/composables/useSearchDirectoryQuery'
+import { searchDirectorySnapshotPending, seedSearchDirectoryFromSnapshot } from '@findadoc/web-base/utils/searchDirectorySnapshot'
 import { useJapanNow } from '~/composables/useJapanNow'
-import { availableOpenTimesFor, sortByOpenTime } from '~/utils/searchOpenTime'
+import { availableOpenTimesFor, sortByOpenTime } from '@findadoc/web-base/utils/searchOpenTime'
 
 /**
  * The /search directory and the results built from it.

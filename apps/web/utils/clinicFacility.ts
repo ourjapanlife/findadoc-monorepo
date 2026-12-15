@@ -1,7 +1,7 @@
 import { gql } from 'graphql-request'
 import { graphQLClientRequestWithRetry, publicReadRequest } from '@findadoc/web-base/utils/graphql'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
-import type { FacilitySearchResult } from './searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 
 const PUBLIC_REQUEST_OPTIONS = {

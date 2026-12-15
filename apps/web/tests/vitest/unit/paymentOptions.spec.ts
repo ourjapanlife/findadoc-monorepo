@@ -13,7 +13,7 @@ import {
     formatPaymentTypes,
     togglePaymentBrand,
     togglePaymentType
-} from '~/utils/paymentOptions'
+} from '@findadoc/web-base/utils/paymentOptions'
 
 // The raw English file: the i18n module compiles an imported locale into message functions.
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')

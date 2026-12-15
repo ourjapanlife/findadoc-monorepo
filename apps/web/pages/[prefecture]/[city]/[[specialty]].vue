@@ -96,8 +96,8 @@ import { computed, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
-import { canonicalPathMatches, slugifySegment } from '~/utils/clinicPath'
-import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
+import { canonicalPathMatches, slugifySegment } from '@findadoc/web-base/utils/clinicPath'
+import { localeCodeFromPath, localizedPath } from '@findadoc/web-base/utils/localePath'
 import { cityHubCrumbs, facetCrumbs } from '~/utils/directoryLinks'
 import {
     breadcrumbListJsonLd,
@@ -111,15 +111,15 @@ import { facetIntroStats } from '~/utils/facetIntro'
 import { loadPrefectureLeaf } from '~/utils/hubDirectory'
 import { useDirectoryRelatedLinks } from '~/composables/useDirectoryLinks'
 import { usePageNoindex } from '~/composables/usePageNoindex'
-import { hubFacetLabel, hubPlaceName, type HubFacetLabelSource } from '~/utils/hubLabels'
+import { hubFacetLabel, hubPlaceName, type HubFacetLabelSource } from '@findadoc/web-base/utils/hubLabels'
 import { languageFacetPathFromSlugs } from '~/utils/facetPath'
-import { languageName } from '~/utils/languageName'
+import { languageName } from '@findadoc/web-base/utils/languageName'
 import {
     isIndexableCityHub,
     isReservedHubSegment,
     prefectureHubPathFromSlug
 } from '~/utils/hubPath'
-import { formatPageTitle, headingDocumentTitle, placeKeepingTitle } from '~/utils/site'
+import { formatPageTitle, headingDocumentTitle, placeKeepingTitle } from '@findadoc/web-base/utils/site'
 
 const route = useRoute()
 const { t, locale } = useI18n()

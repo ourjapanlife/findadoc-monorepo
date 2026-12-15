@@ -1,6 +1,6 @@
 import { expect } from 'chai'
 import { HoursRecurrence } from '@findadoc/graphql'
-import { expandWeeklyHours } from '@/utils/booking/japanTime'
+import { expandWeeklyHours } from '@findadoc/web-base/utils/booking/japanTime'
 import {
     anchorOptions,
     blocksOverlap,

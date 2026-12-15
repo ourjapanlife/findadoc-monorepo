@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { Locale, type LocalizedName } from '@findadoc/graphql'
-import { bilingualName, formatHealthcareProfessionalName } from '~/utils/nameUtils'
+import { bilingualName, formatHealthcareProfessionalName } from '@findadoc/web-base/utils/nameUtils'
 
 const romaji: LocalizedName = { firstName: 'Hanako', middleName: 'Rose', lastName: 'Tanaka', locale: Locale.EnUs }
 const japanese: LocalizedName = { firstName: '花子', lastName: '田中', locale: Locale.JaJp }

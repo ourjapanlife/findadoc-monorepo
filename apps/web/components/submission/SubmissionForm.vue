@@ -466,21 +466,21 @@ import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vu
 import { computed, ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
-import * as validations from '~/utils/formValidations'
+import * as validations from '@findadoc/web-base/utils/formValidations'
 import { useSubmissionStore } from '~/stores/submissionStore'
 import { Locale, type MutationCreateSubmissionArgs } from '@findadoc/graphql'
-import { useLocaleStore } from '~/stores/localeStore'
-import { spokenLanguageLabel } from '~/utils/languageName'
-import { handleServerErrorMessaging } from '~/composables/handleServerErrorMessaging'
-import { isJapaneseLocale } from '~/utils/activeLocale'
+import { useLocaleStore } from '@findadoc/web-base/stores/localeStore'
+import { spokenLanguageLabel } from '@findadoc/web-base/utils/languageName'
+import { handleServerErrorMessaging } from '@findadoc/web-base/composables/handleServerErrorMessaging'
+import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
 import {
     FacilityMatchCheckLimitedError,
     fetchFacilityMatchingMapsUrl,
     type ExistingFacilityMatch
-} from '~/utils/existingFacility'
+} from '@findadoc/web-base/utils/existingFacility'
 import SubmissionFacilityPicker from '~/components/submission/SubmissionFacilityPicker.vue'
 import { useUmami } from '~/composables/useUmamiTracking'
-import { fetchMapsPlaceDetails } from '~/utils/mapsPlaceDetails'
+import { fetchMapsPlaceDetails } from '@findadoc/web-base/utils/mapsPlaceDetails'
 
 const toast = useAppToast()
 const { t, te, locale } = useI18n()

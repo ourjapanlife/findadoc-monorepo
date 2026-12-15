@@ -1,12 +1,12 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createI18n } from 'vue-i18n'
-import type { CityOption } from '~/utils/cityOptions'
+import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
 
 const minato: CityOption = { id: 'minato', nameEn: 'Minato', nameJa: '港区', slug: 'minato', prefectureEn: 'Tokyo' }
 
-vi.mock('~/utils/cityOptions', async importOriginal => ({
-    ...await importOriginal<typeof import('~/utils/cityOptions')>(),
+vi.mock('@findadoc/web-base/utils/cityOptions', async importOriginal => ({
+    ...await importOriginal<typeof import('@findadoc/web-base/utils/cityOptions')>(),
     fetchCities: vi.fn(async () => [minato])
 }))
 

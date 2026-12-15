@@ -8,8 +8,8 @@ import {
     facilityPath,
     normaliseRoutePath,
     slugifySegment
-} from '@/utils/clinicPath'
-import { formatPageTitle, SITE_TITLE, titleDisplayWidth } from '@/utils/site'
+} from '@findadoc/web-base/utils/clinicPath'
+import { formatPageTitle, SITE_TITLE, titleDisplayWidth } from '@findadoc/web-base/utils/site'
 import { isNuxtGenerateCommand, skipDirectoryPrerender } from '@/utils/clinicPrerender'
 import type { Facility } from '@findadoc/graphql'
 

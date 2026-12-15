@@ -17,8 +17,8 @@ import {
     hasProfessionalFilters,
     parseSearchQuery,
     sameSearchQueryState
-} from '~/utils/searchDirectory'
-import { professionalTypeOf } from '~/utils/searchMoreFilters'
+} from '@findadoc/web-base/utils/searchDirectory'
+import { professionalTypeOf } from '@findadoc/web-base/utils/searchMoreFilters'
 
 function professional(
     id: string,

@@ -14,7 +14,7 @@ import {
     withoutFilledFields,
     type FacilityMapsFillTarget
 } from '~/utils/mapsAutofill'
-import type { CityOption } from '~/utils/cityOptions'
+import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
 import {
     provideModerationFormEditing,
     useModerationFormEditing
@@ -297,7 +297,8 @@ describe('moderation form editing', () => {
 
 describe('facility list icon', () => {
     it('is a small currentColor mark', () => {
-        const svg = readFileSync(resolve(process.cwd(), 'assets/icons/hospital-facility-icon.svg'), 'utf8')
+        const iconPath = resolve(process.cwd(), '../../packages/web-base/assets/icons/hospital-facility-icon.svg')
+        const svg = readFileSync(iconPath, 'utf8')
         expect(svg).to.include('fill="currentColor"')
         expect(svg).to.include('viewBox="0 0 24 24"')
         expect(svg).to.not.include('469.333')

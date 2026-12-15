@@ -50,8 +50,8 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useUmami } from '~/composables/useUmamiTracking'
-import { correctionPromptVariant } from '~/utils/facilityCorrection'
-import type { FacilitySearchResult } from '~/utils/searchDirectory'
+import { correctionPromptVariant } from '@findadoc/web-base/utils/facilityCorrection'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 /**
  * "See an error? Let us know" under the clinic details. A listing a moderator has not

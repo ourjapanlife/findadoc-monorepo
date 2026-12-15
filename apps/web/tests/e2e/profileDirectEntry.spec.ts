@@ -1,7 +1,7 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
 import { expect, type Page } from '@playwright/test'
 import { test } from './fixtures'
-import { formatPageTitle } from '../../utils/site'
+import { formatPageTitle } from '@findadoc/web-base/utils/site'
 
 const ROBOTS_META_PATTERN = /<meta\b[^>]*\bname=["']robots["'][^>]*>/gi
 

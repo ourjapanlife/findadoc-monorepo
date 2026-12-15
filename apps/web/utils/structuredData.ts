@@ -1,10 +1,10 @@
 import { OpeningDay, Specialty, type OpeningHours } from '@findadoc/graphql'
-import { DEFAULT_LOCALE_CODE, isDirectoryPrerenderLocale, LOCALE_CODES, localizedPath } from './localePath'
-import { facilityPath } from './clinicPath'
+import { DEFAULT_LOCALE_CODE, isDirectoryPrerenderLocale, LOCALE_CODES, localizedPath } from '@findadoc/web-base/utils/localePath'
+import { facilityPath } from '@findadoc/web-base/utils/clinicPath'
 import { linkPathInLocale } from './directoryLocales'
-import { isJapaneseLocale } from './activeLocale'
+import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
 import { canonicalUrl } from './seo'
-import type { FacilitySearchResult } from './searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 import {
     CONTACT_EMAIL,
     NPO_LEGAL_NAME,
@@ -15,7 +15,7 @@ import {
     SITE_LOGO_SIZE,
     SITE_ORIGIN,
     SITE_TITLE
-} from './site'
+} from '@findadoc/web-base/utils/site'
 
 /**
  * JSON-LD for facility, professional, and directory pages.

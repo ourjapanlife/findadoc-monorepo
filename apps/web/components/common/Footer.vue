@@ -165,10 +165,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import SVGSiteLogo from '~/assets/icons/site-logo.svg'
-import { GITHUB_ORGANIZATION_URL, LINKEDIN_ORGANIZATION_URL } from '~/utils/site'
+import { GITHUB_ORGANIZATION_URL, LINKEDIN_ORGANIZATION_URL } from '@findadoc/web-base/utils/site'
 import { useConsent } from '~/composables/useConsent'
 import { CONSENT_SETTINGS_HASH } from '~/utils/consent'
-import { INSURANCE_GUIDE_PATH } from '~/utils/japaneseInsurance'
+import { INSURANCE_GUIDE_PATH } from '@findadoc/web-base/utils/japaneseInsurance'
 import { useLocaleLink } from '~/composables/useLocaleLink'
 
 const { t } = useI18n()

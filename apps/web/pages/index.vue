@@ -255,7 +255,7 @@ import {
     type HomePopularLink,
     type PrefectureEntry
 } from '~/utils/homeDirectory'
-import { hubFacetLabel, hubPlaceName } from '~/utils/hubLabels'
+import { hubFacetLabel, hubPlaceName } from '@findadoc/web-base/utils/hubLabels'
 import type { SpecialtyCategory } from '@findadoc/graphql'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import generatedFacetPaths from '#generated-facet-paths'

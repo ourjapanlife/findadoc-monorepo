@@ -9,7 +9,7 @@ vi.mock('~/utils/auth0', () => ({ auth0: fakeAuth0, initializeAuth0: () => Promi
 vi.mock('../../../utils/auth0.js', () => ({ auth0: fakeAuth0, initializeAuth0: () => Promise.resolve({ install: () => {} }) }))
 
 const { useAuthStore } = await import('~/stores/authStore')
-const { queryKeys } = await import('~/utils/queryKeys')
+const { queryKeys } = await import('@findadoc/web-base/utils/queryKeys')
 
 describe('signing out', () => {
     beforeEach(() => {

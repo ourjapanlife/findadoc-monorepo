@@ -103,7 +103,7 @@ import { useHealthcareProfessionalsStore } from '~/stores/healthcareProfessional
 import { useDirectoryPickerSearch } from '~/composables/useDirectoryPickerSearch'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { fetchHealthcareProfessionalsWithCount } from '~/utils/graphqlHelpers'
-import { formatFirstLocalizedFullName } from '~/utils/nameUtils'
+import { formatFirstLocalizedFullName } from '@findadoc/web-base/utils/nameUtils'
 import { toastModerationLoadError } from '~/utils/moderationListToast'
 import {
     PROFESSIONAL_LINK_STATE,

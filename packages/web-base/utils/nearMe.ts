@@ -1,5 +1,5 @@
 import { distanceMeters, hasUsableMapPin, type GeoPoint } from '@findadoc/utils'
-import type { FacilitySearchResult } from '~/utils/searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 /** The one sort `/search` offers besides directory order. `?sort=near` in the URL. */
 export const NEAR_ME_SORT = 'near'

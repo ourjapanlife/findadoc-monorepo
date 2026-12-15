@@ -38,8 +38,8 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue'
 import type { Submission } from '@findadoc/graphql'
-import { formatToReadableDate } from '~/utils/dateUtils'
-import { CORRECTION_REASON_OPTIONS } from '~/utils/facilityCorrection'
+import { formatToReadableDate } from '@findadoc/web-base/utils/dateUtils'
+import { CORRECTION_REASON_OPTIONS } from '@findadoc/web-base/utils/facilityCorrection'
 import { fetchOtherOpenReports } from '~/utils/moderationCorrections'
 
 /**

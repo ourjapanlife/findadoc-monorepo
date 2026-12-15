@@ -93,10 +93,10 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { createError, useHead, useRoute } from '#imports'
-import { slugifySegment } from '~/utils/clinicPath'
+import { slugifySegment } from '@findadoc/web-base/utils/clinicPath'
 import { breadcrumbListJsonLd, jsonLdScript, medicalWebPageJsonLd } from '~/utils/structuredData'
 import { findPublishedGuide, guideBodyFor, guidePath } from '~/utils/guides'
-import { formatPageTitle, headingDocumentTitle } from '~/utils/site'
+import { formatPageTitle, headingDocumentTitle } from '@findadoc/web-base/utils/site'
 
 const route = useRoute()
 const { t, locale } = useI18n()

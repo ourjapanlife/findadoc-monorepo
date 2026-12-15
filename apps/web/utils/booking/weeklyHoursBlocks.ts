@@ -9,7 +9,7 @@ import {
     type CleanHoursRepeat,
     type HoursRepeatRule
 } from '@findadoc/utils'
-import { addDaysToKey, weekdayOfKey } from '~/utils/booking/japanTime'
+import { addDaysToKey, weekdayOfKey } from '@findadoc/web-base/utils/booking/japanTime'
 
 /**
  * Editable weekly blocks for the dashboard: a clinic's or doctor's week, or

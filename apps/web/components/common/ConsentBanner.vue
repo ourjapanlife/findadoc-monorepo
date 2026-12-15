@@ -51,8 +51,8 @@ import { useI18n } from 'vue-i18n'
 import { useConsent } from '~/composables/useConsent'
 import { useRequestHost } from '~/composables/useClinicLanding'
 import { clinicLandingHostSlug } from '~/utils/clinicLanding'
-import { localizedPath } from '~/utils/localePath'
-import { SITE_ORIGIN } from '~/utils/site'
+import { localizedPath } from '@findadoc/web-base/utils/localePath'
+import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 import { CONSENT_BANNER_HEIGHT_VAR, trackConsentBannerHeight } from '~/utils/consentBannerHeight'
 
 const { t, locale } = useI18n()

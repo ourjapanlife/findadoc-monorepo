@@ -395,7 +395,7 @@ import {
     rememberBookingDraft,
     takeBookingDraft
 } from '~/utils/booking/draftMemory'
-import { localizedPath } from '~/utils/localePath'
+import { localizedPath } from '@findadoc/web-base/utils/localePath'
 import { patientClinicName } from '~/utils/booking/clinicBranding'
 import { resolveDuration } from '~/utils/booking/durations'
 import { dateAnswerIsValid, fieldIsShown, japanDateYearsFromToday, phoneAnswer } from '~/utils/booking/formFields'

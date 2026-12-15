@@ -50,7 +50,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useAttrs, watch, type ComponentPublicInstance } from 'vue'
 import { TooltipArrow, TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
-import { useOverflowing } from '~/composables/useOverflowing'
+import { useOverflowing } from '@findadoc/web-base/composables/useOverflowing'
 
 defineOptions({ inheritAttrs: false })
 

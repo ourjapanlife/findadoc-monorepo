@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect } from 'chai'
-import { NPO_LEGAL_NAME, NPO_REGISTRATION_NUMBER } from '@/utils/site'
+import { NPO_LEGAL_NAME, NPO_REGISTRATION_NUMBER } from '@findadoc/web-base/utils/site'
 
 const localesDir = join(dirname(fileURLToPath(import.meta.url)), '../../../i18n/locales')
 const localeFiles = readdirSync(localesDir).filter(name => name.endsWith('.json'))

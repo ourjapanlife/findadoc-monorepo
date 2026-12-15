@@ -34,9 +34,9 @@ import { computed } from 'vue'
 import { useI18n } from '#imports'
 import type { Locale } from '@findadoc/graphql'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
-import { correctionLanguageOptions } from '~/utils/facilityCorrection'
+import { correctionLanguageOptions } from '@findadoc/web-base/utils/facilityCorrection'
 import { toggleSupportedLanguage } from '~/utils/facilityLanguages'
-import { languageName } from '~/utils/languageName'
+import { languageName } from '@findadoc/web-base/utils/languageName'
 
 /**
  * Languages the facility itself supports, with no named professional. Search matches a

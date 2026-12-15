@@ -65,22 +65,27 @@ import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
 import { fetchClinicById } from '~/utils/clinicFacility'
-import { canonicalPathMatches, facilityDocumentTitle, facilityIdFromSlugParam, facilityPath } from '~/utils/clinicPath'
+import {
+    canonicalPathMatches,
+    facilityDocumentTitle,
+    facilityIdFromSlugParam,
+    facilityPath
+} from '@findadoc/web-base/utils/clinicPath'
 import { bookingClinicPath } from '~/utils/booking/paths'
 import { useClinicPreviewAccess } from '~/composables/useClinicLanding'
-import { localeCodeFromPath, localizedPath } from '~/utils/localePath'
+import { localeCodeFromPath, localizedPath } from '@findadoc/web-base/utils/localePath'
 import { facilityCrumbs, facilityFacetLinks, facilityHubPaths } from '~/utils/directoryLinks'
 import { loadCityHubIndexable, loadFacetLinkCatalog } from '~/utils/hubDirectory'
-import { isJapaneseLocale } from '~/utils/activeLocale'
-import { formatPageTitle } from '~/utils/site'
+import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
+import { formatPageTitle } from '@findadoc/web-base/utils/site'
 import { breadcrumbListJsonLd, facilityLanguageCodes, jsonLdScript, medicalClinicJsonLd } from '~/utils/structuredData'
-import { localeDisplayOptions } from '~/stores/localeStore'
+import { localeDisplayOptions } from '@findadoc/web-base/stores/localeStore'
 import {
     facilityEmail,
     facilityMapsUrl,
     facilityPhone,
     facilityWebsiteUrl
-} from '~/utils/searchDirectory'
+} from '@findadoc/web-base/utils/searchDirectory'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { useSpecialtiesStore } from '~/stores/specialtiesStore'
 import { clinicViewedProps } from '~/utils/analyticsEvents'

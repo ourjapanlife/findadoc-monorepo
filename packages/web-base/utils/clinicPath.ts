@@ -1,6 +1,6 @@
 import type { Facility } from '@findadoc/graphql'
-import { unlocalizedPath } from './localePath'
-import { directoryDocumentTitle } from './site'
+import { unlocalizedPath } from '@findadoc/web-base/utils/localePath'
+import { directoryDocumentTitle } from '@findadoc/web-base/utils/site'
 
 /**
  * IDs are UUIDs (they already contain `-`). A single hyphen between slug and id

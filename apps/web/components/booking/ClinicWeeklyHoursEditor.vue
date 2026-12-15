@@ -78,7 +78,7 @@ import BookingScheduleSelect from '~/components/booking/BookingScheduleSelect.vu
 import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import WeeklyHoursFields from '~/components/booking/WeeklyHoursFields.vue'
-import { jstDateKey } from '~/utils/booking/japanTime'
+import { jstDateKey } from '@findadoc/web-base/utils/booking/japanTime'
 import {
     blockDatesInvalid,
     blocksOverlap,

@@ -56,8 +56,8 @@ import { useRoute, useRouter, type LocationQuery, type LocationQueryRaw } from '
 import { useSearchResultsStore } from '~/stores/searchResultsStore'
 import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import { resetSearchDetailsContact, takeSearchDetailsActed, track } from '~/utils/analyticsEvents'
-import { buildSearchQuery, parseSearchQuery, sameSearchQueryState } from '~/utils/searchDirectory'
-import { DEFAULT_OPEN_TIME } from '~/utils/searchOpenTime'
+import { buildSearchQuery, parseSearchQuery, sameSearchQueryState } from '@findadoc/web-base/utils/searchDirectory'
+import { DEFAULT_OPEN_TIME } from '@findadoc/web-base/utils/searchOpenTime'
 
 const { t } = useI18n()
 const route = useRoute()

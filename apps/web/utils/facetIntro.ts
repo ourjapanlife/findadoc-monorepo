@@ -1,5 +1,5 @@
 import { Gender, JapaneseInsurance, Locale, OpeningDay, PaymentType } from '@findadoc/graphql'
-import { locationCitySlug } from './clinicPath'
+import { locationCitySlug } from '@findadoc/web-base/utils/clinicPath'
 import type { FacetPage } from './facetIndex'
 
 /** Cities named in a facet intro, busiest first. */

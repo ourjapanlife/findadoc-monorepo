@@ -1,6 +1,6 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import ChipTag from '~/components/common/ChipTag.vue'
+import ChipTag from '@findadoc/web-base/components/common/ChipTag.vue'
 
 const longLabel = 'International health insurance'
 

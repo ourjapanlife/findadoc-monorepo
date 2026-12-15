@@ -1,6 +1,6 @@
-import { slugifySegment } from './clinicPath'
+import { slugifySegment } from '@findadoc/web-base/utils/clinicPath'
 import { isReservedHubSegment, LANGUAGE_FACET_SUFFIX, prefectureHubPathFromSlug } from './hubPath'
-import { DOCTOR_GENDER, type DoctorGender } from './searchMoreFilters'
+import { DOCTOR_GENDER, type DoctorGender } from '@findadoc/web-base/utils/searchMoreFilters'
 import { Locale, Specialty } from '@findadoc/graphql'
 
 /** Combinations below this professional count 404 and stay out of the sitemap. */

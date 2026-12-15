@@ -3,8 +3,8 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Specialty } from '@findadoc/graphql'
 import { SPECIALTY_CATEGORY_DISPLAY_ORDER, SPECIALTY_CATEGORY_MEMBERS, SPECIALTY_DISPLAY_ORDER } from '@findadoc/utils'
-import { CATEGORY_LABEL_KEYS, SPECIALTY_LABEL_KEYS } from '~/utils/specialtyLabelKeys'
-import { sortByDisplayText } from '~/utils/localeCollator'
+import { CATEGORY_LABEL_KEYS, SPECIALTY_LABEL_KEYS } from '@findadoc/web-base/utils/specialtyLabelKeys'
+import { sortByDisplayText } from '@findadoc/web-base/utils/localeCollator'
 
 export const useSpecialtiesStore = defineStore('specialtiesStore', () => {
     const { t, locale } = useI18n()

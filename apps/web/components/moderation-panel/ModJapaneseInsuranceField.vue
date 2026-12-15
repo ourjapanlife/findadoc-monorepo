@@ -43,7 +43,7 @@ import { computed, useId } from 'vue'
 import { useI18n } from '#imports'
 import { JapaneseInsurance } from '@findadoc/graphql'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
-import type { JapaneseInsuranceChoice } from '~/utils/japaneseInsurance'
+import type { JapaneseInsuranceChoice } from '@findadoc/web-base/utils/japaneseInsurance'
 
 /**
  * Unknown, takes it, or does not take it (self-pay only). Unknown is the default and

@@ -1,7 +1,7 @@
 import { onMounted, ref, watch, type Ref } from 'vue'
 import type { Specialty } from '@findadoc/graphql'
 import directoryStats from '#directory-stats'
-import { fetchCities, type CityOption } from '~/utils/cityOptions'
+import { fetchCities, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 import { fetchDirectoryCoverage } from '~/utils/directoryCoverage'
 import { directoryPrefectures, type PrefectureEntry } from '~/utils/homeDirectory'
 

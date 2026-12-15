@@ -1,14 +1,14 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { facilityPath } from './clinicPath'
+import { facilityPath } from '@findadoc/web-base/utils/clinicPath'
 import { professionalPath } from './doctorPath'
 import { hubPathsFromFacilities } from './hubIndex'
-import { fetchCities, type CityOption } from './cityOptions'
+import { fetchCities, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 import { facetPathsFromFacilities } from './facetIndex'
 import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
-import type { FacilitySearchResult } from './searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 const PAGE_SIZE = 100
 export const CLINIC_PRERENDER_CACHE_ENV = 'NUXT_CLINIC_PRERENDER_CACHE'

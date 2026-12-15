@@ -57,11 +57,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from '#imports'
-import { facilityPath } from '~/utils/clinicPath'
-import type { ExistingFacilityMatch } from '~/utils/existingFacility'
-import { facilityMapsUrl } from '~/utils/searchDirectory'
-import { CONTACT_EMAIL, CONTACT_MAILTO } from '~/utils/site'
-import { isJapaneseLocale } from '~/utils/activeLocale'
+import { facilityPath } from '@findadoc/web-base/utils/clinicPath'
+import type { ExistingFacilityMatch } from '@findadoc/web-base/utils/existingFacility'
+import { facilityMapsUrl } from '@findadoc/web-base/utils/searchDirectory'
+import { CONTACT_EMAIL, CONTACT_MAILTO } from '@findadoc/web-base/utils/site'
+import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
 
 const props = withDefaults(defineProps<{
     facility: ExistingFacilityMatch

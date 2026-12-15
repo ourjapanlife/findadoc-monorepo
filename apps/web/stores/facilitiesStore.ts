@@ -25,7 +25,7 @@ import type {
 import { addedProfessionalIds } from '~/utils/facilityProfessionalLinks'
 import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
-import { arraysAreEqual } from '~/utils/arrayUtils'
+import { arraysAreEqual } from '@findadoc/web-base/utils/arrayUtils'
 import { FacilityFieldError, validateCreateFacility, validateUpdateFacility } from '~/utils/facilitiesUtils'
 import { hasServerErrors } from '~/utils/moderationUtils'
 import { toastModerationLoadError } from '~/utils/moderationListToast'
@@ -38,16 +38,16 @@ import {
     orderByInput,
     type ListOrder
 } from '~/utils/moderationTable'
-import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
+import { SEARCH_DEBOUNCE_MS } from '@findadoc/web-base/utils/searchDelay'
 import type { ModerationListState } from '~/utils/moderationListQuery'
 import {
     japaneseInsuranceChoice,
     japaneseInsuranceInput,
     type JapaneseInsuranceChoice
-} from '~/utils/japaneseInsurance'
-import { changedPaymentOptions, paymentOptionsInput } from '~/utils/paymentOptions'
-import { changedCareServices } from '~/utils/careServices'
-import { changedOpeningHours, openingHoursInput } from '~/utils/openingHours'
+} from '@findadoc/web-base/utils/japaneseInsurance'
+import { changedPaymentOptions, paymentOptionsInput } from '@findadoc/web-base/utils/paymentOptions'
+import { changedCareServices } from '@findadoc/web-base/utils/careServices'
+import { changedOpeningHours, openingHoursInput } from '@findadoc/web-base/utils/openingHours'
 import { changedSupportedLanguages } from '~/utils/facilityLanguages'
 import { ArchiveFilter, FacilityVerificationStatus } from '@findadoc/graphql'
 import {

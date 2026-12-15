@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { SITE_ORIGIN } from '../site'
+import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 
 /**
  * First-party paths. EasyPrivacy blocks `/umami.js` and `umami.* /script.js`,

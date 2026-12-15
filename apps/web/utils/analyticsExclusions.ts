@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE_CODE, LOCALE_CODES } from './localePath'
+import { DEFAULT_LOCALE_CODE, LOCALE_CODES } from '@findadoc/web-base/utils/localePath'
 
 /**
  * Pages behind sign-in. Moderators and clinic staff are a handful of people who

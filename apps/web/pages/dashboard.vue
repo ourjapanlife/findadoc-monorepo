@@ -5,7 +5,7 @@ import { useClinicLandingMode, useRequestHost } from '~/composables/useClinicLan
 import { fetchBookingForm } from '~/utils/booking/formQuery'
 import { findadocClinicDashboardUrl } from '~/utils/booking/paths'
 import { clinicLandingHostSlug } from '~/utils/clinicLanding'
-import { localizedPath } from '~/utils/localePath'
+import { localizedPath } from '@findadoc/web-base/utils/localePath'
 
 /**
  * `{slug}.findadoc.jp/dashboard` sends staff to Find a Doc `/clinic-dashboard/{facilityId}`.

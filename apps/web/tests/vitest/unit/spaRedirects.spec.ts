@@ -1,6 +1,6 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
-import { clientRenderedDirectoryLocaleCodes, DIRECTORY_PRERENDER_LOCALE_CODES } from '@/utils/localePath'
+import { clientRenderedDirectoryLocaleCodes, DIRECTORY_PRERENDER_LOCALE_CODES } from '@findadoc/web-base/utils/localePath'
 import {
     readRedirects,
     readServeJson,

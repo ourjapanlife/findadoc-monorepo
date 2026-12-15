@@ -5,7 +5,7 @@ import type { ClinicBranding } from '@findadoc/graphql'
 import ClinicBrandedLayout from '~/layouts/clinic-branded.vue'
 import { useClinicBrandedChrome, useClinicBranding } from '~/composables/useClinicBranding'
 import { CLINIC_BRANDING_FIELDS, clinicLogoSrc, clinicWordmark, patientClinicName } from '~/utils/booking/clinicBranding'
-import { SITE_ORIGIN } from '~/utils/site'
+import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 
 const SHOWCASE: ClinicBranding = {
     displayName: 'Multilingual Online Clinic',

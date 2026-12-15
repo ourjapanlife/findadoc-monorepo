@@ -5,7 +5,7 @@ import {
     isValidJapaneseInsuranceSource,
     japaneseInsuranceChoice,
     japaneseInsuranceInput
-} from '~/utils/japaneseInsurance'
+} from '@findadoc/web-base/utils/japaneseInsurance'
 
 const original = {
     id: 'facility-1',

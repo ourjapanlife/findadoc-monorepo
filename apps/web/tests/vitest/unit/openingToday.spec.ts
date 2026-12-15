@@ -5,7 +5,7 @@ import { createI18n } from 'vue-i18n'
 import { OpeningDay, type OpeningHours } from '@findadoc/graphql'
 import enUS from '~/i18n/locales/en.json'
 import OpeningToday from '~/components/search/OpeningToday.vue'
-import { openingDayOn, todayHours } from '~/utils/openingHours'
+import { openingDayOn, todayHours } from '@findadoc/web-base/utils/openingHours'
 
 const i18n = createI18n({ legacy: false, locale: 'en-US', messages: { 'en-US': enUS }, missingWarn: false })
 const t = (key: string, params?: Record<string, string>) => i18n.global.t(key, params ?? {})

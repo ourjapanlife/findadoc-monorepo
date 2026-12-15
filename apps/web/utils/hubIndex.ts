@@ -1,11 +1,11 @@
-import { locationCitySlug, locationPrefectureSlug } from './clinicPath'
-import { matchOfficialCity, type CityOption } from './cityOptions'
+import { locationCitySlug, locationPrefectureSlug } from '@findadoc/web-base/utils/clinicPath'
+import { matchOfficialCity, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 import {
     cityHubPathFromSlugs,
     isIndexableCityHub,
     prefectureHubPathFromSlug
 } from './hubPath'
-import type { FacilitySearchResult } from './searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 export type HubLocationSource = {
     id: string

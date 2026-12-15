@@ -12,9 +12,9 @@ import {
     validatePhoneNumber,
     validatePostalCode,
     validateWebsite
-} from '~/utils/formValidations'
+} from '@findadoc/web-base/utils/formValidations'
 import { checkPrefectureNameMatch } from '~/utils/facilitiesUtils'
-import { isValidJapaneseInsuranceSource, type JapaneseInsuranceChoice } from '~/utils/japaneseInsurance'
+import { isValidJapaneseInsuranceSource, type JapaneseInsuranceChoice } from '@findadoc/web-base/utils/japaneseInsurance'
 
 export type FacilityValidationFields = {
     nameEn: string

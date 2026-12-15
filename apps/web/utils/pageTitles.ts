@@ -1,7 +1,7 @@
 import type enMessages from '../i18n/locales/en.json'
 import { isClinicLandingPath } from './clinicLanding'
 import { isGeographyHubRoute } from './hubPath'
-import { unlocalizedPath } from './localePath'
+import { unlocalizedPath } from '@findadoc/web-base/utils/localePath'
 
 export type PageMetaTitleKey = Extract<keyof typeof enMessages.pageMeta, string>
 

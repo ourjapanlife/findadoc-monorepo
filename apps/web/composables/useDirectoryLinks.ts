@@ -5,7 +5,7 @@ import {
     type RelatedCityLink,
     type RelatedFacetLink
 } from '~/utils/directoryLinks'
-import { hubFacetLabelSource, type HubFacetLabelSource } from '~/utils/hubLabels'
+import { hubFacetLabelSource, type HubFacetLabelSource } from '@findadoc/web-base/utils/hubLabels'
 import { loadFacetLinkCatalog, loadPrefectureHub, type loadPrefectureLeaf } from '~/utils/hubDirectory'
 import { useAsyncData } from '#imports'
 

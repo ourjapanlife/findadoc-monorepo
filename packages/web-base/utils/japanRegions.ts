@@ -1,4 +1,4 @@
-import { listPrefectureJapanEn, listPrefectureJapanJa } from './prefectureNames'
+import { listPrefectureJapanEn, listPrefectureJapanJa } from '@findadoc/web-base/utils/prefectureNames'
 
 /**
  * The nine regions search offers before a prefecture: region, then prefecture, then city.

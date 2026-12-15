@@ -2,7 +2,7 @@ import type { NitroConfig } from 'nitropack'
 import { clinicLandingsArePublic } from '../clinicLanding'
 import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { hostedClinicIndex, publishedClinicPages } from '../hostedClinicIndex'
-import { withLocales } from '../localePath'
+import { withLocales } from '@findadoc/web-base/utils/localePath'
 
 /** Published clinic pages join generate only when the feature itself is public. */
 export async function applyPublishedClinicSites(nitroConfig: NitroConfig): Promise<void> {

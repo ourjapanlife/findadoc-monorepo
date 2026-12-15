@@ -9,7 +9,7 @@ import {
     prefecturePair,
     unverifiedCityLabel
 } from '~/utils/facilityFormLocation'
-import { filterCityOptions, type CityOption } from '~/utils/cityOptions'
+import { filterCityOptions, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 
 const minato: CityOption = { id: 'minato', nameEn: 'Minato', nameJa: '港区', slug: 'minato', prefectureEn: 'Tokyo' }
 const chuo: CityOption = { id: 'chuo', nameEn: 'Chuo', nameJa: '中央区', slug: 'chuo', prefectureEn: 'Tokyo' }

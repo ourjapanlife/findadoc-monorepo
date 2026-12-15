@@ -298,16 +298,16 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { FacilityCorrectionReason, type Locale, type PaymentType, type PhysicalAddressInput } from '@findadoc/graphql'
 import { FIELD_LIMITS } from '@findadoc/utils'
-import { languageName } from '~/utils/languageName'
-import { listPrefectureJapanEn, listPrefectureJapanJa } from '~/utils/prefectureNames'
-import { isJapaneseLocale } from '~/utils/activeLocale'
+import { languageName } from '@findadoc/web-base/utils/languageName'
+import { listPrefectureJapanEn, listPrefectureJapanJa } from '@findadoc/web-base/utils/prefectureNames'
+import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
 import {
     PAYMENT_TYPE_OPTIONS,
     addressWithPrefecture,
     type CorrectionDraft,
     type CorrectionDraftField,
     type CorrectionFieldGroup
-} from '~/utils/facilityCorrection'
+} from '@findadoc/web-base/utils/facilityCorrection'
 
 /**
  * One block per picked reason, pre-filled with what the page shows.

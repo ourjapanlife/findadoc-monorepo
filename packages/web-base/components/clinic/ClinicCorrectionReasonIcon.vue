@@ -10,13 +10,13 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { FacilityCorrectionReason } from '@findadoc/graphql'
-import SvgCreditCard from '~/assets/icons/credit-card-icon.svg'
-import SvgHospital from '~/assets/icons/hospital-facility-icon.svg'
-import SvgMapPin from '~/assets/icons/map-pin-icon.svg'
-import SvgPencil from '~/assets/icons/pencil-edit.svg'
-import SvgPhone from '~/assets/icons/phone-icon.svg'
-import SvgTranslate from '~/assets/icons/translate-icon.svg'
-import SvgClose from '~/assets/icons/x-close-symbol.svg'
+import SvgCreditCard from '@findadoc/web-base/assets/icons/credit-card-icon.svg'
+import SvgHospital from '@findadoc/web-base/assets/icons/hospital-facility-icon.svg'
+import SvgMapPin from '@findadoc/web-base/assets/icons/map-pin-icon.svg'
+import SvgPencil from '@findadoc/web-base/assets/icons/pencil-edit.svg'
+import SvgPhone from '@findadoc/web-base/assets/icons/phone-icon.svg'
+import SvgTranslate from '@findadoc/web-base/assets/icons/translate-icon.svg'
+import SvgClose from '@findadoc/web-base/assets/icons/x-close-symbol.svg'
 
 /**
  * The site icon for a correction reason. Decorative only: the label next to it carries the

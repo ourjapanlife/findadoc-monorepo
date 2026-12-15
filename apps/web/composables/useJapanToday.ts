@@ -1,5 +1,5 @@
 import { onMounted, ref, type Ref } from 'vue'
-import { jstDateKey } from '~/utils/booking/japanTime'
+import { jstDateKey } from '@findadoc/web-base/utils/booking/japanTime'
 
 /**
  * Today's date in Japan ('YYYY-MM-DD'), set only in the browser after mount. Clinic, doctor, and

@@ -1,9 +1,9 @@
 import { useQuery, useQueryClient } from '@tanstack/vue-query'
 import { computed, toValue, watch, type MaybeRefOrGetter } from 'vue'
 import { DIRECTORY_GC_TIME_MS, DIRECTORY_STALE_TIME_MS } from '@findadoc/web-base/utils/queryClient'
-import { queryKeys } from '~/utils/queryKeys'
-import { fetchSearchDirectory } from '~/utils/searchDirectoryQuery'
-import { seedSearchDirectoryFromSnapshot } from '~/utils/searchDirectorySnapshot'
+import { queryKeys } from '@findadoc/web-base/utils/queryKeys'
+import { fetchSearchDirectory } from '@findadoc/web-base/utils/searchDirectoryQuery'
+import { seedSearchDirectoryFromSnapshot } from '@findadoc/web-base/utils/searchDirectorySnapshot'
 
 /**
  * The public directory read that /search filters in the browser. Every caller shares

@@ -8,7 +8,7 @@ import type { Submission, MutationUpdateSubmissionArgs, Mutation, SubmissionSear
 import { gqlClient, graphQLClientRequestWithRetry } from '@findadoc/web-base/utils/graphql'
 import type { ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 import { usePersistentFilters } from '~/composables/usePersistentFilters'
-import { useTranslation } from '~/composables/useTranslation'
+import { useTranslation } from '@findadoc/web-base/composables/useTranslation'
 import { hasServerErrors } from '~/utils/moderationUtils'
 import { isCorrection } from '~/utils/moderationSubmissionStatus'
 import {
@@ -27,7 +27,7 @@ import {
     type BulkRowOutcome,
     type ListOrder
 } from '~/utils/moderationTable'
-import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
+import { SEARCH_DEBOUNCE_MS } from '@findadoc/web-base/utils/searchDelay'
 
 export enum SelectedModerationListView {
     Facilities = 'FACILITIES',

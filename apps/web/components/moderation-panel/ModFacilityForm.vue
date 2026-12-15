@@ -266,9 +266,9 @@ import {
     validatePhoneNumber,
     validatePostalCode,
     validateWebsite
-} from '~/utils/formValidations'
+} from '@findadoc/web-base/utils/formValidations'
 import { formErrorKey } from '@findadoc/web-base/utils/formErrorMessage'
-import type { CityOption } from '~/utils/cityOptions'
+import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
 import { cityAfterPick, type SavedFacilityAddress } from '~/utils/facilityFormLocation'
 import {
     mapsFilledFieldsUnchanged,
@@ -276,7 +276,7 @@ import {
     type MapsFillField
 } from '~/utils/mapsAutofill'
 import { useExistingFacilityMatch } from '~/composables/useExistingFacilityMatch'
-import type { ExistingFacilityMatch } from '~/utils/existingFacility'
+import type { ExistingFacilityMatch } from '@findadoc/web-base/utils/existingFacility'
 import ModFacilityCityField from '~/components/moderation-panel/ModFacilityCityField.vue'
 import ModFacilityLocationKind from '~/components/moderation-panel/ModFacilityLocationKind.vue'
 import ModFacilityProfessionalsField from '~/components/moderation-panel/ModFacilityProfessionalsField.vue'

@@ -209,7 +209,7 @@ import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vu
 import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { deleteClinicInterpreter, fetchClinicInterpreters, saveClinicInterpreter } from '~/utils/booking/staffQuery'
 import { blocksOverlap, editableBlocks, hoursInput, type EditableBlock } from '~/utils/booking/weeklyHoursBlocks'
-import { languageName } from '~/utils/languageName'
+import { languageName } from '@findadoc/web-base/utils/languageName'
 
 /**
  * A clinic's interpreters (apps/server/docs/booking-interpretation.md).

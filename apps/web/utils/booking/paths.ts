@@ -1,5 +1,5 @@
 import { clinicLandingPreviewFlag, clinicLocalePrefix } from '~/utils/clinicLanding'
-import { SITE_ORIGIN } from '~/utils/site'
+import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 import { bookingQueryString, parseBookingQuery, type BookingQuery } from './query'
 
 function splitRequestHost(requestHost: string | null | undefined): { hostname: string, port: string } {

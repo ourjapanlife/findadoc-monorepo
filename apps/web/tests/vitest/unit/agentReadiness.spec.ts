@@ -9,7 +9,7 @@ import {
     withAcceptVary
 } from '@/utils/markdownNegotiation'
 import { guideBodyFor, guideMarkdownPath, guidePath, publishedGuides } from '@/utils/guides'
-import { MCP_OPENAPI_URL, MCP_SERVER_URL, NPO_BALANCE_SHEET_URL, SITE_LOGO, SITE_ORIGIN } from '@/utils/site'
+import { MCP_OPENAPI_URL, MCP_SERVER_URL, NPO_BALANCE_SHEET_URL, SITE_LOGO, SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '../../..')
 

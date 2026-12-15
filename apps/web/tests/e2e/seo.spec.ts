@@ -2,10 +2,10 @@ import jaJP from '../../i18n/locales/ja.json' with { type: 'json' }
 import { expect } from '@playwright/test'
 import { test } from './fixtures'
 import { indexableMarketingPaths } from '../../utils/sitemap'
-import { facilityIdFromSlugParam } from '../../utils/clinicPath'
+import { facilityIdFromSlugParam } from '@findadoc/web-base/utils/clinicPath'
 import { isFacetSecondSegment, parseLanguageSpecialtySegments } from '../../utils/facetPath'
 import { hubSitemapUrls } from '../../utils/hubIndex'
-import { unlocalizedPath } from '../../utils/localePath'
+import { unlocalizedPath } from '@findadoc/web-base/utils/localePath'
 import { canonicalUrl, socialImageForPath } from '../../utils/seo'
 import {
     formatPageTitle,
@@ -16,7 +16,7 @@ import {
     SITE_SITEMAP_URL,
     SITE_SOCIAL_IMAGE,
     SITE_TITLE
-} from '../../utils/site'
+} from '@findadoc/web-base/utils/site'
 import { jsonLdBlocks } from './jsonLd'
 
 const publicPaths = indexableMarketingPaths()

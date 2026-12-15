@@ -10,8 +10,8 @@ import { buildSearchQuery,
     filterDirectory,
     hasActiveFilters,
     parseSearchQuery,
-    sameSearchQueryState } from '~/utils/searchDirectory'
-import { normalizePhoneInput, validatePhoneNumber } from '~/utils/formValidations'
+    sameSearchQueryState } from '@findadoc/web-base/utils/searchDirectory'
+import { normalizePhoneInput, validatePhoneNumber } from '@findadoc/web-base/utils/formValidations'
 
 function facility(
     id: string,

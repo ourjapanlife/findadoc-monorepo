@@ -106,7 +106,7 @@ import {
     type ClinicDashboardTab
 } from '~/utils/booking/clinicDashboardTabs'
 import { fetchBookingClinic } from '~/utils/booking/staffQuery'
-import { formatPageTitle } from '~/utils/site'
+import { formatPageTitle } from '@findadoc/web-base/utils/site'
 
 /**
  * `/clinic-dashboard/{facilityId}`: one clinic's booking requests, calendar,

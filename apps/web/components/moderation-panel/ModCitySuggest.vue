@@ -76,8 +76,8 @@
 <script lang="ts" setup>
 import { onUnmounted, ref } from 'vue'
 import { fetchCitySuggestions, recordCityPlaceId, type CitySuggestion } from '~/utils/citySuggestions'
-import type { CityOption } from '~/utils/cityOptions'
-import { SEARCH_DEBOUNCE_MS } from '~/utils/searchDelay'
+import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
+import { SEARCH_DEBOUNCE_MS } from '@findadoc/web-base/utils/searchDelay'
 
 defineProps<{
     id: string

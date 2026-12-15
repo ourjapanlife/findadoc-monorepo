@@ -1,7 +1,10 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
 import { expect, type Page, type Route } from '@playwright/test'
 import { test } from './fixtures'
-import { SEARCH_DIRECTORY_SNAPSHOT_PATH, SEARCH_DIRECTORY_SNAPSHOT_VERSION } from '../../utils/searchDirectorySnapshot'
+import {
+    SEARCH_DIRECTORY_SNAPSHOT_PATH,
+    SEARCH_DIRECTORY_SNAPSHOT_VERSION
+} from '@findadoc/web-base/utils/searchDirectorySnapshot'
 import { graphqlOperation } from './graphqlRequest'
 
 /*

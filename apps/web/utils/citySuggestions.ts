@@ -1,6 +1,6 @@
 import { gql } from 'graphql-request'
 import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '@findadoc/web-base/utils/graphql'
-import type { CityOption } from './cityOptions'
+import type { CityOption } from '@findadoc/web-base/utils/cityOptions'
 
 /** A live Places suggestion. `label` is shown on this screen and is not stored. */
 export type CitySuggestion = {

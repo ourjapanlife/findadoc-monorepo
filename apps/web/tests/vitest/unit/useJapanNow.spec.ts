@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, type Ref } from 'vue'
 import { useJapanNow } from '~/composables/useJapanNow'
-import type { JapanMoment } from '~/utils/searchOpenTime'
+import type { JapanMoment } from '@findadoc/web-base/utils/searchOpenTime'
 
 function mountClock() {
     let now: Ref<JapanMoment | null> | undefined

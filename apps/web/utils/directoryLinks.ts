@@ -1,8 +1,8 @@
 import type { Locale, Specialty } from '@findadoc/graphql'
 import type { FacetPage } from './facetIndex'
-import { locationPrefectureSlug } from './clinicPath'
+import { locationPrefectureSlug } from '@findadoc/web-base/utils/clinicPath'
 import { prefectureHubPath, cityHubPath, isIndexableCityHub } from './hubPath'
-import { hubFacetLabelSource, type HubFacetLabelSource } from './hubLabels'
+import { hubFacetLabelSource, type HubFacetLabelSource } from '@findadoc/web-base/utils/hubLabels'
 
 /**
  * Cross-links and breadcrumb trails for directory pages.

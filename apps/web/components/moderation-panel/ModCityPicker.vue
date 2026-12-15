@@ -108,7 +108,7 @@
 
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue'
-import { fetchCities, filterCityOptions, type CityOption } from '~/utils/cityOptions'
+import { fetchCities, filterCityOptions, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
 import { useModerationFormField } from '~/composables/useModerationFormValidation'
 import ModFieldError from '~/components/moderation-panel/ModFieldError.vue'

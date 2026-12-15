@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { localeCollator, sortByDisplayText } from '~/utils/localeCollator'
+import { localeCollator, sortByDisplayText } from '@findadoc/web-base/utils/localeCollator'
 
 const labels = (options: { displayText: string }[]) => options.map(option => option.displayText)
 

@@ -8,10 +8,10 @@ import {
     specialtyFacetSlug
 } from './facetPath'
 import { prefectureHubPath } from './hubPath'
-import { hubPlaceName } from './hubLabels'
-import { listPrefectureJapanEn, listPrefectureJapanJa } from './prefectureNames'
-import { specialtySearchParam } from './searchDirectory'
-import { DOCTOR_GENDERS, type DoctorGender } from './searchMoreFilters'
+import { hubPlaceName } from '@findadoc/web-base/utils/hubLabels'
+import { listPrefectureJapanEn, listPrefectureJapanJa } from '@findadoc/web-base/utils/prefectureNames'
+import { specialtySearchParam } from '@findadoc/web-base/utils/searchDirectory'
+import { DOCTOR_GENDERS, type DoctorGender } from '@findadoc/web-base/utils/searchMoreFilters'
 
 /**
  * Entry points for the homepage.

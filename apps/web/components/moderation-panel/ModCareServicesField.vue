@@ -35,7 +35,7 @@ import { useI18n } from '#imports'
 import type { CareService } from '@findadoc/graphql'
 import { CARE_SERVICES } from '@findadoc/utils'
 import { useModerationFormEditing } from '~/composables/useModerationFormMode'
-import { CARE_SERVICE_LABEL_KEYS, toggleCareService } from '~/utils/careServices'
+import { CARE_SERVICE_LABEL_KEYS, toggleCareService } from '@findadoc/web-base/utils/careServices'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 
 /**

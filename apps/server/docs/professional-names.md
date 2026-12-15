@@ -14,7 +14,7 @@ There are no other locales. A name in another language can be machine-translated
 - The moderation editor (`ModProfessionalNamesEditor.vue`) shows two fixed rows and offers no other locale.
 - The database: `hps_names_two_locales` (`20261117100000_hps_names_two_locales.sql`) refuses a row that does not hold exactly one `en_US` and one `ja_JP` name, each with a first and a last name, and no Japanese middle name. Submissions are a separate table, so a draft with one name is not affected.
 
-Pages show the Japanese name on a Japanese page and the romaji name on every other page (`formatHealthcareProfessionalName` in `apps/web/utils/nameUtils.ts`). There is no fallback to the other name.
+Pages show the Japanese name on a Japanese page and the romaji name on every other page (`formatHealthcareProfessionalName` in `packages/web-base/utils/nameUtils.ts`). There is no fallback to the other name.
 
 ## Name review
 
