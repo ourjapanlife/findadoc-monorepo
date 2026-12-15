@@ -80,8 +80,3 @@ export function siteOrigin(useLocalApi: boolean): string {
 export function isAdminNavActive(path: string, href: string): boolean {
     return path === href || path.startsWith(`${href}/`)
 }
-
-/** The clinic's dashboard on the site, where an admin invites members and turns interpretation on. */
-export function clinicDashboardUrl(origin: string, facilityId: string): string {
-    return `${origin}/clinic-dashboard/${encodeURIComponent(facilityId)}`
-}

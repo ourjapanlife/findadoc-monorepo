@@ -1522,12 +1522,10 @@
     "members": {
       "heading": "团队",
       "help": "受邀者使用该邮箱登录后，可以查看此诊所的申请并编辑其日历。",
-      "adminHelp": "您正在设置此诊所的账户。请在此邀请其所有者。除非您是成员，否则无法查看此诊所的预约。",
       "active": "已登录",
       "pending": "已邀请",
       "remove": "移除",
       "removeConfirm": "要将 {email} 从此诊所移除吗？",
-      "role": "角色",
       "invite": "邀请",
       "invited": "已邀请 {email}"
     },

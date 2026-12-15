@@ -11,7 +11,7 @@
                 {{ t('clinicDashboard.loading') }}
             </p>
             <div
-                v-else-if="clinic === null"
+                v-else-if="clinic === null || tabs.length === 0"
                 class="flex flex-col gap-2"
                 data-testid="clinic-dashboard-no-access"
             >
@@ -80,10 +80,8 @@
                     :facility-id="facilityId"
                 />
                 <ClinicTeamPanel
-                    v-else-if="tab === 'team' && (isClinicOwner(clinic) || clinic.isAdmin)"
+                    v-else-if="tab === 'team' && isClinicOwner(clinic)"
                     :facility-id="facilityId"
-                    :is-admin="clinic.isAdmin"
-                    :show-interpretation="clinic.isAdmin && !isClinicOwner(clinic)"
                 />
             </template>
         </div>
@@ -171,8 +169,8 @@ watchEffect(() => {
     clinicBranding.show({
         branding,
         staff: true,
-        // An admin opens every clinic's account. A member of one clinic has nowhere to switch to.
-        canSwitchClinic: loaded.isAdmin || (myBookingClinicsStore.clinics?.length ?? 0) > 1,
+        // A member of one clinic has nowhere to switch to.
+        canSwitchClinic: (myBookingClinicsStore.clinics?.length ?? 0) > 1,
         localeSelector: true
     })
 })

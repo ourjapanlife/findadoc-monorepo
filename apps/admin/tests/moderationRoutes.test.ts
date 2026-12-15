@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ModerationScreen } from '../stores/moderationScreenStore'
 import {
+    clinicAccountPath,
     facilityPath,
     healthcareProfessionalPath,
     isModerationFormRoute,
@@ -36,7 +37,11 @@ describe('moderationRoute', () => {
     it('has no create form for submissions or clinic accounts', () => {
         expect(moderationRoute('/submissions/new')).toBeNull()
         expect(moderationRoute('/clinics/new')).toBeNull()
-        expect(moderationRoute('/clinics/fac-1')).toBeNull()
+    })
+
+    it('opens one clinic account from its facility id', () => {
+        expect(moderationRoute(clinicAccountPath('fac-1')))
+            .toEqual({ screen: ModerationScreen.ClinicAccount, view: 'clinics', id: 'fac-1' })
     })
 
     it('is not a moderation page for other paths', () => {

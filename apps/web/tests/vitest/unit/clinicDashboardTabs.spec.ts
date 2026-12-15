@@ -2,10 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { ClinicMemberRole } from '@findadoc/graphql'
 import { clinicDashboardTabs, selectedClinicDashboardTab } from '~/utils/booking/clinicDashboardTabs'
 
-const owner = { role: ClinicMemberRole.Owner, isAdmin: false }
-const staff = { role: ClinicMemberRole.Staff, isAdmin: false }
-const adminNotMember = { role: null, isAdmin: true }
-const adminWhoIsStaff = { role: ClinicMemberRole.Staff, isAdmin: true }
+const owner = { role: ClinicMemberRole.Owner }
+const staff = { role: ClinicMemberRole.Staff }
+// The API sends role null to an admin who is not a member of the clinic.
+const notMember = { role: null }
 
 describe('clinicDashboardTabs', () => {
     it('gives the owner requests, calendar, export, settings, and team', () => {
@@ -16,12 +16,8 @@ describe('clinicDashboardTabs', () => {
         expect(clinicDashboardTabs(staff)).to.deep.equal(['requests', 'calendar', 'export'])
     })
 
-    it('gives an admin who is not a member the team tab alone, never a booking tab', () => {
-        expect(clinicDashboardTabs(adminNotMember)).to.deep.equal(['team'])
-    })
-
-    it('gives an admin who is clinic staff the staff tabs plus team, never settings', () => {
-        expect(clinicDashboardTabs(adminWhoIsStaff)).to.deep.equal(['requests', 'calendar', 'export', 'team'])
+    it('gives an admin who is not a member no tab: clinic accounts are set up in the admin app', () => {
+        expect(clinicDashboardTabs(notMember)).to.deep.equal([])
     })
 
     it('gives nothing before the clinic loads', () => {
@@ -34,9 +30,8 @@ describe('selectedClinicDashboardTab', () => {
         expect(selectedClinicDashboardTab('calendar', clinicDashboardTabs(staff))).to.equal('calendar')
     })
 
-    it('opens the team tab for an admin who asks for requests or export', () => {
-        expect(selectedClinicDashboardTab('requests', clinicDashboardTabs(adminNotMember))).to.equal('team')
-        expect(selectedClinicDashboardTab('export', clinicDashboardTabs(adminNotMember))).to.equal('team')
+    it('does not open team for staff who ask for it', () => {
+        expect(selectedClinicDashboardTab('team', clinicDashboardTabs(staff))).to.equal('requests')
     })
 
     it('falls back to the first tab for a tab the user lacks or an unknown value', () => {

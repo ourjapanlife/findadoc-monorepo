@@ -1528,12 +1528,10 @@
     "members": {
       "heading": "Equipe da clínica",
       "help": "As pessoas convidadas aqui podem ver os pedidos desta clínica e editar o calendário depois de entrar com esse e-mail.",
-      "adminHelp": "Você está configurando a conta desta clínica. Convide o responsável aqui. Você não pode ver os agendamentos desta clínica a menos que seja membro.",
       "active": "Conectado",
       "pending": "Convidado",
       "remove": "Remover",
       "removeConfirm": "Remover {email} desta clínica?",
-      "role": "Função",
       "invite": "Convidar",
       "invited": "{email} convidado"
     },

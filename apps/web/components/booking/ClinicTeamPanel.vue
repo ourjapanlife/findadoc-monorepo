@@ -19,13 +19,6 @@
                 <p class="text-sm text-primary-text-muted">
                     {{ t('clinicDashboard.members.help') }}
                 </p>
-                <p
-                    v-if="props.showInterpretation"
-                    class="text-sm text-primary-text-muted"
-                    data-testid="clinic-team-admin-help"
-                >
-                    {{ t('clinicDashboard.members.adminHelp') }}
-                </p>
             </div>
             <ul
                 v-if="members.length > 0"
@@ -81,19 +74,6 @@
                         data-testid="clinic-invite-email"
                     >
                 </label>
-                <label
-                    v-if="props.isAdmin"
-                    class="flex flex-col landscape:w-40"
-                >
-                    <span class="field-label">{{ t('clinicDashboard.members.role') }}</span>
-                    <select
-                        v-model="inviteRole"
-                        class="field"
-                    >
-                        <option :value="ClinicMemberRole.Staff">{{ t('clinicDashboard.roles.staff') }}</option>
-                        <option :value="ClinicMemberRole.Owner">{{ t('clinicDashboard.roles.owner') }}</option>
-                    </select>
-                </label>
                 <button
                     type="submit"
                     class="btn btn-primary min-w-32"
@@ -105,76 +85,49 @@
                 </button>
             </form>
         </section>
-
-        <section
-            v-if="props.showInterpretation && settings"
-            class="card flex flex-col gap-3 p-5 shadow-card landscape:p-6"
-            data-testid="clinic-team-interpretation"
-        >
-            <ClinicInterpretationSwitch
-                :facility-id="props.facilityId"
-                :settings="settings"
-                @saved="onInterpretationSaved"
-            />
-        </section>
     </div>
 </template>
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { ClinicMemberRole, type BookingSettings, type ClinicMember } from '@findadoc/graphql'
-import ClinicInterpretationSwitch from '~/components/booking/ClinicInterpretationSwitch.vue'
+import { ClinicMemberRole, type ClinicMember } from '@findadoc/graphql'
 import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
 import { fetchClinicAdmin, inviteClinicMember, removeClinicMember } from '~/utils/booking/staffQuery'
 
 /**
- * Who may use the clinic's dashboard. An owner invites staff; an admin may
- * also invite owners. Booking settings are a separate tab (ClinicSettingsPanel), which
- * an admin does not see: an admin who is not a member reads no bookings, so
- * their interpretation switch is here.
+ * Who may use the clinic's dashboard. The owner invites and removes staff. Owners themselves are
+ * invited and removed by an admin, in the admin app.
  */
 const props = defineProps<{
     facilityId: string
-    /** The viewer is an admin: they invite and remove clinic owners as well as staff. */
-    isAdmin: boolean
-    /** The admin set-up view also turns interpretation on or off here. */
-    showInterpretation: boolean
 }>()
 
 const { t } = useI18n()
 const toast = useAppToast()
 const members = ref<ClinicMember[]>([])
-const settings = ref<BookingSettings | null>(null)
 const loadError = ref(false)
 const inviting = ref(false)
 const inviteEmail = ref('')
-const inviteRole = ref<ClinicMemberRole>(ClinicMemberRole.Staff)
 
 function roleLabel(role: ClinicMemberRole): string {
     return role === ClinicMemberRole.Owner ? t('clinicDashboard.roles.owner') : t('clinicDashboard.roles.staff')
 }
 
 function canRemove(member: ClinicMember): boolean {
-    return props.isAdmin || member.role === ClinicMemberRole.Staff
+    return member.role === ClinicMemberRole.Staff
 }
 
 async function load(): Promise<void> {
     const loaded = await fetchClinicAdmin(props.facilityId)
     loadError.value = loaded === null
     members.value = loaded?.members ?? []
-    settings.value = loaded?.settings ?? null
-}
-
-function onInterpretationSaved(saved: BookingSettings): void {
-    settings.value = saved
 }
 
 async function invite(): Promise<void> {
     inviting.value = true
-    const role = props.isAdmin ? inviteRole.value : ClinicMemberRole.Staff
-    const added = await inviteClinicMember(props.facilityId, inviteEmail.value, role)
+    const added = await inviteClinicMember(props.facilityId, inviteEmail.value, ClinicMemberRole.Staff)
     inviting.value = false
     if (added === null) {
         toast.error(t('clinicDashboard.saveFailed'))

@@ -4,8 +4,8 @@ const CLINIC_DASHBOARD_TABS = ['requests', 'calendar', 'export', 'settings', 'te
 
 export type ClinicDashboardTab = typeof CLINIC_DASHBOARD_TABS[number]
 
-/** Who is looking at the clinic: their clinic membership (role) and whether they are an admin. */
-type ClinicViewer = Pick<BookingClinic, 'role' | 'isAdmin'>
+/** Who is looking at the clinic: their membership of it. Being an admin opens no tab here. */
+type ClinicViewer = Pick<BookingClinic, 'role'>
 
 /** Clinic member: owner or staff of this clinic. Only members see its bookings. */
 export function isClinicMember(clinic: ClinicViewer): boolean {
@@ -18,9 +18,9 @@ export function isClinicOwner(clinic: ClinicViewer): boolean {
 }
 
 /**
- * Tabs this user sees on one clinic's dashboard. Clinic members get requests, the
- * calendar, and Export; the clinic owner also gets Settings. Team is for the clinic owner and for an
- * admin. Being an admin grants no booking tab, so an admin who is not a member sees Team alone.
+ * Tabs this user sees on one clinic's dashboard. Clinic members get requests, the calendar, and
+ * Export; the clinic owner also gets Settings and Team. An admin sets up clinic accounts in the admin
+ * app, so an admin who is not a member gets no tab.
  */
 export function clinicDashboardTabs(clinic: ClinicViewer | null): ClinicDashboardTab[] {
     if (clinic === null) {
@@ -30,11 +30,8 @@ export function clinicDashboardTabs(clinic: ClinicViewer | null): ClinicDashboar
     if (isClinicMember(clinic)) {
         tabs.push('requests', 'calendar', 'export')
         if (isClinicOwner(clinic)) {
-            tabs.push('settings')
+            tabs.push('settings', 'team')
         }
-    }
-    if (isClinicOwner(clinic) || clinic.isAdmin) {
-        tabs.push('team')
     }
     return tabs
 }

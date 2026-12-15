@@ -1,78 +1,67 @@
 <template>
     <section
-        class="card m-4 flex max-w-2xl flex-col gap-4 p-5 shadow-card landscape:p-6"
+        class="flex flex-col gap-4 p-4 md:p-5"
         data-testid="mod-clinic-accounts"
     >
-        <p class="text-sm text-primary-text-muted">
+        <p class="max-w-2xl text-sm text-primary-text-muted">
             {{ t('modListTopbar.clinicAccountsHelp') }}
         </p>
-        <label class="flex w-full min-w-0 flex-col gap-1 text-sm">
-            <span class="font-medium text-primary-text">{{ t('modListTopbar.openClinicDashboard') }}</span>
-            <select
-                v-model="pickedClinicId"
-                class="field max-w-md"
-                data-testid="mod-clinic-dashboard-picker"
-                :disabled="clinics === undefined || clinics === null || clinics.length === 0"
-                @change="openClinic"
-            >
-                <option
-                    value=""
-                    disabled
-                >
-                    {{ placeholderLabel }}
-                </option>
-                <option
-                    v-for="clinic in clinics ?? []"
-                    :key="clinic.facilityId"
-                    :value="clinic.facilityId"
-                >
-                    {{ clinic.clinicName }}
-                </option>
-            </select>
-        </label>
         <ChikoLoader
             v-if="clinics === undefined"
             size="sm"
             hide-label
         />
+        <p
+            v-else-if="clinics === null"
+            class="field-error"
+            role="alert"
+            data-testid="mod-clinic-accounts-error"
+        >
+            {{ t('modListTopbar.clinicsLoadError') }}
+        </p>
+        <p
+            v-else-if="clinics.length === 0"
+            class="text-primary-text-muted"
+            data-testid="mod-clinic-accounts-empty"
+        >
+            {{ t('modListTopbar.noBookingClinics') }}
+        </p>
+        <ul
+            v-else
+            class="flex max-w-2xl flex-col divide-y divide-accent-bg rounded-lg border border-accent-bg"
+        >
+            <li
+                v-for="clinic in clinics"
+                :key="clinic.facilityId"
+            >
+                <NuxtLink
+                    :to="clinicAccountPath(clinic.facilityId)"
+                    class="flex items-center justify-between gap-3 px-4 py-3 font-medium text-primary-text
+                    transition-colors hover:bg-accent-bg/50 hover:text-primary focus-visible:bg-accent-bg/50"
+                    :data-testid="`mod-clinic-account-link-${clinic.facilityId}`"
+                >
+                    <span class="min-w-0 wrap-break-word">{{ clinic.clinicName }}</span>
+                    <span
+                        class="shrink-0 text-primary-text-muted"
+                        aria-hidden="true"
+                    >›</span>
+                </NuxtLink>
+            </li>
+        </ul>
     </section>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
-import { navigateTo, useI18n } from '#imports'
+import { onMounted, ref } from 'vue'
+import { useI18n } from '#imports'
 import ChikoLoader from '@findadoc/web-base/components/common/ChikoLoader.vue'
-import { clinicDashboardUrl } from '~/utils/adminAccess'
 import { fetchClinicAccounts, type ClinicAccount } from '~/utils/clinicAccounts'
+import { clinicAccountPath } from '~/utils/moderationRoutes'
 
-/**
- * Admins pick a clinic and open its dashboard on the site to invite the owner and staff, or to turn
- * interpretation on. An admin who is not a member of that clinic sees no bookings there.
- */
+/** Every clinic with a booking account. Each opens its account page here in the admin app. */
 const { t } = useI18n()
-const siteOrigin = useSiteOrigin()
 // undefined while the request is in flight, null when it failed.
 const clinics = ref<ClinicAccount[] | null | undefined>(undefined)
-
-const placeholderLabel = computed(() => {
-    if (clinics.value === undefined) {
-        return t('common.loading')
-    }
-    if (clinics.value === null) {
-        return t('modListTopbar.clinicsLoadError')
-    }
-    return clinics.value.length === 0
-        ? t('modListTopbar.noBookingClinics')
-        : t('modListTopbar.chooseClinic')
-})
-const pickedClinicId = ref('')
-
-async function openClinic(): Promise<void> {
-    if (pickedClinicId.value === '') {
-        return
-    }
-    await navigateTo(clinicDashboardUrl(siteOrigin, pickedClinicId.value), { external: true })
-}
 
 onMounted(async () => {
     clinics.value = await fetchClinicAccounts()

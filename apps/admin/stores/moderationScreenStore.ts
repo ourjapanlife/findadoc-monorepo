@@ -7,7 +7,8 @@ export enum ModerationScreen {
     EditSubmission = 'EDIT_SUBMISSION',
     CreateFacility = 'CREATE_FACILITY',
     EditHealthcareProfessional = 'EDIT_HEALTHCARE_PROFESSIONAL',
-    EditFacility = 'EDIT_FACILITY'
+    EditFacility = 'EDIT_FACILITY',
+    ClinicAccount = 'CLINIC_ACCOUNT'
 }
 
 export enum ModSubmissionSectionIds {
@@ -60,6 +61,10 @@ export const useModerationScreenStore = defineStore(
             return activeScreen.value === ModerationScreen.EditFacility
         }
 
+        function clinicAccountScreenIsActive() {
+            return activeScreen.value === ModerationScreen.ClinicAccount
+        }
+
         return {
             activeScreen,
             ModerationScreen,
@@ -69,7 +74,8 @@ export const useModerationScreenStore = defineStore(
             createFacilityScreenIsActive,
             editSubmissionScreenIsActive,
             editHealthcareProfessionalScreenIsActive,
-            editFacilityScreenIsActive
+            editFacilityScreenIsActive,
+            clinicAccountScreenIsActive
         }
     }
 )

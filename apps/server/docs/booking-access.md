@@ -28,16 +28,18 @@ Where both may do something, such as listing a clinic's members, the code says
 Booking left preview in #192. Only a clinic member opens a clinic's
 bookings, appointments, intake answers, uploads, calendar, and settings. An
 admin who is not a member of the clinic gets `UNAUTHORIZED` (403) from every
-one of those resolvers, and the services return nothing for them. An admin opens a clinic's
-dashboard to set up its account: `bookingClinic` (with `role: null`, `isAdmin: true`,
-and a `requestedCount` of 0), `bookingSettings` (durations, forms, languages,
-and interpretation, never a patient answer), `clinicMembers`,
-`inviteClinicMember`, `removeClinicMember`, and `setBookingInterpretation`.
-`bookingClinics` lists every clinic set up for booking for that picker.
+one of those resolvers, and the services return nothing for them. An admin sets up a clinic's
+account in the admin app (`/clinics/{facilityId}`), not on the clinic's dashboard: `bookingClinic`
+(with `role: null`, `isAdmin: true`, and a `requestedCount` of 0), `bookingSettings` (durations,
+forms, languages, interpretation, and SMS, never a patient answer), `clinicMembers`,
+`inviteClinicMember`, `removeClinicMember`, `setBookingInterpretation`, and `setBookingSms`.
+`bookingClinics` lists every clinic set up for booking for the admin app's list. On the site, an
+admin who is not a member of a clinic sees no tab on its dashboard; the owner's Team tab invites
+and removes staff only.
 
 An admin who needs to see a clinic's bookings, for a demo or for support the
 clinic asked for, invites their own email to that clinic. The membership is a
-row the clinic's owner can see on the Team tab and remove. Locally, use the
+row the clinic's owner can see on the Team tab, and that an admin removes in the admin app. Locally, use the
 same invite, or `pnpm --filter @findadoc/server e2e:clinic-owner <auth0 sub> <facility id>`
 (see [booking-showcase.md](./booking-showcase.md)).
 

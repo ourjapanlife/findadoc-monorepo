@@ -42,7 +42,7 @@ Cancel (+reason) ─────▶ CANCELLED by the patient (slot freed)       
 - **`requested` and `confirmed` hold the time.** As soon as a request is declined or cancelled, the time is offered on the Book page again.
 - A patient can cancel until the visit starts. A closed appointment (declined, cancelled, completed) can't be reopened.
 - **The manage link works without email.** It is on the success screen, and the same link is in the confirmation email. Anyone with the link can view and cancel that one booking, so treat it like a password.
-- Who can open the dashboard: clinic owners and staff see their own clinic once they're invited and sign in. An admin who is not a member sees only the Team tab, to invite members and turn interpretation on; never a booking (#192). Moderators do not see bookings.
+- Who can open the dashboard: clinic owners and staff see their own clinic once they're invited and sign in. An admin who is not a member sees no tab there, and never a booking (#192); admins invite members and turn interpretation and SMS on in the admin app's **Clinic accounts**. Moderators do not see bookings.
 
 ## 2. Email
 
@@ -55,7 +55,7 @@ SES has production access (#157), so mail goes to any address.
 
 Clinic notices go to the clinic's members only (#161). A clinic with no members gets no notice; the request still shows in its dashboard and in moderation. Directory contacts (clinic-page doctors, the facility contact email, linked professionals) are never emailed.
 
-**For a production demo, use internal addresses only**: invite your own address as a member of the showcase clinic (Dashboard → Team), and type an internal address as the demo patient. Member emails get clinic notices even before the invite is claimed.
+**For a production demo, use internal addresses only**: invite your own address as a member of the showcase clinic (admin app → Clinic accounts), and type an internal address as the demo patient. Member emails get clinic notices even before the invite is claimed.
 
 ## 3. Where to run the demo
 
@@ -89,7 +89,7 @@ From the repo root, on this branch.
 3. **Two browser windows:**
    - **Patient window**: a private or incognito window, signed out.
    - **Clinic window**: a normal window. Sign in at `http://localhost:3000`. Local runs use real Auth0; there is no auth bypass. Admins no longer see bookings (#192), so make your account an owner of the showcase clinic, either way:
-     - As an admin: the admin app (`pnpm dev:admin`) → **Clinic accounts** → the showcase → Team → invite your own verified email as **Owner**, then reload. Your sign-in claims it.
+     - As an admin: the admin app (`pnpm dev:admin`) → **Clinic accounts** → the showcase → invite your own verified email as **Owner**, then reload the clinic dashboard on the site. Your sign-in claims it.
      - Any account: copy your Auth0 sub (Auth0 dashboard → User Management → Users), then run `pnpm --filter @findadoc/server e2e:clinic-owner '<your Auth0 sub>' c32c316a-a368-499b-abaf-c5c973cb67e5`. It only runs against the local database.
      `pnpm dev:seeded` resets the database, so do this again after each reseed.
 4. **Unlock the clinic page.** It's in preview, and the preview cookie is per host. In **both** windows open
@@ -99,7 +99,7 @@ From the repo root, on this branch.
 ## 5. Night-before setup: production (only if #153 is deployed)
 
 1. `pnpm db:push` has applied `20261029150000_booking_access_lifecycle.sql`.
-2. As an admin, open `https://www.findadoc.jp/clinic-dashboard/c32c316a-a368-499b-abaf-c5c973cb67e5` → **Team** and invite your own email as **Owner**. Reload: your sign-in claims it, and notices for the showcase go to you. The clinic's other owners can see and remove that membership. Remove it after the demo.
+2. As an admin, open `https://admin.findadoc.jp/clinics/c32c316a-a368-499b-abaf-c5c973cb67e5` and invite your own email as **Owner**. Open the showcase dashboard on the site: your sign-in claims it, and notices for the showcase go to you. The clinic's other owners can see that membership. Remove it in the admin app after the demo.
 3. As that owner, open **Settings**. Save visit lengths and the intake form (the defaults are filled in), then set **Weekly hours**. Production has no settings and no open times until you do. Close any day you don't want offered on the **Calendar**.
 4. Use an internal address for the demo patient (section 2).
 5. Open `https://multilingual-online-clinic.findadoc.jp/?preview=1` in both windows.
@@ -174,10 +174,10 @@ Playwright runs 1, 5, 6, 7, 8, 10, and 12 on every pull request against the seed
 | 18 | Settings | Untick 15 min, change default form, save | Book page follows both |
 | 19 | `?form=` | `?form=findadoc-intake-v1`, then `?form=nope` | Standard form; unknown id falls back to the default |
 | 20 | Signed out dashboard | Patient window → `/clinic-dashboard/c32c316a-…` | Sign-in screen, no data |
-| 21 | Admin has no bookings | As an admin who is not a member, open the showcase dashboard, then add `?tab=requests` and `&booking=<any id>` | Only the Team tab and the interpretation switch; no requests, calendar, or booking. A moderator sees no Clinic accounts link |
+| 21 | Admin has no bookings | As an admin who is not a member, open the showcase dashboard, then add `?tab=requests` and `&booking=<any id>` | No tab and no booking: the page says this account has no access. A moderator sees no Clinic accounts link in the admin app |
 | 22 | Languages | Book in Japanese and one other language | All new screens translated; the manage link keeps the language |
 | 23 | Account menu | Sign in as a clinic owner or staff | The account menu shows **Clinic dashboard** with the number of requested appointments; confirming one lowers it |
-| 24 | Admin clinic accounts | `/clinics` in the admin app as an admin, choose a clinic | That clinic's Team tab opens; inviting yourself as owner shows the bookings after a reload |
+| 24 | Admin clinic accounts | `/clinics` in the admin app as an admin, choose a clinic | The clinic's account opens there with its members, interpretation, and SMS; inviting yourself as owner shows the bookings on the site dashboard |
 
 Clinic-member tests need a membership. Invite claiming needs the Auth0 email claims (see booking-access.md). To attach your Auth0 user id directly instead (local database only):
 
@@ -194,10 +194,10 @@ Sign in with that account (admin or not). You see only the showcase clinic. Any 
 | `pnpm db:start`: "Port 54322 is taken by the Docker container supabase_db_findadoc-server" | Old Supabase stack on 54322 | Section 4 step 1, or run on another port with `PGPORT` |
 | Book page: no times | No open hours in range | Check Settings → Weekly hours and closures on the calendar, or re-seed locally |
 | Clinic subdomain doesn't show the clinic page | Preview cookie missing on that host | Open `…/?preview=1` once in that window |
-| Dashboard: "This account is not linked to a clinic yet", or an admin sees only Team | No claimed membership for this clinic | Invite yourself as owner from Team, or run `e2e:clinic-owner` locally (section 4) |
+| Dashboard: "This account is not linked to a clinic yet", or an admin sees no tab | No claimed membership for this clinic | Invite yourself as owner in the admin app's Clinic accounts, or run `e2e:clinic-owner` locally (section 4) |
 | Dashboard keeps showing "Sign in" | Auth0 session is per origin | Sign in on `localhost:3000` / `www.findadoc.jp`, not the clinic subdomain |
 | Request shows **Notify failed** | SES rejected the patient address | Check the address; the patient can use the manage link |
-| Clinic gets no email in production | The clinic has no members | Invite one (Team tab); section 2 |
+| Clinic gets no email in production | The clinic has no members | Invite one (admin app, Clinic accounts); section 2 |
 | Times look shifted | Calendar uses your computer's time zone (#163) | Set your computer to Japan time for the demo |
 | Can't find the manage link later | It's only shown once and emailed | Locally: API terminal, `Booking email logged` → `textBody` |
 
