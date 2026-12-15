@@ -22,9 +22,10 @@ export const API_STAGING_DOMAIN = 'api-staging.findadoc.jp'
 export const API_DOMAIN = 'api.findadoc.jp'
 
 // Amplify apps whose `main` and `pr-<n>` branches may call the API from a browser (AMPLIFY_APP_IDS).
-// d3o8dt1mgc3ta1 is findadoc-web, the AmplifyAppId output of FindadocWeb. A new web app adds its id here.
-// A plain list, not a cross-stack reference, so FindadocWeb can change without an export in use.
-export const API_AMPLIFY_APP_IDS = ['d3o8dt1mgc3ta1']
+// Each is an AmplifyAppId stack output: d3o8dt1mgc3ta1 is findadoc-web (FindadocWeb), and
+// d3pey48152keu7 is findadoc-admin (FindadocAdmin). A new web app adds its id here.
+// A plain list, not a cross-stack reference, so a stack can change without an export in use.
+export const API_AMPLIFY_APP_IDS = ['d3o8dt1mgc3ta1', 'd3pey48152keu7']
 
 // The MCP server serves mcp-staging first. mcp.findadoc.jp moves at the cutover.
 export const MCP_STAGING_DOMAIN = 'mcp-staging.findadoc.jp'
