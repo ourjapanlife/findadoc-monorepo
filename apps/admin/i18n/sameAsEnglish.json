@@ -7,6 +7,7 @@
         "paymentOptions.brands.jcb",
         "paymentOptions.brands.dinersClub",
         "paymentOptions.brands.unionPay",
-        "paymentOptions.brands.payPay"
+        "paymentOptions.brands.payPay",
+        "clinicAccount.emailPlaceholder"
     ]
 }

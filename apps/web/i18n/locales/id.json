@@ -1528,12 +1528,10 @@
     "members": {
       "heading": "Tim",
       "help": "Orang yang diundang di sini dapat melihat permintaan klinik ini dan mengedit kalendernya setelah masuk dengan email tersebut.",
-      "adminHelp": "Anda sedang menyiapkan akun klinik ini. Undang pemiliknya di sini. Anda tidak dapat melihat pemesanan klinik ini kecuali Anda anggotanya.",
       "active": "Sudah masuk",
       "pending": "Diundang",
       "remove": "Hapus",
       "removeConfirm": "Hapus {email} dari klinik ini?",
-      "role": "Peran",
       "invite": "Undang",
       "invited": "{email} telah diundang"
     },

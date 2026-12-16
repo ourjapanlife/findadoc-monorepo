@@ -9,7 +9,7 @@ Moderation lives here. Each list has its own path, and each record its own page:
 | `/submissions`, `/submissions/{id}` | Submissions, and the review form for one |
 | `/facilities`, `/facilities/new`, `/facilities/{id}` | Facilities, the create form, and the edit form |
 | `/healthcare-professionals`, `/healthcare-professionals/new`, `/healthcare-professionals/{id}` | Healthcare professionals, the create form, and the edit form |
-| `/clinics` | Clinic accounts (admins only). Picking a clinic opens its dashboard on the site. |
+| `/clinics`, `/clinics/{facilityId}` | Clinic accounts (admins only), and one clinic's account: invite or remove its owner and staff, and turn interpretation or SMS on. The clinic's booking dashboard stays on the site. |
 
 `moderationRoute` in `apps/admin/utils/moderationRoutes.ts` maps a path to its screen. Moderation lives only here. The site has no My page: `/my-page` is a 404, and only clinic owners and staff sign in there, for their clinic dashboard. The submissions list opens on New and User feedback, the work waiting for a moderator.
 

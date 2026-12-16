@@ -2,7 +2,7 @@
     <div class="flex flex-col gap-3">
         <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <h1
-                class="displayed-section-header text-xl font-semibold text-primary-text md:text-2xl"
+                class="displayed-section-header text-xl font-semibold text-primary-text md:text-2xl lg:shrink-0"
             >
                 {{ listHeading(moderationSubmissionsStore.selectedModerationListViewChosen) }}
             </h1>

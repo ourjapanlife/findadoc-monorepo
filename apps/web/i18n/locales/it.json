@@ -1528,12 +1528,10 @@
     "members": {
       "heading": "Squadra",
       "help": "Le persone invitate qui possono vedere le richieste della clinica e modificarne il calendario dopo aver effettuato l'accesso con quell'e-mail.",
-      "adminHelp": "Stai configurando l'account di questa clinica. Invita qui il titolare. Non puoi vedere le prenotazioni di questa clinica a meno che tu non ne sia membro.",
       "active": "Accesso effettuato",
       "pending": "Invitato",
       "remove": "Rimuovi",
       "removeConfirm": "Rimuovere {email} da questa clinica?",
-      "role": "Ruolo",
       "invite": "Invita",
       "invited": "{email} invitato"
     },

@@ -1528,12 +1528,10 @@
     "members": {
       "heading": "Team",
       "help": "People invited here can see this clinic's requests and edit its calendar after they sign in with that email.",
-      "adminHelp": "You are setting up this clinic's account. Invite its owner here. You cannot see this clinic's bookings unless you are a member.",
       "active": "Signed in",
       "pending": "Invited",
       "remove": "Remove",
       "removeConfirm": "Remove {email} from this clinic?",
-      "role": "Role",
       "invite": "Invite",
       "invited": "Invited {email}"
     },

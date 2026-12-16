@@ -56,6 +56,12 @@
                 <ModCreateHealthcareProfessionalSection />
             </form>
         </div>
+        <div
+            v-if="moderationScreenStore.clinicAccountScreenIsActive() && currentRoute !== null"
+            class="relative md:h-full md:min-h-0 md:overflow-y-auto"
+        >
+            <ModClinicAccount :facility-id="currentRoute.id" />
+        </div>
     </div>
 </template>
 
@@ -145,6 +151,7 @@ async function setActiveScreenBasedOnRoute() {
             break
         case ModerationScreen.CreateHealthcareProfessional:
         case ModerationScreen.CreateFacility:
+        case ModerationScreen.ClinicAccount:
             moderationScreenStore.setActiveScreen(target.screen)
             break
         default:

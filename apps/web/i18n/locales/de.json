@@ -1522,12 +1522,10 @@
     "members": {
       "heading": "Praxisteam",
       "help": "Hier eingeladene Personen sehen nach der Anmeldung mit dieser E-Mail die Anfragen der Praxis und können ihren Kalender bearbeiten.",
-      "adminHelp": "Sie richten das Konto dieser Praxis ein. Laden Sie hier die Inhaberin oder den Inhaber ein. Die Buchungen dieser Praxis sehen Sie nur, wenn Sie Mitglied sind.",
       "active": "Angemeldet",
       "pending": "Eingeladen",
       "remove": "Entfernen",
       "removeConfirm": "{email} aus dieser Praxis entfernen?",
-      "role": "Rolle",
       "invite": "Einladen",
       "invited": "{email} eingeladen"
     },

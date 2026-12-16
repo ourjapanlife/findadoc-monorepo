@@ -34,6 +34,11 @@ export function facilityPath(facilityId: string): string {
     return `/${MODERATION_SECTION.facilities}/${encodeURIComponent(facilityId)}`
 }
 
+/** One clinic's account: its members and add-ons. */
+export function clinicAccountPath(facilityId: string): string {
+    return `/${MODERATION_SECTION.clinics}/${encodeURIComponent(facilityId)}`
+}
+
 export function healthcareProfessionalPath(professionalId: string): string {
     return `/${MODERATION_SECTION.healthcareProfessionals}/${encodeURIComponent(professionalId)}`
 }
@@ -49,7 +54,8 @@ export type ModerationRoute = {
 const EDIT_SCREEN: Partial<Record<ModerationSection, ModerationScreen>> = {
     [MODERATION_SECTION.submissions]: ModerationScreen.EditSubmission,
     [MODERATION_SECTION.facilities]: ModerationScreen.EditFacility,
-    [MODERATION_SECTION.healthcareProfessionals]: ModerationScreen.EditHealthcareProfessional
+    [MODERATION_SECTION.healthcareProfessionals]: ModerationScreen.EditHealthcareProfessional,
+    [MODERATION_SECTION.clinics]: ModerationScreen.ClinicAccount
 }
 
 const CREATE_SCREEN: Partial<Record<ModerationSection, ModerationScreen>> = {
@@ -60,6 +66,7 @@ const CREATE_SCREEN: Partial<Record<ModerationSection, ModerationScreen>> = {
 /**
  * The moderation screen a path opens, or null when the path is not a moderation page.
  * `/facilities` is the list, `/facilities/new` the create form, and `/facilities/{id}` the edit form.
+ * `/clinics/{facilityId}` is one clinic's account.
  */
 export function moderationRoute(path: string): ModerationRoute | null {
     const [view, id, ...rest] = path.split('/').filter(segment => segment !== '')

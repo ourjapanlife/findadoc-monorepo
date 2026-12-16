@@ -1528,12 +1528,10 @@
     "members": {
       "heading": "Nhóm",
       "help": "Người được mời ở đây có thể xem yêu cầu của phòng khám và chỉnh sửa lịch sau khi đăng nhập bằng email đó.",
-      "adminHelp": "Bạn đang thiết lập tài khoản cho phòng khám này. Hãy mời chủ phòng khám tại đây. Bạn không thể xem lịch hẹn của phòng khám này trừ khi bạn là thành viên.",
       "active": "Đã đăng nhập",
       "pending": "Đã mời",
       "remove": "Xóa",
       "removeConfirm": "Xóa {email} khỏi phòng khám này?",
-      "role": "Vai trò",
       "invite": "Mời",
       "invited": "Đã mời {email}"
     },

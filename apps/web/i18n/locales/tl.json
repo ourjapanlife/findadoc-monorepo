@@ -1528,12 +1528,10 @@
     "members": {
       "heading": "Koponan",
       "help": "Ang mga inimbitahan dito ay makakakita ng mga kahilingan ng klinika at makakapag-edit ng kalendaryo nito pagkatapos mag-sign in gamit ang email na iyon.",
-      "adminHelp": "Inaayos mo ang account ng klinikang ito. Imbitahan dito ang may-ari nito. Hindi mo makikita ang mga booking ng klinikang ito maliban kung miyembro ka.",
       "active": "Naka-sign in",
       "pending": "Inimbitahan",
       "remove": "Alisin",
       "removeConfirm": "Alisin si {email} sa klinikang ito?",
-      "role": "Tungkulin",
       "invite": "Imbitahan",
       "invited": "Inimbitahan si {email}"
     },

@@ -30,11 +30,27 @@
         >
             <ModCreateFacilityOrProfessionalTopbar />
         </div>
+        <div
+            v-if="moderationScreenStore.clinicAccountScreenIsActive()"
+            class="flex w-full min-w-0 items-center"
+        >
+            <NuxtLink
+                :to="moderationListPath(MODERATION_SECTION.clinics)"
+                class="btn btn-secondary btn-sm"
+                data-testid="mod-clinic-account-back"
+            >
+                <span aria-hidden="true">‹</span>
+                {{ t('clinicAccount.back') }}
+            </NuxtLink>
+        </div>
     </div>
 </template>
 
 <script setup lang="ts">
+import { useI18n } from '#imports'
 import { useModerationScreenStore } from '~/stores/moderationScreenStore'
+import { MODERATION_SECTION, moderationListPath } from '~/utils/moderationRoutes'
 
+const { t } = useI18n()
 const moderationScreenStore = useModerationScreenStore()
 </script>

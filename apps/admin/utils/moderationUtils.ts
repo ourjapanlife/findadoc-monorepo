@@ -34,6 +34,8 @@ export function moderationSectionForScreen(activeScreen: ModerationScreen): Mode
         case ModerationScreen.EditHealthcareProfessional:
         case ModerationScreen.CreateHealthcareProfessional:
             return 'healthcare-professionals'
+        case ModerationScreen.ClinicAccount:
+            return 'clinics'
         default:
             return 'submissions'
     }

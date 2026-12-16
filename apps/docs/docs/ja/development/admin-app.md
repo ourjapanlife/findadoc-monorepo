@@ -9,7 +9,7 @@
 | `/submissions`、`/submissions/{id}` | 投稿の一覧と、一件の確認フォーム |
 | `/facilities`、`/facilities/new`、`/facilities/{id}` | 施設の一覧、作成フォーム、編集フォーム |
 | `/healthcare-professionals`、`/healthcare-professionals/new`、`/healthcare-professionals/{id}` | 医療従事者の一覧、作成フォーム、編集フォーム |
-| `/clinics` | クリニックのアカウント（管理者のみ）。クリニックを選ぶと、サイト上のそのクリニックのダッシュボードが開きます。 |
+| `/clinics`、`/clinics/{facilityId}` | クリニックのアカウントの一覧（管理者のみ）と、1つのクリニックのアカウント。オーナーやスタッフの招待と削除、通訳やSMSの有効化ができます。クリニックの予約ダッシュボードはサイトに残ります。 |
 
 パスと画面の対応は `apps/admin/utils/moderationRoutes.ts` の `moderationRoute` が決めます。モデレーションはこのアプリにしかありません。サイトにはマイページがなく、`/my-page` は404です。サイトにサインインするのは、自分のクリニックのダッシュボードを使うクリニックのオーナーとスタッフだけです。投稿の一覧は、モデレーターの対応を待っている「新規」と「ユーザーからの指摘」を表示した状態で開きます。
 

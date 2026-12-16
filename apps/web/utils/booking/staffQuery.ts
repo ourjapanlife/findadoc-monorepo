@@ -107,7 +107,6 @@ const CLINIC_FIELDS = `
   clinicName
   clinicSiteSlug
   role
-  isAdmin
   requestedCount
   takesPayment
   ${CLINIC_BRANDING_FIELDS}
@@ -322,14 +321,6 @@ const updateStatusMutation = gql`
 const myClinicsQuery = gql`
   query MyBookingClinics {
     myBookingClinics {
-      ${CLINIC_FIELDS}
-    }
-  }
-`
-
-const allClinicsQuery = gql`
-  query BookingClinics {
-    bookingClinics {
       ${CLINIC_FIELDS}
     }
   }
@@ -574,11 +565,6 @@ export async function fetchMyBookingClinics(): Promise<BookingClinic[] | null> {
 }
 
 /** Every clinic set up for booking, for admins setting up clinic accounts. Null when the request failed. */
-export async function fetchAllBookingClinics(): Promise<BookingClinic[] | null> {
-    const data = await request<{ bookingClinics: BookingClinic[] }>(allClinicsQuery, {}, READ)
-    return data === null ? null : data.bookingClinics ?? []
-}
-
 export async function fetchBookingClinic(facilityId: string): Promise<BookingClinic | null> {
     const data = await request<{ bookingClinic: BookingClinic | null }>(clinicQuery, { facilityId }, READ)
     return data?.bookingClinic ?? null

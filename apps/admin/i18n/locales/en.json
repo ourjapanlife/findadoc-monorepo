@@ -16,7 +16,7 @@
             "submissions": "Review new and changed listings from the public form.",
             "facilities": "Edit, hide, and archive clinics and hospitals.",
             "healthcare-professionals": "Edit doctors and dentists, their names, and their licenses.",
-            "clinics": "Set up clinic accounts: members and interpretation."
+            "clinics": "Set up clinic accounts: members, interpretation, and SMS."
         },
         "session": {
             "loadingTitle": "Checking your account",
@@ -31,6 +31,37 @@
             "message": "There is no admin page at this address.",
             "home": "Go to the admin home"
         }
+    },
+    "clinicAccount": {
+        "back": "All clinic accounts",
+        "loadError": "Could not load this clinic's account. Try again.",
+        "retry": "Try again",
+        "notFound": "This clinic has no booking account.",
+        "idLabel": "Facility ID",
+        "membersHeading": "Members",
+        "membersRefreshFailed": "The change was saved, but the member list could not be refreshed, so it may be out of date.",
+        "membersHelp": "An owner or staff member signs in on the site with the invited email and opens this clinic's dashboard. An owner can invite more staff there. You do not see this clinic's bookings unless you are a member.",
+        "noMembers": "No one is invited yet. Invite the clinic's owner first.",
+        "email": "Email",
+        "emailPlaceholder": "name{'@'}example.com",
+        "role": "Role",
+        "owner": "Owner",
+        "staff": "Staff",
+        "signedIn": "Signed in",
+        "invitedStatus": "Invited",
+        "invite": "Invite",
+        "invited": "Invited {email}",
+        "remove": "Remove",
+        "removeConfirm": "Remove {email} from this clinic?",
+        "addOnsHeading": "Add-ons",
+        "addOnsHelp": "Find a Doc turns these on for a clinic. The clinic's owner sees them in Settings but cannot change them.",
+        "interpretation": "Interpretation",
+        "interpretationHelp": "Any doctor can see patients in every language the clinic offers. Turning it on adds one interpreter for every language at every open time. The owner then sets the languages and hours in Settings.",
+        "sms": "Text messages (SMS)",
+        "smsHelp": "Patients may also choose text messages on the Book page. A patient who chooses SMS may leave the email blank, so some requests have a phone number only.",
+        "cannotChange": "This account cannot change it.",
+        "saved": "Saved",
+        "saveFailed": "Could not save. Try again."
     },
     "careServices": {
         "listLabel": "Services",
@@ -277,9 +308,7 @@
         "healthcareProfessionals": "Healthcare Professionals",
         "facilities": "Facilities",
         "licenseReview": "Needs license review",
-        "openClinicDashboard": "Open a clinic dashboard",
-        "clinicAccountsHelp": "Open a clinic to invite its owner and staff, or to turn interpretation on. You do not see a clinic's bookings unless you are a member of that clinic.",
-        "chooseClinic": "Choose a clinic",
+        "clinicAccountsHelp": "Choose a clinic to invite its owner and staff, or to turn interpretation or SMS on. You do not see a clinic's bookings unless you are a member of that clinic.",
         "noBookingClinics": "No clinics take bookings yet",
         "clinicsLoadError": "Could not load clinics",
         "nameReview": "Needs name review",
