@@ -94,6 +94,20 @@ test.describe('Clinic accounts', () => {
         await expect(page).toHaveURL(/\/clinics$/)
     })
 
+    test('lists clinics in the admin table: the whole row opens, search filters by name or ID', async ({ page }) => {
+        await routeApi(page, fakeClinicApi().answer)
+        await page.goto('/clinics')
+
+        const search = page.getByTestId('mod-submission-search-input')
+        await search.fill('no such clinic')
+        await expect(page.getByTestId('mod-table-no-results')).toBeVisible()
+        await search.fill(CLINIC.facilityId)
+        await expect(page.getByTestId(`mod-clinic-account-link-${CLINIC.facilityId}`)).toBeVisible()
+
+        await page.getByRole('cell', { name: CLINIC.facilityId }).click()
+        await expect(page).toHaveURL(new RegExp(`/clinics/${CLINIC.facilityId}$`))
+    })
+
     test('invites a member with the chosen role, then removes them after asking', async ({ page }) => {
         const api = fakeClinicApi()
         await routeApi(page, api.answer)

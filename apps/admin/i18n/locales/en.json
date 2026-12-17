@@ -697,7 +697,8 @@
         "noResults": "No results for '{q}'",
         "loading": "Loading the list",
         "emptyFacilities": "No facilities to show.",
-        "emptyProfessionals": "No healthcare professionals to show."
+        "emptyProfessionals": "No healthcare professionals to show.",
+        "facilityId": "Facility ID"
     },
     "openingHours": {
         "title": "Opening hours",

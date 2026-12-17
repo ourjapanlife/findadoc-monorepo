@@ -1,7 +1,7 @@
 import { PublishCommand, SNSClient } from '@aws-sdk/client-sns'
 import { FacilityCorrectionReason } from '@findadoc/graphql'
 import { envVariables } from '../../utils/environmentVariables.js'
-import { siteOrigin } from '../booking/links.js'
+import { adminOrigin } from '../booking/links.js'
 import { logger } from '../logger.js'
 import { SUBMISSION_KIND, type SubmissionKindEnum } from '../typeDefs/kyselyTypes.js'
 
@@ -12,7 +12,7 @@ import { SUBMISSION_KIND, type SubmissionKindEnum } from '../typeDefs/kyselyType
  * Slack (infra/lib/alertsStack.ts). A Slack webhook would not work: hooks.slack.com has
  * no IPv6 address, and the API VPC has no IPv4 NAT. SNS has a dual-stack endpoint.
  *
- * The message carries the kind, the time, a moderation link, and only facts that are not
+ * The message carries the kind, the time, a link to the submission in the admin app, and only facts that are not
  * visitor free text: the listed clinic's directory name and the correction reasons. A
  * submission is unmoderated public input, so its doctor name, Maps link, and notes stay
  * out of Slack.
@@ -33,8 +33,9 @@ export function submissionsTopic(): { arn: string, region: string } | undefined 
     return region === undefined ? undefined : { arn, region }
 }
 
+/** The submission in the admin app. Keep in sync with apps/admin/utils/moderationRoutes.ts `submissionPath`. */
 export function submissionModerationUrl(submissionId: string): string {
-    return `${siteOrigin()}/my-page/edit-submission/${encodeURIComponent(submissionId)}`
+    return `${adminOrigin()}/submissions/${encodeURIComponent(submissionId)}`
 }
 
 /** What the Slack notice may say about a new submission. Never visitor free text. */
@@ -96,7 +97,7 @@ function noticeLines(notice: SubmissionNotice): string[] {
     if (time !== undefined) {
         lines.push(`*Submitted:* ${time}`)
     }
-    lines.push(`*<${submissionModerationUrl(notice.id)}|Open submission in moderation →>*`)
+    lines.push(`*<${submissionModerationUrl(notice.id)}|Open submission in admin →>*`)
     return lines
 }
 

@@ -10,6 +10,8 @@ import { envVariables } from '../../utils/environmentVariables.js'
 
 const PRODUCTION_SITE_ORIGIN = 'https://www.findadoc.jp'
 const LOCAL_SITE_ORIGIN = 'http://localhost:3000'
+const PRODUCTION_ADMIN_ORIGIN = 'https://admin.findadoc.jp'
+const LOCAL_ADMIN_ORIGIN = 'http://localhost:3001'
 // Find a Doc for Clinics (apps/clinics), where clinic staff manage bookings.
 const PRODUCTION_CLINICS_ORIGIN = 'https://clinics.findadoc.jp'
 const LOCAL_CLINICS_ORIGIN = 'http://localhost:3002'
@@ -32,6 +34,11 @@ export function siteOrigin(): string {
 /** CLINICS_URL when it is an absolute http(s) origin. */
 export function clinicsOrigin(): string {
     return configuredOrigin(envVariables.clinicsURL(), PRODUCTION_CLINICS_ORIGIN, LOCAL_CLINICS_ORIGIN)
+}
+
+/** ADMIN_URL when it is an absolute http(s) origin, else the admin app for this environment. */
+export function adminOrigin(): string {
+    return configuredOrigin(envVariables.adminURL(), PRODUCTION_ADMIN_ORIGIN, LOCAL_ADMIN_ORIGIN)
 }
 
 function localePrefix(locale: string): string {

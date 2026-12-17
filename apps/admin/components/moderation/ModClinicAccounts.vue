@@ -1,69 +1,106 @@
 <template>
     <section
-        class="relative flex flex-col gap-4 p-4 md:h-full md:min-h-0 md:overflow-y-auto md:p-5"
+        class="relative flex flex-col md:h-full md:min-h-0"
         data-testid="mod-clinic-accounts"
     >
-        <p class="max-w-2xl text-sm text-primary-text-muted">
+        <p class="max-w-2xl shrink-0 px-3 pt-3 text-sm text-primary-text-muted">
             {{ t('modListTopbar.clinicAccountsHelp') }}
         </p>
-        <ChikoLoader
-            v-if="clinics === undefined"
-            size="sm"
-            hide-label
+        <ModerationDataTable
+            column-storage-key="clinic-accounts"
+            :columns="columns"
+            :rows="pageRows"
+            :empty-label="t('modListTopbar.noBookingClinics')"
+            :loading="clinics === undefined"
+            :error="clinics === null ? t('modListTopbar.clinicsLoadError') : ''"
+            :search="search"
+            :offset="offset"
+            :total-items="filtered.length"
+            :page-size="pageSize"
+            :sort="sort"
+            :selectable="false"
+            :selected-ids="[]"
+            :selected-names="[]"
+            page-selection="none"
+            :pending="false"
+            :results="[]"
+            @update:search="setSearch"
+            @update:offset="offset = $event"
+            @update:page-size="setPageSize"
+            @sort="toggleSort"
+            @retry="load"
+            @clear-search="setSearch('')"
         />
-        <p
-            v-else-if="clinics === null"
-            class="field-error"
-            role="alert"
-            data-testid="mod-clinic-accounts-error"
-        >
-            {{ t('modListTopbar.clinicsLoadError') }}
-        </p>
-        <p
-            v-else-if="clinics.length === 0"
-            class="text-primary-text-muted"
-            data-testid="mod-clinic-accounts-empty"
-        >
-            {{ t('modListTopbar.noBookingClinics') }}
-        </p>
-        <ul
-            v-else
-            class="flex max-w-2xl flex-col divide-y divide-accent-bg rounded-lg border border-accent-bg"
-        >
-            <li
-                v-for="clinic in clinics"
-                :key="clinic.facilityId"
-            >
-                <NuxtLink
-                    :to="clinicAccountPath(clinic.facilityId)"
-                    class="flex items-center justify-between gap-3 px-4 py-3 font-medium text-primary-text
-                    transition-colors hover:bg-accent-bg/50 hover:text-primary focus-visible:bg-accent-bg/50"
-                    :data-testid="`mod-clinic-account-link-${clinic.facilityId}`"
-                >
-                    <span class="min-w-0 wrap-break-word">{{ clinic.clinicName }}</span>
-                    <span
-                        class="shrink-0 text-primary-text-muted"
-                        aria-hidden="true"
-                    >›</span>
-                </NuxtLink>
-            </li>
-        </ul>
     </section>
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from '#imports'
-import ChikoLoader from '@findadoc/web-base/components/common/ChikoLoader.vue'
 import { fetchClinicAccounts, type ClinicAccount } from '~/utils/clinicAccounts'
 import { clinicAccountPath } from '~/utils/moderationRoutes'
+import {
+    DEFAULT_MODERATION_PAGE_SIZE,
+    type ListOrder,
+    type ModerationTableColumn,
+    type ModerationTableRow
+} from '~/utils/moderationTable'
 
-/** Every clinic with a booking account. Each opens its account page here in the admin app. */
-const { t } = useI18n()
+/**
+ * Every clinic with a booking account, in the same table as the other admin lists. The API returns
+ * them all at once, so search, sort, and pages run here.
+ */
+const { t, locale } = useI18n()
 // undefined while the request is in flight, null when it failed.
 const clinics = ref<ClinicAccount[] | null | undefined>(undefined)
+const search = ref('')
+const offset = ref(0)
+const pageSize = ref<number>(DEFAULT_MODERATION_PAGE_SIZE)
+const sort = ref<ListOrder>({ field: 'clinicName', direction: 'asc' })
 
-onMounted(async () => {
-    clinics.value = await fetchClinicAccounts()
+const columns = computed<ModerationTableColumn[]>(() => [
+    { id: 'clinicName', label: t('moderationTable.name'), sortField: 'clinicName' },
+    { id: 'facilityId', label: t('moderationTable.facilityId') }
+])
+
+const filtered = computed(() => {
+    const query = search.value.trim().toLocaleLowerCase()
+    const matching = (clinics.value ?? []).filter(clinic => query === ''
+      || clinic.clinicName.toLocaleLowerCase().includes(query)
+      || clinic.facilityId.toLocaleLowerCase().includes(query))
+    const direction = sort.value.direction === 'asc' ? 1 : -1
+    return [...matching].sort((a, b) => direction * a.clinicName.localeCompare(b.clinicName, locale.value))
 })
+
+const pageRows = computed<ModerationTableRow[]>(() => filtered.value
+    .slice(offset.value, offset.value + pageSize.value)
+    .map(clinic => ({
+        id: clinic.facilityId,
+        href: clinicAccountPath(clinic.facilityId),
+        testId: `mod-clinic-account-link-${clinic.facilityId}`,
+        linkColumn: 'clinicName',
+        cells: { clinicName: clinic.clinicName, facilityId: clinic.facilityId },
+        badges: []
+    })))
+
+function setSearch(value: string) {
+    search.value = value
+    offset.value = 0
+}
+
+function setPageSize(value: number) {
+    pageSize.value = value
+    offset.value = 0
+}
+
+function toggleSort() {
+    sort.value = { field: 'clinicName', direction: sort.value.direction === 'asc' ? 'desc' : 'asc' }
+}
+
+async function load() {
+    clinics.value = undefined
+    clinics.value = await fetchClinicAccounts()
+}
+
+onMounted(load)
 </script>

@@ -58,7 +58,20 @@ describe('new submission Slack notice', () => {
         expect(command).toBeInstanceOf(PublishCommand)
         const input = (command as PublishCommand).input
         expect(input.TopicArn).toBe(TOPIC_ARN)
-        expect(input.Message).toContain(`/my-page/edit-submission/${SUBMISSION_ID}`)
+        expect(input.Message).toContain(`/submissions/${SUBMISSION_ID}`)
+    })
+
+    it('links to the submission in the admin app', () => {
+        vi.stubEnv('ADMIN_URL', 'https://admin.findadoc.jp/')
+        expect(description(LISTING)).toContain(`<https://admin.findadoc.jp/submissions/${SUBMISSION_ID}|`)
+    })
+
+    it('falls back to the admin app for the environment when ADMIN_URL is not an origin', () => {
+        vi.stubEnv('ADMIN_URL', '')
+        vi.stubEnv('NODE_ENV', 'production')
+        expect(description(LISTING)).toContain(`<https://admin.findadoc.jp/submissions/${SUBMISSION_ID}|`)
+        vi.stubEnv('NODE_ENV', 'development')
+        expect(description(LISTING)).toContain(`<http://localhost:3001/submissions/${SUBMISSION_ID}|`)
     })
 
     it('names a clinic correction apart from a new listing', () => {
@@ -78,7 +91,7 @@ describe('new submission Slack notice', () => {
         expect(message.source).toBe('custom')
         expect(Object.keys(message.content).sort()).toEqual(['description', 'textType', 'title'])
         expect(message.content.description).toMatch(
-            /<https?:\/\/[^|]+\/my-page\/edit-submission\/[\w-]+\|Open submission in moderation →>/
+            /<https?:\/\/[^|]+\/submissions\/[\w-]+\|Open submission in admin →>/
         )
     })
 
