@@ -16,22 +16,25 @@
 /stats.js       https://cloud.umami.is/script.js       200
 /api/send       https://gateway.umami.is/api/send      200
 
+# The clinic dashboard moved to Find a Doc for Clinics, which has no locale in
+# its paths. The site signs nobody in, so sign-in goes home.
+/clinic-dashboard           https://clinics.findadoc.jp/              301
+/clinic-dashboard/:id       https://clinics.findadoc.jp/:id           301
+/:locale/clinic-dashboard   https://clinics.findadoc.jp/              301
+/:locale/clinic-dashboard/:id https://clinics.findadoc.jp/:id         301
+/login              /           301
+/login/*            /           301
+/:locale/login      /:locale    301
+/:locale/login/*    /:locale    301
+
 /u/*                /200.html   200
-/login              /200.html   200
-/login/*            /200.html   200
 /book               /200.html   200
 /book/*             /200.html   200
 /dashboard          /200.html   200
-/clinic-dashboard   /200.html   200
-/clinic-dashboard/* /200.html   200
 /:locale/u/*        /200.html   200
-/:locale/login      /200.html   200
-/:locale/login/*    /200.html   200
 /:locale/book       /200.html   200
 /:locale/book/*     /200.html   200
 /:locale/dashboard  /200.html   200
-/:locale/clinic-dashboard   /200.html   200
-/:locale/clinic-dashboard/* /200.html   200
 
 # Clinic and doctor HTML is generated for en-US and ja-JP only. Hub and facet
 # HTML also exists for HUB_PRERENDER_LOCALE_CODES (utils/localePath.ts); Amplify

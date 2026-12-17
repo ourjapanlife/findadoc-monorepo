@@ -1,4 +1,4 @@
-import { isAppointmentDuration } from './durations'
+import { isAppointmentDuration } from '@findadoc/web-base/utils/booking/durations'
 
 export type BookingQuery = {
     duration?: number

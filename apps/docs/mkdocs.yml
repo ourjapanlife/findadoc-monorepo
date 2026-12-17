@@ -81,6 +81,7 @@ nav:
       - Running the Code: development/running-the-code.md
       - Architecture: development/architecture.md
       - Admin App: development/admin-app.md
+      - Clinics App: development/clinics-app.md
       - Production Database: development/production-database.md
       - Translating the Site: development/translation.md
       - Measuring Search: development/seo-measurement.md

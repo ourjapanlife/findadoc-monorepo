@@ -125,7 +125,7 @@ import {
     practitionersForLanguages,
     sortedPractitioners,
     type InterpreterLanguages
-} from '~/utils/booking/practitioners'
+} from '@findadoc/web-base/utils/booking/practitioners'
 import { languageName } from '@findadoc/web-base/utils/languageName'
 
 /**

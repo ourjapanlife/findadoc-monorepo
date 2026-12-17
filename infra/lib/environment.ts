@@ -23,7 +23,8 @@ export const API_DOMAIN = 'api.findadoc.jp'
 
 // Amplify apps whose `main` and `pr-<n>` branches may call the API from a browser (AMPLIFY_APP_IDS).
 // Each is an AmplifyAppId stack output: d3o8dt1mgc3ta1 is findadoc-web (FindadocWeb), and
-// d3pey48152keu7 is findadoc-admin (FindadocAdmin). A new web app adds its id here.
+// d3pey48152keu7 is findadoc-admin (FindadocAdmin). A new web app adds its id here: findadoc-clinics
+// (FindadocClinics) joins after its first deploy prints the id.
 // A plain list, not a cross-stack reference, so a stack can change without an export in use.
 export const API_AMPLIFY_APP_IDS = ['d3o8dt1mgc3ta1', 'd3pey48152keu7']
 
@@ -82,6 +83,10 @@ export const GITHUB_WEB_PREVIEW_ROLE_NAME = 'findadoc-github-web-preview'
 // .github/workflows/admin.yml assumes these roles by name.
 export const GITHUB_ADMIN_DEPLOY_ROLE_NAME = 'findadoc-github-admin-deploy'
 export const GITHUB_ADMIN_PREVIEW_ROLE_NAME = 'findadoc-github-admin-preview'
+
+// .github/workflows/clinics.yml assumes these roles by name.
+export const GITHUB_CLINICS_DEPLOY_ROLE_NAME = 'findadoc-github-clinics-deploy'
+export const GITHUB_CLINICS_PREVIEW_ROLE_NAME = 'findadoc-github-clinics-preview'
 
 // The API connects to RDS as this login role with an IAM auth token, never a password.
 // The migration that creates it runs only on RDS, where the rds_iam role exists.

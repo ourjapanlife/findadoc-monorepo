@@ -138,6 +138,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run admin.yml --ref main
 
+      # And for the clinics app, once its Amplify app exists.
+      - name: Publish the clinics app
+        if: vars.CLINICS_APP_DEPLOYED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run clinics.yml --ref main
+
   headers:
     name: Check the live headers
     needs: deploy

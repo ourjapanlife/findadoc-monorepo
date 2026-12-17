@@ -1,17 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
 
-// Load .env so AUTH0_* etc. are available for shouldRunSignedInTests() when running locally
-import 'dotenv/config'
+import { consentDeniedCookie } from './tests/e2e/fixtures'
 
-import { consentDeniedCookie, shouldRunSignedInTests } from './tests/e2e/fixtures'
-
-// Specs that need the Auth0 test user: the clinic dashboard it owns in the local seed.
-// Moderation specs are in apps/admin.
-const signedInSpecGlobs = ['**/clinicDashboard.spec.ts']
-const signedInSetupGlob = '**/signed-in.setup.ts'
-
-/** CI always runs the signed-in specs (expects secrets); locally only when Auth0 env is complete. */
-const runSignedInSuite = Boolean(process.env.CI) || shouldRunSignedInTests()
+// The site signs nobody in. Signed-in specs live with their apps: moderation in apps/admin,
+// the clinic dashboard in apps/clinics.
 
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:4242'
 
@@ -34,36 +26,10 @@ function buildProjects(ciBrowsers: boolean) {
         ]
         : [{ name: 'chromium', device: devices['Desktop Chrome'] }]
 
-    if (!runSignedInSuite) {
-        return browserDefs.map(({ name, device }) => ({
-            name,
-            use: { ...device, storageState: consentDecided },
-            testIgnore: [signedInSetupGlob, ...signedInSpecGlobs]
-        }))
-    }
-
-    return [
-        {
-            name: 'setup-signed-in',
-            testMatch: signedInSetupGlob,
-            use: { ...devices['Desktop Chrome'] }
-        },
-        ...browserDefs.map(({ name, device }) => ({
-            name,
-            use: { ...device, storageState: consentDecided },
-            testIgnore: [...signedInSpecGlobs, signedInSetupGlob]
-        })),
-        {
-            name: 'chromium-signed-in',
-            dependencies: ['setup-signed-in'],
-            testMatch: signedInSpecGlobs,
-            testIgnore: [signedInSetupGlob],
-            use: {
-                ...devices['Desktop Chrome'],
-                storageState: 'playwright/.auth/signed-in.json'
-            }
-        }
-    ]
+    return browserDefs.map(({ name, device }) => ({
+        name,
+        use: { ...device, storageState: consentDecided }
+    }))
 }
 
 export default defineConfig({

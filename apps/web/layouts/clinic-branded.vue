@@ -43,13 +43,12 @@ import { computed } from 'vue'
 import ClinicBrandedHeader from '~/components/clinic/ClinicBrandedHeader.vue'
 import ClinicCreditFooter from '~/components/clinic/ClinicCreditFooter.vue'
 import { useClinicBrandedChrome } from '~/composables/useClinicBranding'
-import { clinicThemeVars } from '~/utils/clinicTheme'
+import { clinicThemeVars } from '@findadoc/web-base/utils/clinicTheme'
 import { MAIN_CONTENT_ID } from '~/utils/mainContent'
 
 /**
- * The clinic's own header and colour on `/book/{clinicId}`, `/book/manage`, and
- * `/clinic-dashboard/{facilityId}` (online consult v2 §4). The page sets the branding once
- * its clinic loads. Until then, and for a clinic with no clinic page, this is the default
+ * The clinic's own header and colour on `/book/{clinicId}` and `/book/manage` (online consult v2 §4).
+ * The page sets the branding once its clinic loads. Until then, and for a clinic with no clinic page, this is the default
  * Find a Doc layout. The credit footer sits outside the clinic colour, like the landing's.
  */
 const state = useClinicBrandedChrome()

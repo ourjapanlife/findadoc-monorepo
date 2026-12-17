@@ -1,5 +1,5 @@
 import { clinicLandingPreviewFlag, clinicLocalePrefix } from '~/utils/clinicLanding'
-import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
+import { CLINICS_LOCAL_ORIGIN, CLINICS_ORIGIN, SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 import { bookingQueryString, parseBookingQuery, type BookingQuery } from './query'
 
 function splitRequestHost(requestHost: string | null | undefined): { hostname: string, port: string } {
@@ -50,9 +50,16 @@ export function findadocBookUrl(
     return `${origin}${prefix}/book/${clinicId}${search}`
 }
 
-/** Absolute clinic dashboard URL on the Find a Doc site. Sign-in only works on that origin. */
-export function findadocClinicDashboardUrl(facilityId: string, requestHost?: string | null): string {
-    return `${findadocOrigin(requestHost)}/clinic-dashboard/${facilityId}`
+/**
+ * The clinic dashboard in Find a Doc for Clinics: one clinic's page, or the clinic picker without
+ * an id. A local site links to the local clinics app.
+ */
+export function findadocClinicDashboardUrl(facilityId?: string | null, requestHost?: string | null): string {
+    const { hostname } = splitRequestHost(requestHost)
+    const origin = isLocalHostname(hostname) ? CLINICS_LOCAL_ORIGIN : CLINICS_ORIGIN
+    return facilityId === null || facilityId === undefined || facilityId === ''
+        ? `${origin}/`
+        : `${origin}/${encodeURIComponent(facilityId)}`
 }
 
 export function bookingQueryFromRoute(query: Record<string, unknown>): BookingQuery {

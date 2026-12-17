@@ -31,7 +31,7 @@ One `renovate.json` at the repository root covers the workspace. Renovate opens 
 | [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) | Server data: request cache, retries, cancellation |
 | [graphql-request](https://github.com/jasonkuhrt/graphql-request) | Lightweight GraphQL client |
 | [Nuxt i18n](https://i18n.nuxtjs.org/) | Internationalization (13 languages) |
-| [Auth0](https://auth0.com/) | Authentication for moderation |
+| [Auth0](https://auth0.com/) | Sign-in for the admin and clinics apps |
 | [Google Maps API](https://developers.google.com/maps) | Map and location services |
 | [Sentry](https://sentry.io/) | Error reporting |
 | [Vitest](https://vitest.dev/) | Unit testing |

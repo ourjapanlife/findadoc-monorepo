@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import {
+    CLINICS_APP_ORIGIN,
     MARKDOWN_NOINDEX,
     MISSING_MARKDOWN_SOURCE,
     PREFIXED_LOCALES,
@@ -46,7 +47,7 @@ describe('siteRules', () => {
 
     it('serves the markdown 404 for a missing .md URL, and the HTML 404 for anything else', () => {
         for (const path of [
-            '/missing.md', '/ja-JP/about.md', '/guides/nope.md', '/ja-JP/login/missing.md', '/u/someone/notes.md'
+            '/missing.md', '/ja-JP/about.md', '/guides/nope.md', '/ja-JP/book/missing.md', '/u/someone/notes.md'
         ]) {
             assert.deepEqual(firstMatch(path), { source: MISSING_MARKDOWN_SOURCE, target: '/404.md', status: '404-200' })
         }
@@ -58,7 +59,7 @@ describe('siteRules', () => {
 
     it('serves the app shell under a client tree but never for a .md path there', () => {
         for (const locale of ['', '/ja-JP', '/de-DE']) {
-            for (const tree of ['/u', '/login', '/book', '/clinic-dashboard']) {
+            for (const tree of ['/u', '/book']) {
                 assert.equal(firstMatch(`${locale}${tree}/x`)?.target, '/200.html', `${locale}${tree}/x`)
                 assert.equal(firstMatch(`${locale}${tree}/a/b`)?.target, '/200.html', `${locale}${tree}/a/b`)
                 // Amplify applies a 200 rewrite before a 404 rule, so the rewrite itself must not match.
@@ -107,10 +108,28 @@ describe('siteRules', () => {
 
     it('serves the app shell for client-only pages in every locale', () => {
         for (const locale of ['', ...PREFIXED_LOCALES.map(code => `/${code}`)]) {
-            for (const path of ['/login', '/clinic-dashboard/some-clinic', '/book/some-clinic', '/u/someone']) {
+            for (const path of ['/dashboard', '/book/some-clinic', '/u/someone']) {
                 assert.equal(firstMatch(`${locale}${path}`)?.target, '/200.html', `${locale}${path}`)
             }
         }
+    })
+
+    it('sends the old clinic dashboard to the same clinic in the clinics app, in every locale', () => {
+        for (const locale of ['', ...PREFIXED_LOCALES.map(code => `/${code}`)]) {
+            assert.deepEqual(firstMatch(`${locale}/clinic-dashboard`), {
+                source: `${locale}/clinic-dashboard`, target: `${CLINICS_APP_ORIGIN}/`, status: '301'
+            })
+            assert.deepEqual(firstMatch(`${locale}/clinic-dashboard/some-clinic`), {
+                source: `${locale}/clinic-dashboard/<*>`, target: `${CLINICS_APP_ORIGIN}/<*>`, status: '301'
+            })
+        }
+    })
+
+    it('sends sign-in to the home page, since the site signs nobody in', () => {
+        assert.equal(firstMatch('/login')?.target, '/')
+        assert.equal(firstMatch('/login/callback')?.target, '/')
+        assert.equal(firstMatch('/ja-JP/login')?.target, '/ja-JP')
+        assert.equal(firstMatch('/ja-JP/login')?.status, '301')
     })
 
     it('answers the removed My page with the 404 page, not the app shell', () => {

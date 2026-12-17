@@ -10,6 +10,9 @@ import { envVariables } from '../../utils/environmentVariables.js'
 
 const PRODUCTION_SITE_ORIGIN = 'https://www.findadoc.jp'
 const LOCAL_SITE_ORIGIN = 'http://localhost:3000'
+// Find a Doc for Clinics (apps/clinics), where clinic staff manage bookings.
+const PRODUCTION_CLINICS_ORIGIN = 'https://clinics.findadoc.jp'
+const LOCAL_CLINICS_ORIGIN = 'http://localhost:3002'
 const DEFAULT_LOCALE = 'en-US'
 
 /** WEBSITE_URL when it is an absolute http(s) origin. The dev file sets it to the API host, so fall back. */
@@ -38,6 +41,8 @@ export function patientBookingUrl(token: string, locale: string): string {
     return `${siteOrigin()}${localePrefix(locale)}/book/manage#${token}`
 }
 
+/** The clinic's page in Find a Doc for Clinics. Its paths carry no locale. */
 export function clinicDashboardUrl(facilityId: string): string {
-    return `${siteOrigin()}/clinic-dashboard/${facilityId}`
+    const origin = envVariables.isProduction() ? PRODUCTION_CLINICS_ORIGIN : LOCAL_CLINICS_ORIGIN
+    return `${origin}/${encodeURIComponent(facilityId)}`
 }

@@ -82,11 +82,9 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useAuthStore } from '~/stores/authStore'
 
 const props = defineProps<{ usernameProp?: string, isOwner?: boolean }>()
 
-const authStore = useAuthStore()
 const { t } = useI18n()
 
 const username = ref('')
@@ -106,13 +104,9 @@ function populateFromStoreOrParam(usernameParam?: string) {
         return
     }
 
-    // Otherwise populate fields from the authenticated user's store data
-    const nameFromStore = authStore.userId?.value ?? ''
-    const pictureFromStore = authStore.userProfileImage?.value ?? ''
-
-    username.value = nameFromStore || ''
+    username.value = ''
     email.value = ''
-    profilePhoto.value = pictureFromStore || ''
+    profilePhoto.value = ''
 }
 
 onMounted(() => populateFromStoreOrParam(props.usernameProp))

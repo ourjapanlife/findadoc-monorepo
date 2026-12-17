@@ -319,5 +319,7 @@ only needs to return the same `FormSource` shape from `formSourceById`.
 
 ## Dashboard
 
-`/clinic-dashboard/{facilityId}` on the Find a Doc site. A clinic hostname's
-`/dashboard` redirects there, because the Auth0 session lives on one origin.
+`/{facilityId}` in Find a Doc for Clinics (`clinics.findadoc.jp`, `apps/clinics`).
+The site's old `/clinic-dashboard/{facilityId}` answers with a 301 there, and a
+clinic hostname's `/dashboard` redirects there too, because the Auth0 session
+lives on one origin. Booking emails link to it (`clinicDashboardUrl`).

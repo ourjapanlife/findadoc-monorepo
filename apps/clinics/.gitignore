@@ -1,0 +1,4 @@
+playwright-report
+playwright/.auth/
+results.json
+test-results

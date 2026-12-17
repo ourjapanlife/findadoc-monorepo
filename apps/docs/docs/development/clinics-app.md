@@ -1,0 +1,80 @@
+# Clinics App
+
+`apps/clinics` is Find a Doc for Clinics, the app clinic owners and staff sign in to at `clinics.findadoc.jp`. They manage their booking requests, calendar, team, and settings there. Like the admin app, it is a static Nuxt single-page app on the shared layer (`packages/web-base`), with its own Amplify app and its own deploy workflow. It uses the same API as the site.
+
+Find a Doc is three apps, each on its own host:
+
+| App | Host | Who signs in |
+| --- | --- | --- |
+| The directory (`apps/web`) | `findadoc.jp` | Nobody. Patients search and book without an account. |
+| Admin (`apps/admin`) | `admin.findadoc.jp` | Moderators and admins |
+| Clinics (`apps/clinics`) | `clinics.findadoc.jp` | Clinic owners and staff |
+
+## Pages
+
+| Path | Page |
+| --- | --- |
+| `/` | The clinics you belong to. With one clinic, it opens that clinic. |
+| `/{facilityId}` | One clinic's dashboard. Its tabs are requests, calendar, settings, team, and export (`?tab=`). `?booking={id}` opens one request. |
+
+The site's old `/clinic-dashboard/{facilityId}` URLs answer with a 301 to `/{facilityId}` here, in every locale, so links in old emails still work. `{slug}.findadoc.jp/dashboard` sends staff to their clinic here too. Booking emails link to this app (`clinicDashboardUrl` in `apps/server/src/booking/links.ts`).
+
+## Who can use it
+
+- The app checks the session before it shows any page (`components/ClinicsSession.vue`). A signed-out visitor goes to Auth0 and comes back to the same path.
+- The API decides which clinics an account sees and what it may change, with the booking rules in `apps/server/docs/booking-access.md`. Owners and staff see only their own clinic's bookings. Admins and moderators get no booking access here, and the app does not add any.
+- The header wears the clinic's logo and colour. It has a language picker, Switch clinic when the account has more than one clinic, and Sign out.
+
+## Languages
+
+Every site language, because clinic staff work in many. The app picks the language from the browser and remembers a choice in the `findadoc_clinics_locale` cookie. Paths carry no locale. Locale files are `apps/clinics/i18n/locales/*.json`, and `pnpm lint:locales` checks them like the site's.
+
+## Run it locally
+
+Start the clinics app and the local API:
+
+```bash
+pnpm dev:clinics
+```
+
+The app runs at `http://localhost:3002`. It signs in with the same Auth0 application as the other apps. On localhost, Auth0 keeps the session in localStorage, so a reload keeps you signed in. The deployed app keeps it in memory.
+
+Clinic logos are files of the site, so the app loads them from `https://www.findadoc.jp`. The local seed's showcase clinic is in `apps/server/docs/booking-showcase.md`.
+
+## Tests
+
+```bash
+pnpm --filter @findadoc/clinics test
+```
+
+- `apps/clinics/tests/*.test.ts` run in plain Node. They cover the sign-in settings, the session states, clinic logos, and testing mode.
+- `apps/clinics/tests/vitest/` runs in a Nuxt environment on jsdom (`vitest.nuxt.config.ts`). It covers the dashboard tabs, payment settings, weekly hours, export, the calendar's Japan time, and who sees each tab.
+
+The Playwright specs in `apps/clinics/tests/e2e/` sign in as the Auth0 test user, make it an owner of the showcase clinic, and change real bookings in the local seed. Patients book on the site, so start the site's e2e server (`pnpm --filter @findadoc/web dev:e2e`, port 4242) and the local API first, with the Auth0 test credentials in `apps/clinics/.env`:
+
+```bash
+pnpm --filter @findadoc/clinics test:e2e:headless
+```
+
+Playwright starts the clinics app's `dev:e2e` script, a testing-mode build on port 3002. In testing mode the app takes the access token from the `auth_token` cookie that the setup writes, and the API still checks that token. Only the Playwright workflow sets `NUXT_IS_TESTING_MODE`. `tests/testingMode.test.ts` fails if `clinics.yml` ever sets it. Set `E2E_SITE_URL` when the site is not on `http://localhost:4242`.
+
+## Security
+
+- Every page is `noindex`, `robots.txt` disallows everything, and Amplify sends `X-Robots-Tag: noindex, nofollow`.
+- No analytics loads. Sentry uses the same settings as the site (`sendDefaultPii: false`). Patient answers never go into a URL or a log.
+- The Content-Security-Policy is `CLINICS_CONTENT_SECURITY_POLICY` in `infra/lib/clinicsStack.ts`. Scripts load from the app's own origin only: the build moves every inline script into a file (`packages/web-base/nuxt/externalInlineScripts.ts`) and fails if one is left. Images come from the site (logos) and the uploads bucket (payment QR images). The browser talks only to the API, Auth0, Sentry, and the uploads bucket, which takes presigned uploads.
+
+## Deploy
+
+`.github/workflows/clinics.yml` builds the app on every pull request and every push to `main` that touches `apps/clinics`, the shared packages, or the workspace files. It publishes to the `findadoc-clinics` Amplify app: `main` on a push, and a `pr-<number>` preview on a pull request. `web-preview-cleanup.yml` deletes the preview when the pull request closes.
+
+Publishing waits until the Amplify app exists. The one-time setup is:
+
+1. In the Auth0 application, add `https://clinics.findadoc.jp` and `http://localhost:3002` to Allowed Callback URLs, Allowed Logout URLs, and Allowed Web Origins.
+2. Merge the change. The infra workflow deploys the `FindadocClinics` stack.
+3. In the repository settings, add the variable `CLINICS_APP_DEPLOYED` with the value `true`, then publish once by hand: `gh workflow run clinics.yml --ref main`.
+4. Add the clinics app id (the stack's `AmplifyAppId` output) to `API_AMPLIFY_APP_IDS` in `infra/lib/environment.ts`, so the API accepts its previews, and add `https://*.<app id>.amplifyapp.com` to the same three Auth0 lists.
+
+Billing comes later, as an owner-only page for each clinic in this app.
+
+`infra/README.md` has the hosting details.

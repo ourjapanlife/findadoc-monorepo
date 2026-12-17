@@ -1,7 +1,7 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
 import { BookingAppointmentStatus } from '@findadoc/graphql'
-import { answersRemovedNoteKey } from '@/utils/booking/appointmentStatus'
+import { answersRemovedNoteKey } from '@findadoc/web-base/utils/booking/appointmentStatus'
 
 const PURGED_AT = '2026-11-08T00:00:00.000Z'
 

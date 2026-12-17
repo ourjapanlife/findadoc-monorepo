@@ -1,0 +1,54 @@
+{
+    "name": "@findadoc/clinics",
+    "version": "0.0.0",
+    "private": true,
+    "description": "clinics.findadoc.jp: Find a Doc for Clinics, the booking dashboard for clinic owners and staff. A static Nuxt SPA on the shared layer.",
+    "type": "module",
+    "scripts": {
+        "dev": "wait-on -t 60000 http-get://127.0.0.1:4000/health && cross-env NUXT_USE_LOCAL_API=true nuxi dev --port 3002",
+        "build": "nuxi generate",
+        "lint": "nuxi prepare && eslint . -c eslint.config.js",
+        "lint:fix": "nuxi prepare && eslint . -c eslint.config.js --fix",
+        "lint:locales": "node ../../packages/web-base/i18n/checkLocaleKeys.js ../../packages/web-base/i18n i18n",
+        "typecheck": "pnpm lint:locales && nuxi prepare && nuxi typecheck",
+        "test": "nuxi prepare && vitest run && vitest run -c vitest.nuxt.config.ts",
+        "dev:e2e": "cross-env NUXT_IS_TESTING_MODE=true NUXT_USE_LOCAL_API=true nuxi dev --port 3002",
+        "test:e2e:headless": "playwright test"
+    },
+    "engines": {
+        "node": "^22.21.0 || ^24.11.0 || >=26.0.0"
+    },
+    "dependencies": {
+        "@auth0/auth0-vue": "^2.5.0",
+        "@findadoc/graphql": "workspace:*",
+        "@findadoc/utils": "workspace:*",
+        "@findadoc/web-base": "workspace:*",
+        "@fullcalendar/core": "6.1.19",
+        "@fullcalendar/interaction": "6.1.19",
+        "@fullcalendar/luxon3": "6.1.19",
+        "@fullcalendar/timegrid": "6.1.19",
+        "@fullcalendar/vue3": "6.1.19",
+        "graphql": "catalog:",
+        "graphql-request": "^7.4.0",
+        "luxon": "3.7.2",
+        "vue": "^3.5.26"
+    },
+    "devDependencies": {
+        "@nuxt/eslint": "^1.12.1",
+        "@nuxt/test-utils": "^4.3.3",
+        "@pinia/testing": "^1.0.3",
+        "@playwright/test": "^1.49.0",
+        "@types/luxon": "3.7.1",
+        "@vue/test-utils": "^2.4.6",
+        "cross-env": "^10.1.0",
+        "dotenv": "^16.3.1",
+        "eslint": "^9.39.2",
+        "jsdom": "^27.4.0",
+        "nuxt": "^4.6.4",
+        "serve": "14.2.6",
+        "typescript": "catalog:",
+        "vitest": "^4.0.16",
+        "vue-tsc": "^3.3.11",
+        "wait-on": "^8.0.1"
+    }
+}

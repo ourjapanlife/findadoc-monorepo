@@ -113,6 +113,27 @@ jobs:
           NODE_ENV: development
           PLAYWRIGHT_BASE_URL: http://localhost:3001
 
+      # The clinic dashboard specs, as clinic staff. Patients book on the site above (4242), so it stays up.
+      # The build reads the e2e token cookie like the admin app's; apps/clinics/tests/testingMode.test.ts
+      # checks that clinics.yml never sets it.
+      - name: Build the clinics app and start it
+        if: ${{ !cancelled() }}
+        run: |
+          pnpm --filter @findadoc/clinics build
+          pnpm --filter @findadoc/clinics exec serve -s .output/public -l 3002 &
+          pnpm --filter @findadoc/clinics exec wait-on http://localhost:3002 -t 60000
+        env:
+          NODE_ENV: development
+
+      - name: Run clinics Playwright e2e tests
+        if: ${{ !cancelled() }}
+        working-directory: apps/clinics
+        run: pnpm test:e2e:headless
+        env:
+          NODE_ENV: development
+          PLAYWRIGHT_BASE_URL: http://localhost:3002
+          E2E_SITE_URL: http://localhost:4242
+
       - name: Playwright report comment
         if: always() && github.event_name == 'pull_request' && hashFiles('apps/web/results.json') != ''
         uses: daun/playwright-report-summary@v4
@@ -120,7 +141,6 @@ jobs:
           report-file: apps/web/results.json
           comment-title: "Playwright e2e test results"
 
-      # Always kept: the clinic dashboard spec attaches a screenshot of each tab.
       - name: Upload Playwright report
         if: always() && hashFiles('apps/web/playwright-report/index.html') != ''
         uses: actions/upload-artifact@v7
@@ -142,6 +162,22 @@ jobs:
         with:
           name: admin-playwright-report
           path: apps/admin/playwright-report/
+          retention-days: 7
+
+      - name: Clinics Playwright report comment
+        if: always() && github.event_name == 'pull_request' && hashFiles('apps/clinics/results.json') != ''
+        uses: daun/playwright-report-summary@v4
+        with:
+          report-file: apps/clinics/results.json
+          comment-title: "Clinics Playwright e2e test results"
+
+      # Always kept: the clinic dashboard spec attaches a screenshot of each tab.
+      - name: Upload clinics Playwright report
+        if: always() && hashFiles('apps/clinics/playwright-report/index.html') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: clinics-playwright-report
+          path: apps/clinics/playwright-report/
           retention-days: 7
 
       - name: Stop the local database

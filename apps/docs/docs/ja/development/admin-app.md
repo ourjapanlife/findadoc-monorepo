@@ -9,9 +9,9 @@
 | `/submissions`、`/submissions/{id}` | 投稿の一覧と、一件の確認フォーム |
 | `/facilities`、`/facilities/new`、`/facilities/{id}` | 施設の一覧、作成フォーム、編集フォーム |
 | `/healthcare-professionals`、`/healthcare-professionals/new`、`/healthcare-professionals/{id}` | 医療従事者の一覧、作成フォーム、編集フォーム |
-| `/clinics`、`/clinics/{facilityId}` | クリニックのアカウントの一覧（管理者のみ）と、1つのクリニックのアカウント。オーナーやスタッフの招待と削除、通訳やSMSの有効化ができます。クリニックの予約ダッシュボードはサイトに残ります。 |
+| `/clinics`、`/clinics/{facilityId}` | クリニックのアカウントの一覧（管理者のみ）と、1つのクリニックのアカウント。オーナーやスタッフの招待と削除、通訳やSMSの有効化ができます。クリニックの予約ダッシュボードは[クリニックアプリ](clinics-app.md)にあります。 |
 
-パスと画面の対応は `apps/admin/utils/moderationRoutes.ts` の `moderationRoute` が決めます。モデレーションはこのアプリにしかありません。サイトにはマイページがなく、`/my-page` は404です。サイトにサインインするのは、自分のクリニックのダッシュボードを使うクリニックのオーナーとスタッフだけです。投稿の一覧は、モデレーターの対応を待っている「新規」と「ユーザーからの指摘」を表示した状態で開きます。
+パスと画面の対応は `apps/admin/utils/moderationRoutes.ts` の `moderationRoute` が決めます。モデレーションはこのアプリにしかありません。サイトにはマイページがなく、`/my-page` は404です。サイトには誰もサインインしません。クリニックのオーナーとスタッフは[クリニックアプリ](clinics-app.md)にサインインします。投稿の一覧は、モデレーターの対応を待っている「新規」と「ユーザーからの指摘」を表示した状態で開きます。
 
 ## 使える人
 
@@ -36,7 +36,7 @@ pnpm dev:admin
 
 アプリは `http://localhost:3001` で動きます。サイトと同じ Auth0 アプリケーションでログインするので、サイトのモデレーターのアカウントがそのまま使えます。localhost では Auth0 がセッションを localStorage に保存するので、再読み込みしてもログインしたままです。デプロイしたアプリではメモリに保存します。
 
-ローカル API で動かしているとき、クリニックのページやダッシュボードなどアプリの外へのリンクは、ローカルのサイト（`http://localhost:3000`）に向かいます。リンク先も開くなら、`pnpm --filter @findadoc/web dev` でサイトだけを起動してください。`pnpm dev:web` は同じポートで二つ目の API を起動してしまいます。
+ローカル API で動かしているとき、クリニックのページなどアプリの外へのリンクは、ローカルのサイト（`http://localhost:3000`）に向かいます。リンク先も開くなら、`pnpm --filter @findadoc/web dev` でサイトだけを起動してください。`pnpm dev:web` は同じポートで二つ目の API を起動してしまいます。
 
 ## テスト
 
@@ -61,7 +61,7 @@ Playwright は管理アプリの `dev:e2e` スクリプト（ポート3001のテ
 
 - すべてのページは `noindex` で、`robots.txt` はすべてを拒否し、Amplify は `X-Robots-Tag: noindex, nofollow` を送ります。サイトのどのページからもリンクしません。
 - アナリティクスは読み込みません。Sentry はサイトと同じ設定です（`sendDefaultPii: false`）。
-- Content-Security-Policy は `infra/lib/adminStack.ts` の `ADMIN_CONTENT_SECURITY_POLICY` です。スクリプトはアプリ自身のオリジンからだけ読み込みます。ビルドはインラインスクリプトをすべて `/_nuxt/` のファイルに移し（`apps/admin/modules/externalInlineScripts.ts`）、残っていればビルドが失敗します。ほかに許可するオリジンは API、Auth0、Sentry だけです。
+- Content-Security-Policy は `infra/lib/adminStack.ts` の `ADMIN_CONTENT_SECURITY_POLICY` です。スクリプトはアプリ自身のオリジンからだけ読み込みます。ビルドはインラインスクリプトをすべて `/_nuxt/` のファイルに移し（`packages/web-base/nuxt/externalInlineScripts.ts`）、残っていればビルドが失敗します。ほかに許可するオリジンは API、Auth0、Sentry だけです。
 
 ## デプロイ
 

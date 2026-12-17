@@ -192,7 +192,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { Locale } from '@findadoc/graphql'
-import { resolveDuration } from '~/utils/booking/durations'
+import { resolveDuration } from '@findadoc/web-base/utils/booking/durations'
 import { fetchAvailableBookingStarts } from '~/utils/booking/formQuery'
 import {
     addDaysToKey,
@@ -204,7 +204,7 @@ import {
     viewerTimeZone,
     weekStartKey
 } from '@findadoc/web-base/utils/booking/japanTime'
-import { intlLocale } from '~/utils/intlLocale'
+import { intlLocale } from '@findadoc/web-base/utils/intlLocale'
 
 /**
  * A week at a time, Monday to Sunday in Japan time. Each day shows how many
