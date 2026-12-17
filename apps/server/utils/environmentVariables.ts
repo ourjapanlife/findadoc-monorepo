@@ -14,6 +14,8 @@ const envVariables = {
     serverPort: () => process.env.SERVER_PORT as string,
     apiURL: () => process.env.API_URL as string,
     websiteURL: () => process.env.WEBSITE_URL as string,
+    /** The admin app's origin (admin.findadoc.jp), where moderators open submissions. */
+    adminURL: () => process.env.ADMIN_URL,
     /** Our Amplify app ids, comma-separated. The API allows their `main` and `pr-<n>` origins only. */
     amplifyAppIds: (): string[] => (process.env.AMPLIFY_APP_IDS ?? '')
         .split(',')
