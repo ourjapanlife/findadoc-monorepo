@@ -1,3 +1,4 @@
+import i18nLocales from '@findadoc/web-base/i18n/localeList'
 import { defineNuxtConfig } from 'nuxt/config'
 
 /**
@@ -30,7 +31,9 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-01-17',
     i18n: {
         // Every site language, as the dashboard had on findadoc.jp. Paths carry no locale: the
-        // language picker's choice is kept in a cookie.
+        // language picker's choice is kept in a cookie. The list is declared here too, or the
+        // module never loads this app's own `i18n/locales`.
+        locales: i18nLocales,
         strategy: 'no_prefix',
         detectBrowserLanguage: {
             useCookie: true,
