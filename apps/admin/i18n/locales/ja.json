@@ -697,7 +697,8 @@
         "noResults": "「{q}」の結果はありません",
         "loading": "一覧を読み込んでいます",
         "emptyFacilities": "表示する施設はありません。",
-        "emptyProfessionals": "表示する医療従事者はいません。"
+        "emptyProfessionals": "表示する医療従事者はいません。",
+        "facilityId": "施設ID"
     },
     "openingHours": {
         "title": "診療時間",
