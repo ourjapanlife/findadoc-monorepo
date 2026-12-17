@@ -7,7 +7,8 @@
       "loadingTitle": "Entrando",
       "loadingMessage": "Verificando sua conta…",
       "errorTitle": "Não foi possível entrar",
-      "errorMessage": "Recarregue a página e tente de novo. Se continuar falhando, fale com a Find a Doc."
+      "errorMessage": "Entre novamente para continuar. Se o problema continuar, fale com o Find a Doc.",
+      "retry": "Entrar novamente"
     }
   },
   "clinicDashboard": {

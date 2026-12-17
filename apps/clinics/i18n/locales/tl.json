@@ -7,7 +7,8 @@
       "loadingTitle": "Sine-sign in ka",
       "loadingMessage": "Sinusuri ang iyong account…",
       "errorTitle": "Hindi gumana ang pag-sign in",
-      "errorMessage": "I-reload ang page at subukan ulit. Kung patuloy itong pumapalya, makipag-ugnayan sa Find a Doc."
+      "errorMessage": "Mag-sign in muli para magpatuloy. Kung patuloy na nabibigo, makipag-ugnayan sa Find a Doc.",
+      "retry": "Mag-sign in muli"
     }
   },
   "clinicDashboard": {

@@ -7,7 +7,8 @@
       "loadingTitle": "Sedang masuk",
       "loadingMessage": "Memeriksa akun Anda…",
       "errorTitle": "Gagal masuk",
-      "errorMessage": "Muat ulang halaman lalu coba lagi. Jika tetap gagal, hubungi Find a Doc."
+      "errorMessage": "Masuk lagi untuk melanjutkan. Jika masih gagal, hubungi Find a Doc.",
+      "retry": "Masuk lagi"
     }
   },
   "clinicDashboard": {

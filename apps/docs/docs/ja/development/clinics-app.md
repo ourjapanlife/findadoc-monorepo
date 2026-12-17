@@ -17,7 +17,7 @@ Find a Doc は3つのアプリからなり、それぞれ別のホストで動�
 | `/` | 所属するクリニックの一覧。クリニックが1つだけなら、そのクリニックを開きます。 |
 | `/{facilityId}` | 1つのクリニックのダッシュボード。タブはリクエスト、カレンダー、設定、チーム、エクスポートです（`?tab=`）。`?booking={id}` で1件のリクエストを開きます。 |
 
-サイトの古い `/clinic-dashboard/{facilityId}` は、どの言語のパスでも、このアプリの `/{facilityId}` へ 301 で転送します。古いメールのリンクもそのまま使えます。`{slug}.findadoc.jp/dashboard` も、スタッフをこのアプリの自分のクリニックへ送ります。予約メールのリンクはこのアプリを指します（`apps/server/src/booking/links.ts` の `clinicDashboardUrl`）。
+サイトの古い `/clinic-dashboard/{facilityId}` は、どの言語のパスでも、このアプリの `/{facilityId}` へ 301 で転送します。古いメールのリンクもそのまま使えます。`{slug}.findadoc.jp/dashboard` も、スタッフをこのアプリの自分のクリニックへ送ります。予約メールのリンクはこのアプリを指します（`apps/server/src/booking/links.ts` の `clinicDashboardUrl`）。本番は `https://clinics.findadoc.jp`、それ以外の API は `http://localhost:3002` を指します。本番ではないデプロイ済みの API は、自分のクリニックアプリを `CLINICS_URL` に設定します。
 
 ## 使える人
 

@@ -7,7 +7,8 @@
       "loadingTitle": "正在登录",
       "loadingMessage": "正在确认您的账户…",
       "errorTitle": "登录失败",
-      "errorMessage": "请重新加载页面后再试。如果仍然失败，请联系 Find a Doc。"
+      "errorMessage": "请重新登录以继续。如果仍然失败，请联系 Find a Doc。",
+      "retry": "重新登录"
     }
   },
   "clinicDashboard": {

@@ -7,7 +7,8 @@
       "loadingTitle": "Connexion en cours",
       "loadingMessage": "Vérification de votre compte…",
       "errorTitle": "La connexion a échoué",
-      "errorMessage": "Rechargez la page et réessayez. Si le problème persiste, contactez Find a Doc."
+      "errorMessage": "Reconnectez-vous pour continuer. Si le problème persiste, contactez Find a Doc.",
+      "retry": "Se reconnecter"
     }
   },
   "clinicDashboard": {

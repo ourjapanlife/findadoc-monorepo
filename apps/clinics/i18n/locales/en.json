@@ -7,7 +7,8 @@
       "loadingTitle": "Signing you in",
       "loadingMessage": "Checking your account…",
       "errorTitle": "Sign-in did not work",
-      "errorMessage": "Reload the page to try again. If it keeps failing, contact Find a Doc."
+      "errorMessage": "Sign in again to continue. If it keeps failing, contact Find a Doc.",
+      "retry": "Sign in again"
     }
   },
   "clinicDashboard": {

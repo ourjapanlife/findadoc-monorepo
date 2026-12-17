@@ -7,7 +7,8 @@
       "loadingTitle": "Anmeldung läuft",
       "loadingMessage": "Ihr Konto wird geprüft…",
       "errorTitle": "Die Anmeldung hat nicht funktioniert",
-      "errorMessage": "Laden Sie die Seite neu und versuchen Sie es noch einmal. Wenn es weiter nicht klappt, wenden Sie sich an Find a Doc."
+      "errorMessage": "Melden Sie sich erneut an, um fortzufahren. Wenn es weiterhin nicht klappt, kontaktieren Sie Find a Doc.",
+      "retry": "Erneut anmelden"
     }
   },
   "clinicDashboard": {

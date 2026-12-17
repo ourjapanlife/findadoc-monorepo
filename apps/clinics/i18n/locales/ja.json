@@ -7,7 +7,8 @@
       "loadingTitle": "ログインしています",
       "loadingMessage": "アカウントを確認しています…",
       "errorTitle": "ログインできませんでした",
-      "errorMessage": "ページを再読み込みして、もう一度お試しください。それでもできない場合は Find a Doc にお問い合わせください。"
+      "errorMessage": "もう一度ログインしてください。それでもできない場合は Find a Doc にお問い合わせください。",
+      "retry": "もう一度ログイン"
     }
   },
   "clinicDashboard": {

@@ -7,7 +7,8 @@
       "loadingTitle": "Accesso in corso",
       "loadingMessage": "Verifica del tuo account…",
       "errorTitle": "Accesso non riuscito",
-      "errorMessage": "Ricarica la pagina e riprova. Se continua a non funzionare, contatta Find a Doc."
+      "errorMessage": "Accedi di nuovo per continuare. Se il problema persiste, contatta Find a Doc.",
+      "retry": "Accedi di nuovo"
     }
   },
   "clinicDashboard": {

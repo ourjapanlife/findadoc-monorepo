@@ -15,13 +15,23 @@ const PRODUCTION_CLINICS_ORIGIN = 'https://clinics.findadoc.jp'
 const LOCAL_CLINICS_ORIGIN = 'http://localhost:3002'
 const DEFAULT_LOCALE = 'en-US'
 
+/** A configured origin when it is absolute http(s), else production's or the local one. */
+function configuredOrigin(configured: string | undefined, production: string, local: string): string {
+    const origin = (configured ?? '').trim().replace(/\/+$/, '')
+    if (/^https?:\/\//.test(origin)) {
+        return origin
+    }
+    return envVariables.isProduction() ? production : local
+}
+
 /** WEBSITE_URL when it is an absolute http(s) origin. The dev file sets it to the API host, so fall back. */
 export function siteOrigin(): string {
-    const configured = (envVariables.websiteURL() ?? '').trim().replace(/\/+$/, '')
-    if (/^https?:\/\//.test(configured)) {
-        return configured
-    }
-    return envVariables.isProduction() ? PRODUCTION_SITE_ORIGIN : LOCAL_SITE_ORIGIN
+    return configuredOrigin(envVariables.websiteURL(), PRODUCTION_SITE_ORIGIN, LOCAL_SITE_ORIGIN)
+}
+
+/** CLINICS_URL when it is an absolute http(s) origin. */
+export function clinicsOrigin(): string {
+    return configuredOrigin(envVariables.clinicsURL(), PRODUCTION_CLINICS_ORIGIN, LOCAL_CLINICS_ORIGIN)
 }
 
 function localePrefix(locale: string): string {
@@ -43,6 +53,5 @@ export function patientBookingUrl(token: string, locale: string): string {
 
 /** The clinic's page in Find a Doc for Clinics. Its paths carry no locale. */
 export function clinicDashboardUrl(facilityId: string): string {
-    const origin = envVariables.isProduction() ? PRODUCTION_CLINICS_ORIGIN : LOCAL_CLINICS_ORIGIN
-    return `${origin}/${encodeURIComponent(facilityId)}`
+    return `${clinicsOrigin()}/${encodeURIComponent(facilityId)}`
 }

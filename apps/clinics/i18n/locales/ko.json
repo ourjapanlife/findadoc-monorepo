@@ -7,7 +7,8 @@
       "loadingTitle": "로그인 중",
       "loadingMessage": "계정을 확인하는 중…",
       "errorTitle": "로그인하지 못했습니다",
-      "errorMessage": "페이지를 새로 고친 뒤 다시 시도해 주세요. 계속 실패하면 Find a Doc에 문의해 주세요."
+      "errorMessage": "계속하려면 다시 로그인해 주세요. 계속 실패하면 Find a Doc에 문의해 주세요.",
+      "retry": "다시 로그인"
     }
   },
   "clinicDashboard": {

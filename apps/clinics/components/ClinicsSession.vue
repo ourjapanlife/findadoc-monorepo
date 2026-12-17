@@ -4,7 +4,16 @@
         v-else-if="state === CLINICS_SESSION_STATE.error"
         :title="t('clinicsApp.session.errorTitle')"
         :message="t('clinicsApp.session.errorMessage')"
-    />
+    >
+        <button
+            type="button"
+            class="btn btn-primary mt-6"
+            data-testid="clinics-session-retry"
+            @click="signIn"
+        >
+            {{ t('clinicsApp.session.retry') }}
+        </button>
+    </ClinicsNotice>
     <ClinicsNotice
         v-else
         :title="t('clinicsApp.session.loadingTitle')"
@@ -16,7 +25,13 @@
 <script setup lang="ts">
 import { useAuth0 } from '@auth0/auth0-vue'
 import { safeReturnPath } from '~/utils/auth0Config'
-import { CLINICS_SESSION_STATE, clinicsSessionState, startSignIn } from '~/utils/clinicsSignIn'
+import {
+    CLINICS_AUTH_ERROR,
+    CLINICS_SESSION_STATE,
+    clinicsAuthError,
+    clinicsSessionState,
+    startSignIn
+} from '~/utils/clinicsSignIn'
 
 /** Every page needs a signed-in account. A signed-out visitor goes to Auth0 and back to the same path. */
 const { t } = useI18n()
@@ -31,7 +46,8 @@ const authenticated = computed(() => testToken === null
 
 const state = computed(() => clinicsSessionState({
     authLoading: testToken === null && auth0.isLoading.value,
-    authFailed: signInFailed.value || (auth0.error.value !== undefined && auth0.error.value !== null),
+    signInFailed: signInFailed.value,
+    authError: testToken === null ? clinicsAuthError(auth0.error.value) : CLINICS_AUTH_ERROR.none,
     authenticated: authenticated.value
 }))
 
@@ -41,6 +57,7 @@ async function signIn(): Promise<void> {
         signInFailed.value = true
         return
     }
+    signInFailed.value = false
     const started = await startSignIn(() => auth0.loginWithRedirect({
         appState: { target: safeReturnPath(route.fullPath) }
     }))

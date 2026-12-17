@@ -17,7 +17,7 @@ Find a Doc is three apps, each on its own host:
 | `/` | The clinics you belong to. With one clinic, it opens that clinic. |
 | `/{facilityId}` | One clinic's dashboard. Its tabs are requests, calendar, settings, team, and export (`?tab=`). `?booking={id}` opens one request. |
 
-The site's old `/clinic-dashboard/{facilityId}` URLs answer with a 301 to `/{facilityId}` here, in every locale, so links in old emails still work. `{slug}.findadoc.jp/dashboard` sends staff to their clinic here too. Booking emails link to this app (`clinicDashboardUrl` in `apps/server/src/booking/links.ts`).
+The site's old `/clinic-dashboard/{facilityId}` URLs answer with a 301 to `/{facilityId}` here, in every locale, so links in old emails still work. `{slug}.findadoc.jp/dashboard` sends staff to their clinic here too. Booking emails link to this app (`clinicDashboardUrl` in `apps/server/src/booking/links.ts`). Production links to `https://clinics.findadoc.jp` and any other API to `http://localhost:3002`. A deployed API that is not production sets `CLINICS_URL` to its own clinics app.
 
 ## Who can use it
 
