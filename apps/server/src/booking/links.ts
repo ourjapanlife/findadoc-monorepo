@@ -10,6 +10,8 @@ import { envVariables } from '../../utils/environmentVariables.js'
 
 const PRODUCTION_SITE_ORIGIN = 'https://www.findadoc.jp'
 const LOCAL_SITE_ORIGIN = 'http://localhost:3000'
+const PRODUCTION_ADMIN_ORIGIN = 'https://admin.findadoc.jp'
+const LOCAL_ADMIN_ORIGIN = 'http://localhost:3001'
 const DEFAULT_LOCALE = 'en-US'
 
 /** WEBSITE_URL when it is an absolute http(s) origin. The dev file sets it to the API host, so fall back. */
@@ -19,6 +21,15 @@ export function siteOrigin(): string {
         return configured
     }
     return envVariables.isProduction() ? PRODUCTION_SITE_ORIGIN : LOCAL_SITE_ORIGIN
+}
+
+/** ADMIN_URL when it is an absolute http(s) origin, else the admin app for this environment. */
+export function adminOrigin(): string {
+    const configured = (envVariables.adminURL() ?? '').trim().replace(/\/+$/, '')
+    if (/^https?:\/\//.test(configured)) {
+        return configured
+    }
+    return envVariables.isProduction() ? PRODUCTION_ADMIN_ORIGIN : LOCAL_ADMIN_ORIGIN
 }
 
 function localePrefix(locale: string): string {
