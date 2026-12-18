@@ -34,6 +34,7 @@
                 </NuxtLink>
             </div>
         </div>
+        <ModVerificationTabs v-if="showVerificationTabs" />
         <div
             v-if="showReviewFilter || showArchiveFilter"
             class="flex w-full min-w-0 flex-wrap items-center gap-2"
@@ -79,6 +80,7 @@ import { computed } from 'vue'
 import { ArchiveFilter, SubmissionQueue } from '@findadoc/graphql'
 import { useFacilitiesStore } from '~/stores/facilitiesStore'
 import FilterChip from '~/components/common/FilterChip.vue'
+import ModVerificationTabs from '~/components/moderation/ModVerificationTabs.vue'
 import { SelectedModerationListView, useModerationSubmissionsStore } from '~/stores/moderationSubmissionsStore'
 import { DEFAULT_SUBMISSION_QUEUES, SUBMISSION_QUEUES } from '~/utils/submissionQueues'
 import { useCurrentUserAccessStore } from '~/stores/currentUserAccessStore'
@@ -104,6 +106,15 @@ const showAddFacilityButton = computed(() =>
     moderationSubmissionsStore.selectedModerationListViewChosen
     === SelectedModerationListView.Facilities
     && accessStore.hasScope('write:facilities'))
+
+const VERIFICATION_VIEWS: readonly SelectedModerationListView[] = [
+    SelectedModerationListView.ListingClaims,
+    SelectedModerationListView.ChangeRequests,
+    SelectedModerationListView.LicenseChecks
+]
+
+const showVerificationTabs = computed(() =>
+    VERIFICATION_VIEWS.includes(moderationSubmissionsStore.selectedModerationListViewChosen))
 
 const showReviewFilter = computed(() =>
     moderationSubmissionsStore.selectedModerationListViewChosen
@@ -181,6 +192,10 @@ const listHeading = (selectedView: SelectedModerationListView) => {
             return t('modListTopbar.healthcareProfessionals')
         case SelectedModerationListView.ClinicAccounts:
             return t('modSections.clinicAccounts')
+        case SelectedModerationListView.ListingClaims:
+        case SelectedModerationListView.ChangeRequests:
+        case SelectedModerationListView.LicenseChecks:
+            return t('admin.nav.verification')
         default:
             return ''
     }

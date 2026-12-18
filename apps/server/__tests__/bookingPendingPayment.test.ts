@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { ensureBookingPlan } from '../src/listing/bookingPlans.js'
 import { faker } from '@faker-js/faker'
 import { BookingAppointmentStatus, BookingPaymentMethod } from '@findadoc/graphql'
 import { db } from '../src/kyselyClient.js'
@@ -40,6 +41,8 @@ describe('pending payment bookings', () => {
             assign(created.data.id)
             adminOwner.memberships.set(created.data.id, MEMBERSHIP_ROLE.OWNER)
         }
+        // An admin sets the clinic up for booking with a plan (docs/listing-claims.md).
+        await ensureBookingPlan(facilityId, null)
         const settings = await clinicAccessService.updateBookingSettings({
             facilityId,
             allowedDurations: [30],

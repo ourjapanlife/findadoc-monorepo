@@ -1036,7 +1036,8 @@
     "errorRateLimited": "Sie haben in kurzer Zeit mehrere Meldungen gesendet. Bitte versuchen Sie es in einer Stunde erneut.",
     "errorUnavailable": "Für diesen Eintrag können gerade keine Meldungen gesendet werden.",
     "errorInvalid": "Einige Angaben sind ungültig. Prüfen Sie das Formular und versuchen Sie es erneut.",
-    "errorFailed": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
+    "errorFailed": "Das hat nicht geklappt. Bitte versuchen Sie es erneut.",
+    "manageListing": "Arbeiten Sie in dieser Praxis? Eintrag selbst verwalten"
   },
   "doctorPage": {
     "backToSearch": "Zurück zur Suche",

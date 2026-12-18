@@ -5,8 +5,24 @@ export const MODERATION_SECTION = {
     submissions: 'submissions',
     facilities: 'facilities',
     healthcareProfessionals: 'healthcare-professionals',
-    clinics: 'clinics'
+    clinics: 'clinics',
+    claims: 'claims',
+    changeRequests: 'change-requests',
+    licenseChecks: 'license-checks'
 } as const
+
+/** The verification queues: listing claims, owner and doctor changes, and doctor licenses. */
+export const VERIFICATION_SECTIONS = [
+    MODERATION_SECTION.claims,
+    MODERATION_SECTION.changeRequests,
+    MODERATION_SECTION.licenseChecks
+] as const
+
+export type VerificationSection = typeof VERIFICATION_SECTIONS[number]
+
+export function isVerificationSection(value: unknown): value is VerificationSection {
+    return VERIFICATION_SECTIONS.some(section => section === value)
+}
 
 export type ModerationSection = typeof MODERATION_SECTION[keyof typeof MODERATION_SECTION]
 
@@ -39,6 +55,11 @@ export function clinicAccountPath(facilityId: string): string {
     return `/${MODERATION_SECTION.clinics}/${encodeURIComponent(facilityId)}`
 }
 
+/** One listing claim, for a moderator to approve or reject. */
+export function listingClaimPath(claimId: string): string {
+    return `/${MODERATION_SECTION.claims}/${encodeURIComponent(claimId)}`
+}
+
 export function healthcareProfessionalPath(professionalId: string): string {
     return `/${MODERATION_SECTION.healthcareProfessionals}/${encodeURIComponent(professionalId)}`
 }
@@ -55,7 +76,8 @@ const EDIT_SCREEN: Partial<Record<ModerationSection, ModerationScreen>> = {
     [MODERATION_SECTION.submissions]: ModerationScreen.EditSubmission,
     [MODERATION_SECTION.facilities]: ModerationScreen.EditFacility,
     [MODERATION_SECTION.healthcareProfessionals]: ModerationScreen.EditHealthcareProfessional,
-    [MODERATION_SECTION.clinics]: ModerationScreen.ClinicAccount
+    [MODERATION_SECTION.clinics]: ModerationScreen.ClinicAccount,
+    [MODERATION_SECTION.claims]: ModerationScreen.ListingClaim
 }
 
 const CREATE_SCREEN: Partial<Record<ModerationSection, ModerationScreen>> = {
@@ -66,7 +88,7 @@ const CREATE_SCREEN: Partial<Record<ModerationSection, ModerationScreen>> = {
 /**
  * The moderation screen a path opens, or null when the path is not a moderation page.
  * `/facilities` is the list, `/facilities/new` the create form, and `/facilities/{id}` the edit form.
- * `/clinics/{facilityId}` is one clinic's account.
+ * `/clinics/{facilityId}` is one clinic's account, and `/claims/{claimId}` one listing claim.
  */
 export function moderationRoute(path: string): ModerationRoute | null {
     const [view, id, ...rest] = path.split('/').filter(segment => segment !== '')

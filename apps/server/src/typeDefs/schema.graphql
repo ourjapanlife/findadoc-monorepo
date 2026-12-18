@@ -2631,6 +2631,36 @@ type Query {
 
   """Facilities published under one city. Unresolved locations are excluded."""
   cityFacilities(prefecture: String!, citySlug: String!): [Facility!]!
+
+  """The signed-in user's own listing claims, newest first."""
+  myListingClaims: [ListingClaim!]!
+
+  """
+  Listings the signed-in user manages: claimed owner or staff at a verified clinic. Claims pending
+  clinic and doctor invites for a verified email.
+  """
+  myListings: [ManagedListing!]!
+
+  """One managed listing. Null when the user does not manage it."""
+  managedListing(facilityId: ID!): ManagedListing
+
+  """The signed-in doctor's profile account. Null when the user has none."""
+  myProfessionalProfile: MyProfessionalProfile
+
+  """Listing claims for moderators, oldest first. At most 200."""
+  listingClaims(status: ListingClaimStatus!): [ListingClaimReview!]!
+
+  """One listing claim for a moderator."""
+  listingClaimReview(claimId: ID!): ListingClaimReview
+
+  """A 5-minute link to the claim's document. Moderators only."""
+  listingClaimDocumentUrl(claimId: ID!): String
+
+  """Owner and doctor changes waiting for a moderator, oldest first. At most 200."""
+  listingChangeRequests(status: ListingChangeRequestStatus!): [ListingChangeRequest!]!
+
+  """Doctor license numbers waiting for a moderator, oldest first. At most 200."""
+  professionalLicenseChecks: [ProfessionalLicenseCheck!]!
 }
 
 """A live Places city suggestion. Only placeId may be stored, and only on the matched city."""
@@ -2910,4 +2940,308 @@ type Mutation {
 
   """Remove an interpreter. Refused while an upcoming visit holds them (INTERPRETER_HAS_BOOKINGS)."""
   deleteClinicInterpreter(id: ID!): DeleteResult!
+
+  """Start, or return the open, claim on a published clinic for the signed-in user."""
+  startListingClaim(facilityId: ID!): ListingClaim!
+  """Save the claimant's name, title, and attestation on a draft claim."""
+  updateListingClaim(input: UpdateListingClaimInput!): ListingClaim!
+  """A short-lived upload URL for the claim's document."""
+  createListingClaimDocumentUploadUrl(input: CreateListingClaimDocumentUploadUrlInput!): ListingClaimDocumentUploadUrl!
+  """Attach an uploaded document to a draft claim. It replaces the earlier one."""
+  setListingClaimDocument(input: SetListingClaimDocumentInput!): ListingClaim!
+  """The 6-digit code a moderator read out on the clinic's phone. Five wrong tries lock the step."""
+  confirmListingClaimContactCode(claimId: ID!, code: String!): ListingClaim!
+  """Send a complete draft claim to the moderators."""
+  submitListingClaim(claimId: ID!): ListingClaim!
+  """Withdraw a draft or pending claim."""
+  withdrawListingClaim(claimId: ID!): ListingClaim!
+
+  """
+  A new 6-digit code for a moderator to read out when they call the clinic's listed phone. It
+  replaces the last one and resets the tries. Moderators only. The API keeps only its hash.
+  """
+  startListingClaimCall(claimId: ID!): String!
+  """Approve or reject a pending claim. Approval makes the claimant the clinic's owner."""
+  decideListingClaim(input: DecideListingClaimInput!): ListingClaimReview!
+
+  """Save the fields a verified owner changes at once."""
+  updateManagedListing(input: UpdateManagedListingInput!): ManagedListing!
+  """Send a name, address, or pin change to the moderators. One open request per clinic."""
+  requestListingChange(input: RequestListingChangeInput!): ListingChangeRequest!
+  """Withdraw your own pending change request."""
+  withdrawListingChangeRequest(requestId: ID!): ListingChangeRequest!
+  """Approve or reject an owner or doctor change. Moderators only."""
+  decideListingChangeRequest(input: DecideListingChangeRequestInput!): ListingChangeRequest!
+
+  """Invite a doctor linked to your verified clinic to manage their own profile. Owners only."""
+  inviteProfessional(input: InviteProfessionalInput!): ManagedProfessional!
+  """Save the fields a doctor changes at once on their own profile."""
+  updateMyProfessionalProfile(input: UpdateMyProfessionalProfileInput!): MyProfessionalProfile!
+  """Send your 医籍登録番号 and registration year for a moderator to check."""
+  submitMyLicense(input: SubmitMyLicenseInput!): MyProfessionalProfile!
+  """Send a name change to the moderators."""
+  requestMyProfileChange(input: RequestMyProfileChangeInput!): ListingChangeRequest!
+  """Mark a doctor's license verified or rejected. Moderators only."""
+  decideProfessionalLicense(input: DecideProfessionalLicenseInput!): ProfessionalLicenseCheck!
+
+  """Let a clinic take bookings, or stop. Admins only. It is meant to be a paid plan."""
+  setBookingPlan(input: SetBookingPlanInput!): Boolean!
+}
+
+"""Where a listing claim is (apps/server/docs/listing-claims.md)."""
+enum ListingClaimStatus {
+  """Started. It still needs the claimant's details, a contact check, or a document."""
+  DRAFT
+  """Sent, waiting for a moderator."""
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+"""The document that shows the claimant's clinic is a real medical institution."""
+enum ListingClaimDocumentKind {
+  """保険医療機関指定通知書"""
+  INSURANCE_DESIGNATION
+  """A copy of the 診療所開設届 (or 開設許可)."""
+  OPENING_NOTICE
+  """履歴事項全部証明書 for the clinic's medical corporation."""
+  REGISTRY_CERTIFICATE
+}
+
+"""One person's request to manage one clinic's listing, as the claimant sees it."""
+type ListingClaim {
+  id: ID!
+  facilityId: ID!
+  facilityNameEn: String!
+  facilityNameJa: String!
+  """The phone number on the listing. A moderator calls it to check the claimant works there."""
+  facilityPhone: String
+  status: ListingClaimStatus!
+  claimantName: String
+  claimantTitle: String
+  """True once the claimant confirmed they may act for the clinic."""
+  attested: Boolean!
+  """True when the verified sign-in email is on the clinic website's domain. No call is needed then."""
+  emailDomainMatched: Boolean!
+  """True once the email matched or the claimant typed the code a moderator read out on the phone."""
+  contactVerified: Boolean!
+  """Code tries left. At 0 the step is locked until a moderator calls again."""
+  contactCodeAttemptsLeft: Int!
+  documentKind: ListingClaimDocumentKind
+  hasDocument: Boolean!
+  submittedAt: String
+  decidedAt: String
+  """The moderator's reason, shown to the claimant on a rejected claim."""
+  decisionNote: String
+  createdDate: String!
+}
+
+"""A listing claim as a moderator reviews it."""
+type ListingClaimReview {
+  claim: ListingClaim!
+  """The claimant's verified sign-in email."""
+  email: String!
+  facilityWebsite: String
+  """True while a code from startListingClaimCall waits to be typed in."""
+  callCodeActive: Boolean!
+}
+
+input UpdateListingClaimInput {
+  claimId: ID!
+  """1 to 100 characters."""
+  claimantName: String!
+  """1 to 100 characters, such as 院長 or 事務長."""
+  claimantTitle: String!
+  """Must be true: the claimant may act for this clinic and the documents are genuine."""
+  attest: Boolean!
+}
+
+input CreateListingClaimDocumentUploadUrlInput {
+  claimId: ID!
+  """application/pdf, image/jpeg, or image/png."""
+  contentType: String!
+  """Bytes, 1 to 8 MB."""
+  byteSize: Int!
+}
+
+type ListingClaimDocumentUploadUrl {
+  """Pass this to setListingClaimDocument once the PUT has finished."""
+  objectKey: String!
+  uploadUrl: String!
+  headers: [BookingUploadHeader!]!
+  expiresAt: String!
+}
+
+input SetListingClaimDocumentInput {
+  claimId: ID!
+  kind: ListingClaimDocumentKind!
+  objectKey: String!
+}
+
+input DecideListingClaimInput {
+  claimId: ID!
+  approve: Boolean!
+  """Required to reject, up to 1,000 characters. The claimant sees it."""
+  note: String
+}
+
+"""A listing the signed-in user may manage in the clinics app."""
+type ManagedListing {
+  facilityId: ID!
+  nameEn: String!
+  nameJa: String!
+  role: ClinicMemberRole!
+  """True when the clinic also takes bookings, so the booking tabs show."""
+  hasBookingPlan: Boolean!
+  """The owner's name, address, or pin change waiting for a moderator."""
+  pendingChange: ListingChangeRequest
+  """Doctors linked to this clinic, with their sign-in status. Owners only; empty for staff."""
+  professionals: [ManagedProfessional!]!
+}
+
+"""A doctor linked to a managed clinic."""
+type ManagedProfessional {
+  professionalId: ID!
+  names: [LocalizedName!]!
+  """The email the clinic invited, or null when there is no invite."""
+  invitedEmail: String
+  """True once the doctor signed in with that email."""
+  claimed: Boolean!
+  """True when another clinic already invited this doctor. Only that invite counts."""
+  invitedByAnotherClinic: Boolean!
+  licenseStatus: ProfessionalLicenseStatus!
+}
+
+"""
+Fields a verified clinic owner changes at once. Every field is saved as sent. The site shows the
+change after its next directory build.
+"""
+input UpdateManagedListingInput {
+  facilityId: ID!
+  phone: String!
+  website: String
+  email: String
+  supportedLanguages: [Locale!]!
+  careServices: [CareService!]!
+  paymentOptions: [PaymentOptionsInput!]!
+  openingHours: [OpeningHoursInput!]!
+  """Send with additionalInfoJa. Blank in both clears the note."""
+  additionalInfoEn: String
+  additionalInfoJa: String
+}
+
+"""Name, address, or pin changes. A moderator approves them."""
+input RequestListingChangeInput {
+  facilityId: ID!
+  nameEn: String
+  nameJa: String
+  address: PhysicalAddressInput
+  """A Google Maps link to the clinic's new place. Send with an address change."""
+  googleMapsUrl: String
+  """Up to 1,000 characters for the moderator."""
+  note: String
+}
+
+enum ListingChangeRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+"""An owner's or doctor's change that waits for a moderator."""
+type ListingChangeRequest {
+  id: ID!
+  """Set for a clinic change."""
+  facilityId: ID
+  """Set for a doctor change."""
+  professionalId: ID
+  """The requested values as JSON: nameEn, nameJa, address, googleMapsUrl, note, or names."""
+  changes: String!
+  status: ListingChangeRequestStatus!
+  decidedAt: String
+  decisionNote: String
+  createdDate: String!
+}
+
+input DecideListingChangeRequestInput {
+  requestId: ID!
+  approve: Boolean!
+  """Required for an approved address change: the city from the vocabulary (city-rules.md)."""
+  cityId: ID
+  """Required to reject, up to 1,000 characters."""
+  note: String
+}
+
+input InviteProfessionalInput {
+  facilityId: ID!
+  professionalId: ID!
+  email: String!
+}
+
+enum ProfessionalLicenseStatus {
+  """No registration number yet, or no account."""
+  UNSUBMITTED
+  """Waiting for a moderator to check it in the MHLW search."""
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+"""The signed-in doctor's own profile account."""
+type MyProfessionalProfile {
+  professionalId: ID!
+  licenseStatus: ProfessionalLicenseStatus!
+  """The moderator's reason on a rejected license."""
+  licenseDecisionNote: String
+  """The name or license change waiting for a moderator."""
+  pendingChange: ListingChangeRequest
+}
+
+"""Fields a doctor changes at once on their own profile. Every field is saved as sent."""
+input UpdateMyProfessionalProfileInput {
+  spokenLanguages: [Locale!]!
+  specialties: [Specialty!]!
+  gender: Gender
+  """Up to 2,000 characters."""
+  additionalInfoForPatients: String
+}
+
+input SubmitMyLicenseInput {
+  """医籍登録番号: 1 to 6 digits."""
+  registrationNumber: String!
+  """The year of registration, as the MHLW search shows it."""
+  registrationYear: Int!
+}
+
+input RequestMyProfileChangeInput {
+  """Both names: romaji (en_US) and Japanese (ja_JP). professional-names.md."""
+  names: [LocalizedNameInput!]!
+  """Up to 1,000 characters for the moderator."""
+  note: String
+}
+
+"""A doctor's license number for a moderator to check in the MHLW 医師等資格確認検索."""
+type ProfessionalLicenseCheck {
+  accountId: ID!
+  professionalId: ID!
+  names: [LocalizedName!]!
+  registrationNumber: String!
+  registrationYear: Int!
+  """The clinic whose owner invited the doctor."""
+  invitedByFacilityId: ID!
+  submittedAt: String!
+}
+
+input DecideProfessionalLicenseInput {
+  accountId: ID!
+  verified: Boolean!
+  """Required to reject, up to 1,000 characters. The doctor sees it."""
+  note: String
+}
+
+input SetBookingPlanInput {
+  facilityId: ID!
+  enabled: Boolean!
 }

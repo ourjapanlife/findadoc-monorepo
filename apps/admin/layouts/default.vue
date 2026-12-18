@@ -44,13 +44,13 @@
                     >
                         <ul class="flex items-center gap-1">
                             <li
-                                v-for="entry in entries"
+                                v-for="entry in headerEntries"
                                 :key="entry.id"
                             >
                                 <NuxtLink
                                     :to="entry.href"
-                                    :class="navLinkClass(entry.href)"
-                                    :aria-current="isAdminNavActive(route.path, entry.href) ? 'page' : undefined"
+                                    :class="navLinkClass(entry)"
+                                    :aria-current="isAdminHeaderEntryActive(route.path, entry) ? 'page' : undefined"
                                     :data-testid="`admin-nav-${entry.id}`"
                                 >
                                     {{ t(`admin.nav.${entry.id}`) }}
@@ -80,17 +80,19 @@
 </template>
 
 <script setup lang="ts">
-import { isAdminNavActive } from '~/utils/adminAccess'
+import { adminHeaderEntries, isAdminHeaderEntryActive, type AdminHeaderEntry } from '~/utils/adminAccess'
 
 const { t } = useI18n()
 const route = useRoute()
 const signOut = useAdminSignOut()
 const entries = useAdminNavEntries()
+// The verification queues share one header link; the queues' own tabs move between them.
+const headerEntries = computed(() => adminHeaderEntries(entries.value))
 
-function navLinkClass(href: string): string {
+function navLinkClass(entry: AdminHeaderEntry): string {
     const base = 'inline-flex h-10 items-center whitespace-nowrap rounded-lg px-3 font-medium transition-colors'
 
-    return isAdminNavActive(route.path, href)
+    return isAdminHeaderEntryActive(route.path, entry)
         ? `${base} bg-primary/10 text-primary-hover`
         : `${base} text-primary-text-muted hover:bg-accent-bg/60 hover:text-primary-text`
 }

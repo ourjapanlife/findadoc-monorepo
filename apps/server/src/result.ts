@@ -106,5 +106,33 @@ export enum ErrorCode {
     /** The export file would pass what one API response can carry. Pick a shorter period or fewer columns. */
     EXPORT_TOO_LARGE = 'EXPORT_TOO_LARGE',
     /** The GraphQL operation asks for too many root fields, aliases, or nesting levels in one request. */
-    OPERATION_TOO_LARGE = 'OPERATION_TOO_LARGE'
+    OPERATION_TOO_LARGE = 'OPERATION_TOO_LARGE',
+    /** The facility already has a verified owner, or the user already manages it. */
+    LISTING_ALREADY_MANAGED = 'LISTING_ALREADY_MANAGED',
+    /** Only a published facility (a city, or a confirmed online clinic, and not archived or hidden) can be claimed. */
+    LISTING_NOT_CLAIMABLE = 'LISTING_NOT_CLAIMABLE',
+    /** The claim is not a draft, so it can no longer change. */
+    LISTING_CLAIM_NOT_DRAFT = 'LISTING_CLAIM_NOT_DRAFT',
+    /** The claim still needs the claimant's details, a contact check, or a document. */
+    LISTING_CLAIM_INCOMPLETE = 'LISTING_CLAIM_INCOMPLETE',
+    /** The claim's status changed since it was read. */
+    LISTING_CLAIM_STATUS_CHANGED = 'LISTING_CLAIM_STATUS_CHANGED',
+    /** The contact code is wrong. */
+    CONTACT_CODE_WRONG = 'CONTACT_CODE_WRONG',
+    /** Five wrong codes, or no call yet: a moderator calls again with a new code. */
+    CONTACT_CODE_LOCKED = 'CONTACT_CODE_LOCKED',
+    /** The uploaded document is missing, too large, or the wrong type. */
+    CLAIM_DOCUMENT_INVALID = 'CLAIM_DOCUMENT_INVALID',
+    /** A change request is already waiting for a moderator. */
+    CHANGE_REQUEST_PENDING = 'CHANGE_REQUEST_PENDING',
+    /** The change request asks for nothing. */
+    CHANGE_REQUEST_EMPTY = 'CHANGE_REQUEST_EMPTY',
+    /** A rejection needs a note the claimant or doctor can read. */
+    DECISION_NOTE_REQUIRED = 'DECISION_NOTE_REQUIRED',
+    /** The doctor is not linked to this clinic. */
+    PROFESSIONAL_NOT_AT_FACILITY = 'PROFESSIONAL_NOT_AT_FACILITY',
+    /** Another clinic already invited this doctor, or the doctor's account is claimed. */
+    PROFESSIONAL_ALREADY_INVITED = 'PROFESSIONAL_ALREADY_INVITED',
+    /** The license was already checked, or is waiting for a check. */
+    LICENSE_ALREADY_SUBMITTED = 'LICENSE_ALREADY_SUBMITTED'
 }

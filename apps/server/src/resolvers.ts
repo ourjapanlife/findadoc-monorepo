@@ -37,6 +37,11 @@ import * as paymentSettingsService from './services/paymentSettingsService.js'
 import * as taxonomyService from './services/taxonomyService.js'
 import * as archiveService from './services/archiveService.js'
 import * as facilityVisibilityService from './services/facilityVisibilityService.js'
+import * as claimService from './listing/claimService.js'
+import * as listingService from './listing/listingService.js'
+import * as professionalService from './listing/professionalService.js'
+import * as changeRequests from './listing/changeRequests.js'
+import { listingAccessForContext } from './listing/access.js'
 import { envVariables } from '../utils/environmentVariables.js'
 import { ErrorCode, Result } from './result.js'
 import { logger } from './logger.js'
@@ -60,6 +65,50 @@ const CLINIC_ADD_ON_SCOPES = [Scope['write:clinic_memberships']]
 
 const resolvers = {
     Query: {
+        // Listing claims, managed listings, and doctor profiles (docs/listing-claims.md). A
+        // signed-in session is enough: each service checks the claim, clinic, or profile itself.
+        myListingClaims: withAuthenticatedUser(async (
+            _parent: unknown,
+            _args: unknown,
+            context: UserContext
+        ): Promise<gqlType.ListingClaim[]> =>
+            claimService.listMyListingClaims(await listingAccessForContext(context))),
+        myListings: withAuthenticatedUser(async (
+            _parent: unknown,
+            _args: unknown,
+            context: UserContext
+        ): Promise<gqlType.ManagedListing[]> =>
+            listingService.listMyListings(await listingAccessForContext(context))),
+        managedListing: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { facilityId: string },
+            context: UserContext
+        ): Promise<gqlType.ManagedListing | null> =>
+            listingService.getManagedListing(args.facilityId, await listingAccessForContext(context))),
+        myProfessionalProfile: withAuthenticatedUser(async (
+            _parent: unknown,
+            _args: unknown,
+            context: UserContext
+        ): Promise<gqlType.MyProfessionalProfile | null> =>
+            professionalService.getMyProfessionalProfile(await listingAccessForContext(context))),
+        listingClaims: withScope(Scope['write:listing_claims'], (
+            _parent: unknown,
+            args: { status: gqlType.ListingClaimStatus }
+        ): Promise<gqlType.ListingClaimReview[]> => claimService.listListingClaims(args.status)),
+        listingClaimReview: withScope(Scope['write:listing_claims'], (
+            _parent: unknown,
+            args: { claimId: string }
+        ): Promise<gqlType.ListingClaimReview | null> => claimService.getListingClaimReview(args.claimId)),
+        listingClaimDocumentUrl: withScope(Scope['write:listing_claims'], (
+            _parent: unknown,
+            args: { claimId: string }
+        ): Promise<string | null> => claimService.listingClaimDocumentUrl(args.claimId, apiBaseUrl())),
+        listingChangeRequests: withScope(Scope['write:listing_claims'], (
+            _parent: unknown,
+            args: { status: gqlType.ListingChangeRequestStatus }
+        ): Promise<gqlType.ListingChangeRequest[]> => changeRequests.listChangeRequests(args.status)),
+        professionalLicenseChecks: withScope(Scope['write:listing_claims'], (): Promise<gqlType.ProfessionalLicenseCheck[]> =>
+            professionalService.listProfessionalLicenseChecks()),
         // Roles include FacilityOwner and FacilityStaff derived from clinic_memberships.
         currentUserAccess: async (_parent: unknown, _args: unknown, context: UserContext)
         : Promise<gqlType.CurrentUserAccess> => {
@@ -528,6 +577,143 @@ const resolvers = {
     },
 
     Mutation: {
+        // Listing claims, managed listings, and doctor profiles (docs/listing-claims.md).
+        startListingClaim: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { facilityId: string },
+            context: UserContext
+        ): Promise<gqlType.ListingClaim> => resultData(
+            await claimService.startListingClaim(args.facilityId, await listingAccessForContext(context))
+        )),
+        updateListingClaim: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { input: gqlType.UpdateListingClaimInput },
+            context: UserContext
+        ): Promise<gqlType.ListingClaim> => resultData(
+            await claimService.updateListingClaim(args.input, await listingAccessForContext(context))
+        )),
+        createListingClaimDocumentUploadUrl: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { input: gqlType.CreateListingClaimDocumentUploadUrlInput },
+            context: UserContext
+        ): Promise<gqlType.ListingClaimDocumentUploadUrl> => resultData(
+            await claimService.createListingClaimDocumentUploadUrl(
+                args.input,
+                await listingAccessForContext(context),
+                apiBaseUrl()
+            )
+        )),
+        setListingClaimDocument: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { input: gqlType.SetListingClaimDocumentInput },
+            context: UserContext
+        ): Promise<gqlType.ListingClaim> => resultData(
+            await claimService.setListingClaimDocument(args.input, await listingAccessForContext(context))
+        )),
+        confirmListingClaimContactCode: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { claimId: string, code: string },
+            context: UserContext
+        ): Promise<gqlType.ListingClaim> => resultData(await claimService.confirmListingClaimContactCode(
+            args.claimId,
+            args.code,
+            await listingAccessForContext(context)
+        ))),
+        submitListingClaim: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { claimId: string },
+            context: UserContext
+        ): Promise<gqlType.ListingClaim> => resultData(
+            await claimService.submitListingClaim(args.claimId, await listingAccessForContext(context))
+        )),
+        withdrawListingClaim: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { claimId: string },
+            context: UserContext
+        ): Promise<gqlType.ListingClaim> => resultData(
+            await claimService.withdrawListingClaim(args.claimId, await listingAccessForContext(context))
+        )),
+        startListingClaimCall: withScope(Scope['write:listing_claims'], async (
+            _parent: unknown,
+            args: { claimId: string }
+        ): Promise<string> => resultData(await claimService.startListingClaimCall(args.claimId))),
+        decideListingClaim: withScope(Scope['write:listing_claims'], async (
+            _parent: unknown,
+            args: { input: gqlType.DecideListingClaimInput },
+            context: UserContext
+        ): Promise<gqlType.ListingClaimReview> => resultData(
+            await claimService.decideListingClaim(args.input, context.user.sub)
+        )),
+        updateManagedListing: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { input: gqlType.UpdateManagedListingInput },
+            context: UserContext
+        ): Promise<gqlType.ManagedListing> => resultData(
+            await listingService.updateManagedListing(args.input, await listingAccessForContext(context))
+        )),
+        requestListingChange: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { input: gqlType.RequestListingChangeInput },
+            context: UserContext
+        ): Promise<gqlType.ListingChangeRequest> => resultData(
+            await listingService.requestListingChange(args.input, await listingAccessForContext(context))
+        )),
+        withdrawListingChangeRequest: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { requestId: string },
+            context: UserContext
+        ): Promise<gqlType.ListingChangeRequest> => resultData(
+            await changeRequests.withdrawChangeRequest(args.requestId, context.user.sub)
+        )),
+        decideListingChangeRequest: withScope(Scope['write:listing_claims'], async (
+            _parent: unknown,
+            args: { input: gqlType.DecideListingChangeRequestInput },
+            context: UserContext
+        ): Promise<gqlType.ListingChangeRequest> => resultData(
+            await changeRequests.decideChangeRequest(args.input, context.user.sub)
+        )),
+        inviteProfessional: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { input: gqlType.InviteProfessionalInput },
+            context: UserContext
+        ): Promise<gqlType.ManagedProfessional> => resultData(
+            await listingService.inviteProfessional(args.input, await listingAccessForContext(context))
+        )),
+        updateMyProfessionalProfile: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { input: gqlType.UpdateMyProfessionalProfileInput },
+            context: UserContext
+        ): Promise<gqlType.MyProfessionalProfile> => resultData(
+            await professionalService.updateMyProfessionalProfile(args.input, await listingAccessForContext(context))
+        )),
+        submitMyLicense: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { input: gqlType.SubmitMyLicenseInput },
+            context: UserContext
+        ): Promise<gqlType.MyProfessionalProfile> => resultData(
+            await professionalService.submitMyLicense(args.input, await listingAccessForContext(context))
+        )),
+        requestMyProfileChange: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { input: gqlType.RequestMyProfileChangeInput },
+            context: UserContext
+        ): Promise<gqlType.ListingChangeRequest> => resultData(
+            await professionalService.requestMyProfileChange(args.input, await listingAccessForContext(context))
+        )),
+        decideProfessionalLicense: withScope(Scope['write:listing_claims'], async (
+            _parent: unknown,
+            args: { input: gqlType.DecideProfessionalLicenseInput },
+            context: UserContext
+        ): Promise<gqlType.ProfessionalLicenseCheck> => resultData(
+            await professionalService.decideProfessionalLicense(args.input, context.user.sub)
+        )),
+        setBookingPlan: withScope(Scope['write:clinic_memberships'], async (
+            _parent: unknown,
+            args: { input: gqlType.SetBookingPlanInput },
+            context: UserContext
+        ): Promise<boolean> => resultData(
+            await listingService.setBookingPlan(args.input.facilityId, args.input.enabled, context.user.sub)
+        )),
         createFacility: withScope(Scope['write:facilities'], async (_parent: unknown, args: {
             input: gqlType.CreateFacilityInput
         }, context: UserContext): Promise<FacilityParent> => {
@@ -1003,6 +1189,12 @@ export function assertArchiveFilterAllowed(
     throw new GraphQLError('User is not authorized', {
         extensions: { code: 'UNAUTHORIZED', http: { status: 403 } }
     })
+}
+
+/** The result's data, after its errors became a GraphQL error. */
+function resultData<T>(result: Result<T>): T {
+    convertErrorsToGqlErrors(result)
+    return result.data
 }
 
 function convertErrorsToGqlErrors(resultObject: Result<unknown>): void {

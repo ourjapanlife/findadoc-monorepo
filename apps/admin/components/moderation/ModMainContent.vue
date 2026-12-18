@@ -5,6 +5,9 @@
             class="flex flex-col md:h-full md:min-h-0"
         >
             <ModClinicAccounts v-if="isClinicAccountsView" />
+            <ModListingClaims v-else-if="currentRoute?.view === MODERATION_SECTION.claims" />
+            <ModChangeRequests v-else-if="currentRoute?.view === MODERATION_SECTION.changeRequests" />
+            <ModLicenseChecks v-else-if="currentRoute?.view === MODERATION_SECTION.licenseChecks" />
             <ModListContainer v-else />
         </div>
         <div
@@ -62,6 +65,12 @@
         >
             <ModClinicAccount :facility-id="currentRoute.id" />
         </div>
+        <div
+            v-if="moderationScreenStore.listingClaimScreenIsActive() && currentRoute !== null"
+            class="relative md:h-full md:min-h-0 md:overflow-y-auto"
+        >
+            <ModListingClaimReview :claim-id="currentRoute.id" />
+        </div>
     </div>
 </template>
 
@@ -112,7 +121,10 @@ const LIST_VIEW: Record<ModerationSection, SelectedModerationListView> = {
     [MODERATION_SECTION.submissions]: SelectedModerationListView.Submissions,
     [MODERATION_SECTION.facilities]: SelectedModerationListView.Facilities,
     [MODERATION_SECTION.healthcareProfessionals]: SelectedModerationListView.HealthcareProfessionals,
-    [MODERATION_SECTION.clinics]: SelectedModerationListView.ClinicAccounts
+    [MODERATION_SECTION.clinics]: SelectedModerationListView.ClinicAccounts,
+    [MODERATION_SECTION.claims]: SelectedModerationListView.ListingClaims,
+    [MODERATION_SECTION.changeRequests]: SelectedModerationListView.ChangeRequests,
+    [MODERATION_SECTION.licenseChecks]: SelectedModerationListView.LicenseChecks
 }
 
 function showList(view: ModerationSection) {
@@ -152,6 +164,7 @@ async function setActiveScreenBasedOnRoute() {
         case ModerationScreen.CreateHealthcareProfessional:
         case ModerationScreen.CreateFacility:
         case ModerationScreen.ClinicAccount:
+        case ModerationScreen.ListingClaim:
             moderationScreenStore.setActiveScreen(target.screen)
             break
         default:

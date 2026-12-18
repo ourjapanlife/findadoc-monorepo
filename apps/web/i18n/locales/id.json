@@ -1046,7 +1046,8 @@
     "errorRateLimited": "Anda telah mengirim beberapa laporan dalam waktu singkat. Silakan coba lagi dalam satu jam.",
     "errorUnavailable": "Informasi ini tidak dapat menerima laporan saat ini.",
     "errorInvalid": "Sebagian informasi ini tidak valid. Periksa formulir dan coba lagi.",
-    "errorFailed": "Gagal. Silakan coba lagi."
+    "errorFailed": "Gagal. Silakan coba lagi.",
+    "manageListing": "Bekerja di klinik ini? Kelola profil klinik"
   },
   "doctorPage": {
     "backToSearch": "Kembali ke pencarian",

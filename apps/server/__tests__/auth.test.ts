@@ -429,7 +429,7 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['read:profile'],
             Scope['write:posts'],
             Scope['read:logs'], Scope['write:logs'],
-            Scope['create:bookings'], Scope['write:clinic_memberships']
+            Scope['create:bookings'], Scope['write:clinic_memberships'], Scope['write:listing_claims']
         ],
         [Role.Moderator]: [
             Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
@@ -437,7 +437,7 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
             Scope['read:profile'], 
             Scope['write:posts'],
-            Scope['create:bookings']
+            Scope['create:bookings'], Scope['write:listing_claims']
         ],
         [Role.Dev]: [
             Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
@@ -447,7 +447,7 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['read:profile'], 
             Scope['write:posts'],
             Scope['read:logs'], Scope['write:logs'],
-            Scope['create:bookings'], Scope['write:clinic_memberships']
+            Scope['create:bookings'], Scope['write:clinic_memberships'], Scope['write:listing_claims']
         ],
         [Role.User]: [
             Scope['read:healthcareprofessionals'],

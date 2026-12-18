@@ -8,7 +8,17 @@
     "bookingPage.placeholders.email",
     "bookingPage.placeholders.phone",
     "clinicDashboard.payment.payPay",
-    "clinicsApp.name"
+    "clinicsApp.name",
+    "listing.claim.documentKinds.insuranceDesignation.name",
+    "listing.claim.documentKinds.registryCertificate.name",
+    "listing.profile.registrationNumber",
+    "paymentOptions.brands.americanExpress",
+    "paymentOptions.brands.dinersClub",
+    "paymentOptions.brands.jcb",
+    "paymentOptions.brands.mastercard",
+    "paymentOptions.brands.payPay",
+    "paymentOptions.brands.unionPay",
+    "paymentOptions.brands.visa"
   ],
   "fr": [
     "bookingPage.dateLabel",
@@ -29,7 +39,10 @@
     "bookingPage.options.paymentMethod.creditCard",
     "bookingPage.regionNotice.email",
     "bookingPage.regionNotice.website",
-    "clinicDashboard.payment.card"
+    "clinicDashboard.payment.card",
+    "paymentOptions.types.cash",
+    "paymentOptions.types.creditCard",
+    "paymentOptions.types.debitCard"
   ],
   "id": [
     "bookingDashboard.columns.status",

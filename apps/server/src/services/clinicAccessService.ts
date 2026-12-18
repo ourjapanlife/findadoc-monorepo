@@ -36,6 +36,7 @@ import { isAppointmentDuration, resolveDefaultDuration } from '../booking/schedu
 import { canChangeSms, offersSms, setSms, smsAvailable } from '../booking/sms.js'
 import { resolveBookingTarget, settingsForFacility } from '../booking/target.js'
 import { db } from '../kyselyClient.js'
+import { ensureBookingPlan } from '../listing/bookingPlans.js'
 import { errorLogFields, logger } from '../logger.js'
 import { UUID_REGEX } from '../validation/validateFacility.js'
 import { ErrorCode, Result } from '../result.js'
@@ -150,23 +151,16 @@ export async function listMyBookingClinics(access: BookingAccess): Promise<Booki
 }
 
 /**
- * Every facility set up for booking: it has booking settings, a clinic member, or a hosted
- * clinic site. Admins only, to set up accounts; anyone else gets an empty list. The waiting
- * count stays 0 for a clinic the admin is not a member of.
+ * Every facility with a booking plan; a clinic that only claimed its listing is not here. Admins
+ * only, to set up accounts; anyone else gets an empty list. The waiting count stays 0 for a clinic
+ * the admin is not a member of.
  */
 export async function listAllBookingClinics(access: BookingAccess): Promise<BookingClinic[]> {
     if (!access.isAdmin) {
         return []
     }
-    const [settings, members, sites] = await Promise.all([
-        db.selectFrom('booking_settings').select('facility_id').execute(),
-        db.selectFrom('clinic_memberships').select('facility_id').where('facility_id', 'is not', null).execute(),
-        db.selectFrom('clinic_sites').select('facility_id').where('facility_id', 'is not', null).execute()
-    ])
-    const facilityIds = [...new Set([...settings, ...members, ...sites]
-        .map(row => row.facility_id)
-        .filter((facilityId): facilityId is string => facilityId !== null))]
-    return bookingClinicsFor(facilityIds, access)
+    const plans = await db.selectFrom('booking_plans').select('facility_id').execute()
+    return bookingClinicsFor(plans.map(row => row.facility_id), access)
 }
 
 function memberFromRow(row: {
@@ -224,6 +218,11 @@ export async function inviteClinicMember(
         .executeTakeFirst()
     if (facility === undefined) {
         return invalid('facilityId')
+    }
+
+    // An admin inviting a member sets the clinic up for booking (docs/listing-claims.md).
+    if (access.isAdmin) {
+        await ensureBookingPlan(input.facilityId, invitedBy ?? null)
     }
 
     const site = await db.selectFrom('clinic_sites')

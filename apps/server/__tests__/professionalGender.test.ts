@@ -60,7 +60,8 @@ function row(gender: string): Selectable<HpsTable> {
         updated_date: date,
         archived_at: null,
         archived_reason: null,
-        archived_by: null
+        archived_by: null,
+        is_test: false
     }
 }
 

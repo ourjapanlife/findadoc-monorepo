@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { ensureBookingPlan } from '../src/listing/bookingPlans.js'
 import { faker } from '@faker-js/faker'
 import { BookingAppointmentStatus } from '@findadoc/graphql'
 import type { BookingAccess } from '../src/booking/access.js'
@@ -61,6 +62,8 @@ describe('the patient-facing clinic name', () => {
         expect(created.hasErrors).toBe(false)
         facilityId = created.data.id
         adminOwner.memberships.set(facilityId, 'owner')
+        // An admin sets the clinic up for booking with a plan (docs/listing-claims.md).
+        await ensureBookingPlan(facilityId, null)
         const settings = await clinicAccessService.updateBookingSettings({
             facilityId,
             allowedDurations: [30],

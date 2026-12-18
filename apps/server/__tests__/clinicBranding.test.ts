@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { ensureBookingPlan } from '../src/listing/bookingPlans.js'
 import { faker, fakerJA } from '@faker-js/faker'
 import { DEFAULT_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
 import type { BookingAccess } from '../src/booking/access.js'
@@ -49,6 +50,8 @@ describe('clinic branding (online consult v2 §4)', () => {
 
     beforeAll(async () => {
         adminOwner.memberships.set(facilityId(), 'owner')
+        // An admin sets the clinic up for booking with a plan (docs/listing-claims.md).
+        await ensureBookingPlan(facilityId(), null)
         const saved = await clinicAccessService.updateBookingSettings({
             facilityId: facilityId(),
             allowedDurations: [60],

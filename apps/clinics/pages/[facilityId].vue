@@ -10,7 +10,7 @@
             {{ t('clinicDashboard.loading') }}
         </p>
         <div
-            v-else-if="clinic === null || tabs.length === 0"
+            v-else-if="tabs.length === 0"
             class="flex flex-col gap-2"
             data-testid="clinic-dashboard-no-access"
         >
@@ -27,7 +27,7 @@
                     {{ t('clinicDashboard.heading') }}
                 </p>
                 <h1 class="page-title-sm">
-                    {{ clinic.clinicName }}
+                    {{ clinicName }}
                 </h1>
             </header>
 
@@ -56,13 +56,13 @@
                 :back-to="{ query: { tab } }"
             />
             <ClinicBookingRequests
-                v-else-if="tab === 'requests' && isClinicMember(clinic)"
+                v-else-if="tab === 'requests' && clinic !== null && isClinicMember(clinic)"
                 :facility-id="facilityId"
                 :takes-payment="clinic.takesPayment"
                 @open-booking="openBooking"
             />
             <div
-                v-else-if="tab === 'calendar' && isClinicMember(clinic)"
+                v-else-if="tab === 'calendar' && clinic !== null && isClinicMember(clinic)"
                 class="md:h-[75vh] md:min-h-128"
             >
                 <ClinicAvailabilityCalendar
@@ -71,15 +71,25 @@
                 />
             </div>
             <ClinicExportPanel
-                v-else-if="tab === 'export' && isClinicMember(clinic)"
+                v-else-if="tab === 'export' && clinic !== null && isClinicMember(clinic)"
                 :facility-id="facilityId"
             />
+            <ClinicListingPanel
+                v-else-if="tab === 'listing' && listing !== null"
+                :listing="listing"
+                @changed="reloadListing"
+            />
+            <ClinicDoctorsPanel
+                v-else-if="tab === 'doctors' && listing !== null && isClinicOwner(listing)"
+                :listing="listing"
+                @changed="reloadListing"
+            />
             <ClinicSettingsPanel
-                v-else-if="tab === 'settings' && isClinicOwner(clinic)"
+                v-else-if="tab === 'settings' && clinic !== null && isClinicOwner(clinic)"
                 :facility-id="facilityId"
             />
             <ClinicTeamPanel
-                v-else-if="tab === 'team' && isClinicOwner(clinic)"
+                v-else-if="tab === 'team' && clinic !== null && isClinicOwner(clinic)"
                 :facility-id="facilityId"
             />
         </template>
@@ -89,7 +99,8 @@
 <script setup lang="ts">
 import { computed, ref, watch, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
-import type { BookingClinic } from '@findadoc/graphql'
+import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
+import type { BookingClinic, ManagedListing } from '@findadoc/graphql'
 import { navigateTo, useHead, useRoute } from '#imports'
 import { useClinicBranding } from '~/composables/useClinicBranding'
 import {
@@ -99,21 +110,28 @@ import {
     selectedClinicDashboardTab,
     type ClinicDashboardTab
 } from '~/utils/clinicDashboardTabs'
+import { fetchManagedListing } from '~/utils/listingQuery'
 import { fetchBookingClinic } from '~/utils/staffQuery'
 
 /**
  * `/{facilityId}`: one clinic's booking requests, calendar, export, and, for its owners, settings
- * and team. An admin who is not a member gets the no-access message: admins set up clinic accounts
- * in the admin app. A clinic with a clinic page puts its logo or wordmark and colour on the header.
+ * and team. A clinic whose listing the user manages also gets Listing, and for its owner Doctors,
+ * with or without bookings (apps/server/docs/listing-claims.md). An admin who is not a member gets
+ * the no-access message: admins set up clinic accounts in the admin app. A clinic with a clinic page
+ * puts its logo or wordmark and colour on the header.
  */
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const clinicBranding = useClinicBranding()
 const facilityId = computed(() => String(route.params.facilityId ?? ''))
 const clinic = ref<BookingClinic | null>(null)
+const listing = ref<ManagedListing | null>(null)
 const loading = ref(true)
 
-const tabIds = computed(() => clinicDashboardTabs(clinic.value))
+const tabIds = computed(() => clinicDashboardTabs(clinic.value, listing.value))
+const clinicName = computed(() => clinic.value?.clinicName
+  ?? (isJapaneseLocale(locale.value) ? listing.value?.nameJa : listing.value?.nameEn)
+  ?? '')
 const tab = computed(() => selectedClinicDashboardTab(route.query.tab, tabIds.value))
 const bookingId = computed(() => typeof route.query.booking === 'string' ? route.query.booking : '')
 const openBookingId = computed(() =>
@@ -123,6 +141,8 @@ const tabLabels = computed((): Record<ClinicDashboardTab, string> => ({
     requests: t('clinicDashboard.tabs.requests'),
     calendar: t('clinicDashboard.tabs.calendar'),
     export: t('clinicDashboard.tabs.export'),
+    listing: t('clinicDashboard.tabs.listing'),
+    doctors: t('clinicDashboard.tabs.doctors'),
     settings: t('clinicDashboard.tabs.settings'),
     team: t('clinicDashboard.tabs.team')
 }))
@@ -134,8 +154,22 @@ function openBooking(id: string): void {
 
 async function load(): Promise<void> {
     loading.value = true
-    clinic.value = facilityId.value === '' ? null : await fetchBookingClinic(facilityId.value)
+    if (facilityId.value === '') {
+        clinic.value = null
+        listing.value = null
+    } else {
+        const [bookingClinic, managed] = await Promise.all([
+            fetchBookingClinic(facilityId.value),
+            fetchManagedListing(facilityId.value)
+        ])
+        clinic.value = bookingClinic
+        listing.value = managed
+    }
     loading.value = false
+}
+
+async function reloadListing(): Promise<void> {
+    listing.value = await fetchManagedListing(facilityId.value)
 }
 
 watch(facilityId, () => {
@@ -151,5 +185,5 @@ watchEffect(() => {
     clinicBranding.show(branding)
 })
 
-useHead(() => ({ title: clinic.value?.clinicName ?? t('clinicDashboard.heading') }))
+useHead(() => ({ title: clinicName.value === '' ? t('clinicDashboard.heading') : clinicName.value }))
 </script>

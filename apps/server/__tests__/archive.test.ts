@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest'
+import { ensureBookingPlan } from '../src/listing/bookingPlans.js'
 import { faker, fakerJA } from '@faker-js/faker'
 import { ArchiveFilter, Specialty } from '@findadoc/graphql'
 import { sql } from 'kysely'
@@ -217,6 +218,8 @@ describe('archived facilities in reads', () => {
     it('do not take patient bookings', async () => {
         const facilityId = await createFacility()
         const owner: BookingAccess = { isAdmin: false, memberships: new Map([[facilityId, 'owner']]) }
+        // An admin sets the clinic up for booking with a plan (docs/listing-claims.md).
+        await ensureBookingPlan(facilityId, null)
         const settings = await clinicAccessService.updateBookingSettings({
             facilityId,
             allowedDurations: [30],
@@ -240,6 +243,8 @@ describe('archiveFacility with bookings', () => {
         const facilityId = await createFacility()
         bookedFacilityIds.push(facilityId)
         const owner: BookingAccess = { isAdmin: false, memberships: new Map([[facilityId, 'owner']]) }
+        // An admin sets the clinic up for booking with a plan (docs/listing-claims.md).
+        await ensureBookingPlan(facilityId, null)
         await clinicAccessService.updateBookingSettings({
             facilityId,
             allowedDurations: [30],

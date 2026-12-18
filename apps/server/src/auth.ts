@@ -42,6 +42,8 @@ export enum Scope {
     'create:submissions' = 'create:submissions',
     'create:bookings' = 'create:bookings',
     'write:clinic_memberships' = 'write:clinic_memberships',
+    // Decide listing claims, owner and doctor change requests, and doctor license checks.
+    'write:listing_claims' = 'write:listing_claims',
     'read:own_clinic_bookings' = 'read:own_clinic_bookings',
     'write:own_clinic_bookings' = 'write:own_clinic_bookings',
     'write:own_clinic_availability' = 'write:own_clinic_availability',
@@ -82,7 +84,7 @@ const roleScopes: Record<Role, Scope[]> = {
         Scope['read:profile'], 
         Scope['write:posts'],
         Scope['read:logs'], Scope['write:logs'],
-        Scope['create:bookings'], Scope['write:clinic_memberships']
+        Scope['create:bookings'], Scope['write:clinic_memberships'], Scope['write:listing_claims']
     ],
     [Role.Moderator]: [
         Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
@@ -90,7 +92,7 @@ const roleScopes: Record<Role, Scope[]> = {
         Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
         Scope['read:profile'], 
         Scope['write:posts'],
-        Scope['create:bookings']
+        Scope['create:bookings'], Scope['write:listing_claims']
     ],
     [Role.Dev]: [
         Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
@@ -100,7 +102,7 @@ const roleScopes: Record<Role, Scope[]> = {
         Scope['read:profile'], 
         Scope['write:posts'],
         Scope['read:logs'], Scope['write:logs'],
-        Scope['create:bookings'], Scope['write:clinic_memberships']
+        Scope['create:bookings'], Scope['write:clinic_memberships'], Scope['write:listing_claims']
     ],
     [Role.User]: [
         Scope['read:healthcareprofessionals'], 

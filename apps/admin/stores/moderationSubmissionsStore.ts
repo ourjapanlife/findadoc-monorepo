@@ -40,7 +40,10 @@ export enum SelectedModerationListView {
     HealthcareProfessionals = 'HEALTHCARE_PROFESSIONALS',
     Submissions = 'SUBMISSIONS',
     /** Admins: pick a clinic to set up its account. */
-    ClinicAccounts = 'CLINIC_ACCOUNTS'
+    ClinicAccounts = 'CLINIC_ACCOUNTS',
+    ListingClaims = 'LISTING_CLAIMS',
+    ChangeRequests = 'CHANGE_REQUESTS',
+    LicenseChecks = 'LICENSE_CHECKS'
 }
 
 type SubmissionQueueCounts = Record<SubmissionQueue, number>

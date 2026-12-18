@@ -1,4 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest'
+import { ensureBookingPlan } from '../src/listing/bookingPlans.js'
 import { faker } from '@faker-js/faker'
 import { ArchiveFilter } from '@findadoc/graphql'
 import { sql } from 'kysely'
@@ -221,6 +222,8 @@ describe('hidden facilities in reads', () => {
     it('still take patient bookings, unlike archived ones', async () => {
         const facilityId = await createFacility()
         const owner: BookingAccess = { isAdmin: false, memberships: new Map([[facilityId, 'owner']]) }
+        // An admin sets the clinic up for booking with a plan (docs/listing-claims.md).
+        await ensureBookingPlan(facilityId, null)
         const settings = await clinicAccessService.updateBookingSettings({
             facilityId,
             allowedDurations: [30],

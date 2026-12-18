@@ -8,6 +8,24 @@ const staff = { role: ClinicMemberRole.Staff }
 const notMember = { role: null }
 
 describe('clinicDashboardTabs', () => {
+    it('adds listing and doctors for a listing owner, between the booking and owner tabs', () => {
+        expect(clinicDashboardTabs(owner, owner)).to.deep.equal(
+            ['requests', 'calendar', 'export', 'listing', 'doctors', 'settings', 'team']
+        )
+    })
+
+    it('gives a listing-only owner listing and doctors', () => {
+        expect(clinicDashboardTabs(null, owner)).to.deep.equal(['listing', 'doctors'])
+    })
+
+    it('gives listing staff the listing only', () => {
+        expect(clinicDashboardTabs(null, staff)).to.deep.equal(['listing'])
+    })
+
+    it('opens the listing tab for a listing-only clinic when none is asked for', () => {
+        expect(selectedClinicDashboardTab(undefined, clinicDashboardTabs(null, owner))).to.equal('listing')
+    })
+
     it('gives the owner requests, calendar, export, settings, and team', () => {
         expect(clinicDashboardTabs(owner)).to.deep.equal(['requests', 'calendar', 'export', 'settings', 'team'])
     })

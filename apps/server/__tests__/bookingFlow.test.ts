@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { ensureBookingPlan } from '../src/listing/bookingPlans.js'
 import { faker } from '@faker-js/faker'
 import { BookingAppointmentStatus, ClinicMemberRole, HoursRecurrence, Locale } from '@findadoc/graphql'
 import { sharedFacilityIds } from './testSetup.test.js'
@@ -73,8 +74,10 @@ describe('booking flow', () => {
     const createdSubmissionIds: string[] = []
     const createdPractitionerIds: string[] = []
 
-    beforeAll(() => {
+    beforeAll(async () => {
         adminOwner.memberships.set(sharedFacilityIds[0]!, MEMBERSHIP_ROLE.OWNER)
+        // An admin sets a clinic up for booking with a booking plan (docs/listing-claims.md).
+        await ensureBookingPlan(sharedFacilityIds[0]!, null)
     })
 
     afterAll(async () => {
@@ -91,6 +94,8 @@ describe('booking flow', () => {
         await db.deleteFrom('booking_interpretation').where('facility_id', '=', facilityId).execute()
         await db.deleteFrom('booking_sms').where('facility_id', '=', facilityId).execute()
         await db.deleteFrom('clinic_interpreters').where('facility_id', '=', facilityId).execute()
+        await db.deleteFrom('booking_plans').where('facility_id', '=', facilityId).execute()
+        await db.deleteFrom('facility_verifications').where('facility_id', '=', facilityId).execute()
         if (createdPractitionerIds.length > 0) {
             await db.deleteFrom('hps_facilities').where('hps_id', 'in', createdPractitionerIds).execute()
             await db.deleteFrom('hps').where('id', 'in', createdPractitionerIds).execute()
@@ -137,6 +142,18 @@ describe('booking flow', () => {
         }, adminOwner)
         expect(saved.hasErrors).toBe(false)
         expect(saved.data.defaultDuration).toBe(30)
+        expect(await bookingService.getBookingForm(facilityId)).not.toBeNull()
+    })
+
+    it('does not book a facility with saved settings but no booking plan', async () => {
+        const facilityId = sharedFacilityIds[0]!
+        await db.deleteFrom('booking_plans').where('facility_id', '=', facilityId).execute()
+        try {
+            expect(await bookingService.getBookingForm(facilityId)).toBeNull()
+            expect((await submit(facilityId, iso(0))).hasErrors).toBe(true)
+        } finally {
+            await ensureBookingPlan(facilityId, null)
+        }
         expect(await bookingService.getBookingForm(facilityId)).not.toBeNull()
     })
 
