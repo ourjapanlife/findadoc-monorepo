@@ -15,7 +15,7 @@ const MODERATOR = [
     'read:healthcareprofessionals', 'write:healthcareprofessionals', 'delete:healthcareprofessionals',
     'read:facilities', 'write:facilities', 'delete:facilities',
     'read:submissions', 'write:submissions', 'delete:submissions',
-    'read:profile', 'write:posts', 'create:bookings'
+    'read:profile', 'write:posts', 'create:bookings', 'write:listing_claims'
 ]
 const ADMIN = [...MODERATOR, 'read:users', 'write:users', 'delete:users', 'read:logs', 'write:logs', 'write:clinic_memberships']
 const USER = ['read:healthcareprofessionals', 'read:facilities', 'create:submissions', 'create:bookings', 'read:profile']
@@ -38,7 +38,14 @@ describe('admin menu', () => {
     it('never shows clinic accounts to a moderator', () => {
         const ids = adminNavEntries(MODERATOR).map(entry => entry.id)
 
-        expect(ids).toEqual([ADMIN_NAV_ID.submissions, ADMIN_NAV_ID.facilities, ADMIN_NAV_ID.healthcareProfessionals])
+        expect(ids).toEqual([
+            ADMIN_NAV_ID.submissions,
+            ADMIN_NAV_ID.listingClaims,
+            ADMIN_NAV_ID.changeRequests,
+            ADMIN_NAV_ID.licenseChecks,
+            ADMIN_NAV_ID.facilities,
+            ADMIN_NAV_ID.healthcareProfessionals
+        ])
     })
 
     it('shows clinic accounts to an admin', () => {
@@ -53,7 +60,15 @@ describe('admin menu', () => {
 
     it('opens each list in this app', () => {
         expect(adminNavEntries(ADMIN).map(entry => entry.href))
-            .toEqual(['/submissions', '/facilities', '/healthcare-professionals', '/clinics'])
+            .toEqual([
+                '/submissions',
+                '/claims',
+                '/change-requests',
+                '/license-checks',
+                '/facilities',
+                '/healthcare-professionals',
+                '/clinics'
+            ])
     })
 
     it('lets a moderator open moderation lists but not clinic accounts', () => {

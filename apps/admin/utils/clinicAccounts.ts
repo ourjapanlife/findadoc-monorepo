@@ -12,11 +12,13 @@ export type ClinicAddOns = Pick<
 
 export type ClinicMemberRow = Pick<ClinicMember, 'id' | 'email' | 'role' | 'claimed'>
 
-/** One clinic's account: who can sign in to its dashboard, and its add-ons. */
+/** One clinic's account: who can sign in to its dashboard, its add-ons, and whether it takes bookings. */
 export type ClinicAccountDetail = {
     clinic: ClinicAccount
     members: ClinicMemberRow[]
     addOns: ClinicAddOns
+    /** True when the clinic has a booking plan. A clinic that only claimed its listing has none. */
+    hasBookingPlan: boolean
 }
 
 const READ = { retryAmount: 1, abortAfterMs: 10000 }
@@ -56,6 +58,9 @@ const clinicAccountQuery = gql`
         }
         clinicMembers(facilityId: $facilityId) {
             ${MEMBER_FIELDS}
+        }
+        bookingClinics {
+            facilityId
         }
     }
 `
@@ -129,6 +134,7 @@ export async function fetchClinicAccount(facilityId: string): Promise<ClinicAcco
         bookingClinic: ClinicAccount | null
         bookingSettings: ClinicAddOns | null
         clinicMembers: ClinicMemberRow[] | null
+        bookingClinics: Pick<BookingClinic, 'facilityId'>[] | null
     }>(clinicAccountQuery, { facilityId }, READ)
     if (data === null) {
         return null
@@ -136,7 +142,13 @@ export async function fetchClinicAccount(facilityId: string): Promise<ClinicAcco
     if (data.bookingClinic === null || data.bookingSettings === null) {
         return undefined
     }
-    return { clinic: data.bookingClinic, members: data.clinicMembers ?? [], addOns: data.bookingSettings }
+    return {
+        clinic: data.bookingClinic,
+        members: data.clinicMembers ?? [],
+        addOns: data.bookingSettings,
+        // bookingClinics lists only the clinics with a booking plan.
+        hasBookingPlan: (data.bookingClinics ?? []).some(clinic => clinic.facilityId === facilityId)
+    }
 }
 
 /** The clinic's members alone, to refresh them after an invite or a removal. Null when the API refused. */
@@ -191,4 +203,19 @@ export async function setClinicAddOn(
         WRITE
     )
     return data?.setBookingSms ?? null
+}
+
+const bookingPlanMutation = gql`
+    mutation AdminSetBookingPlan($input: SetBookingPlanInput!) {
+        setBookingPlan(input: $input)
+    }
+`
+
+/**
+ * Lets the clinic take bookings, or stops it. Returns whether it now has a booking plan, or null when
+ * the API refused. A clinic without a plan keeps its managed listing, but no booking tabs.
+ */
+export async function setBookingPlan(facilityId: string, enabled: boolean): Promise<boolean | null> {
+    const data = await request<{ setBookingPlan: boolean }>(bookingPlanMutation, { input: { facilityId, enabled } }, WRITE)
+    return data === null ? null : data.setBookingPlan
 }

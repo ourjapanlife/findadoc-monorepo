@@ -6,7 +6,7 @@ import {
     closingTimeOptions,
     copyDayToCheckedDays,
     openingTimeOptions
-} from '~/utils/openingHoursEditor'
+} from '@findadoc/web-base/utils/openingHoursEditor'
 
 const MONDAY = OpeningDay.Monday
 

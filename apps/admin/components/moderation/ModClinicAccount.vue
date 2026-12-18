@@ -72,6 +72,29 @@
 
             <section
                 class="card flex max-w-3xl flex-col gap-5 p-5 shadow-card"
+                aria-labelledby="clinic-booking-plan-heading"
+                data-testid="mod-clinic-booking-plan"
+            >
+                <h3
+                    id="clinic-booking-plan-heading"
+                    class="text-lg font-bold text-primary-text"
+                >
+                    {{ t('clinicAccount.bookingPlanHeading') }}
+                </h3>
+                <ModClinicAddOnSwitch
+                    :label="t('clinicAccount.takesBookings')"
+                    :help="t('clinicAccount.takesBookingsHelp')"
+                    :checked="account.hasBookingPlan"
+                    :can-change="true"
+                    :saving="savingBookingPlan"
+                    :locked="savingBookingPlan || savingAddOn !== null"
+                    test-id="mod-clinic-booking-plan-toggle"
+                    @toggle="saveBookingPlan"
+                />
+            </section>
+
+            <section
+                class="card flex max-w-3xl flex-col gap-5 p-5 shadow-card"
                 aria-labelledby="clinic-add-ons-heading"
                 data-testid="mod-clinic-add-ons"
             >
@@ -123,6 +146,7 @@ import {
     CLINIC_ADD_ON,
     fetchClinicAccount,
     fetchClinicMembers,
+    setBookingPlan,
     setClinicAddOn,
     type ClinicAccountDetail,
     type ClinicAddOn
@@ -130,7 +154,8 @@ import {
 
 /**
  * One clinic's account, for admins: who may sign in to its dashboard, and the add-ons Find a Doc turns
- * on. It shows no booking. The clinic's own dashboard stays on the site.
+ * on, and whether it takes bookings at all. It shows no booking. The clinic's own dashboard is in the
+ * clinics app.
  */
 const props = defineProps<{
     facilityId: string
@@ -142,6 +167,7 @@ const toast = useAppToast()
 const account = ref<ClinicAccountDetail | null | undefined>(undefined)
 const notFound = ref(false)
 const savingAddOn = ref<ClinicAddOn | null>(null)
+const savingBookingPlan = ref(false)
 // A member change saved, but the list could not be read again: the shown list may be out of date.
 const membersStale = ref(false)
 
@@ -208,6 +234,34 @@ async function saveAddOn(addOn: ClinicAddOn, enabled: boolean): Promise<void> {
     toast.success(t('clinicAccount.saved'))
 }
 
+// The switch shows what the API saved. Turning it off keeps members and bookings, but closes the booking tabs.
+async function sendBookingPlan(enabled: boolean): Promise<void> {
+    const facilityId = props.facilityId
+    if (shownAccount(facilityId) === null || savingBookingPlan.value) {
+        return
+    }
+    savingBookingPlan.value = true
+    const current = loads
+    const saved = await setBookingPlan(facilityId, enabled)
+    if (current !== loads) {
+        return
+    }
+    savingBookingPlan.value = false
+    if (saved === null) {
+        toast.error(t('clinicAccount.saveFailed'))
+        return
+    }
+    const shown = shownAccount(facilityId)
+    if (shown !== null) {
+        account.value = { ...shown, hasBookingPlan: saved }
+    }
+    toast.success(t('clinicAccount.saved'))
+}
+
+function saveBookingPlan(enabled: boolean): void {
+    void sendBookingPlan(enabled)
+}
+
 function saveInterpretation(enabled: boolean): void {
     void saveAddOn(CLINIC_ADD_ON.interpretation, enabled)
 }
@@ -219,6 +273,7 @@ function saveSms(enabled: boolean): void {
 watch(() => props.facilityId, () => {
     account.value = undefined
     savingAddOn.value = null
+    savingBookingPlan.value = false
     membersStale.value = false
     notFound.value = false
     void load()
