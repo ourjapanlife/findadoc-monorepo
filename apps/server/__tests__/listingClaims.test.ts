@@ -150,12 +150,13 @@ async function submittedClaim(facilityId: string, user: User): Promise<string> {
         claimantTitle: '院長',
         attest: true
     }, access)
-    const code = await claimService.startListingClaimCall(claimId)
-    expect(code.errors).toBeUndefined()
-    expect((await claimService.confirmListingClaimContactCode(claimId, code.data, access)).errors).toBeUndefined()
     await attachDocument(claimId, access)
     const submitted = await claimService.submitListingClaim(claimId, access)
     expect(submitted.data.status).toBe(ListingClaimStatus.Pending)
+    // The moderator calls once the claim is in the queue.
+    const code = await claimService.startListingClaimCall(claimId)
+    expect(code.errors).toBeUndefined()
+    expect((await claimService.confirmListingClaimContactCode(claimId, code.data, access)).errors).toBeUndefined()
     return claimId
 }
 
@@ -303,6 +304,31 @@ describe('listing claims', () => {
 
         expect(errorCodes(await claimService.submitListingClaim(claimId, access)))
             .toEqual([ErrorCode.LISTING_CLAIM_INCOMPLETE])
+    })
+
+    it('sends a claim before the phone check, and approves it only once the check passes', async () => {
+        const facilityId = await insertFacility({ published: true })
+        const access = await listingAccessFor(fakeUser())
+        const claimId = (await claimService.startListingClaim(facilityId, access)).data.id
+        await claimService.updateListingClaim({
+            claimId,
+            claimantName: faker.person.fullName(),
+            claimantTitle: '院長',
+            attest: true
+        }, access)
+        await attachDocument(claimId, access)
+
+        const submitted = await claimService.submitListingClaim(claimId, access)
+        expect(submitted.data.status).toBe(ListingClaimStatus.Pending)
+        expect(submitted.data.contactVerified).toBe(false)
+        expect(errorCodes(await claimService.decideListingClaim({ claimId, approve: true }, MODERATOR)))
+            .toEqual([ErrorCode.LISTING_CLAIM_INCOMPLETE])
+
+        const code = (await claimService.startListingClaimCall(claimId)).data
+        expect((await claimService.confirmListingClaimContactCode(claimId, code, access)).data.contactVerified)
+            .toBe(true)
+        expect((await claimService.decideListingClaim({ claimId, approve: true }, MODERATOR)).errors)
+            .toBeUndefined()
     })
 
     it('requires the attestation', async () => {
@@ -615,5 +641,25 @@ describe('listing purge', () => {
         const account = await db.selectFrom('professional_accounts').select(['license_number', 'license_status'])
             .where('hps_id', '=', professionalId).executeTakeFirstOrThrow()
         expect(account).toEqual({ license_number: null, license_status: 'verified' })
+    })
+
+    it('deletes a decided change request after 2 years and keeps a pending one', async () => {
+        const { facilityId, owner } = await ownedFacility()
+        const access = await listingAccessFor(owner)
+        const sent = await listingService.requestListingChange({ facilityId, nameEn: 'Renamed Clinic' }, access)
+        expect(sent.errors).toBeUndefined()
+        await changeRequests.decideChangeRequest(
+            { requestId: sent.data.id, approve: false, note: faker.lorem.sentence() },
+            MODERATOR
+        )
+        const pending = await listingService.requestListingChange({ facilityId, nameEn: 'Renamed Again' }, access)
+        expect(pending.errors).toBeUndefined()
+
+        const later = new Date(Date.now() + 731 * 24 * 60 * 60 * 1000)
+        await purgeListingData({ write: true, now: later })
+
+        const left = await db.selectFrom('listing_change_requests').select('id')
+            .where('id', 'in', [sent.data.id, pending.data.id]).execute()
+        expect(left.map(row => row.id)).toEqual([pending.data.id])
     })
 })

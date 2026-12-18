@@ -10,6 +10,8 @@ import { LICENSE_STATUS } from './professionalService.js'
  * - a claim document is deleted 90 days after the claim is decided or withdrawn;
  * - a draft nobody touched for 90 days is deleted, with its document;
  * - a decided or withdrawn claim row is deleted 2 years after;
+ * - a decided or withdrawn change request is deleted 2 years after (a withdrawn one has no decision
+ *   time, so its creation counts);
  * - a doctor's registration number and year are cleared 30 days after the license is decided.
  *
  * Nothing here logs. The caller logs the counts.
@@ -19,6 +21,7 @@ export const CLAIM_DOCUMENT_RETENTION_DAYS = 90
 export const STALE_DRAFT_DAYS = 90
 export const CLAIM_ROW_RETENTION_DAYS = 2 * 365
 export const LICENSE_NUMBER_RETENTION_DAYS = 30
+export const CHANGE_REQUEST_RETENTION_DAYS = 2 * 365
 
 const BATCH = 500
 
@@ -27,6 +30,7 @@ export type ListingPurgeResult = {
     documentsFailed: number
     draftsDeleted: number
     claimsDeleted: number
+    changeRequestsDeleted: number
     licensesCleared: number
 }
 
@@ -88,12 +92,20 @@ export async function purgeListingData(options: { write: boolean, now?: Date }):
         .limit(BATCH)
         .execute()
 
+    const oldChanges = await db.selectFrom('listing_change_requests')
+        .select('id')
+        .where('status', '!=', 'pending')
+        .where(sql<string>`coalesce(decided_at, created_date)`, '<=', daysAgo(CHANGE_REQUEST_RETENTION_DAYS, now))
+        .limit(BATCH)
+        .execute()
+
     if (!options.write) {
         return {
             documentsDeleted: closedDocuments.length,
             documentsFailed: 0,
             draftsDeleted: staleDrafts.length,
             claimsDeleted: oldClaims.length,
+            changeRequestsDeleted: oldChanges.length,
             licensesCleared: licenses.length
         }
     }
@@ -108,6 +120,9 @@ export async function purgeListingData(options: { write: boolean, now?: Date }):
     const claims = oldClaims.length === 0 ? 0 : Number((await db.deleteFrom('listing_claims')
         .where('id', 'in', oldClaims.map(row => row.id))
         .executeTakeFirst()).numDeletedRows)
+    const changes = oldChanges.length === 0 ? 0 : Number((await db.deleteFrom('listing_change_requests')
+        .where('id', 'in', oldChanges.map(row => row.id))
+        .executeTakeFirst()).numDeletedRows)
     const cleared = licenses.length === 0 ? 0 : Number((await db.updateTable('professional_accounts')
         .set({ license_number: null, license_year: null })
         .where('id', 'in', licenses.map(row => row.id))
@@ -118,6 +133,7 @@ export async function purgeListingData(options: { write: boolean, now?: Date }):
         documentsFailed: documents.failed,
         draftsDeleted: drafts,
         claimsDeleted: claims,
+        changeRequestsDeleted: changes,
         licensesCleared: cleared
     }
 }

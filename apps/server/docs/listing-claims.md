@@ -15,8 +15,11 @@ Anyone signed in may start a claim for a published facility at `/claim`. A claim
 | 2. Contact check | Automatic when the verified sign-in email is on the clinic website's domain. Otherwise a moderator phones the number already on the listing and reads a 6-digit code to the claimant, who types it in. | `email_domain_matched`, `contact_code_hash`, `contact_verified_at` |
 | 3. One document | 保険医療機関指定通知書, a copy of the 診療所開設届, or 履歴事項全部証明書. PDF, JPEG, or PNG, 8 MB at most. | `document_object_key`, `document_kind` |
 
-A claim is `draft` until it has all three, then `pending`. A moderator approves or rejects it in
-the admin app (`/claims/{id}`). Approval, in one transaction:
+A claim is `draft` until it has steps 1 and 3; the claimant then sends it and it is `pending`.
+Step 2 can finish either before or after sending: a moderator calls once the claim is in the queue,
+and the claimant types the code on the claim's page. A moderator approves or rejects it in the
+admin app (`/claims/{id}`), and can approve only once step 2 has passed. Approval, in one
+transaction:
 
 1. sets the claim `approved` (a compare-and-set on `pending`);
 2. adds a claimed `owner` row to `clinic_memberships` for the claimant's Auth0 `sub`;
@@ -33,9 +36,9 @@ the listing's phone until the claim is approved.
 
 `clinic_memberships` is one table for both. A membership at a facility with a `booking_plans` row
 gives the booking roles (`FacilityOwner`, `FacilityStaff`) and opens the booking tabs. A
-membership at a facility with no booking plan opens only the listing and team tabs. Admins start
-a booking plan in the admin app, so an owner who claimed a listing cannot turn booking on by
-saving booking settings. The migration gives every facility already set up for booking a plan.
+membership at a facility with no booking plan opens only the listing tabs (Listing, and Doctors
+for the owner). Admins start a booking plan in the admin app, so an owner who claimed a listing
+cannot turn booking on by saving booking settings. The migration gives every facility already set up for booking a plan.
 
 `BookingAccess.memberships` (`src/booking/access.ts`) holds booking clinics only, so every
 booking service refuses a listing-only clinic without a change. `ListingAccess.memberships`
@@ -83,6 +86,7 @@ what the public page shows.
 | Claimant name and title | The claim row, 2 years after it is decided |
 | Contact code hash | Cleared when the contact step passes or the claim is decided |
 | 医籍登録番号 and year | 30 days after the license is decided. `license_verified_at` stays |
+| Change requests (the requested values, the requester's `sub`, and both notes) | 2 years after the decision, or after creation for a withdrawn one, then deleted |
 
 The daily purge Lambda (`src/lambdaPurge.ts`) runs these through `src/listing/purge.ts`, apart from the
 booking purges, and fails the run when a document could not be deleted. None of these values is

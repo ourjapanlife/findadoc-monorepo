@@ -86,7 +86,7 @@ function claimFromRow(row: ClaimRow): ListingClaim {
         claimantTitle: row.claimant_title,
         attested: row.attested_at !== null,
         emailDomainMatched: row.email_domain_matched,
-        contactVerified: row.email_domain_matched || row.contact_verified_at !== null,
+        contactVerified: isContactVerified(row),
         contactCodeAttemptsLeft: Math.max(0, CONTACT_CODE_MAX_ATTEMPTS - row.contact_code_attempts),
         documentKind: documentKindToGql(row.document_kind),
         hasDocument: row.document_object_key !== null,
@@ -121,6 +121,18 @@ async function ownDraft(claimId: string, access: ListingAccess): Promise<Result<
     }
     if (claim.status !== CLAIM_STATUS.DRAFT) {
         return refused('claimId', ErrorCode.LISTING_CLAIM_NOT_DRAFT, 409)
+    }
+    return ok(claim)
+}
+
+/** The user's own claim while it is open: a draft, or sent and waiting for a moderator. */
+async function ownOpenClaim(claimId: string, access: ListingAccess): Promise<Result<ClaimRow>> {
+    const claim = await ownClaim(claimId, access)
+    if (claim === undefined) {
+        return refused('claimId', ErrorCode.NOT_FOUND, 404)
+    }
+    if (claim.status !== CLAIM_STATUS.DRAFT && claim.status !== CLAIM_STATUS.PENDING) {
+        return refused('claimId', ErrorCode.LISTING_CLAIM_STATUS_CHANGED, 409)
     }
     return ok(claim)
 }
@@ -297,12 +309,13 @@ export async function confirmListingClaimContactCode(
     code: string,
     access: ListingAccess
 ): Promise<Result<ListingClaim>> {
-    const draft = await ownDraft(claimId, access)
-    if (draft.hasErrors) {
-        return draft as Result<never>
+    // The phone check may happen after the claim is sent: a moderator calls once it is in the queue.
+    const open = await ownOpenClaim(claimId, access)
+    if (open.hasErrors) {
+        return open as Result<never>
     }
-    const claim = draft.data
-    if (claim.email_domain_matched || claim.contact_verified_at !== null) {
+    const claim = open.data
+    if (isContactVerified(claim)) {
         return ok(claimFromRow(claim))
     }
     if (claim.contact_code_hash === null || claim.contact_code_attempts >= CONTACT_CODE_MAX_ATTEMPTS) {
@@ -325,11 +338,15 @@ export async function confirmListingClaimContactCode(
     return ok(await reload(claim.id))
 }
 
+function isContactVerified(claim: Pick<ClaimRow, 'email_domain_matched' | 'contact_verified_at'>): boolean {
+    return claim.email_domain_matched || claim.contact_verified_at !== null
+}
+
+/** Ready to send: who they are and one document. The contact check can finish while it waits. */
 function isComplete(claim: ClaimRow): boolean {
     return claim.claimant_name !== null
         && claim.claimant_title !== null
         && claim.attested_at !== null
-        && (claim.email_domain_matched || claim.contact_verified_at !== null)
         && claim.document_kind !== null
         && claim.document_object_key !== null
 }
@@ -484,6 +501,10 @@ export async function decideListingClaim(
         const claim = await claimQuery(transaction).where('claim.id', '=', input.claimId).executeTakeFirst()
         if (claim === undefined) {
             return refused<ClaimRow>('claimId', ErrorCode.NOT_FOUND, 404)
+        }
+        // Approval needs the contact check; the compare-and-set below keeps it from changing under us.
+        if (input.approve && !isContactVerified(claim)) {
+            return refused<ClaimRow>('claimId', ErrorCode.LISTING_CLAIM_INCOMPLETE, 409)
         }
         const updated = await transaction.updateTable('listing_claims')
             .set({

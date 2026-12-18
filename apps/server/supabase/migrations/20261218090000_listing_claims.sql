@@ -73,10 +73,13 @@ CREATE TABLE listing_claims (
       claimant_name IS NOT NULL
       AND claimant_title IS NOT NULL
       AND attested_at IS NOT NULL
-      AND (email_domain_matched OR contact_verified_at IS NOT NULL)
       AND document_kind IS NOT NULL
       AND submitted_at IS NOT NULL
     )
+  ),
+  -- The phone check may finish after the claim is sent, but an approved claim has passed it.
+  CONSTRAINT listing_claims_approved_contact CHECK (
+    status <> 'approved' OR email_domain_matched OR contact_verified_at IS NOT NULL
   ),
   CONSTRAINT listing_claims_decided CHECK (
     (status IN ('approved', 'rejected')) = (decided_at IS NOT NULL)
