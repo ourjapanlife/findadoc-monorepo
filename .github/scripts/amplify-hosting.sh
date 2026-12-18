@@ -64,35 +64,60 @@ ZIP_PATH="${RUNNER_TEMP:-/tmp}/site.zip"
 rm -f "$ZIP_PATH"
 ( cd "$PUBLISH_DIR" && zip -qr "$ZIP_PATH" . )
 
-DEPLOYMENT="$(aws amplify create-deployment --region "$REGION" --app-id "$APP_ID" --branch-name "$BRANCH" --output json)"
-JOB_ID="$(echo "$DEPLOYMENT" | jq -r .jobId)"
-UPLOAD_URL="$(echo "$DEPLOYMENT" | jq -r .zipUploadUrl)"
-curl --fail --silent --show-error --retry 3 -H "Content-Type: application/zip" --upload-file "$ZIP_PATH" "$UPLOAD_URL"
-aws amplify start-deployment --region "$REGION" --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$JOB_ID"
+# Prints why a job failed: each step's status and Amplify's reason.
+explain_job() {
+    aws amplify get-job --region "$REGION" --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$1" \
+        --query 'job.steps[].[stepName, status, statusReason]' --output text >&2 || true
+}
 
-for _ in $(seq 1 90); do
-    STATUS="$(aws amplify get-job --region "$REGION" --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$JOB_ID" --query 'job.summary.status' --output text)"
-    echo "job ${JOB_ID}: ${STATUS}"
-    case "$STATUS" in
-        SUCCEED)
-            DOMAIN="$(aws amplify get-app --region "$REGION" --app-id "$APP_ID" --query 'app.defaultDomain' --output text)"
-            URL="https://${BRANCH}.${DOMAIN}"
-            echo "url=${URL}"
-            if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
-                echo "url=${URL}" >> "$GITHUB_OUTPUT"
-            fi
-            if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
-                echo "Site: ${URL}" >> "$GITHUB_STEP_SUMMARY"
-            fi
-            exit 0
-            ;;
-        FAILED|CANCELLED)
-            echo "Amplify job ${JOB_ID} ${STATUS}" >&2
-            exit 1
-            ;;
-    esac
-    sleep 10
-done
+# Publishes the zip once. Returns 0 when live, 1 when Amplify failed the job, 2 when it never finished.
+publish_once() {
+    local deployment job_id upload_url status
+    deployment="$(aws amplify create-deployment --region "$REGION" --app-id "$APP_ID" --branch-name "$BRANCH" --output json)"
+    job_id="$(echo "$deployment" | jq -r .jobId)"
+    upload_url="$(echo "$deployment" | jq -r .zipUploadUrl)"
+    curl --fail --silent --show-error --retry 3 -H "Content-Type: application/zip" --upload-file "$ZIP_PATH" "$upload_url"
+    aws amplify start-deployment --region "$REGION" --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$job_id"
 
-echo "Amplify job ${JOB_ID} did not finish" >&2
-exit 1
+    for _ in $(seq 1 90); do
+        status="$(aws amplify get-job --region "$REGION" --app-id "$APP_ID" --branch-name "$BRANCH" --job-id "$job_id" --query 'job.summary.status' --output text)"
+        echo "job ${job_id}: ${status}"
+        case "$status" in
+            SUCCEED)
+                return 0
+                ;;
+            FAILED|CANCELLED)
+                echo "Amplify job ${job_id} ${status}" >&2
+                explain_job "$job_id"
+                return 1
+                ;;
+        esac
+        sleep 10
+    done
+    echo "Amplify job ${job_id} did not finish" >&2
+    return 2
+}
+
+# A job can fail at once while CloudFormation updates the same app, as when an infra deploy runs
+# alongside this publish. Try once more after a pause; a broken build fails twice.
+result=0
+publish_once || result=$?
+if [[ "$result" -eq 1 ]]; then
+    echo "Retrying the publish in 60 seconds" >&2
+    sleep 60
+    result=0
+    publish_once || result=$?
+fi
+if [[ "$result" -ne 0 ]]; then
+    exit 1
+fi
+
+DOMAIN="$(aws amplify get-app --region "$REGION" --app-id "$APP_ID" --query 'app.defaultDomain' --output text)"
+URL="https://${BRANCH}.${DOMAIN}"
+echo "url=${URL}"
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+    echo "url=${URL}" >> "$GITHUB_OUTPUT"
+fi
+if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+    echo "Site: ${URL}" >> "$GITHUB_STEP_SUMMARY"
+fi
