@@ -68,12 +68,9 @@ Playwright starts the clinics app's `dev:e2e` script, a testing-mode build on po
 
 `.github/workflows/clinics.yml` builds the app on every pull request and every push to `main` that touches `apps/clinics`, the shared packages, or the workspace files. It publishes to the `findadoc-clinics` Amplify app: `main` on a push, and a `pr-<number>` preview on a pull request. `web-preview-cleanup.yml` deletes the preview when the pull request closes.
 
-Publishing waits until the Amplify app exists. The one-time setup is:
+The `FindadocClinics` stack makes the Amplify app and its GitHub roles, and the infra workflow publishes the app after every deploy. The stack also writes the app id to the SSM parameter `/findadoc/amplify/findadoc-clinics/app-id`. The API stack reads it when it deploys, so the API accepts the app's `main` and `pr-<number>` origins without anyone copying the id.
 
-1. In the Auth0 application, add `https://clinics.findadoc.jp` and `http://localhost:3002` to Allowed Callback URLs, Allowed Logout URLs, and Allowed Web Origins.
-2. Merge the change. The infra workflow deploys the `FindadocClinics` stack.
-3. In the repository settings, add the variable `CLINICS_APP_DEPLOYED` with the value `true`, then publish once by hand: `gh workflow run clinics.yml --ref main`.
-4. Add the clinics app id (the stack's `AmplifyAppId` output) to `API_AMPLIFY_APP_IDS` in `infra/lib/environment.ts`, so the API accepts its previews, and add `https://*.<app id>.amplifyapp.com` to the same three Auth0 lists.
+Auth0 is outside AWS, so set it up by hand once. In the Auth0 application, add `https://clinics.findadoc.jp` and `http://localhost:3002` to Allowed Callback URLs, Allowed Logout URLs, and Allowed Web Origins. For previews, also add `https://*.<app id>.amplifyapp.com`, where the app id is the stack's `AmplifyAppId` output.
 
 Billing comes later, as an owner-only page for each clinic in this app.
 

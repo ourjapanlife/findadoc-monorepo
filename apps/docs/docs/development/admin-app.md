@@ -67,12 +67,9 @@ Playwright starts the admin app's `dev:e2e` script, a testing-mode build on port
 
 `.github/workflows/admin.yml` builds the app on every pull request and every push to `main` that touches `apps/admin`, the shared packages, or the workspace files. It publishes to the `findadoc-admin` Amplify app: `main` on a push, and a `pr-<number>` preview on a pull request. `web-preview-cleanup.yml` deletes the preview when the pull request closes. A change only under `apps/admin` does not run the site's workflow. A change in `packages/web-base` runs both.
 
-Publishing waits until the Amplify app exists. The one-time setup is:
+The `FindadocAdmin` stack makes the Amplify app and its GitHub roles, and the infra workflow publishes the app after every deploy. The stack also writes the app id to the SSM parameter `/findadoc/amplify/findadoc-admin/app-id`, which the API stack reads when it deploys, so the API accepts the app's `main` and `pr-<number>` origins.
 
-1. In the site's Auth0 application, add `https://admin.findadoc.jp` and `http://localhost:3001` to Allowed Callback URLs, Allowed Logout URLs, and Allowed Web Origins.
-2. Merge the change. The infra workflow deploys the `FindadocAdmin` stack.
-3. In the repository settings, add the variable `ADMIN_APP_DEPLOYED` with the value `true`. Setting it starts nothing, so publish once by hand: `gh workflow run admin.yml --ref main`. After that, every push to `main` that touches the app, and every infra deploy, publishes it.
-4. Add the admin app id (the stack's `AmplifyAppId` output, `d3pey48152keu7`) to `API_AMPLIFY_APP_IDS` in `infra/lib/environment.ts`, so the API accepts its previews, and add `https://*.d3pey48152keu7.amplifyapp.com` to the same three Auth0 lists. Both are done.
+Auth0 is outside AWS, so it was set up by hand once: the site's Auth0 application lists `https://admin.findadoc.jp`, `http://localhost:3001`, and `https://*.d3pey48152keu7.amplifyapp.com` in Allowed Callback URLs, Allowed Logout URLs, and Allowed Web Origins.
 
 The admin app shares the site's Auth0 application until sign-in moves to Cognito. A second factor for admin sign-in only comes with that move.
 

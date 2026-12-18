@@ -33,8 +33,8 @@ jobs:
 
   admin:
     name: Delete admin preview branch
-    # Same rule as admin.yml: the admin roles exist once FindadocAdmin is deployed.
-    if: vars.ADMIN_APP_DEPLOYED == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+    # Same rule as admin.yml: forks have no preview to delete.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -58,8 +58,8 @@ jobs:
 
   clinics:
     name: Delete clinics preview branch
-    # Same rule as clinics.yml: the clinics roles exist once FindadocClinics is deployed.
-    if: vars.CLINICS_APP_DEPLOYED == 'true' && github.event.pull_request.head.repo.full_name == github.repository
+    # Same rule as clinics.yml: forks have no preview to delete.
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

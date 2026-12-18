@@ -67,12 +67,9 @@ Playwright は管理アプリの `dev:e2e` スクリプト（ポート3001のテ
 
 `.github/workflows/admin.yml` は、`apps/admin`、共有パッケージ、ワークスペースのファイルに触れるすべてのプルリクエストと `main` への push でアプリをビルドします。公開先は Amplify の `findadoc-admin` アプリで、push では `main`、プルリクエストでは `pr-<番号>` のプレビューです。プルリクエストを閉じると `web-preview-cleanup.yml` がプレビューを削除します。`apps/admin` だけの変更ではサイトのワークフローは動きません。`packages/web-base` の変更では両方が動きます。
 
-公開は Amplify アプリができるまで待ちます。最初に一度だけ次の作業をします。
+`FindadocAdmin` スタックが Amplify アプリと GitHub のロールを作り、インフラのワークフローがデプロイのたびにアプリを公開します。スタックはアプリ ID を SSM パラメーター `/findadoc/amplify/findadoc-admin/app-id` にも書きます。API スタックはデプロイ時にそれを読むので、API はこのアプリの `main` と `pr-<番号>` のオリジンを受け付けます。
 
-1. サイトの Auth0 アプリケーションで、Allowed Callback URLs、Allowed Logout URLs、Allowed Web Origins に `https://admin.findadoc.jp` と `http://localhost:3001` を追加します。
-2. 変更をマージします。インフラのワークフローが `FindadocAdmin` スタックをデプロイします。
-3. リポジトリの設定で、変数 `ADMIN_APP_DEPLOYED` を値 `true` で追加します。変数を設定しても何も動かないので、一度だけ手で公開します：`gh workflow run admin.yml --ref main`。それ以降は、アプリに触れる `main` への push と、インフラのデプロイのたびに公開されます。
-4. API がプレビューを受け付けるように、`infra/lib/environment.ts` の `API_AMPLIFY_APP_IDS` に管理アプリの ID（スタックの `AmplifyAppId` 出力、`d3pey48152keu7`）を追加し、同じ三つの Auth0 の一覧に `https://*.d3pey48152keu7.amplifyapp.com` を追加します。どちらも済んでいます。
+Auth0 は AWS の外にあるので、一度だけ手で設定しました。サイトの Auth0 アプリケーションの Allowed Callback URLs、Allowed Logout URLs、Allowed Web Origins に、`https://admin.findadoc.jp`、`http://localhost:3001`、`https://*.d3pey48152keu7.amplifyapp.com` があります。
 
 ログインが Cognito に移るまで、管理アプリはサイトの Auth0 アプリケーションを共有します。管理アプリだけの二要素認証はその移行で入ります。
 

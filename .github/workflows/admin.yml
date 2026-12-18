@@ -79,11 +79,8 @@ jobs:
   deploy:
     name: Publish admin app
     needs: build
-    # The admin Amplify app and its roles exist once FindadocAdmin is deployed. Set the repository
-    # variable ADMIN_APP_DEPLOYED to true after that (infra/README.md). Forks never publish.
-    if: >-
-      vars.ADMIN_APP_DEPLOYED == 'true'
-      && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    # The Amplify app and its roles come from FindadocAdmin (infra). Forks never publish.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import { CfnOutput, Duration, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib'
+import { CfnOutput, Duration, Fn, RemovalPolicy, Stack, type StackProps } from 'aws-cdk-lib'
 import type { ICertificate } from 'aws-cdk-lib/aws-certificatemanager'
 import { Alarm, ComparisonOperator, Stats, TreatMissingData } from 'aws-cdk-lib/aws-cloudwatch'
 import { SubnetType, type ISecurityGroup, type IVpc } from 'aws-cdk-lib/aws-ec2'
@@ -11,11 +11,12 @@ import { NodejsFunction, OutputFormat, type BundlingOptions } from 'aws-cdk-lib/
 import { FilterPattern, LogGroup, MetricFilter, QueryDefinition, QueryString, RetentionDays } from 'aws-cdk-lib/aws-logs'
 import type { DatabaseInstance } from 'aws-cdk-lib/aws-rds'
 import type { ISecret } from 'aws-cdk-lib/aws-secretsmanager'
+import { StringParameter } from 'aws-cdk-lib/aws-ssm'
 import { Trigger } from 'aws-cdk-lib/triggers'
 import type { Construct } from 'constructs'
 import type { AlertsStack } from './alertsStack.js'
 import { addFunctionUrlEdge } from './functionUrlEdge.js'
-import type { HostnameState } from './environment.js'
+import { amplifyAppIdParameterName, type HostnameState } from './environment.js'
 
 const repoRoot = fileURLToPath(new URL('../..', import.meta.url))
 const serverRoot = path.join(repoRoot, 'apps/server')
@@ -35,8 +36,9 @@ export interface ApiStackProps extends StackProps {
     // https://… for API_URL, such as https://api-staging.findadoc.jp
     apiUrl: string
     hostnames: Record<string, HostnameState>
-    // Amplify app ids whose main and pr-<n> origins the API allows with CORS
-    amplifyAppIds: readonly string[]
+    // Amplify apps whose main and pr-<n> origins the API allows with CORS, by app name. Each site
+    // stack publishes its id in SSM (amplifyAppIdParameterName), read here at deploy time.
+    amplifyAppNames: readonly string[]
     // staging, then production once api.findadoc.jp is attached
     sentryEnvironment: string
     alerts: AlertsStack
@@ -142,7 +144,8 @@ export class ApiStack extends Stack {
             environment: {
                 NODE_ENV: 'production',
                 API_URL: props.apiUrl,
-                AMPLIFY_APP_IDS: props.amplifyAppIds.join(','),
+                AMPLIFY_APP_IDS: Fn.join(',', props.amplifyAppNames
+                    .map(appName => StringParameter.valueForStringParameter(this, amplifyAppIdParameterName(appName)))),
                 PGHOST: props.database.dbInstanceEndpointAddress,
                 PGPORT: props.database.dbInstanceEndpointPort,
                 PGUSER: props.apiDatabaseUser,
