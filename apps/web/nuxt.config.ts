@@ -70,7 +70,7 @@ export default defineNuxtConfig({
         head: {
             // Descriptive titles come from PAGE_META_TITLE_ROUTES via app.vue, which also
             // wraps them with the brand. Untitled routes fall back to the brand alone.
-            // This default is what the SPA shell (/login, /book) shows a crawler.
+            // This default is what the SPA shell (/book) shows a crawler.
             title: SITE_DEFAULT_TITLE,
             // `lang` is set per locale in app.vue. A hardcoded `en` here wins over
             // that and marks Japanese pages as English.
@@ -180,7 +180,7 @@ export default defineNuxtConfig({
     },
 
     // Public directory pages are prerendered (keeps the static Amplify generate model).
-    // Authenticated surfaces stay SPA. ISR would need a server runtime.
+    // Client-only surfaces stay SPA. ISR would need a server runtime.
     // Non-prerendered app routes (e.g. /u/*) are SPA-rewritten in public/_redirects.
     routeRules: {
         '/': { prerender: true },
@@ -201,12 +201,10 @@ export default defineNuxtConfig({
          * `/tokyo/english-speaking`) are the indexable directory pages; they are listed for
          * generate in the nitro:config hook, not here, so unknown IDs and locations stay a real 404.
          */
-        '/login': { ssr: false },
         // Booking loads the form from the API for a clinic id/host. No static HTML.
         '/book': { ssr: false },
         '/book/**': { ssr: false },
-        // prefix_except_default: the same SPA surfaces under /ja-JP/login and so on.
-        '/:locale/login': { ssr: false },
+        // prefix_except_default: the same SPA surfaces under /ja-JP/book and so on.
         '/:locale/book': { ssr: false },
         '/:locale/book/**': { ssr: false }
         // `/clinic/:slug` is not `ssr: false`. Nuxt treats that rule as covering

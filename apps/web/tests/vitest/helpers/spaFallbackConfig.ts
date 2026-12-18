@@ -7,6 +7,7 @@ export type ServeJson = {
     cleanUrls?: boolean
     trailingSlash?: boolean
     rewrites?: ServeRewrite[]
+    redirects?: Array<ServeRewrite & { type: number }>
 }
 
 function publicPath(filename: string): string {

@@ -168,6 +168,6 @@ the page itself needs the `?preview=1` cookie (see booking-showcase.md); the
 API endpoints do not check it.
 
 Requests, file download, and the calendar are on the clinic dashboard
-(`/clinic-dashboard/{facilityId}`) and need a signed-in clinic member: a claimed
+(`clinics.findadoc.jp/{facilityId}`, `apps/clinics`) and need a signed-in clinic member: a claimed
 owner or staff row in `clinic_memberships` for that clinic (#192). Being an admin
 does not open them (booking-access.md).

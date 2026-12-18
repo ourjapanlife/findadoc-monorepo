@@ -23,7 +23,7 @@ import {
 
 test.describe.configure({ mode: 'serial' })
 
-// bookingFlow.spec.ts books on japanWeekday(3) and clinicDashboard.spec.ts on japanWeekday(5).
+// bookingFlow.spec.ts books on japanWeekday(3) and apps/clinics clinicDashboard.spec.ts on japanWeekday(5).
 const day = japanWeekday(2)
 
 // A 1x1 transparent PNG and the smallest PDF: enough for the upload checks, which read type and size.

@@ -185,11 +185,11 @@ import { useI18n } from 'vue-i18n'
 import { BookingAppointmentStatus, type PatientBookingView } from '@findadoc/graphql'
 import { definePageMeta, useHead } from '#imports'
 import { useClinicBranding } from '~/composables/useClinicBranding'
-import { appointmentStatusLabelKey } from '~/utils/booking/appointmentStatus'
-import { patientClinicName } from '~/utils/booking/clinicBranding'
+import { appointmentStatusLabelKey } from '@findadoc/web-base/utils/booking/appointmentStatus'
+import { patientClinicName } from '@findadoc/web-base/utils/booking/clinicBranding'
 import { cancelPatientBooking, fetchPatientBooking, isBookingRefusal } from '~/utils/booking/formQuery'
 import { formatJapanDateTime } from '@findadoc/web-base/utils/booking/japanTime'
-import { intlLocale } from '~/utils/intlLocale'
+import { intlLocale } from '@findadoc/web-base/utils/intlLocale'
 import { localizedPath } from '@findadoc/web-base/utils/localePath'
 import { formatPageTitle } from '@findadoc/web-base/utils/site'
 
@@ -247,7 +247,7 @@ function showBranding(view: PatientBookingView | null): void {
     }
     clinicBranding.show(view.branding === null || view.branding === undefined
         ? null
-        : { branding: view.branding, staff: false, canSwitchClinic: false, localeSelector: true })
+        : { branding: view.branding, localeSelector: true })
 }
 
 async function loadBooking(): Promise<void> {

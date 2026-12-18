@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Locale, type BookingPractitioner } from '@findadoc/graphql'
-import { sortedPractitioners } from '~/utils/booking/practitioners'
+import { sortedPractitioners } from '@findadoc/web-base/utils/booking/practitioners'
 
 function practitioner(id: string, romaji: [string, string], japanese: [string, string]): BookingPractitioner {
     return {

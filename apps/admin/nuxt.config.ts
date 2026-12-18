@@ -11,7 +11,7 @@ const ADMIN_LOCALE_CODES = ['en-US', 'ja-JP']
  */
 export default defineNuxtConfig({
     extends: ['@findadoc/web-base'],
-    modules: ['./modules/externalInlineScripts'],
+    modules: ['@findadoc/web-base/nuxt/externalInlineScripts'],
     ssr: false,
     // Moderation components are named without their folder (`<ModTopbar />`), as on the site.
     components: [{ path: '~/components', pathPrefix: false }],

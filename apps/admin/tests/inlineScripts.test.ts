@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { externalizeInlineScripts, hasBlockedInlineScript } from '../utils/inlineScripts'
+import { externalizeInlineScripts, hasBlockedInlineScript } from '@findadoc/web-base/utils/inlineScripts'
 
 describe('inline scripts', () => {
     it('moves each inline script into a file and keeps its place and attributes', () => {

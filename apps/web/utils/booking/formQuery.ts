@@ -7,7 +7,7 @@ import type {
     PatientBookingView
 } from '@findadoc/graphql'
 import { gqlClient, graphQLClientRequestWithRetry, initializeGqlClient } from '@findadoc/web-base/utils/graphql'
-import { CLINIC_BRANDING_FIELDS } from '~/utils/booking/clinicBranding'
+import { CLINIC_BRANDING_FIELDS } from '@findadoc/web-base/utils/booking/clinicBranding'
 import { ErrorCode, type ServerResponse } from '@findadoc/web-base/typedefs/serverResponse'
 
 /**
@@ -294,23 +294,6 @@ export async function fetchAvailableBookingStarts(
         return []
     }
     return response.data.availableBookingStarts ?? []
-}
-
-export async function putBookingFile(
-    uploadUrl: string,
-    file: File,
-    headers: Array<{ name: string, value: string }>
-): Promise<boolean> {
-    const requestHeaders = new Headers()
-    for (const header of headers) {
-        requestHeaders.set(header.name, header.value)
-    }
-    const response = await fetch(uploadUrl, {
-        method: 'PUT',
-        headers: requestHeaders,
-        body: file
-    })
-    return response.ok
 }
 
 const PATIENT_BOOKING_FIELDS = `

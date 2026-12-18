@@ -10,6 +10,10 @@ export const SITE_TITLE = 'Find a Doc, Japan'
 
 export const SITE_ORIGIN = 'https://www.findadoc.jp'
 
+/** Find a Doc for Clinics, the clinic dashboard app (`apps/clinics`). Its dev server runs on 3002. */
+export const CLINICS_ORIGIN = 'https://clinics.findadoc.jp'
+export const CLINICS_LOCAL_ORIGIN = 'http://localhost:3002'
+
 /**
  * The fallback description, and the only one /search and the other SPA routes show a
  * crawler, because they ship the shared shell. Keep it at or under 125 characters so a

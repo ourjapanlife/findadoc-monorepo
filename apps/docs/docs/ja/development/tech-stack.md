@@ -31,7 +31,7 @@
 | [TanStack Query](https://tanstack.com/query/latest/docs/framework/vue/overview) | サーバーデータ：リクエストのキャッシュ、再試行、取り消し |
 | [graphql-request](https://github.com/jasonkuhrt/graphql-request) | 軽量GraphQLクライアント |
 | [Nuxt i18n](https://i18n.nuxtjs.org/) | 国際化（13言語） |
-| [Auth0](https://auth0.com/) | モデレーション用の認証 |
+| [Auth0](https://auth0.com/) | 管理アプリとクリニックアプリのログイン |
 | [Google Maps API](https://developers.google.com/maps) | 地図・位置情報サービス |
 | [Sentry](https://sentry.io/) | エラー報告 |
 | [Vitest](https://vitest.dev/) | ユニットテスト |

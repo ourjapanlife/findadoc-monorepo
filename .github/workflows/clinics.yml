@@ -1,0 +1,116 @@
+name: Clinics
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - apps/clinics/**
+      - packages/web-base/**
+      - packages/graphql/**
+      - packages/utils/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .nvmrc
+      - .github/workflows/clinics.yml
+      - .github/scripts/amplify-hosting.sh
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - apps/clinics/**
+      - packages/web-base/**
+      - packages/graphql/**
+      - packages/utils/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .nvmrc
+      - .github/workflows/clinics.yml
+      - .github/scripts/amplify-hosting.sh
+
+permissions:
+  contents: read
+
+# One run per pull request or branch. A newer push to a pull request cancels the older run.
+concurrency:
+  group: clinics-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build clinics app
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Build
+        run: |
+          pnpm --filter @findadoc/graphql build
+          pnpm --filter @findadoc/utils build
+          pnpm --filter @findadoc/clinics build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+          NUXT_PUBLIC_SENTRY_DSN: ${{ secrets.NUXT_PUBLIC_SENTRY_DSN }}
+          NUXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ secrets.NUXT_PUBLIC_SENTRY_ENVIRONMENT }}
+          NUXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE: ${{ secrets.NUXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE }}
+
+      # The build itself fails on an inline script the CSP would block (packages/web-base/nuxt/externalInlineScripts.ts).
+      - name: Check the app shell
+        run: |
+          for page in index.html 200.html 404.html; do
+            grep -q 'name="robots" content="noindex, nofollow"' "apps/clinics/.output/public/$page"
+          done
+          grep -qx 'Disallow: /' apps/clinics/.output/public/robots.txt
+
+      - name: Keep the build
+        uses: actions/upload-artifact@v7
+        with:
+          name: clinics-site
+          path: apps/clinics/.output/public
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    name: Publish clinics app
+    needs: build
+    # The clinics Amplify app and its roles exist once FindadocClinics is deployed. Set the repository
+    # variable CLINICS_APP_DEPLOYED to true after that (infra/README.md). Forks never publish.
+    if: >-
+      vars.CLINICS_APP_DEPLOYED == 'true'
+      && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Get the build
+        uses: actions/download-artifact@v8
+        with:
+          name: clinics-site
+          path: ${{ runner.temp }}/clinics-site
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ github.event_name == 'pull_request' && 'arn:aws:iam::677501681118:role/findadoc-github-clinics-preview' || 'arn:aws:iam::677501681118:role/findadoc-github-clinics-deploy' }}
+          aws-region: ap-northeast-1
+
+      - name: Publish to Amplify
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            bash .github/scripts/amplify-hosting.sh deploy findadoc-clinics "pr-${PR_NUMBER}" "$RUNNER_TEMP/clinics-site"
+          else
+            bash .github/scripts/amplify-hosting.sh deploy findadoc-clinics main "$RUNNER_TEMP/clinics-site"
+          fi

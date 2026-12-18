@@ -19,13 +19,13 @@ import {
 /**
  * A signed-out patient books the seeded showcase clinic against the local API, cancels from
  * the manage link, and a second patient cannot take a time that is already held.
- * The clinic side is clinicDashboard.spec.ts. These write real bookings, so they run
+ * The clinic side is apps/clinics/tests/e2e/clinicDashboard.spec.ts. These write real bookings, so they run
  * one after another in Chromium only.
  */
 
 test.describe.configure({ mode: 'serial' })
 
-// clinicDashboard.spec.ts books on another weekday.
+// apps/clinics clinicDashboard.spec.ts books on another weekday.
 const day = japanWeekday(3)
 
 test.beforeEach(({ browserName }) => {

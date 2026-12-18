@@ -13,7 +13,6 @@
     "bookingPage.placeholders.age",
     "bookingPage.placeholders.email",
     "bookingPage.placeholders.phone",
-    "clinicDashboard.payment.payPay",
     "footer.copyright",
     "footer.npo",
     "hamburgerMenu.copyright",
@@ -51,18 +50,14 @@
     "submitPage.optional",
     "submitPage.previewLocation",
     "clinicPage.onlineBreadcrumb",
-    "clinicDashboard.tabs.team",
     "bookingPage.options.consultationLanguage.tl",
-    "clinicDashboard.export.columns.status",
     "clinicCorrection.optional"
   ],
   "it": [
     "footer.privacy",
     "submitPage.previewLocation",
     "clinicPage.onlineBreadcrumb",
-    "bookingPage.options.consultationLanguage.tl",
-    "clinicDashboard.export.values.no",
-    "topNav.account"
+    "bookingPage.options.consultationLanguage.tl"
   ],
   "pt": [
     "submitPage.previewLocation",
@@ -75,7 +70,6 @@
     "bookingPage.regionNotice.website",
     "bookingPage.options.consultationLanguage.tl",
     "bookingPage.options.paymentMethod.creditCard",
-    "clinicDashboard.payment.card",
     "paymentOptions.types.cash",
     "paymentOptions.types.creditCard",
     "paymentOptions.types.debitCard",
@@ -85,8 +79,7 @@
     "clinicCorrection.paymentCreditCard",
     "clinicCorrection.paymentDebitCard",
     "clinicCorrection.paymentElectronicMoney",
-    "clinicCorrection.website",
-    "topNav.account"
+    "clinicCorrection.website"
   ],
   "vi": [
     "submitPage.previewLocation"

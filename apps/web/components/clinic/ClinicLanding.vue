@@ -451,7 +451,7 @@ import {
 } from '~/utils/clinicLanding'
 import { bookingClinicPath, findadocBookUrl } from '~/utils/booking/paths'
 import { fetchClinicSite } from '~/utils/clinicSiteQuery'
-import { clinicThemeVars } from '~/utils/clinicTheme'
+import { clinicThemeVars } from '@findadoc/web-base/utils/clinicTheme'
 import { DEFAULT_LOCALE_CODE, localizedPath } from '@findadoc/web-base/utils/localePath'
 import { MAIN_CONTENT_ID } from '~/utils/mainContent'
 import { openGraphLocale } from '~/utils/seo'

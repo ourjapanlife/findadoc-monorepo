@@ -32,12 +32,38 @@ describe('SPA fallbacks', () => {
 
     it('rewrites other non-prerendered app routes to the SPA shell', () => {
         const redirects = readRedirects()
-        for (const path of ['/login', '/book', '/clinic-dashboard']) {
+        for (const path of ['/book']) {
             const exact = new RegExp(`^${path}\\s+/200\\.html\\s+200`, 'm')
             const nested = new RegExp(`^${path}/\\*\\s+/200\\.html\\s+200`, 'm')
             expect(redirectRuleIndex(redirects, exact), `${path} exact rewrite`).to.be.greaterThan(-1)
             expect(redirectRuleIndex(redirects, nested), `${path} nested rewrite`).to.be.greaterThan(-1)
         }
+    })
+
+    it('sends the old clinic dashboard to the clinics app, keeping the clinic id', () => {
+        const redirects = readRedirects()
+        const notFound = redirectRuleIndex(redirects, /^\/\*\s+\/404\.html\s+404/m)
+        for (const rule of [
+            /^\/clinic-dashboard\s+https:\/\/clinics\.findadoc\.jp\/\s+301/m,
+            /^\/clinic-dashboard\/:id\s+https:\/\/clinics\.findadoc\.jp\/:id\s+301/m,
+            /^\/:locale\/clinic-dashboard\/:id\s+https:\/\/clinics\.findadoc\.jp\/:id\s+301/m
+        ]) {
+            const index = redirectRuleIndex(redirects, rule)
+            expect(index, String(rule)).to.be.greaterThan(-1)
+            expect(index).to.be.lessThan(notFound)
+        }
+        expect(redirects).to.not.match(/clinic-dashboard\S*\s+\/200\.html/)
+
+        const serve = readServeJson()
+        expect(serve.redirects?.some(rule => rule.source === '/clinic-dashboard/:id'
+          && rule.destination === 'https://clinics.findadoc.jp/:id' && rule.type === 301)).to.equal(true)
+        expect((serve.rewrites ?? []).some(rule => rule.source.includes('clinic-dashboard'))).to.equal(false)
+    })
+
+    it('sends sign-in home, since the site signs nobody in', () => {
+        expect(readRedirects()).to.match(/^\/login\s+\/\s+301/m)
+        expect(readRedirects()).to.match(/^\/:locale\/login\s+\/:locale\s+301/m)
+        expect((readServeJson().rewrites ?? []).some(rule => rule.source.includes('login'))).to.equal(false)
     })
 
     it('sends the removed My page to the 404 page, not the app shell', () => {
@@ -71,14 +97,12 @@ describe('SPA fallbacks', () => {
 
     it('rewrites locale-prefixed SPA routes before the 404 catch-all', () => {
         const redirects = readRedirects()
-        const spa = redirectRuleIndex(redirects, /^\/:locale\/clinic-dashboard\s+\/200\.html\s+200/m)
+        const spa = redirectRuleIndex(redirects, /^\/:locale\/book\s+\/200\.html\s+200/m)
         const notFound = redirectRuleIndex(redirects, /^\/\*\s+\/404\.html\s+404/m)
         expect(spa).to.be.greaterThan(-1)
         expect(spa).to.be.lessThan(notFound)
 
         const rewrites = readServeJson().rewrites ?? []
-        expect(rewrites.some(rule => rule.source === '/:locale/clinic-dashboard/:path*' && rule.destination === '/200.html'))
-            .to.equal(true)
         expect(rewrites.some(rule => rule.source === '/book' && rule.destination === '/200.html')).to.equal(true)
         expect(rewrites.some(rule => rule.source === '/:locale/book/:path*' && rule.destination === '/200.html'))
             .to.equal(true)
@@ -124,7 +148,7 @@ describe('SPA fallbacks', () => {
      * must hit the 404 catch-all. Japanese uses the same rule (no /ja-JP/* splat).
      */
     it('does not give /clinic or /doctor an SPA rewrite', () => {
-        // The /clinic segment only. /clinic-dashboard is a separate, signed-in app route.
+        // The /clinic segment only. /clinic-dashboard is a redirect to the clinics app.
         expect(readRedirects()).to.not.match(/^\/clinic(?:\/|\s)/m)
         expect(readRedirects()).to.not.match(/^\/doctor/m)
         const rewrites = readServeJson().rewrites ?? []

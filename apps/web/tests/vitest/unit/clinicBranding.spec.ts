@@ -4,7 +4,12 @@ import { defineComponent, h, nextTick, onMounted } from 'vue'
 import type { ClinicBranding } from '@findadoc/graphql'
 import ClinicBrandedLayout from '~/layouts/clinic-branded.vue'
 import { useClinicBrandedChrome, useClinicBranding } from '~/composables/useClinicBranding'
-import { CLINIC_BRANDING_FIELDS, clinicLogoSrc, clinicWordmark, patientClinicName } from '~/utils/booking/clinicBranding'
+import {
+    CLINIC_BRANDING_FIELDS,
+    clinicLogoSrc,
+    clinicWordmark,
+    patientClinicName
+} from '@findadoc/web-base/utils/booking/clinicBranding'
 import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 
 const SHOWCASE: ClinicBranding = {
@@ -85,7 +90,7 @@ describe('clinic-branded layout', () => {
             }
         })
         const wrapper = await mountSuspended(ClinicBrandedLayout, { slots: { default: () => h(Page) } })
-        useClinicBranding().show({ branding: SHOWCASE, staff: false, canSwitchClinic: false, localeSelector: true })
+        useClinicBranding().show({ branding: SHOWCASE, localeSelector: true })
         await nextTick()
 
         expect(wrapper.find('[data-testid="top-nav"]').exists()).toBe(false)
@@ -103,8 +108,6 @@ describe('clinic-branded layout', () => {
         const wrapper = await mountSuspended(ClinicBrandedLayout, { slots: { default: page } })
         useClinicBranding().show({
             branding: { ...SHOWCASE, logoPath: '/clinic-landings/a/logo.svg' },
-            staff: false,
-            canSwitchClinic: false,
             localeSelector: false
         })
         await nextTick()
@@ -118,8 +121,8 @@ describe('clinic-branded layout', () => {
     it('keeps the next page\'s branding when the previous page clears late', () => {
         const previous = useClinicBranding()
         const next = useClinicBranding()
-        previous.show({ branding: SHOWCASE, staff: false, canSwitchClinic: false, localeSelector: false })
-        next.show({ branding: { ...SHOWCASE, displayName: 'Next' }, staff: true, canSwitchClinic: true, localeSelector: true })
+        previous.show({ branding: SHOWCASE, localeSelector: false })
+        next.show({ branding: { ...SHOWCASE, displayName: 'Next' }, localeSelector: true })
         previous.clear()
 
         expect(useClinicBrandedChrome().value?.chrome.branding.displayName).toBe('Next')

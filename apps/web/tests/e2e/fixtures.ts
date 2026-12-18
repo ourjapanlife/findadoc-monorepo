@@ -1,4 +1,4 @@
-import { test as base, expect, type BrowserContext, type Page, type Request } from '@playwright/test'
+import { test as base, expect, type BrowserContext, type Request } from '@playwright/test'
 
 import { PRODUCTION_GRAPHQL_URL } from '@findadoc/web-base/utils/graphqlEndpoint'
 import { graphqlOperation } from './graphqlRequest'
@@ -15,83 +15,6 @@ export function consentDeniedCookie(domain: string) {
         secure: false,
         sameSite: 'Lax' as const
     }
-}
-
-/** Run the signed-in specs: always in CI; locally only when Auth0 credentials are present. */
-export function shouldRunSignedInTests(): boolean {
-    if (process.env.CI) return true
-    return !!process.env.AUTH0_USERNAME
-      && !!process.env.AUTH0_PASSWORD
-      && !!process.env.AUTH0_CLIENTID
-      && !!process.env.AUTH0_CLIENTSECRET
-}
-
-// Normalize AUTH0_DOMAIN from .env (often includes https:// and trailing slash).
-const auth0Host = (process.env.AUTH0_DOMAIN || 'findadoc.jp.auth0.com')
-    .replace(/^https?:\/\//, '')
-    .replace(/\/$/, '')
-
-/** Default API scopes for the signed-in e2e user (must match Auth0 API + app grants). Override with AUTH0_SCOPE. */
-const defaultAuth0ResourceOwnerScope = [
-    'openid',
-    'profile',
-    'email',
-    'read:submissions',
-    'write:submissions',
-    'delete:submissions',
-    'read:facilities',
-    'write:facilities',
-    'delete:facilities',
-    'read:healthcareprofessionals',
-    'write:healthcareprofessionals',
-    'delete:healthcareprofessionals',
-    'read:profile',
-    'write:posts',
-    'read:reservations',
-    'write:reservations'
-].join(' ')
-
-/**
- * Log in via Auth0 resource owner password grant and set auth cookies on the page context.
- * Only call when RUN_MODERATION is true and AUTH0_* env vars are set.
- */
-export async function auth0Login(page: Page) {
-    const username = process.env.AUTH0_USERNAME
-    const password = process.env.AUTH0_PASSWORD
-    const clientId = process.env.AUTH0_CLIENTID
-    const clientSecret = process.env.AUTH0_CLIENTSECRET
-    if (!username || !password || !clientId || !clientSecret) {
-        throw new Error('Auth0 login requires AUTH0_USERNAME, AUTH0_PASSWORD, AUTH0_CLIENTID, AUTH0_CLIENTSECRET')
-    }
-
-    const audience = process.env.AUTH0_AUDIENCE || 'findadoc'
-    const scope = process.env.AUTH0_SCOPE || defaultAuth0ResourceOwnerScope
-
-    const response = await page.context().request.post(`https://${auth0Host}/oauth/token`, {
-        data: {
-            // eslint-disable-next-line camelcase
-            grant_type: 'password',
-            connection: 'Username-Password-Authentication',
-            audience,
-            username,
-            password,
-            scope,
-            // eslint-disable-next-line camelcase
-            client_id: clientId,
-            // eslint-disable-next-line camelcase
-            client_secret: clientSecret
-        }
-    })
-    if (!response.ok()) {
-        const body = await response.text()
-        throw new Error(`Auth0 token request failed: ${response.status()} ${body}`)
-    }
-    const body = await response.json() as { access_token: string, id_token: string }
-    await page.context().addCookies([
-        { name: 'auth_token', value: body.access_token, domain: 'localhost', path: '/' },
-        { name: 'id_token', value: body.id_token, domain: 'localhost', path: '/' },
-        { name: 'authToken', value: 'true', domain: 'localhost', path: '/' }
-    ])
 }
 
 const PRODUCTION_API_HOST = new URL(PRODUCTION_GRAPHQL_URL).hostname

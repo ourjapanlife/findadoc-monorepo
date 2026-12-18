@@ -14,14 +14,33 @@ export const PREFIXED_LOCALES = [
 ]
 // Client routes that `nuxi generate` does not write, in every locale. Same set as apps/web/public/_redirects.
 // `search` is not one: generate writes it in every locale, and a rewrite here would win over that file.
-// Client-only pages, in every locale. A tree (`login/…`) is one regular expression in `clientTreeRule`.
-const CLIENT_PATHS = ['login', 'book', 'dashboard', 'clinic-dashboard']
-const CLIENT_TREES = ['u', 'login', 'book', 'clinic-dashboard']
+// Client-only pages, in every locale. A tree (`book/…`) is one regular expression in `clientTreeRule`.
+const CLIENT_PATHS = ['book', 'dashboard']
+const CLIENT_TREES = ['u', 'book']
+
+/** Find a Doc for Clinics (`apps/clinics`), where the clinic dashboard moved from `/clinic-dashboard`. */
+export const CLINICS_APP_ORIGIN = 'https://clinics.findadoc.jp'
+
+/**
+ * Pages that moved off the site, in every locale. The dashboard keeps its clinic id in the clinics app, which
+ * has no locale in its paths. The site signs nobody in, so `/login` goes to the locale's home page.
+ */
+function movedPageRules(): CfnApp.CustomRuleProperty[] {
+    return ['', ...PREFIXED_LOCALES].flatMap(locale => {
+        const root = locale === '' ? '' : `/${locale}`
+        return [
+            { source: `${root}/clinic-dashboard`, target: `${CLINICS_APP_ORIGIN}/`, status: '301' },
+            { source: `${root}/clinic-dashboard/<*>`, target: `${CLINICS_APP_ORIGIN}/<*>`, status: '301' },
+            { source: `${root}/login`, target: root === '' ? '/' : root, status: '301' },
+            { source: `${root}/login/<*>`, target: root === '' ? '/' : root, status: '301' },
+        ]
+    })
+}
 
 /**
  * The app shell for any path under a client tree, in any locale, except a path that ends in `.md`. Amplify
  * applies a `200` rewrite before a `404-200` rule whatever their order, so a `<*>` tree rule would serve the
- * shell for `/login/x.md`. The lookahead is the form AWS's own SPA example uses.
+ * shell for `/book/x.md`. The lookahead is the form AWS's own SPA example uses.
  */
 function clientTreeRule(): { source: string, target: string, status: string } {
     const locales = PREFIXED_LOCALES.join('|')
@@ -86,9 +105,10 @@ export function siteRules(domainName = 'findadoc.jp'): CfnApp.CustomRuleProperty
         { source: '/stats.js', target: 'https://cloud.umami.is/script.js', status: '200' },
         { source: '/api/send', target: 'https://gateway.umami.is/api/send', status: '200' },
         // A missing markdown file gets the markdown 404, so a `.md` URL never returns HTML, even under a
-        // client route such as `/login/<*>`. `<*>` works only at the end of a source, so this one is a regular
+        // client route such as `/book/<*>`. `<*>` works only at the end of a source, so this one is a regular
         // expression. Existing twins are served before any rule.
         { source: MISSING_MARKDOWN_SOURCE, target: '/404.md', status: '404-200' },
+        ...movedPageRules(),
         ...clientRules,
         // `404-200` serves the 404 page with status 404 at the requested URL. A plain `404` is a redirect.
         // No rule may rewrite a miss to `/<*>.html` first: that target is missing too, and Amplify then

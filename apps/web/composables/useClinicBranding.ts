@@ -5,9 +5,6 @@ import { useState } from '#imports'
 /** What the `clinic-branded` layout shows above a page (online consult v2 §4). */
 export type ClinicBrandedChrome = {
     branding: ClinicBranding
-    /** The clinic dashboard: show sign-out, and the clinic switcher when canSwitchClinic. */
-    staff: boolean
-    canSwitchClinic: boolean
     /** Show the language picker in the header. The Book form has its own. */
     localeSelector: boolean
 }

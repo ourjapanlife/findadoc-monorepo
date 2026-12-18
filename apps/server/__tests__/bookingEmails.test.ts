@@ -232,7 +232,7 @@ describe('clinic booking notices', () => {
         patientEmail: faker.internet.exampleEmail(),
         languages: ['ne_NP', 'ja_JP'],
         interpreterLabel: 'Nepali line',
-        dashboardUrl: 'https://www.findadoc.jp/clinic-dashboard/facility-1'
+        dashboardUrl: 'https://clinics.findadoc.jp/facility-1'
     })
 
     it('is always Japanese first, then English', () => {
@@ -245,7 +245,7 @@ describe('clinic booking notices', () => {
         expect(english).toContain('Monday, November 2, 2026 at 9:00 AM (Japan time)')
         expect(request.htmlBody).toContain('<html lang="ja-JP">')
         expect(request.htmlBody.indexOf('lang="ja-JP"')).toBeLessThan(request.htmlBody.indexOf('lang="en-US"'))
-        expect(request.textBody).toContain('https://www.findadoc.jp/clinic-dashboard/facility-1')
+        expect(request.textBody).toContain('https://clinics.findadoc.jp/facility-1')
         expectSameContent(request)
     })
 

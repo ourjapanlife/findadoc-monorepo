@@ -112,46 +112,6 @@
                                 {{ item.label }}
                             </NuxtLink>
                         </nav>
-
-                        <!-- Account -->
-                        <div
-                            v-if="hasMounted && authStore.isLoggedIn"
-                            class="border-t border-accent-bg px-2 py-3"
-                        >
-                            <div class="flex items-center gap-2 px-3 py-2 text-primary-text">
-                                <img
-                                    v-if="authStore.userProfileImage"
-                                    :src="authStore.userProfileImage"
-                                    alt=""
-                                    class="size-7 rounded-full object-cover"
-                                >
-                                <SVGUserIcon
-                                    v-else
-                                    class="size-6 text-user-icon"
-                                    aria-hidden="true"
-                                />
-                                <span class="truncate font-semibold">{{ authStore.userId }}</span>
-                            </div>
-                            <NuxtLink
-                                v-if="myBookingClinicsStore.hasClinics"
-                                :to="localizedPath('/clinic-dashboard', localeCodeFromPath(route.path))"
-                                :class="menuLinkClass('/clinic-dashboard')"
-                                class="gap-2"
-                                data-testid="hamburger-clinic-dashboard-link"
-                                @click="closeMenu"
-                            >
-                                <span class="flex-1">{{ t('clinicDashboard.heading') }}</span>
-                                <ClinicRequestCountBadge :count="myBookingClinicsStore.requestedCount" />
-                            </NuxtLink>
-                            <button
-                                type="button"
-                                :class="menuLinkClass('')"
-                                class="w-full text-left"
-                                @click="logout"
-                            >
-                                {{ t('hamburgerMenu.logout') }}
-                            </button>
-                        </div>
                     </div>
 
                     <!-- Footer -->
@@ -219,31 +179,18 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute, useRouter } from 'vue-router'
-import { useAppToast } from '@findadoc/web-base/composables/useAppToast'
-import { useHasMounted } from '~/composables/useHasMounted'
+import { useRoute } from 'vue-router'
 import { useScrollLock } from '@findadoc/web-base/composables/useScrollLock'
 import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
 import SVGHamburgerMenuIcon from '~/assets/icons/hamburger-menu.svg'
 import SVGGithubIcon from '~/assets/icons/social-github.svg'
-import SVGUserIcon from '@findadoc/web-base/assets/icons/user-icon.svg'
-import ClinicRequestCountBadge from '~/components/booking/ClinicRequestCountBadge.vue'
-import { useAuthStore } from '~/stores/authStore'
-import { useMyBookingClinicsStore } from '~/stores/myBookingClinicsStore'
-import { localeCodeFromPath, localizedPath, routeMatchesPath } from '@findadoc/web-base/utils/localePath'
+import { routeMatchesPath } from '@findadoc/web-base/utils/localePath'
 import { INSURANCE_GUIDE_PATH } from '@findadoc/web-base/utils/japaneseInsurance'
 import { GITHUB_ORGANIZATION_URL } from '@findadoc/web-base/utils/site'
 
 const { t } = useI18n()
-const toast = useAppToast()
-const router = useRouter()
 const route = useRoute()
 const { linkTo } = useLocaleLink()
-
-const authStore = useAuthStore()
-// Auth state exists only in the browser; the prerendered HTML has no account menu.
-const hasMounted = useHasMounted()
-const myBookingClinicsStore = useMyBookingClinicsStore()
 
 const isMenuOpen = ref(false)
 const panelRef = ref<HTMLElement | null>(null)
@@ -294,19 +241,4 @@ useFocusTrap(panelRef, isMenuOpen, { onEscape: closeMenu, initialFocus: closeBut
 // Released on unmount as well as on close, and reference-counted so closing this sheet cannot
 // unlock the page while the search details panel is still open.
 useScrollLock(isMenuOpen)
-
-async function logout() {
-    closeMenu()
-
-    try {
-        await authStore.logout()
-        toast.success(t('hamburgerMenu.logoutToast'))
-        router.push(localizedPath('/', localeCodeFromPath(route.path)))
-    } catch (error: unknown) {
-        const message = error instanceof Error && error.message
-            ? error.message
-            : t('serverErrorMessages.genericErrorMessage')
-        toast.error(message)
-    }
-}
 </script>

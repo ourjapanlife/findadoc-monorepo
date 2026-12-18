@@ -3,6 +3,7 @@ import { AdminStack } from '../lib/adminStack.js'
 import { AlertsStack } from '../lib/alertsStack.js'
 import { ApiSecretsStack } from '../lib/apiSecretsStack.js'
 import { ApiStack } from '../lib/apiStack.js'
+import { ClinicsStack } from '../lib/clinicsStack.js'
 import { DatabaseStack } from '../lib/databaseStack.js'
 import { DnsStack } from '../lib/dnsStack.js'
 import { EdgeCertificateStack } from '../lib/edgeCertificateStack.js'
@@ -21,6 +22,8 @@ import {
     FINDADOC_HOSTED_ZONE_ID,
     GITHUB_ADMIN_DEPLOY_ROLE_NAME,
     GITHUB_ADMIN_PREVIEW_ROLE_NAME,
+    GITHUB_CLINICS_DEPLOY_ROLE_NAME,
+    GITHUB_CLINICS_PREVIEW_ROLE_NAME,
     GITHUB_DEPLOY_ROLE_NAME,
     GITHUB_OIDC_SUBJECT_PREFIX,
     GITHUB_REPOSITORY,
@@ -68,6 +71,16 @@ new AdminStack(app, 'FindadocAdmin', {
     subjectPrefix: GITHUB_OIDC_SUBJECT_PREFIX,
     deployRoleName: GITHUB_ADMIN_DEPLOY_ROLE_NAME,
     previewRoleName: GITHUB_ADMIN_PREVIEW_ROLE_NAME,
+})
+
+new ClinicsStack(app, 'FindadocClinics', {
+    env: FINDADOC_ENV,
+    domainName: FINDADOC_DOMAIN,
+    branchName: 'main',
+    repository: GITHUB_REPOSITORY,
+    subjectPrefix: GITHUB_OIDC_SUBJECT_PREFIX,
+    deployRoleName: GITHUB_CLINICS_DEPLOY_ROLE_NAME,
+    previewRoleName: GITHUB_CLINICS_PREVIEW_ROLE_NAME,
 })
 
 const network = new NetworkStack(app, 'FindadocNetwork', {

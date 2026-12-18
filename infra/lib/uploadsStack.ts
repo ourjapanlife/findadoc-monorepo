@@ -55,6 +55,9 @@ export class UploadsStack extends Stack {
                     'http://localhost:4242',
                     'http://127.0.0.1:3000',
                     'http://127.0.0.1:4242',
+                    // Find a Doc for Clinics in development (apps/clinics).
+                    'http://localhost:3002',
+                    'http://127.0.0.1:3002',
                 ],
                 allowedHeaders: ['content-type', 'x-amz-*'],
                 exposedHeaders: ['ETag'],

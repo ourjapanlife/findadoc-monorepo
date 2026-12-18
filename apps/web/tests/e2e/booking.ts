@@ -4,7 +4,7 @@ import { blockProductionApi, consentDeniedCookie } from './fixtures'
 
 /**
  * Helpers for the specs that book the seeded showcase clinic against the local API
- * (bookingFlow.spec.ts, clinicDashboard.spec.ts, onlineConsultBooking.spec.ts). They write
+ * (bookingFlow.spec.ts, onlineConsultBooking.spec.ts, and apps/clinics clinicDashboard.spec.ts). They write
  * real rows, so every patient gets a new email and name, and each spec books on its own
  * weekday so they never race for the same time.
  */

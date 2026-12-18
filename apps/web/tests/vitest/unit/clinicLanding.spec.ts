@@ -35,7 +35,7 @@ import { clinicPreviewShellPaths, writeClinicPreviewShells } from '@/utils/nuxt/
 import { publishedClinicPages } from '@/utils/hostedClinicIndex'
 import { indexableMarketingPaths, withLocaleAlternates } from '@/utils/sitemap'
 import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
-import { clinicThemeVars } from '@/utils/clinicTheme'
+import { clinicThemeVars } from '@findadoc/web-base/utils/clinicTheme'
 import { clinicSiteSeeds } from '../../../../server/scripts/seed/clinicSiteContent'
 
 describe('clinic landings', () => {

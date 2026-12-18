@@ -9,9 +9,9 @@ Moderation lives here. Each list has its own path, and each record its own page:
 | `/submissions`, `/submissions/{id}` | Submissions, and the review form for one |
 | `/facilities`, `/facilities/new`, `/facilities/{id}` | Facilities, the create form, and the edit form |
 | `/healthcare-professionals`, `/healthcare-professionals/new`, `/healthcare-professionals/{id}` | Healthcare professionals, the create form, and the edit form |
-| `/clinics`, `/clinics/{facilityId}` | Clinic accounts (admins only), and one clinic's account: invite or remove its owner and staff, and turn interpretation or SMS on. The clinic's booking dashboard stays on the site. |
+| `/clinics`, `/clinics/{facilityId}` | Clinic accounts (admins only), and one clinic's account: invite or remove its owner and staff, and turn interpretation or SMS on. The clinic's booking dashboard is in the [clinics app](clinics-app.md). |
 
-`moderationRoute` in `apps/admin/utils/moderationRoutes.ts` maps a path to its screen. Moderation lives only here. The site has no My page: `/my-page` is a 404, and only clinic owners and staff sign in there, for their clinic dashboard. The submissions list opens on New and User feedback, the work waiting for a moderator.
+`moderationRoute` in `apps/admin/utils/moderationRoutes.ts` maps a path to its screen. Moderation lives only here. The site has no My page: `/my-page` is a 404, and the site signs nobody in. Clinic owners and staff sign in to the [clinics app](clinics-app.md). The submissions list opens on New and User feedback, the work waiting for a moderator.
 
 ## Who can use it
 
@@ -36,7 +36,7 @@ pnpm dev:admin
 
 The app runs at `http://localhost:3001`. It signs in with the site's Auth0 application, so a moderator account on the site works here too. On localhost, Auth0 keeps the session in localStorage, so a reload keeps you signed in. The deployed app keeps it in memory.
 
-Links that leave the app, such as a clinic page or a clinic dashboard, go to the local site (`http://localhost:3000`) when the app runs on the local API. To follow them, start the site alone with `pnpm --filter @findadoc/web dev`. `pnpm dev:web` would start a second API on the same port.
+Links that leave the app, such as a clinic page, go to the local site (`http://localhost:3000`) when the app runs on the local API. To follow them, start the site alone with `pnpm --filter @findadoc/web dev`. `pnpm dev:web` would start a second API on the same port.
 
 ## Tests
 
@@ -61,7 +61,7 @@ Playwright starts the admin app's `dev:e2e` script, a testing-mode build on port
 
 - Every page is `noindex`, `robots.txt` disallows everything, and Amplify sends `X-Robots-Tag: noindex, nofollow`. No page on the site links to the app.
 - No analytics loads. Sentry uses the same settings as the site (`sendDefaultPii: false`).
-- The Content-Security-Policy is `ADMIN_CONTENT_SECURITY_POLICY` in `infra/lib/adminStack.ts`. Scripts load from the app's own origin only. The build moves every inline script into a file under `/_nuxt/` (`apps/admin/modules/externalInlineScripts.ts`), and it fails if one is left. The only other origins are the API, Auth0, and Sentry.
+- The Content-Security-Policy is `ADMIN_CONTENT_SECURITY_POLICY` in `infra/lib/adminStack.ts`. Scripts load from the app's own origin only. The build moves every inline script into a file under `/_nuxt/` (`packages/web-base/nuxt/externalInlineScripts.ts`), and it fails if one is left. The only other origins are the API, Auth0, and Sentry.
 
 ## Deploy
 

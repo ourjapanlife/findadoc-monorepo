@@ -62,7 +62,7 @@ import type { BookingForm } from '@findadoc/graphql'
 import ClinicBookingForm from '~/components/booking/ClinicBookingForm.vue'
 import BookingRegionNotice from '~/components/booking/BookingRegionNotice.vue'
 import { useClinicBranding } from '~/composables/useClinicBranding'
-import { patientClinicName } from '~/utils/booking/clinicBranding'
+import { patientClinicName } from '@findadoc/web-base/utils/booking/clinicBranding'
 import { fetchBookingAvailable, fetchBookingForm } from '~/utils/booking/formQuery'
 import { bookingClinicPath, bookingQueryFromRoute } from '~/utils/booking/paths'
 import { formatPageTitle } from '@findadoc/web-base/utils/site'
@@ -110,7 +110,7 @@ async function loadForm(): Promise<void> {
     // The form and the region notice carry their own language picker.
     clinicBranding.show(loaded.branding === null || loaded.branding === undefined
         ? null
-        : { branding: loaded.branding, staff: false, canSwitchClinic: false, localeSelector: false })
+        : { branding: loaded.branding, localeSelector: false })
     const canonicalId = loaded.facilityId ?? loaded.clinicSiteId
     if (canonicalId !== null && canonicalId !== undefined && canonicalId !== clinicId) {
         await navigateTo(

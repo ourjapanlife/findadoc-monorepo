@@ -98,7 +98,7 @@ import {
     type FacilitySearchResult
 } from '@findadoc/web-base/utils/searchDirectory'
 import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
-import { patientClinicName } from '~/utils/booking/clinicBranding'
+import { patientClinicName } from '@findadoc/web-base/utils/booking/clinicBranding'
 
 /**
  * Shown on the Book page instead of the form when the API says booking is not

@@ -33,7 +33,7 @@ jobs:
         run: node --test .github/scripts/preview-comment.test.mjs
 
       - name: Unit tests
-        run: pnpm exec turbo test $AFFECTED --filter=@findadoc/web --filter=@findadoc/admin --filter=@findadoc/mcp --filter=@findadoc/utils
+        run: pnpm exec turbo test $AFFECTED --filter=@findadoc/web --filter=@findadoc/admin --filter=@findadoc/clinics --filter=@findadoc/mcp --filter=@findadoc/utils
 
       # Coverage comments only for a package whose own files changed. A package that ran
       # only because a dependency changed keeps its threshold gate but gets no comment.
@@ -92,9 +92,28 @@ jobs:
         run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54322
 
       # Postgres 17 in Docker on 127.0.0.1:54322, with every migration applied.
+      # The reservation cannot free a socket that already holds 54322, so a start can still
+      # fail to bind. Tear down the half-started container, wait for the port, and retry.
       - name: Start the local database
         working-directory: apps/server
-        run: pnpm db:reset
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if pnpm db:reset; then
+              break
+            fi
+            echo "db:reset failed (attempt ${attempt})"
+            sudo ss -tanp 'sport = :54322' || true
+            if [ "$attempt" -eq 5 ]; then
+              exit 1
+            fi
+            pnpm db:stop || true
+            for wait in $(seq 1 $((attempt * 10))); do
+              if ! ss -tan 'sport = :54322' | grep -q 54322; then
+                break
+              fi
+              sleep 1
+            done
+          done
 
       - name: Run server tests
         run: pnpm exec turbo test --filter=@findadoc/server

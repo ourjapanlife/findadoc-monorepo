@@ -1,0 +1,38 @@
+{
+  "all": [
+    "bookingPage.options.backupContactChannel.line",
+    "bookingPage.options.backupContactChannel.messenger",
+    "bookingPage.options.backupContactChannel.whatsapp",
+    "bookingPage.options.paymentMethod.payPay",
+    "bookingPage.placeholders.age",
+    "bookingPage.placeholders.email",
+    "bookingPage.placeholders.phone",
+    "clinicDashboard.payment.payPay",
+    "clinicsApp.name"
+  ],
+  "fr": [
+    "bookingPage.dateLabel",
+    "bookingPage.durationMinutes",
+    "bookingPage.options.consultationLanguage.tl"
+  ],
+  "de": [
+    "bookingPage.options.consultationLanguage.tl",
+    "clinicDashboard.export.columns.status",
+    "clinicDashboard.tabs.team"
+  ],
+  "it": [
+    "bookingPage.options.consultationLanguage.tl",
+    "clinicDashboard.export.values.no"
+  ],
+  "tl": [
+    "bookingPage.options.consultationLanguage.tl",
+    "bookingPage.options.paymentMethod.creditCard",
+    "bookingPage.regionNotice.email",
+    "bookingPage.regionNotice.website",
+    "clinicDashboard.payment.card"
+  ],
+  "id": [
+    "bookingDashboard.columns.status",
+    "bookingPage.regionNotice.email"
+  ]
+}

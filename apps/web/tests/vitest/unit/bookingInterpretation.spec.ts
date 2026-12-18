@@ -1,6 +1,6 @@
 import { expect } from 'chai'
 import { Locale, type BookingPractitioner } from '@findadoc/graphql'
-import { interpreterCoversDoctor, practitionersForLanguages } from '@/utils/booking/practitioners'
+import { interpreterCoversDoctor, practitionersForLanguages } from '@findadoc/web-base/utils/booking/practitioners'
 
 const doctor = (id: string, spokenLanguages: Locale[]): BookingPractitioner => ({
     id, names: [], spokenLanguages, specialties: [], hasOwnSchedule: true

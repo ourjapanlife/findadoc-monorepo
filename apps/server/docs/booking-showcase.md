@@ -99,7 +99,7 @@ From the repo root, on this branch.
 ## 5. Night-before setup: production (only if #153 is deployed)
 
 1. `pnpm db:push` has applied `20261029150000_booking_access_lifecycle.sql`.
-2. As an admin, open `https://admin.findadoc.jp/clinics/c32c316a-a368-499b-abaf-c5c973cb67e5` and invite your own email as **Owner**. Open the showcase dashboard on the site: your sign-in claims it, and notices for the showcase go to you. The clinic's other owners can see that membership. Remove it in the admin app after the demo.
+2. As an admin, open `https://admin.findadoc.jp/clinics/c32c316a-a368-499b-abaf-c5c973cb67e5` and invite your own email as **Owner**. Open the showcase in the clinics app (`https://clinics.findadoc.jp/c32c316a-a368-499b-abaf-c5c973cb67e5`): your sign-in claims it, and notices for the showcase go to you. The clinic's other owners can see that membership. Remove it in the admin app after the demo.
 3. As that owner, open **Settings**. Save visit lengths and the intake form (the defaults are filled in), then set **Weekly hours**. Production has no settings and no open times until you do. Close any day you don't want offered on the **Calendar**.
 4. Use an internal address for the demo patient (section 2).
 5. Open `https://multilingual-online-clinic.findadoc.jp/?preview=1` in both windows.
@@ -123,7 +123,7 @@ Replace `localhost:3000` with `www.findadoc.jp` (and `.localhost:3000` with `.fi
 
 **Act 2: the clinic responds (clinic window)**
 
-6. Open `http://multilingual-online-clinic.localhost:3000/dashboard`. It redirects to `localhost:3000/clinic-dashboard/c32c316a-…`. *"The clinic's own subdomain takes staff to their dashboard."*
+6. Open `http://multilingual-online-clinic.localhost:3000/dashboard`. It redirects to the clinics app, `localhost:3002/c32c316a-…`. *"The clinic's own subdomain takes staff to their dashboard."*
 7. **Requests** (filtered to *Requested*): open the new request. Show the answers, and download the insurance file. *"Identity documents are kept for 30 days, then purged."*
 8. Click **Confirm**. Status becomes *Confirmed*.
 9. **Calendar**: the appointment is green on top of the clinic's open hours. Drag to add an hour; click an open block to remove it, and **Undo** in the toast puts it back. Click the appointment to jump back to the request.
@@ -148,7 +148,7 @@ Replace `localhost:3000` with `www.findadoc.jp` (and `.localhost:3000` with `.fi
 
 Run these before the demo. Expected results assume the local seed.
 
-Playwright runs 1, 5, 6, 7, 8, 10, and 12 on every pull request against the seeded showcase: `apps/web/tests/e2e/bookingFlow.spec.ts` as a signed-out patient, and `clinicDashboard.spec.ts` as the Auth0 test user, which it makes an owner of the showcase first (`pnpm --filter @findadoc/server e2e:clinic-owner`). The run's report has a screenshot of each dashboard tab.
+Playwright runs 1, 5, 6, 7, 8, 10, and 12 on every pull request against the seeded showcase: `apps/web/tests/e2e/bookingFlow.spec.ts` as a signed-out patient, and `apps/clinics/tests/e2e/clinicDashboard.spec.ts` as the Auth0 test user, which it makes an owner of the showcase first (`pnpm --filter @findadoc/server e2e:clinic-owner`). The run's report has a screenshot of each dashboard tab.
 
 | # | Test | Steps | Expected |
 |---|---|---|---|
@@ -173,11 +173,11 @@ Playwright runs 1, 5, 6, 7, 8, 10, and 12 on every pull request against the seed
 | 17 | Long visit | Paint two touching 30-min blocks on an empty day | A 60-min visit can start at the first block |
 | 18 | Settings | Untick 15 min, change default form, save | Book page follows both |
 | 19 | `?form=` | `?form=findadoc-intake-v1`, then `?form=nope` | Standard form; unknown id falls back to the default |
-| 20 | Signed out dashboard | Patient window → `/clinic-dashboard/c32c316a-…` | Sign-in screen, no data |
+| 20 | Signed out dashboard | Patient window → the clinics app's `/c32c316a-…` | Auth0 sign-in, no data |
 | 21 | Admin has no bookings | As an admin who is not a member, open the showcase dashboard, then add `?tab=requests` and `&booking=<any id>` | No tab and no booking: the page says this account has no access. A moderator sees no Clinic accounts link in the admin app |
 | 22 | Languages | Book in Japanese and one other language | All new screens translated; the manage link keeps the language |
-| 23 | Account menu | Sign in as a clinic owner or staff | The account menu shows **Clinic dashboard** with the number of requested appointments; confirming one lowers it |
-| 24 | Admin clinic accounts | `/clinics` in the admin app as an admin, choose a clinic | The clinic's account opens there with its members, interpretation, and SMS; inviting yourself as owner shows the bookings on the site dashboard |
+| 23 | Clinic picker | Sign in to the clinics app as a member of more than one clinic | Each clinic shows its number of requested appointments; confirming one lowers it. The site has no account menu |
+| 24 | Admin clinic accounts | `/clinics` in the admin app as an admin, choose a clinic | The clinic's account opens there with its members, interpretation, and SMS; inviting yourself as owner shows the bookings in the clinics app |
 
 Clinic-member tests need a membership. Invite claiming needs the Auth0 email claims (see booking-access.md). To attach your Auth0 user id directly instead (local database only):
 
@@ -185,7 +185,7 @@ Clinic-member tests need a membership. Invite claiming needs the Auth0 email cla
 pnpm --filter @findadoc/server e2e:clinic-owner '<your Auth0 sub>' c32c316a-a368-499b-abaf-c5c973cb67e5
 ```
 
-Sign in with that account (admin or not). You see only the showcase clinic. Any other `/clinic-dashboard/{id}` says you don't have access. The API adds that role from the row on each request, so deleting the row removes it on the next request.
+Sign in with that account (admin or not). You see only the showcase clinic. Any other clinic's page in the clinics app says you don't have access. The API adds that role from the row on each request, so deleting the row removes it on the next request.
 
 ## 8. Troubleshooting
 

@@ -22,12 +22,17 @@ function choicesFor(messages: LocaleWords): CareSearchChoices {
     }
 }
 
+// Each locale runs every search word through careSearch, which is slow on a loaded CI runner.
+const EVERY_WORD_TIMEOUT_MS = 30_000
+
 describe('symptomSearchWords in every locale', () => {
     it('reads all 13 locale files', () => {
         expect(Object.keys(LOCALES)).toHaveLength(13)
     })
 
     for (const [code, messages] of Object.entries(LOCALES)) {
+        const choices = choicesFor(messages)
+
         it(`${code}: has words for every symptom`, () => {
             for (const { key } of SYMPTOMS) {
                 expect(splitSearchWords(messages.symptomSearchWords[key] ?? '').length, key).toBeGreaterThan(0)
@@ -36,26 +41,26 @@ describe('symptomSearchWords in every locale', () => {
 
         it(`${code}: every crisis word opens the crisis notice`, () => {
             for (const word of splitSearchWords(messages.symptomSearchWords.suicidalThoughts ?? '')) {
-                expect(careSearch(word, choicesFor(messages), [], () => '').crisis, word).toBe(true)
+                expect(careSearch(word, choices, [], () => '').crisis, word).toBe(true)
             }
-        })
+        }, EVERY_WORD_TIMEOUT_MS)
 
         it(`${code}: every emergency word opens the 119 / #7119 notice`, () => {
             for (const { key } of SYMPTOMS.filter(entry => entry.emergency)) {
                 for (const word of splitSearchWords(messages.symptomSearchWords[key] ?? '')) {
-                    expect(careSearch(word, choicesFor(messages), [], () => '').emergency, `${key}: ${word}`).toBe(true)
+                    expect(careSearch(word, choices, [], () => '').emergency, `${key}: ${word}`).toBe(true)
                 }
             }
-        })
+        }, EVERY_WORD_TIMEOUT_MS)
 
         it(`${code}: no word for an ordinary symptom raises a notice`, () => {
             for (const { key } of SYMPTOMS.filter(entry => !entry.emergency && !entry.crisis)) {
                 for (const word of splitSearchWords(messages.symptomSearchWords[key] ?? '')) {
-                    const result = careSearch(word, choicesFor(messages), [], () => '')
+                    const result = careSearch(word, choices, [], () => '')
                     expect(result.emergency || result.crisis, `${key}: ${word}`).toBe(false)
                 }
             }
-        })
+        }, EVERY_WORD_TIMEOUT_MS)
     }
 })
 

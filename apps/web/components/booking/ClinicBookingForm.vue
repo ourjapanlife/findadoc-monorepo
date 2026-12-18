@@ -364,6 +364,7 @@
 
 <script setup lang="ts">
 import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import { putBookingFile } from '@findadoc/web-base/utils/booking/putBookingFile'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import {
@@ -384,7 +385,6 @@ import {
     bookingClinicKey,
     bookingConfirmationsComplete,
     isBookingRefusal,
-    putBookingFile,
     requestBookingUploadUrl,
     submitBookingForm,
     type BookingConfirmations,
@@ -396,8 +396,8 @@ import {
     takeBookingDraft
 } from '~/utils/booking/draftMemory'
 import { localizedPath } from '@findadoc/web-base/utils/localePath'
-import { patientClinicName } from '~/utils/booking/clinicBranding'
-import { resolveDuration } from '~/utils/booking/durations'
+import { patientClinicName } from '@findadoc/web-base/utils/booking/clinicBranding'
+import { resolveDuration } from '@findadoc/web-base/utils/booking/durations'
 import { dateAnswerIsValid, fieldIsShown, japanDateYearsFromToday, phoneAnswer } from '~/utils/booking/formFields'
 import type { BookingQuery } from '~/utils/booking/query'
 import { useRequestHost } from '~/composables/useClinicLanding'

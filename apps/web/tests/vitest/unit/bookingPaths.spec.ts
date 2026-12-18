@@ -1,7 +1,7 @@
 import { expect } from 'chai'
 import { bookingClinicPath, findadocBookUrl, findadocOrigin } from '@/utils/booking/paths'
 import { parseBookingQuery } from '@/utils/booking/query'
-import { resolveDuration } from '@/utils/booking/durations'
+import { resolveDuration } from '@findadoc/web-base/utils/booking/durations'
 
 describe('booking paths', () => {
     it('keeps Book on the Find a Doc origin with the facility id', () => {
