@@ -26,7 +26,10 @@ export type MembershipRole = typeof MEMBERSHIP_ROLE[keyof typeof MEMBERSHIP_ROLE
 export type BookingAccess = {
     /** Admin (write:clinic_memberships): sets up any clinic's account. Reads no booking. */
     isAdmin: boolean
-    /** Clinic memberships: facility id -> owner or staff, claimed rows only. */
+    /**
+     * Clinic memberships: facility id -> owner or staff, claimed rows at a facility with a booking
+     * plan only. A listing-only clinic's members are in ListingAccess (src/listing/access.ts).
+     */
     memberships: Map<string, MembershipRole>
 }
 
@@ -47,7 +50,7 @@ export function verifiedEmailFromUser(user: User | null | undefined): string | u
 }
 
 /** Attach any pending invite for this verified email to the signed-in Auth0 user. */
-async function claimPendingInvites(user: User): Promise<void> {
+export async function claimPendingInvites(user: User): Promise<void> {
     const email = verifiedEmailFromUser(user)
     if (email === undefined) {
         return
@@ -81,22 +84,31 @@ export async function bookingAccessFor(user: User | null | undefined): Promise<B
 
     await claimPendingInvites(user)
 
-    const rows = await db.selectFrom('clinic_memberships')
-        .select(['facility_id', 'role'])
-        .where('auth0_sub', '=', user.sub)
-        .where('facility_id', 'is not', null)
+    // Only a facility with a booking plan opens bookings. A claimed listing alone does not.
+    const rows = await db.selectFrom('clinic_memberships as membership')
+        .innerJoin('booking_plans as plan', 'plan.facility_id', 'membership.facility_id')
+        .select(['membership.facility_id', 'membership.role'])
+        .where('membership.auth0_sub', '=', user.sub)
         .execute()
 
     for (const row of rows) {
         if (row.facility_id !== null && isMembershipRole(row.role)) {
-            const current = access.memberships.get(row.facility_id)
-            if (current !== MEMBERSHIP_ROLE.OWNER) {
-                access.memberships.set(row.facility_id, row.role)
-            }
+            keepHighestRole(access.memberships, row.facility_id, row.role)
         }
     }
 
     return access
+}
+
+/** Adds the role, so an owner row wins over a staff row for the same facility. */
+export function keepHighestRole(
+    memberships: Map<string, MembershipRole>,
+    facilityId: string,
+    role: MembershipRole
+): void {
+    if (memberships.get(facilityId) !== MEMBERSHIP_ROLE.OWNER) {
+        memberships.set(facilityId, role)
+    }
 }
 
 /**

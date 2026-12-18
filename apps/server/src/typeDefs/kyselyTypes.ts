@@ -509,6 +509,81 @@ export interface InstitutionImportRowsTable {
     updated_at: Generated<string>
 }
 
+/** A facility that may take bookings. Booking roles and tabs open only here. */
+export interface BookingPlansTable {
+    facility_id: string
+    source: 'backfill' | 'admin'
+    created_by: string | null
+    created_date: Generated<string>
+}
+
+/** A facility whose representative was verified. Its owner edits the listing. */
+export interface FacilityVerificationsTable {
+    facility_id: string
+    source: 'claim' | 'admin'
+    claim_id: string | null
+    verified_by: string | null
+    verified_at: Generated<string>
+}
+
+/** One person's request to manage one facility's listing (docs/listing-claims.md). */
+export interface ListingClaimsTable {
+    id: Generated<string>
+    facility_id: string
+    auth0_sub: string
+    email: string
+    status: Generated<string>
+    claimant_name: string | null
+    claimant_title: string | null
+    attested_at: string | null
+    email_domain_matched: Generated<boolean>
+    contact_code_hash: string | null
+    contact_code_attempts: Generated<number>
+    contact_verified_at: string | null
+    document_kind: string | null
+    document_object_key: string | null
+    document_content_type: string | null
+    submitted_at: string | null
+    decided_by: string | null
+    decided_at: string | null
+    decision_note: string | null
+    created_date: Generated<string>
+    updated_date: Generated<string>
+}
+
+/** A doctor's sign-in for their own profile, invited by a verified clinic's owner. */
+export interface ProfessionalAccountsTable {
+    id: Generated<string>
+    hps_id: string
+    invited_email: string
+    invited_by: string
+    invited_by_facility_id: string
+    auth0_sub: string | null
+    claimed_at: string | null
+    license_number: string | null
+    license_year: number | null
+    license_status: Generated<string>
+    license_submitted_at: string | null
+    license_decided_by: string | null
+    license_decided_at: string | null
+    license_decision_note: string | null
+    created_date: Generated<string>
+}
+
+/** An owner's or doctor's edit that waits for a moderator. */
+export interface ListingChangeRequestsTable {
+    id: Generated<string>
+    facility_id: string | null
+    hps_id: string | null
+    changes: ColumnType<Record<string, unknown>, string, string>
+    requested_by: string
+    status: Generated<string>
+    decided_by: string | null
+    decided_at: string | null
+    decision_note: string | null
+    created_date: Generated<string>
+}
+
 /**
  * Database interface - combines all tables
  */
@@ -541,6 +616,11 @@ export interface Database {
     clinic_availability_closures: ClinicAvailabilityClosuresTable
     booking_appointments: BookingAppointmentsTable
     institution_import_rows: InstitutionImportRowsTable
+    booking_plans: BookingPlansTable
+    facility_verifications: FacilityVerificationsTable
+    listing_claims: ListingClaimsTable
+    professional_accounts: ProfessionalAccountsTable
+    listing_change_requests: ListingChangeRequestsTable
 }
 
 /**

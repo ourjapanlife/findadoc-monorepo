@@ -1,4 +1,5 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { ensureBookingPlan } from '../src/listing/bookingPlans.js'
 import { faker, fakerJA } from '@faker-js/faker'
 import { SESv2Client } from '@aws-sdk/client-sesv2'
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises'
@@ -487,6 +488,8 @@ describe('submitting an online consult request', () => {
         expect(created.hasErrors).toBe(false)
         facilityId = created.data.id
         adminOwner.memberships.set(facilityId, 'owner')
+        // An admin sets the clinic up for booking with a plan (docs/listing-claims.md).
+        await ensureBookingPlan(facilityId, null)
         const settings = await clinicAccessService.updateBookingSettings({
             facilityId,
             allowedDurations: [30],
