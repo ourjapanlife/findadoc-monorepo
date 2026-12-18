@@ -1042,7 +1042,8 @@
     "errorRateLimited": "Hai inviato diverse segnalazioni in poco tempo. Riprova tra un’ora.",
     "errorUnavailable": "Al momento questa scheda non può ricevere segnalazioni.",
     "errorInvalid": "Alcune informazioni non sono valide. Controlla il modulo e riprova.",
-    "errorFailed": "Non ha funzionato. Riprova."
+    "errorFailed": "Non ha funzionato. Riprova.",
+    "manageListing": "Lavora in questa clinica? Gestisca la scheda"
   },
   "doctorPage": {
     "backToSearch": "Torna alla ricerca",

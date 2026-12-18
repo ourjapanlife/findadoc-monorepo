@@ -1042,7 +1042,8 @@
     "errorRateLimited": "短時間に複数の報告が送信されました。1時間後にもう一度お試しください。",
     "errorUnavailable": "この掲載情報は現在、報告を受け付けていません。",
     "errorInvalid": "入力内容に誤りがあります。フォームを確認してもう一度お試しください。",
-    "errorFailed": "うまくいきませんでした。もう一度お試しください。"
+    "errorFailed": "うまくいきませんでした。もう一度お試しください。",
+    "manageListing": "この医療機関の方ですか？掲載情報を管理する"
   },
   "doctorPage": {
     "backToSearch": "検索に戻る",
