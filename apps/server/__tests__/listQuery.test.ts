@@ -30,13 +30,15 @@ describe('listQueryValue', () => {
         expect(facilityFilterQuery('   ').sql).toContain('where "facilities"."archived_at" is null')
         expect(professionalFilterQuery('   ').sql).not.toContain('search_text')
         expect(professionalFilterQuery('   ').sql).toContain('where "hps"."archived_at" is null')
+        // A public professional list leaves test doctors out too.
+        expect(professionalFilterQuery('   ').sql).toContain('"hps"."is_test" = $1')
 
         const facilities = facilityFilterQuery('Tokyo')
         const professionals = professionalFilterQuery('Ada')
 
         expect(facilities.sql).toContain('"facilities"."search_text" ilike $1')
         expect(facilities.parameters).toEqual(['%Tokyo%'])
-        expect(professionals.sql).toContain('"hps"."search_text" ilike $1')
-        expect(professionals.parameters).toEqual(['%ada%'])
+        expect(professionals.sql).toContain('"hps"."search_text" ilike $2')
+        expect(professionals.parameters).toEqual([false, '%ada%'])
     })
 })

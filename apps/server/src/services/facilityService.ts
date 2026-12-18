@@ -620,6 +620,7 @@ export async function contactWithCanonicalMapsUrl<T extends { googleMapsUrl?: st
 /**
  * Gets the Facility from the database that matches on the id.
  * An archived or hidden facility is NOT_FOUND, like a deleted one, unless includeArchived is set for a moderator.
+ * A test clinic is the exception: it is hidden, and still read by id.
  * @param id The id of the Facility.
  * @param options includeArchived returns an archived facility too.
  * @returns A Facility object, without its professional ids.
@@ -649,9 +650,10 @@ export const getFacilityById = async (
             .selectFrom('facilities')
             .selectAll()
             .where('id', '=', id)
+            // A test clinic is hidden from every list but read by id, for its claim link and dashboard.
             .$if(options.includeArchived !== true, query => query
                 .where('archived_at', 'is', null)
-                .where('hidden_at', 'is', null))
+                .where(eb => eb.or([eb('hidden_at', 'is', null), eb('is_test', '=', true)])))
             .executeTakeFirst()
 
         // A missing facility is the caller's to handle, not a server failure (and not a Sentry event).

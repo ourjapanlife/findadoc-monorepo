@@ -94,7 +94,8 @@ export function emailMatchesWebsite(email: string, website: string | null | unde
 
 /**
  * A facility a visitor can see: not archived or hidden, and with a city, or an online clinic a
- * moderator confirmed. Only those are claimed.
+ * moderator confirmed. Only those are claimed. A test clinic is always hidden, and is claimed
+ * all the same, so the claim flow can be tried on production.
  */
 export function isClaimableFacility(facility: {
     city_id: string | null
@@ -102,8 +103,9 @@ export function isClaimableFacility(facility: {
     verification_status: string
     archived_at: string | null
     hidden_at: string | null
+    is_test?: boolean
 }): boolean {
-    if (facility.archived_at !== null || facility.hidden_at !== null) {
+    if (facility.archived_at !== null || (facility.hidden_at !== null && facility.is_test !== true)) {
         return false
     }
     if (facility.online === true) {

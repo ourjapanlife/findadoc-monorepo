@@ -74,7 +74,7 @@ API のルール文書は `apps/server/docs/listing-claims.md` です。ルー�
                          └──────withdraw───────────────┴──withdraw───────────► withdrawn
 ```
 
-1. **開始**（`startListingClaim`）。施設が申請できること（`isClaimableFacility`：公開中で、アーカイブや非表示ではなく、市区町村がある。またはオンライン診療で確認済み）と、確認済みのオーナーがまだいないことが条件です。もう一度開始すると、開いている申請を返します。API はメールがウェブサイトと一致するかを記録します。
+1. **開始**（`startListingClaim`）。施設が申請できることが条件です（`isClaimableFacility`：公開中で、アーカイブや非表示ではなく、市区町村がある。またはオンライン診療で確認済み。テスト用クリニックは非表示でも申請できます）。すでに掲載情報を管理している人は断られます。オーナーがいるクリニックにも申請でき、承認すると2人目のオーナーが加わるので、モデレーターは1人目と同じように申請者を確認します。もう一度開始すると、開いている申請を返します。API はメールがウェブサイトと一致するかを記録します。
 2. **ご本人情報**（`updateListingClaim`）。氏名、役職、`attest: true`。
 3. **書類**（`createListingClaimDocumentUploadUrl`、続いて `setListingClaimDocument`）。下の「書類」の節を参照してください。
 4. **送信**（`submitListingClaim`）。2と3が必要です。連絡先の確認はまだ終わっていなくても構いません。モデレーターは送信済みの申請の一覧から作業するので、電話は送信の後になります。
@@ -173,6 +173,28 @@ IAM は最小限です。API のロールは `uploads/*` への `PutObject` と 
 | クリニックアプリ | `pages/claim/`、`pages/profile.vue`、`components/ClinicListingPanel.vue`、`ClinicListingChangeRequest.vue`、`ClinicDoctorsPanel.vue`、`utils/listingQuery.ts`、`utils/listingClaimSteps.ts` |
 | 管理アプリ | `components/moderation/ModListingClaim*.vue`、`ModChangeRequest*.vue`、`ModLicenseChecks.vue`、`utils/listingVerification*.ts` |
 | テスト | `apps/server/__tests__/listingClaims.test.ts`、クリニックアプリと管理アプリの `tests/vitest/unit/` のスペック、`infra/test/uploadsStack.test.ts` |
+
+## テスト用クリニック
+
+テスト用クリニックを使うと、実在のクリニックなしで、本番環境のダッシュボードと申請の流れを試せます。通常の施設の行に `is_test` を立てたもので（`20261218100000_test_listings.sql`）、必ず非表示です。そのため検索、ハブ、サイトマップなど、公開の一覧にはどれにも出ません。ほかの非表示のクリニックと違って申請でき、`getFacilityById` でも読めるので、申請リンクとダッシュボードが使えます。テスト用の医師（`hps.is_test`）も公開の医師一覧には出ず、ID では読めます。
+
+作成と削除は `apps/server/utils/testClinics.ts` で行います。どのコマンドも `--write` がなければ試行のみです。本番では `--confirm-production` と operator ロールも必要です。
+
+```bash
+cd apps/server
+pnpm db:prod --role operator node --loader ts-node/esm utils/testClinics.ts create --label William --phone +819012345678
+pnpm db:prod --role operator node --loader ts-node/esm utils/testClinics.ts create --label William --phone +819012345678 --write --confirm-production
+```
+
+| コマンド | 内容 |
+| --- | --- |
+| `create --label <名前> --phone <番号> [--email <アドレス>] [--website <URL>]` | 港区の非表示のクリニック「Find a Doc テストクリニック（ラベル）」と、テスト用の医師1人を作ります。クリニックの ID、医師の ID、申請リンクを表示します。電話番号は連絡先の確認でモデレーターがかける番号なので、テストする人の番号にします。テストする人のメールと同じドメインのウェブサイトを入れると、メールで確認が通ります。 |
+| `reset --facility <ID>` | 申請前の状態に戻します。申請、オーナーとスタッフ、確認の記録、変更依頼、医師の招待を削除します |
+| `remove --facility <ID>` | クリニックとテスト用の医師を削除します |
+
+`reset` と `remove` は `is_test` のないクリニックを断り、`is_test` のある医師だけに触れます。テスト用クリニックにアップロードした書類は、365日で消える S3 のルールまで残ります。API やアプリから `is_test` を変えることはできません。
+
+予約のダッシュボードも試すときは、管理者が管理アプリでそのクリニックの「予約を受け付ける」をオンにします。
 
 ## まだないもの
 

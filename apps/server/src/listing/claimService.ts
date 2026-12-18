@@ -169,7 +169,7 @@ export async function startListingClaim(facilityId: string, access: ListingAcces
         return refused('facilityId', ErrorCode.LISTING_ALREADY_MANAGED, 409)
     }
     const facility = await db.selectFrom('facilities')
-        .select(['id', 'city_id', 'online', 'verification_status', 'archived_at', 'hidden_at', 'contact'])
+        .select(['id', 'city_id', 'online', 'verification_status', 'archived_at', 'hidden_at', 'is_test', 'contact'])
         .where('id', '=', facilityId)
         .executeTakeFirst()
     if (facility === undefined || !isClaimableFacility(facility)) {

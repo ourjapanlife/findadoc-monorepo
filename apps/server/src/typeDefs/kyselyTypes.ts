@@ -68,6 +68,8 @@ export interface FacilitiesTable {
     hidden_reason: ColumnType<string | null, string | null | undefined, string | null>
     /** Auth0 sub of the moderator who hid it, like audit_logs.updated_by. */
     hidden_by: ColumnType<string | null, string | null | undefined, string | null>
+    /** A test clinic from the create-test-clinic script. Always hidden; claimable and readable by id. */
+    is_test: Generated<boolean>
 }
 
 export interface PrefecturesTable {
@@ -138,6 +140,8 @@ export interface HpsTable {
     archived_reason: ColumnType<string | null, string | null | undefined, string | null>
     /** Auth0 sub of the moderator who archived it, like audit_logs.updated_by. */
     archived_by: ColumnType<string | null, string | null | undefined, string | null>
+    /** A test doctor from the create-test-clinic script. Left out of public lists; readable by id. */
+    is_test: Generated<boolean>
 }
 
 /**

@@ -74,7 +74,7 @@ The database enforces the rules the code relies on, so a bug cannot store a half
                          └──────withdraw───────────────┴──withdraw─────────────► withdrawn
 ```
 
-1. **Start** (`startListingClaim`). The facility must be claimable (`isClaimableFacility`: published, not archived or hidden, with a city, or a confirmed online clinic) and must not already have a verified owner. Starting again returns the open claim. The API records whether the email matches the website.
+1. **Start** (`startListingClaim`). The facility must be claimable (`isClaimableFacility`: published, not archived or hidden, with a city, or a confirmed online clinic; a [test clinic](#test-clinics) is claimable while hidden). Someone who already manages the listing is refused. A clinic that already has an owner can still be claimed, and approval adds a second owner, so the moderator checks the claimant as carefully as the first. Starting again returns the open claim. The API records whether the email matches the website.
 2. **About you** (`updateListingClaim`). Name, title, and `attest: true`.
 3. **Document** (`createListingClaimDocumentUploadUrl`, then `setListingClaimDocument`). See [Documents](#documents).
 4. **Send** (`submitListingClaim`). Needs steps 2 and 3. The contact check does not have to be done yet: moderators work from the queue of sent claims, so the call happens after sending.
@@ -173,6 +173,28 @@ Booking access needs a `booking_plans` row as well as a membership (`bookingAcce
 | Clinics app | `pages/claim/`, `pages/profile.vue`, `components/ClinicListingPanel.vue`, `ClinicListingChangeRequest.vue`, `ClinicDoctorsPanel.vue`, `utils/listingQuery.ts`, `utils/listingClaimSteps.ts` |
 | Admin app | `components/moderation/ModListingClaim*.vue`, `ModChangeRequest*.vue`, `ModLicenseChecks.vue`, `utils/listingVerification*.ts` |
 | Tests | `apps/server/__tests__/listingClaims.test.ts`, the clinics and admin `tests/vitest/unit/` specs, `infra/test/uploadsStack.test.ts` |
+
+## Test clinics
+
+A test clinic lets the team try the dashboard and the claim flow on production without a real clinic. It is a normal facility row with `is_test` set (`20261218100000_test_listings.sql`), and it must be hidden, so search, hubs, the sitemap, and every other public list leave it out. Unlike another hidden clinic, it can be claimed, and `getFacilityById` still reads it, so its claim link and the dashboard work. Its test doctor (`hps.is_test`) is left out of public doctor lists and still read by id.
+
+`apps/server/utils/testClinics.ts` makes and clears them. Each command is a dry-run unless it has `--write`, and production needs `--confirm-production` and the operator role:
+
+```bash
+cd apps/server
+pnpm db:prod --role operator node --loader ts-node/esm utils/testClinics.ts create --label William --phone +819012345678
+pnpm db:prod --role operator node --loader ts-node/esm utils/testClinics.ts create --label William --phone +819012345678 --write --confirm-production
+```
+
+| Command | Does |
+| --- | --- |
+| `create --label <who> --phone <number> [--email <address>] [--website <url>]` | A hidden clinic in Minato named "Find a Doc Test Clinic (label)" with one test doctor. It prints the clinic id, the doctor id, and the claim link. The phone is the number a moderator calls for the contact check, so use the tester's own. A website on the tester's email domain passes the check by email instead. |
+| `reset --facility <id>` | Back to unclaimed: deletes the clinic's claims, owner and staff, verification, change requests, and doctor invites |
+| `remove --facility <id>` | Deletes the clinic and its test doctors |
+
+`reset` and `remove` refuse any clinic without `is_test`, and touch only doctors with `is_test`. A claim document uploaded to a test clinic stays in S3 until the 365-day expiry rule. Nothing in the API or the apps can set or clear `is_test`.
+
+To try the booking dashboard too, an admin turns on "Takes bookings" for the test clinic in the admin app.
 
 ## Not built yet
 

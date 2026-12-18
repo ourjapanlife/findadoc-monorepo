@@ -7,7 +7,10 @@ rule for who proves what, which edits go live, and what personal data is kept.
 ## Clinic claims
 
 Anyone signed in may start a claim for a published facility at `/claim`. A claim is a row in
-`listing_claims`. One open claim per person per facility.
+`listing_claims`. One open claim per person per facility. A facility that already has an owner can
+still be claimed, and approval adds a second owner. A test clinic (`facilities.is_test`, made by
+`utils/testClinics.ts`) is always hidden and is claimable all the same; see the Test clinics
+section of `apps/docs/docs/development/listing-verification.md`.
 
 | Step | What the claimant gives | Stored |
 | --- | --- | --- |
