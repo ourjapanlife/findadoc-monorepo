@@ -90,9 +90,11 @@ export async function settingsForFacility(facilityId: string | null): Promise<{
         }
     }
 
+    // Saved settings open booking only at a facility with a booking plan (docs/listing-claims.md).
     const row = await db.selectFrom('booking_settings')
-        .select(['form_definition_ids', 'allowed_durations', 'default_duration'])
-        .where('facility_id', '=', facilityId)
+        .leftJoin('booking_plans as plan', 'plan.facility_id', 'booking_settings.facility_id')
+        .select(['form_definition_ids', 'allowed_durations', 'default_duration', 'plan.facility_id as plan_facility_id'])
+        .where('booking_settings.facility_id', '=', facilityId)
         .executeTakeFirst()
 
     if (row === undefined) {
@@ -109,7 +111,7 @@ export async function settingsForFacility(facilityId: string | null): Promise<{
         allowedDurations,
         defaultDuration: defaultDurationFor(allowedDurations, row.default_duration),
         formDefinitionIds: parseFormDefinitionIds(row.form_definition_ids),
-        enabled: true
+        enabled: row.plan_facility_id !== null
     }
 }
 
@@ -246,14 +248,15 @@ export async function resolvePublicBookingTarget(clinicIdOrSlug: string): Promis
     return target?.bookingEnabled === true ? target : undefined
 }
 
-/** Facility ids in the list that have saved booking settings. */
+/** Facility ids in the list that have saved booking settings and a booking plan. */
 export async function bookingEnabledFacilityIds(facilityIds: readonly string[]): Promise<Set<string>> {
     if (facilityIds.length === 0) {
         return new Set()
     }
     const rows = await db.selectFrom('booking_settings')
-        .select('facility_id')
-        .where('facility_id', 'in', [...facilityIds])
+        .innerJoin('booking_plans as plan', 'plan.facility_id', 'booking_settings.facility_id')
+        .select('booking_settings.facility_id')
+        .where('booking_settings.facility_id', 'in', [...facilityIds])
         .execute()
     return new Set(rows.map(row => row.facility_id))
 }

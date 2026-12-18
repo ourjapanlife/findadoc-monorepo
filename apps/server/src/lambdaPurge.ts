@@ -1,5 +1,6 @@
 // Deletes booking uploads past retain_until, erases booking answers and cancel notes past
-// the answer retention rule, and clears submission notes past retain_until, from inside
+// the answer retention rule, clears submission notes past retain_until, and applies the
+// listing claim and doctor license retention (src/listing/purge.ts), from inside
 // the VPC. An EventBridge rule invokes it once a day. It connects as the API user with an
 // IAM token.
 //
@@ -11,6 +12,7 @@ import { initializeKyselyClient } from './kyselyClient.js'
 import { purgeExpiredBookingAnswers, type BookingAnswerPurgeResult } from './booking/answerPurge.js'
 import { purgeExpiredSubmissionNotes, type SubmissionNotesPurgeResult } from './submissions/notesPurge.js'
 import { purgeExpiredBookingUploads, type BookingUploadPurgeResult } from '../utils/purgeExpiredBookingUploads.js'
+import { purgeListingData, type ListingPurgeResult } from './listing/purge.js'
 
 initializeLogger()
 await initializeKyselyClient()
@@ -32,10 +34,26 @@ async function purgeSubmissionNotes(): Promise<SubmissionNotesPurgeResult | null
     }
 }
 
+/** Claim documents, old claims, and doctor license numbers (docs/listing-claims.md). Runs apart, like the notes. */
+async function purgeListing(): Promise<ListingPurgeResult | null> {
+    try {
+        const result = await purgeListingData({ write: true })
+        logger.info('listing purge', { type: 'listingPurge', ...result })
+        return result
+    } catch (error) {
+        logger.error('listing purge failed', {
+            type: 'listingPurge',
+            errorName: error instanceof Error ? error.name : 'unknown'
+        })
+        return null
+    }
+}
+
 export const handler = async (): Promise<BookingPurgeResult> => {
     let result: BookingPurgeResult
 
     const notes = await purgeSubmissionNotes()
+    const listing = await purgeListing()
 
     try {
         const uploads = await purgeExpiredBookingUploads({ write: true })
@@ -59,6 +77,9 @@ export const handler = async (): Promise<BookingPurgeResult> => {
     }
     if (notes === null) {
         throw new Error('Submission notes purge failed')
+    }
+    if (listing === null || listing.documentsFailed > 0) {
+        throw new Error('Listing purge failed')
     }
 
     return result

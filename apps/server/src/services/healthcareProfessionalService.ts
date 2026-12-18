@@ -100,9 +100,10 @@ export function applyHpArchiveFilter<O>(
         return query
     }
 
+    // ACTIVE is the public list, so it leaves test doctors out too. They are still read by id.
     return archive === gqlTypes.ArchiveFilter.Archived
         ? query.where('hps.archived_at', 'is not', null)
-        : query.where('hps.archived_at', 'is', null)
+        : query.where('hps.archived_at', 'is', null).where('hps.is_test', '=', false)
 }
 
 // Applies JSONB array filters (degrees, specialties, languages) and the facility filter to an HP query.

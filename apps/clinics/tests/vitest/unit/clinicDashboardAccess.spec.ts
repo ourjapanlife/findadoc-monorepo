@@ -1,7 +1,7 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { ClinicMemberRole, type BookingClinic, type ClinicMember } from '@findadoc/graphql'
+import { ClinicMemberRole, type BookingClinic, type ClinicMember, type ManagedListing } from '@findadoc/graphql'
 
 const fetchBookingClinic = vi.fn()
 const fetchClinicAdmin = vi.fn()
@@ -12,6 +12,12 @@ vi.mock('~/utils/staffQuery', () => ({
     fetchClinicAdmin: (id: string) => fetchClinicAdmin(id),
     inviteClinicMember: (...args: unknown[]) => inviteClinicMember(...args),
     removeClinicMember: vi.fn()
+}))
+const fetchManagedListing = vi.fn()
+
+vi.mock('~/utils/listingQuery', () => ({
+    fetchManagedListing: (id: string) => fetchManagedListing(id),
+    fetchFacility: () => Promise.resolve(null)
 }))
 vi.mock('~/stores/myBookingClinicsStore', () => ({
     useMyBookingClinicsStore: () => ({ clinics: null })
@@ -75,6 +81,8 @@ describe('ClinicTeamPanel', () => {
 describe('clinic dashboard page', () => {
     beforeEach(() => {
         fetchBookingClinic.mockReset()
+        // By default the clinic has no listing managed through a claim.
+        fetchManagedListing.mockReset().mockResolvedValue(null)
         fetchClinicAdmin.mockReset().mockResolvedValue({ settings: null, members: members(), formTypes: [] })
     })
 
@@ -86,6 +94,7 @@ describe('clinic dashboard page', () => {
 
         expect(page.find('[data-testid="clinic-dashboard-no-access"]').exists()).toBe(true)
         expect(page.find('[data-testid^="clinic-dashboard-tab-"]').exists()).toBe(false)
+        page.unmount()
     })
 
     it('gives the owner the Team tab', async () => {
@@ -95,5 +104,29 @@ describe('clinic dashboard page', () => {
 
         expect(page.find('[data-testid="clinic-dashboard-no-access"]').exists()).toBe(false)
         expect(page.find('[data-testid="clinic-dashboard-tab-team"]').exists()).toBe(true)
+        // A page left mounted would follow the next test's route to a tab this test did not mock.
+        page.unmount()
+    })
+
+    it('gives the owner of a listing-only clinic the listing and doctors tabs, and no booking tab', async () => {
+        fetchBookingClinic.mockResolvedValue(null)
+        fetchManagedListing.mockResolvedValue({
+            facilityId: FACILITY_ID,
+            nameEn: 'Example Clinic',
+            nameJa: '例クリニック',
+            role: ClinicMemberRole.Owner,
+            hasBookingPlan: false,
+            pendingChange: null,
+            professionals: []
+        } satisfies ManagedListing)
+        const page = await mountSuspended(ClinicDashboardPage, { route: `/${FACILITY_ID}` })
+        await flushPromises()
+
+        expect(page.find('[data-testid="clinic-dashboard-tab-listing"]').exists()).toBe(true)
+        expect(page.find('[data-testid="clinic-dashboard-tab-doctors"]').exists()).toBe(true)
+        expect(page.find('[data-testid="clinic-dashboard-tab-requests"]').exists()).toBe(false)
+        expect(page.find('[data-testid="clinic-dashboard-tab-team"]').exists()).toBe(false)
+        expect(page.find('[data-testid="clinic-listing-panel"]').exists()).toBe(true)
+        page.unmount()
     })
 })

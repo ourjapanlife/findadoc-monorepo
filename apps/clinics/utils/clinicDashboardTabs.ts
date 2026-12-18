@@ -1,6 +1,6 @@
 import { ClinicMemberRole, type BookingClinic } from '@findadoc/graphql'
 
-const CLINIC_DASHBOARD_TABS = ['requests', 'calendar', 'export', 'settings', 'team'] as const
+const CLINIC_DASHBOARD_TABS = ['requests', 'calendar', 'export', 'listing', 'doctors', 'settings', 'team'] as const
 
 export type ClinicDashboardTab = typeof CLINIC_DASHBOARD_TABS[number]
 
@@ -18,20 +18,29 @@ export function isClinicOwner(clinic: ClinicViewer): boolean {
 }
 
 /**
- * Tabs this user sees on one clinic's dashboard. Clinic members get requests, the calendar, and
- * Export; the clinic owner also gets Settings and Team. An admin sets up clinic accounts in the admin
- * app, so an admin who is not a member gets no tab.
+ * Tabs this user sees on one clinic's dashboard. `clinic` is their booking membership, null when the
+ * clinic takes no bookings with us; `listing` is their listing membership, null before a verified
+ * claim (apps/server/docs/listing-claims.md). Booking members get requests, the calendar, and Export;
+ * listing members get Listing, and listing owners Doctors; booking owners also get Settings and Team.
+ * An admin sets up clinic accounts in the admin app, so an admin who is not a member gets no tab.
  */
-export function clinicDashboardTabs(clinic: ClinicViewer | null): ClinicDashboardTab[] {
-    if (clinic === null) {
-        return []
-    }
+export function clinicDashboardTabs(
+    clinic: ClinicViewer | null,
+    listing: ClinicViewer | null = null
+): ClinicDashboardTab[] {
     const tabs: ClinicDashboardTab[] = []
-    if (isClinicMember(clinic)) {
+    const bookingMember = clinic !== null && isClinicMember(clinic)
+    if (bookingMember) {
         tabs.push('requests', 'calendar', 'export')
-        if (isClinicOwner(clinic)) {
-            tabs.push('settings', 'team')
+    }
+    if (listing !== null && isClinicMember(listing)) {
+        tabs.push('listing')
+        if (isClinicOwner(listing)) {
+            tabs.push('doctors')
         }
+    }
+    if (bookingMember && isClinicOwner(clinic)) {
+        tabs.push('settings', 'team')
     }
     return tabs
 }

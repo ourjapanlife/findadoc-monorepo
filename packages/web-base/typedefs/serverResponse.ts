@@ -85,6 +85,21 @@ export enum ErrorCode {
     INVALID_GENDER = 'INVALID_GENDER',
     /** The export file would be too large for one answer; pick a shorter period or fewer columns. */
     EXPORT_TOO_LARGE = 'EXPORT_TOO_LARGE',
+    // Listing claims and profiles (apps/server/docs/listing-claims.md).
+    LISTING_ALREADY_MANAGED = 'LISTING_ALREADY_MANAGED',
+    LISTING_NOT_CLAIMABLE = 'LISTING_NOT_CLAIMABLE',
+    LISTING_CLAIM_NOT_DRAFT = 'LISTING_CLAIM_NOT_DRAFT',
+    LISTING_CLAIM_INCOMPLETE = 'LISTING_CLAIM_INCOMPLETE',
+    LISTING_CLAIM_STATUS_CHANGED = 'LISTING_CLAIM_STATUS_CHANGED',
+    CONTACT_CODE_WRONG = 'CONTACT_CODE_WRONG',
+    CONTACT_CODE_LOCKED = 'CONTACT_CODE_LOCKED',
+    CLAIM_DOCUMENT_INVALID = 'CLAIM_DOCUMENT_INVALID',
+    CHANGE_REQUEST_PENDING = 'CHANGE_REQUEST_PENDING',
+    CHANGE_REQUEST_EMPTY = 'CHANGE_REQUEST_EMPTY',
+    DECISION_NOTE_REQUIRED = 'DECISION_NOTE_REQUIRED',
+    PROFESSIONAL_NOT_AT_FACILITY = 'PROFESSIONAL_NOT_AT_FACILITY',
+    PROFESSIONAL_ALREADY_INVITED = 'PROFESSIONAL_ALREADY_INVITED',
+    LICENSE_ALREADY_SUBMITTED = 'LICENSE_ALREADY_SUBMITTED',
     /** The request never produced GraphQL errors: a timeout, a dropped connection, or an empty failure. */
     NETWORK = 'NETWORK',
     /** A mutation got no answer: a timeout, a dropped connection, or a 502/503/504. It may have been saved. */

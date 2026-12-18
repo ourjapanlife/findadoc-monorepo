@@ -43,6 +43,19 @@
                 {{ t('clinicAccount.back') }}
             </NuxtLink>
         </div>
+        <div
+            v-if="moderationScreenStore.listingClaimScreenIsActive()"
+            class="flex w-full min-w-0 items-center"
+        >
+            <NuxtLink
+                :to="moderationListPath(MODERATION_SECTION.claims)"
+                class="btn btn-secondary btn-sm"
+                data-testid="mod-claim-back"
+            >
+                <span aria-hidden="true">‹</span>
+                {{ t('verification.claim.back') }}
+            </NuxtLink>
+        </div>
     </div>
 </template>
 

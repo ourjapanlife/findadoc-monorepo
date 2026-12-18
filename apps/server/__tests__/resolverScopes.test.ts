@@ -33,8 +33,29 @@ const unauthorized = { extensions: { code: 'UNAUTHORIZED', http: { status: 403 }
 // currentUserAccess reports the caller's own roles and scopes, so it has no scope of its own.
 const fieldsWithoutScope = new Set(['currentUserAccess'])
 
-// myBookingClinics needs only a signed-in session. It returns an empty list to someone with no clinic.
-const signedInFields = new Set(['myBookingClinics'])
+// These need only a signed-in session. myBookingClinics returns an empty list to someone with no
+// clinic. The listing services check the claim, clinic, or profile themselves (src/listing/access.ts).
+const signedInFields = new Set([
+    'myBookingClinics',
+    'myListingClaims',
+    'myListings',
+    'managedListing',
+    'myProfessionalProfile',
+    'startListingClaim',
+    'updateListingClaim',
+    'createListingClaimDocumentUploadUrl',
+    'setListingClaimDocument',
+    'confirmListingClaimContactCode',
+    'submitListingClaim',
+    'withdrawListingClaim',
+    'updateManagedListing',
+    'requestListingChange',
+    'withdrawListingChangeRequest',
+    'inviteProfessional',
+    'updateMyProfessionalProfile',
+    'submitMyLicense',
+    'requestMyProfileChange'
+])
 
 // These count FacilityOwner and FacilityStaff, which the API derives from clinic_memberships
 // (src/booking/facilityRoles.ts). The booking services then check which facility.

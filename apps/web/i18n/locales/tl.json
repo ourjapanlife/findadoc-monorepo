@@ -1042,7 +1042,8 @@
     "errorRateLimited": "Marami kang naipadalang ulat sa maikling panahon. Subukang muli pagkalipas ng isang oras.",
     "errorUnavailable": "Hindi makatanggap ng ulat ang listing na ito ngayon.",
     "errorInvalid": "May impormasyong hindi tama. Suriin ang form at subukang muli.",
-    "errorFailed": "Hindi ito gumana. Pakisubukang muli."
+    "errorFailed": "Hindi ito gumana. Pakisubukang muli.",
+    "manageListing": "Nagtatrabaho kayo sa klinikang ito? Pamahalaan ang impormasyon nito"
   },
   "doctorPage": {
     "backToSearch": "Bumalik sa paghahanap",

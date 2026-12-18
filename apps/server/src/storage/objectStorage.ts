@@ -69,9 +69,17 @@ export function isSafeClinicAssetKey(objectKey: string): boolean {
     return parts[0] === 'uploads' && parts[1] === 'clinic' && parts.length === 5
 }
 
-/** Keys the local dev store accepts: booking files and clinic assets. */
+/**
+ * True for a listing claim document key: uploads/claim/{claimId}/{uploadId}.{pdf|jpg|png}. The
+ * key holds no file name. Claim documents are deleted 90 days after the decision (listing/purge.ts).
+ */
+export function isSafeClaimDocumentKey(objectKey: string): boolean {
+    return /^uploads\/claim\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(pdf|jpg|png)$/.test(objectKey)
+}
+
+/** Keys the local dev store accepts: booking files, clinic assets, and claim documents. */
 export function isSafeLocalObjectKey(objectKey: string): boolean {
-    return isSafeBookingObjectKey(objectKey) || isSafeClinicAssetKey(objectKey)
+    return isSafeBookingObjectKey(objectKey) || isSafeClinicAssetKey(objectKey) || isSafeClaimDocumentKey(objectKey)
 }
 
 function localBookingFilePath(objectKey: string): string {
@@ -236,7 +244,7 @@ export function bookingUploadExceedsLimit(byteSize: number, maxBytes: number | n
 }
 
 export async function deleteBookingObject(objectKey: string): Promise<void> {
-    if (!isSafeBookingObjectKey(objectKey) && !objectKey.startsWith('purged/')) {
+    if (!isSafeBookingObjectKey(objectKey) && !isSafeClaimDocumentKey(objectKey) && !objectKey.startsWith('purged/')) {
         throw new Error('Invalid booking upload key')
     }
     if (objectKey.startsWith('purged/')) {

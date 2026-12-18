@@ -203,7 +203,7 @@ import {
     copyDayToCheckedDays,
     openDay,
     openingTimeOptions
-} from '~/utils/openingHoursEditor'
+} from '@findadoc/web-base/utils/openingHoursEditor'
 
 /**
  * Published opening hours, in Japan time, from the clinic's own site or a call — never

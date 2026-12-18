@@ -14,8 +14,19 @@ Find a Doc is three apps, each on its own host:
 
 | Path | Page |
 | --- | --- |
-| `/` | The clinics you belong to. With one clinic, it opens that clinic. |
-| `/{facilityId}` | One clinic's dashboard. Its tabs are requests, calendar, settings, team, and export (`?tab=`). `?booking={id}` opens one request. |
+| `/` | The clinics you belong to, for bookings or for the listing only, your doctor profile, and your claims. With one clinic and nothing else, it opens that clinic. |
+| `/{facilityId}` | One clinic's dashboard. Booking clinics get requests, calendar, export, settings, and team; a clinic whose listing you manage gets Listing, and its owner Doctors (`?tab=`). `?booking={id}` opens one request. |
+| `/claim` | Find a clinic and start a claim. The clinic page on the site links here with `?facility={id}`. |
+| `/claim/{claimId}` | One claim: who you are, one document, send, then the code from the moderator's call. |
+| `/profile` | A doctor's own profile, once a clinic invited them by email. |
+
+## Listing claims
+
+A clinic does not need to take bookings with us to manage its listing. Anyone signed in can claim a published clinic: they give their name and role, attest they may act for it, and upload one official document (保険医療機関指定通知書, a copy of the 診療所開設届, or 履歴事項全部証明書). The contact check passes on its own when the sign-in email is on the clinic website's domain; otherwise a moderator calls the number already on the listing and reads a code the claimant types in. A moderator approves the claim in the admin app (`/claims`), and the claimant becomes the listing's owner.
+
+The owner changes phone, website, email, languages, hours, payment, care offered, and the patient note at once. Names, address, and the map pin go to a moderator (`/change-requests` in the admin app). The owner invites each listed doctor by email; the doctor signs in with it, edits their languages, specialties, gender, and note, and sends their 医籍登録番号 for a moderator to check in the MHLW search (`/license-checks`). A name change waits for a moderator.
+
+Booking stays separate: only an admin starts a booking plan, with the "Takes bookings" switch on the clinic account in the admin app. The rules, the stored data, and how long it is kept are in `apps/server/docs/listing-claims.md`. [Listing Verification](listing-verification.md) explains how the parts fit together and how documents are stored.
 
 The site's old `/clinic-dashboard/{facilityId}` URLs answer with a 301 to `/{facilityId}` here, in every locale, so links in old emails still work. `{slug}.findadoc.jp/dashboard` sends staff to their clinic here too. Booking emails link to this app (`clinicDashboardUrl` in `apps/server/src/booking/links.ts`). Production links to `https://clinics.findadoc.jp` and any other API to `http://localhost:3002`. A deployed API that is not production sets `CLINICS_URL` to its own clinics app.
 

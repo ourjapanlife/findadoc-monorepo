@@ -1126,6 +1126,14 @@ export type CreateHealthcareProfessionalInput = {
   spokenLanguages?: InputMaybe<Array<Locale>>;
 };
 
+export type CreateListingClaimDocumentUploadUrlInput = {
+  /** Bytes, 1 to 8 MB. */
+  byteSize: Scalars['Int']['input'];
+  claimId: Scalars['ID']['input'];
+  /** application/pdf, image/jpeg, or image/png. */
+  contentType: Scalars['String']['input'];
+};
+
 export type CreatePaymentQrUploadUrlInput = {
   /** Up to 1 MB (1048576 bytes). */
   byteSize: Scalars['Int']['input'];
@@ -1174,6 +1182,29 @@ export type CurrentUserAccess = {
   jwtScopes: Array<Scalars['String']['output']>;
   /** Application roles: Admin, Moderator, and so on from the token, plus FacilityOwner and FacilityStaff from claimed clinic memberships. */
   roles: Array<Scalars['String']['output']>;
+};
+
+export type DecideListingChangeRequestInput = {
+  approve: Scalars['Boolean']['input'];
+  /** Required for an approved address change: the city from the vocabulary (city-rules.md). */
+  cityId?: InputMaybe<Scalars['ID']['input']>;
+  /** Required to reject, up to 1,000 characters. */
+  note?: InputMaybe<Scalars['String']['input']>;
+  requestId: Scalars['ID']['input'];
+};
+
+export type DecideListingClaimInput = {
+  approve: Scalars['Boolean']['input'];
+  claimId: Scalars['ID']['input'];
+  /** Required to reject, up to 1,000 characters. The claimant sees it. */
+  note?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type DecideProfessionalLicenseInput = {
+  accountId: Scalars['ID']['input'];
+  /** Required to reject, up to 1,000 characters. The doctor sees it. */
+  note?: InputMaybe<Scalars['String']['input']>;
+  verified: Scalars['Boolean']['input'];
 };
 
 /** Academic or professional degrees held by healthcare professionals. */
@@ -1658,6 +1689,12 @@ export type InviteClinicMemberInput = {
   role: ClinicMemberRole;
 };
 
+export type InviteProfessionalInput = {
+  email: Scalars['String']['input'];
+  facilityId: Scalars['ID']['input'];
+  professionalId: Scalars['ID']['input'];
+};
+
 /**
  * Whether a clinic is designated to bill Japanese public health insurance (保険医療機関).
  * A null value on a facility is unknown.
@@ -1687,6 +1724,99 @@ export enum LicenseReviewStatus {
   Confirmed = 'CONFIRMED',
   /** A moderator still needs to choose the primary license. */
   NeedsReview = 'NEEDS_REVIEW'
+}
+
+/** An owner's or doctor's change that waits for a moderator. */
+export type ListingChangeRequest = {
+  __typename?: 'ListingChangeRequest';
+  /** The requested values as JSON: nameEn, nameJa, address, googleMapsUrl, note, or names. */
+  changes: Scalars['String']['output'];
+  createdDate: Scalars['String']['output'];
+  decidedAt?: Maybe<Scalars['String']['output']>;
+  decisionNote?: Maybe<Scalars['String']['output']>;
+  /** Set for a clinic change. */
+  facilityId?: Maybe<Scalars['ID']['output']>;
+  id: Scalars['ID']['output'];
+  /** Set for a doctor change. */
+  professionalId?: Maybe<Scalars['ID']['output']>;
+  status: ListingChangeRequestStatus;
+};
+
+export enum ListingChangeRequestStatus {
+  Approved = 'APPROVED',
+  Pending = 'PENDING',
+  Rejected = 'REJECTED',
+  Withdrawn = 'WITHDRAWN'
+}
+
+/** One person's request to manage one clinic's listing, as the claimant sees it. */
+export type ListingClaim = {
+  __typename?: 'ListingClaim';
+  /** True once the claimant confirmed they may act for the clinic. */
+  attested: Scalars['Boolean']['output'];
+  claimantName?: Maybe<Scalars['String']['output']>;
+  claimantTitle?: Maybe<Scalars['String']['output']>;
+  /** Code tries left. At 0 the step is locked until a moderator calls again. */
+  contactCodeAttemptsLeft: Scalars['Int']['output'];
+  /** True once the email matched or the claimant typed the code a moderator read out on the phone. */
+  contactVerified: Scalars['Boolean']['output'];
+  createdDate: Scalars['String']['output'];
+  decidedAt?: Maybe<Scalars['String']['output']>;
+  /** The moderator's reason, shown to the claimant on a rejected claim. */
+  decisionNote?: Maybe<Scalars['String']['output']>;
+  documentKind?: Maybe<ListingClaimDocumentKind>;
+  /** True when the verified sign-in email is on the clinic website's domain. No call is needed then. */
+  emailDomainMatched: Scalars['Boolean']['output'];
+  facilityId: Scalars['ID']['output'];
+  facilityNameEn: Scalars['String']['output'];
+  facilityNameJa: Scalars['String']['output'];
+  /** The phone number on the listing. A moderator calls it to check the claimant works there. */
+  facilityPhone?: Maybe<Scalars['String']['output']>;
+  hasDocument: Scalars['Boolean']['output'];
+  id: Scalars['ID']['output'];
+  status: ListingClaimStatus;
+  submittedAt?: Maybe<Scalars['String']['output']>;
+};
+
+/** The document that shows the claimant's clinic is a real medical institution. */
+export enum ListingClaimDocumentKind {
+  /** 保険医療機関指定通知書 */
+  InsuranceDesignation = 'INSURANCE_DESIGNATION',
+  /** A copy of the 診療所開設届 (or 開設許可). */
+  OpeningNotice = 'OPENING_NOTICE',
+  /** 履歴事項全部証明書 for the clinic's medical corporation. */
+  RegistryCertificate = 'REGISTRY_CERTIFICATE'
+}
+
+export type ListingClaimDocumentUploadUrl = {
+  __typename?: 'ListingClaimDocumentUploadUrl';
+  expiresAt: Scalars['String']['output'];
+  headers: Array<BookingUploadHeader>;
+  /** Pass this to setListingClaimDocument once the PUT has finished. */
+  objectKey: Scalars['String']['output'];
+  uploadUrl: Scalars['String']['output'];
+};
+
+/** A listing claim as a moderator reviews it. */
+export type ListingClaimReview = {
+  __typename?: 'ListingClaimReview';
+  /** True while a code from startListingClaimCall waits to be typed in. */
+  callCodeActive: Scalars['Boolean']['output'];
+  claim: ListingClaim;
+  /** The claimant's verified sign-in email. */
+  email: Scalars['String']['output'];
+  facilityWebsite?: Maybe<Scalars['String']['output']>;
+};
+
+/** Where a listing claim is (apps/server/docs/listing-claims.md). */
+export enum ListingClaimStatus {
+  Approved = 'APPROVED',
+  /** Started. It still needs the claimant's details, a contact check, or a document. */
+  Draft = 'DRAFT',
+  /** Sent, waiting for a moderator. */
+  Pending = 'PENDING',
+  Rejected = 'REJECTED',
+  Withdrawn = 'WITHDRAWN'
 }
 
 /** Language and region locale codes (BCP 47 style). Used to represent spoken languages. */
@@ -1832,6 +1962,35 @@ export type LocalizedNameInput = {
   middleName?: InputMaybe<Scalars['String']['input']>;
 };
 
+/** A listing the signed-in user may manage in the clinics app. */
+export type ManagedListing = {
+  __typename?: 'ManagedListing';
+  facilityId: Scalars['ID']['output'];
+  /** True when the clinic also takes bookings, so the booking tabs show. */
+  hasBookingPlan: Scalars['Boolean']['output'];
+  nameEn: Scalars['String']['output'];
+  nameJa: Scalars['String']['output'];
+  /** The owner's name, address, or pin change waiting for a moderator. */
+  pendingChange?: Maybe<ListingChangeRequest>;
+  /** Doctors linked to this clinic, with their sign-in status. Owners only; empty for staff. */
+  professionals: Array<ManagedProfessional>;
+  role: ClinicMemberRole;
+};
+
+/** A doctor linked to a managed clinic. */
+export type ManagedProfessional = {
+  __typename?: 'ManagedProfessional';
+  /** True once the doctor signed in with that email. */
+  claimed: Scalars['Boolean']['output'];
+  /** True when another clinic already invited this doctor. Only that invite counts. */
+  invitedByAnotherClinic: Scalars['Boolean']['output'];
+  /** The email the clinic invited, or null when there is no invite. */
+  invitedEmail?: Maybe<Scalars['String']['output']>;
+  licenseStatus: ProfessionalLicenseStatus;
+  names: Array<LocalizedName>;
+  professionalId: Scalars['ID']['output'];
+};
+
 /**
  * Live place details for an open form. Do not store this response.
  * A moderator may copy these values into empty facility fields.
@@ -1877,6 +2036,8 @@ export type Mutation = {
    * The facility name and address are not changed.
    */
   confirmFacilityPlaceId: Facility;
+  /** The 6-digit code a moderator read out on the clinic's phone. Five wrong tries lock the step. */
+  confirmListingClaimContactCode: ListingClaim;
   /**
    * Create a short-lived upload URL for one booking file field.
    * The browser uploads the file, then passes uploadId to submitBooking.
@@ -1890,6 +2051,8 @@ export type Mutation = {
   createFacility: Facility;
   /** Create a new healthcare professional record. */
   createHealthcareProfessional: HealthcareProfessional;
+  /** A short-lived upload URL for the claim's document. */
+  createListingClaimDocumentUploadUrl: ListingClaimDocumentUploadUrl;
   /**
    * A short-lived upload URL for the clinic's PayPay QR. The clinic owner only. PNG, JPEG, or WebP up to
    * 1 MB; the server checks the stored file again on save.
@@ -1899,6 +2062,12 @@ export type Mutation = {
   createSubmission: Submission;
   /** Create a new user account. */
   createUser: User;
+  /** Approve or reject an owner or doctor change. Moderators only. */
+  decideListingChangeRequest: ListingChangeRequest;
+  /** Approve or reject a pending claim. Approval makes the claimant the clinic's owner. */
+  decideListingClaim: ListingClaimReview;
+  /** Mark a doctor's license verified or rejected. Moderators only. */
+  decideProfessionalLicense: ProfessionalLicenseCheck;
   /** Reopen a closed range. */
   deleteClinicAvailabilityClosure: DeleteResult;
   /** Remove one availability window. Existing appointments are unchanged. */
@@ -1915,18 +2084,35 @@ export type Mutation = {
   hideFacility: Facility;
   /** Invite an email to one clinic. Admins invite anyone; an owner invites staff. */
   inviteClinicMember: ClinicMember;
+  /** Invite a doctor linked to your verified clinic to manage their own profile. Owners only. */
+  inviteProfessional: ManagedProfessional;
   /** Store a city place id. Does not store a Places name, address, or coordinate. */
   recordCityPlaceId: City;
   /** Remove a clinic member. Admins remove anyone; an owner removes staff. */
   removeClinicMember: DeleteResult;
+  /** Send a name, address, or pin change to the moderators. One open request per clinic. */
+  requestListingChange: ListingChangeRequest;
+  /** Send a name change to the moderators. */
+  requestMyProfileChange: ListingChangeRequest;
   /** Add or change one interpreter, with their whole week (#205). The clinic owner only. */
   saveClinicInterpreter: ClinicInterpreter;
   /** Turn clinic interpretation on or off (#205). Admins only; it is meant to be a paid add-on. */
   setBookingInterpretation: BookingSettings;
+  /** Let a clinic take bookings, or stop. Admins only. It is meant to be a paid plan. */
+  setBookingPlan: Scalars['Boolean']['output'];
   /** Let patients ask for SMS as well as email, or stop (#206). Admins only; it is meant to be a paid add-on. */
   setBookingSms: BookingSettings;
   /** Replace the clinic's usual week. Members and moderators. */
   setClinicWeeklyHours: Array<ClinicWeeklyHours>;
+  /** Attach an uploaded document to a draft claim. It replaces the earlier one. */
+  setListingClaimDocument: ListingClaim;
+  /** Start, or return the open, claim on a published clinic for the signed-in user. */
+  startListingClaim: ListingClaim;
+  /**
+   * A new 6-digit code for a moderator to read out when they call the clinic's listed phone. It
+   * replaces the last one and resets the tries. Moderators only. The API keeps only its hash.
+   */
+  startListingClaimCall: Scalars['String']['output'];
   /**
    * Submit a clinic booking form.
    * Sends a SES notification when email is configured; otherwise records the row only.
@@ -1937,6 +2123,10 @@ export type Mutation = {
    * per-address budget. The report waits for a moderator as a CORRECTION submission.
    */
   submitFacilityCorrection: FacilityCorrectionResult;
+  /** Send a complete draft claim to the moderators. */
+  submitListingClaim: ListingClaim;
+  /** Send your 医籍登録番号 and registration year for a moderator to check. */
+  submitMyLicense: MyProfessionalProfile;
   /** Bring an archived facility back. Clears the archive reason. */
   unarchiveFacility: Facility;
   /** Bring an archived healthcare professional back. Clears the archive reason. */
@@ -1953,10 +2143,20 @@ export type Mutation = {
   updateFacility: Facility;
   /** Update an existing healthcare professional by ID. */
   updateHealthcareProfessional: HealthcareProfessional;
+  /** Save the claimant's name, title, and attestation on a draft claim. */
+  updateListingClaim: ListingClaim;
+  /** Save the fields a verified owner changes at once. */
+  updateManagedListing: ManagedListing;
+  /** Save the fields a doctor changes at once on their own profile. */
+  updateMyProfessionalProfile: MyProfessionalProfile;
   /** Update an existing submission by ID. */
   updateSubmission: Submission;
   /** Update an existing user by ID. */
   updateUser: User;
+  /** Withdraw your own pending change request. */
+  withdrawListingChangeRequest: ListingChangeRequest;
+  /** Withdraw a draft or pending claim. */
+  withdrawListingClaim: ListingClaim;
 };
 
 
@@ -1989,6 +2189,12 @@ export type MutationConfirmFacilityPlaceIdArgs = {
 };
 
 
+export type MutationConfirmListingClaimContactCodeArgs = {
+  claimId: Scalars['ID']['input'];
+  code: Scalars['String']['input'];
+};
+
+
 export type MutationCreateBookingUploadUrlArgs = {
   input: CreateBookingUploadUrlInput;
 };
@@ -2014,6 +2220,11 @@ export type MutationCreateHealthcareProfessionalArgs = {
 };
 
 
+export type MutationCreateListingClaimDocumentUploadUrlArgs = {
+  input: CreateListingClaimDocumentUploadUrlInput;
+};
+
+
 export type MutationCreatePaymentQrUploadUrlArgs = {
   input: CreatePaymentQrUploadUrlInput;
 };
@@ -2026,6 +2237,21 @@ export type MutationCreateSubmissionArgs = {
 
 export type MutationCreateUserArgs = {
   input: CreateUserInput;
+};
+
+
+export type MutationDecideListingChangeRequestArgs = {
+  input: DecideListingChangeRequestInput;
+};
+
+
+export type MutationDecideListingClaimArgs = {
+  input: DecideListingClaimInput;
+};
+
+
+export type MutationDecideProfessionalLicenseArgs = {
+  input: DecideProfessionalLicenseInput;
 };
 
 
@@ -2060,6 +2286,11 @@ export type MutationInviteClinicMemberArgs = {
 };
 
 
+export type MutationInviteProfessionalArgs = {
+  input: InviteProfessionalInput;
+};
+
+
 export type MutationRecordCityPlaceIdArgs = {
   cityId: Scalars['ID']['input'];
   placeId: Scalars['String']['input'];
@@ -2068,6 +2299,16 @@ export type MutationRecordCityPlaceIdArgs = {
 
 export type MutationRemoveClinicMemberArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationRequestListingChangeArgs = {
+  input: RequestListingChangeInput;
+};
+
+
+export type MutationRequestMyProfileChangeArgs = {
+  input: RequestMyProfileChangeInput;
 };
 
 
@@ -2081,6 +2322,11 @@ export type MutationSetBookingInterpretationArgs = {
 };
 
 
+export type MutationSetBookingPlanArgs = {
+  input: SetBookingPlanInput;
+};
+
+
 export type MutationSetBookingSmsArgs = {
   input: SetBookingSmsInput;
 };
@@ -2091,6 +2337,21 @@ export type MutationSetClinicWeeklyHoursArgs = {
 };
 
 
+export type MutationSetListingClaimDocumentArgs = {
+  input: SetListingClaimDocumentInput;
+};
+
+
+export type MutationStartListingClaimArgs = {
+  facilityId: Scalars['ID']['input'];
+};
+
+
+export type MutationStartListingClaimCallArgs = {
+  claimId: Scalars['ID']['input'];
+};
+
+
 export type MutationSubmitBookingArgs = {
   input: SubmitBookingInput;
 };
@@ -2098,6 +2359,16 @@ export type MutationSubmitBookingArgs = {
 
 export type MutationSubmitFacilityCorrectionArgs = {
   input: FacilityCorrectionInput;
+};
+
+
+export type MutationSubmitListingClaimArgs = {
+  claimId: Scalars['ID']['input'];
+};
+
+
+export type MutationSubmitMyLicenseArgs = {
+  input: SubmitMyLicenseInput;
 };
 
 
@@ -2143,6 +2414,21 @@ export type MutationUpdateHealthcareProfessionalArgs = {
 };
 
 
+export type MutationUpdateListingClaimArgs = {
+  input: UpdateListingClaimInput;
+};
+
+
+export type MutationUpdateManagedListingArgs = {
+  input: UpdateManagedListingInput;
+};
+
+
+export type MutationUpdateMyProfessionalProfileArgs = {
+  input: UpdateMyProfessionalProfileInput;
+};
+
+
 export type MutationUpdateSubmissionArgs = {
   id: Scalars['ID']['input'];
   input: UpdateSubmissionInput;
@@ -2152,6 +2438,27 @@ export type MutationUpdateSubmissionArgs = {
 export type MutationUpdateUserArgs = {
   id: Scalars['ID']['input'];
   input: UpdateUserInput;
+};
+
+
+export type MutationWithdrawListingChangeRequestArgs = {
+  requestId: Scalars['ID']['input'];
+};
+
+
+export type MutationWithdrawListingClaimArgs = {
+  claimId: Scalars['ID']['input'];
+};
+
+/** The signed-in doctor's own profile account. */
+export type MyProfessionalProfile = {
+  __typename?: 'MyProfessionalProfile';
+  /** The moderator's reason on a rejected license. */
+  licenseDecisionNote?: Maybe<Scalars['String']['output']>;
+  licenseStatus: ProfessionalLicenseStatus;
+  /** The name or license change waiting for a moderator. */
+  pendingChange?: Maybe<ListingChangeRequest>;
+  professionalId: Scalars['ID']['output'];
 };
 
 /** Moderator queue for a professional's two names (#282). Saving names in moderation confirms them. */
@@ -2345,6 +2652,28 @@ export type Prefecture = {
   slug: Scalars['String']['output'];
 };
 
+/** A doctor's license number for a moderator to check in the MHLW 医師等資格確認検索. */
+export type ProfessionalLicenseCheck = {
+  __typename?: 'ProfessionalLicenseCheck';
+  accountId: Scalars['ID']['output'];
+  /** The clinic whose owner invited the doctor. */
+  invitedByFacilityId: Scalars['ID']['output'];
+  names: Array<LocalizedName>;
+  professionalId: Scalars['ID']['output'];
+  registrationNumber: Scalars['String']['output'];
+  registrationYear: Scalars['Int']['output'];
+  submittedAt: Scalars['String']['output'];
+};
+
+export enum ProfessionalLicenseStatus {
+  /** Waiting for a moderator to check it in the MHLW search. */
+  Pending = 'PENDING',
+  Rejected = 'REJECTED',
+  /** No registration number yet, or no account. */
+  Unsubmitted = 'UNSUBMITTED',
+  Verified = 'VERIFIED'
+}
+
 export type Query = {
   __typename?: 'Query';
   /** Look up a single audit log entry by its ID. Returns null if not found. */
@@ -2466,6 +2795,16 @@ export type Query = {
    * that order. With publishedOnly false, every Locale value, the facets first.
    */
   languages: Array<LanguageDefinition>;
+  /** Owner and doctor changes waiting for a moderator, oldest first. At most 200. */
+  listingChangeRequests: Array<ListingChangeRequest>;
+  /** A 5-minute link to the claim's document. Moderators only. */
+  listingClaimDocumentUrl?: Maybe<Scalars['String']['output']>;
+  /** One listing claim for a moderator. */
+  listingClaimReview?: Maybe<ListingClaimReview>;
+  /** Listing claims for moderators, oldest first. At most 200. */
+  listingClaims: Array<ListingClaimReview>;
+  /** One managed listing. Null when the user does not manage it. */
+  managedListing?: Maybe<ManagedListing>;
   /**
    * Live place details for a Maps link on an open form.
    * Nothing in this response is saved.
@@ -2473,6 +2812,15 @@ export type Query = {
   mapsPlacePreview?: Maybe<MapsPlacePreview>;
   /** Clinics the signed-in user belongs to. Claims a pending invite for a verified email. */
   myBookingClinics: Array<BookingClinic>;
+  /** The signed-in user's own listing claims, newest first. */
+  myListingClaims: Array<ListingClaim>;
+  /**
+   * Listings the signed-in user manages: claimed owner or staff at a verified clinic. Claims pending
+   * clinic and doctor invites for a verified email.
+   */
+  myListings: Array<ManagedListing>;
+  /** The signed-in doctor's profile account. Null when the user has none. */
+  myProfessionalProfile?: Maybe<MyProfessionalProfile>;
   /**
    * Open corrections (new or under review) on each of these facilities, so the moderation queue
    * can show that a clinic has more than one report. At most 100 ids. A facility with none is left out.
@@ -2482,6 +2830,8 @@ export type Query = {
   patientBooking?: Maybe<PatientBookingView>;
   /** Prefectures this server owns. One row per prefecture in the frozen key list. */
   prefectures: Array<Prefecture>;
+  /** Doctor license numbers waiting for a moderator, oldest first. At most 200. */
+  professionalLicenseChecks: Array<ProfessionalLicenseCheck>;
   /**
    * Languages a search facet may offer. This is the published allowlist, not every Locale value.
    * @deprecated Use languages, which returns the same codes with names.
@@ -2688,6 +3038,31 @@ export type QueryLanguagesArgs = {
 };
 
 
+export type QueryListingChangeRequestsArgs = {
+  status: ListingChangeRequestStatus;
+};
+
+
+export type QueryListingClaimDocumentUrlArgs = {
+  claimId: Scalars['ID']['input'];
+};
+
+
+export type QueryListingClaimReviewArgs = {
+  claimId: Scalars['ID']['input'];
+};
+
+
+export type QueryListingClaimsArgs = {
+  status: ListingClaimStatus;
+};
+
+
+export type QueryManagedListingArgs = {
+  facilityId: Scalars['ID']['input'];
+};
+
+
 export type QueryMapsPlacePreviewArgs = {
   languageCode?: InputMaybe<Scalars['String']['input']>;
   url: Scalars['String']['input'];
@@ -2757,6 +3132,25 @@ export enum RelationshipAction {
   Update = 'UPDATE'
 }
 
+/** Name, address, or pin changes. A moderator approves them. */
+export type RequestListingChangeInput = {
+  address?: InputMaybe<PhysicalAddressInput>;
+  facilityId: Scalars['ID']['input'];
+  /** A Google Maps link to the clinic's new place. Send with an address change. */
+  googleMapsUrl?: InputMaybe<Scalars['String']['input']>;
+  nameEn?: InputMaybe<Scalars['String']['input']>;
+  nameJa?: InputMaybe<Scalars['String']['input']>;
+  /** Up to 1,000 characters for the moderator. */
+  note?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type RequestMyProfileChangeInput = {
+  /** Both names: romaji (en_US) and Japanese (ja_JP). professional-names.md. */
+  names: Array<LocalizedNameInput>;
+  /** Up to 1,000 characters for the moderator. */
+  note?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type SaveClinicInterpreterInput = {
   /** 1 to 20, or null for no limit. */
   capacity?: InputMaybe<Scalars['Int']['input']>;
@@ -2782,6 +3176,11 @@ export type SetBookingInterpretationInput = {
   offersInterpretation: Scalars['Boolean']['input'];
 };
 
+export type SetBookingPlanInput = {
+  enabled: Scalars['Boolean']['input'];
+  facilityId: Scalars['ID']['input'];
+};
+
 export type SetBookingSmsInput = {
   facilityId: Scalars['ID']['input'];
   offersSms: Scalars['Boolean']['input'];
@@ -2794,6 +3193,12 @@ export type SetClinicWeeklyHoursInput = {
   hours: Array<ClinicScheduleHoursInput>;
   /** A doctor at this clinic. Null sets the clinic's own week. Other schedules are unchanged. */
   practitionerId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type SetListingClaimDocumentInput = {
+  claimId: Scalars['ID']['input'];
+  kind: ListingClaimDocumentKind;
+  objectKey: Scalars['String']['input'];
 };
 
 /** Medical specialties that a healthcare professional may practice. */
@@ -3131,6 +3536,13 @@ export type SubmitBookingInput = {
   startsAt: Scalars['String']['input'];
 };
 
+export type SubmitMyLicenseInput = {
+  /** 医籍登録番号: 1 to 6 digits. */
+  registrationNumber: Scalars['String']['input'];
+  /** The year of registration, as the MHLW search shows it. */
+  registrationYear: Scalars['Int']['input'];
+};
+
 export type UpdateBookingAppointmentStatusInput = {
   appointmentId: Scalars['ID']['input'];
   reason?: InputMaybe<Scalars['String']['input']>;
@@ -3245,6 +3657,43 @@ export type UpdateHealthcareProfessionalInput = {
   specialties?: InputMaybe<Array<Specialty>>;
   /** Updated spoken languages. */
   spokenLanguages?: InputMaybe<Array<Locale>>;
+};
+
+export type UpdateListingClaimInput = {
+  /** Must be true: the claimant may act for this clinic and the documents are genuine. */
+  attest: Scalars['Boolean']['input'];
+  claimId: Scalars['ID']['input'];
+  /** 1 to 100 characters. */
+  claimantName: Scalars['String']['input'];
+  /** 1 to 100 characters, such as 院長 or 事務長. */
+  claimantTitle: Scalars['String']['input'];
+};
+
+/**
+ * Fields a verified clinic owner changes at once. Every field is saved as sent. The site shows the
+ * change after its next directory build.
+ */
+export type UpdateManagedListingInput = {
+  /** Send with additionalInfoJa. Blank in both clears the note. */
+  additionalInfoEn?: InputMaybe<Scalars['String']['input']>;
+  additionalInfoJa?: InputMaybe<Scalars['String']['input']>;
+  careServices: Array<CareService>;
+  email?: InputMaybe<Scalars['String']['input']>;
+  facilityId: Scalars['ID']['input'];
+  openingHours: Array<OpeningHoursInput>;
+  paymentOptions: Array<PaymentOptionsInput>;
+  phone: Scalars['String']['input'];
+  supportedLanguages: Array<Locale>;
+  website?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Fields a doctor changes at once on their own profile. Every field is saved as sent. */
+export type UpdateMyProfessionalProfileInput = {
+  /** Up to 2,000 characters. */
+  additionalInfoForPatients?: InputMaybe<Scalars['String']['input']>;
+  gender?: InputMaybe<Gender>;
+  specialties: Array<Specialty>;
+  spokenLanguages: Array<Locale>;
 };
 
 /** Input for updating an existing submission. Used during the moderation review process. */
@@ -3451,10 +3900,14 @@ export type ResolversTypes = {
   CreateClinicAvailabilityWindowInput: CreateClinicAvailabilityWindowInput;
   CreateFacilityInput: CreateFacilityInput;
   CreateHealthcareProfessionalInput: CreateHealthcareProfessionalInput;
+  CreateListingClaimDocumentUploadUrlInput: CreateListingClaimDocumentUploadUrlInput;
   CreatePaymentQrUploadUrlInput: CreatePaymentQrUploadUrlInput;
   CreateSubmissionInput: CreateSubmissionInput;
   CreateUserInput: CreateUserInput;
   CurrentUserAccess: ResolverTypeWrapper<CurrentUserAccess>;
+  DecideListingChangeRequestInput: DecideListingChangeRequestInput;
+  DecideListingClaimInput: DecideListingClaimInput;
+  DecideProfessionalLicenseInput: DecideProfessionalLicenseInput;
   Degree: Degree;
   DeleteResult: ResolverTypeWrapper<DeleteResult>;
   Facility: ResolverTypeWrapper<Facility>;
@@ -3479,14 +3932,25 @@ export type ResolversTypes = {
   ID: ResolverTypeWrapper<Scalars['ID']['output']>;
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
   InviteClinicMemberInput: InviteClinicMemberInput;
+  InviteProfessionalInput: InviteProfessionalInput;
   JapaneseInsurance: JapaneseInsurance;
   LanguageDefinition: ResolverTypeWrapper<LanguageDefinition>;
   LicenseReviewStatus: LicenseReviewStatus;
+  ListingChangeRequest: ResolverTypeWrapper<ListingChangeRequest>;
+  ListingChangeRequestStatus: ListingChangeRequestStatus;
+  ListingClaim: ResolverTypeWrapper<ListingClaim>;
+  ListingClaimDocumentKind: ListingClaimDocumentKind;
+  ListingClaimDocumentUploadUrl: ResolverTypeWrapper<ListingClaimDocumentUploadUrl>;
+  ListingClaimReview: ResolverTypeWrapper<ListingClaimReview>;
+  ListingClaimStatus: ListingClaimStatus;
   Locale: Locale;
   LocalizedName: ResolverTypeWrapper<LocalizedName>;
   LocalizedNameInput: LocalizedNameInput;
+  ManagedListing: ResolverTypeWrapper<ManagedListing>;
+  ManagedProfessional: ResolverTypeWrapper<ManagedProfessional>;
   MapsPlacePreview: ResolverTypeWrapper<MapsPlacePreview>;
   Mutation: ResolverTypeWrapper<Record<PropertyKey, never>>;
+  MyProfessionalProfile: ResolverTypeWrapper<MyProfessionalProfile>;
   NameReviewStatus: NameReviewStatus;
   ObjectType: ObjectType;
   OpenCorrectionCount: ResolverTypeWrapper<OpenCorrectionCount>;
@@ -3504,14 +3968,20 @@ export type ResolversTypes = {
   PhysicalAddressInput: PhysicalAddressInput;
   PlaceMatchConfidence: PlaceMatchConfidence;
   Prefecture: ResolverTypeWrapper<Prefecture>;
+  ProfessionalLicenseCheck: ResolverTypeWrapper<ProfessionalLicenseCheck>;
+  ProfessionalLicenseStatus: ProfessionalLicenseStatus;
   Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
   Relationship: Relationship;
   RelationshipAction: RelationshipAction;
+  RequestListingChangeInput: RequestListingChangeInput;
+  RequestMyProfileChangeInput: RequestMyProfileChangeInput;
   SaveClinicInterpreterInput: SaveClinicInterpreterInput;
   SchemaVersion: SchemaVersion;
   SetBookingInterpretationInput: SetBookingInterpretationInput;
+  SetBookingPlanInput: SetBookingPlanInput;
   SetBookingSmsInput: SetBookingSmsInput;
   SetClinicWeeklyHoursInput: SetClinicWeeklyHoursInput;
+  SetListingClaimDocumentInput: SetListingClaimDocumentInput;
   Specialty: Specialty;
   SpecialtyCategory: SpecialtyCategory;
   SpecialtyCategoryDefinition: ResolverTypeWrapper<SpecialtyCategoryDefinition>;
@@ -3522,11 +3992,15 @@ export type ResolversTypes = {
   SubmissionQueue: SubmissionQueue;
   SubmissionSearchFilters: SubmissionSearchFilters;
   SubmitBookingInput: SubmitBookingInput;
+  SubmitMyLicenseInput: SubmitMyLicenseInput;
   UpdateBookingAppointmentStatusInput: UpdateBookingAppointmentStatusInput;
   UpdateBookingPaymentSettingsInput: UpdateBookingPaymentSettingsInput;
   UpdateBookingSettingsInput: UpdateBookingSettingsInput;
   UpdateFacilityInput: UpdateFacilityInput;
   UpdateHealthcareProfessionalInput: UpdateHealthcareProfessionalInput;
+  UpdateListingClaimInput: UpdateListingClaimInput;
+  UpdateManagedListingInput: UpdateManagedListingInput;
+  UpdateMyProfessionalProfileInput: UpdateMyProfessionalProfileInput;
   UpdateSubmissionInput: UpdateSubmissionInput;
   UpdateUserInput: UpdateUserInput;
   User: ResolverTypeWrapper<User>;
@@ -3596,10 +4070,14 @@ export type ResolversParentTypes = {
   CreateClinicAvailabilityWindowInput: CreateClinicAvailabilityWindowInput;
   CreateFacilityInput: CreateFacilityInput;
   CreateHealthcareProfessionalInput: CreateHealthcareProfessionalInput;
+  CreateListingClaimDocumentUploadUrlInput: CreateListingClaimDocumentUploadUrlInput;
   CreatePaymentQrUploadUrlInput: CreatePaymentQrUploadUrlInput;
   CreateSubmissionInput: CreateSubmissionInput;
   CreateUserInput: CreateUserInput;
   CurrentUserAccess: CurrentUserAccess;
+  DecideListingChangeRequestInput: DecideListingChangeRequestInput;
+  DecideListingClaimInput: DecideListingClaimInput;
+  DecideProfessionalLicenseInput: DecideProfessionalLicenseInput;
   DeleteResult: DeleteResult;
   Facility: Facility;
   FacilityCorrection: FacilityCorrection;
@@ -3618,11 +4096,19 @@ export type ResolversParentTypes = {
   ID: Scalars['ID']['output'];
   Int: Scalars['Int']['output'];
   InviteClinicMemberInput: InviteClinicMemberInput;
+  InviteProfessionalInput: InviteProfessionalInput;
   LanguageDefinition: LanguageDefinition;
+  ListingChangeRequest: ListingChangeRequest;
+  ListingClaim: ListingClaim;
+  ListingClaimDocumentUploadUrl: ListingClaimDocumentUploadUrl;
+  ListingClaimReview: ListingClaimReview;
   LocalizedName: LocalizedName;
   LocalizedNameInput: LocalizedNameInput;
+  ManagedListing: ManagedListing;
+  ManagedProfessional: ManagedProfessional;
   MapsPlacePreview: MapsPlacePreview;
   Mutation: Record<PropertyKey, never>;
+  MyProfessionalProfile: MyProfessionalProfile;
   OpenCorrectionCount: OpenCorrectionCount;
   OpeningHours: OpeningHours;
   OpeningHoursInput: OpeningHoursInput;
@@ -3634,23 +4120,32 @@ export type ResolversParentTypes = {
   PhysicalAddress: PhysicalAddress;
   PhysicalAddressInput: PhysicalAddressInput;
   Prefecture: Prefecture;
+  ProfessionalLicenseCheck: ProfessionalLicenseCheck;
   Query: Record<PropertyKey, never>;
   Relationship: Relationship;
+  RequestListingChangeInput: RequestListingChangeInput;
+  RequestMyProfileChangeInput: RequestMyProfileChangeInput;
   SaveClinicInterpreterInput: SaveClinicInterpreterInput;
   SetBookingInterpretationInput: SetBookingInterpretationInput;
+  SetBookingPlanInput: SetBookingPlanInput;
   SetBookingSmsInput: SetBookingSmsInput;
   SetClinicWeeklyHoursInput: SetClinicWeeklyHoursInput;
+  SetListingClaimDocumentInput: SetListingClaimDocumentInput;
   SpecialtyCategoryDefinition: SpecialtyCategoryDefinition;
   SpecialtyDefinition: SpecialtyDefinition;
   String: Scalars['String']['output'];
   Submission: Submission;
   SubmissionSearchFilters: SubmissionSearchFilters;
   SubmitBookingInput: SubmitBookingInput;
+  SubmitMyLicenseInput: SubmitMyLicenseInput;
   UpdateBookingAppointmentStatusInput: UpdateBookingAppointmentStatusInput;
   UpdateBookingPaymentSettingsInput: UpdateBookingPaymentSettingsInput;
   UpdateBookingSettingsInput: UpdateBookingSettingsInput;
   UpdateFacilityInput: UpdateFacilityInput;
   UpdateHealthcareProfessionalInput: UpdateHealthcareProfessionalInput;
+  UpdateListingClaimInput: UpdateListingClaimInput;
+  UpdateManagedListingInput: UpdateManagedListingInput;
+  UpdateMyProfessionalProfileInput: UpdateMyProfessionalProfileInput;
   UpdateSubmissionInput: UpdateSubmissionInput;
   UpdateUserInput: UpdateUserInput;
   User: User;
@@ -4271,11 +4766,76 @@ export type LanguageDefinitionResolvers<ContextType = any, ParentType extends Re
   published?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
 };
 
+export type ListingChangeRequestResolvers<ContextType = any, ParentType extends ResolversParentTypes['ListingChangeRequest'] = ResolversParentTypes['ListingChangeRequest']> = {
+  changes?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  createdDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  decidedAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  decisionNote?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  facilityId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  professionalId?: Resolver<Maybe<ResolversTypes['ID']>, ParentType, ContextType>;
+  status?: Resolver<ResolversTypes['ListingChangeRequestStatus'], ParentType, ContextType>;
+};
+
+export type ListingClaimResolvers<ContextType = any, ParentType extends ResolversParentTypes['ListingClaim'] = ResolversParentTypes['ListingClaim']> = {
+  attested?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  claimantName?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  claimantTitle?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  contactCodeAttemptsLeft?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  contactVerified?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  createdDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  decidedAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  decisionNote?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  documentKind?: Resolver<Maybe<ResolversTypes['ListingClaimDocumentKind']>, ParentType, ContextType>;
+  emailDomainMatched?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  facilityId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  facilityNameEn?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  facilityNameJa?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  facilityPhone?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  hasDocument?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  status?: Resolver<ResolversTypes['ListingClaimStatus'], ParentType, ContextType>;
+  submittedAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+};
+
+export type ListingClaimDocumentUploadUrlResolvers<ContextType = any, ParentType extends ResolversParentTypes['ListingClaimDocumentUploadUrl'] = ResolversParentTypes['ListingClaimDocumentUploadUrl']> = {
+  expiresAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  headers?: Resolver<Array<ResolversTypes['BookingUploadHeader']>, ParentType, ContextType>;
+  objectKey?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  uploadUrl?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+};
+
+export type ListingClaimReviewResolvers<ContextType = any, ParentType extends ResolversParentTypes['ListingClaimReview'] = ResolversParentTypes['ListingClaimReview']> = {
+  callCodeActive?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  claim?: Resolver<ResolversTypes['ListingClaim'], ParentType, ContextType>;
+  email?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  facilityWebsite?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+};
+
 export type LocalizedNameResolvers<ContextType = any, ParentType extends ResolversParentTypes['LocalizedName'] = ResolversParentTypes['LocalizedName']> = {
   firstName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   lastName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   locale?: Resolver<ResolversTypes['Locale'], ParentType, ContextType>;
   middleName?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+};
+
+export type ManagedListingResolvers<ContextType = any, ParentType extends ResolversParentTypes['ManagedListing'] = ResolversParentTypes['ManagedListing']> = {
+  facilityId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  hasBookingPlan?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  nameEn?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  nameJa?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  pendingChange?: Resolver<Maybe<ResolversTypes['ListingChangeRequest']>, ParentType, ContextType>;
+  professionals?: Resolver<Array<ResolversTypes['ManagedProfessional']>, ParentType, ContextType>;
+  role?: Resolver<ResolversTypes['ClinicMemberRole'], ParentType, ContextType>;
+};
+
+export type ManagedProfessionalResolvers<ContextType = any, ParentType extends ResolversParentTypes['ManagedProfessional'] = ResolversParentTypes['ManagedProfessional']> = {
+  claimed?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  invitedByAnotherClinic?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  invitedEmail?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  licenseStatus?: Resolver<ResolversTypes['ProfessionalLicenseStatus'], ParentType, ContextType>;
+  names?: Resolver<Array<ResolversTypes['LocalizedName']>, ParentType, ContextType>;
+  professionalId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
 };
 
 export type MapsPlacePreviewResolvers<ContextType = any, ParentType extends ResolversParentTypes['MapsPlacePreview'] = ResolversParentTypes['MapsPlacePreview']> = {
@@ -4297,28 +4857,42 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   bookingUploadDownloadUrl?: Resolver<ResolversTypes['BookingUploadDownloadUrl'], ParentType, ContextType, RequireFields<MutationBookingUploadDownloadUrlArgs, 'uploadId'>>;
   cancelBookingByToken?: Resolver<ResolversTypes['PatientBookingView'], ParentType, ContextType, RequireFields<MutationCancelBookingByTokenArgs, 'input'>>;
   confirmFacilityPlaceId?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationConfirmFacilityPlaceIdArgs, 'facilityId' | 'placeId'>>;
+  confirmListingClaimContactCode?: Resolver<ResolversTypes['ListingClaim'], ParentType, ContextType, RequireFields<MutationConfirmListingClaimContactCodeArgs, 'claimId' | 'code'>>;
   createBookingUploadUrl?: Resolver<ResolversTypes['BookingUploadUrl'], ParentType, ContextType, RequireFields<MutationCreateBookingUploadUrlArgs, 'input'>>;
   createClinicAvailabilityClosure?: Resolver<ResolversTypes['ClinicAvailabilityClosure'], ParentType, ContextType, RequireFields<MutationCreateClinicAvailabilityClosureArgs, 'input'>>;
   createClinicAvailabilityWindow?: Resolver<ResolversTypes['ClinicAvailabilityWindow'], ParentType, ContextType, RequireFields<MutationCreateClinicAvailabilityWindowArgs, 'input'>>;
   createFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationCreateFacilityArgs, 'input'>>;
   createHealthcareProfessional?: Resolver<ResolversTypes['HealthcareProfessional'], ParentType, ContextType, RequireFields<MutationCreateHealthcareProfessionalArgs, 'input'>>;
+  createListingClaimDocumentUploadUrl?: Resolver<ResolversTypes['ListingClaimDocumentUploadUrl'], ParentType, ContextType, RequireFields<MutationCreateListingClaimDocumentUploadUrlArgs, 'input'>>;
   createPaymentQrUploadUrl?: Resolver<ResolversTypes['PaymentQrUploadUrl'], ParentType, ContextType, RequireFields<MutationCreatePaymentQrUploadUrlArgs, 'input'>>;
   createSubmission?: Resolver<ResolversTypes['Submission'], ParentType, ContextType, RequireFields<MutationCreateSubmissionArgs, 'input'>>;
   createUser?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationCreateUserArgs, 'input'>>;
+  decideListingChangeRequest?: Resolver<ResolversTypes['ListingChangeRequest'], ParentType, ContextType, RequireFields<MutationDecideListingChangeRequestArgs, 'input'>>;
+  decideListingClaim?: Resolver<ResolversTypes['ListingClaimReview'], ParentType, ContextType, RequireFields<MutationDecideListingClaimArgs, 'input'>>;
+  decideProfessionalLicense?: Resolver<ResolversTypes['ProfessionalLicenseCheck'], ParentType, ContextType, RequireFields<MutationDecideProfessionalLicenseArgs, 'input'>>;
   deleteClinicAvailabilityClosure?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicAvailabilityClosureArgs, 'id'>>;
   deleteClinicAvailabilityWindow?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicAvailabilityWindowArgs, 'id'>>;
   deleteClinicInterpreter?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicInterpreterArgs, 'id'>>;
   deleteSubmission?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteSubmissionArgs, 'id'>>;
   hideFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationHideFacilityArgs, 'id' | 'reason'>>;
   inviteClinicMember?: Resolver<ResolversTypes['ClinicMember'], ParentType, ContextType, RequireFields<MutationInviteClinicMemberArgs, 'input'>>;
+  inviteProfessional?: Resolver<ResolversTypes['ManagedProfessional'], ParentType, ContextType, RequireFields<MutationInviteProfessionalArgs, 'input'>>;
   recordCityPlaceId?: Resolver<ResolversTypes['City'], ParentType, ContextType, RequireFields<MutationRecordCityPlaceIdArgs, 'cityId' | 'placeId'>>;
   removeClinicMember?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationRemoveClinicMemberArgs, 'id'>>;
+  requestListingChange?: Resolver<ResolversTypes['ListingChangeRequest'], ParentType, ContextType, RequireFields<MutationRequestListingChangeArgs, 'input'>>;
+  requestMyProfileChange?: Resolver<ResolversTypes['ListingChangeRequest'], ParentType, ContextType, RequireFields<MutationRequestMyProfileChangeArgs, 'input'>>;
   saveClinicInterpreter?: Resolver<ResolversTypes['ClinicInterpreter'], ParentType, ContextType, RequireFields<MutationSaveClinicInterpreterArgs, 'input'>>;
   setBookingInterpretation?: Resolver<ResolversTypes['BookingSettings'], ParentType, ContextType, RequireFields<MutationSetBookingInterpretationArgs, 'input'>>;
+  setBookingPlan?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType, RequireFields<MutationSetBookingPlanArgs, 'input'>>;
   setBookingSms?: Resolver<ResolversTypes['BookingSettings'], ParentType, ContextType, RequireFields<MutationSetBookingSmsArgs, 'input'>>;
   setClinicWeeklyHours?: Resolver<Array<ResolversTypes['ClinicWeeklyHours']>, ParentType, ContextType, RequireFields<MutationSetClinicWeeklyHoursArgs, 'input'>>;
+  setListingClaimDocument?: Resolver<ResolversTypes['ListingClaim'], ParentType, ContextType, RequireFields<MutationSetListingClaimDocumentArgs, 'input'>>;
+  startListingClaim?: Resolver<ResolversTypes['ListingClaim'], ParentType, ContextType, RequireFields<MutationStartListingClaimArgs, 'facilityId'>>;
+  startListingClaimCall?: Resolver<ResolversTypes['String'], ParentType, ContextType, RequireFields<MutationStartListingClaimCallArgs, 'claimId'>>;
   submitBooking?: Resolver<ResolversTypes['BookingSubmissionResult'], ParentType, ContextType, RequireFields<MutationSubmitBookingArgs, 'input'>>;
   submitFacilityCorrection?: Resolver<ResolversTypes['FacilityCorrectionResult'], ParentType, ContextType, RequireFields<MutationSubmitFacilityCorrectionArgs, 'input'>>;
+  submitListingClaim?: Resolver<ResolversTypes['ListingClaim'], ParentType, ContextType, RequireFields<MutationSubmitListingClaimArgs, 'claimId'>>;
+  submitMyLicense?: Resolver<ResolversTypes['MyProfessionalProfile'], ParentType, ContextType, RequireFields<MutationSubmitMyLicenseArgs, 'input'>>;
   unarchiveFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationUnarchiveFacilityArgs, 'id'>>;
   unarchiveHealthcareProfessional?: Resolver<ResolversTypes['HealthcareProfessional'], ParentType, ContextType, RequireFields<MutationUnarchiveHealthcareProfessionalArgs, 'id'>>;
   unhideFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationUnhideFacilityArgs, 'id'>>;
@@ -4327,8 +4901,20 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   updateBookingSettings?: Resolver<ResolversTypes['BookingSettings'], ParentType, ContextType, RequireFields<MutationUpdateBookingSettingsArgs, 'input'>>;
   updateFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationUpdateFacilityArgs, 'id' | 'input'>>;
   updateHealthcareProfessional?: Resolver<ResolversTypes['HealthcareProfessional'], ParentType, ContextType, RequireFields<MutationUpdateHealthcareProfessionalArgs, 'id' | 'input'>>;
+  updateListingClaim?: Resolver<ResolversTypes['ListingClaim'], ParentType, ContextType, RequireFields<MutationUpdateListingClaimArgs, 'input'>>;
+  updateManagedListing?: Resolver<ResolversTypes['ManagedListing'], ParentType, ContextType, RequireFields<MutationUpdateManagedListingArgs, 'input'>>;
+  updateMyProfessionalProfile?: Resolver<ResolversTypes['MyProfessionalProfile'], ParentType, ContextType, RequireFields<MutationUpdateMyProfessionalProfileArgs, 'input'>>;
   updateSubmission?: Resolver<ResolversTypes['Submission'], ParentType, ContextType, RequireFields<MutationUpdateSubmissionArgs, 'id' | 'input'>>;
   updateUser?: Resolver<ResolversTypes['User'], ParentType, ContextType, RequireFields<MutationUpdateUserArgs, 'id' | 'input'>>;
+  withdrawListingChangeRequest?: Resolver<ResolversTypes['ListingChangeRequest'], ParentType, ContextType, RequireFields<MutationWithdrawListingChangeRequestArgs, 'requestId'>>;
+  withdrawListingClaim?: Resolver<ResolversTypes['ListingClaim'], ParentType, ContextType, RequireFields<MutationWithdrawListingClaimArgs, 'claimId'>>;
+};
+
+export type MyProfessionalProfileResolvers<ContextType = any, ParentType extends ResolversParentTypes['MyProfessionalProfile'] = ResolversParentTypes['MyProfessionalProfile']> = {
+  licenseDecisionNote?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  licenseStatus?: Resolver<ResolversTypes['ProfessionalLicenseStatus'], ParentType, ContextType>;
+  pendingChange?: Resolver<Maybe<ResolversTypes['ListingChangeRequest']>, ParentType, ContextType>;
+  professionalId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
 };
 
 export type OpenCorrectionCountResolvers<ContextType = any, ParentType extends ResolversParentTypes['OpenCorrectionCount'] = ResolversParentTypes['OpenCorrectionCount']> = {
@@ -4384,6 +4970,16 @@ export type PrefectureResolvers<ContextType = any, ParentType extends ResolversP
   slug?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 };
 
+export type ProfessionalLicenseCheckResolvers<ContextType = any, ParentType extends ResolversParentTypes['ProfessionalLicenseCheck'] = ResolversParentTypes['ProfessionalLicenseCheck']> = {
+  accountId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  invitedByFacilityId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  names?: Resolver<Array<ResolversTypes['LocalizedName']>, ParentType, ContextType>;
+  professionalId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
+  registrationNumber?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  registrationYear?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  submittedAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+};
+
 export type QueryResolvers<ContextType = any, ParentType extends ResolversParentTypes['Query'] = ResolversParentTypes['Query']> = {
   auditLog?: Resolver<Maybe<ResolversTypes['AuditLog']>, ParentType, ContextType, Partial<QueryAuditLogArgs>>;
   availableBookingStarts?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType, RequireFields<QueryAvailableBookingStartsArgs, 'clinicSiteId' | 'from' | 'to'>>;
@@ -4423,11 +5019,20 @@ export type QueryResolvers<ContextType = any, ParentType extends ResolversParent
   healthcareProfessionals?: Resolver<Array<ResolversTypes['HealthcareProfessional']>, ParentType, ContextType, RequireFields<QueryHealthcareProfessionalsArgs, 'filters'>>;
   healthcareProfessionalsTotalCount?: Resolver<ResolversTypes['Int'], ParentType, ContextType, RequireFields<QueryHealthcareProfessionalsTotalCountArgs, 'filters'>>;
   languages?: Resolver<Array<ResolversTypes['LanguageDefinition']>, ParentType, ContextType, RequireFields<QueryLanguagesArgs, 'publishedOnly'>>;
+  listingChangeRequests?: Resolver<Array<ResolversTypes['ListingChangeRequest']>, ParentType, ContextType, RequireFields<QueryListingChangeRequestsArgs, 'status'>>;
+  listingClaimDocumentUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType, RequireFields<QueryListingClaimDocumentUrlArgs, 'claimId'>>;
+  listingClaimReview?: Resolver<Maybe<ResolversTypes['ListingClaimReview']>, ParentType, ContextType, RequireFields<QueryListingClaimReviewArgs, 'claimId'>>;
+  listingClaims?: Resolver<Array<ResolversTypes['ListingClaimReview']>, ParentType, ContextType, RequireFields<QueryListingClaimsArgs, 'status'>>;
+  managedListing?: Resolver<Maybe<ResolversTypes['ManagedListing']>, ParentType, ContextType, RequireFields<QueryManagedListingArgs, 'facilityId'>>;
   mapsPlacePreview?: Resolver<Maybe<ResolversTypes['MapsPlacePreview']>, ParentType, ContextType, RequireFields<QueryMapsPlacePreviewArgs, 'url'>>;
   myBookingClinics?: Resolver<Array<ResolversTypes['BookingClinic']>, ParentType, ContextType>;
+  myListingClaims?: Resolver<Array<ResolversTypes['ListingClaim']>, ParentType, ContextType>;
+  myListings?: Resolver<Array<ResolversTypes['ManagedListing']>, ParentType, ContextType>;
+  myProfessionalProfile?: Resolver<Maybe<ResolversTypes['MyProfessionalProfile']>, ParentType, ContextType>;
   openCorrectionCounts?: Resolver<Array<ResolversTypes['OpenCorrectionCount']>, ParentType, ContextType, RequireFields<QueryOpenCorrectionCountsArgs, 'facilityIds'>>;
   patientBooking?: Resolver<Maybe<ResolversTypes['PatientBookingView']>, ParentType, ContextType, RequireFields<QueryPatientBookingArgs, 'token'>>;
   prefectures?: Resolver<Array<ResolversTypes['Prefecture']>, ParentType, ContextType>;
+  professionalLicenseChecks?: Resolver<Array<ResolversTypes['ProfessionalLicenseCheck']>, ParentType, ContextType>;
   publishedLanguages?: Resolver<Array<ResolversTypes['Locale']>, ParentType, ContextType>;
   specialties?: Resolver<Array<ResolversTypes['SpecialtyDefinition']>, ParentType, ContextType>;
   specialtyCategories?: Resolver<Array<ResolversTypes['SpecialtyCategoryDefinition']>, ParentType, ContextType>;
@@ -4541,9 +5146,16 @@ export type Resolvers<ContextType = any> = {
   HealthcareProfessionalSubmission?: HealthcareProfessionalSubmissionResolvers<ContextType>;
   HoursRepeat?: HoursRepeatResolvers<ContextType>;
   LanguageDefinition?: LanguageDefinitionResolvers<ContextType>;
+  ListingChangeRequest?: ListingChangeRequestResolvers<ContextType>;
+  ListingClaim?: ListingClaimResolvers<ContextType>;
+  ListingClaimDocumentUploadUrl?: ListingClaimDocumentUploadUrlResolvers<ContextType>;
+  ListingClaimReview?: ListingClaimReviewResolvers<ContextType>;
   LocalizedName?: LocalizedNameResolvers<ContextType>;
+  ManagedListing?: ManagedListingResolvers<ContextType>;
+  ManagedProfessional?: ManagedProfessionalResolvers<ContextType>;
   MapsPlacePreview?: MapsPlacePreviewResolvers<ContextType>;
   Mutation?: MutationResolvers<ContextType>;
+  MyProfessionalProfile?: MyProfessionalProfileResolvers<ContextType>;
   OpenCorrectionCount?: OpenCorrectionCountResolvers<ContextType>;
   OpeningHours?: OpeningHoursResolvers<ContextType>;
   PatientBookingView?: PatientBookingViewResolvers<ContextType>;
@@ -4551,6 +5163,7 @@ export type Resolvers<ContextType = any> = {
   PaymentQrUploadUrl?: PaymentQrUploadUrlResolvers<ContextType>;
   PhysicalAddress?: PhysicalAddressResolvers<ContextType>;
   Prefecture?: PrefectureResolvers<ContextType>;
+  ProfessionalLicenseCheck?: ProfessionalLicenseCheckResolvers<ContextType>;
   Query?: QueryResolvers<ContextType>;
   SpecialtyCategoryDefinition?: SpecialtyCategoryDefinitionResolvers<ContextType>;
   SpecialtyDefinition?: SpecialtyDefinitionResolvers<ContextType>;

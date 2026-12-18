@@ -1042,7 +1042,8 @@
     "errorRateLimited": "Vous avez envoyé plusieurs signalements en peu de temps. Réessayez dans une heure.",
     "errorUnavailable": "Cette fiche ne peut pas recevoir de signalement pour le moment.",
     "errorInvalid": "Certaines informations ne sont pas valides. Vérifiez le formulaire et réessayez.",
-    "errorFailed": "Cela n’a pas fonctionné. Veuillez réessayer."
+    "errorFailed": "Cela n’a pas fonctionné. Veuillez réessayer.",
+    "manageListing": "Vous travaillez dans cette clinique ? Gérez sa fiche"
   },
   "doctorPage": {
     "backToSearch": "Retour à la recherche",

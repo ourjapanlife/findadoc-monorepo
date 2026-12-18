@@ -7,12 +7,14 @@ import type { ClinicAccountDetail, ClinicAddOns, ClinicMemberRow } from '~/utils
 const fetchClinicAccount = vi.fn()
 const fetchClinicMembers = vi.fn()
 const setClinicAddOn = vi.fn()
+const setBookingPlan = vi.fn()
 
 vi.mock('~/utils/clinicAccounts', async importOriginal => ({
     ...await importOriginal<typeof import('~/utils/clinicAccounts')>(),
     fetchClinicAccount: (id: string) => fetchClinicAccount(id),
     fetchClinicMembers: (id: string) => fetchClinicMembers(id),
-    setClinicAddOn: (...args: unknown[]) => setClinicAddOn(...args)
+    setClinicAddOn: (...args: unknown[]) => setClinicAddOn(...args),
+    setBookingPlan: (...args: unknown[]) => setBookingPlan(...args)
 }))
 vi.mock('@findadoc/web-base/composables/useAppToast', () => ({
     useAppToast: () => ({ error: vi.fn(), success: vi.fn(), info: vi.fn(), warning: vi.fn() })
@@ -32,7 +34,12 @@ const ADD_ONS_OFF: ClinicAddOns = {
 }
 
 function account(members: ClinicMemberRow[]): ClinicAccountDetail {
-    return { clinic: { facilityId: FACILITY_ID, clinicName: 'Example Clinic' }, members, addOns: ADD_ONS_OFF }
+    return {
+        clinic: { facilityId: FACILITY_ID, clinicName: 'Example Clinic' },
+        members,
+        addOns: ADD_ONS_OFF,
+        hasBookingPlan: true
+    }
 }
 
 /** A promise the test resolves when it chooses, to order two requests. */
@@ -58,6 +65,7 @@ describe('ModClinicAccount', () => {
         fetchClinicAccount.mockReset().mockResolvedValue(account([OWNER]))
         fetchClinicMembers.mockReset()
         setClinicAddOn.mockReset()
+        setBookingPlan.mockReset()
     })
 
     it('locks both add-ons while one saves, so a second click is never dropped', async () => {
@@ -98,7 +106,8 @@ describe('ModClinicAccount', () => {
         const other: ClinicAccountDetail = {
             clinic: { facilityId: 'fake-clinic-2', clinicName: 'Other Clinic' },
             members: [STAFF],
-            addOns: ADD_ONS_OFF
+            addOns: ADD_ONS_OFF,
+            hasBookingPlan: true
         }
         const page = await mountAccount()
 
@@ -165,5 +174,38 @@ describe('ModClinicAccount', () => {
         expect(fetchClinicAccount).toHaveBeenCalledTimes(1)
         expect((page.get(smsBox).element as HTMLInputElement).checked).toBe(true)
         expect(page.find(`[data-testid="mod-clinic-member-${STAFF.id}"]`).exists()).toBe(true)
+    })
+
+    describe('takes bookings', () => {
+        const bookingBox = '[data-testid="mod-clinic-booking-plan-toggle"]'
+
+        it('shows whether the clinic has a booking plan', async () => {
+            fetchClinicAccount.mockResolvedValue({ ...account([OWNER]), hasBookingPlan: false })
+            const page = await mountAccount()
+
+            expect((page.get(bookingBox).element as HTMLInputElement).checked).toBe(false)
+        })
+
+        it('turns booking on and shows the saved answer', async () => {
+            fetchClinicAccount.mockResolvedValue({ ...account([OWNER]), hasBookingPlan: false })
+            setBookingPlan.mockResolvedValue(true)
+            const page = await mountAccount()
+
+            await page.get(bookingBox).setValue(true)
+            await flushPromises()
+
+            expect(setBookingPlan).toHaveBeenCalledWith(FACILITY_ID, true)
+            expect((page.get(bookingBox).element as HTMLInputElement).checked).toBe(true)
+        })
+
+        it('keeps the switch as it was when the API refuses', async () => {
+            setBookingPlan.mockResolvedValue(null)
+            const page = await mountAccount()
+
+            await page.get(bookingBox).setValue(false)
+            await flushPromises()
+
+            expect((page.get(bookingBox).element as HTMLInputElement).checked).toBe(true)
+        })
     })
 })

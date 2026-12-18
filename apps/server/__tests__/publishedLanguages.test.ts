@@ -72,7 +72,8 @@ describe('published language allowlist', () => {
             updated_date: '2023-08-28T00:00:00.000Z',
             archived_at: null,
             archived_reason: null,
-            archived_by: null
+            archived_by: null,
+            is_test: false
         } as Selectable<HpsTable>)
 
         expect(professional.spokenLanguages).toEqual([Locale.EnUs, Locale.JaJp])

@@ -42,6 +42,11 @@ async function runSeed() {
         await client.query('DELETE FROM clinic_interpreter_hours')
         await client.query('DELETE FROM clinic_interpreters')
         await client.query('DELETE FROM clinic_memberships')
+        await client.query('DELETE FROM listing_change_requests')
+        await client.query('DELETE FROM professional_accounts')
+        await client.query('DELETE FROM facility_verifications')
+        await client.query('DELETE FROM listing_claims')
+        await client.query('DELETE FROM booking_plans')
         await client.query('DELETE FROM clinic_site_locales')
         await client.query('DELETE FROM clinic_site_doctors')
         await client.query('DELETE FROM clinic_site_languages')
@@ -285,6 +290,16 @@ async function runSeed() {
                 facility_id, clinic_site_id, form_definition_ids, allowed_durations
             ) VALUES ($1, $2, ARRAY['showcase-intake-v1', 'findadoc-intake-v1'], ARRAY[15, 30, 45, 60])`,
             [SHOWCASE_FACILITY_ID, SHOWCASE_CLINIC_SITE_ID]
+        )
+
+        // The showcase takes bookings, and an admin set it up, so its owner also edits the listing.
+        await client.query(
+            `INSERT INTO booking_plans (facility_id, source) VALUES ($1, 'admin')`,
+            [SHOWCASE_FACILITY_ID]
+        )
+        await client.query(
+            `INSERT INTO facility_verifications (facility_id, source) VALUES ($1, 'admin')`,
+            [SHOWCASE_FACILITY_ID]
         )
 
         // Fake payment settings, so the online-consult form sends the pending-payment email
