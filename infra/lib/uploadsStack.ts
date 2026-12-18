@@ -11,15 +11,20 @@ import {
 import type { Construct } from 'constructs'
 import { FINDADOC_ENV } from './environment.js'
 
+// Listing claim documents: uploads/claim/{claimId}/{uploadId}.{pdf|jpg|png}.
+export const CLAIM_DOCUMENT_PREFIX = 'uploads/claim/'
+// Longer than any claim should stay open, plus the 90 days the purge keeps a decided claim's file.
+export const CLAIM_DOCUMENT_MAX_AGE_DAYS = 365
+
 export interface UploadsStackProps extends StackProps {
     apiFunction: Function
     // findadoc-booking-purge, which deletes booking uploads past retain_until.
     purgeFunction: Function
 }
 
-// Private object storage for clinic images, and later for documents.
+// Private object storage.
 // Browsers upload and download with presigned URLs signed by the API role.
-// Nothing writes yet: STORAGE_BACKEND stays none until a feature uses the bucket.
+// Booking intake files, clinic assets, payment QR images, and listing claim documents live here.
 //
 // An empty bucket is $0. Stored bytes are S3 Standard in Tokyo, $0.025/GB-month.
 // SSE-S3 is free. A customer-managed KMS key is not used.
@@ -43,6 +48,13 @@ export class UploadsStack extends Stack {
             lifecycleRules: [{
                 id: 'abort-incomplete-multipart',
                 abortIncompleteMultipartUploadAfter: Duration.days(7),
+            }, {
+                // A backstop for listing claim documents (apps/server/docs/listing-claims.md). The
+                // purge deletes each one 90 days after its claim closes; this catches a file that was
+                // uploaded but never attached to a claim, which no database row points at.
+                id: 'expire-claim-documents',
+                prefix: CLAIM_DOCUMENT_PREFIX,
+                expiration: Duration.days(CLAIM_DOCUMENT_MAX_AGE_DAYS),
             }],
             cors: [{
                 allowedMethods: [HttpMethods.PUT, HttpMethods.GET, HttpMethods.HEAD],
@@ -80,6 +92,12 @@ export class UploadsStack extends Stack {
                     actions: ['s3:PutObject', 's3:GetObject'],
                     resources: [this.bucket.arnForObjects('uploads/*')],
                 }),
+                // The API deletes a claim document at once when the claimant replaces it or
+                // withdraws the claim. It deletes nothing else.
+                new PolicyStatement({
+                    actions: ['s3:DeleteObject'],
+                    resources: [this.bucket.arnForObjects(`${CLAIM_DOCUMENT_PREFIX}*`)],
+                }),
             ],
         })
 
@@ -88,14 +106,17 @@ export class UploadsStack extends Stack {
             throw new Error('The purge function needs a role so it can delete booking uploads.')
         }
 
-        // Delete on booking objects only. The purge never reads or writes a file.
+        // Delete on booking uploads and claim documents only. The purge never reads or writes a file.
         new Policy(this, 'BookingPurge', {
             policyName: 'findadoc-booking-purge',
             roles: [purgeRole],
             statements: [
                 new PolicyStatement({
                     actions: ['s3:DeleteObject'],
-                    resources: [this.bucket.arnForObjects('uploads/booking/*')],
+                    resources: [
+                        this.bucket.arnForObjects('uploads/booking/*'),
+                        this.bucket.arnForObjects(`${CLAIM_DOCUMENT_PREFIX}*`),
+                    ],
                 }),
             ],
         })
