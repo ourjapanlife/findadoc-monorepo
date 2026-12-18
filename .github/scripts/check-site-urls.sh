@@ -141,6 +141,10 @@ check() {
             check_slashed "$page" || failed=1
         done
     fi
+    # The site signs nobody in: /login moved for good.
+    for path in /login /login/callback; do
+        report "$path" 301 "$(direct_status "$path")" || failed=1
+    done
     # Unknown paths end in a 404, never a loop.
     for path in /not-a-page /not-a-page/ /clinic /clinic/; do
         report "$path" 404 "$(final_status "$path")" || failed=1
@@ -148,7 +152,7 @@ check() {
     if [ "$NOT_FOUND_PAGE" = 1 ]; then
         check_not_found_page /not-a-page || failed=1
         check_markdown_not_found /not-a-page.md || failed=1
-        check_markdown_not_found /login/not-a-page.md || failed=1
+        check_markdown_not_found /book/not-a-page.md || failed=1
         check_markdown_not_found /ja-JP/u/not-a-page.md || failed=1
     fi
     if [ "$HEADERS" = 1 ]; then
