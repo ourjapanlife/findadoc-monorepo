@@ -1,6 +1,7 @@
 {
   "clinicsApp": {
     "name": "Find a Doc for Clinics",
+    "badge": "Cliniques",
     "signOut": "Déconnexion",
     "language": "Langue",
     "session": {
@@ -13,6 +14,7 @@
   },
   "clinicDashboard": {
     "heading": "Tableau de bord de la clinique",
+    "indexLead": "Choisissez une clinique pour voir ses demandes de rendez-vous, son calendrier et ses réglages.",
     "loading": "Chargement…",
     "loadError": "Impossible de charger le tableau de bord. Réessayez.",
     "signInHeading": "Connectez-vous au tableau de bord de votre clinique",
@@ -20,6 +22,7 @@
     "signIn": "Se connecter",
     "noClinics": "Ce compte n'est encore lié à aucune clinique.",
     "noClinicsHelp": "Demandez à Find a Doc, Japan d'inviter l'adresse e-mail avec laquelle vous vous connectez. L'invitation sera liée à votre prochaine connexion.",
+    "signedInAs": "Vous êtes connecté avec {email}.",
     "noAccessHeading": "Vous n'avez pas accès à cette clinique",
     "switchClinic": "Changer de clinique",
     "statusFilter": "Afficher",

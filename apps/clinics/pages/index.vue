@@ -1,17 +1,28 @@
 <template>
     <div
-        class="mx-auto flex w-full max-w-3xl flex-col gap-4 p-4 md:p-6"
+        class="page-container-narrow page-section flex flex-col gap-6"
         data-testid="clinic-dashboard-index"
     >
-        <h1 class="text-2xl font-semibold text-primary-text">
-            {{ t('clinicDashboard.heading') }}
-        </h1>
-        <p
+        <div class="flex flex-col gap-2">
+            <h1 class="page-title-sm">
+                {{ t('clinicDashboard.heading') }}
+            </h1>
+            <p class="section-lead">
+                {{ t('clinicDashboard.indexLead') }}
+            </p>
+        </div>
+        <ul
             v-if="loading"
-            class="text-primary-text-muted"
+            class="flex flex-col gap-3"
+            :aria-label="t('clinicDashboard.loading')"
+            aria-busy="true"
         >
-            {{ t('clinicDashboard.loading') }}
-        </p>
+            <li
+                v-for="row in 2"
+                :key="row"
+                class="skeleton h-20 rounded-xl"
+            />
+        </ul>
         <p
             v-else-if="clinics === null"
             class="field-error"
@@ -19,19 +30,35 @@
         >
             {{ t('clinicDashboard.loadError') }}
         </p>
-        <div
+        <section
             v-else-if="clinics.length === 0"
-            class="flex flex-col gap-2"
+            class="card flex flex-col gap-3 p-6"
             data-testid="clinic-dashboard-no-clinics"
         >
-            <p>{{ t('clinicDashboard.noClinics') }}</p>
-            <p class="text-sm text-primary-text-muted">
+            <h2 class="section-heading">
+                {{ t('clinicDashboard.noClinics') }}
+            </h2>
+            <p class="text-primary-text-muted">
                 {{ t('clinicDashboard.noClinicsHelp') }}
             </p>
-        </div>
+            <p
+                v-if="email !== null"
+                class="text-sm text-primary-text-muted"
+                data-testid="clinic-dashboard-signed-in-as"
+            >
+                <i18n-t
+                    keypath="clinicDashboard.signedInAs"
+                    scope="global"
+                >
+                    <template #email>
+                        <strong class="font-semibold break-all text-primary-text">{{ email }}</strong>
+                    </template>
+                </i18n-t>
+            </p>
+        </section>
         <ul
             v-else
-            class="flex flex-col gap-2"
+            class="flex flex-col gap-3"
         >
             <li
                 v-for="clinic in clinics"
@@ -39,17 +66,30 @@
             >
                 <NuxtLink
                     :to="dashboardPath(clinic.facilityId)"
-                    class="flex items-center justify-between rounded-lg border border-accent-bg
-                        bg-secondary-bg p-4 hover:border-primary"
+                    class="card group flex items-center justify-between gap-4 p-5 transition-colors
+                        hover:border-primary"
                 >
-                    <span class="flex items-center gap-2 font-medium">
-                        {{ clinic.clinicName }}
-                        <ClinicRequestCountBadge :count="clinic.requestedCount" />
+                    <span class="flex min-w-0 flex-col gap-1">
+                        <span class="text-lg/snug font-semibold wrap-break-word">{{ clinic.clinicName }}</span>
+                        <span class="text-sm text-primary-text-muted">
+                            {{ clinic.role === ClinicMemberRole.Owner
+                                ? t('clinicDashboard.roles.owner')
+                                : t('clinicDashboard.roles.staff') }}
+                        </span>
                     </span>
-                    <span class="text-sm text-primary-text-muted">
-                        {{ clinic.role === ClinicMemberRole.Owner
-                            ? t('clinicDashboard.roles.owner')
-                            : t('clinicDashboard.roles.staff') }}
+                    <span class="flex shrink-0 items-center gap-3">
+                        <ClinicRequestCountBadge :count="clinic.requestedCount" />
+                        <svg
+                            class="size-5 stroke-primary-text-muted transition-colors group-hover:stroke-primary"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="m9 6 6 6-6 6" />
+                        </svg>
                     </span>
                 </NuxtLink>
             </li>
@@ -58,9 +98,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { ClinicMemberRole, type BookingClinic } from '@findadoc/graphql'
+import { useAuth0 } from '@auth0/auth0-vue'
 import { navigateTo, useHead } from '#imports'
 import ClinicRequestCountBadge from '~/components/ClinicRequestCountBadge.vue'
 import { useMyBookingClinicsStore } from '~/stores/myBookingClinicsStore'
@@ -72,6 +113,10 @@ import { useMyBookingClinicsStore } from '~/stores/myBookingClinicsStore'
 const { t } = useI18n()
 const myBookingClinicsStore = useMyBookingClinicsStore()
 const clinics = ref<BookingClinic[] | null>(null)
+const testToken = useTestAccessToken()
+const auth0 = useAuth0()
+// The address Find a Doc invites. Testing mode has no Auth0 profile, so it shows none.
+const email = computed(() => testToken === null ? auth0.user.value?.email ?? null : null)
 const loading = ref(true)
 
 function dashboardPath(facilityId: string): string {

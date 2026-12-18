@@ -1,6 +1,7 @@
 {
   "clinicsApp": {
     "name": "Find a Doc for Clinics",
+    "badge": "Clinics",
     "signOut": "Log out",
     "language": "Language",
     "session": {
@@ -13,6 +14,7 @@
   },
   "clinicDashboard": {
     "heading": "Clinic dashboard",
+    "indexLead": "Choose a clinic to see its booking requests, calendar, and settings.",
     "loading": "Loading…",
     "loadError": "Could not load the dashboard. Try again.",
     "signInHeading": "Sign in to your clinic dashboard",
@@ -20,6 +22,7 @@
     "signIn": "Sign in",
     "noClinics": "This account is not linked to a clinic yet.",
     "noClinicsHelp": "Ask Find a Doc, Japan to invite the email address you sign in with. The invitation links on your next sign-in.",
+    "signedInAs": "You are signed in as {email}.",
     "noAccessHeading": "You do not have access to this clinic",
     "switchClinic": "Switch clinic",
     "statusFilter": "Show",

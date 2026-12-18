@@ -1,6 +1,7 @@
 {
   "clinicsApp": {
     "name": "Find a Doc for Clinics",
+    "badge": "Praxen",
     "signOut": "Abmelden",
     "language": "Sprache",
     "session": {
@@ -13,6 +14,7 @@
   },
   "clinicDashboard": {
     "heading": "Praxis-Übersicht",
+    "indexLead": "Wählen Sie eine Praxis, um ihre Terminanfragen, den Kalender und die Einstellungen zu sehen.",
     "loading": "Wird geladen…",
     "loadError": "Die Übersicht konnte nicht geladen werden. Bitte erneut versuchen.",
     "signInHeading": "Bei der Praxis-Übersicht anmelden",
@@ -20,6 +22,7 @@
     "signIn": "Anmelden",
     "noClinics": "Dieses Konto ist noch mit keiner Praxis verknüpft.",
     "noClinicsHelp": "Bitten Sie Find a Doc, Japan, die E-Mail-Adresse einzuladen, mit der Sie sich anmelden. Die Einladung wird bei der nächsten Anmeldung verknüpft.",
+    "signedInAs": "Sie sind als {email} angemeldet.",
     "noAccessHeading": "Sie haben keinen Zugriff auf diese Praxis",
     "switchClinic": "Praxis wechseln",
     "statusFilter": "Anzeigen",

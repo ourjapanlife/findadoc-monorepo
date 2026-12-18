@@ -1,6 +1,7 @@
 {
   "clinicsApp": {
     "name": "Find a Doc for Clinics",
+    "badge": "クリニック",
     "signOut": "ログアウト",
     "language": "言語",
     "session": {
@@ -13,6 +14,7 @@
   },
   "clinicDashboard": {
     "heading": "クリニック管理画面",
+    "indexLead": "クリニックを選ぶと、予約リクエスト、カレンダー、設定を見られます。",
     "loading": "読み込み中…",
     "loadError": "管理画面を読み込めませんでした。もう一度お試しください。",
     "signInHeading": "クリニック管理画面にログイン",
@@ -20,6 +22,7 @@
     "signIn": "ログイン",
     "noClinics": "このアカウントはまだクリニックに紐づいていません。",
     "noClinicsHelp": "ログインに使うメールアドレスを Find a Doc, Japan から招待してもらってください。次回ログイン時に招待が紐づきます。",
+    "signedInAs": "{email} でログインしています。",
     "noAccessHeading": "このクリニックへのアクセス権がありません",
     "switchClinic": "クリニックを切り替え",
     "statusFilter": "表示",

@@ -56,7 +56,7 @@ import type { Locale as GqlLocale } from '@findadoc/graphql'
 import { useLocaleStore } from '@findadoc/web-base/stores/localeStore'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { siteLanguage } from '~/utils/analyticsEvents'
-import { isSelectBrowseKey } from '~/utils/selectKeyboard'
+import { isSelectBrowseKey } from '@findadoc/web-base/utils/selectKeyboard'
 import { switchableLocaleCodes } from '~/utils/directoryLocales'
 
 const props = defineProps<{

@@ -12,48 +12,106 @@
             data-testid="clinics-header"
             class="sticky top-0 z-30 w-full border-b border-accent-bg bg-primary-bg/90 backdrop-blur-md"
         >
-            <div class="px-6 landscape:px-12">
-                <div class="page-container flex min-h-16 flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2">
-                    <img
-                        v-if="branding !== null && logoUrl !== null"
-                        :src="logoUrl"
-                        :alt="branding.displayName"
-                        class="h-10 w-auto max-w-56 object-contain"
-                        data-testid="clinic-branded-logo"
-                    >
-                    <p
-                        v-else-if="branding !== null"
-                        class="min-w-0 text-lg/tight font-semibold text-primary"
-                        data-testid="clinic-branded-wordmark"
-                    >
-                        {{ clinicWordmark(branding, String(locale)) }}
-                    </p>
+            <!-- As wide as a clinic's dashboard ([facilityId].vue), so the two line up. -->
+            <div class="px-4 md:px-6">
+                <div
+                    class="mx-auto flex min-h-16 w-full max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2
+                        py-2"
+                >
                     <NuxtLink
-                        v-else
                         to="/"
-                        class="text-lg/tight font-semibold text-primary"
                         data-testid="clinics-app-name"
+                        :aria-current="route.path === '/' ? 'page' : undefined"
+                        class="group flex shrink-0 items-center gap-2 rounded-lg"
                     >
-                        {{ t('clinicsApp.name') }}
+                        <FindadocLogo
+                            class="size-9 shrink-0 fill-primary transition-colors group-hover:fill-primary-hover"
+                        />
+                        <span class="sr-only">{{ t('clinicsApp.name') }}</span>
+                        <span
+                            aria-hidden="true"
+                            class="hidden text-base leading-none font-semibold text-primary transition-colors
+                                group-hover:text-primary-hover sm:inline"
+                        >
+                            {{ t('common.siteName') }}
+                        </span>
+                        <span
+                            aria-hidden="true"
+                            class="rounded-md bg-primary/10 px-2 py-1 text-xs leading-none font-semibold
+                                text-primary-hover"
+                        >
+                            {{ t('clinicsApp.badge') }}
+                        </span>
                     </NuxtLink>
-                    <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex shrink-0 items-center gap-2 sm:order-last">
                         <ClinicsLocalePicker />
                         <NuxtLink
                             v-if="canSwitchClinic"
                             to="/"
-                            class="btn btn-secondary"
+                            class="btn btn-ghost btn-sm gap-2 px-2.5 sm:px-4"
                             data-testid="clinic-branded-switch-clinic"
                         >
-                            {{ t('clinicDashboard.switchClinic') }}
+                            <!-- An icon on a phone, where the header has room for little else. -->
+                            <svg
+                                class="size-5 stroke-current sm:hidden"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4" />
+                            </svg>
+                            <span class="sr-only sm:not-sr-only">{{ t('clinicDashboard.switchClinic') }}</span>
                         </NuxtLink>
                         <button
                             type="button"
-                            class="btn btn-secondary"
+                            class="btn btn-secondary btn-sm gap-2 px-2.5 sm:px-4"
                             data-testid="clinic-branded-sign-out"
                             @click="signOut"
                         >
-                            {{ t('clinicsApp.signOut') }}
+                            <svg
+                                class="size-5 stroke-current sm:hidden"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+                            </svg>
+                            <span class="sr-only sm:not-sr-only">{{ t('clinicsApp.signOut') }}</span>
                         </button>
+                    </div>
+                    <!--
+                        The open clinic beside Find a Doc. On a phone only its logo shows, on a row of its own:
+                        the page's heading already names the clinic.
+                    -->
+                    <div
+                        v-if="branding !== null"
+                        class="min-w-0 basis-full items-center gap-3 sm:flex sm:flex-1 sm:basis-auto"
+                        :class="logoUrl !== null ? 'flex' : 'hidden'"
+                    >
+                        <span
+                            aria-hidden="true"
+                            class="hidden h-8 w-px shrink-0 bg-accent-bg sm:block"
+                        />
+                        <img
+                            v-if="logoUrl !== null"
+                            :src="logoUrl"
+                            :alt="branding.displayName"
+                            class="h-9 w-auto max-w-48 object-contain"
+                            data-testid="clinic-branded-logo"
+                        >
+                        <p
+                            v-else
+                            class="min-w-0 truncate text-base/tight font-semibold text-primary-text"
+                            data-testid="clinic-branded-wordmark"
+                        >
+                            {{ clinicWordmark(branding, String(locale)) }}
+                        </p>
                     </div>
                 </div>
             </div>
@@ -77,8 +135,8 @@ import { clinicLogoUrl } from '~/utils/clinicLogo'
 import { MAIN_CONTENT_ID } from '~/utils/mainContent'
 
 /**
- * Every page: the open clinic's logo or wordmark and colour, or Find a Doc for Clinics on the
- * clinic picker. Sign-out is always here. Switch clinic shows on a clinic's page unless the account
+ * Every page: Find a Doc's mark with the Clinics badge, and the open clinic's logo or wordmark
+ * and colour beside it. Sign-out is always here. Switch clinic shows on a clinic's page unless the account
  * belongs to that one clinic only; while the list is unknown the link stays, and the picker loads it.
  */
 const { t, locale } = useI18n()

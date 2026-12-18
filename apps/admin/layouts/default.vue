@@ -22,7 +22,7 @@
                         :aria-current="route.path === '/' ? 'page' : undefined"
                         class="group flex shrink-0 items-center gap-2 rounded-lg"
                     >
-                        <AdminLogo
+                        <FindadocLogo
                             class="size-9 shrink-0 fill-primary transition-colors group-hover:fill-primary-hover"
                         />
                         <span

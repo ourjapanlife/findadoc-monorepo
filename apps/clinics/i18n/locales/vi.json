@@ -1,6 +1,7 @@
 {
   "clinicsApp": {
     "name": "Find a Doc for Clinics",
+    "badge": "Phòng khám",
     "signOut": "Đăng xuất",
     "language": "Ngôn ngữ",
     "session": {
@@ -13,6 +14,7 @@
   },
   "clinicDashboard": {
     "heading": "Bảng điều khiển phòng khám",
+    "indexLead": "Chọn một phòng khám để xem yêu cầu đặt lịch, lịch và cài đặt.",
     "loading": "Đang tải…",
     "loadError": "Không thể tải bảng điều khiển. Vui lòng thử lại.",
     "signInHeading": "Đăng nhập vào bảng điều khiển phòng khám",
@@ -20,6 +22,7 @@
     "signIn": "Đăng nhập",
     "noClinics": "Tài khoản này chưa được liên kết với phòng khám nào.",
     "noClinicsHelp": "Hãy nhờ Find a Doc, Japan mời địa chỉ email bạn dùng để đăng nhập. Lời mời sẽ được liên kết ở lần đăng nhập tiếp theo.",
+    "signedInAs": "Bạn đang đăng nhập bằng {email}.",
     "noAccessHeading": "Bạn không có quyền truy cập phòng khám này",
     "switchClinic": "Đổi phòng khám",
     "statusFilter": "Hiển thị",
