@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { App } from 'aws-cdk-lib'
-import { Template } from 'aws-cdk-lib/assertions'
+import { Match, Template } from 'aws-cdk-lib/assertions'
 import {
     AmplifySiteStack,
     type AmplifySiteStackProps,
     amplifyCustomHeaders,
     SECURITY_HEADERS
 } from '../lib/amplifySiteStack.js'
+import { amplifyAppIdParameterName } from '../lib/environment.js'
 
 type Statement = { Action: string | string[], Resource: unknown }
 
@@ -90,6 +91,15 @@ describe('AmplifySiteStack', () => {
         for (const { key } of SECURITY_HEADERS) {
             assert.ok(app.Properties.CustomHeaders.includes(`- key: '${key}'`), key)
         }
+    })
+
+    it('publishes its app id in SSM, where the API stack reads it', () => {
+        secondApp().hasResourceProperties('AWS::SSM::Parameter', {
+            Name: amplifyAppIdParameterName('findadoc-test'),
+            Type: 'String',
+            Value: { 'Fn::GetAtt': [Match.stringLikeRegexp('^WebApp'), 'AppId'] }
+        })
+        assert.equal(amplifyAppIdParameterName('findadoc-test'), '/findadoc/amplify/findadoc-test/app-id')
     })
 
     it('builds only its own package', () => {

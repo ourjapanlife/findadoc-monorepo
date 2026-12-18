@@ -68,12 +68,9 @@ Playwright はクリニックアプリの `dev:e2e` スクリプトを起動し�
 
 `.github/workflows/clinics.yml` は、`apps/clinics`、共有パッケージ、ワークスペースのファイルに触れるプルリクエストと `main` への push のたびにアプリをビルドします。公開先は Amplify アプリ `findadoc-clinics` で、push なら `main`、プルリクエストなら `pr-<番号>` のプレビューです。プルリクエストを閉じると `web-preview-cleanup.yml` がプレビューを削除します。
 
-公開は Amplify アプリができるまで待ちます。最初に一度だけ、次の設定をします。
+`FindadocClinics` スタックが Amplify アプリと GitHub のロールを作り、インフラのワークフローがデプロイのたびにアプリを公開します。スタックはアプリ ID を SSM パラメーター `/findadoc/amplify/findadoc-clinics/app-id` にも書きます。API スタックはデプロイ時にそれを読むので、誰も ID を写さなくても、API はこのアプリの `main` と `pr-<番号>` のオリジンを受け付けます。
 
-1. Auth0 アプリケーションの Allowed Callback URLs、Allowed Logout URLs、Allowed Web Origins に `https://clinics.findadoc.jp` と `http://localhost:3002` を追加します。
-2. 変更をマージします。インフラのワークフローが `FindadocClinics` スタックをデプロイします。
-3. リポジトリの設定で変数 `CLINICS_APP_DEPLOYED` を値 `true` で追加し、一度だけ手で公開します: `gh workflow run clinics.yml --ref main`。
-4. クリニックアプリの ID（スタックの出力 `AmplifyAppId`）を `infra/lib/environment.ts` の `API_AMPLIFY_APP_IDS` に追加して API がプレビューを受け付けるようにし、同じ3つの Auth0 のリストに `https://*.<アプリ ID>.amplifyapp.com` を追加します。
+Auth0 は AWS の外にあるので、一度だけ手で設定します。Auth0 アプリケーションの Allowed Callback URLs、Allowed Logout URLs、Allowed Web Origins に `https://clinics.findadoc.jp` と `http://localhost:3002` を追加します。プレビューのために `https://*.<アプリ ID>.amplifyapp.com` も追加します。アプリ ID はスタックの出力 `AmplifyAppId` です。
 
 請求は後で、このアプリの中にクリニックごとのオーナー専用ページとして加わります。
 

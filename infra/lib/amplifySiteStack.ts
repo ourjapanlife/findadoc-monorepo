@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url'
 import { CfnOutput, Duration, Stack, type StackProps } from 'aws-cdk-lib'
 import { CfnApp, CfnBranch, CfnDomain } from 'aws-cdk-lib/aws-amplify'
 import { OpenIdConnectProvider, PolicyStatement, Role, WebIdentityPrincipal } from 'aws-cdk-lib/aws-iam'
+import { StringParameter } from 'aws-cdk-lib/aws-ssm'
 import type { Construct } from 'constructs'
+import { amplifyAppIdParameterName } from './environment.js'
 
 export type HeaderRule = { pattern: string, headers: Array<{ key: string, value: string }> }
 
@@ -54,8 +56,12 @@ export const SECURITY_HEADERS = [
  * previews are Amplify branches named `pr-<n>`. Each role may publish only to this app.
  */
 export class AmplifySiteStack extends Stack {
+    /** The Amplify app name, which also names the app id's SSM parameter. */
+    readonly appName: string
+
     constructor(scope: Construct, id: string, props: AmplifySiteStackProps) {
         super(scope, id, props)
+        this.appName = props.appName
 
         // The preview role may publish and delete every pr-* branch, so production must not be one.
         if (props.branchName.startsWith('pr-')) {
@@ -113,6 +119,12 @@ export class AmplifySiteStack extends Stack {
         })
         grantAmplifyBranch(previewRole, appArn, 'pr-*', true)
 
+        // The API stack reads this to allow the app's origins (amplifyAppIdParameterName).
+        new StringParameter(this, 'AmplifyAppIdParameter', {
+            parameterName: amplifyAppIdParameterName(props.appName),
+            stringValue: app.attrAppId,
+            description: `Amplify app id of ${props.appName}`,
+        })
         new CfnOutput(this, 'AmplifyAppId', { value: app.attrAppId })
         new CfnOutput(this, 'AmplifyDefaultDomain', { value: app.attrDefaultDomain })
         // Output ids are kept for FindadocWeb, which maps the apex and the wildcard.

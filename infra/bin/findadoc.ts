@@ -10,7 +10,6 @@ import { EdgeCertificateStack } from '../lib/edgeCertificateStack.js'
 import { EmailStack } from '../lib/emailStack.js'
 import { McpStack } from '../lib/mcpStack.js'
 import {
-    API_AMPLIFY_APP_IDS,
     API_DATABASE_USER,
     API_HOSTNAMES,
     API_DOMAIN,
@@ -53,7 +52,7 @@ new DnsStack(app, 'FindadocDns', {
     domainName: FINDADOC_DOMAIN,
 })
 
-new WebStack(app, 'FindadocWeb', {
+const web = new WebStack(app, 'FindadocWeb', {
     env: FINDADOC_ENV,
     domainName: FINDADOC_DOMAIN,
     branchName: 'main',
@@ -63,7 +62,7 @@ new WebStack(app, 'FindadocWeb', {
     previewRoleName: GITHUB_WEB_PREVIEW_ROLE_NAME,
 })
 
-new AdminStack(app, 'FindadocAdmin', {
+const admin = new AdminStack(app, 'FindadocAdmin', {
     env: FINDADOC_ENV,
     domainName: FINDADOC_DOMAIN,
     branchName: 'main',
@@ -73,7 +72,7 @@ new AdminStack(app, 'FindadocAdmin', {
     previewRoleName: GITHUB_ADMIN_PREVIEW_ROLE_NAME,
 })
 
-new ClinicsStack(app, 'FindadocClinics', {
+const clinics = new ClinicsStack(app, 'FindadocClinics', {
     env: FINDADOC_ENV,
     domainName: FINDADOC_DOMAIN,
     branchName: 'main',
@@ -127,6 +126,9 @@ const apiSecrets = new ApiSecretsStack(app, 'FindadocApiSecrets', {
     env: FINDADOC_ENV,
 })
 
+// The API allows these apps' main and pr-<n> origins. Each publishes its app id in SSM first.
+const siteStacks = [web, admin, clinics]
+
 const api = new ApiStack(app, 'FindadocApi', {
     env: FINDADOC_ENV,
     crossRegionReferences: true,
@@ -140,12 +142,16 @@ const api = new ApiStack(app, 'FindadocApi', {
     zoneName: FINDADOC_DOMAIN,
     apiUrl: `https://${API_STAGING_DOMAIN}`,
     hostnames: API_HOSTNAMES,
-    amplifyAppIds: API_AMPLIFY_APP_IDS,
+    amplifyAppNames: siteStacks.map(site => site.appName),
     // Production traffic arrives once api.findadoc.jp is on the distribution.
     sentryEnvironment: API_DOMAIN in API_HOSTNAMES ? 'production' : 'staging',
     alerts,
     secretsRevision: API_SECRETS_REVISION,
 })
+
+for (const site of siteStacks) {
+    api.addDependency(site)
+}
 
 new EmailStack(app, 'FindadocEmail', {
     env: FINDADOC_ENV,
