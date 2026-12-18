@@ -53,7 +53,7 @@ Find a Docは1つのモノレポにある3つのアプリで構成され、1つ�
 
 - **ホスト**: `clinics.findadoc.jp`。専用の Amplify アプリとデプロイ用ワークフロー。クリニックには Find a Doc for Clinics という名前で見えます
 - **フレームワーク**: `packages/web-base` の上に作った静的な Nuxt のシングルページアプリ。Auth0 でログイン
-- **目的**: ログインしたクリニックのオーナーとスタッフのためのダッシュボード。予約リクエスト、カレンダー、設定、チーム、エクスポートがあります。[クリニックアプリ](clinics-app.md)を参照
+- **目的**: ログインしたクリニックのオーナーとスタッフのためのダッシュボード。予約リクエスト、カレンダー、設定、チーム、エクスポートがあります。予約を受けないクリニックもここで掲載情報を申請・管理でき、医師は自分のプロフィールを管理します。[クリニックアプリ](clinics-app.md)と[掲載情報の確認](listing-verification.md)を参照
 
 ### MCPサーバー（`apps/mcp`）
 
@@ -109,3 +109,4 @@ Find a Docは1つのモノレポにある3つのアプリで構成され、1つ�
 - `AGENTS.md`：リポジトリ全体に関するコントリビューターとコーディングエージェント向けのメモ
 - `apps/server/docs/city-rules.md`：検索用の市区町村名の決め方
 - `apps/server/docs/places-storage.md`：保存してよいGoogle Placesのデータ
+- `apps/server/docs/listing-claims.md`：クリニックと医師の本人確認と、保存するデータ

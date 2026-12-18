@@ -53,7 +53,7 @@ Find a Doc is three apps in one monorepo, sharing the types generated from one G
 
 - **Host**: `clinics.findadoc.jp`, its own Amplify app and deploy workflow. Clinics know it as Find a Doc for Clinics
 - **Framework**: a static Nuxt single-page app on `packages/web-base`, signed in with Auth0
-- **Purpose**: the clinic dashboard for signed-in clinic owners and staff: booking requests, the calendar, settings, team, and export. See [Clinics App](clinics-app.md)
+- **Purpose**: the clinic dashboard for signed-in clinic owners and staff: booking requests, the calendar, settings, team, and export. A clinic that does not take bookings can still claim and manage its listing here, and doctors manage their own profiles. See [Clinics App](clinics-app.md) and [Listing Verification](listing-verification.md)
 
 ### MCP Server (`apps/mcp`)
 
@@ -108,3 +108,4 @@ Rules that the code follows live next to it in the monorepo:
 - `AGENTS.md`: notes for contributors and coding agents across the whole repo
 - `apps/server/docs/city-rules.md`: how search cities are named
 - `apps/server/docs/places-storage.md`: what Google Places data may be stored
+- `apps/server/docs/listing-claims.md`: how clinics and doctors prove who they are, and what is kept
