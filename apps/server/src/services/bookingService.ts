@@ -60,7 +60,14 @@ import {
     type ScheduleLane
 } from '../booking/practitioners.js'
 import { retainUntilFromNow } from '../booking/retention.js'
-import { offersSms, patientSmsTarget, smsPhoneNumber } from '../booking/sms.js'
+import {
+    countOpenSmsRequestsForPhone,
+    MAX_OPEN_SMS_REQUESTS_PER_PHONE,
+    offersSms,
+    patientSmsTarget,
+    smsPhoneNumber,
+    smsRequestBudgetSpent
+} from '../booking/sms.js'
 import {
     appointmentEndFromStart,
     availableStarts,
@@ -80,6 +87,7 @@ import {
 } from '../booking/target.js'
 import { REPEAT_COLUMNS, repeatFromRow } from '../booking/weeklyHoursRows.js'
 import { db } from '../kyselyClient.js'
+import { logger } from '../logger.js'
 import { ErrorCode, Result } from '../result.js'
 import {
     bookingObjectByteSize,
@@ -550,6 +558,26 @@ const SMS_PHONE_NOT_MOBILE: Result<never> = {
     errors: [{ field: PHONE_FIELD_ID, errorCode: ErrorCode.SMS_PHONE_NOT_MOBILE, httpStatus: 400 }]
 }
 
+const SMS_LIMIT_REACHED: Result<never> = {
+    data: undefined as never,
+    hasErrors: true,
+    errors: [{ field: 'smsOptIn', errorCode: ErrorCode.SMS_LIMIT_REACHED, httpStatus: 429 }]
+}
+
+/** This number's open SMS requests at the clinic, then every clinic's SMS requests in the last hour and day. */
+async function smsLimitReached(target: BookingTarget, e164: string, executor: AvailabilityExecutor): Promise<boolean> {
+    // offersSms already refused a target with no facility.
+    if (target.facilityId !== null
+        && await countOpenSmsRequestsForPhone(target.facilityId, e164, executor) >= MAX_OPEN_SMS_REQUESTS_PER_PHONE) {
+        return true
+    }
+    if (await smsRequestBudgetSpent(executor)) {
+        logger.warn('SMS request budget reached', { facilityId: target.facilityId })
+        return true
+    }
+    return false
+}
+
 function parseServiceKey(value: string | null | undefined): string | null {
     if (value === null || value === undefined) {
         return null
@@ -620,7 +648,8 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
     }
 
     const { storedAnswers, uploads } = collected.data
-    if (smsOptIn && smsPhoneNumber(storedAnswers[PHONE_FIELD_ID]) === undefined) {
+    const smsPhone = smsOptIn ? smsPhoneNumber(storedAnswers[PHONE_FIELD_ID]) : undefined
+    if (smsOptIn && smsPhone === undefined) {
         return SMS_PHONE_NOT_MOBILE
     }
     const uploadIds = uploads.map(item => item.uploadId)
@@ -679,6 +708,9 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
             // setSms takes the same lock, so an admin turning SMS off is seen here.
             if (smsOptIn && !await offersSms(target.facilityId, transaction)) {
                 throw new Error('BOOKING_SMS_NOT_OFFERED')
+            }
+            if (smsPhone !== undefined && await smsLimitReached(target, smsPhone, transaction)) {
+                throw new Error('BOOKING_SMS_LIMIT')
             }
 
             const email = requesterEmail(storedAnswers)
@@ -756,6 +788,9 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
         }
         if (error instanceof Error && error.message === 'BOOKING_SMS_NOT_OFFERED') {
             return SMS_NOT_OFFERED
+        }
+        if (error instanceof Error && error.message === 'BOOKING_SMS_LIMIT') {
+            return SMS_LIMIT_REACHED
         }
         if (error instanceof Error && error.message === 'BOOKING_CLINIC_ARCHIVED') {
             return validationError('clinicSiteId')

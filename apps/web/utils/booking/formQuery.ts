@@ -35,7 +35,8 @@ export function bookingRefusal(response: Pick<ServerResponse<unknown>, 'errors'>
     if (codes.includes(ErrorCode.OPEN_REQUEST_LIMIT)) {
         return 'openRequestLimit'
     }
-    if (codes.includes(ErrorCode.SMS_NOT_OFFERED)) {
+    // Too many SMS requests: the patient can still book by email, so it reads like SMS being off.
+    if (codes.includes(ErrorCode.SMS_NOT_OFFERED) || codes.includes(ErrorCode.SMS_LIMIT_REACHED)) {
         return 'smsNotOffered'
     }
     if (codes.includes(ErrorCode.SMS_PHONE_NOT_MOBILE)) {

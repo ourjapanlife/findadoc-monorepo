@@ -1,5 +1,7 @@
 import type { BookingAccess } from './access.js'
 import { lockClinicBookings } from './target.js'
+import { OPEN_REQUEST_STATUSES } from './lifecycle.js'
+import { sql } from 'kysely'
 import { db } from '../kyselyClient.js'
 import { envVariables } from '../../utils/environmentVariables.js'
 import { toSmsE164 } from '../../utils/stringUtils.js'
@@ -45,6 +47,63 @@ export function smsPhoneNumber(phoneAnswer: unknown): string | undefined {
  */
 export function patientSmsTarget(smsOptIn: boolean, phoneAnswer: unknown): string | undefined {
     return smsOptIn && smsAvailable() ? smsPhoneNumber(phoneAnswer) : undefined
+}
+
+/** Open requests one phone number may hold at one clinic with SMS, like the email cap. */
+export const MAX_OPEN_SMS_REQUESTS_PER_PHONE = 3
+
+/**
+ * Requests asking for SMS across every clinic, per hour and per day. Each costs texts we pay for,
+ * and a burst is what SMS pumping looks like, so the API stops offering SMS until it calms down.
+ * The SNS monthly spend limit is the last stop.
+ */
+export const SMS_REQUESTS_PER_HOUR = 30
+export const SMS_REQUESTS_PER_DAY = 200
+
+/**
+ * The digit strings a stored phone answer may have for this E.164 number: the international
+ * digits, and for Japan the domestic form with its trunk 0.
+ */
+export function phoneDigitForms(e164: string): string[] {
+    const digits = e164.replace(/\D/g, '')
+    return digits.startsWith('81') ? [digits, `0${digits.slice(2)}`] : [digits]
+}
+
+/** Open SMS requests at one clinic for this E.164 number. */
+export async function countOpenSmsRequestsForPhone(
+    facilityId: string,
+    e164: string,
+    executor: Executor = db
+): Promise<number> {
+    const row = await executor.selectFrom('booking_appointments as appointment')
+        .innerJoin('booking_submissions as booking', 'booking.id', 'appointment.booking_submission_id')
+        .select(eb => eb.fn.countAll<string>().as('count'))
+        .where('appointment.facility_id', '=', facilityId)
+        .where('appointment.status', 'in', OPEN_REQUEST_STATUSES)
+        .where('appointment.ends_at', '>', new Date().toISOString())
+        .where('booking.sms_opt_in', '=', true)
+        .where(sql<string>`regexp_replace(booking.answers->>'phone', '[^0-9]', '', 'g')`, 'in', phoneDigitForms(e164))
+        .executeTakeFirstOrThrow()
+    return Number(row.count)
+}
+
+/** True when the last hour or day already holds as many SMS requests as SMS_REQUESTS_PER_* allow. */
+export async function smsRequestBudgetSpent(
+    executor: Executor = db,
+    now = new Date(),
+    limits = { hour: SMS_REQUESTS_PER_HOUR, day: SMS_REQUESTS_PER_DAY }
+): Promise<boolean> {
+    const dayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString()
+    const hourAgo = new Date(now.getTime() - 60 * 60 * 1000).toISOString()
+    const row = await executor.selectFrom('booking_submissions')
+        .select([
+            eb => eb.fn.countAll<string>().as('day'),
+            sql<string>`count(*) filter (where created_date > ${hourAgo})`.as('hour')
+        ])
+        .where('sms_opt_in', '=', true)
+        .where('created_date', '>', dayAgo)
+        .executeTakeFirstOrThrow()
+    return Number(row.day) >= limits.day || Number(row.hour) >= limits.hour
 }
 
 export async function offersSms(facilityId: string | null, executor: Executor = db): Promise<boolean> {

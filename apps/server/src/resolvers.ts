@@ -919,6 +919,9 @@ const resolvers = {
         }, context: UserContext): Promise<gqlType.BookingSubmissionResult> => {
             assertBookingRegion(context.viewerCountry)
             enforceBookingBudget('submit', context.clientIp)
+            if (args.input.smsOptIn === true) {
+                enforceBookingBudget('smsSubmit', context.clientIp)
+            }
             const result = await bookingService.submitBooking(args.input)
             convertErrorsToGqlErrors(result)
             return result.data

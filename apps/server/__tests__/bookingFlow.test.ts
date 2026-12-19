@@ -14,6 +14,7 @@ import { db } from '../src/kyselyClient.js'
 import { MEMBERSHIP_ROLE, type BookingAccess } from '../src/booking/access.js'
 import { CURRENT_CONSENT_TEXT_VERSION } from '../src/booking/consentText.js'
 import { DEFAULT_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
+import { MAX_OPEN_SMS_REQUESTS_PER_PHONE, phoneDigitForms, smsRequestBudgetSpent } from '../src/booking/sms.js'
 import { hashPatientToken } from '../src/booking/links.js'
 import { ErrorCode } from '../src/result.js'
 import { asJsonb } from '../utils/dbUtils.js'
@@ -920,6 +921,56 @@ describe('booking flow', () => {
                 info.mockRestore()
                 await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
             }
+        })
+
+        it('caps open SMS requests per phone number at a clinic, in any spelling of the number', async () => {
+            const facilityId = sharedFacilityIds[0]!
+            const at = (minutes: number) => iso(8 * 24 * 60 + minutes)
+            const window = await availabilityService.createClinicAvailabilityWindow(
+                { clinicSiteId: facilityId, startsAt: at(0), endsAt: at(300) },
+                'test|staff',
+                adminOwner
+            )
+            expect(window.hasErrors).toBe(false)
+            // One mobile, written domestic and international, so the cap cannot be dodged by spelling.
+            const phone = faker.helpers.fromRegExp(/090-[0-9]{4}-[0-9]{4}/)
+            const international = `+81 ${phone.slice(1)}`
+            const spellings = [phone, international, phone.replaceAll('-', '')]
+
+            try {
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminWithNoClinic)
+                for (const [index, spelling] of spellings.slice(0, MAX_OPEN_SMS_REQUESTS_PER_PHONE).entries()) {
+                    const held = await submit(facilityId, at(index * 60), '', { smsOptIn: true, phone: spelling })
+                    expect(held.hasErrors).toBe(false)
+                    createdSubmissionIds.push(held.data.id)
+                }
+                const over = await submit(facilityId, at(240), '', { smsOptIn: true, phone: international })
+                expect(over.errors?.[0]).toMatchObject({ field: 'smsOptIn', errorCode: ErrorCode.SMS_LIMIT_REACHED })
+                expect(await bookingService.getAvailableBookingStarts(facilityId, at(180), at(300), 60))
+                    .toContain(at(240))
+
+                // Another number, or email without SMS, still books.
+                const otherPhone = await submit(facilityId, at(240), '', { smsOptIn: true })
+                expect(otherPhone.hasErrors).toBe(false)
+                createdSubmissionIds.push(otherPhone.data.id)
+            } finally {
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
+            }
+        })
+
+        it('stops taking SMS requests once every clinic\'s budget for the hour or day is spent', async () => {
+            // Earlier tests stored SMS requests in the last hour.
+            expect(await smsRequestBudgetSpent(db, new Date(), { hour: 1, day: 10_000 })).toBe(true)
+            expect(await smsRequestBudgetSpent(db, new Date(), { hour: 10_000, day: 1 })).toBe(true)
+            expect(await smsRequestBudgetSpent(db, new Date(), { hour: 10_000, day: 10_000 })).toBe(false)
+            // Two days on, none of them count.
+            const later = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000)
+            expect(await smsRequestBudgetSpent(db, later, { hour: 1, day: 1 })).toBe(false)
+        })
+
+        it('matches a Japanese number stored either way, and an overseas number by its digits', () => {
+            expect(phoneDigitForms('+819012345678')).toEqual(['819012345678', '09012345678'])
+            expect(phoneDigitForms('+447911123456')).toEqual(['447911123456'])
         })
 
         it('takes a request with no email only when the patient asks for SMS at a clinic that offers it (#206)', async () => {

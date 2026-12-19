@@ -55,6 +55,8 @@ export enum ErrorCode {
     SMS_NOT_AVAILABLE = 'SMS_NOT_AVAILABLE',
     /** The patient chose SMS with a phone number that cannot take a text: a landline, or no country code. */
     SMS_PHONE_NOT_MOBILE = 'SMS_PHONE_NOT_MOBILE',
+    /** Too many SMS requests: this number's open requests at the clinic, or every clinic's in the last hour or day. */
+    SMS_LIMIT_REACHED = 'SMS_LIMIT_REACHED',
     /** A facility with an upcoming requested or confirmed appointment is not archived. count says how many. */
     FACILITY_HAS_UPCOMING_BOOKINGS = 'FACILITY_HAS_UPCOMING_BOOKINGS',
     /** The facility or professional is already archived. Reload to see the reason. */
