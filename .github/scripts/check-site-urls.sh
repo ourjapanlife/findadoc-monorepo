@@ -86,6 +86,13 @@ check_markdown_not_found() {
     fi
 }
 
+# A moved path answers with one 301 to its new URL.
+check_moved() {
+    local result
+    result=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "${BASE_URL}$1" || echo error)
+    report "$1" "301 $2" "$result"
+}
+
 # The apex sends the visitor to the same path on www with one 301.
 check_apex_redirect() {
     local result
@@ -145,6 +152,10 @@ check() {
     for path in /login /login/callback; do
         report "$path" 301 "$(direct_status "$path")" || failed=1
     done
+    # Booking moved to the book app, with its locale. A `.md` path there moves too: Amplify applies a
+    # redirect before the markdown 404 rule.
+    check_moved /book/not-a-page.md https://book.findadoc.jp/not-a-page.md || failed=1
+    check_moved /ja-JP/book/some-clinic https://book.findadoc.jp/ja-JP/some-clinic || failed=1
     # Unknown paths end in a 404, never a loop.
     for path in /not-a-page /not-a-page/ /clinic /clinic/; do
         report "$path" 404 "$(final_status "$path")" || failed=1
@@ -152,7 +163,6 @@ check() {
     if [ "$NOT_FOUND_PAGE" = 1 ]; then
         check_not_found_page /not-a-page || failed=1
         check_markdown_not_found /not-a-page.md || failed=1
-        check_markdown_not_found /book/not-a-page.md || failed=1
         check_markdown_not_found /ja-JP/u/not-a-page.md || failed=1
     fi
     if [ "$HEADERS" = 1 ]; then
