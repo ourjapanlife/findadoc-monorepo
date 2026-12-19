@@ -30,7 +30,7 @@ Raise the hourly and daily caps when real use gets near them.
 | Setting | Where | What it does |
 | --- | --- | --- |
 | `SMS_ENABLED` | `apps/server/.env.prod` | `true` lets admins turn SMS on for a clinic and lets patients choose it. `false` hides SMS everywhere and sends nothing. |
-| `SMS_REGION` | Set by `FindadocApi` | The SNS region. Unset (local, CI) logs `Booking SMS logged` instead of sending. The log has the body outside production and never has the number. |
+| `SMS_REGION` | Set by `FindadocApi` | The SNS region. Unset (local, CI) logs `Booking SMS logged` instead of sending. |
 | `SMS_SENDER_ID` | Optional, on the API function | An alphanumeric sender ID, for a country that allows one. Leave it unset for Japan. |
 
 `FindadocApi` grants the API Lambda `sns:Publish` on `*`, because SNS checks a publish to a phone number against no ARN. The `findadoc-booking-sms-failed` alarm fires when SNS refuses a text.
@@ -46,3 +46,7 @@ These are account settings in SNS (Tokyo, `ap-northeast-1`). CDK does not manage
 5. An admin turns SMS on per clinic in the admin app (`/clinics/{facilityId}`). Owners see it read-only, because it is meant to be a paid add-on (`canChangeSms` in `src/booking/sms.ts`).
 
 Test with your own mobile on the showcase clinic before you tell a clinic it is on.
+
+## Logging
+
+A text holds the clinic's name and the patient's private manage link, so no log has the text, the number, or the link, in any environment. `Booking SMS logged` and `Booking SMS failed` carry the booking id and the text's length only. A local run (not production, not tests) writes each text to `apps/server/.email-previews/<time>-<bookingId>-…-sms/body.txt`, which is gitignored, so you can follow the manage link. Booking emails follow the same rule: `Booking email logged` has no subject or body, and the local preview has both.

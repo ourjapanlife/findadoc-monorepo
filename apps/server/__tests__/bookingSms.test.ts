@@ -25,7 +25,7 @@ function stubSns(result: 'ok' | 'fail' = 'ok') {
 describe('patient SMS copy', () => {
     it('gives the clinic, the receipt, the Japan time, and the manage link in the patient language', () => {
         const clinicName = faker.company.name()
-        const manageUrl = `https://www.findadoc.jp/book/manage#${faker.string.alphanumeric(43)}`
+        const manageUrl = `https://book.findadoc.jp/manage#${faker.string.alphanumeric(43)}`
 
         const english = patientRequestSms({ locale: 'en-US', clinicName, startsAt: STARTS_AT, manageUrl })
         expect(english.split('\n')).toEqual([
@@ -154,16 +154,19 @@ describe('SNS SMS client', () => {
         expect(smsSenderId()).toBeUndefined()
     })
 
-    it('logs instead of sending without SMS_REGION, and never logs the number', async () => {
+    it('logs instead of sending without SMS_REGION, and never logs the number or the text', async () => {
         vi.stubEnv('SMS_REGION', '')
-        vi.stubEnv('TEST_ENABLED', 'false')
         const send = stubSns()
         const info = vi.spyOn(logger, 'info')
+        const body = `Open https://book.findadoc.jp/manage#${faker.string.alphanumeric(43)}`
 
-        await expect(sendTransactionalSms({ to: MOBILE_E164, body: 'hello', bookingId: faker.string.uuid() }))
+        await expect(sendTransactionalSms({ to: MOBILE_E164, body, bookingId: faker.string.uuid() }))
             .resolves.toBe('logged')
         expect(send).not.toHaveBeenCalled()
-        expect(JSON.stringify(info.mock.calls)).not.toContain(MOBILE_E164)
+        const logged = JSON.stringify(info.mock.calls)
+        expect(logged).not.toContain(MOBILE_E164)
+        expect(logged).not.toContain(body)
+        expect(logged).not.toContain('manage#')
     })
 
     it('reports a refused text as not sent, without the number or the message in the log', async () => {

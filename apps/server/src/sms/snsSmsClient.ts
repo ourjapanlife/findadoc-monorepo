@@ -1,6 +1,7 @@
 import { PublishCommand, SNSClient } from '@aws-sdk/client-sns'
 import { envVariables } from '../../utils/environmentVariables.js'
 import { logger } from '../logger.js'
+import { writeSmsPreview } from '../email/emailPreview.js'
 
 /**
  * Patient text messages through Amazon SNS, published straight to a phone number.
@@ -38,18 +39,22 @@ export function smsSenderId(): string | undefined {
     return SENDER_ID.test(senderId) ? senderId : undefined
 }
 
-function logInsteadOfSending(message: OutboundSms): 'logged' {
+async function logInsteadOfSending(message: OutboundSms): Promise<'logged'> {
+    // The text holds the patient's private manage link, so it is never logged. Local runs write
+    // it to the gitignored preview folder instead; production and tests never do.
+    const previewPath = envVariables.isProduction() || envVariables.isTestingEnvironment()
+        ? null
+        : await writeSmsPreview(message.bookingId, message.body).catch(() => null)
     logger.info('Booking SMS logged (SNS SMS not configured)', {
         bookingId: message.bookingId,
         bodyLength: message.body.length,
-        // Local runs need the body to follow the manage link. Production never logs it.
-        ...(envVariables.isProduction() ? {} : { smsBody: message.body })
+        ...(previewPath === null ? {} : { previewPath })
     })
     return 'logged'
 }
 
 /**
- * Sends through SNS when SMS_REGION is set. Local and CI log the text instead.
+ * Sends through SNS when SMS_REGION is set. Local and CI log that a text was due, never the text.
  * Throws when SNS refuses, like sendTransactionalEmail; the caller logs and carries on.
  */
 export async function sendTransactionalSms(message: OutboundSms): Promise<'sent' | 'logged'> {

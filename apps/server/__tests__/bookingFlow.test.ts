@@ -20,6 +20,7 @@ import { ErrorCode } from '../src/result.js'
 import { asJsonb } from '../utils/dbUtils.js'
 import { logger } from '../src/logger.js'
 import { generateProfessionalNames } from '../src/fakeData/fakeHealthcareProfessionals.js'
+import * as notifications from '../src/booking/notifications.js'
 import * as availabilityService from '../src/services/availabilityService.js'
 import * as bookingService from '../src/services/bookingService.js'
 import * as appointmentService from '../src/services/appointmentService.js'
@@ -869,13 +870,13 @@ describe('booking flow', () => {
                 adminOwner
             )
             expect(window.hasErrors).toBe(false)
+            // Spy without replacing it, so each text still goes through the real sender.
+            const sms = vi.spyOn(notifications, 'sendBookingSms')
             const info = vi.spyOn(logger, 'info')
-            // winston's overloads type each call as one argument; the service passes a message and fields.
-            const textsFor = (bookingId: string) => (info.mock.calls as unknown[][])
-                .map(([message, fields]) => ({ message, fields: fields as { bookingId?: string, smsBody?: string } }))
-                .filter(call => call.message === 'Booking SMS logged (SNS SMS not configured)'
-                    && call.fields?.bookingId === bookingId)
-                .map(call => call.fields.smsBody)
+            const textsFor = (bookingId: string) => sms.mock.calls
+                .map(([input]) => input)
+                .filter(input => input.bookingId === bookingId)
+                .map(input => input.body)
 
             try {
                 await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminWithNoClinic)
@@ -896,7 +897,7 @@ describe('booking flow', () => {
                 expect(smsOnly.data.status).toBe(BookingSubmissionStatus.Notified)
                 const [receipt] = textsFor(smsOnly.data.id)
                 expect(receipt).toContain('We received your request')
-                expect(receipt).toContain(`/book/manage#${smsOnly.data.manageToken}`)
+                expect(receipt).toContain(`/manage#${smsOnly.data.manageToken}`)
                 expect(receipt).not.toContain(patient.fullName)
 
                 const emailOnly = await submit(facilityId, at(60), otherEmail())
@@ -917,7 +918,13 @@ describe('booking flow', () => {
                 const [, answer] = textsFor(smsOnly.data.id)
                 expect(answer).toContain('Your appointment request was declined')
                 expect(answer).toContain('Note from the clinic: Fully booked that day')
+                // Neither text, its manage link, nor the number reaches the log.
+                const logged = JSON.stringify(info.mock.calls)
+                expect(logged).not.toContain(smsOnly.data.manageToken)
+                expect(logged).not.toContain(patient.phone.slice(1).replaceAll('-', ''))
+                expect(logged).not.toContain('Fully booked that day')
             } finally {
+                sms.mockRestore()
                 info.mockRestore()
                 await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
             }
