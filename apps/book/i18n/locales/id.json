@@ -73,6 +73,7 @@
       "phoneJapan": "Masukkan nomor telepon Jepang, misalnya 090-1234-5678",
       "smsNotOffered": "Klinik ini belum bisa mengirim SMS saat ini. Hapus centang SMS dan isi email.",
       "smsPhoneNotMobile": "SMS memerlukan nomor ponsel. Isi nomor ponsel (nomor luar negeri dengan kode negaranya, misalnya +44), atau hapus centang SMS dan isi email.",
+      "smsPhoneNotMobileJapan": "SMS memerlukan nomor ponsel. Isi nomor ponsel Jepang, misalnya 090-1234-5678, atau hapus centang SMS dan isi email.",
       "smsCodeRequired": "Masukkan kode 6 digit dari SMS.",
       "smsCodeInvalid": "Kode itu salah. Periksa SMS dan coba lagi.",
       "smsCodeExpired": "Kode sudah kedaluwarsa atau terlalu sering dicoba. Tekan Kirim kode lewat SMS untuk mendapatkan kode baru.",

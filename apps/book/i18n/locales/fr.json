@@ -73,6 +73,7 @@
       "phoneJapan": "Saisissez un numéro de téléphone japonais, par exemple 090-1234-5678",
       "smsNotOffered": "Cette clinique ne peut pas envoyer de SMS pour le moment. Décochez les SMS et indiquez un e-mail.",
       "smsPhoneNotMobile": "Les SMS nécessitent un numéro de portable. Indiquez un numéro de portable (un numéro étranger avec son indicatif, par exemple +44), ou décochez les SMS et indiquez un e-mail.",
+      "smsPhoneNotMobileJapan": "Les SMS nécessitent un numéro de portable. Indiquez un numéro de portable japonais, par exemple 090-1234-5678, ou décochez les SMS et indiquez un e-mail.",
       "smsCodeRequired": "Saisissez le code à 6 chiffres reçu par SMS.",
       "smsCodeInvalid": "Ce code n’est pas le bon. Vérifiez le SMS et réessayez.",
       "smsCodeExpired": "Ce code a expiré ou a été essayé trop de fois. Appuyez sur Recevoir un code par SMS pour en obtenir un nouveau.",

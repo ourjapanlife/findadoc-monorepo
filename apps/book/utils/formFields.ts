@@ -41,6 +41,15 @@ export function phoneAnswer(field: Pick<BookingFormField, 'phoneRegion'>, raw: s
     return raw.replace(/\D/g, '').length >= MIN_PHONE_DIGITS ? raw : null
 }
 
+/**
+ * The message key for a phone that cannot take a text. A field that takes only Japanese
+ * numbers asks for a Japanese mobile, because an overseas one would fail its own check.
+ */
+export function smsNotMobileMessageKey(field: Pick<BookingFormField, 'phoneRegion'> | undefined): string {
+    const japanOnly = field?.phoneRegion !== null && field?.phoneRegion !== undefined
+    return japanOnly ? 'bookingPage.errors.smsPhoneNotMobileJapan' : 'bookingPage.errors.smsPhoneNotMobile'
+}
+
 function isoDate(year: number, monthIndex: number, day: number): string {
     return `${String(year).padStart(4, '0')}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 }

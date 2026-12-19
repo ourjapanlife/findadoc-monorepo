@@ -73,6 +73,7 @@
       "phoneJapan": "Geben Sie eine japanische Telefonnummer ein, z. B. 090-1234-5678",
       "smsNotOffered": "Diese Praxis kann gerade keine SMS senden. Entfernen Sie das SMS-Häkchen und geben Sie eine E-Mail-Adresse an.",
       "smsPhoneNotMobile": "Für SMS brauchen wir eine Handynummer. Geben Sie eine Handynummer an (eine ausländische mit Ländervorwahl, z. B. +44) oder entfernen Sie das SMS-Häkchen und geben Sie eine E-Mail-Adresse an.",
+      "smsPhoneNotMobileJapan": "Für SMS brauchen wir eine Handynummer. Geben Sie eine japanische Handynummer an, z. B. 090-1234-5678, oder entfernen Sie das SMS-Häkchen und geben Sie eine E-Mail-Adresse an.",
       "smsCodeRequired": "Geben Sie den 6-stelligen Code aus der SMS ein.",
       "smsCodeInvalid": "Dieser Code stimmt nicht. Prüfen Sie die SMS und versuchen Sie es erneut.",
       "smsCodeExpired": "Der Code ist abgelaufen oder wurde zu oft versucht. Tippen Sie auf „Code per SMS erhalten“, um einen neuen zu bekommen.",

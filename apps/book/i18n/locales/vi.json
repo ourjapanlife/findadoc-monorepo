@@ -73,6 +73,7 @@
       "phoneJapan": "Hãy nhập số điện thoại Nhật Bản, ví dụ 090-1234-5678",
       "smsNotOffered": "Phòng khám này hiện không gửi được tin nhắn. Vui lòng bỏ chọn SMS và nhập email.",
       "smsPhoneNotMobile": "Tin nhắn cần số điện thoại di động. Vui lòng nhập số di động (số nước ngoài cần có mã quốc gia, ví dụ +44), hoặc bỏ chọn SMS và nhập email.",
+      "smsPhoneNotMobileJapan": "Tin nhắn cần số điện thoại di động. Vui lòng nhập số di động Nhật Bản, ví dụ 090-1234-5678, hoặc bỏ chọn SMS và nhập email.",
       "smsCodeRequired": "Nhập mã 6 chữ số trong tin nhắn.",
       "smsCodeInvalid": "Mã không đúng. Hãy kiểm tra tin nhắn và thử lại.",
       "smsCodeExpired": "Mã đã hết hạn hoặc đã nhập sai quá nhiều lần. Nhấn Gửi mã qua tin nhắn để nhận mã mới.",

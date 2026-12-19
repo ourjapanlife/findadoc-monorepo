@@ -407,7 +407,7 @@ import {
 import { localizedPath } from '@findadoc/web-base/utils/localePath'
 import { patientClinicName } from '@findadoc/web-base/utils/booking/clinicBranding'
 import { resolveDuration } from '@findadoc/web-base/utils/booking/durations'
-import { dateAnswerIsValid, fieldIsShown, japanDateYearsFromToday, phoneAnswer } from '~/utils/formFields'
+import { dateAnswerIsValid, fieldIsShown, japanDateYearsFromToday, phoneAnswer, smsNotMobileMessageKey } from '~/utils/formFields'
 import type { BookingQuery } from '@findadoc/web-base/utils/booking/query'
 import { useRequestHost } from '~/composables/useRequestHost'
 import { siteUrl } from '~/utils/siteLinks'
@@ -1000,7 +1000,7 @@ function refusalMessage(refusal: BookingRefusal, otherwise: string): string {
         return t('bookingPage.errors.smsNotOffered')
     }
     if (refusal === 'smsPhoneNotMobile') {
-        return t('bookingPage.errors.smsPhoneNotMobile')
+        return t(smsNotMobileMessageKey(props.form.fields.find(item => item.id === PHONE_FIELD_ID)))
     }
     if (refusal === 'smsCodeNotSent') {
         return t('bookingPage.errors.smsCodeNotSent')

@@ -73,6 +73,7 @@
       "phoneJapan": "Enter a Japanese phone number, such as 090-1234-5678",
       "smsNotOffered": "This clinic cannot send text messages right now. Untick SMS and give an email.",
       "smsPhoneNotMobile": "Text messages need a mobile number. Give a mobile number (an overseas one with its country code, such as +44), or untick SMS and give an email.",
+      "smsPhoneNotMobileJapan": "Text messages need a mobile number. Give a Japanese mobile number, such as 090-1234-5678, or untick SMS and give an email.",
       "smsCodeRequired": "Enter the 6-digit code from the text.",
       "smsCodeInvalid": "That code is not right. Check the text and try again.",
       "smsCodeExpired": "That code has expired or was tried too many times. Press Text me a code to get a new one.",

@@ -73,6 +73,7 @@
       "phoneJapan": "Maglagay ng numero ng telepono sa Japan, gaya ng 090-1234-5678",
       "smsNotOffered": "Hindi makapagpadala ng mensahe sa telepono ang klinikang ito ngayon. Alisin ang tsek sa SMS at magbigay ng email.",
       "smsPhoneNotMobile": "Kailangan ng mobile number para sa mensahe sa telepono. Magbigay ng mobile number (kung galing sa ibang bansa, kasama ang country code, gaya ng +44), o alisin ang tsek sa SMS at magbigay ng email.",
+      "smsPhoneNotMobileJapan": "Kailangan ng mobile number para sa mensahe sa telepono. Magbigay ng mobile number sa Japan, gaya ng 090-1234-5678, o alisin ang tsek sa SMS at magbigay ng email.",
       "smsCodeRequired": "Ilagay ang 6-digit na code mula sa text.",
       "smsCodeInvalid": "Mali ang code na iyan. Tingnan ang text at subukang muli.",
       "smsCodeExpired": "Nag-expire na ang code o masyadong maraming beses na itong sinubukan. Pindutin ang I-text ako ng code para makakuha ng bago.",
