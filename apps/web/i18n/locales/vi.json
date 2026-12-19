@@ -645,8 +645,7 @@
     "submissionOnlineClinicConflict": "Chỉ nêu phòng khám trực tuyến bằng trang web, không kèm liên kết Google Maps hay một phòng khám của chúng tôi.",
     "submissionFacilityLocked": "Bác sĩ của bài gửi này đã được tạo tại cơ sở của mình nên không thể đổi cơ sở tại đây. Hãy chỉnh sửa bác sĩ thay vào đó.",
     "alreadyHidden": "Cơ sở này đã bị ẩn. Hãy tải lại trang để xem.",
-    "notHidden": "Cơ sở này không bị ẩn. Hãy tải lại trang để xem.",
-    "facilityHidden": "Cơ sở này đang bị ẩn. Hãy hiện lại trước khi lưu trữ."
+    "notHidden": "Cơ sở này không bị ẩn. Hãy tải lại trang để xem."
   },
   "specialties": {
     "allergyAndImmunology": "Dị ứng và Miễn dịch học",

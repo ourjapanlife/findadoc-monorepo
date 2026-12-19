@@ -85,6 +85,8 @@ function archiveColumns(change: ArchiveChange, updatedBy: string) {
         : { archived_at: null, archived_reason: null, archived_by: null }
 }
 
+const LISTED_COLUMNS = { hidden_at: null, hidden_reason: null, hidden_by: null } as const
+
 /**
  * Archives or unarchives one facility. The write is a compare-and-set on archived_at, so two
  * moderators cannot both archive it. It takes the clinic's booking lock, so a booking submitted
@@ -107,12 +109,6 @@ async function setFacilityArchive(
             throw new ArchiveRefused(ErrorCode.NOT_FOUND, 404)
         }
 
-        // Archived and hidden do not combine (facilities_archived_or_hidden). Unhiding first
-        // means unarchiving later cannot leave the clinic silently hidden.
-        if (change.archive && existing.hidden_at !== null) {
-            throw new ArchiveRefused(ErrorCode.FACILITY_HIDDEN, 409)
-        }
-
         if (change.archive) {
             const upcoming = await countUpcomingAppointments(transaction, id)
 
@@ -121,8 +117,13 @@ async function setFacilityArchive(
             }
         }
 
+        // Archived and hidden do not combine (facilities_archived_or_hidden). Archiving a hidden
+        // facility lists it in the same write, so unarchiving later brings it back to the public.
+        const columns = change.archive
+            ? { ...archiveColumns(change, updatedBy), ...LISTED_COLUMNS }
+            : archiveColumns(change, updatedBy)
         const updated = await transaction.updateTable('facilities')
-            .set({ ...archiveColumns(change, updatedBy), updated_date: new Date().toISOString() })
+            .set({ ...columns, updated_date: new Date().toISOString() })
             .where('id', '=', id)
             .where('archived_at', change.archive ? 'is' : 'is not', null)
             .returningAll()
@@ -212,9 +213,9 @@ async function runArchive<T>(field: string, id: string, write: () => Promise<T>)
 }
 
 /**
- * Hides a facility from the public and from booking, with the moderator's reason. Nothing is
- * deleted: professional links, bookings, and import rows stay, and unarchiveFacility undoes it.
- * The reason is not logged.
+ * Hides a facility from the public and from booking, with the moderator's reason. A hidden
+ * facility is unhidden in the same write. Nothing is deleted: professional links, bookings, and
+ * import rows stay, and unarchiveFacility undoes it. The reason is not logged.
  */
 export async function archiveFacility(
     id: string,

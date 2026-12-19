@@ -164,8 +164,7 @@
     "submissionOnlineClinicConflict": "Indica una clinica online solo con il suo sito, senza un link di Google Maps né una delle nostre cliniche.",
     "submissionFacilityLocked": "Il medico di questa segnalazione è già stato creato nella sua struttura, quindi la struttura non può essere cambiata qui. Modifica invece il medico.",
     "alreadyHidden": "Questa struttura è già nascosta. Ricarica la pagina per vederlo.",
-    "notHidden": "Questa struttura non è nascosta. Ricarica la pagina per vederlo.",
-    "facilityHidden": "Questa struttura è nascosta. Mostrala di nuovo prima di archiviarla."
+    "notHidden": "Questa struttura non è nascosta. Ricarica la pagina per vederlo."
   },
   "footer": {
     "poweredBy": "Offerto da {name}",

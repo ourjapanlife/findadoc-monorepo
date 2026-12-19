@@ -49,7 +49,6 @@ const SENTENCE_BY_CODE: Readonly<Record<string, string>> = {
     // Moderators hide a facility that is not ready for the public directory.
     ALREADY_HIDDEN: 'serverErrorMessages.alreadyHidden',
     NOT_HIDDEN: 'serverErrorMessages.notHidden',
-    FACILITY_HIDDEN: 'serverErrorMessages.facilityHidden',
     CREATEPROFFESIONAL_FACILITYIDS_REQUIRED: 'serverErrorMessages.clinicRequired',
     UPDATEPROFFESIONAL_FACILITYIDS_REQUIRED: 'serverErrorMessages.clinicRequired',
     CONTAINS_JAPANESE_CHARACTER: 'serverErrorMessages.japaneseInEnglishField',

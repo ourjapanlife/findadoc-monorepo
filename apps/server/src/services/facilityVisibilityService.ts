@@ -43,7 +43,8 @@ async function setFacilityHidden(id: string, change: HideChange, updatedBy: stri
         }
 
         // Archived and hidden do not combine (facilities_archived_or_hidden). An archived
-        // facility is already out of the directory and takes no bookings.
+        // facility is already out of the directory and takes no bookings. Archiving a hidden
+        // facility unhides it (archiveService).
         if (change.hide && existing.archived_at !== null) {
             throw new HideRefused(ErrorCode.ALREADY_ARCHIVED, 409)
         }
