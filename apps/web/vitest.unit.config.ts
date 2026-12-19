@@ -3,6 +3,8 @@ import { defineVitestConfig } from '@nuxt/test-utils/config'
 export default defineVitestConfig({
     test: {
         globals: true,
+        // Nuxt environment setup runs in a beforeAll hook and can pass 10s on a busy CI runner.
+        hookTimeout: 30_000,
         setupFiles: './tests/setup.ts',
         environment: 'nuxt',
         environmentOptions: {
