@@ -77,7 +77,7 @@ Playwright はクリニックアプリの `dev:e2e` スクリプトを起動し�
 
 ## デプロイ
 
-`.github/workflows/clinics.yml` は、`apps/clinics`、共有パッケージ、ワークスペースのファイルに触れるプルリクエストと `main` への push のたびにアプリをビルドします。公開先は Amplify アプリ `findadoc-clinics` で、push なら `main`、プルリクエストなら `pr-<番号>` のプレビューです。プルリクエストを閉じると `web-preview-cleanup.yml` がプレビューを削除します。
+`.github/workflows/clinics.yml` は、アプリのビルドに使うもの（`tests/` 以外の `apps/clinics`、共有パッケージ、API のスキーマ `apps/server/src/typeDefs/schema.graphql`、ワークスペースと CI のセットアップのファイル）に触れるプルリクエストと `main` への push のたびにアプリをビルドします。テストだけの変更ではデプロイしません。公開先は Amplify アプリ `findadoc-clinics` で、push なら `main`、プルリクエストなら `pr-<番号>` のプレビューです。プルリクエストを閉じると `web-preview-cleanup.yml` がプレビューを削除します。
 
 `FindadocClinics` スタックが Amplify アプリと GitHub のロールを作り、インフラのワークフローがデプロイのたびにアプリを公開します。スタックはアプリ ID を SSM パラメーター `/findadoc/amplify/findadoc-clinics/app-id` にも書きます。API スタックはデプロイ時にそれを読むので、誰も ID を写さなくても、API はこのアプリの `main` と `pr-<番号>` のオリジンを受け付けます。
 

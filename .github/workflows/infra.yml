@@ -1,31 +1,34 @@
 name: Infra
 
 on:
+  # Runs only when a stack or something a Lambda is bundled from changes. Tests outside infra are not
+  # bundled; infra/test runs in the synth job.
   pull_request:
-    paths:
+    paths: &paths
       - infra/**
-      # The API, migration and MCP Lambdas are bundled from these apps and the shared packages.
+      # The API, migration, purge and MCP Lambdas are bundled from these apps and the shared packages.
       - apps/server/**
+      - '!apps/server/__tests__/**'
+      - '!apps/server/docs/**'
       - apps/mcp/**
+      - '!apps/mcp/tests/**'
       - packages/graphql/**
       - packages/utils/**
+      - packages/tsconfig/**
+      # Read by the site rule tests.
       - packages/web-base/i18n/localeList.ts
+      - apps/web/public/404.md
+      # Workspace and CI setup.
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .nvmrc
+      - .github/actions/setup/**
       - .github/workflows/infra.yml
       - .github/scripts/check-site-urls.sh
-      - pnpm-lock.yaml
   push:
     branches: [main]
-    paths:
-      - infra/**
-      # The API, migration and MCP Lambdas are bundled from these apps and the shared packages.
-      - apps/server/**
-      - apps/mcp/**
-      - packages/graphql/**
-      - packages/utils/**
-      - packages/web-base/i18n/localeList.ts
-      - .github/workflows/infra.yml
-      - .github/scripts/check-site-urls.sh
-      - pnpm-lock.yaml
+    paths: *paths
 
 permissions:
   contents: read

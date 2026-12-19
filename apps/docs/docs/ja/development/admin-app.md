@@ -65,7 +65,7 @@ Playwright は管理アプリの `dev:e2e` スクリプト（ポート3001のテ
 
 ## デプロイ
 
-`.github/workflows/admin.yml` は、`apps/admin`、共有パッケージ、ワークスペースのファイルに触れるすべてのプルリクエストと `main` への push でアプリをビルドします。公開先は Amplify の `findadoc-admin` アプリで、push では `main`、プルリクエストでは `pr-<番号>` のプレビューです。プルリクエストを閉じると `web-preview-cleanup.yml` がプレビューを削除します。`apps/admin` だけの変更ではサイトのワークフローは動きません。`packages/web-base` の変更では両方が動きます。
+`.github/workflows/admin.yml` は、アプリのビルドに使うもの（`tests/` 以外の `apps/admin`、共有パッケージ、API のスキーマ `apps/server/src/typeDefs/schema.graphql`、ワークスペースと CI のセットアップのファイル）に触れるすべてのプルリクエストと `main` への push でアプリをビルドします。テストだけの変更ではデプロイしません。公開先は Amplify の `findadoc-admin` アプリで、push では `main`、プルリクエストでは `pr-<番号>` のプレビューです。プルリクエストを閉じると `web-preview-cleanup.yml` がプレビューを削除します。`apps/admin` だけの変更ではサイトのワークフローは動きません。`packages/web-base` の変更では両方が動きます。
 
 `FindadocAdmin` スタックが Amplify アプリと GitHub のロールを作り、インフラのワークフローがデプロイのたびにアプリを公開します。スタックはアプリ ID を SSM パラメーター `/findadoc/amplify/findadoc-admin/app-id` にも書きます。API スタックはデプロイ時にそれを読むので、API はこのアプリの `main` と `pr-<番号>` のオリジンを受け付けます。
 
