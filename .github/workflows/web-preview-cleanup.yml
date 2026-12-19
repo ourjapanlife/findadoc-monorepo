@@ -80,3 +80,28 @@ jobs:
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: bash .github/scripts/amplify-hosting.sh delete findadoc-clinics "pr-${PR_NUMBER}"
+
+  book:
+    name: Delete book preview branch
+    # Same rule as book.yml: forks have no preview to delete.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::677501681118:role/findadoc-github-book-preview
+          aws-region: ap-northeast-1
+
+      # A pull request that never touched the book app has no branch there. The script says so and succeeds.
+      - name: Delete Amplify preview
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bash .github/scripts/amplify-hosting.sh delete findadoc-book "pr-${PR_NUMBER}"

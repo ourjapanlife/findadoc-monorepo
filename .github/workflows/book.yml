@@ -1,0 +1,113 @@
+name: Book
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - apps/book/**
+      - packages/web-base/**
+      - packages/graphql/**
+      - packages/utils/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .nvmrc
+      - .github/workflows/book.yml
+      - .github/scripts/amplify-hosting.sh
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - apps/book/**
+      - packages/web-base/**
+      - packages/graphql/**
+      - packages/utils/**
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .nvmrc
+      - .github/workflows/book.yml
+      - .github/scripts/amplify-hosting.sh
+
+permissions:
+  contents: read
+
+# One run per pull request or branch. A newer push to a pull request cancels the older run.
+concurrency:
+  group: book-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build book app
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Build
+        run: |
+          pnpm --filter @findadoc/graphql build
+          pnpm --filter @findadoc/utils build
+          pnpm --filter @findadoc/book build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+          NUXT_PUBLIC_SENTRY_DSN: ${{ secrets.NUXT_PUBLIC_SENTRY_DSN }}
+          NUXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ secrets.NUXT_PUBLIC_SENTRY_ENVIRONMENT }}
+          NUXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE: ${{ secrets.NUXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE }}
+
+      # The build itself fails on an inline script the CSP would block (packages/web-base/nuxt/externalInlineScripts.ts).
+      - name: Check the app shell
+        run: |
+          for page in index.html 200.html 404.html; do
+            grep -q 'name="robots" content="noindex, nofollow"' "apps/book/.output/public/$page"
+          done
+          grep -qx 'Disallow: /' apps/book/.output/public/robots.txt
+
+      - name: Keep the build
+        uses: actions/upload-artifact@v7
+        with:
+          name: book-site
+          path: apps/book/.output/public
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    name: Publish book app
+    needs: build
+    # The Amplify app and its roles come from FindadocBook (infra). Forks never publish.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Get the build
+        uses: actions/download-artifact@v8
+        with:
+          name: book-site
+          path: ${{ runner.temp }}/book-site
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ github.event_name == 'pull_request' && 'arn:aws:iam::677501681118:role/findadoc-github-book-preview' || 'arn:aws:iam::677501681118:role/findadoc-github-book-deploy' }}
+          aws-region: ap-northeast-1
+
+      - name: Publish to Amplify
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            bash .github/scripts/amplify-hosting.sh deploy findadoc-book "pr-${PR_NUMBER}" "$RUNNER_TEMP/book-site"
+          else
+            bash .github/scripts/amplify-hosting.sh deploy findadoc-book main "$RUNNER_TEMP/book-site"
+          fi

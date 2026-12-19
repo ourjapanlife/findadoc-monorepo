@@ -30,14 +30,28 @@ describe('SPA fallbacks', () => {
         expect(spa).to.be.lessThan(notFound)
     })
 
-    it('rewrites other non-prerendered app routes to the SPA shell', () => {
+    it('keeps the clinic hostname /book bounce on the SPA shell', () => {
         const redirects = readRedirects()
-        for (const path of ['/book']) {
-            const exact = new RegExp(`^${path}\\s+/200\\.html\\s+200`, 'm')
-            const nested = new RegExp(`^${path}/\\*\\s+/200\\.html\\s+200`, 'm')
-            expect(redirectRuleIndex(redirects, exact), `${path} exact rewrite`).to.be.greaterThan(-1)
-            expect(redirectRuleIndex(redirects, nested), `${path} nested rewrite`).to.be.greaterThan(-1)
+        expect(redirectRuleIndex(redirects, /^\/book\s+\/200\.html\s+200/m), '/book exact rewrite').to.be.greaterThan(-1)
+        expect(redirects).to.not.match(/^\/book\/\*\s+\/200\.html/m)
+    })
+
+    it('sends old booking and manage links to the book app, keeping the locale and the rest of the path', () => {
+        const redirects = readRedirects()
+        const notFound = redirectRuleIndex(redirects, /^\/\*\s+\/404\.html\s+404/m)
+        for (const rule of [
+            /^\/book\/\*\s+https:\/\/book\.findadoc\.jp\/:splat\s+301/m,
+            /^\/:locale\/book\/\*\s+https:\/\/book\.findadoc\.jp\/:locale\/:splat\s+301/m
+        ]) {
+            const index = redirectRuleIndex(redirects, rule)
+            expect(index, String(rule)).to.be.greaterThan(-1)
+            expect(index).to.be.lessThan(notFound)
         }
+
+        const serve = readServeJson()
+        expect(serve.redirects?.some(rule => rule.source === '/:locale/book/:path*'
+          && rule.destination === 'https://book.findadoc.jp/:locale/:path*' && rule.type === 301)).to.equal(true)
+        expect((serve.rewrites ?? []).some(rule => rule.source.startsWith('/book/'))).to.equal(false)
     })
 
     it('sends the old clinic dashboard to the clinics app, keeping the clinic id', () => {
@@ -104,7 +118,7 @@ describe('SPA fallbacks', () => {
 
         const rewrites = readServeJson().rewrites ?? []
         expect(rewrites.some(rule => rule.source === '/book' && rule.destination === '/200.html')).to.equal(true)
-        expect(rewrites.some(rule => rule.source === '/:locale/book/:path*' && rule.destination === '/200.html'))
+        expect(rewrites.some(rule => rule.source === '/:locale/book' && rule.destination === '/200.html'))
             .to.equal(true)
     })
 

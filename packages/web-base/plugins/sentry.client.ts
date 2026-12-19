@@ -41,7 +41,7 @@ export default defineNuxtPlugin(nuxtApp => {
         ],
         tracesSampleRate,
         sendDefaultPii: false,
-        // /book/manage carries the patient's cancel token in the hash.
+        // The book app's /manage carries the patient's cancel token in the hash.
         beforeSend: event => {
             if (event.request?.url !== undefined) {
                 event.request.url = withoutUrlFragment(event.request.url)

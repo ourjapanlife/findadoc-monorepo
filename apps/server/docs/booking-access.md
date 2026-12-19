@@ -245,7 +245,7 @@ admin who is not a member of the clinic gets not found (#192).
   the actor's sub. Never a patient field.
 
 The patient token is 32 random bytes in the URL fragment of
-`/book/manage#{token}`, so it is never in a server or CDN log. Only its sha256
+the book app's `/manage#{token}`, so it is never in a server or CDN log. Only its sha256
 is stored (`booking_submissions.cancel_token_hash`).
 
 ## Only visitors in Japan

@@ -113,7 +113,26 @@ jobs:
           NODE_ENV: development
           PLAYWRIGHT_BASE_URL: http://localhost:3001
 
-      # The clinic dashboard specs, as clinic staff. Patients book on the site above (4242), so it stays up.
+      # Patients book in the book app. The clinic hostname spec opens the site above (4242), so it stays up.
+      - name: Build the book app and start it
+        if: ${{ !cancelled() }}
+        run: |
+          pnpm --filter @findadoc/book build
+          pnpm --filter @findadoc/book exec serve -s .output/public -l 3003 &
+          pnpm --filter @findadoc/book exec wait-on http://localhost:3003 -t 60000
+        env:
+          NODE_ENV: development
+
+      - name: Run book Playwright e2e tests
+        if: ${{ !cancelled() }}
+        working-directory: apps/book
+        run: pnpm test:e2e:headless
+        env:
+          NODE_ENV: development
+          PLAYWRIGHT_BASE_URL: http://localhost:3003
+          E2E_SITE_URL: http://localhost:4242
+
+      # The clinic dashboard specs, as clinic staff. Patients book in the book app above (3003), so it stays up.
       # The build reads the e2e token cookie like the admin app's; apps/clinics/tests/testingMode.test.ts
       # checks that clinics.yml never sets it.
       - name: Build the clinics app and start it
@@ -132,7 +151,7 @@ jobs:
         env:
           NODE_ENV: development
           PLAYWRIGHT_BASE_URL: http://localhost:3002
-          E2E_SITE_URL: http://localhost:4242
+          E2E_BOOK_URL: http://localhost:3003
 
       - name: Playwright report comment
         if: always() && github.event_name == 'pull_request' && hashFiles('apps/web/results.json') != ''
@@ -162,6 +181,21 @@ jobs:
         with:
           name: admin-playwright-report
           path: apps/admin/playwright-report/
+          retention-days: 7
+
+      - name: Book Playwright report comment
+        if: always() && github.event_name == 'pull_request' && hashFiles('apps/book/results.json') != ''
+        uses: daun/playwright-report-summary@v4
+        with:
+          report-file: apps/book/results.json
+          comment-title: "Book Playwright e2e test results"
+
+      - name: Upload book Playwright report
+        if: always() && hashFiles('apps/book/playwright-report/index.html') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: book-playwright-report
+          path: apps/book/playwright-report/
           retention-days: 7
 
       - name: Clinics Playwright report comment

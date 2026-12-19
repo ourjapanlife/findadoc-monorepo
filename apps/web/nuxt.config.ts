@@ -16,7 +16,7 @@ import {
 } from '@findadoc/web-base/utils/site'
 import { umamiScript } from './utils/nuxt/appHead'
 import { consentBootstrapScript } from './utils/consent'
-import { CLINIC_HOST_BOOTSTRAP, CLINIC_LANDING_MODE, CLINIC_PREVIEW_SHELL_SLUGS } from './utils/clinicLanding'
+import { CLINIC_HOST_BOOTSTRAP, CLINIC_PREVIEW_SHELL_SLUGS } from './utils/clinicLanding'
 import { writeClinicPreviewShells } from './utils/nuxt/clinicPreviewShell'
 import { writeUmamiProxyRedirects } from './utils/nuxt/umamiProxy'
 import { writeSearchDirectorySnapshot } from './utils/nuxt/searchDirectorySnapshot'
@@ -173,9 +173,7 @@ export default defineNuxtConfig({
 
             GOOGLE_MAPS_API_KEY: process.env.GOOGLE_MAPS_API_KEY,
 
-            NUXT_PUBLIC_LOAD_STORES: process.env.NUXT_PUBLIC_LOAD_STORES,
-
-            onlineClinic: CLINIC_LANDING_MODE
+            NUXT_PUBLIC_LOAD_STORES: process.env.NUXT_PUBLIC_LOAD_STORES
         }
     },
 
@@ -201,12 +199,10 @@ export default defineNuxtConfig({
          * `/tokyo/english-speaking`) are the indexable directory pages; they are listed for
          * generate in the nitro:config hook, not here, so unknown IDs and locations stay a real 404.
          */
-        // Booking loads the form from the API for a clinic id/host. No static HTML.
+        // A clinic hostname's `/book` bounces to the book app (book.findadoc.jp). No static HTML.
+        // prefix_except_default: the same under /ja-JP/book and so on.
         '/book': { ssr: false },
-        '/book/**': { ssr: false },
-        // prefix_except_default: the same SPA surfaces under /ja-JP/book and so on.
-        '/:locale/book': { ssr: false },
-        '/:locale/book/**': { ssr: false }
+        '/:locale/book': { ssr: false }
         // `/clinic/:slug` is not `ssr: false`. Nuxt treats that rule as covering
         // `/clinic/{prefecture}/{city}/{slug}` and stubs the directory page, so
         // generate writes an empty shell. Preview landings stay off the prerender

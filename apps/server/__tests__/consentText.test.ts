@@ -6,7 +6,7 @@ import { CONSENT_TEXT_VERSIONS, CURRENT_CONSENT_TEXT_VERSION } from '../src/book
 
 const SERVER_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const CONSENT_DIR = join(SERVER_ROOT, 'docs', 'consent-text')
-const LOCALES_DIR = join(SERVER_ROOT, '..', 'web', 'i18n', 'locales')
+const LOCALES_DIR = join(SERVER_ROOT, '..', 'book', 'i18n', 'locales')
 
 /** The text block under "## {language}" in a frozen consent file. */
 function frozenText(version: string, language: 'en' | 'ja'): string | undefined {

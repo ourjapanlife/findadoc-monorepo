@@ -74,7 +74,7 @@ const pageNoindex = usePageNoindex()
 const { host, hostname } = useRequestHost()
 
 // `{slug}.findadoc.jp/` and `/{locale}` on that host are the clinic. `/book` on
-// that host bounces to Find a Doc `/book/{facilityId}`. Other paths redirect.
+// that host bounces to the book app, `book.findadoc.jp/{facilityId}`. Other paths redirect.
 const hostedClinicSlug = computed(() => {
     if (clinicMode === 'off' || !isClinicHostPage(route.path)) {
         return undefined

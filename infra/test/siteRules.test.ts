@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 import {
+    BOOK_APP_ORIGIN,
     CLINICS_APP_ORIGIN,
     MARKDOWN_NOINDEX,
     MISSING_MARKDOWN_SOURCE,
@@ -59,7 +60,7 @@ describe('siteRules', () => {
 
     it('serves the app shell under a client tree but never for a .md path there', () => {
         for (const locale of ['', '/ja-JP', '/de-DE']) {
-            for (const tree of ['/u', '/book']) {
+            for (const tree of ['/u']) {
                 assert.equal(firstMatch(`${locale}${tree}/x`)?.target, '/200.html', `${locale}${tree}/x`)
                 assert.equal(firstMatch(`${locale}${tree}/a/b`)?.target, '/200.html', `${locale}${tree}/a/b`)
                 // Amplify applies a 200 rewrite before a 404 rule, so the rewrite itself must not match.
@@ -95,7 +96,7 @@ describe('siteRules', () => {
     })
 
     it('keeps client-only routes ahead of the not-found fallback', () => {
-        assert.equal(firstMatch('/vi-VN/book/some-clinic')?.target, '/200.html')
+        assert.equal(firstMatch('/vi-VN/book')?.target, '/200.html')
         assert.equal(firstMatch('/u/someone')?.target, '/200.html')
     })
 
@@ -108,7 +109,7 @@ describe('siteRules', () => {
 
     it('serves the app shell for client-only pages in every locale', () => {
         for (const locale of ['', ...PREFIXED_LOCALES.map(code => `/${code}`)]) {
-            for (const path of ['/dashboard', '/book/some-clinic', '/u/someone']) {
+            for (const path of ['/dashboard', '/book', '/u/someone']) {
                 assert.equal(firstMatch(`${locale}${path}`)?.target, '/200.html', `${locale}${path}`)
             }
         }
@@ -123,6 +124,19 @@ describe('siteRules', () => {
                 source: `${locale}/clinic-dashboard/<*>`, target: `${CLINICS_APP_ORIGIN}/<*>`, status: '301'
             })
         }
+    })
+
+    it('sends an old Book page and manage link to the book app, keeping the locale and the path', () => {
+        for (const locale of ['', ...PREFIXED_LOCALES.map(code => `/${code}`)]) {
+            for (const path of ['/book/some-clinic', '/book/manage']) {
+                assert.deepEqual(firstMatch(`${locale}${path}`), {
+                    source: `${locale}/book/<*>`, target: `${BOOK_APP_ORIGIN}${locale}/<*>`, status: '301'
+                }, `${locale}${path}`)
+            }
+        }
+        // A clinic hostname's `/book` stays: it bounces to that clinic's Book page.
+        assert.equal(firstMatch('/book', 'sample-clinic.findadoc.jp')?.target, '/200.html')
+        assert.equal(firstMatch('/ja-JP/book/missing.md')?.target, '/404.md')
     })
 
     it('sends sign-in to the home page, since the site signs nobody in', () => {

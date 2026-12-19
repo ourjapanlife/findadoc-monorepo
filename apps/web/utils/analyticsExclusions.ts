@@ -9,8 +9,8 @@ import { DEFAULT_LOCALE_CODE, LOCALE_CODES } from '@findadoc/web-base/utils/loca
 export const SIGNED_IN_PAGE_ROOTS = ['clinic-dashboard', 'dashboard'] as const
 
 /**
- * Pages the Google tag never runs on: the signed-in pages, and booking (`/book/[clinicId]`
- * holds the intake form with health answers, `/book/manage` the patient's booking).
+ * Pages the Google tag never runs on: the signed-in pages, and `/book`, which sends booking
+ * links on to the book app.
  * An Ads tag has no purpose there, and it must never be able to read patient data.
  */
 export const GOOGLE_TAG_EXCLUDED_ROOTS = [...SIGNED_IN_PAGE_ROOTS, 'book'] as const

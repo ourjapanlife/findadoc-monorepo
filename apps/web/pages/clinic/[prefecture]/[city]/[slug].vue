@@ -25,14 +25,14 @@
 
         <BreadcrumbNav :items="crumbs" />
 
-        <NuxtLink
+        <a
             v-if="facility.bookingEnabled && bookingVisible"
-            :to="bookPath"
+            :href="bookUrl"
             class="btn btn-primary self-start"
             data-testid="clinic-page-book"
         >
             {{ t('clinicPage.book') }}
-        </NuxtLink>
+        </a>
 
         <SearchResultDetails
             :facility="facility"
@@ -71,8 +71,8 @@ import {
     facilityIdFromSlugParam,
     facilityPath
 } from '@findadoc/web-base/utils/clinicPath'
-import { bookingClinicPath } from '~/utils/booking/paths'
-import { useClinicPreviewAccess } from '~/composables/useClinicLanding'
+import { bookPageUrl } from '@findadoc/web-base/utils/booking/bookUrl'
+import { useClinicLandingMode, useClinicPreviewAccess, useRequestHost } from '~/composables/useClinicLanding'
 import { localeCodeFromPath, localizedPath } from '@findadoc/web-base/utils/localePath'
 import { facilityCrumbs, facilityFacetLinks, facilityHubPaths } from '~/utils/directoryLinks'
 import { loadCityHubIndexable, loadFacetLinkCatalog } from '~/utils/hubDirectory'
@@ -142,7 +142,14 @@ if (!canonicalPathMatches(route.path, canonicalPath)) {
 // The insurance answer and confirmation are re-read in the browser so a post-build change shows.
 const liveFacility = useLiveFacility(() => [facilityId])
 const facility = computed(() => withLiveFacility(data.value!, liveFacility.value))
-const bookPath = computed(() => bookingClinicPath(facility.value.id, String(locale.value)))
+// The book app is its own host with its own preview cookie, so the link carries `?preview=1`.
+const clinicMode = useClinicLandingMode()
+const { host } = useRequestHost()
+const bookUrl = computed(() => bookPageUrl(facility.value.id, {
+    localeCode: String(locale.value),
+    requestHost: host,
+    preview: clinicMode === 'preview' ? '1' : undefined
+}))
 // Booking is behind the preview cookie, so the button is added in the browser only and
 // never appears in the prerendered page that search engines read.
 const canSeePreview = useClinicPreviewAccess()
