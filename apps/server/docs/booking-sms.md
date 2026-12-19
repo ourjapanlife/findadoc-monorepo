@@ -44,7 +44,7 @@ Raise the hourly and daily caps when real use gets near them.
 | `SMS_REGION` | Set by `FindadocApi` | The SNS region. Unset (local, CI) logs `Booking SMS logged` instead of sending. |
 | `SMS_SENDER_ID` | Optional, on the API function | An alphanumeric sender ID, for a country that allows one. Leave it unset for Japan. |
 
-`FindadocApi` grants the API Lambda `sns:Publish` on `*`, because SNS checks a publish to a phone number against no ARN. The `findadoc-booking-sms-failed` alarm fires when SNS refuses a text.
+`FindadocApi` grants the API Lambda `sns:Publish` outside every SNS ARN (`NotResource: arn:aws:sns:*:*:*`, `infra/lib/smsPublishPolicy.ts`). A publish to a phone number names no ARN, so it is allowed; a topic or a push endpoint is an SNS ARN, so it is not. The submissions topic keeps its own grant. Check the statement in the IAM policy simulator after a change: a direct SMS publish allowed, a publish to another topic denied. The `findadoc-booking-sms-failed` alarm fires when SNS refuses a text.
 
 ## Turning it on
 

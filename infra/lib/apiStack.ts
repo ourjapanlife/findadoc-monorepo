@@ -8,7 +8,7 @@ import { Rule, Schedule } from 'aws-cdk-lib/aws-events'
 import { LambdaFunction } from 'aws-cdk-lib/aws-events-targets'
 import { Architecture, Runtime } from 'aws-cdk-lib/aws-lambda'
 import { NodejsFunction, OutputFormat, type BundlingOptions } from 'aws-cdk-lib/aws-lambda-nodejs'
-import { PolicyStatement } from 'aws-cdk-lib/aws-iam'
+import { smsPublishStatement } from './smsPublishPolicy.js'
 import { FilterPattern, LogGroup, MetricFilter, QueryDefinition, QueryString, RetentionDays } from 'aws-cdk-lib/aws-logs'
 import type { DatabaseInstance } from 'aws-cdk-lib/aws-rds'
 import type { ISecret } from 'aws-cdk-lib/aws-secretsmanager'
@@ -174,13 +174,9 @@ export class ApiStack extends Stack {
         props.alerts.submissionsTopic.grantPublish(this.apiFunction)
         this.apiFunction.addEnvironment('SUBMISSIONS_TOPIC_ARN', props.alerts.submissionsTopic.topicArn)
 
-        // Patient texts (apps/server/src/sms/snsSmsClient.ts). SNS checks a publish to a phone
-        // number against no ARN, so the grant has to be on '*'. Patients get texts only once
-        // SMS_ENABLED is true in .env.prod (apps/server/docs/booking-sms.md).
-        this.apiFunction.addToRolePolicy(new PolicyStatement({
-            actions: ['sns:Publish'],
-            resources: ['*'],
-        }))
+        // Patient texts (apps/server/src/sms/snsSmsClient.ts), to phone numbers only. Patients
+        // get texts only once SMS_ENABLED is true in .env.prod (apps/server/docs/booking-sms.md).
+        this.apiFunction.addToRolePolicy(smsPublishStatement())
         this.apiFunction.addEnvironment('SMS_REGION', this.region)
 
         // Booking upload retention (apps/server/docs/booking-retention.md). Same network and
