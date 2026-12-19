@@ -53,6 +53,8 @@ SES has production access (#157), so mail goes to any address.
 | Local (`SES_FROM_ADDRESS` not set) | Nothing is sent. The API terminal logs `Booking email logged` with the full `textBody`, including the manage link. |
 | Production | Delivered to the patient, and to the clinic's members. |
 
+Texts for patients who choose SMS work the same way: local runs log `Booking SMS logged` with the body, and production sends through SNS once SMS is on ([booking-sms.md](booking-sms.md)).
+
 Clinic notices go to the clinic's members only (#161). A clinic with no members gets no notice; the request still shows in its dashboard and in moderation. Directory contacts (clinic-page doctors, the facility contact email, linked professionals) are never emailed.
 
 **For a production demo, use internal addresses only**: invite your own address as a member of the showcase clinic (admin app → Clinic accounts), and type an internal address as the demo patient. Member emails get clinic notices even before the invite is claimed.

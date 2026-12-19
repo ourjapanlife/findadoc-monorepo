@@ -963,6 +963,9 @@ function refusalMessage(refusal: BookingRefusal, otherwise: string): string {
     if (refusal === 'smsNotOffered') {
         return t('bookingPage.errors.smsNotOffered')
     }
+    if (refusal === 'smsPhoneNotMobile') {
+        return t('bookingPage.errors.smsPhoneNotMobile')
+    }
     return otherwise
 }
 

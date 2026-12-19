@@ -24,6 +24,13 @@ describe('booking region and confirmations', () => {
         })).to.equal('smsNotOffered')
     })
 
+    // SMS was chosen with a landline, which cannot take a text.
+    it('reads the API\'s SMS phone refusal as its own reason', () => {
+        expect(bookingRefusal({
+            errors: [{ message: 'Validation Failed', code: ErrorCode.SMS_PHONE_NOT_MOBILE, field: 'phone' }]
+        })).to.equal('smsPhoneNotMobile')
+    })
+
     it('keeps the API answer when there is one', () => {
         expect(bookingAvailability({ data: { bookingAvailable: true }, hasErrors: false })).to.equal(true)
         expect(bookingAvailability({ data: { bookingAvailable: false }, hasErrors: false })).to.equal(false)

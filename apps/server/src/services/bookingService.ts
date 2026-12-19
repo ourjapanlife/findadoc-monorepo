@@ -37,6 +37,7 @@ import {
     patientRequestEmail,
     type BookingEmail
 } from '../booking/emailCopy.js'
+import { patientRequestSms } from '../booking/smsCopy.js'
 import { pendingPaymentEmail } from '../booking/paymentEmail.js'
 import { CURRENT_CONSENT_TEXT_VERSION } from '../booking/consentText.js'
 import {
@@ -47,7 +48,7 @@ import {
 } from '../booking/interpretation.js'
 import { BOOKING_UPLOAD_MAX_BYTES } from '../booking/limits.js'
 import { clinicDashboardUrl, newPatientToken, patientBookingUrl } from '../booking/links.js'
-import { noticeClinic, sendBookingNotice } from '../booking/notifications.js'
+import { noticeClinic, sendBookingNotice, sendBookingSms } from '../booking/notifications.js'
 import {
     clinicLanguages,
     facilityLanguagesFor,
@@ -59,7 +60,7 @@ import {
     type ScheduleLane
 } from '../booking/practitioners.js'
 import { retainUntilFromNow } from '../booking/retention.js'
-import { offersSms } from '../booking/sms.js'
+import { offersSms, patientSmsTarget, smsPhoneNumber } from '../booking/sms.js'
 import {
     appointmentEndFromStart,
     availableStarts,
@@ -437,6 +438,7 @@ type PatientEmailInput = {
     locale: string
     patientToken: string
     startStatus: AppointmentStatus
+    smsOptIn: boolean
 }
 
 /**
@@ -463,9 +465,27 @@ async function patientFirstEmail(input: PatientEmailInput): Promise<BookingEmail
     })
 }
 
+/** The receipt by text, for a patient who asked for SMS. False when nothing was sent. */
+async function patientFirstSms(input: PatientEmailInput): Promise<boolean> {
+    const to = patientSmsTarget(input.smsOptIn, input.storedAnswers[PHONE_FIELD_ID])
+    if (to === undefined) {
+        return false
+    }
+    return sendBookingSms({
+        to,
+        bookingId: input.bookingId,
+        body: patientRequestSms({
+            locale: input.locale,
+            clinicName: clinicNameForLocale(input.target, input.locale),
+            startsAt: input.startsAt,
+            manageUrl: patientBookingUrl(input.patientToken, input.locale)
+        })
+    })
+}
+
 /**
- * Patient receipt (with the private manage link), then the clinic notice.
- * The clinic is told even when the patient email fails.
+ * Patient receipt (with the private manage link) by email and, when asked for, by SMS,
+ * then the clinic notice. The clinic is told even when the patient messages fail.
  */
 async function notifyBookingParties(input: PatientEmailInput & {
     languages: readonly string[]
@@ -473,14 +493,16 @@ async function notifyBookingParties(input: PatientEmailInput & {
 }): Promise<BookingSubmissionStatus> {
     const requester = requesterEmail(input.storedAnswers)
     const clinicName = input.target.clinicName
+    const wantsSms = patientSmsTarget(input.smsOptIn, input.storedAnswers[PHONE_FIELD_ID]) !== undefined
 
-    const patientSent = requester === undefined
+    const emailSent = requester === undefined
         ? false
         : await sendBookingNotice({
             to: requester,
             bookingId: input.bookingId,
             email: await patientFirstEmail(input)
         })
+    const smsSent = await patientFirstSms(input)
 
     await noticeClinic({
         target: input.target,
@@ -499,14 +521,16 @@ async function notifyBookingParties(input: PatientEmailInput & {
         })
     })
 
-    if (requester === undefined) {
+    if (requester === undefined && !wantsSms) {
         return BookingSubmissionStatus.Received
     }
 
+    // Notified once any patient message went out. notify_email_sent_at stays about email.
+    const patientSent = emailSent || smsSent
     await db.updateTable('booking_submissions')
         .set({
             status: patientSent ? 'notified' : 'failed_notify',
-            ...(patientSent ? { notify_email_sent_at: sql`now()` } : {}),
+            ...(emailSent ? { notify_email_sent_at: sql`now()` } : {}),
             updated_date: sql`now()`
         })
         .where('id', '=', input.bookingId)
@@ -518,6 +542,12 @@ const SMS_NOT_OFFERED: Result<never> = {
     data: undefined as never,
     hasErrors: true,
     errors: [{ field: 'smsOptIn', errorCode: ErrorCode.SMS_NOT_OFFERED, httpStatus: 400 }]
+}
+
+const SMS_PHONE_NOT_MOBILE: Result<never> = {
+    data: undefined as never,
+    hasErrors: true,
+    errors: [{ field: PHONE_FIELD_ID, errorCode: ErrorCode.SMS_PHONE_NOT_MOBILE, httpStatus: 400 }]
 }
 
 function parseServiceKey(value: string | null | undefined): string | null {
@@ -590,6 +620,9 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
     }
 
     const { storedAnswers, uploads } = collected.data
+    if (smsOptIn && smsPhoneNumber(storedAnswers[PHONE_FIELD_ID]) === undefined) {
+        return SMS_PHONE_NOT_MOBILE
+    }
     const uploadIds = uploads.map(item => item.uploadId)
     const uploadsOk = await assertUploadsBelongToClinic(form, target, uploads)
     if (uploadsOk.hasErrors) {
@@ -746,6 +779,7 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
         locale: input.locale,
         patientToken: patientToken.token,
         startStatus,
+        smsOptIn,
         languages: choice.languages,
         interpreterLabel: inserted.interpreterLabel
     })

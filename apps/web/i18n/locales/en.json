@@ -1188,7 +1188,8 @@
       "confirmations": "Tick both boxes before you send the request",
       "regionUnavailable": "Booking is currently available only to people in Japan.",
       "phoneJapan": "Enter a Japanese phone number, such as 090-1234-5678",
-      "smsNotOffered": "This clinic cannot send text messages right now. Untick SMS and give an email."
+      "smsNotOffered": "This clinic cannot send text messages right now. Untick SMS and give an email.",
+      "smsPhoneNotMobile": "Text messages need a mobile number. Give a mobile number, or untick SMS and give an email."
     },
     "slotLabel": "Preferred time",
     "slotLoading": "Loading open times…",

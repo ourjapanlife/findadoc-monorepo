@@ -8,6 +8,7 @@ import { Rule, Schedule } from 'aws-cdk-lib/aws-events'
 import { LambdaFunction } from 'aws-cdk-lib/aws-events-targets'
 import { Architecture, Runtime } from 'aws-cdk-lib/aws-lambda'
 import { NodejsFunction, OutputFormat, type BundlingOptions } from 'aws-cdk-lib/aws-lambda-nodejs'
+import { PolicyStatement } from 'aws-cdk-lib/aws-iam'
 import { FilterPattern, LogGroup, MetricFilter, QueryDefinition, QueryString, RetentionDays } from 'aws-cdk-lib/aws-logs'
 import type { DatabaseInstance } from 'aws-cdk-lib/aws-rds'
 import type { ISecret } from 'aws-cdk-lib/aws-secretsmanager'
@@ -173,6 +174,15 @@ export class ApiStack extends Stack {
         props.alerts.submissionsTopic.grantPublish(this.apiFunction)
         this.apiFunction.addEnvironment('SUBMISSIONS_TOPIC_ARN', props.alerts.submissionsTopic.topicArn)
 
+        // Patient texts (apps/server/src/sms/snsSmsClient.ts). SNS checks a publish to a phone
+        // number against no ARN, so the grant has to be on '*'. Patients get texts only once
+        // SMS_ENABLED is true in .env.prod (apps/server/docs/booking-sms.md).
+        this.apiFunction.addToRolePolicy(new PolicyStatement({
+            actions: ['sns:Publish'],
+            resources: ['*'],
+        }))
+        this.apiFunction.addEnvironment('SMS_REGION', this.region)
+
         // Booking upload retention (apps/server/docs/booking-retention.md). Same network and
         // database user as the API. FindadocUploads grants it S3 delete and sets the bucket.
         this.purgeFunction = new NodejsFunction(this, 'BookingPurge', {
@@ -302,6 +312,28 @@ export class ApiStack extends Stack {
             alarmName: 'findadoc-api-search-failures',
             alarmDescription: 'A facility or professional search failed on the server.',
             metric: searchFailures.metric({ period: Duration.minutes(5), statistic: Stats.SUM }),
+            threshold: 1,
+            comparisonOperator: ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+            evaluationPeriods: 1,
+            treatMissingData: TreatMissingData.NOT_BREACHING,
+        }))
+
+        // One data point per patient text SNS refused (booking/notifications.ts sendBookingSms):
+        // spend limit reached, a number that opted out, or the account still in the SMS sandbox.
+        const smsFailures = new MetricFilter(this, 'BookingSmsFailures', {
+            logGroup: fn.logGroup,
+            filterName: 'findadoc-api-booking-sms-failures',
+            filterPattern: FilterPattern.stringValue('$.message', '=', 'Booking SMS failed*'),
+            metricNamespace: 'findadoc',
+            metricName: 'BookingSmsFailures',
+            metricValue: '1',
+            defaultValue: 0,
+        })
+
+        alerts.notify(new Alarm(this, 'BookingSmsFailed', {
+            alarmName: 'findadoc-booking-sms-failed',
+            alarmDescription: 'SNS refused a patient booking text. Check the SMS spend limit and sandbox.',
+            metric: smsFailures.metric({ period: Duration.minutes(15), statistic: Stats.SUM }),
             threshold: 1,
             comparisonOperator: ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
             evaluationPeriods: 1,

@@ -1,4 +1,5 @@
 import { sendTransactionalEmail } from '../email/sesClient.js'
+import { sendTransactionalSms } from '../sms/snsSmsClient.js'
 import type { BookingEmail } from './emailCopy.js'
 import { db } from '../kyselyClient.js'
 import { logger, errorLogFields } from '../logger.js'
@@ -57,6 +58,17 @@ export async function sendBookingNotice(input: {
         return true
     } catch (error) {
         logger.error(`Booking notice failed for ${input.bookingId}`, errorLogFields(error))
+        return false
+    }
+}
+
+/** Sends one patient text to an E.164 number. Returns false and logs instead of throwing. */
+export async function sendBookingSms(input: { to: string, bookingId: string, body: string }): Promise<boolean> {
+    try {
+        await sendTransactionalSms(input)
+        return true
+    } catch (error) {
+        logger.error(`Booking SMS failed for ${input.bookingId}`, errorLogFields(error))
         return false
     }
 }

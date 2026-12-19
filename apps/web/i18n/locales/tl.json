@@ -1188,7 +1188,8 @@
       "confirmations": "Lagyan ng tsek ang dalawang kahon bago ipadala ang kahilingan",
       "regionUnavailable": "Sa ngayon, para lang sa mga nasa Japan ang booking.",
       "phoneJapan": "Maglagay ng numero ng telepono sa Japan, gaya ng 090-1234-5678",
-      "smsNotOffered": "Hindi makapagpadala ng mensahe sa telepono ang klinikang ito ngayon. Alisin ang tsek sa SMS at magbigay ng email."
+      "smsNotOffered": "Hindi makapagpadala ng mensahe sa telepono ang klinikang ito ngayon. Alisin ang tsek sa SMS at magbigay ng email.",
+      "smsPhoneNotMobile": "Kailangan ng mobile number para sa mensahe sa telepono. Magbigay ng mobile number, o alisin ang tsek sa SMS at magbigay ng email."
     },
     "slotLabel": "Gustong oras",
     "slotLoading": "Naglo-load ng bukas na oras…",

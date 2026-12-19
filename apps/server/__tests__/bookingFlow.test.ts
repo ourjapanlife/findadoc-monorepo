@@ -1,7 +1,13 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { ensureBookingPlan } from '../src/listing/bookingPlans.js'
 import { faker } from '@faker-js/faker'
-import { BookingAppointmentStatus, ClinicMemberRole, HoursRecurrence, Locale } from '@findadoc/graphql'
+import {
+    BookingAppointmentStatus,
+    BookingSubmissionStatus,
+    ClinicMemberRole,
+    HoursRecurrence,
+    Locale
+} from '@findadoc/graphql'
 import { sharedFacilityIds } from './testSetup.test.js'
 import { fakePatient, patientAnswers } from './fixtures/fakePatient.js'
 import { db } from '../src/kyselyClient.js'
@@ -11,6 +17,7 @@ import { DEFAULT_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
 import { hashPatientToken } from '../src/booking/links.js'
 import { ErrorCode } from '../src/result.js'
 import { asJsonb } from '../utils/dbUtils.js'
+import { logger } from '../src/logger.js'
 import { generateProfessionalNames } from '../src/fakeData/fakeHealthcareProfessionals.js'
 import * as availabilityService from '../src/services/availabilityService.js'
 import * as bookingService from '../src/services/bookingService.js'
@@ -50,19 +57,27 @@ async function submit(
         confirmedInJapan?: boolean
         healthDataConsent?: boolean
         smsOptIn?: boolean
+        phone?: string
     } = {}
 ) {
+    const { phone, ...rest } = choice
+    const sent = answers.map(answer => {
+        if (answer.fieldId === 'email') {
+            return { ...answer, value: email }
+        }
+        return answer.fieldId === 'phone' && phone !== undefined ? { ...answer, value: phone } : answer
+    })
     return bookingService.submitBooking({
         clinicSiteId: facilityId,
         formDefinitionId: DEFAULT_BOOKING_FORM_ID,
         formVersion: 1,
         locale: 'en-US',
-        answers: answers.map(answer => (answer.fieldId === 'email' ? { ...answer, value: email } : answer)),
+        answers: sent,
         startsAt,
         durationMinutes: 60,
         confirmedInJapan: true,
         healthDataConsent: true,
-        ...choice
+        ...rest
     })
 }
 
@@ -842,6 +857,69 @@ describe('booking flow', () => {
                 await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
             }
             expect((await bookingService.getBookingForm(facilityId))?.offersSms).toBe(false)
+        })
+
+        it('texts the receipt and the clinic\'s answer to a patient who asked for SMS', async () => {
+            const facilityId = sharedFacilityIds[0]!
+            const at = (minutes: number) => iso(7 * 24 * 60 + minutes)
+            const window = await availabilityService.createClinicAvailabilityWindow(
+                { clinicSiteId: facilityId, startsAt: at(0), endsAt: at(120) },
+                'test|staff',
+                adminOwner
+            )
+            expect(window.hasErrors).toBe(false)
+            const info = vi.spyOn(logger, 'info')
+            // winston's overloads type each call as one argument; the service passes a message and fields.
+            const textsFor = (bookingId: string) => (info.mock.calls as unknown[][])
+                .map(([message, fields]) => ({ message, fields: fields as { bookingId?: string, smsBody?: string } }))
+                .filter(call => call.message === 'Booking SMS logged (SNS SMS not configured)'
+                    && call.fields?.bookingId === bookingId)
+                .map(call => call.fields.smsBody)
+
+            try {
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminWithNoClinic)
+
+                // A landline cannot take a text, so SMS with one is refused before anything is stored.
+                const landline = await submit(facilityId, at(0), '', { smsOptIn: true, phone: '03-1234-5678' })
+                expect(landline.errors?.[0]).toMatchObject({
+                    field: 'phone',
+                    errorCode: ErrorCode.SMS_PHONE_NOT_MOBILE
+                })
+                expect(await bookingService.getAvailableBookingStarts(facilityId, at(-60), at(180), 60))
+                    .toContain(at(0))
+
+                const smsOnly = await submit(facilityId, at(0), '', { smsOptIn: true })
+                expect(smsOnly.hasErrors).toBe(false)
+                createdSubmissionIds.push(smsOnly.data.id)
+                // With no email, the text is the patient's receipt and carries the manage link.
+                expect(smsOnly.data.status).toBe(BookingSubmissionStatus.Notified)
+                const [receipt] = textsFor(smsOnly.data.id)
+                expect(receipt).toContain('We received your request')
+                expect(receipt).toContain(`/book/manage#${smsOnly.data.manageToken}`)
+                expect(receipt).not.toContain(patient.fullName)
+
+                const emailOnly = await submit(facilityId, at(60), otherEmail())
+                expect(emailOnly.hasErrors).toBe(false)
+                createdSubmissionIds.push(emailOnly.data.id)
+                expect(textsFor(emailOnly.data.id)).toEqual([])
+
+                const declined = await appointmentService.updateAppointmentStatus(
+                    {
+                        appointmentId: smsOnly.data.appointmentId!,
+                        status: BookingAppointmentStatus.Declined,
+                        reason: 'Fully booked that day'
+                    },
+                    adminOwner,
+                    'test|staff'
+                )
+                expect(declined.hasErrors).toBe(false)
+                const [, answer] = textsFor(smsOnly.data.id)
+                expect(answer).toContain('Your appointment request was declined')
+                expect(answer).toContain('Note from the clinic: Fully booked that day')
+            } finally {
+                info.mockRestore()
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
+            }
         })
 
         it('takes a request with no email only when the patient asks for SMS at a clinic that offers it (#206)', async () => {

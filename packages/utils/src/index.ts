@@ -48,6 +48,7 @@ export {
     isValidJapanPhone,
     PHONE_DISPLAY,
     toJapanE164,
+    toSmsE164,
     type PhoneDisplay
 } from './phone.js'
 export {

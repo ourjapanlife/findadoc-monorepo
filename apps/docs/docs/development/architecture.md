@@ -109,3 +109,4 @@ Rules that the code follows live next to it in the monorepo:
 - `apps/server/docs/city-rules.md`: how search cities are named
 - `apps/server/docs/places-storage.md`: what Google Places data may be stored
 - `apps/server/docs/listing-claims.md`: how clinics and doctors prove who they are, and what is kept
+- `apps/server/docs/booking-sms.md`: how booking texts are sent through SNS, and how to turn them on

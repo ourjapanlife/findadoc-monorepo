@@ -17,7 +17,9 @@ import {
 } from '../booking/lifecycle.js'
 import { clinicPatientCancelledEmail, patientStatusEmail, type PatientNoticeStatus } from '../booking/emailCopy.js'
 import { hashPatientToken } from '../booking/links.js'
-import { emailFromUnknown, noticeClinic, sendBookingNotice } from '../booking/notifications.js'
+import { emailFromUnknown, noticeClinic, sendBookingNotice, sendBookingSms } from '../booking/notifications.js'
+import { patientSmsTarget } from '../booking/sms.js'
+import { patientStatusSms } from '../booking/smsCopy.js'
 import { clinicNameForLocale, emailBrandFor, resolveBookingTarget } from '../booking/target.js'
 import { eraseSubmissionAnswers } from '../booking/answerPurge.js'
 import { purgeSubmissionUploads } from '../booking/uploadPurge.js'
@@ -110,6 +112,7 @@ function appointmentQuery() {
             'appointment.practitioner_id',
             'booking.answers',
             'booking.locale',
+            'booking.sms_opt_in',
             sql<string | null>`booking.answers->>'fullName'`.as('patient_name')
         ])
 }
@@ -145,6 +148,49 @@ const PATIENT_NOTICE: Partial<Record<AppointmentStatus, PatientNoticeStatus>> = 
     [APPOINTMENT_STATUS.CONFIRMED]: 'confirmed',
     [APPOINTMENT_STATUS.DECLINED]: 'declined',
     [APPOINTMENT_STATUS.CANCELLED]: 'cancelled'
+}
+
+type AppointmentRow = NonNullable<Awaited<ReturnType<ReturnType<typeof appointmentQuery>['executeTakeFirst']>>>
+
+/** Tells the patient by email, and by SMS when they asked for it, that the clinic changed their visit. */
+async function noticePatientOfStatus(
+    current: AppointmentRow,
+    bookingId: string,
+    notice: PatientNoticeStatus,
+    reason: string | null
+): Promise<void> {
+    const answers = answersRecord(current.answers)
+    const patientEmail = emailFromUnknown(answers.email)
+    const smsTo = patientSmsTarget(current.sms_opt_in === true, answers.phone)
+    if (patientEmail === undefined && smsTo === undefined) {
+        return
+    }
+    const target = await resolveBookingTarget(current.facility_id ?? current.clinic_site_id ?? '')
+    const clinicName = target === undefined ? 'Find a Doc, Japan' : clinicNameForLocale(target, current.locale)
+    const startsAt = new Date(current.starts_at)
+    if (patientEmail !== undefined) {
+        await sendBookingNotice({
+            to: patientEmail,
+            bookingId,
+            email: patientStatusEmail({
+                locale: current.locale,
+                status: notice,
+                clinicName,
+                startsAt,
+                durationMinutes: current.duration_minutes,
+                reference: bookingId,
+                clinicNote: reason,
+                brand: emailBrandFor(target, current.locale)
+            })
+        })
+    }
+    if (smsTo !== undefined) {
+        await sendBookingSms({
+            to: smsTo,
+            bookingId,
+            body: patientStatusSms({ locale: current.locale, status: notice, clinicName, startsAt, clinicNote: reason })
+        })
+    }
 }
 
 /** Staff confirm, decline, cancel, or complete. Declined and cancelled free the slot. */
@@ -205,23 +251,8 @@ export async function updateAppointmentStatus(
 
     // The answers were read before the erase, so the patient still hears about it.
     const notice = PATIENT_NOTICE[next]
-    const patientEmail = emailFromUnknown(answersRecord(current.answers).email)
-    if (notice !== undefined && patientEmail !== undefined && current.booking_submission_id !== null) {
-        const target = await resolveBookingTarget(current.facility_id ?? current.clinic_site_id ?? '')
-        await sendBookingNotice({
-            to: patientEmail,
-            bookingId: current.booking_submission_id,
-            email: patientStatusEmail({
-                locale: current.locale,
-                status: notice,
-                clinicName: target === undefined ? 'Find a Doc, Japan' : clinicNameForLocale(target, current.locale),
-                startsAt: new Date(current.starts_at),
-                durationMinutes: current.duration_minutes,
-                reference: current.booking_submission_id,
-                clinicNote: reason,
-                brand: emailBrandFor(target, current.locale)
-            })
-        })
+    if (notice !== undefined && current.booking_submission_id !== null) {
+        await noticePatientOfStatus(current, current.booking_submission_id, notice, reason)
     }
 
     return { data: appointmentFromRow({ ...current, status: next }), hasErrors: false }

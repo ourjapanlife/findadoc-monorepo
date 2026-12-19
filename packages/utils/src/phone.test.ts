@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatJapanPhone, isValidJapanPhone, PHONE_DISPLAY, toJapanE164 } from './phone.js'
+import { formatJapanPhone, isValidJapanPhone, PHONE_DISPLAY, toJapanE164, toSmsE164 } from './phone.js'
 
 describe('toJapanE164', () => {
     it('stores any spelling of a Japanese number as E.164', () => {
@@ -62,5 +62,31 @@ describe('formatJapanPhone', () => {
     it('returns null for a value that is not a Japanese number', () => {
         expect(formatJapanPhone('none', PHONE_DISPLAY.NATIONAL)).toBeNull()
         expect(formatJapanPhone('', PHONE_DISPLAY.INTERNATIONAL)).toBeNull()
+    })
+})
+
+describe('toSmsE164', () => {
+    it('takes a Japanese mobile in any spelling', () => {
+        expect(toSmsE164('090-1234-5678')).toBe('+819012345678')
+        expect(toSmsE164('０８０－１２３４－５６７８')).toBe('+818012345678')
+        expect(toSmsE164('+81 70 1234 5678')).toBe('+817012345678')
+    })
+
+    it('refuses a Japanese landline or IP phone, which cannot take a text', () => {
+        expect(toSmsE164('03-1234-5678')).toBeNull()
+        expect(toSmsE164('050-1234-5678')).toBeNull()
+        expect(toSmsE164('0120-123-456')).toBeNull()
+    })
+
+    it('takes an overseas mobile written with its country code', () => {
+        expect(toSmsE164('+44 7911 123456')).toBe('+447911123456')
+        expect(toSmsE164('+1 415 555 2671')).toBe('+14155552671')
+    })
+
+    it('refuses an overseas landline, a number that is not one, and empty input', () => {
+        expect(toSmsE164('+44 20 7946 0958')).toBeNull()
+        expect(toSmsE164('call me')).toBeNull()
+        expect(toSmsE164('')).toBeNull()
+        expect(toSmsE164(null)).toBeNull()
     })
 })
