@@ -39,6 +39,10 @@
       "listing": "Fiche",
       "doctors": "Médecins"
     },
+    "tabGroups": {
+      "bookings": "Rendez-vous",
+      "clinic": "Clinique"
+    },
     "roles": {
       "owner": "Responsable",
       "staff": "Personnel"

@@ -39,6 +39,10 @@
       "listing": "Perfil da clínica",
       "doctors": "Médicos"
     },
+    "tabGroups": {
+      "bookings": "Agendamentos",
+      "clinic": "Clínica"
+    },
     "roles": {
       "owner": "Proprietário",
       "staff": "Equipe"

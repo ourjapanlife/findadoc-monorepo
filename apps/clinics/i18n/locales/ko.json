@@ -39,6 +39,10 @@
       "listing": "의료기관 정보",
       "doctors": "의사"
     },
+    "tabGroups": {
+      "bookings": "예약",
+      "clinic": "병원"
+    },
     "roles": {
       "owner": "소유자",
       "staff": "직원"

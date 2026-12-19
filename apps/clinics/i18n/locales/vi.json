@@ -39,6 +39,10 @@
       "listing": "Thông tin phòng khám",
       "doctors": "Bác sĩ"
     },
+    "tabGroups": {
+      "bookings": "Đặt lịch",
+      "clinic": "Phòng khám"
+    },
     "roles": {
       "owner": "Chủ sở hữu",
       "staff": "Nhân viên"

@@ -39,6 +39,10 @@
       "listing": "Карточка",
       "doctors": "Врачи"
     },
+    "tabGroups": {
+      "bookings": "Записи",
+      "clinic": "Клиника"
+    },
     "roles": {
       "owner": "Владелец",
       "staff": "Сотрудник"

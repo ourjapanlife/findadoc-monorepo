@@ -39,6 +39,10 @@
       "listing": "诊所信息",
       "doctors": "医生"
     },
+    "tabGroups": {
+      "bookings": "预约",
+      "clinic": "诊所"
+    },
     "roles": {
       "owner": "所有者",
       "staff": "员工"

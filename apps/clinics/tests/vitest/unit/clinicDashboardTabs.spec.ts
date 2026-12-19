@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ClinicMemberRole } from '@findadoc/graphql'
-import { clinicDashboardTabs, selectedClinicDashboardTab } from '~/utils/clinicDashboardTabs'
+import { clinicDashboardTabGroups, clinicDashboardTabs, selectedClinicDashboardTab } from '~/utils/clinicDashboardTabs'
 
 const owner = { role: ClinicMemberRole.Owner }
 const staff = { role: ClinicMemberRole.Staff }
@@ -55,5 +55,28 @@ describe('selectedClinicDashboardTab', () => {
     it('falls back to the first tab for a tab the user lacks or an unknown value', () => {
         expect(selectedClinicDashboardTab('settings', clinicDashboardTabs(staff))).to.equal('requests')
         expect(selectedClinicDashboardTab(['team'], clinicDashboardTabs(owner))).to.equal('requests')
+    })
+})
+
+describe('clinicDashboardTabGroups', () => {
+    function groupIds(tabs: ReturnType<typeof clinicDashboardTabs>) {
+        return clinicDashboardTabGroups(tabs.map(id => ({ id })))
+            .map(group => ({ id: group.id, tabs: group.tabs.map(item => item.id) }))
+    }
+
+    it('puts booking tabs under Bookings and the rest under Clinic, in order', () => {
+        expect(groupIds(clinicDashboardTabs(owner, owner))).to.deep.equal([
+            { id: 'bookings', tabs: ['requests', 'calendar', 'export'] },
+            { id: 'clinic', tabs: ['listing', 'doctors', 'settings', 'team'] }
+        ])
+    })
+
+    it('leaves out a group with no tab', () => {
+        expect(groupIds(clinicDashboardTabs(null, owner))).to.deep.equal([
+            { id: 'clinic', tabs: ['listing', 'doctors'] }
+        ])
+        expect(groupIds(clinicDashboardTabs(staff))).to.deep.equal([
+            { id: 'bookings', tabs: ['requests', 'calendar', 'export'] }
+        ])
     })
 })

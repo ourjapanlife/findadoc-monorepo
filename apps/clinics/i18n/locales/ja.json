@@ -39,6 +39,10 @@
       "listing": "掲載情報",
       "doctors": "医師"
     },
+    "tabGroups": {
+      "bookings": "予約",
+      "clinic": "クリニック"
+    },
     "roles": {
       "owner": "オーナー",
       "staff": "スタッフ"
