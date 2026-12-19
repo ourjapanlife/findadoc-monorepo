@@ -77,7 +77,7 @@ Playwright starts the clinics app's `dev:e2e` script, a testing-mode build on po
 
 ## Deploy
 
-`.github/workflows/clinics.yml` builds the app on every pull request and every push to `main` that touches `apps/clinics`, the shared packages, or the workspace files. It publishes to the `findadoc-clinics` Amplify app: `main` on a push, and a `pr-<number>` preview on a pull request. `web-preview-cleanup.yml` deletes the preview when the pull request closes.
+`.github/workflows/clinics.yml` builds the app on every pull request and every push to `main` that touches what the app is built from: `apps/clinics` outside `tests/`, the shared packages, the API schema (`apps/server/src/typeDefs/schema.graphql`), or the workspace and CI setup files. A change only to tests does not deploy it. It publishes to the `findadoc-clinics` Amplify app: `main` on a push, and a `pr-<number>` preview on a pull request. `web-preview-cleanup.yml` deletes the preview when the pull request closes.
 
 The `FindadocClinics` stack makes the Amplify app and its GitHub roles, and the infra workflow publishes the app after every deploy. The stack also writes the app id to the SSM parameter `/findadoc/amplify/findadoc-clinics/app-id`. The API stack reads it when it deploys, so the API accepts the app's `main` and `pr-<number>` origins without anyone copying the id.
 
