@@ -92,8 +92,9 @@ jobs:
         run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=54322
 
       # Postgres 17 in Docker on 127.0.0.1:54322, with every migration applied.
-      # The reservation cannot free a socket that already holds 54322, so a start can still
-      # fail to bind. Tear down the half-started container, wait for the port, and retry.
+      # Publishing on 127.0.0.1 only means a connection that holds 54322 on the runner's own
+      # address no longer blocks the bind. A start can still fail (an image pull, say), so
+      # tear down the half-started container, wait for the port, and retry.
       - name: Start the local database
         working-directory: apps/server
         run: |

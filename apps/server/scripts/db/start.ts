@@ -62,7 +62,7 @@ function runningContainers(): RunningContainer[] | null {
         })
 }
 
-// Docker lists a published port as "0.0.0.0:54322->5432/tcp, [::]:54322->5432/tcp".
+// Docker lists a published port as "127.0.0.1:54322->5432/tcp" or "0.0.0.0:54322->5432/tcp, [::]:54322->5432/tcp".
 function publishesPort(ports: string, port: number): boolean {
     return ports.includes(`:${port}->`)
 }
