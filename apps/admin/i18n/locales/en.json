@@ -47,7 +47,7 @@
         "idLabel": "Facility ID",
         "membersHeading": "Members",
         "membersRefreshFailed": "The change was saved, but the member list could not be refreshed, so it may be out of date.",
-        "membersHelp": "An owner or staff member signs in on the site with the invited email and opens this clinic's dashboard. An owner can invite more staff there. You do not see this clinic's bookings unless you are a member.",
+        "membersHelp": "An owner or staff member signs in to Find a Doc for Clinics (clinics.findadoc.jp) with the invited email, and this clinic opens there. An owner can invite more staff there. You do not see this clinic's bookings unless you are a member.",
         "noMembers": "No one is invited yet. Invite the clinic's owner first.",
         "email": "Email",
         "emailPlaceholder": "name{'@'}example.com",

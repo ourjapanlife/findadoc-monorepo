@@ -1,6 +1,7 @@
 {
   "clinicsApp": {
     "name": "Find a Doc for Clinics",
+    "badge": "Cliniche",
     "signOut": "Esci",
     "language": "Lingua",
     "session": {
@@ -13,6 +14,7 @@
   },
   "clinicDashboard": {
     "heading": "Pannello della clinica",
+    "indexLead": "Scegli una clinica per vedere le richieste di prenotazione, il calendario e le impostazioni.",
     "loading": "Caricamento…",
     "loadError": "Impossibile caricare il pannello. Riprova.",
     "signInHeading": "Accedi al pannello della tua clinica",
@@ -20,6 +22,7 @@
     "signIn": "Accedi",
     "noClinics": "Questo account non è ancora collegato a una clinica.",
     "noClinicsHelp": "Chiedi a Find a Doc, Japan di invitare l'indirizzo e-mail con cui accedi. L'invito verrà collegato al prossimo accesso.",
+    "signedInAs": "Hai effettuato l'accesso come {email}.",
     "noAccessHeading": "Non hai accesso a questa clinica",
     "switchClinic": "Cambia clinica",
     "statusFilter": "Mostra",

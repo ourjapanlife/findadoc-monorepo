@@ -1,6 +1,7 @@
 {
   "clinicsApp": {
     "name": "Find a Doc for Clinics",
+    "badge": "Clínicas",
     "signOut": "Sair",
     "language": "Idioma",
     "session": {
@@ -13,6 +14,7 @@
   },
   "clinicDashboard": {
     "heading": "Painel da clínica",
+    "indexLead": "Escolha uma clínica para ver os pedidos de agendamento, a agenda e as configurações.",
     "loading": "Carregando…",
     "loadError": "Não foi possível carregar o painel. Tente novamente.",
     "signInHeading": "Entre no painel da sua clínica",
@@ -20,6 +22,7 @@
     "signIn": "Entrar",
     "noClinics": "Esta conta ainda não está vinculada a uma clínica.",
     "noClinicsHelp": "Peça ao Find a Doc, Japan para convidar o e-mail que você usa para entrar. O convite é vinculado no próximo acesso.",
+    "signedInAs": "Você entrou como {email}.",
     "noAccessHeading": "Você não tem acesso a esta clínica",
     "switchClinic": "Trocar de clínica",
     "statusFilter": "Mostrar",

@@ -1,5 +1,5 @@
 <template>
-    <!-- The site's logo (apps/web/assets/icons/site-logo.svg), inline: the admin app has no SVG loader. -->
+    <!-- The site's logo (apps/web/assets/icons/site-logo.svg), inline so every app shows the same mark. -->
     <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="5.12 5.12 41.62 41.62"

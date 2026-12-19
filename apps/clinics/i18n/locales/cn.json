@@ -1,6 +1,7 @@
 {
   "clinicsApp": {
     "name": "Find a Doc for Clinics",
+    "badge": "诊所",
     "signOut": "退出登录",
     "language": "语言",
     "session": {
@@ -13,6 +14,7 @@
   },
   "clinicDashboard": {
     "heading": "诊所管理面板",
+    "indexLead": "选择一家诊所，查看其预约请求、日历和设置。",
     "loading": "加载中…",
     "loadError": "无法加载管理面板，请重试。",
     "signInHeading": "登录诊所管理面板",
@@ -20,6 +22,7 @@
     "signIn": "登录",
     "noClinics": "此账户尚未关联诊所。",
     "noClinicsHelp": "请联系 Find a Doc, Japan 邀请您登录所用的邮箱。下次登录时邀请即会生效。",
+    "signedInAs": "您当前登录的账号是 {email}。",
     "noAccessHeading": "您无权访问此诊所",
     "switchClinic": "切换诊所",
     "statusFilter": "显示",

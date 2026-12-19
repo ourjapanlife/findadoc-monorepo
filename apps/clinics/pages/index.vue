@@ -1,17 +1,28 @@
 <template>
     <div
-        class="mx-auto flex w-full max-w-3xl flex-col gap-8 p-4 md:p-6"
+        class="page-container-narrow page-section flex flex-col gap-8"
         data-testid="clinic-dashboard-index"
     >
-        <h1 class="text-2xl font-semibold text-primary-text">
-            {{ t('clinicDashboard.heading') }}
-        </h1>
-        <p
+        <div class="flex flex-col gap-2">
+            <h1 class="page-title-sm">
+                {{ t('clinicDashboard.heading') }}
+            </h1>
+            <p class="section-lead">
+                {{ t('clinicDashboard.indexLead') }}
+            </p>
+        </div>
+        <ul
             v-if="loading"
-            class="text-primary-text-muted"
+            class="flex flex-col gap-3"
+            :aria-label="t('clinicDashboard.loading')"
+            aria-busy="true"
         >
-            {{ t('clinicDashboard.loading') }}
-        </p>
+            <li
+                v-for="row in 2"
+                :key="row"
+                class="skeleton h-20 rounded-xl"
+            />
+        </ul>
         <p
             v-else-if="loadFailed"
             class="field-error"
@@ -22,37 +33,50 @@
         <template v-else>
             <section
                 v-if="entries.length > 0"
-                class="flex flex-col gap-2"
+                class="flex flex-col gap-3"
             >
-                <h2 class="field-label">
+                <h2 class="eyebrow">
                     {{ t('listing.home.clinics') }}
                 </h2>
-                <ul class="m-0 flex list-none flex-col gap-2 p-0">
+                <ul class="m-0 flex list-none flex-col gap-3 p-0">
                     <li
                         v-for="entry in entries"
                         :key="entry.facilityId"
                     >
                         <NuxtLink
                             :to="dashboardPath(entry.facilityId)"
-                            class="flex items-center justify-between gap-3 rounded-lg border border-accent-bg
-                                bg-secondary-bg p-4 hover:border-primary"
+                            class="card group flex items-center justify-between gap-4 p-5 transition-colors hover:border-primary"
                             :data-testid="`clinic-home-entry-${entry.facilityId}`"
                         >
-                            <span class="flex flex-wrap items-center gap-2 font-medium">
-                                {{ entry.name }}
+                            <span class="flex min-w-0 flex-col gap-1">
+                                <span class="text-lg/snug font-semibold wrap-break-word">{{ entry.name }}</span>
+                                <span class="flex flex-wrap items-center gap-2 text-sm text-primary-text-muted">
+                                    {{ entry.role === ClinicMemberRole.Owner
+                                        ? t('clinicDashboard.roles.owner')
+                                        : t('clinicDashboard.roles.staff') }}
+                                    <span
+                                        v-if="!entry.takesBookings"
+                                        class="chip h-6 px-2 text-xs"
+                                    >{{ t('listing.home.listingOnly') }}</span>
+                                </span>
+                            </span>
+                            <span class="flex shrink-0 items-center gap-3">
                                 <ClinicRequestCountBadge
                                     v-if="entry.requestedCount !== null"
                                     :count="entry.requestedCount"
                                 />
-                            </span>
-                            <span class="flex shrink-0 items-center gap-2 text-sm text-primary-text-muted">
-                                <span
-                                    v-if="!entry.takesBookings"
-                                    class="chip"
-                                >{{ t('listing.home.listingOnly') }}</span>
-                                {{ entry.role === ClinicMemberRole.Owner
-                                    ? t('clinicDashboard.roles.owner')
-                                    : t('clinicDashboard.roles.staff') }}
+                                <svg
+                                    class="size-5 shrink-0 stroke-primary-text-muted transition-colors
+                                    group-hover:stroke-primary"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="m9 6 6 6-6 6" />
+                                </svg>
                             </span>
                         </NuxtLink>
                     </li>
@@ -61,58 +85,84 @@
 
             <section
                 v-if="home?.myProfessionalProfile"
-                class="flex flex-col gap-2"
+                class="flex flex-col gap-3"
             >
-                <h2 class="field-label">
+                <h2 class="eyebrow">
                     {{ t('listing.home.profile') }}
                 </h2>
                 <NuxtLink
                     to="/profile"
-                    class="flex items-center justify-between gap-3 rounded-lg border border-accent-bg
-                        bg-secondary-bg p-4 hover:border-primary"
+                    class="card group flex items-center justify-between gap-4 p-5 transition-colors hover:border-primary"
                     data-testid="clinic-home-profile"
                 >
-                    <span class="font-medium">{{ t('listing.home.profileLink') }}</span>
-                    <span class="chip">{{ t(licenseStatusKey(home.myProfessionalProfile.licenseStatus)) }}</span>
+                    <span class="text-lg/snug font-semibold">{{ t('listing.home.profileLink') }}</span>
+                    <span class="flex shrink-0 items-center gap-3">
+                        <span class="chip">{{ t(licenseStatusKey(home.myProfessionalProfile.licenseStatus)) }}</span>
+                        <svg
+                            class="size-5 shrink-0 stroke-primary-text-muted transition-colors
+                                group-hover:stroke-primary"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="m9 6 6 6-6 6" />
+                        </svg>
+                    </span>
                 </NuxtLink>
             </section>
 
             <section
                 v-if="openClaims.length > 0"
-                class="flex flex-col gap-2"
+                class="flex flex-col gap-3"
             >
-                <h2 class="field-label">
+                <h2 class="eyebrow">
                     {{ t('listing.home.claims') }}
                 </h2>
-                <ul class="m-0 flex list-none flex-col gap-2 p-0">
+                <ul class="m-0 flex list-none flex-col gap-3 p-0">
                     <li
                         v-for="claim in openClaims"
                         :key="claim.id"
                     >
                         <NuxtLink
                             :to="`/claim/${encodeURIComponent(claim.id)}`"
-                            class="flex items-center justify-between gap-3 rounded-lg border border-accent-bg
-                                bg-secondary-bg p-4 hover:border-primary"
+                            class="card group flex items-center justify-between gap-4 p-5 transition-colors hover:border-primary"
                             :data-testid="`clinic-home-claim-${claim.id}`"
                         >
-                            <span class="font-medium">{{ facilityName(claim) }}</span>
-                            <span
-                                class="chip"
-                                :class="{ 'chip-primary': claim.status === ListingClaimStatus.Pending }"
-                            >{{ t(claimStatusKey(claim.status)) }}</span>
+                            <span class="min-w-0 text-lg/snug font-semibold wrap-break-word">{{ facilityName(claim) }}</span>
+                            <span class="flex shrink-0 items-center gap-3">
+                                <span
+                                    class="chip"
+                                    :class="{ 'chip-primary': claim.status === ListingClaimStatus.Pending }"
+                                >{{ t(claimStatusKey(claim.status)) }}</span>
+                                <svg
+                                    class="size-5 shrink-0 stroke-primary-text-muted transition-colors
+                                    group-hover:stroke-primary"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke-width="2"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="m9 6 6 6-6 6" />
+                                </svg>
+                            </span>
                         </NuxtLink>
                     </li>
                 </ul>
             </section>
 
             <section
-                class="card flex flex-col gap-3 p-5 shadow-card"
+                class="card flex flex-col gap-3 p-6 shadow-card"
                 data-testid="clinic-home-claim-cta"
             >
-                <h2 class="text-lg font-bold text-primary-text">
+                <h2 class="section-heading">
                     {{ entries.length === 0 ? t('listing.home.claimHeadingFirst') : t('listing.home.claimHeading') }}
                 </h2>
-                <p class="m-0 text-sm text-primary-text-muted">
+                <p class="m-0 text-primary-text-muted">
                     {{ t('listing.home.claimHelp') }}
                 </p>
                 <NuxtLink
@@ -122,12 +172,25 @@
                 >
                     {{ t('listing.home.claimStart') }}
                 </NuxtLink>
-                <p
-                    v-if="entries.length === 0"
-                    class="m-0 text-sm text-primary-text-muted"
-                >
-                    {{ t('clinicDashboard.noClinicsHelp') }}
-                </p>
+                <template v-if="entries.length === 0">
+                    <p class="m-0 text-sm text-primary-text-muted">
+                        {{ t('clinicDashboard.noClinicsHelp') }}
+                    </p>
+                    <p
+                        v-if="email !== null"
+                        class="m-0 text-sm text-primary-text-muted"
+                        data-testid="clinic-dashboard-signed-in-as"
+                    >
+                        <i18n-t
+                            keypath="clinicDashboard.signedInAs"
+                            scope="global"
+                        >
+                            <template #email>
+                                <strong class="font-semibold break-all text-primary-text">{{ email }}</strong>
+                            </template>
+                        </i18n-t>
+                    </p>
+                </template>
             </section>
         </template>
     </div>
@@ -136,6 +199,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useAuth0 } from '@auth0/auth0-vue'
 import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
 import {
     ClinicMemberRole,
@@ -158,6 +222,10 @@ const { t, locale } = useI18n()
 const myBookingClinicsStore = useMyBookingClinicsStore()
 const clinics = ref<BookingClinic[] | null>(null)
 const home = ref<ListingHome | null>(null)
+const testToken = useTestAccessToken()
+const auth0 = useAuth0()
+// The address Find a Doc invites. Testing mode has no Auth0 profile, so it shows none.
+const email = computed(() => testToken === null ? auth0.user.value?.email ?? null : null)
 const loading = ref(true)
 const loadFailed = computed(() => clinics.value === null && home.value === null)
 

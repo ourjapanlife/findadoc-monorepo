@@ -1,6 +1,7 @@
 {
   "clinicsApp": {
     "name": "Find a Doc for Clinics",
+    "badge": "Klinika",
     "signOut": "Mag-logout",
     "language": "Wika",
     "session": {
@@ -13,6 +14,7 @@
   },
   "clinicDashboard": {
     "heading": "Dashboard ng klinika",
+    "indexLead": "Pumili ng klinika para makita ang mga booking request, kalendaryo, at settings nito.",
     "loading": "Naglo-load…",
     "loadError": "Hindi ma-load ang dashboard. Subukang muli.",
     "signInHeading": "Mag-sign in sa dashboard ng iyong klinika",
@@ -20,6 +22,7 @@
     "signIn": "Mag-sign in",
     "noClinics": "Hindi pa naka-link ang account na ito sa isang klinika.",
     "noClinicsHelp": "Hilingin sa Find a Doc, Japan na imbitahan ang email address na ginagamit mo sa pag-sign in. Mali-link ang imbitasyon sa susunod mong pag-sign in.",
+    "signedInAs": "Naka-sign in ka bilang {email}.",
     "noAccessHeading": "Wala kang access sa klinikang ito",
     "switchClinic": "Lumipat ng klinika",
     "statusFilter": "Ipakita",

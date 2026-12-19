@@ -1,6 +1,7 @@
 {
   "clinicsApp": {
     "name": "Find a Doc for Clinics",
+    "badge": "Klinik",
     "signOut": "Keluar",
     "language": "Bahasa",
     "session": {
@@ -13,6 +14,7 @@
   },
   "clinicDashboard": {
     "heading": "Dasbor klinik",
+    "indexLead": "Pilih klinik untuk melihat permintaan booking, kalender, dan pengaturannya.",
     "loading": "Memuat…",
     "loadError": "Tidak dapat memuat dasbor. Silakan coba lagi.",
     "signInHeading": "Masuk ke dasbor klinik Anda",
@@ -20,6 +22,7 @@
     "signIn": "Masuk",
     "noClinics": "Akun ini belum terhubung dengan klinik.",
     "noClinicsHelp": "Minta Find a Doc, Japan untuk mengundang alamat email yang Anda gunakan untuk masuk. Undangan akan terhubung saat Anda masuk berikutnya.",
+    "signedInAs": "Anda masuk sebagai {email}.",
     "noAccessHeading": "Anda tidak memiliki akses ke klinik ini",
     "switchClinic": "Ganti klinik",
     "statusFilter": "Tampilkan",
