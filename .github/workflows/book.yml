@@ -79,8 +79,8 @@ jobs:
   deploy:
     name: Publish book app
     needs: build
-    # The Amplify app and its roles exist once FindadocBook is deployed. Set the repository
-    # variable BOOK_APP_DEPLOYED to true after that (infra/README.md). Forks never publish.
+    # The Amplify app and its roles exist once FindadocBook is deployed; remove this gate after
+    # that, as for admin and clinics (infra/README.md). Forks never publish.
     if: >-
       vars.BOOK_APP_DEPLOYED == 'true'
       && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
