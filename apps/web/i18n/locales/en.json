@@ -210,8 +210,7 @@
     "submissionOnlineClinicConflict": "Name an online clinic by its website only, without a Google Maps link or one of our clinics.",
     "submissionFacilityLocked": "This submission's doctor was already created at its facility, so the facility cannot change here. Edit the doctor instead.",
     "alreadyHidden": "This facility is already hidden. Reload the page to see it.",
-    "notHidden": "This facility is not hidden. Reload the page to see it.",
-    "facilityHidden": "This facility is hidden. Unhide it before you archive it."
+    "notHidden": "This facility is not hidden. Reload the page to see it."
   },
   "footer": {
     "poweredBy": "Powered by {name}",

@@ -210,8 +210,7 @@
     "submissionOnlineClinicConflict": "Sebutkan klinik daring hanya dengan situs webnya, tanpa tautan Google Maps atau salah satu klinik kami.",
     "submissionFacilityLocked": "Dokter dalam kiriman ini sudah dibuat di fasilitasnya, jadi fasilitas tidak dapat diubah di sini. Ubah data dokternya saja.",
     "alreadyHidden": "Fasilitas ini sudah disembunyikan. Muat ulang halaman untuk melihatnya.",
-    "notHidden": "Fasilitas ini tidak disembunyikan. Muat ulang halaman untuk melihatnya.",
-    "facilityHidden": "Fasilitas ini disembunyikan. Tampilkan lagi sebelum Anda mengarsipkannya."
+    "notHidden": "Fasilitas ini tidak disembunyikan. Muat ulang halaman untuk melihatnya."
   },
   "footer": {
     "poweredBy": "Didukung oleh {name}",

@@ -645,8 +645,7 @@
     "submissionOnlineClinicConflict": "Indique uma clínica online só pelo site, sem link do Google Maps nem uma das nossas clínicas.",
     "submissionFacilityLocked": "O médico desta submissão já foi criado no estabelecimento, então o estabelecimento não pode ser alterado aqui. Edite o médico em vez disso.",
     "alreadyHidden": "Este estabelecimento já está oculto. Recarregue a página para ver.",
-    "notHidden": "Este estabelecimento não está oculto. Recarregue a página para ver.",
-    "facilityHidden": "Este estabelecimento está oculto. Mostre-o novamente antes de arquivá-lo."
+    "notHidden": "Este estabelecimento não está oculto. Recarregue a página para ver."
   },
   "specialties": {
     "allergyAndImmunology": "Alergista/Imunologista",

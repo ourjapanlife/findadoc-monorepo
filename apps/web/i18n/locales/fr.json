@@ -742,8 +742,7 @@
     "submissionOnlineClinicConflict": "Indiquez une clinique en ligne uniquement par son site, sans lien Google Maps ni l'une de nos cliniques.",
     "submissionFacilityLocked": "Le médecin de cette soumission a déjà été créé dans son établissement : l'établissement ne peut pas être modifié ici. Modifiez plutôt le médecin.",
     "alreadyHidden": "Cet établissement est déjà masqué. Rechargez la page pour le voir.",
-    "notHidden": "Cet établissement n’est pas masqué. Rechargez la page pour le voir.",
-    "facilityHidden": "Cet établissement est masqué. Affichez-le avant de l’archiver."
+    "notHidden": "Cet établissement n’est pas masqué. Rechargez la page pour le voir."
   },
   "errorPage": {
     "title": "404 - Diagnostic : Page non trouvée",

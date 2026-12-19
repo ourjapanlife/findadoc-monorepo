@@ -43,6 +43,5 @@ describe('hide error sentences', () => {
     it('tells the moderator to reload when someone else hid or unhid the facility first', () => {
         expect(sentenceKeyForServerCode('ALREADY_HIDDEN')).toBe('serverErrorMessages.alreadyHidden')
         expect(sentenceKeyForServerCode('NOT_HIDDEN')).toBe('serverErrorMessages.notHidden')
-        expect(sentenceKeyForServerCode('FACILITY_HIDDEN')).toBe('serverErrorMessages.facilityHidden')
     })
 })
