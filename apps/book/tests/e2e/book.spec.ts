@@ -304,6 +304,10 @@ test.describe('the payment notice for a patient who chose SMS', () => {
         await mockBookingApiWithForm(page, smsPaymentForm, true)
         await page.goto(`/${FACILITY_ID}?preview=1&form=showcase-intake-v1`)
         await expect(page.getByTestId('clinic-booking-form')).toBeVisible()
+        // The slot picker above the SMS box grows when its open times load. A click during that
+        // shift misses the box, so wait for the picker to settle first.
+        await expect(page.getByTestId('booking-slot-picker').getByRole('radiogroup'))
+            .toHaveAttribute('aria-busy', 'false')
     })
 
     test('does not promise an email when the patient left the email empty', async ({ page }) => {
