@@ -41,7 +41,9 @@ The browser talks only to the API, except for the document file itself, which it
 | Moderator | Holds `write:listing_claims` | Auth0 role (Moderator, Admin, Dev) | Decide claims, changes, and licenses |
 | Admin | Holds `write:clinic_memberships` | Auth0 role | Turn bookings on or off for a clinic |
 
-The contact check passes on its own when the claimant's verified sign-in email is on the clinic website's own domain (`emailMatchesWebsite` in `claimRules.ts`; shared mail domains such as `gmail.com` or `docomo.ne.jp` never count). Otherwise a moderator presses "Start phone check" in the admin app, which makes a 6-digit code and shows it once. The moderator calls the number that was on the listing before the claim, asks for the claimant by name, and reads the code; the claimant types it on the claim's page. The phone number cannot be changed until the claim is approved, so a claimant cannot point the call at themself.
+The contact check passes on its own when the claimant's verified sign-in email is on the clinic website's own domain (`emailMatchesWebsite` in `claimRules.ts`; shared mail domains such as `gmail.com` or `docomo.ne.jp` never count). Otherwise the claimant presses "Email the code" on the sent claim's page (`emailListingClaimContactCode`). The API emails a 6-digit code to the email that was on the listing before the claim, in Japanese and English, naming the claimant and their role; whoever reads that inbox passes it on, and the claimant types it on the claim's page. No one has to phone, so a moderator who does not speak Japanese can run the check. A claim gets at most 5 emails, one every 10 minutes (`CONTACT_CODE_EMAIL_MAX`, `CONTACT_CODE_EMAIL_INTERVAL_MS`).
+
+The phone call is the fallback, for a listing with no email or a claimant who cannot get the email. A moderator presses "Start phone check" in the admin app, which makes a 6-digit code and shows it once. The moderator calls the number that was on the listing before the claim, asks for the claimant by name, and reads the code. The listing's email and phone cannot be changed until the claim is approved, so a claimant cannot point the email or the call at themself. An emailed code and a call code share one slot: the newer one replaces the older.
 
 ## Data model
 
@@ -78,12 +80,12 @@ The database enforces the rules the code relies on, so a bug cannot store a half
 2. **About you** (`updateListingClaim`). Name, title, and `attest: true`.
 3. **Document** (`createListingClaimDocumentUploadUrl`, then `setListingClaimDocument`). See [Documents](#documents).
 4. **Send** (`submitListingClaim`). Needs steps 2 and 3. The contact check does not have to be done yet: moderators work from the queue of sent claims, so the call happens after sending.
-5. **Contact check** (`startListingClaimCall` by a moderator, `confirmListingClaimContactCode` by the claimant). Works on a `draft` or `pending` claim.
+5. **Contact check** (`emailListingClaimContactCode` by the claimant, or `startListingClaimCall` by a moderator, then `confirmListingClaimContactCode` by the claimant). Works on a `draft` or `pending` claim; the clinics app offers the email once the claim is sent. The email needs the claimant's name and role, which the email names.
 6. **Decide** (`decideListingClaim`). Approval needs the contact check. Rejection needs a note, which the claimant sees.
 
 Every status change is a compare-and-set on the old status, so two moderators, or a moderator and a withdrawing claimant, cannot both win. Approval runs in one transaction: set `approved`, add the `owner` membership for the claimant's Auth0 `sub`, and write `facility_verifications`.
 
-The contact code is stored as `sha256("{claimId}:{code}")`, never in clear and never in a log, and compared in constant time. Five wrong codes lock the step until the moderator starts a new call, which resets the count. The hash is cleared when the check passes and when the claim is decided or withdrawn.
+The contact code is stored as `sha256("{claimId}:{code}")`, never in clear and never in a log, and compared in constant time. Five wrong codes lock the step until a new code is emailed or a moderator starts a new call; either resets the count. The hash is cleared when the check passes and when the claim is decided or withdrawn.
 
 ## Documents
 
@@ -188,7 +190,7 @@ pnpm db:prod --role operator node --loader ts-node/esm utils/testClinics.ts crea
 
 | Command | Does |
 | --- | --- |
-| `create --label <who> --phone <number> [--email <address>] [--website <url>]` | A hidden clinic in Minato named "Find a Doc Test Clinic (label)" with one test doctor. It prints the clinic id, the doctor id, and the claim link. The phone is the number a moderator calls for the contact check, so use the tester's own. A website on the tester's email domain passes the check by email instead. |
+| `create --label <who> --phone <number> [--email <address>] [--website <url>]` | A hidden clinic in Minato named "Find a Doc Test Clinic (label)" with one test doctor. It prints the clinic id, the doctor id, and the claim link. The email gets the contact code and the phone is the number a moderator calls, so use the tester's own. A website on the tester's email domain passes the check by email instead. |
 | `reset --facility <id>` | Back to unclaimed: deletes the clinic's claims, owner and staff, verification, change requests, and doctor invites |
 | `remove --facility <id>` | Deletes the clinic and its test doctors |
 
@@ -199,6 +201,6 @@ To try the booking dashboard too, an admin turns on "Takes bookings" for the tes
 ## Not built yet
 
 - No email or Slack notice when a claim is sent or decided; moderators watch the queue.
-- The contact check is a phone call, not SMS.
+- The contact check is an email or a phone call, not SMS.
 - An owner of a listing-only clinic cannot invite staff yet; the Team tab is for booking clinics.
 - The site does not show a "verified by the clinic" badge yet.

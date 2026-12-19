@@ -117,8 +117,14 @@ export enum ErrorCode {
     LISTING_CLAIM_STATUS_CHANGED = 'LISTING_CLAIM_STATUS_CHANGED',
     /** The contact code is wrong. */
     CONTACT_CODE_WRONG = 'CONTACT_CODE_WRONG',
-    /** Five wrong codes, or no call yet: a moderator calls again with a new code. */
+    /** Five wrong codes, or no code yet: a new email or call sends a new code. */
     CONTACT_CODE_LOCKED = 'CONTACT_CODE_LOCKED',
+    /** The listing has no email to send the contact code to, or the claimant's details are missing. */
+    CONTACT_EMAIL_UNAVAILABLE = 'CONTACT_EMAIL_UNAVAILABLE',
+    /** A contact code was emailed a few minutes ago. Wait before asking again. */
+    CONTACT_EMAIL_TOO_SOON = 'CONTACT_EMAIL_TOO_SOON',
+    /** This claim used all its contact code emails. A moderator calls instead. */
+    CONTACT_EMAIL_LIMIT = 'CONTACT_EMAIL_LIMIT',
     /** The uploaded document is missing, too large, or the wrong type. */
     CLAIM_DOCUMENT_INVALID = 'CLAIM_DOCUMENT_INVALID',
     /** A change request is already waiting for a moderator. */

@@ -18,6 +18,10 @@ export const OPEN_CLAIM_STATUSES: readonly ClaimStatus[] = [CLAIM_STATUS.DRAFT, 
 export const CLAIMANT_TEXT_MAX = 100
 export const DECISION_NOTE_MAX = 1000
 export const CONTACT_CODE_MAX_ATTEMPTS = 5
+/** Contact code emails per claim. After that, a moderator calls. */
+export const CONTACT_CODE_EMAIL_MAX = 5
+/** Minimum time between two contact code emails for one claim. */
+export const CONTACT_CODE_EMAIL_INTERVAL_MS = 10 * 60 * 1000
 
 const CLAIM_STATUS_TO_GQL: Record<ClaimStatus, ListingClaimStatus> = {
     draft: ListingClaimStatus.Draft,
@@ -113,6 +117,15 @@ export function isClaimableFacility(facility: {
     }
     return facility.city_id !== null
         && facility.verification_status !== FacilityVerificationStatus.UnverifiedLocation
+}
+
+/** True when the last contact code email is too recent for another one. */
+export function contactEmailTooSoon(emailedAt: string | Date | null, now = Date.now()): boolean {
+    if (emailedAt === null) {
+        return false
+    }
+    const sentAt = new Date(emailedAt).getTime()
+    return Number.isFinite(sentAt) && now - sentAt < CONTACT_CODE_EMAIL_INTERVAL_MS
 }
 
 /** A fresh 6-digit code, zero-padded. */

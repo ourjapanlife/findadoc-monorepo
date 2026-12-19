@@ -1756,9 +1756,13 @@ export type ListingClaim = {
   attested: Scalars['Boolean']['output'];
   claimantName?: Maybe<Scalars['String']['output']>;
   claimantTitle?: Maybe<Scalars['String']['output']>;
-  /** Code tries left. At 0 the step is locked until a moderator calls again. */
+  /** Code tries left. At 0 the step is locked until a new code is emailed or a moderator calls again. */
   contactCodeAttemptsLeft: Scalars['Int']['output'];
-  /** True once the email matched or the claimant typed the code a moderator read out on the phone. */
+  /** When the contact code was last emailed to the listing's email, or null. */
+  contactCodeEmailedAt?: Maybe<Scalars['String']['output']>;
+  /** How many more times the contact code can be emailed for this claim. */
+  contactCodeEmailsLeft: Scalars['Int']['output'];
+  /** True once the email matched or the claimant typed the code sent to the listing's email or read out on the phone. */
   contactVerified: Scalars['Boolean']['output'];
   createdDate: Scalars['String']['output'];
   decidedAt?: Maybe<Scalars['String']['output']>;
@@ -1767,10 +1771,12 @@ export type ListingClaim = {
   documentKind?: Maybe<ListingClaimDocumentKind>;
   /** True when the verified sign-in email is on the clinic website's domain. No call is needed then. */
   emailDomainMatched: Scalars['Boolean']['output'];
+  /** The email on the listing. The claimant can have the contact code sent there instead of a call. */
+  facilityEmail?: Maybe<Scalars['String']['output']>;
   facilityId: Scalars['ID']['output'];
   facilityNameEn: Scalars['String']['output'];
   facilityNameJa: Scalars['String']['output'];
-  /** The phone number on the listing. A moderator calls it to check the claimant works there. */
+  /** The phone number on the listing. A moderator may call it to check the claimant works there. */
   facilityPhone?: Maybe<Scalars['String']['output']>;
   hasDocument: Scalars['Boolean']['output'];
   id: Scalars['ID']['output'];
@@ -1800,7 +1806,7 @@ export type ListingClaimDocumentUploadUrl = {
 /** A listing claim as a moderator reviews it. */
 export type ListingClaimReview = {
   __typename?: 'ListingClaimReview';
-  /** True while a code from startListingClaimCall waits to be typed in. */
+  /** True while a code, emailed or from startListingClaimCall, waits to be typed in. */
   callCodeActive: Scalars['Boolean']['output'];
   claim: ListingClaim;
   /** The claimant's verified sign-in email. */
@@ -2036,7 +2042,7 @@ export type Mutation = {
    * The facility name and address are not changed.
    */
   confirmFacilityPlaceId: Facility;
-  /** The 6-digit code a moderator read out on the clinic's phone. Five wrong tries lock the step. */
+  /** The 6-digit code from the listing's email or a moderator's call. Five wrong tries lock the step. */
   confirmListingClaimContactCode: ListingClaim;
   /**
    * Create a short-lived upload URL for one booking file field.
@@ -2076,6 +2082,11 @@ export type Mutation = {
   deleteClinicInterpreter: DeleteResult;
   /** Delete a submission by ID. */
   deleteSubmission: DeleteResult;
+  /**
+   * Email a new 6-digit contact code to the email on the listing, so nobody has to call. It replaces
+   * the last code and resets the tries. Once every 10 minutes, and at most 5 times per claim.
+   */
+  emailListingClaimContactCode: ListingClaim;
   /**
    * Hide a facility from the public directory: search, its clinic page, hubs, the sitemap, and
    * doctor pages. It still takes bookings, so a clinic can test booking before it is listed.
@@ -2272,6 +2283,11 @@ export type MutationDeleteClinicInterpreterArgs = {
 
 export type MutationDeleteSubmissionArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationEmailListingClaimContactCodeArgs = {
+  claimId: Scalars['ID']['input'];
 };
 
 
@@ -4782,12 +4798,15 @@ export type ListingClaimResolvers<ContextType = any, ParentType extends Resolver
   claimantName?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   claimantTitle?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   contactCodeAttemptsLeft?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
+  contactCodeEmailedAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  contactCodeEmailsLeft?: Resolver<ResolversTypes['Int'], ParentType, ContextType>;
   contactVerified?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
   createdDate?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   decidedAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   decisionNote?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   documentKind?: Resolver<Maybe<ResolversTypes['ListingClaimDocumentKind']>, ParentType, ContextType>;
   emailDomainMatched?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  facilityEmail?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   facilityId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   facilityNameEn?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   facilityNameJa?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
@@ -4874,6 +4893,7 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   deleteClinicAvailabilityWindow?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicAvailabilityWindowArgs, 'id'>>;
   deleteClinicInterpreter?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicInterpreterArgs, 'id'>>;
   deleteSubmission?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteSubmissionArgs, 'id'>>;
+  emailListingClaimContactCode?: Resolver<ResolversTypes['ListingClaim'], ParentType, ContextType, RequireFields<MutationEmailListingClaimContactCodeArgs, 'claimId'>>;
   hideFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationHideFacilityArgs, 'id' | 'reason'>>;
   inviteClinicMember?: Resolver<ResolversTypes['ClinicMember'], ParentType, ContextType, RequireFields<MutationInviteClinicMemberArgs, 'input'>>;
   inviteProfessional?: Resolver<ResolversTypes['ManagedProfessional'], ParentType, ContextType, RequireFields<MutationInviteProfessionalArgs, 'input'>>;

@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 import { faker, fakerJA } from '@faker-js/faker'
 import {
     ClinicMemberRole,
@@ -8,6 +8,7 @@ import {
     ListingChangeRequestStatus,
     ListingClaimDocumentKind,
     ListingClaimStatus,
+    type ListingClaim,
     Locale,
     PaymentType,
     ProfessionalLicenseStatus,
@@ -16,6 +17,7 @@ import {
 } from '@findadoc/graphql'
 import type { User } from '../src/auth.js'
 import { bookingAccessFor } from '../src/booking/access.js'
+import type { OutboundEmail } from '../src/email/sesClient.js'
 import { db } from '../src/kyselyClient.js'
 import { listingAccessFor, type ListingAccess } from '../src/listing/access.js'
 import * as changeRequests from '../src/listing/changeRequests.js'
@@ -39,10 +41,10 @@ const createdFacilityIds: string[] = []
 const createdProfessionalIds: string[] = []
 let cityId = ''
 
-function contactFor(website: string): ContactInput {
+function contactFor(website: string, email: string | null): ContactInput {
     return {
         phone: '+81355550100',
-        email: faker.internet.exampleEmail(),
+        email,
         website,
         googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=35.65,139.74',
         address: {
@@ -59,14 +61,21 @@ function contactFor(website: string): ContactInput {
     }
 }
 
-async function insertFacility(options: { published: boolean, website?: string }): Promise<string> {
+async function insertFacility(options: {
+    published: boolean
+    website?: string
+    email?: string | null
+}): Promise<string> {
     const now = new Date().toISOString()
     const row = await db.insertInto('facilities')
         .values({
             code: null,
             name_en: faker.company.name(),
             name_ja: fakerJA.company.name(),
-            contact: contactFor(options.website ?? faker.internet.url()),
+            contact: contactFor(
+                options.website ?? faker.internet.url(),
+                options.email === undefined ? faker.internet.exampleEmail() : options.email
+            ),
             map_latitude: 35.65,
             map_longitude: 139.74,
             created_date: now,
@@ -402,6 +411,153 @@ describe('listing claims', () => {
     })
 })
 
+/** A claim with the claimant's details saved, ready for the contact check. */
+async function claimWithDetails(facilityId: string): Promise<{
+    claimId: string
+    access: ListingAccess
+    claimantName: string
+}> {
+    const access = await listingAccessFor(fakeUser())
+    const claimId = (await claimService.startListingClaim(facilityId, access)).data.id
+    const claimantName = faker.person.fullName()
+    await claimService.updateListingClaim({ claimId, claimantName, claimantTitle: '事務長', attest: true }, access)
+    return { claimId, access, claimantName }
+}
+
+const sentEmails: OutboundEmail[] = []
+
+async function recordEmail(message: OutboundEmail): Promise<void> {
+    sentEmails.push(message)
+}
+
+/** Asks for the contact code email, keeping what would have been sent. */
+function emailCode(claimId: string, access: ListingAccess): Promise<Result<ListingClaim>> {
+    return claimService.emailListingClaimContactCode(claimId, access, recordEmail)
+}
+
+function emailedCode(message: OutboundEmail | undefined): string {
+    const match = /確認コード: ([0-9]{6})/.exec(message?.textBody ?? '')
+    expect(match).not.toBeNull()
+    return match?.[1] ?? ''
+}
+
+/** Moves the last contact code email back in time, past the 10-minute wait. */
+async function backdateContactEmail(claimId: string): Promise<void> {
+    await db.updateTable('listing_claims')
+        .set({ contact_code_emailed_at: new Date(Date.now() - 11 * 60 * 1000).toISOString() })
+        .where('id', '=', claimId)
+        .execute()
+}
+
+describe('listing claim contact code by email', () => {
+    beforeEach(() => {
+        sentEmails.length = 0
+    })
+
+    it('emails the code to the listing email, and the code passes the contact check', async () => {
+        const listingEmail = faker.internet.exampleEmail()
+        const facilityId = await insertFacility({ published: true, email: listingEmail })
+        const { claimId, access, claimantName } = await claimWithDetails(facilityId)
+
+        const emailed = await emailCode(claimId, access)
+
+        expect(emailed.errors).toBeUndefined()
+        expect(emailed.data.facilityEmail).toBe(listingEmail)
+        expect(emailed.data.contactCodeEmailedAt).not.toBeNull()
+        expect(emailed.data.contactCodeEmailsLeft).toBe(4)
+        expect(sentEmails).toHaveLength(1)
+        expect(sentEmails[0]?.to).toBe(listingEmail)
+        expect(sentEmails[0]?.textBody).toContain(claimantName)
+        const confirmed = await claimService.confirmListingClaimContactCode(claimId, emailedCode(sentEmails[0]), access)
+        expect(confirmed.data.contactVerified).toBe(true)
+    })
+
+    it('waits 10 minutes between emails and stops after five', async () => {
+        const facilityId = await insertFacility({ published: true })
+        const { claimId, access } = await claimWithDetails(facilityId)
+
+        expect((await emailCode(claimId, access)).errors).toBeUndefined()
+        expect(errorCodes(await emailCode(claimId, access)))
+            .toEqual([ErrorCode.CONTACT_EMAIL_TOO_SOON])
+        for (let sent = 1; sent < 5; sent += 1) {
+            await backdateContactEmail(claimId)
+            expect((await emailCode(claimId, access)).errors).toBeUndefined()
+        }
+        await backdateContactEmail(claimId)
+
+        expect(errorCodes(await emailCode(claimId, access)))
+            .toEqual([ErrorCode.CONTACT_EMAIL_LIMIT])
+        expect(sentEmails).toHaveLength(5)
+    })
+
+    it('accepts only the newest code', async () => {
+        const facilityId = await insertFacility({ published: true })
+        const { claimId, access } = await claimWithDetails(facilityId)
+        await emailCode(claimId, access)
+        const first = emailedCode(sentEmails[0])
+        await backdateContactEmail(claimId)
+        await emailCode(claimId, access)
+        const second = emailedCode(sentEmails[1])
+
+        if (first !== second) {
+            expect(errorCodes(await claimService.confirmListingClaimContactCode(claimId, first, access)))
+                .toEqual([ErrorCode.CONTACT_CODE_WRONG])
+        }
+        expect((await claimService.confirmListingClaimContactCode(claimId, second, access)).data.contactVerified)
+            .toBe(true)
+    })
+
+    it('refuses a listing with no email, and a claim without the claimant details', async () => {
+        const noEmail = await claimWithDetails(await insertFacility({ published: true, email: null }))
+        expect(errorCodes(await emailCode(noEmail.claimId, noEmail.access)))
+            .toEqual([ErrorCode.CONTACT_EMAIL_UNAVAILABLE])
+
+        const access = await listingAccessFor(fakeUser())
+        const facilityId = await insertFacility({ published: true })
+        const claimId = (await claimService.startListingClaim(facilityId, access)).data.id
+        expect(errorCodes(await emailCode(claimId, access)))
+            .toEqual([ErrorCode.CONTACT_EMAIL_UNAVAILABLE])
+        expect(sentEmails).toEqual([])
+    })
+
+    it('lets only the claimant ask for the email', async () => {
+        const facilityId = await insertFacility({ published: true })
+        const { claimId } = await claimWithDetails(facilityId)
+        const other = await listingAccessFor(fakeUser())
+
+        expect(errorCodes(await emailCode(claimId, other)))
+            .toEqual([ErrorCode.NOT_FOUND])
+        expect(sentEmails).toEqual([])
+    })
+
+    it('sends nothing once the email domain already passed the check', async () => {
+        const domain = `clinic-${faker.string.alphanumeric(8).toLowerCase()}.jp`
+        const facilityId = await insertFacility({ published: true, website: `https://www.${domain}` })
+        const access = await listingAccessFor(fakeUser(`info@${domain}`))
+        const claimId = (await claimService.startListingClaim(facilityId, access)).data.id
+
+        const result = await emailCode(claimId, access)
+
+        expect(result.data.contactVerified).toBe(true)
+        expect(sentEmails).toEqual([])
+    })
+
+    it('gives the send back when the email fails', async () => {
+        const facilityId = await insertFacility({ published: true })
+        const { claimId, access } = await claimWithDetails(facilityId)
+        const failing = async (): Promise<void> => {
+            throw new Error('SES down')
+        }
+
+        expect(errorCodes(await claimService.emailListingClaimContactCode(claimId, access, failing)))
+            .toEqual([ErrorCode.INTERNAL_SERVER_ERROR])
+
+        const retried = await emailCode(claimId, access)
+        expect(retried.errors).toBeUndefined()
+        expect(retried.data.contactCodeEmailsLeft).toBe(4)
+    })
+})
+
 describe('managed listings', () => {
     it('saves the everyday fields at once for the owner', async () => {
         const { facilityId, owner } = await ownedFacility()
@@ -478,7 +634,7 @@ describe('managed listings', () => {
         const { facilityId, owner } = await ownedFacility()
         const requested = await listingService.requestListingChange({
             facilityId,
-            address: contactFor('https://example.com').address
+            address: contactFor('https://example.com', null).address
         }, await listingAccessFor(owner))
 
         const approval = { requestId: requested.data.id, approve: true }

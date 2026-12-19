@@ -35,6 +35,7 @@ const CLAIM_FIELDS = `
   facilityNameEn
   facilityNameJa
   facilityPhone
+  facilityEmail
   status
   claimantName
   claimantTitle
@@ -42,6 +43,8 @@ const CLAIM_FIELDS = `
   emailDomainMatched
   contactVerified
   contactCodeAttemptsLeft
+  contactCodeEmailedAt
+  contactCodeEmailsLeft
   documentKind
   hasDocument
   submittedAt
@@ -186,6 +189,16 @@ export async function confirmContactCode(claimId: string, code: string): Promise
       }
     `, { claimId, code }, WRITE)
     return result.ok ? { ok: true, data: result.data.confirmListingClaimContactCode } : result
+}
+
+/** Emails a new contact code to the email on the listing. */
+export async function emailContactCode(claimId: string): Promise<ListingResult<ListingClaim>> {
+    const result = await call<{ emailListingClaimContactCode: ListingClaim }>(gql`
+      mutation EmailContactCode($claimId: ID!) {
+        emailListingClaimContactCode(claimId: $claimId) { ${CLAIM_FIELDS} }
+      }
+    `, { claimId }, WRITE)
+    return result.ok ? { ok: true, data: result.data.emailListingClaimContactCode } : result
 }
 
 /** Asks for an upload URL, PUTs the file, and attaches it to the claim. */

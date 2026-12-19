@@ -1075,9 +1075,10 @@
             "checksHeading": "Contact check",
             "emailMatched": "The email is on the clinic website's domain ({host}).",
             "emailNotMatched": "The email is not on the clinic website's domain.",
-            "contactVerified": "Passed: the claimant typed the code from the phone call.",
+            "contactVerified": "Passed: the claimant typed the code sent to the listing's email or read out on a call.",
             "contactVerifiedByEmail": "Passed on its own, because the email is on the clinic website's domain.",
             "contactNotVerified": "Not passed yet. Code tries left: {count}.",
+            "codeEmailed": "The claimant had a code emailed to the listing's email on {date}. Call only if they cannot get it.",
             "documentHeading": "Document",
             "viewDocument": "View document",
             "documentFallback": "If the document did not open, use this link. It works for 5 minutes.",
@@ -1097,7 +1098,7 @@
         },
         "call": {
             "heading": "Phone check",
-            "why": "The claimant's email is not on the clinic website's domain, so call the clinic to check they work there.",
+            "why": "The claimant's email is not on the clinic website's domain. They can have a code emailed to the listing's email, so call only when that does not work: no email on the listing, or the claimant cannot get it.",
             "start": "Start phone check",
             "stepCall": "Call the clinic on the number on the listing, not a number the claimant gives you:",
             "noPhone": "No phone on the listing",
@@ -1107,7 +1108,7 @@
             "shownOnce": "This code shows only now and cannot be shown again. If you leave this page, start a new phone check.",
             "afterCall": "Once they have typed it in, refresh to see the check pass.",
             "refresh": "Refresh",
-            "earlierCode": "A code from an earlier call is still waiting. Starting a new phone check replaces it.",
+            "earlierCode": "A code from an earlier call or email is still waiting. Starting a new phone check replaces it.",
             "locked": "The claimant used all their tries. Starting a new phone check resets them."
         },
         "changes": {

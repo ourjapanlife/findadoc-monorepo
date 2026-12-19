@@ -619,6 +619,13 @@ const resolvers = {
             args.code,
             await listingAccessForContext(context)
         ))),
+        emailListingClaimContactCode: withAuthenticatedUser(async (
+            _parent: unknown,
+            args: { claimId: string },
+            context: UserContext
+        ): Promise<gqlType.ListingClaim> => resultData(
+            await claimService.emailListingClaimContactCode(args.claimId, await listingAccessForContext(context))
+        )),
         submitListingClaim: withAuthenticatedUser(async (
             _parent: unknown,
             args: { claimId: string },

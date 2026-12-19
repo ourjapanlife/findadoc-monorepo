@@ -1,8 +1,8 @@
 import { ListingClaimStatus, type ListingClaim } from '@findadoc/graphql'
 
 /**
- * The claimant's steps before sending, in order (apps/server/docs/listing-claims.md). The phone
- * check comes after: a moderator calls the listed number once the claim is in the queue.
+ * The claimant's steps before sending, in order (apps/server/docs/listing-claims.md). The contact
+ * check comes after: a code emailed to the listing's email, or a moderator's call to its phone.
  */
 export const CLAIM_STEPS = ['details', 'document', 'review'] as const
 
@@ -44,7 +44,7 @@ export function visibleClaimStep(claim: ClaimProgress, requested: unknown): Clai
     return CLAIM_STEPS.indexOf(asked) <= CLAIM_STEPS.indexOf(next) ? asked : next
 }
 
-/** True while a sent claim waits for the moderator's call and the claimant's code. */
+/** True while a sent claim waits for the claimant's contact code. */
 export function awaitsContactCode(claim: Pick<ListingClaim, 'status' | 'contactVerified'>): boolean {
     return claim.status === ListingClaimStatus.Pending && !claim.contactVerified
 }
@@ -61,4 +61,44 @@ export function claimDocumentProblem(file: Pick<File, 'type' | 'size'>): 'type' 
         return 'size'
     }
     return null
+}
+
+type ContactClaim = Pick<
+    ListingClaim,
+    | 'status'
+    | 'contactVerified'
+    | 'emailDomainMatched'
+    | 'facilityEmail'
+    | 'facilityPhone'
+    | 'contactCodeEmailedAt'
+    | 'contactCodeEmailsLeft'
+>
+
+/** Where the contact check stands, as the claim page says it. */
+export type ContactCheckState = 'emailMatched' | 'verified' | 'emailed' | 'canEmail' | 'willCall' | 'willContact'
+
+export function contactCheckState(claim: ContactClaim): ContactCheckState {
+    if (claim.emailDomainMatched) {
+        return 'emailMatched'
+    }
+    if (claim.contactVerified) {
+        return 'verified'
+    }
+    if (hasListingEmail(claim) && claim.contactCodeEmailsLeft > 0) {
+        return isPresent(claim.contactCodeEmailedAt) ? 'emailed' : 'canEmail'
+    }
+    return isPresent(claim.facilityPhone) ? 'willCall' : 'willContact'
+}
+
+/** True when the claimant can have a code emailed now: a sent claim, an email on the listing, sends left. */
+export function canEmailContactCode(claim: ContactClaim): boolean {
+    return awaitsContactCode(claim) && hasListingEmail(claim) && claim.contactCodeEmailsLeft > 0
+}
+
+function hasListingEmail(claim: Pick<ListingClaim, 'facilityEmail'>): boolean {
+    return isPresent(claim.facilityEmail)
+}
+
+function isPresent(value: string | null | undefined): value is string {
+    return typeof value === 'string' && value !== ''
 }

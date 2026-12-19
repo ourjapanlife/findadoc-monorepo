@@ -10,6 +10,7 @@ import type {
 } from '@findadoc/graphql'
 import { sql, type Selectable, type Transaction } from 'kysely'
 import { MEMBERSHIP_ROLE } from '../booking/access.js'
+import { sendTransactionalEmail, type OutboundEmail } from '../email/sesClient.js'
 import { db } from '../kyselyClient.js'
 import { errorLogFields, logger } from '../logger.js'
 import { ErrorCode, type Result } from '../result.js'
@@ -24,11 +25,14 @@ import {
 } from '../storage/claimDocumentStorage.js'
 import { deleteBookingObject, localBookingContentType } from '../storage/objectStorage.js'
 import type { Database, ListingClaimsTable } from '../typeDefs/kyselyTypes.js'
+import { isValidEmail } from '../../utils/stringUtils.js'
 import { UUID_REGEX } from '../validation/validateFacility.js'
 import { isListingMember, type ListingAccess } from './access.js'
+import { claimContactCodeEmail } from './claimEmail.js'
 import {
     CLAIM_STATUS,
     CLAIMANT_TEXT_MAX,
+    CONTACT_CODE_EMAIL_MAX,
     CONTACT_CODE_MAX_ATTEMPTS,
     DECISION_NOTE_MAX,
     OPEN_CLAIM_STATUSES,
@@ -36,6 +40,7 @@ import {
     claimStatusFromGql,
     claimStatusToGql,
     contactCodeMatches,
+    contactEmailTooSoon,
     documentKindFromGql,
     documentKindToGql,
     emailMatchesWebsite,
@@ -81,6 +86,7 @@ function claimFromRow(row: ClaimRow): ListingClaim {
         facilityNameEn: row.name_en,
         facilityNameJa: row.name_ja,
         facilityPhone: contact?.phone ?? null,
+        facilityEmail: listingEmail(row.contact),
         status: claimStatusToGql(row.status),
         claimantName: row.claimant_name,
         claimantTitle: row.claimant_title,
@@ -88,6 +94,10 @@ function claimFromRow(row: ClaimRow): ListingClaim {
         emailDomainMatched: row.email_domain_matched,
         contactVerified: isContactVerified(row),
         contactCodeAttemptsLeft: Math.max(0, CONTACT_CODE_MAX_ATTEMPTS - row.contact_code_attempts),
+        contactCodeEmailedAt: row.contact_code_emailed_at === null
+            ? null
+            : new Date(row.contact_code_emailed_at).toISOString(),
+        contactCodeEmailsLeft: Math.max(0, CONTACT_CODE_EMAIL_MAX - row.contact_code_emails),
         documentKind: documentKindToGql(row.document_kind),
         hasDocument: row.document_object_key !== null,
         submittedAt: row.submitted_at,
@@ -95,6 +105,12 @@ function claimFromRow(row: ClaimRow): ListingClaim {
         decisionNote: row.status === CLAIM_STATUS.REJECTED ? row.decision_note : null,
         createdDate: row.created_date
     }
+}
+
+/** The email on the listing, when it is a usable address. The contact code email goes only there. */
+function listingEmail(contact: unknown): string | null {
+    const email = storedContactInput(contact)?.email?.trim() ?? ''
+    return email !== '' && isValidEmail(email) ? email : null
 }
 
 function reviewFromRow(row: ClaimRow): ListingClaimReview {
@@ -309,7 +325,7 @@ export async function confirmListingClaimContactCode(
     code: string,
     access: ListingAccess
 ): Promise<Result<ListingClaim>> {
-    // The phone check may happen after the claim is sent: a moderator calls once it is in the queue.
+    // The contact check may finish after the claim is sent.
     const open = await ownOpenClaim(claimId, access)
     if (open.hasErrors) {
         return open as Result<never>
@@ -335,6 +351,86 @@ export async function confirmListingClaimContactCode(
         .where('id', '=', claim.id)
         .where('contact_code_hash', '=', claim.contact_code_hash)
         .execute()
+    return ok(await reload(claim.id))
+}
+
+/**
+ * Emails a new contact code to the email on the listing, so the check needs no phone call. Only
+ * the claimant asks for it, at most CONTACT_CODE_EMAIL_MAX times and once every 10 minutes. The
+ * email names the claimant, so whoever reads the clinic's mail knows who asked. Tests pass `send`.
+ */
+export async function emailListingClaimContactCode(
+    claimId: string,
+    access: ListingAccess,
+    send: (message: OutboundEmail) => Promise<unknown> = sendTransactionalEmail
+): Promise<Result<ListingClaim>> {
+    const open = await ownOpenClaim(claimId, access)
+    if (open.hasErrors) {
+        return open as Result<never>
+    }
+    const claim = open.data
+    if (isContactVerified(claim)) {
+        return ok(claimFromRow(claim))
+    }
+    const to = listingEmail(claim.contact)
+    if (to === null || claim.claimant_name === null || claim.claimant_title === null) {
+        return refused('claimId', ErrorCode.CONTACT_EMAIL_UNAVAILABLE, 400)
+    }
+    if (claim.contact_code_emails >= CONTACT_CODE_EMAIL_MAX) {
+        return refused('claimId', ErrorCode.CONTACT_EMAIL_LIMIT, 429)
+    }
+    if (contactEmailTooSoon(claim.contact_code_emailed_at)) {
+        return refused('claimId', ErrorCode.CONTACT_EMAIL_TOO_SOON, 429)
+    }
+
+    const code = newContactCode()
+    const codeHash = hashContactCode(claim.id, code)
+    // Compare-and-set on the email count, so two quick requests send one email.
+    const updated = await db.updateTable('listing_claims')
+        .set({
+            contact_code_hash: codeHash,
+            contact_code_attempts: 0,
+            contact_code_emailed_at: sql`now()`,
+            contact_code_emails: claim.contact_code_emails + 1,
+            updated_date: sql`now()`
+        })
+        .where('id', '=', claim.id)
+        .where('status', 'in', OPEN_CLAIM_STATUSES)
+        .where('contact_verified_at', 'is', null)
+        .where('contact_code_emails', '=', claim.contact_code_emails)
+        .executeTakeFirst()
+    if (Number(updated.numUpdatedRows) !== 1) {
+        return refused('claimId', ErrorCode.LISTING_CLAIM_STATUS_CHANGED, 409)
+    }
+
+    const email = claimContactCodeEmail({
+        clinicNameJa: claim.name_ja,
+        clinicNameEn: claim.name_en,
+        claimantName: claim.claimant_name,
+        claimantTitle: claim.claimant_title,
+        code
+    })
+    try {
+        await send({ to, ...email })
+    } catch (error) {
+        logger.error('Listing claim contact code email failed', {
+            claimId: claim.id,
+            ...errorLogFields(error)
+        })
+        // Give the send back, so the claimant can try again at once.
+        await db.updateTable('listing_claims')
+            .set({
+                contact_code_hash: claim.contact_code_hash,
+                contact_code_attempts: claim.contact_code_attempts,
+                contact_code_emailed_at: claim.contact_code_emailed_at,
+                contact_code_emails: claim.contact_code_emails
+            })
+            .where('id', '=', claim.id)
+            .where('contact_code_hash', '=', codeHash)
+            .execute()
+        return refused('claimId', ErrorCode.INTERNAL_SERVER_ERROR, 502)
+    }
+    logger.info(`listing claim ${claim.id} contact code emailed`)
     return ok(await reload(claim.id))
 }
 

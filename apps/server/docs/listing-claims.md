@@ -15,12 +15,13 @@ section of `apps/docs/docs/development/listing-verification.md`.
 | Step | What the claimant gives | Stored |
 | --- | --- | --- |
 | 1. Who you are | Full name, job title (院長, 事務長, and so on), and an attestation that they may act for the clinic | `claimant_name`, `claimant_title`, `attested_at` |
-| 2. Contact check | Automatic when the verified sign-in email is on the clinic website's domain. Otherwise a moderator phones the number already on the listing and reads a 6-digit code to the claimant, who types it in. | `email_domain_matched`, `contact_code_hash`, `contact_verified_at` |
+| 2. Contact check | Automatic when the verified sign-in email is on the clinic website's domain. Otherwise the claimant has a 6-digit code emailed to the email already on the listing and types it in. Without a listing email, a moderator phones the number on the listing and reads the code instead. | `email_domain_matched`, `contact_code_hash`, `contact_code_emailed_at`, `contact_code_emails`, `contact_verified_at` |
 | 3. One document | 保険医療機関指定通知書, a copy of the 診療所開設届, or 履歴事項全部証明書. PDF, JPEG, or PNG, 8 MB at most. | `document_object_key`, `document_kind` |
 
 A claim is `draft` until it has steps 1 and 3; the claimant then sends it and it is `pending`.
-Step 2 can finish either before or after sending: a moderator calls once the claim is in the queue,
-and the claimant types the code on the claim's page. A moderator approves or rejects it in the
+Step 2 can finish either before or after sending: the clinics app offers the email once the claim is
+sent, a moderator calls only when the email cannot work, and the claimant types the code on the
+claim's page. A moderator approves or rejects it in the
 admin app (`/claims/{id}`), and can approve only once step 2 has passed. Approval, in one
 transaction:
 
@@ -28,12 +29,15 @@ transaction:
 2. adds a claimed `owner` row to `clinic_memberships` for the claimant's Auth0 `sub`;
 3. writes `facility_verifications` (who, when, which claim).
 
-The contact code is never sent by email and is not stored in clear: the moderator sees it in the
-admin app while the claim is waiting for a call, and the API keeps its hash. Five wrong codes lock
-the step until a moderator resets it.
+The contact code is sent only to the listing's own email, never to the claimant's sign-in email,
+and is not stored in clear: the API keeps its hash. The email names the claimant and their role, so
+whoever reads the clinic's mail knows who asked. A claim gets at most 5 emails, one every 10
+minutes. A moderator who calls sees the code in the admin app once. An emailed code and a call code
+share one slot, and the newer replaces the older. Five wrong codes lock the step until a new email
+or call resets it.
 
-The phone number that counts is the one on the listing before the claim. A claimant cannot change
-the listing's phone until the claim is approved.
+The email and phone that count are the ones on the listing before the claim. A claimant cannot
+change them until the claim is approved.
 
 ## Booking and listing are separate
 

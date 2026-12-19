@@ -543,6 +543,8 @@ export interface ListingClaimsTable {
     email_domain_matched: Generated<boolean>
     contact_code_hash: string | null
     contact_code_attempts: Generated<number>
+    contact_code_emailed_at: string | null
+    contact_code_emails: Generated<number>
     contact_verified_at: string | null
     document_kind: string | null
     document_object_key: string | null

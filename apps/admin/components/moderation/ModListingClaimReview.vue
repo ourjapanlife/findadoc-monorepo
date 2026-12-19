@@ -209,6 +209,20 @@
                             {{ t(claimContactKey(claim), { count: claim.contactCodeAttemptsLeft }) }}
                         </span>
                     </li>
+                    <li
+                        v-if="!claim.contactVerified && claim.contactCodeEmailedAt"
+                        class="flex items-start gap-2"
+                        data-testid="mod-claim-code-emailed"
+                    >
+                        <span
+                            class="text-primary-text-muted"
+                            aria-hidden="true"
+                        >✉</span>
+                        <span class="text-primary-text">
+                            {{ t('verification.claim.codeEmailed', {
+                                date: formatToReadableDate(claim.contactCodeEmailedAt, locale) }) }}
+                        </span>
+                    </li>
                 </ul>
             </section>
 

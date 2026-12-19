@@ -251,7 +251,7 @@
                 </section>
             </template>
 
-            <!-- Sent: the phone check, then a moderator's decision. -->
+            <!-- Sent: the contact check, then a moderator's decision. -->
             <section
                 v-else-if="claim.status === ListingClaimStatus.Pending"
                 class="card flex flex-col gap-4 p-5 shadow-card landscape:p-6"
@@ -264,6 +264,19 @@
                     {{ t('listing.claim.pendingHelp', { date: formatDate(claim.submittedAt) }) }}
                 </p>
                 <ClaimContactNotice :claim="claim" />
+                <button
+                    v-if="canEmailContactCode(claim)"
+                    type="button"
+                    class="btn self-start"
+                    :class="claim.contactCodeEmailedAt ? 'btn-secondary btn-sm' : 'btn-primary'"
+                    :disabled="busy"
+                    :aria-busy="busy"
+                    data-testid="claim-email-code"
+                    @click="emailCode"
+                >
+                    <ButtonSpinner v-if="busy" />
+                    {{ claim.contactCodeEmailedAt ? t('listing.contact.emailAgain') : t('listing.contact.emailButton') }}
+                </button>
                 <form
                     v-if="awaitsContactCode(claim) && claim.contactCodeAttemptsLeft > 0"
                     class="flex flex-col gap-2"
@@ -381,6 +394,7 @@ import ClaimContactNotice from '~/components/listing/ClaimContactNotice.vue'
 import {
     CLAIM_STEPS,
     awaitsContactCode,
+    canEmailContactCode,
     canSubmitClaim,
     claimDocumentProblem,
     completedClaimSteps,
@@ -392,6 +406,7 @@ import { listingErrorMessage } from '~/utils/listingErrors'
 import { CLAIM_DOCUMENT_KINDS, claimStatusKey, documentKindKey } from '~/utils/listingLabels'
 import {
     confirmContactCode,
+    emailContactCode,
     fetchMyClaim,
     type ListingResult,
     submitListingClaim,
@@ -402,9 +417,9 @@ import {
 
 /**
  * `/claim/{claimId}`: one claim, step by step (apps/server/docs/listing-claims.md). A draft walks
- * through who you are and one document, then sends. While a sent claim waits, a moderator calls
- * the number on the listing and reads a code to type here, unless the sign-in email is on the
- * clinic website's domain.
+ * through who you are and one document, then sends. While a sent claim waits, the claimant has a
+ * code emailed to the listing's email and types it here; without one, a moderator calls the
+ * listing's phone with the code. A sign-in email on the clinic website's domain needs neither.
  */
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -522,6 +537,12 @@ async function submit(): Promise<void> {
 /** The code as ASCII digits: a Japanese keyboard may type full-width ones. */
 function asciiDigits(value: string): string {
     return value.trim().replace(/[０-９]/g, digit => String.fromCharCode(digit.charCodeAt(0) - 0xFEE0))
+}
+
+async function emailCode(): Promise<void> {
+    if (await run(() => emailContactCode(claimId.value))) {
+        toast.success(t('listing.contact.emailSent'))
+    }
 }
 
 async function confirmCode(): Promise<void> {

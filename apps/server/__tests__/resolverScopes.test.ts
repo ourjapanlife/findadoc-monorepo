@@ -46,6 +46,7 @@ const signedInFields = new Set([
     'createListingClaimDocumentUploadUrl',
     'setListingClaimDocument',
     'confirmListingClaimContactCode',
+    'emailListingClaimContactCode',
     'submitListingClaim',
     'withdrawListingClaim',
     'updateManagedListing',

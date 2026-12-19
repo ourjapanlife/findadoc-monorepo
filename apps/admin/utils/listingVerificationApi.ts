@@ -56,6 +56,7 @@ const CLAIM_REVIEW_FIELDS = `
         emailDomainMatched
         contactVerified
         contactCodeAttemptsLeft
+        contactCodeEmailedAt
         documentKind
         hasDocument
         submittedAt
