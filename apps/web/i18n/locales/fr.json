@@ -137,7 +137,7 @@
   "privacyPage": {
     "heading": "Politique de confidentialité",
     "subheading": "Ce que nous collectons, pourquoi, avec qui nous le partageons, et comment nous contacter au sujet de vos informations.",
-    "date": "Date d'entrée en vigueur : 10 décembre 2026",
+    "date": "Date d'entrée en vigueur : 19 décembre 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Qui nous sommes",
@@ -150,7 +150,8 @@
         "p3": "Suggestion d'une clinique ou d'un médecin : nous recevons ce que vous saisissez, par exemple un lien Google Maps, des noms, les langues parlées et des remarques. N'y mettez pas d'informations sur votre propre santé.",
         "p4": "Prise de rendez-vous : lorsqu'une clinique reçoit des demandes de rendez-vous via Find a Doc, Japan, nous collectons ce que son formulaire demande. Cela peut inclure votre nom, votre adresse e-mail, votre numéro de téléphone, votre date de naissance, votre genre, le motif de consultation, l'horaire choisi et des fichiers comme une photo de vous et de votre carte d'assurance maladie ou de votre certificat d'éligibilité. La prise de rendez-vous n'est proposée qu'aux personnes qui se trouvent au Japon au moment de l'envoi de la demande.",
         "p5": "Le motif de consultation est une information de santé, que l'APPI considère comme une information personnelle nécessitant une attention particulière. Nous ne la collectons que lorsque vous envoyez vous-même le formulaire, après avoir coché une case par laquelle vous consentez à ce que nous la collections et la transmettions à la clinique choisie. Nous enregistrons la date et l'heure de ce consentement.",
-        "p6": "Comptes et informations techniques : les modérateurs et le personnel des cliniques se connectent via Auth0, qui nous transmet leur nom, leur adresse e-mail et un identifiant de compte. Nos serveurs enregistrent les adresses IP et le détail des requêtes pour assurer le fonctionnement du service et prévenir les abus."
+        "p6": "Comptes et informations techniques : les modérateurs et le personnel des cliniques se connectent via Auth0, qui nous transmet leur nom, leur adresse e-mail et un identifiant de compte. Nos serveurs enregistrent les adresses IP et le détail des requêtes pour assurer le fonctionnement du service et prévenir les abus.",
+        "p7": "SMS : si la clinique les propose et que vous cochez SMS en réservant, nous utilisons le numéro de téléphone indiqué pour vous envoyer des SMS au sujet de cette réservation : un code à usage unique qui confirme le numéro, un accusé de réception avec votre lien de réservation privé, un lien vers les informations de paiement lorsque la consultation doit être payée d'avance, et la réponse de la clinique, avec sa note si elle en a laissé une. Un SMS indique le nom de la clinique et l'heure du rendez-vous : toute personne qui peut lire les messages de votre téléphone peut donc savoir que vous y avez un rendez-vous. Les SMS ne contiennent aucune autre de vos réponses."
       },
       "use": {
         "heading": "3. Comment nous les utilisons",
@@ -161,14 +162,16 @@
         "p1": "La clinique auprès de laquelle vous prenez rendez-vous reçoit votre demande, vos réponses et vos fichiers, et les traite selon ses propres obligations de professionnel de santé.",
         "p2": "Des prestataires font fonctionner une partie du service pour nous et ne peuvent utiliser les informations qu'à cette fin : Amazon Web Services (hébergement, base de données, stockage de fichiers et e-mail, à Tokyo), Auth0 by Okta (connexion), Sentry (rapports d'erreurs, sans nom ni adresse e-mail), Umami (comptage des visites et des filtres de recherche utilisés, sans cookie ni donnée personnelle), Google Maps (la carte des résultats de recherche), ainsi que Google Ads et Google Analytics (uniquement après acceptation des cookies).",
         "p3": "Google, Auth0 et Sentry peuvent traiter des informations hors du Japon, principalement aux États-Unis. Nous choisissons des prestataires qui protègent les informations personnelles à un niveau équivalent à l'APPI. Contactez-nous pour obtenir des précisions sur un prestataire et le pays concerné.",
-        "p4": "Nous ne communiquons des informations personnelles à des tiers qu'avec votre consentement ou lorsque la loi l'exige."
+        "p4": "Nous ne communiquons des informations personnelles à des tiers qu'avec votre consentement ou lorsque la loi l'exige.",
+        "p5": "Les SMS sont envoyés par Amazon Web Services à Tokyo. Pour arriver sur votre téléphone, un SMS passe par des opérateurs mobiles et par les partenaires d'Amazon Web Services, dont certains peuvent se trouver hors du Japon. Un SMS envoyé à un numéro d'un autre pays est remis par un opérateur de ce pays."
       },
       "retention": {
         "heading": "5. Durée de conservation",
         "p1": "Les photos de cartes d'assurance et autres pièces d'identité envoyées avec un rendez-vous sont supprimées 30 jours après leur envoi. Les autres fichiers de rendez-vous sont supprimés au bout d'un an, et les fichiers d'une demande jamais envoyée au bout de 24 heures.",
         "p2": "Vos réponses au formulaire de rendez-vous, comme votre nom, vos coordonnées, votre date de naissance et le motif de la visite, sont supprimées 90 jours après la fin du rendez-vous. Si le rendez-vous est annulé ou si la clinique refuse la demande, elles sont supprimées immédiatement. Les réponses à une demande sans horaire de rendez-vous sont supprimées 90 jours après son envoi, et une note jointe à une annulation ou à un refus est supprimée 90 jours après cette annulation ou ce refus, ou 90 jours après l'horaire du rendez-vous si cette date est antérieure. Ensuite, nous gardons la demande sans ces réponses : la clinique, le médecin et le service, les langues demandées, la langue du site que vous avez utilisée, l'horaire et le statut du rendez-vous, et les dates (par exemple celle de votre consentement). La clinique conserve ses propres dossiers médicaux selon ses propres obligations légales. Les informations de compte sont conservées tant que le compte est actif. Vous pouvez nous demander de supprimer vos informations plus tôt (section 8).",
         "p3": "Les remarques que vous ajoutez en suggérant une clinique ou un médecin sont supprimées 90 jours après qu'un modérateur a accepté ou refusé la suggestion. Sans décision, elles sont supprimées un an après leur envoi. Le reste de la suggestion, comme les informations sur la clinique et le médecin, est conservé.",
-        "p4": "La suppression a lieu une fois par jour : les informations peuvent donc rester jusqu'à un jour de plus après la fin de leur délai."
+        "p4": "Le code à usage unique qui confirme votre numéro de téléphone est supprimé 24 heures après son envoi. Votre numéro de téléphone fait partie de vos réponses de réservation et il est supprimé avec elles.",
+        "p5": "La suppression a lieu une fois par jour : les informations peuvent donc rester jusqu'à un jour de plus après la fin de leur délai."
       },
       "cookies": {
         "heading": "6. Cookies et mesure publicitaire",

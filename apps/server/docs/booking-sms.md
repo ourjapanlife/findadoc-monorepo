@@ -53,8 +53,9 @@ These are account settings in SNS (Tokyo, `ap-northeast-1`). CDK does not manage
 1. **Leave the SMS sandbox.** A new account can only text numbers it has verified. In the SNS console, open **Text messaging (SMS)** and request production access. That opens a support case.
 2. **Raise the monthly spend limit.** The default is USD 1, which runs out after a few texts. Ask for the limit in the same case, then set it under **Text messaging preferences**. Each text costs about USD 0.08 to a Japanese number. A Japanese text with a link is two or three segments, and each segment is charged.
 3. **Set the default message type to Transactional** in the same preferences. The API also sends it on every message.
-4. Deploy, then set `SMS_ENABLED=true` in `apps/server/.env.prod` and deploy again.
-5. An admin turns SMS on per clinic in the admin app (`/clinics/{facilityId}`). Owners see it read-only, because it is meant to be a paid add-on (`canChangeSms` in `src/booking/sms.ts`).
+4. **Check the privacy policy.** Section 2 of `privacyPage` says what is texted, section 4 that delivery can pass outside Japan, and section 5 how long codes are kept. It must be live, with a person's sign-off on the wording, before the first real text.
+5. Deploy, then set `SMS_ENABLED=true` in `apps/server/.env.prod` and deploy again.
+6. An admin turns SMS on per clinic in the admin app (`/clinics/{facilityId}`). Owners see it read-only, because it is meant to be a paid add-on (`canChangeSms` in `src/booking/sms.ts`).
 
 Test with your own mobile on the showcase clinic before you tell a clinic it is on.
 
