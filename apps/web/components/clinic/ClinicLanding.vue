@@ -449,7 +449,7 @@ import {
     clinicSubdomainUrl,
     removeInheritedHeadTags
 } from '~/utils/clinicLanding'
-import { bookingClinicPath, findadocBookUrl } from '~/utils/booking/paths'
+import { bookPageUrl } from '@findadoc/web-base/utils/booking/bookUrl'
 import { fetchClinicSite } from '~/utils/clinicSiteQuery'
 import { clinicThemeVars } from '@findadoc/web-base/utils/clinicTheme'
 import { DEFAULT_LOCALE_CODE, localizedPath } from '@findadoc/web-base/utils/localePath'
@@ -550,18 +550,13 @@ const sections = computed(() => [
 function onBook() {
     track('Clinic landing book')
     const localeCode = String(locale.value)
-    const clinicId = bookingClinicId
-    if (clinicLandingHostSlug(hostname) === props.slug) {
-        // The preview cookie is per host. This visitor passed the gate here, so carry
-        // `?preview=1` to Find a Doc, whose Book page has the same gate.
-        void navigateTo(findadocBookUrl(clinicId, {
-            localeCode,
-            requestHost: host,
-            preview: mode === 'preview' ? '1' : undefined
-        }), { external: true })
-        return
-    }
-    void navigateTo(bookingClinicPath(clinicId, localeCode))
+    // The preview cookie is per host. This visitor passed the gate here, so carry
+    // `?preview=1` to the book app, which has the same gate.
+    void navigateTo(bookPageUrl(bookingClinicId, {
+        localeCode,
+        requestHost: host,
+        preview: mode === 'preview' ? '1' : undefined
+    }), { external: true })
 }
 
 const shareImage = clinicLandingShareImage(landing.shareImagePath)

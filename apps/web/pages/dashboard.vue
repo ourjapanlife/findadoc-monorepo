@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { createError, definePageMeta, navigateTo } from '#imports'
 import { useClinicLandingMode, useRequestHost } from '~/composables/useClinicLanding'
-import { fetchBookingForm } from '~/utils/booking/formQuery'
-import { findadocClinicDashboardUrl } from '~/utils/booking/paths'
+import { fetchClinicHostTarget, findadocClinicDashboardUrl } from '~/utils/clinicHostTargets'
 import { clinicLandingHostSlug } from '~/utils/clinicLanding'
 
 /**
@@ -21,7 +20,7 @@ const slug = clinicLandingHostSlug(hostname)
 if (mode === 'off' || slug === undefined) {
     await navigateTo(findadocClinicDashboardUrl(null, host), { replace: true, external: true })
 } else {
-    const loaded = await fetchBookingForm(slug)
+    const loaded = await fetchClinicHostTarget(slug)
     if (loaded === null || loaded.facilityId === null || loaded.facilityId === undefined) {
         throw createError({ statusCode: 404, statusMessage: 'Page not found' })
     }

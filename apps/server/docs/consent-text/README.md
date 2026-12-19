@@ -9,7 +9,7 @@ holds that name. A null version is a request sent before versions were stored;
 Do not edit a file once it has shipped. New wording gets a new file, a new
 `CURRENT_CONSENT_TEXT_VERSION` in `src/booking/consentText.ts`, and the new
 locale strings under `bookingPage.healthDataConsent` in every file in
-`apps/web/i18n/locales`. `__tests__/consentText.test.ts` fails when the English
+`apps/book/i18n/locales`. `__tests__/consentText.test.ts` fails when the English
 or Japanese locale string differs from the current file.
 
 The other 11 locales are translations of the English text. They are not frozen

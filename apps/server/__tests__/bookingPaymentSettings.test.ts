@@ -15,6 +15,7 @@ import type { BookingAccess } from '../src/booking/access.js'
 import { SHOWCASE_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
 import * as notifications from '../src/booking/notifications.js'
 import { PAYPAY_QR_CONTENT_ID } from '../src/booking/paymentEmailCopy.js'
+import { bookOrigin } from '../src/booking/links.js'
 import { pendingPaymentEmail } from '../src/booking/paymentEmail.js'
 import { writeEmailPreview } from '../src/email/emailPreview.js'
 import { sendTransactionalEmail } from '../src/email/sesClient.js'
@@ -354,7 +355,7 @@ describe('booking payment settings', () => {
             startsAt: faker.date.soon({ days: 30 }),
             durationMinutes: 30,
             reference: 'booking-1',
-            manageUrl: 'https://www.findadoc.jp/book/manage#token'
+            manageUrl: 'https://book.findadoc.jp/manage#token'
         }
 
         it('attaches the clinic QR inline for PayPay, and only for PayPay', async () => {
@@ -576,7 +577,9 @@ describe('submitting an online consult request', () => {
         expect(patientNotice?.email.textBody).toContain('Initial fee: ¥5,000')
         expect(patientNotice?.email.textBody).toContain(`口座番号: ${BANK.accountNumber}`)
         expect(patientNotice?.email.textBody).not.toContain('https://example.com/pay')
-        expect(patientNotice?.email.textBody).toContain('/book/manage#')
+        // The manage link is in the book app, not on the site.
+        expect(patientNotice?.email.textBody).toContain(`${bookOrigin()}/manage#`)
+        expect(patientNotice?.email.textBody).not.toContain('/book/manage')
     })
 })
 

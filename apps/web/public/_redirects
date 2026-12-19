@@ -27,13 +27,17 @@
 /:locale/login      /:locale    301
 /:locale/login/*    /:locale    301
 
+# Booking moved to Find a Doc Book, which keeps the locale prefix. The manage
+# link's token is in the #fragment, which the browser keeps across the redirect.
+# `/book` itself stays: on a clinic hostname it bounces to that clinic's Book page.
+/book/*             https://book.findadoc.jp/:splat          301
+/:locale/book/*     https://book.findadoc.jp/:locale/:splat  301
+
 /u/*                /200.html   200
 /book               /200.html   200
-/book/*             /200.html   200
 /dashboard          /200.html   200
 /:locale/u/*        /200.html   200
 /:locale/book       /200.html   200
-/:locale/book/*     /200.html   200
 /:locale/dashboard  /200.html   200
 
 # Clinic and doctor HTML is generated for en-US and ja-JP only. Hub and facet

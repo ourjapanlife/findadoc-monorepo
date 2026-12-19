@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { expect, type Browser, type BrowserContext, type Page, type TestInfo } from '@playwright/test'
 import { blockProductionApi, test } from './fixtures'
 
-// The patient side books on the site, so these helpers stay with the site's booking specs.
+// The patient side books in the book app, so these helpers stay with its booking specs.
 import {
     SHOWCASE_FACILITY_ID,
     bookFirstOpenStart,
@@ -16,20 +16,19 @@ import {
     offeredStarts,
     type Booking,
     type Patient
-} from '../../../web/tests/e2e/booking'
-import { consentDeniedCookie } from '../../../web/tests/e2e/fixtures'
+} from '../../../book/tests/e2e/booking'
 
 /**
  * The clinic side of booking: a request shows as Requested, the clinic confirms
  * or declines it, the calendar shows it, and a patient's cancel reaches the dashboard.
- * Patients book on the site (E2E_SITE_URL, the site's e2e server by default), so it must be
+ * Patients book in the book app (E2E_BOOK_URL, its e2e server by default), so it must be
  * running too. Runs in the signed-in project. The Auth0 test user is made an owner of the showcase
  * clinic on the local database first, as a claimed invite would. Moderators get no
  * booking access (booking-access.md), so the moderation role alone would not do.
  */
 
 const STORAGE_STATE = 'playwright/.auth/clinic-owner.json'
-const SITE_URL = process.env.E2E_SITE_URL ?? 'http://localhost:4242'
+const BOOK_URL = process.env.E2E_BOOK_URL ?? 'http://localhost:3003'
 const dashboardPath = `/${SHOWCASE_FACILITY_ID}`
 
 // bookingFlow.spec.ts books on another weekday.
@@ -242,12 +241,9 @@ async function attachTab(page: Page, tab: string, testInfo: TestInfo): Promise<v
     })
 }
 
-/** A patient's own browser on the site: no sign-in, analytics consent declined, production API blocked. */
+/** A patient's own browser in the book app: no sign-in, production API blocked. */
 async function newPatientContext(browser: Browser): Promise<BrowserContext> {
-    const context = await browser.newContext({
-        baseURL: SITE_URL,
-        storageState: { cookies: [consentDeniedCookie(new URL(SITE_URL).hostname)], origins: [] }
-    })
+    const context = await browser.newContext({ baseURL: BOOK_URL })
     await blockProductionApi(context)
     return context
 }

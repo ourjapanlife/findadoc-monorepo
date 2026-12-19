@@ -1,0 +1,33 @@
+{
+  "all": [
+    "bookingPage.options.backupContactChannel.line",
+    "bookingPage.options.backupContactChannel.messenger",
+    "bookingPage.options.backupContactChannel.whatsapp",
+    "bookingPage.options.paymentMethod.payPay",
+    "bookingPage.placeholders.age",
+    "bookingPage.placeholders.email",
+    "bookingPage.placeholders.phone"
+  ],
+  "fr": [
+    "bookingPage.dateLabel",
+    "bookingPage.durationMinutes",
+    "bookingPage.options.consultationLanguage.tl"
+  ],
+  "de": [
+    "bookingPage.options.consultationLanguage.tl"
+  ],
+  "it": [
+    "bookApp.privacy",
+    "bookingPage.options.consultationLanguage.tl"
+  ],
+  "tl": [
+    "bookingPage.regionNotice.email",
+    "bookingPage.regionNotice.website",
+    "bookingPage.options.consultationLanguage.tl",
+    "bookingPage.options.paymentMethod.creditCard"
+  ],
+  "id": [
+    "bookingDashboard.columns.status",
+    "bookingPage.regionNotice.email"
+  ]
+}

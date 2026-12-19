@@ -14,16 +14,22 @@ export const PREFIXED_LOCALES = [
 ]
 // Client routes that `nuxi generate` does not write, in every locale. Same set as apps/web/public/_redirects.
 // `search` is not one: generate writes it in every locale, and a rewrite here would win over that file.
-// Client-only pages, in every locale. A tree (`book/…`) is one regular expression in `clientTreeRule`.
+// Client-only pages, in every locale. A tree (`u/…`) is one regular expression in `clientTreeRule`.
+// `book` is a clinic hostname's bounce to the book app; the pages under it moved there.
 const CLIENT_PATHS = ['book', 'dashboard']
-const CLIENT_TREES = ['u', 'book']
+const CLIENT_TREES = ['u']
 
 /** Find a Doc for Clinics (`apps/clinics`), where the clinic dashboard moved from `/clinic-dashboard`. */
 export const CLINICS_APP_ORIGIN = 'https://clinics.findadoc.jp'
 
+/** Find a Doc Book (`apps/book`), where the booking pages moved from `/book/*`. It keeps the locale prefix. */
+export const BOOK_APP_ORIGIN = 'https://book.findadoc.jp'
+
 /**
  * Pages that moved off the site, in every locale. The dashboard keeps its clinic id in the clinics app, which
- * has no locale in its paths. The site signs nobody in, so `/login` goes to the locale's home page.
+ * has no locale in its paths. A Book page and the manage link keep their locale and path in the book app;
+ * the browser keeps a manage link's `#token` across the redirect. Issue #477 removes the book redirects once
+ * old links are gone. The site signs nobody in, so `/login` goes to the locale's home page.
  */
 function movedPageRules(): CfnApp.CustomRuleProperty[] {
     return ['', ...PREFIXED_LOCALES].flatMap(locale => {
@@ -31,6 +37,7 @@ function movedPageRules(): CfnApp.CustomRuleProperty[] {
         return [
             { source: `${root}/clinic-dashboard`, target: `${CLINICS_APP_ORIGIN}/`, status: '301' },
             { source: `${root}/clinic-dashboard/<*>`, target: `${CLINICS_APP_ORIGIN}/<*>`, status: '301' },
+            { source: `${root}/book/<*>`, target: `${BOOK_APP_ORIGIN}${root}/<*>`, status: '301' },
             { source: `${root}/login`, target: root === '' ? '/' : root, status: '301' },
             { source: `${root}/login/<*>`, target: root === '' ? '/' : root, status: '301' },
         ]

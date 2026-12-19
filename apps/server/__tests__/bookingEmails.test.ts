@@ -13,7 +13,7 @@ import { emailBrandFor } from '../src/booking/target.js'
 
 // 09:00 on Monday 2 November 2026 in Japan.
 const startsAt = new Date('2026-11-02T00:00:00.000Z')
-const manageUrl = 'https://www.findadoc.jp/vi-VN/book/manage#token'
+const manageUrl = 'https://book.findadoc.jp/vi-VN/manage#token'
 
 const BRAND = { name: '多言語オンラインクリニック', color: '#177A80' }
 const BRAND_HEADER = 'border-top:4px solid'

@@ -11,10 +11,6 @@
       "destination": "/200.html"
     },
     {
-      "source": "/book/:path*",
-      "destination": "/200.html"
-    },
-    {
       "source": "/dashboard",
       "destination": "/200.html"
     },
@@ -24,10 +20,6 @@
     },
     {
       "source": "/:locale/book",
-      "destination": "/200.html"
-    },
-    {
-      "source": "/:locale/book/:path*",
       "destination": "/200.html"
     },
     {
@@ -64,6 +56,16 @@
     {
       "source": "/:locale/login",
       "destination": "/:locale",
+      "type": 301
+    },
+    {
+      "source": "/book/:path*",
+      "destination": "https://book.findadoc.jp/:path*",
+      "type": 301
+    },
+    {
+      "source": "/:locale/book/:path*",
+      "destination": "https://book.findadoc.jp/:locale/:path*",
       "type": 301
     }
   ]

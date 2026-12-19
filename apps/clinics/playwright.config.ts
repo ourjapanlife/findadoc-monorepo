@@ -10,7 +10,7 @@ const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3002'
 /**
  * Every spec signs in as the Auth0 test user, so they run in CI always and locally only when the
  * Auth0 test credentials are in `.env`. Chromium only: the specs book real times on the seed.
- * Patients book on the site, so its e2e server must be up too (E2E_SITE_URL).
+ * Patients book in the book app, so its e2e server must be up too (E2E_BOOK_URL).
  */
 const signedInProjects = [
     {

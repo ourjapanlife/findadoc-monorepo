@@ -544,7 +544,7 @@ export type BookingSubmissionResult = {
   facilityId?: Maybe<Scalars['ID']['output']>;
   id: Scalars['ID']['output'];
   /**
-   * The private token for /book/manage#{token}, returned once to the submitter.
+   * The private token for the book app's /manage#{token} link, returned once to the submitter.
    * The same link is in the confirmation email, which may not arrive (SES sandbox, typo).
    */
   manageToken?: Maybe<Scalars['String']['output']>;

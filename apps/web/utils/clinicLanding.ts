@@ -1,5 +1,21 @@
 import { DEFAULT_LOCALE_CODE, LOCALE_CODES, localeCodeFromPath, unlocalizedPath } from '@findadoc/web-base/utils/localePath'
 import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
+import { clinicLocalePrefix, type ClinicLandingMode } from '@findadoc/web-base/utils/clinicPreview'
+
+export {
+    CLINIC_LANDING_LOCALE_PREFIXES,
+    CLINIC_LANDING_MODE,
+    CLINIC_LANDING_PREVIEW_COOKIE,
+    CLINIC_LANDING_PREVIEW_MAX_AGE,
+    clinicLandingAccess,
+    clinicLandingMode,
+    clinicLandingPreviewFlag,
+    clinicLandingsArePublic,
+    clinicLocalePrefix,
+    type ClinicLandingAccess,
+    type ClinicLandingMode,
+    type ClinicLandingPreviewFlag
+} from '@findadoc/web-base/utils/clinicPreview'
 
 /**
  * Hosted clinic pages live in `clinic_sites`. This module only knows the URL
@@ -16,18 +32,9 @@ import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
  * from the sitemap. The id address still redirects to the subdomain.
  * `public` is the later value that prerenders and indexes a published clinic.
  *
- * Book on a clinic hostname bounces to Find a Doc `/book/{facilityId}`.
+ * Book on a clinic hostname bounces to the book app, `book.findadoc.jp/{facilityId}`.
  * The directory facility id is the reusable param. A hosted page is optional.
  */
-
-export const CLINIC_LANDING_PREVIEW_COOKIE = 'online_clinic_preview'
-
-export const CLINIC_LANDING_PREVIEW_MAX_AGE = 60 * 60 * 24 * 30
-
-/** Site locales that carry a URL prefix. English is the unprefixed root. */
-export const CLINIC_LANDING_LOCALE_PREFIXES: readonly string[] = LOCALE_CODES.filter(
-    code => code !== DEFAULT_LOCALE_CODE
-)
 
 const ID_SEPARATOR = '--'
 
@@ -149,11 +156,6 @@ export function clinicPageLocaleCodes(localeCodes: readonly string[] | null | un
     return LOCALE_CODES.filter(code => localeCodes.includes(code))
 }
 
-export type ClinicLandingMode = 'off' | 'preview' | 'public'
-
-/** Cookie gate for every deploy. Change this to `public` when search should index the clinic. */
-export const CLINIC_LANDING_MODE: ClinicLandingMode = 'preview'
-
 /**
  * Slugs generate copies into `{path}.html` so an Amplify preview can open them.
  * Keep this equal to `clinicSiteSeeds`. A public build prerenders the page and
@@ -161,25 +163,8 @@ export const CLINIC_LANDING_MODE: ClinicLandingMode = 'preview'
  */
 export const CLINIC_PREVIEW_SHELL_SLUGS = ['multilingual-online-clinic'] as const
 
-export function clinicLandingMode(value: string | null | undefined): ClinicLandingMode {
-    if (value === 'public' || value === 'preview') {
-        return value
-    }
-    return 'off'
-}
-
-export function clinicLandingsArePublic(value?: string | null): boolean {
-    return clinicLandingMode(value ?? CLINIC_LANDING_MODE) === 'public'
-}
-
 export function clinicLandingPath(slug: string): string {
     return `/clinic/${slug}`
-}
-
-/** `''` for English, `/{code}` for every other site locale. */
-export function clinicLocalePrefix(localeCode: string | null | undefined): string {
-    const code = localeCode ?? DEFAULT_LOCALE_CODE
-    return CLINIC_LANDING_LOCALE_PREFIXES.includes(code) ? `/${code}` : ''
 }
 
 function trimTrailingSlash(pathname: string): string {
@@ -413,77 +398,6 @@ export function clinicLandingRedirectTarget(
         return undefined
     }
     return clinicSubdomainUrl(owned, { localeCode, requestHost, query })
-}
-
-export type ClinicLandingAccess = 'allow' | 'deny' | 'grant' | 'revoke'
-
-export type ClinicLandingPreviewFlag = '0' | '1'
-
-/**
- * `?preview=1` from the route or the address bar. Payload JSON can turn that
- * into a number, and a leftover cookie codec can wrap it in quotes.
- */
-export function clinicLandingPreviewFlag(
-    queryValue: unknown,
-    search?: string | null
-): ClinicLandingPreviewFlag | undefined {
-    const fromQuery = asPreviewFlag(Array.isArray(queryValue) ? queryValue[0] : queryValue)
-    if (fromQuery !== undefined) {
-        return fromQuery
-    }
-    if (search === undefined || search === null || search === '') {
-        return undefined
-    }
-    const query = search.startsWith('?') ? search.slice(1) : search
-    return asPreviewFlag(new URLSearchParams(query).get('preview'))
-}
-
-function asPreviewFlag(value: unknown): ClinicLandingPreviewFlag | undefined {
-    if (value === '1' || value === 1 || value === true) {
-        return '1'
-    }
-    if (value === '0' || value === 0 || value === false) {
-        return '0'
-    }
-    if (typeof value !== 'string') {
-        return undefined
-    }
-    const trimmed = value.trim().replace(/^"+|"+$/g, '')
-    if (trimmed === '1') {
-        return '1'
-    }
-    if (trimmed === '0') {
-        return '0'
-    }
-    return undefined
-}
-
-/**
- * Preview needs the cookie. `?preview=1` sets it, `?preview=0` clears it.
- * Public does not look at the cookie. Off is a 404.
- */
-export function clinicLandingAccess(
-    mode: ClinicLandingMode,
-    previewQuery: unknown,
-    cookieValue: unknown
-): ClinicLandingAccess {
-    if (mode === 'off') {
-        return 'deny'
-    }
-    if (mode === 'public') {
-        return 'allow'
-    }
-    const preview = clinicLandingPreviewFlag(previewQuery)
-    if (preview === '0') {
-        return 'revoke'
-    }
-    if (preview === '1') {
-        return 'grant'
-    }
-    if (asPreviewFlag(cookieValue) === '1') {
-        return 'allow'
-    }
-    return 'deny'
 }
 
 /**

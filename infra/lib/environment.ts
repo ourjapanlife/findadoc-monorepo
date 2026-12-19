@@ -90,6 +90,10 @@ export const GITHUB_ADMIN_PREVIEW_ROLE_NAME = 'findadoc-github-admin-preview'
 export const GITHUB_CLINICS_DEPLOY_ROLE_NAME = 'findadoc-github-clinics-deploy'
 export const GITHUB_CLINICS_PREVIEW_ROLE_NAME = 'findadoc-github-clinics-preview'
 
+// .github/workflows/book.yml assumes these roles by name.
+export const GITHUB_BOOK_DEPLOY_ROLE_NAME = 'findadoc-github-book-deploy'
+export const GITHUB_BOOK_PREVIEW_ROLE_NAME = 'findadoc-github-book-preview'
+
 // The API connects to RDS as this login role with an IAM auth token, never a password.
 // The migration that creates it runs only on RDS, where the rds_iam role exists.
 export const API_DATABASE_USER = 'findadoc_api'

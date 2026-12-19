@@ -161,7 +161,7 @@ patient answers.
 
 ## Auth
 
-The booking form lives on Find a Doc at `/book/{facilityId}`. Open slots,
+The booking form lives in the book app at `book.findadoc.jp/{facilityId}`. Open slots,
 upload, and submit need no sign-in. A signed-out visitor is the anonymous user
 role, which includes `create:bookings`. While clinic landings are in preview,
 the page itself needs the `?preview=1` cookie (see booking-showcase.md); the

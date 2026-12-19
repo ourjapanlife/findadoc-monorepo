@@ -6,13 +6,6 @@
     "about.mascotsMichael",
     "about.mascotsSachi",
     "about.mascotsTamika",
-    "bookingPage.options.backupContactChannel.line",
-    "bookingPage.options.backupContactChannel.messenger",
-    "bookingPage.options.backupContactChannel.whatsapp",
-    "bookingPage.options.paymentMethod.payPay",
-    "bookingPage.placeholders.age",
-    "bookingPage.placeholders.email",
-    "bookingPage.placeholders.phone",
     "footer.copyright",
     "footer.npo",
     "hamburgerMenu.copyright",
@@ -40,24 +33,19 @@
     "footer.contact",
     "submitPage.previewNotes",
     "submitPage.previewLocation",
-    "bookingPage.dateLabel",
-    "bookingPage.durationMinutes",
-    "modFacilitySection.japaneseInsuranceSourceLabel",
-    "bookingPage.options.consultationLanguage.tl"
+    "modFacilitySection.japaneseInsuranceSourceLabel"
   ],
   "de": [
     "submitPage.previewName",
     "submitPage.optional",
     "submitPage.previewLocation",
     "clinicPage.onlineBreadcrumb",
-    "bookingPage.options.consultationLanguage.tl",
     "clinicCorrection.optional"
   ],
   "it": [
     "footer.privacy",
     "submitPage.previewLocation",
-    "clinicPage.onlineBreadcrumb",
-    "bookingPage.options.consultationLanguage.tl"
+    "clinicPage.onlineBreadcrumb"
   ],
   "pt": [
     "submitPage.previewLocation",
@@ -66,10 +54,6 @@
   "tl": [
     "submitPage.previewLocation",
     "clinicPage.onlineBreadcrumb",
-    "bookingPage.regionNotice.email",
-    "bookingPage.regionNotice.website",
-    "bookingPage.options.consultationLanguage.tl",
-    "bookingPage.options.paymentMethod.creditCard",
     "paymentOptions.types.cash",
     "paymentOptions.types.creditCard",
     "paymentOptions.types.debitCard",
@@ -85,8 +69,6 @@
     "submitPage.previewLocation"
   ],
   "id": [
-    "bookingDashboard.columns.status",
-    "bookingPage.regionNotice.email",
     "clinicPage.onlineBreadcrumb",
     "contactPage.emailLabel",
     "search.email",
