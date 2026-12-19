@@ -78,4 +78,6 @@ Playwright starts the app's `dev:e2e` script on port 3003. The spec for a clinic
 
 The `FindadocBook` stack makes the Amplify app and its GitHub roles, and the infra workflow publishes the app after every deploy. The stack also writes the app id to the SSM parameter `/findadoc/amplify/findadoc-book/app-id`. The API stack reads it when it deploys, so the API accepts the app's `main` and `pr-<number>` origins without anyone copying the id.
 
+Before the first deploy of `FindadocBook` its roles do not exist, so publishing is skipped while the repository variable `BOOK_APP_DEPLOYED` is unset. The build still runs. After that deploy, an admin sets `BOOK_APP_DEPLOYED` to `true` and runs `book.yml` on `main` once.
+
 `infra/README.md` has the hosting details.

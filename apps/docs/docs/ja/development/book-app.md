@@ -78,4 +78,6 @@ Playwright はアプリの `dev:e2e` スクリプトをポート 3003 で起動�
 
 `FindadocBook` スタックは Amplify アプリとその GitHub ロールを作り、インフラのワークフローはデプロイのたびにアプリを公開します。スタックはアプリの id を SSM パラメーター `/findadoc/amplify/findadoc-book/app-id` に書きます。API スタックはデプロイ時にそれを読むので、誰も id をコピーしなくても API はアプリの `main` と `pr-<number>` のオリジンを受け付けます。
 
+`FindadocBook` を初めてデプロイするまではロールがないので、リポジトリ変数 `BOOK_APP_DEPLOYED` が未設定の間は公開をスキップします。ビルドは実行します。デプロイ後、管理者が `BOOK_APP_DEPLOYED` を `true` にし、`main` で `book.yml` を一度実行します。
+
 ホスティングの詳細は `infra/README.md` にあります。

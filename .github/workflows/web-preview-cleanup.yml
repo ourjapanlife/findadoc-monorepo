@@ -83,8 +83,8 @@ jobs:
 
   book:
     name: Delete book preview branch
-    # Same rule as book.yml: forks have no preview to delete.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # Same rule as book.yml: no preview before FindadocBook is deployed, and none for forks.
+    if: vars.BOOK_APP_DEPLOYED == 'true' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
