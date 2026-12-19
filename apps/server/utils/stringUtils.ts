@@ -10,6 +10,6 @@ export {
     isValidWebsite,
     PHONE_DISPLAY,
     toJapanE164,
-    toSmsE164,
+    phoneTextToParse,
     type PhoneDisplay
 } from '@findadoc/utils'

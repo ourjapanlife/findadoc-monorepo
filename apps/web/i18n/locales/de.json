@@ -1183,7 +1183,7 @@
       "regionUnavailable": "Terminanfragen sind derzeit nur für Personen in Japan möglich.",
       "phoneJapan": "Geben Sie eine japanische Telefonnummer ein, z. B. 090-1234-5678",
       "smsNotOffered": "Diese Praxis kann gerade keine SMS senden. Entfernen Sie das SMS-Häkchen und geben Sie eine E-Mail-Adresse an.",
-      "smsPhoneNotMobile": "Für SMS brauchen wir eine Handynummer. Geben Sie eine Handynummer an oder entfernen Sie das SMS-Häkchen und geben Sie eine E-Mail-Adresse an."
+      "smsPhoneNotMobile": "Für SMS brauchen wir eine Handynummer. Geben Sie eine Handynummer an (eine ausländische mit Ländervorwahl, z. B. +44) oder entfernen Sie das SMS-Häkchen und geben Sie eine E-Mail-Adresse an."
     },
     "slotLabel": "Wunschzeit",
     "slotLoading": "Freie Zeiten werden geladen…",

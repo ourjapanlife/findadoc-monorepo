@@ -9,7 +9,7 @@ import {
     type CreateBookingUploadUrlInput,
     type SubmitBookingInput
 } from '@findadoc/graphql'
-import { sql } from 'kysely'
+import { sql, type Transaction } from 'kysely'
 import {
     assembleBookingForm,
     chooseFormDefinitionId,
@@ -64,6 +64,7 @@ import {
     countOpenSmsRequestsForPhone,
     MAX_OPEN_SMS_REQUESTS_PER_PHONE,
     offersSms,
+    SMS_BUDGET_LOCK_KEY,
     patientSmsTarget,
     smsPhoneNumber,
     smsRequestBudgetSpent
@@ -88,6 +89,7 @@ import {
 import { REPEAT_COLUMNS, repeatFromRow } from '../booking/weeklyHoursRows.js'
 import { db } from '../kyselyClient.js'
 import { logger } from '../logger.js'
+import type { Database } from '../typeDefs/kyselyTypes.js'
 import { ErrorCode, Result } from '../result.js'
 import {
     bookingObjectByteSize,
@@ -565,13 +567,21 @@ const SMS_LIMIT_REACHED: Result<never> = {
 }
 
 /** This number's open SMS requests at the clinic, then every clinic's SMS requests in the last hour and day. */
-async function smsLimitReached(target: BookingTarget, e164: string, executor: AvailabilityExecutor): Promise<boolean> {
+async function smsLimitReached(
+    target: BookingTarget,
+    e164: string,
+    transaction: Transaction<Database>
+): Promise<boolean> {
     // offersSms already refused a target with no facility.
-    if (target.facilityId !== null
-        && await countOpenSmsRequestsForPhone(target.facilityId, e164, executor) >= MAX_OPEN_SMS_REQUESTS_PER_PHONE) {
+    const openForPhone = target.facilityId === null
+        ? 0
+        : await countOpenSmsRequestsForPhone(target.facilityId, e164, transaction)
+    if (openForPhone >= MAX_OPEN_SMS_REQUESTS_PER_PHONE) {
         return true
     }
-    if (await smsRequestBudgetSpent(executor)) {
+    // Every SMS submit takes this lock after its clinic lock, so the count and the insert are one step.
+    await lockClinicBookings(transaction, SMS_BUDGET_LOCK_KEY)
+    if (await smsRequestBudgetSpent(transaction)) {
         logger.warn('SMS request budget reached', { facilityId: target.facilityId })
         return true
     }
@@ -651,6 +661,10 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
     const smsPhone = smsOptIn ? smsPhoneNumber(storedAnswers[PHONE_FIELD_ID]) : undefined
     if (smsOptIn && smsPhone === undefined) {
         return SMS_PHONE_NOT_MOBILE
+    }
+    if (smsPhone !== undefined) {
+        // The number texted, in one spelling, so the per-number cap counts every way of writing it.
+        storedAnswers[PHONE_FIELD_ID] = smsPhone
     }
     const uploadIds = uploads.map(item => item.uploadId)
     const uploadsOk = await assertUploadsBelongToClinic(form, target, uploads)

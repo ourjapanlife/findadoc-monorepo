@@ -9,17 +9,17 @@ A clinic's patients may ask for text messages as well as email. This page covers
 
 Texts reuse the patient email copy (`PATIENT_COPY`), in the locale the patient booked in. Like the emails, they carry no patient answer. A patient who gave an email gets both. A request counts as `notified` once either message is sent.
 
-Only patients who ticked SMS (`booking_submissions.sms_opt_in`) get texts. A patient who ticks SMS must give a number that can take one (`toSmsE164` in `packages/utils/src/phone.ts`): a Japanese 070, 080, or 090 mobile, or an overseas number written with its country code that is not a landline. Anything else is refused with `SMS_PHONE_NOT_MOBILE`, before the request is stored.
+Only patients who ticked SMS (`booking_submissions.sms_opt_in`) get texts. A patient who ticks SMS must give a number that can take one (`toSmsE164` in `src/booking/smsPhone.ts`, on the full libphonenumber metadata): a Japanese mobile, with or without +81, or an overseas mobile written with its country code. A landline, an 050 IP phone, or a toll-free number is refused with `SMS_PHONE_NOT_MOBILE`, before the request is stored. An SMS request stores its phone answer in E.164, the number texted.
 
 ## Limits
 
 Every text costs money, and texts to foreign numbers are what SMS pumping fraud abuses. Foreign phones are allowed because many patients in Japan have one, so the limits sit on volume instead:
 
 - Booking is for viewers in Japan only (`booking/region.ts`).
-- Each IP address may submit 3 SMS bookings an hour (`smsSubmit` in `booking/rateLimits.ts`), on top of the 10 bookings an hour every submit gets. These counts are kept per API instance.
-- One phone number may hold 3 open SMS requests at one clinic (`MAX_OPEN_SMS_REQUESTS_PER_PHONE`), however the number is written.
-- Across every clinic, at most 30 SMS bookings an hour and 200 a day (`SMS_REQUESTS_PER_HOUR`, `SMS_REQUESTS_PER_DAY`), counted in the database. Past that, the API refuses SMS with `SMS_LIMIT_REACHED` and logs `SMS request budget reached`. The Book page asks the patient to untick SMS and give an email.
-- The SNS monthly spend limit is the hard stop.
+- Each IP address may submit 3 SMS bookings an hour (`smsSubmit` in `booking/rateLimits.ts`), on top of the 10 bookings an hour every submit gets. These counts are kept per API instance. Past it the API answers `SMS_LIMIT_REACHED`.
+- One phone number may hold 3 open SMS requests at one clinic (`MAX_OPEN_SMS_REQUESTS_PER_PHONE`), however the number is written (it is compared in E.164).
+- Across every clinic, at most 30 SMS bookings an hour and 200 a day (`SMS_REQUESTS_PER_HOUR`, `SMS_REQUESTS_PER_DAY`), counted in the database under one shared lock. Past that, the API refuses SMS with `SMS_LIMIT_REACHED` and logs `SMS request budget reached`. The Book page asks the patient to untick SMS and give an email.
+- The SNS monthly spend limit stops SMS within minutes of being crossed. Texts sent in those minutes can still go over it, so watch SMS spend in the SNS console.
 
 Raise the hourly and daily caps when real use gets near them.
 

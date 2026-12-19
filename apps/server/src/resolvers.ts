@@ -1169,11 +1169,11 @@ function enforceBookingBudget(budget: BookingBudget, clientIp: string | undefine
         return
     }
     logger.warn(`Signed-out ${budget} limit reached`)
-    convertErrorsToGqlErrors({
-        data: undefined,
-        hasErrors: true,
-        errors: [{ field: 'clientIp', errorCode: ErrorCode.TOO_MANY_REQUESTS, httpStatus: 429 }]
-    })
+    // Past the SMS budget the patient can still book by email, and the Book page says so.
+    const refusal = budget === 'smsSubmit'
+        ? { field: 'smsOptIn', errorCode: ErrorCode.SMS_LIMIT_REACHED, httpStatus: 429 }
+        : { field: 'clientIp', errorCode: ErrorCode.TOO_MANY_REQUESTS, httpStatus: 429 }
+    convertErrorsToGqlErrors({ data: undefined, hasErrors: true, errors: [refusal] })
 }
 
 /**

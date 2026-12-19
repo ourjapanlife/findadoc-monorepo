@@ -14,7 +14,7 @@ import { db } from '../src/kyselyClient.js'
 import { MEMBERSHIP_ROLE, type BookingAccess } from '../src/booking/access.js'
 import { CURRENT_CONSENT_TEXT_VERSION } from '../src/booking/consentText.js'
 import { DEFAULT_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
-import { MAX_OPEN_SMS_REQUESTS_PER_PHONE, phoneDigitForms, smsRequestBudgetSpent } from '../src/booking/sms.js'
+import { MAX_OPEN_SMS_REQUESTS_PER_PHONE, smsRequestBudgetSpent } from '../src/booking/sms.js'
 import { hashPatientToken } from '../src/booking/links.js'
 import { ErrorCode } from '../src/result.js'
 import { asJsonb } from '../utils/dbUtils.js'
@@ -933,9 +933,10 @@ describe('booking flow', () => {
             )
             expect(window.hasErrors).toBe(false)
             // One mobile, written domestic and international, so the cap cannot be dodged by spelling.
-            const phone = faker.helpers.fromRegExp(/090-[0-9]{4}-[0-9]{4}/)
+            const phone = faker.helpers.fromRegExp(/090-[1-9][0-9]{3}-[0-9]{4}/)
             const international = `+81 ${phone.slice(1)}`
-            const spellings = [phone, international, phone.replaceAll('-', '')]
+            // The trunk 0 kept after +81 is a spelling toSmsE164 accepts too.
+            const spellings = [`+81 ${phone}`, international, phone.replaceAll('-', '')]
 
             try {
                 await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminWithNoClinic)
@@ -966,11 +967,6 @@ describe('booking flow', () => {
             // Two days on, none of them count.
             const later = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000)
             expect(await smsRequestBudgetSpent(db, later, { hour: 1, day: 1 })).toBe(false)
-        })
-
-        it('matches a Japanese number stored either way, and an overseas number by its digits', () => {
-            expect(phoneDigitForms('+819012345678')).toEqual(['819012345678', '09012345678'])
-            expect(phoneDigitForms('+447911123456')).toEqual(['447911123456'])
         })
 
         it('takes a request with no email only when the patient asks for SMS at a clinic that offers it (#206)', async () => {
@@ -1008,7 +1004,8 @@ describe('booking flow', () => {
                 const smsOnlyRow = await storedRequest(smsOnly.data.id)
                 expect(smsOnlyRow.sms_opt_in).toBe(true)
                 expect(answersOf(smsOnlyRow).email).toBeUndefined()
-                expect(answersOf(smsOnlyRow).phone).toBe(patient.phone)
+                // An SMS request keeps the number texted, in E.164.
+                expect(answersOf(smsOnlyRow).phone).toBe(`+81${patient.phone.slice(1).replaceAll('-', '')}`)
                 const detail = await staffBookingService.getBookingSubmissionDetail(smsOnly.data.id, adminOwner)
                 expect(detail?.smsOptIn).toBe(true)
 

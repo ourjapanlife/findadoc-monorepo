@@ -282,6 +282,46 @@ describe('createSubmission budget', () => {
     })
 })
 
+describe('submitBooking SMS budget', () => {
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    // Refused by validation, so each call spends the budget and stores nothing.
+    const call = (smsOptIn: boolean, clientIp: string) => Promise.resolve().then(() =>
+        resolvers.Mutation.submitBooking(
+            {},
+            {
+                input: {
+                    clinicSiteId: faker.string.uuid(),
+                    formDefinitionId: 'default',
+                    formVersion: 1,
+                    locale: 'en-US',
+                    answers: [],
+                    startsAt: new Date().toISOString(),
+                    smsOptIn,
+                    confirmedInJapan: false,
+                    healthDataConsent: false
+                }
+            },
+            { ...anonymousContext, clientIp, viewerCountry: 'JP' },
+            info
+        ))
+
+    it('refuses a fourth SMS submit in an hour with SMS_LIMIT_REACHED, and still takes an email-only one', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const address = '198.51.100.31'
+
+        for (let attempt = 0; attempt < 3; attempt++) {
+            await expect(call(true, address)).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+        }
+        await expect(call(true, address)).rejects.toMatchObject({
+            extensions: { errors: [expect.objectContaining({ errorCode: 'SMS_LIMIT_REACHED', httpStatus: 429 })] }
+        })
+        await expect(call(false, address)).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+    })
+})
+
 describe('removed legacy fields', () => {
     it('has no reservation query or mutation', () => {
         expect(Object.keys(resolvers.Query)).not.toContain('reservation')

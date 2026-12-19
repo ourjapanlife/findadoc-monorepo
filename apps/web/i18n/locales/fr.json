@@ -1189,7 +1189,7 @@
       "regionUnavailable": "La prise de rendez-vous est actuellement réservée aux personnes qui se trouvent au Japon.",
       "phoneJapan": "Saisissez un numéro de téléphone japonais, par exemple 090-1234-5678",
       "smsNotOffered": "Cette clinique ne peut pas envoyer de SMS pour le moment. Décochez les SMS et indiquez un e-mail.",
-      "smsPhoneNotMobile": "Les SMS nécessitent un numéro de portable. Indiquez un numéro de portable, ou décochez les SMS et indiquez un e-mail."
+      "smsPhoneNotMobile": "Les SMS nécessitent un numéro de portable. Indiquez un numéro de portable (un numéro étranger avec son indicatif, par exemple +44), ou décochez les SMS et indiquez un e-mail."
     },
     "slotLabel": "Horaire souhaité",
     "slotLoading": "Chargement des créneaux…",

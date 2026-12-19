@@ -1189,7 +1189,7 @@
       "regionUnavailable": "Saat ini reservasi hanya tersedia bagi orang yang berada di Jepang.",
       "phoneJapan": "Masukkan nomor telepon Jepang, misalnya 090-1234-5678",
       "smsNotOffered": "Klinik ini belum bisa mengirim SMS saat ini. Hapus centang SMS dan isi email.",
-      "smsPhoneNotMobile": "SMS memerlukan nomor ponsel. Isi nomor ponsel, atau hapus centang SMS dan isi email."
+      "smsPhoneNotMobile": "SMS memerlukan nomor ponsel. Isi nomor ponsel (nomor luar negeri dengan kode negaranya, misalnya +44), atau hapus centang SMS dan isi email."
     },
     "slotLabel": "Waktu yang diinginkan",
     "slotLoading": "Memuat waktu yang tersedia…",

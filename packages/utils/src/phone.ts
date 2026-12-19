@@ -22,17 +22,26 @@ function asciiPhoneText(raw: string): string {
 }
 
 /**
+ * Phone text ready to parse: full-width digits and dashes folded to ASCII, or null when it holds
+ * anything but digits, spaces, hyphens, dots, parentheses, and one leading +.
+ */
+export function phoneTextToParse(raw: string | null | undefined): string | null {
+    if (raw === null || raw === undefined) {
+        return null
+    }
+    const text = asciiPhoneText(raw)
+    return text !== '' && PHONE_CHARACTERS.test(text) ? text : null
+}
+
+/**
  * The E.164 form of a Japanese phone number, or null when it is not a valid JP number.
  *
  * Accepts any spacing or hyphens, full-width digits, a leading +81, and the common mistake of
  * keeping the trunk 0 after +81 (`+81 045-641-6961`).
  */
 export function toJapanE164(raw: string | null | undefined): string | null {
-    if (raw === null || raw === undefined) {
-        return null
-    }
-    const text = asciiPhoneText(raw)
-    if (text === '' || !PHONE_CHARACTERS.test(text)) {
+    const text = phoneTextToParse(raw)
+    if (text === null) {
         return null
     }
 
@@ -41,33 +50,6 @@ export function toJapanE164(raw: string | null | undefined): string | null {
         return null
     }
     return parsed.number
-}
-
-// 070, 080 and 090 numbers without the trunk 0. The bundled metadata has no number types for Japan.
-const JAPAN_MOBILE = /^[789]0\d{8}$/
-
-/**
- * The E.164 form of a number that can take a text message, or null.
- *
- * A Japanese number must be a mobile (070, 080, 090), because a landline cannot receive SMS. Any other
- * country needs its +country code, and libphonenumber must not call it a fixed line.
- */
-export function toSmsE164(raw: string | null | undefined): string | null {
-    if (raw === null || raw === undefined) {
-        return null
-    }
-    const text = asciiPhoneText(raw)
-    if (text === '' || !PHONE_CHARACTERS.test(text)) {
-        return null
-    }
-    const parsed = parsePhoneNumberFromString(text, 'JP')
-    if (parsed === undefined || !parsed.isValid()) {
-        return null
-    }
-    if (parsed.country === 'JP') {
-        return JAPAN_MOBILE.test(parsed.nationalNumber) ? parsed.number : null
-    }
-    return parsed.getType() === 'FIXED_LINE' ? null : parsed.number
 }
 
 /** True when the value is a valid Japanese phone number in any accepted spelling. */

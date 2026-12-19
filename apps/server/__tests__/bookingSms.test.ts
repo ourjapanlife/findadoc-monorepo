@@ -3,6 +3,7 @@ import { faker } from '@faker-js/faker'
 import { PublishCommand, SNSClient } from '@aws-sdk/client-sns'
 import { patientRequestSms, patientStatusSms } from '../src/booking/smsCopy.js'
 import { patientSmsTarget } from '../src/booking/sms.js'
+import { toSmsE164 } from '../src/booking/smsPhone.js'
 import { sendBookingSms } from '../src/booking/notifications.js'
 import { sendTransactionalSms, smsSenderId } from '../src/sms/snsSmsClient.js'
 import { logger } from '../src/logger.js'
@@ -68,6 +69,36 @@ describe('patient SMS copy', () => {
         })
         expect(text).toContain('Your appointment request was declined')
         expect(text.endsWith(`Note from the clinic: ${clinicNote}`)).toBe(true)
+    })
+})
+
+describe('toSmsE164', () => {
+    it('takes a Japanese mobile in any spelling', () => {
+        expect(toSmsE164('090-1234-5678')).toBe('+819012345678')
+        expect(toSmsE164('０８０－１２３４－５６７８')).toBe('+818012345678')
+        expect(toSmsE164('+81 70 1234 5678')).toBe('+817012345678')
+        expect(toSmsE164('+81 090-1234-5678')).toBe('+819012345678')
+    })
+
+    it('refuses a Japanese landline, IP phone, or toll-free number, which cannot take a text', () => {
+        expect(toSmsE164('03-1234-5678')).toBeNull()
+        expect(toSmsE164('050-1234-5678')).toBeNull()
+        expect(toSmsE164('0120-123-456')).toBeNull()
+    })
+
+    it('takes an overseas mobile written with its country code', () => {
+        expect(toSmsE164('+44 7911 123456')).toBe('+447911123456')
+        expect(toSmsE164('+33 6 12 34 56 78')).toBe('+33612345678')
+        // The US plan cannot tell a mobile from a landline, so it is let through.
+        expect(toSmsE164('+1 415 555 2671')).toBe('+14155552671')
+    })
+
+    it('refuses an overseas landline, a number that is not one, and empty input', () => {
+        expect(toSmsE164('+44 20 7946 0958')).toBeNull()
+        expect(toSmsE164('+33 1 42 34 56 78')).toBeNull()
+        expect(toSmsE164('call me')).toBeNull()
+        expect(toSmsE164('')).toBeNull()
+        expect(toSmsE164(null)).toBeNull()
     })
 })
 

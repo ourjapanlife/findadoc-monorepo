@@ -1189,7 +1189,7 @@
       "regionUnavailable": "Hiện chỉ những người đang ở Nhật Bản mới có thể đặt lịch.",
       "phoneJapan": "Hãy nhập số điện thoại Nhật Bản, ví dụ 090-1234-5678",
       "smsNotOffered": "Phòng khám này hiện không gửi được tin nhắn. Vui lòng bỏ chọn SMS và nhập email.",
-      "smsPhoneNotMobile": "Tin nhắn cần số điện thoại di động. Vui lòng nhập số di động, hoặc bỏ chọn SMS và nhập email."
+      "smsPhoneNotMobile": "Tin nhắn cần số điện thoại di động. Vui lòng nhập số di động (số nước ngoài cần có mã quốc gia, ví dụ +44), hoặc bỏ chọn SMS và nhập email."
     },
     "slotLabel": "Giờ mong muốn",
     "slotLoading": "Đang tải giờ trống…",

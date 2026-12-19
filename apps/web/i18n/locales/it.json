@@ -1189,7 +1189,7 @@
       "regionUnavailable": "Al momento la prenotazione è disponibile solo per chi si trova in Giappone.",
       "phoneJapan": "Inserisci un numero di telefono giapponese, ad esempio 090-1234-5678",
       "smsNotOffered": "Questa clinica al momento non può inviare SMS. Togli la spunta dagli SMS e indica un’email.",
-      "smsPhoneNotMobile": "Per gli SMS serve un numero di cellulare. Indica un numero di cellulare, oppure togli la spunta dagli SMS e indica un’email."
+      "smsPhoneNotMobile": "Per gli SMS serve un numero di cellulare. Indica un numero di cellulare (uno estero con il prefisso internazionale, ad esempio +44), oppure togli la spunta dagli SMS e indica un’email."
     },
     "slotLabel": "Orario preferito",
     "slotLoading": "Caricamento orari…",

@@ -4,7 +4,7 @@ import { OPEN_REQUEST_STATUSES } from './lifecycle.js'
 import { sql } from 'kysely'
 import { db } from '../kyselyClient.js'
 import { envVariables } from '../../utils/environmentVariables.js'
-import { toSmsE164 } from '../../utils/stringUtils.js'
+import { toSmsE164 } from './smsPhone.js'
 
 /**
  * SMS as well as email for the patient's messages.
@@ -60,16 +60,7 @@ export const MAX_OPEN_SMS_REQUESTS_PER_PHONE = 3
 export const SMS_REQUESTS_PER_HOUR = 30
 export const SMS_REQUESTS_PER_DAY = 200
 
-/**
- * The digit strings a stored phone answer may have for this E.164 number: the international
- * digits, and for Japan the domestic form with its trunk 0.
- */
-export function phoneDigitForms(e164: string): string[] {
-    const digits = e164.replace(/\D/g, '')
-    return digits.startsWith('81') ? [digits, `0${digits.slice(2)}`] : [digits]
-}
-
-/** Open SMS requests at one clinic for this E.164 number. */
+/** Open SMS requests at one clinic for this E.164 number. An SMS request stores its phone in E.164. */
 export async function countOpenSmsRequestsForPhone(
     facilityId: string,
     e164: string,
@@ -82,10 +73,13 @@ export async function countOpenSmsRequestsForPhone(
         .where('appointment.status', 'in', OPEN_REQUEST_STATUSES)
         .where('appointment.ends_at', '>', new Date().toISOString())
         .where('booking.sms_opt_in', '=', true)
-        .where(sql<string>`regexp_replace(booking.answers->>'phone', '[^0-9]', '', 'g')`, 'in', phoneDigitForms(e164))
+        .where(sql<string>`booking.answers->>'phone'`, '=', e164)
         .executeTakeFirstOrThrow()
     return Number(row.count)
 }
+
+/** Lock key for the SMS budget, held with the clinic lock so two clinics cannot both take the last place. */
+export const SMS_BUDGET_LOCK_KEY = 'booking-sms-budget'
 
 /** True when the last hour or day already holds as many SMS requests as SMS_REQUESTS_PER_* allow. */
 export async function smsRequestBudgetSpent(
