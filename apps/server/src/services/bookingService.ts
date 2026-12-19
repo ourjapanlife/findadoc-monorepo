@@ -64,11 +64,17 @@ import {
     countOpenSmsRequestsForPhone,
     MAX_OPEN_SMS_REQUESTS_PER_PHONE,
     offersSms,
-    SMS_BUDGET_LOCK_KEY,
     patientSmsTarget,
-    smsPhoneNumber,
-    smsRequestBudgetSpent
+    smsPhoneNumber
 } from '../booking/sms.js'
+import {
+    SMS_CODE_EXPIRED,
+    SMS_LIMIT_REACHED,
+    SMS_NOT_OFFERED,
+    SMS_PHONE_NOT_MOBILE
+} from '../booking/smsResults.js'
+import { useSmsVerification } from '../booking/smsVerification.js'
+import { smsCodeRefusal } from './bookingSmsCodeService.js'
 import {
     appointmentEndFromStart,
     availableStarts,
@@ -88,7 +94,6 @@ import {
 } from '../booking/target.js'
 import { REPEAT_COLUMNS, repeatFromRow } from '../booking/weeklyHoursRows.js'
 import { db } from '../kyselyClient.js'
-import { logger } from '../logger.js'
 import type { Database } from '../typeDefs/kyselyTypes.js'
 import { ErrorCode, Result } from '../result.js'
 import {
@@ -548,25 +553,10 @@ async function notifyBookingParties(input: PatientEmailInput & {
     return patientSent ? BookingSubmissionStatus.Notified : BookingSubmissionStatus.FailedNotify
 }
 
-const SMS_NOT_OFFERED: Result<never> = {
-    data: undefined as never,
-    hasErrors: true,
-    errors: [{ field: 'smsOptIn', errorCode: ErrorCode.SMS_NOT_OFFERED, httpStatus: 400 }]
-}
-
-const SMS_PHONE_NOT_MOBILE: Result<never> = {
-    data: undefined as never,
-    hasErrors: true,
-    errors: [{ field: PHONE_FIELD_ID, errorCode: ErrorCode.SMS_PHONE_NOT_MOBILE, httpStatus: 400 }]
-}
-
-const SMS_LIMIT_REACHED: Result<never> = {
-    data: undefined as never,
-    hasErrors: true,
-    errors: [{ field: 'smsOptIn', errorCode: ErrorCode.SMS_LIMIT_REACHED, httpStatus: 429 }]
-}
-
-/** This number's open SMS requests at the clinic, then every clinic's SMS requests in the last hour and day. */
+/**
+ * Whether this number already holds MAX_OPEN_SMS_REQUESTS_PER_PHONE open SMS requests at the clinic.
+ * The account-wide budget is checked when the code is sent (bookingSmsCodeService).
+ */
 async function smsLimitReached(
     target: BookingTarget,
     e164: string,
@@ -576,16 +566,39 @@ async function smsLimitReached(
     const openForPhone = target.facilityId === null
         ? 0
         : await countOpenSmsRequestsForPhone(target.facilityId, e164, transaction)
-    if (openForPhone >= MAX_OPEN_SMS_REQUESTS_PER_PHONE) {
-        return true
+    return openForPhone >= MAX_OPEN_SMS_REQUESTS_PER_PHONE
+}
+
+/**
+ * The answers to store and the E.164 number an SMS request may text, or its refusal: a number
+ * that cannot take a text, or no right code for it. Texts go only to a number the patient
+ * proved is theirs. An SMS request stores the number texted, in one spelling, so the
+ * per-number cap counts every way of writing it.
+ */
+async function smsAnswers(
+    input: SubmitBookingInput,
+    facilityId: string | null,
+    answers: Record<string, string>,
+    smsOptIn: boolean
+): Promise<{ refusal: Result<never> } | { storedAnswers: Record<string, string>, smsPhone: string | undefined }> {
+    if (!smsOptIn) {
+        return { storedAnswers: answers, smsPhone: undefined }
     }
-    // Every SMS submit takes this lock after its clinic lock, so the count and the insert are one step.
-    await lockClinicBookings(transaction, SMS_BUDGET_LOCK_KEY)
-    if (await smsRequestBudgetSpent(transaction)) {
-        logger.warn('SMS request budget reached', { facilityId: target.facilityId })
-        return true
+    const e164 = smsPhoneNumber(answers[PHONE_FIELD_ID])
+    if (e164 === undefined) {
+        return { refusal: SMS_PHONE_NOT_MOBILE }
     }
-    return false
+    const refusal = await smsCodeRefusal({
+        verificationId: input.smsVerificationId,
+        code: input.smsCode,
+        facilityId,
+        e164,
+        now: new Date()
+    })
+    if (refusal !== null) {
+        return { refusal }
+    }
+    return { storedAnswers: { ...answers, [PHONE_FIELD_ID]: e164 }, smsPhone: e164 }
 }
 
 function parseServiceKey(value: string | null | undefined): string | null {
@@ -657,15 +670,12 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
         return collected as Result<never>
     }
 
-    const { storedAnswers, uploads } = collected.data
-    const smsPhone = smsOptIn ? smsPhoneNumber(storedAnswers[PHONE_FIELD_ID]) : undefined
-    if (smsOptIn && smsPhone === undefined) {
-        return SMS_PHONE_NOT_MOBILE
+    const { uploads } = collected.data
+    const sms = await smsAnswers(input, target.facilityId, collected.data.storedAnswers, smsOptIn)
+    if ('refusal' in sms) {
+        return sms.refusal
     }
-    if (smsPhone !== undefined) {
-        // The number texted, in one spelling, so the per-number cap counts every way of writing it.
-        storedAnswers[PHONE_FIELD_ID] = smsPhone
-    }
+    const { storedAnswers, smsPhone } = sms
     const uploadIds = uploads.map(item => item.uploadId)
     const uploadsOk = await assertUploadsBelongToClinic(form, target, uploads)
     if (uploadsOk.hasErrors) {
@@ -725,6 +735,11 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
             }
             if (smsPhone !== undefined && await smsLimitReached(target, smsPhone, transaction)) {
                 throw new Error('BOOKING_SMS_LIMIT')
+            }
+            // A code makes one request. A refused request rolls this back, so the code still works.
+            const verificationId = input.smsVerificationId?.trim() ?? ''
+            if (smsPhone !== undefined && !await useSmsVerification(verificationId, new Date(), transaction)) {
+                throw new Error('BOOKING_SMS_CODE_USED')
             }
 
             const email = requesterEmail(storedAnswers)
@@ -805,6 +820,9 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
         }
         if (error instanceof Error && error.message === 'BOOKING_SMS_LIMIT') {
             return SMS_LIMIT_REACHED
+        }
+        if (error instanceof Error && error.message === 'BOOKING_SMS_CODE_USED') {
+            return SMS_CODE_EXPIRED
         }
         if (error instanceof Error && error.message === 'BOOKING_CLINIC_ARCHIVED') {
             return validationError('clinicSiteId')

@@ -72,7 +72,11 @@
       "regionUnavailable": "Sa ngayon, para lang sa mga nasa Japan ang booking.",
       "phoneJapan": "Maglagay ng numero ng telepono sa Japan, gaya ng 090-1234-5678",
       "smsNotOffered": "Hindi makapagpadala ng mensahe sa telepono ang klinikang ito ngayon. Alisin ang tsek sa SMS at magbigay ng email.",
-      "smsPhoneNotMobile": "Kailangan ng mobile number para sa mensahe sa telepono. Magbigay ng mobile number (kung galing sa ibang bansa, kasama ang country code, gaya ng +44), o alisin ang tsek sa SMS at magbigay ng email."
+      "smsPhoneNotMobile": "Kailangan ng mobile number para sa mensahe sa telepono. Magbigay ng mobile number (kung galing sa ibang bansa, kasama ang country code, gaya ng +44), o alisin ang tsek sa SMS at magbigay ng email.",
+      "smsCodeRequired": "Ilagay ang 6-digit na code mula sa text.",
+      "smsCodeInvalid": "Mali ang code na iyan. Tingnan ang text at subukang muli.",
+      "smsCodeExpired": "Nag-expire na ang code o masyadong maraming beses na itong sinubukan. Pindutin ang I-text ako ng code para makakuha ng bago.",
+      "smsCodeNotSent": "Hindi kami makapag-text sa numerong iyan. Suriin ito, o alisin ang tsek sa SMS at maglagay ng email."
     },
     "slotLabel": "Gustong oras",
     "slotLoading": "Naglo-load ng bukas na oras…",
@@ -200,6 +204,13 @@
     "smsOptIn": {
       "label": "Padalhan din ako ng mensahe sa telepono (SMS)",
       "help": "Ipapadala rin namin ang mga mensahe tungkol sa kahilingang ito sa numero ng iyong telepono. Kung wala kang email, iwanang blangko ang email."
+    },
+    "smsCode": {
+      "heading": "Kumpirmahin ang iyong mobile number",
+      "sent": "Nag-text kami ng 6-digit na code sa {phone}. Ilagay ito rito para maipadala ang iyong kahilingan. Mag-e-expire ito sa loob ng 10 minuto.",
+      "label": "Code mula sa text",
+      "resend": "I-text ako ng bagong code",
+      "send": "I-text ako ng code"
     }
   },
   "bookingForms": {

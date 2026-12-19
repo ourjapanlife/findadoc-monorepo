@@ -27,6 +27,7 @@ import * as mapsPlacePreviewService from './services/mapsPlacePreviewService.js'
 import * as facilityPlaceService from './services/facilityPlaceService.js'
 import * as clinicSiteService from './services/clinicSiteService.js'
 import * as bookingService from './services/bookingService.js'
+import * as bookingSmsCodeService from './services/bookingSmsCodeService.js'
 import * as availabilityService from './services/availabilityService.js'
 import * as staffBookingService from './services/staffBookingService.js'
 import * as bookingExportService from './services/bookingExportService.js'
@@ -927,6 +928,16 @@ const resolvers = {
             return result.data
         }),
 
+        requestBookingSmsCode: withScope(Scope['create:bookings'], async (_parent: unknown, args: {
+            input: gqlType.RequestBookingSmsCodeInput
+        }, context: UserContext): Promise<gqlType.BookingSmsCode> => {
+            assertBookingRegion(context.viewerCountry)
+            enforceBookingBudget('smsCode', context.clientIp)
+            const result = await bookingSmsCodeService.requestBookingSmsCode(args.input)
+            convertErrorsToGqlErrors(result)
+            return result.data
+        }),
+
         bookingUploadDownloadUrl: withClinicScope(CLINIC_READ_SCOPES, async (_parent: unknown, args: {
             uploadId: string
             disposition?: gqlType.BookingUploadDisposition | null
@@ -1170,7 +1181,7 @@ function enforceBookingBudget(budget: BookingBudget, clientIp: string | undefine
     }
     logger.warn(`Signed-out ${budget} limit reached`)
     // Past the SMS budget the patient can still book by email, and the Book page says so.
-    const refusal = budget === 'smsSubmit'
+    const refusal = budget === 'smsSubmit' || budget === 'smsCode'
         ? { field: 'smsOptIn', errorCode: ErrorCode.SMS_LIMIT_REACHED, httpStatus: 429 }
         : { field: 'clientIp', errorCode: ErrorCode.TOO_MANY_REQUESTS, httpStatus: 429 }
     convertErrorsToGqlErrors({ data: undefined, hasErrors: true, errors: [refusal] })

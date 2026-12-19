@@ -72,7 +72,11 @@
       "regionUnavailable": "Al momento la prenotazione è disponibile solo per chi si trova in Giappone.",
       "phoneJapan": "Inserisci un numero di telefono giapponese, ad esempio 090-1234-5678",
       "smsNotOffered": "Questa clinica al momento non può inviare SMS. Togli la spunta dagli SMS e indica un’email.",
-      "smsPhoneNotMobile": "Per gli SMS serve un numero di cellulare. Indica un numero di cellulare (uno estero con il prefisso internazionale, ad esempio +44), oppure togli la spunta dagli SMS e indica un’email."
+      "smsPhoneNotMobile": "Per gli SMS serve un numero di cellulare. Indica un numero di cellulare (uno estero con il prefisso internazionale, ad esempio +44), oppure togli la spunta dagli SMS e indica un’email.",
+      "smsCodeRequired": "Inserisci il codice di 6 cifre ricevuto via SMS.",
+      "smsCodeInvalid": "Il codice non è corretto. Controlla l’SMS e riprova.",
+      "smsCodeExpired": "Il codice è scaduto o è stato provato troppe volte. Tocca Ricevi un codice via SMS per averne uno nuovo.",
+      "smsCodeNotSent": "Non siamo riusciti a inviare un SMS a questo numero. Controllalo, oppure togli la spunta da SMS e indica un’email."
     },
     "slotLabel": "Orario preferito",
     "slotLoading": "Caricamento orari…",
@@ -200,6 +204,13 @@
     "smsOptIn": {
       "label": "Inviami anche messaggi (SMS)",
       "help": "Invieremo i messaggi su questa richiesta anche al tuo numero di telefono. Se non hai un’email, lascia vuoto il campo."
+    },
+    "smsCode": {
+      "heading": "Conferma il tuo numero di cellulare",
+      "sent": "Abbiamo inviato un codice di 6 cifre via SMS a {phone}. Inseriscilo qui per inviare la richiesta. Scade tra 10 minuti.",
+      "label": "Codice dall’SMS",
+      "resend": "Inviami un nuovo codice",
+      "send": "Ricevi un codice via SMS"
     }
   },
   "bookingForms": {

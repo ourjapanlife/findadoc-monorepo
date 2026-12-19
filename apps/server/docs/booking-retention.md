@@ -97,9 +97,12 @@ decline notes past their rule, clears submission notes past `retain_until`
   fetches, and clears `file_name`, which can name the patient;
 - deletes uploads that were never attached to a submission and are older than
   one day, object and row;
+- deletes SMS codes a day after they were sent (`booking_sms_verifications`,
+  `src/booking/smsVerification.ts`), used or not, with the phone number each
+  one went to (`booking-sms.md`);
 - logs one line of counts (`type = "bookingPurge"`: `scanned`, `purged`,
   `unclaimed`, `unclaimedDeleted`, `failed`, `overdue`, `answersDue`,
-  `answersErased`, `reasonsCleared`, `answersOverdue`). It never logs an
+  `answersErased`, `reasonsCleared`, `answersOverdue`, `smsCodesDeleted`). It never logs an
   upload id, object key, file name, answer, or error message. The key holds
   the patient's file name, and an S3 error can repeat it. The submission
   notes purge logs its own line (`submissionNotesPurge`).

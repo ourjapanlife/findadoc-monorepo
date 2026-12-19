@@ -62,3 +62,8 @@ export function patientStatusSms(input: {
         input.clinicNote === null ? null : `${copy.clinicNote}: ${input.clinicNote}`
     ])
 }
+
+/** The one-time code that confirms the patient's number. No clinic and no link. */
+export function smsCodeText(locale: string | null, code: string): string {
+    return PATIENT_COPY[readerLocale(locale)].smsCode.replace('{code}', code)
+}

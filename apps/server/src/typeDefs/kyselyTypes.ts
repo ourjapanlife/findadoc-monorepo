@@ -342,6 +342,20 @@ export interface BookingSmsTable {
     updated_date: Generated<string>
 }
 
+/** One-time codes that confirm a patient's SMS number. Purged a day after they are made. */
+export interface BookingSmsVerificationsTable {
+    id: Generated<string>
+    facility_id: string
+    /** E.164. */
+    phone: string
+    /** sha256 of the row id and the code. */
+    code_hash: string
+    attempts: Generated<number>
+    expires_at: string
+    used_at: string | null
+    created_date: Generated<string>
+}
+
 /** An interpreter, team, or service at a clinic. Null languages: every clinic language. Null capacity: no limit. */
 export interface ClinicInterpretersTable {
     id: Generated<string>
@@ -611,6 +625,7 @@ export interface Database {
     booking_payment_settings: BookingPaymentSettingsTable
     booking_interpretation: BookingInterpretationTable
     booking_sms: BookingSmsTable
+    booking_sms_verifications: BookingSmsVerificationsTable
     clinic_interpreters: ClinicInterpretersTable
     clinic_interpreter_hours: ClinicInterpreterHoursTable
     booking_submissions: BookingSubmissionsTable

@@ -72,7 +72,11 @@
       "regionUnavailable": "Terminanfragen sind derzeit nur für Personen in Japan möglich.",
       "phoneJapan": "Geben Sie eine japanische Telefonnummer ein, z. B. 090-1234-5678",
       "smsNotOffered": "Diese Praxis kann gerade keine SMS senden. Entfernen Sie das SMS-Häkchen und geben Sie eine E-Mail-Adresse an.",
-      "smsPhoneNotMobile": "Für SMS brauchen wir eine Handynummer. Geben Sie eine Handynummer an (eine ausländische mit Ländervorwahl, z. B. +44) oder entfernen Sie das SMS-Häkchen und geben Sie eine E-Mail-Adresse an."
+      "smsPhoneNotMobile": "Für SMS brauchen wir eine Handynummer. Geben Sie eine Handynummer an (eine ausländische mit Ländervorwahl, z. B. +44) oder entfernen Sie das SMS-Häkchen und geben Sie eine E-Mail-Adresse an.",
+      "smsCodeRequired": "Geben Sie den 6-stelligen Code aus der SMS ein.",
+      "smsCodeInvalid": "Dieser Code stimmt nicht. Prüfen Sie die SMS und versuchen Sie es erneut.",
+      "smsCodeExpired": "Der Code ist abgelaufen oder wurde zu oft versucht. Tippen Sie auf „Code per SMS erhalten“, um einen neuen zu bekommen.",
+      "smsCodeNotSent": "An diese Nummer konnten wir keine SMS senden. Prüfen Sie sie, oder entfernen Sie das Häkchen bei SMS und geben Sie eine E-Mail-Adresse an."
     },
     "slotLabel": "Wunschzeit",
     "slotLoading": "Freie Zeiten werden geladen…",
@@ -200,6 +204,13 @@
     "smsOptIn": {
       "label": "Mir zusätzlich SMS senden",
       "help": "Wir senden Nachrichten zu dieser Anfrage auch an Ihre Telefonnummer. Wenn Sie keine E-Mail-Adresse haben, lassen Sie das Feld leer."
+    },
+    "smsCode": {
+      "heading": "Mobilnummer bestätigen",
+      "sent": "Wir haben einen 6-stelligen Code per SMS an {phone} gesendet. Geben Sie ihn hier ein, um Ihre Anfrage zu senden. Er läuft in 10 Minuten ab.",
+      "label": "Code aus der SMS",
+      "resend": "Neuen Code senden",
+      "send": "Code per SMS erhalten"
     }
   },
   "bookingForms": {

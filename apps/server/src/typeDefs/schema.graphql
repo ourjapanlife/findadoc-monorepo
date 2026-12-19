@@ -1718,6 +1718,28 @@ type BookingUploadHeader {
   value: String!
 }
 
+"""
+Texts a one-time code to the patient's mobile before an SMS booking request (#483).
+The clinic must offer SMS. Returns no code and no phone number.
+"""
+input RequestBookingSmsCodeInput {
+  """Facility id, clinic site id, or clinic site slug."""
+  clinicSiteId: ID!
+  """The phone answer the patient will submit. Must be a mobile number."""
+  phone: String!
+  """The Book page locale, for the text's language."""
+  locale: String!
+  """The patient ticked "I am currently in Japan". Must be true."""
+  confirmedInJapan: Boolean!
+}
+
+"""A code was texted. Pass verificationId and the code to submitBooking before expiresAt."""
+type BookingSmsCode {
+  verificationId: ID!
+  """ISO 8601 UTC."""
+  expiresAt: String!
+}
+
 """Result of a patient booking submission. No medical free-text is returned."""
 type BookingSubmissionResult {
   id: ID!
@@ -2369,6 +2391,16 @@ input SubmitBookingInput {
   clinic offers SMS. When true the email answer is optional; one that is given is kept.
   """
   smsOptIn: Boolean
+  """
+  With smsOptIn, the verificationId from requestBookingSmsCode for the phone answer at this
+  clinic. Refused with SMS_CODE_REQUIRED when missing.
+  """
+  smsVerificationId: ID
+  """
+  With smsOptIn, the six-digit code texted to the phone answer. A wrong code is SMS_CODE_INVALID;
+  one past its time, out of tries, or already used is SMS_CODE_EXPIRED.
+  """
+  smsCode: String
   """Required start inside a staff availability window. ISO 8601 UTC."""
   startsAt: String!
   """Visit length in minutes. Must be one of the clinic's allowedDurations."""
@@ -2884,6 +2916,11 @@ type Mutation {
   Sends a SES notification when email is configured; otherwise records the row only.
   """
   submitBooking(input: SubmitBookingInput!): BookingSubmissionResult!
+  """
+  Texts a six-digit code that confirms the patient's mobile for an SMS booking. Signed-out,
+  for visitors in Japan, and rate-limited per address, per number, and across every clinic.
+  """
+  requestBookingSmsCode(input: RequestBookingSmsCodeInput!): BookingSmsCode!
 
   """
   Short-lived GET URL for a booking upload. Identity files are never inlined in GraphQL.

@@ -11,14 +11,24 @@ Texts reuse the patient email copy (`PATIENT_COPY`), in the locale the patient b
 
 Only patients who ticked SMS (`booking_submissions.sms_opt_in`) get texts. A patient who ticks SMS must give a number that can take one (`toSmsE164` in `src/booking/smsPhone.ts`, on the full libphonenumber metadata): a Japanese mobile, with or without +81, or an overseas mobile written with its country code. A landline, an 050 IP phone, or a toll-free number is refused with `SMS_PHONE_NOT_MOBILE`, before the request is stored. An SMS request stores its phone answer in E.164, the number texted.
 
+## Confirming the number
+
+Texts go only to a number the patient proved is theirs. A wrong number would otherwise get the manage link, which shows the clinic and time and can cancel the visit.
+
+1. On the last step, a patient who ticked SMS presses **Text me a code**. The Book page calls `requestBookingSmsCode` with the phone answer.
+2. The API texts six digits to that number in E.164 (`smsCodeText`). The text names no clinic and has no link. It stores a row in `booking_sms_verifications` with the number, the clinic, and only a hash of the code (`src/booking/smsVerification.ts`), and returns the row id.
+3. The patient types the code. `submitBooking` takes `smsVerificationId` and `smsCode` and stores the request only when the code is right for that clinic and that number (`smsCodeRefusal` in `src/services/bookingSmsCodeService.ts`). It marks the code used in the booking transaction, so a code makes one request. A request refused for another reason, such as a taken time, leaves the code for another try.
+
+A code lasts 10 minutes (`SMS_CODE_TTL_MINUTES`; the text says 10, so change both together) and takes 5 tries (`MAX_SMS_CODE_ATTEMPTS`); every check counts one. A missing code is `SMS_CODE_REQUIRED`, a wrong one `SMS_CODE_INVALID`, and one past its time, out of tries, or used `SMS_CODE_EXPIRED`, which sends the patient back to **Text me a code**. A text SNS refused is `SMS_CODE_NOT_SENT`. Full-width digits count as the same code. The daily purge deletes every code a day after it was made (`booking-retention.md`). No log has the code, the number, or the verification row's contents.
+
 ## Limits
 
 Every text costs money, and texts to foreign numbers are what SMS pumping fraud abuses. Foreign phones are allowed because many patients in Japan have one, so the limits sit on volume instead:
 
 - Booking is for viewers in Japan only (`booking/region.ts`).
-- Each IP address may submit 3 SMS bookings an hour (`smsSubmit` in `booking/rateLimits.ts`), on top of the 10 bookings an hour every submit gets. These counts are kept per API instance. Past it the API answers `SMS_LIMIT_REACHED`.
-- One phone number may hold 3 open SMS requests at one clinic (`MAX_OPEN_SMS_REQUESTS_PER_PHONE`), however the number is written (it is compared in E.164).
-- Across every clinic, at most 30 SMS bookings an hour and 200 a day (`SMS_REQUESTS_PER_HOUR`, `SMS_REQUESTS_PER_DAY`), counted in the database under one shared lock. Past that, the API refuses SMS with `SMS_LIMIT_REACHED` and logs `SMS request budget reached`. The Book page asks the patient to untick SMS and give an email.
+- Each IP address may ask for 5 codes an hour (`smsCode` in `booking/rateLimits.ts`) and submit 3 SMS bookings an hour (`smsSubmit`), on top of the 10 bookings an hour every submit gets. These counts are kept per API instance. Past them the API answers `SMS_LIMIT_REACHED`.
+- One phone number may be sent 3 codes an hour, at any clinic (`MAX_SMS_CODES_PER_PHONE_PER_HOUR`), and may hold 3 open SMS requests at one clinic (`MAX_OPEN_SMS_REQUESTS_PER_PHONE`). Both compare the number in E.164, however it is written.
+- Across every clinic, at most 30 codes an hour and 200 a day (`SMS_REQUESTS_PER_HOUR`, `SMS_REQUESTS_PER_DAY`). Every SMS booking starts with a code, so this caps SMS bookings started. They are counted in the database under one shared lock. Past that, the API refuses with `SMS_LIMIT_REACHED` and logs `SMS request budget reached`. The Book page asks the patient to untick SMS and give an email.
 - The SNS monthly spend limit stops SMS within minutes of being crossed. Texts sent in those minutes can still go over it, so watch SMS spend in the SNS console.
 
 Raise the hourly and daily caps when real use gets near them.
@@ -49,4 +59,4 @@ Test with your own mobile on the showcase clinic before you tell a clinic it is 
 
 ## Logging
 
-A text holds the clinic's name and the patient's private manage link, so no log has the text, the number, or the link, in any environment. `Booking SMS logged` and `Booking SMS failed` carry the booking id and the text's length only. A local run (not production, not tests) writes each text to `apps/server/.email-previews/<time>-<bookingId>-…-sms/body.txt`, which is gitignored, so you can follow the manage link. Booking emails follow the same rule: `Booking email logged` has no subject or body, and the local preview has both.
+A text holds the clinic's name and the patient's private manage link, or a code, so no log has the text, the number, the link, or the code, in any environment. `Booking SMS logged` and `Booking SMS failed` carry the booking id (the verification id, for a code) and the text's length only. A local run (not production, not tests) writes each text to `apps/server/.email-previews/<time>-<bookingId>-…-sms/body.txt`, which is gitignored, so you can follow the manage link. Booking emails follow the same rule: `Booking email logged` has no subject or body, and the local preview has both.

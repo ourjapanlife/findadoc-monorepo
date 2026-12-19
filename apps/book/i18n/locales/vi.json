@@ -72,7 +72,11 @@
       "regionUnavailable": "Hiện chỉ những người đang ở Nhật Bản mới có thể đặt lịch.",
       "phoneJapan": "Hãy nhập số điện thoại Nhật Bản, ví dụ 090-1234-5678",
       "smsNotOffered": "Phòng khám này hiện không gửi được tin nhắn. Vui lòng bỏ chọn SMS và nhập email.",
-      "smsPhoneNotMobile": "Tin nhắn cần số điện thoại di động. Vui lòng nhập số di động (số nước ngoài cần có mã quốc gia, ví dụ +44), hoặc bỏ chọn SMS và nhập email."
+      "smsPhoneNotMobile": "Tin nhắn cần số điện thoại di động. Vui lòng nhập số di động (số nước ngoài cần có mã quốc gia, ví dụ +44), hoặc bỏ chọn SMS và nhập email.",
+      "smsCodeRequired": "Nhập mã 6 chữ số trong tin nhắn.",
+      "smsCodeInvalid": "Mã không đúng. Hãy kiểm tra tin nhắn và thử lại.",
+      "smsCodeExpired": "Mã đã hết hạn hoặc đã nhập sai quá nhiều lần. Nhấn Gửi mã qua tin nhắn để nhận mã mới.",
+      "smsCodeNotSent": "Chúng tôi không thể gửi tin nhắn đến số này. Hãy kiểm tra lại số, hoặc bỏ chọn SMS và nhập email."
     },
     "slotLabel": "Giờ mong muốn",
     "slotLoading": "Đang tải giờ trống…",
@@ -200,6 +204,13 @@
     "smsOptIn": {
       "label": "Gửi thêm cho tôi bằng tin nhắn (SMS)",
       "help": "Chúng tôi cũng sẽ gửi tin nhắn về yêu cầu này đến số điện thoại của bạn. Nếu bạn không có email, hãy để trống ô email."
+    },
+    "smsCode": {
+      "heading": "Xác nhận số điện thoại di động",
+      "sent": "Chúng tôi đã gửi mã 6 chữ số đến {phone}. Nhập mã vào đây để gửi yêu cầu. Mã hết hạn sau 10 phút.",
+      "label": "Mã trong tin nhắn",
+      "resend": "Gửi lại mã mới",
+      "send": "Gửi mã qua tin nhắn"
     }
   },
   "bookingForms": {

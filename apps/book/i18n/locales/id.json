@@ -72,7 +72,11 @@
       "regionUnavailable": "Saat ini reservasi hanya tersedia bagi orang yang berada di Jepang.",
       "phoneJapan": "Masukkan nomor telepon Jepang, misalnya 090-1234-5678",
       "smsNotOffered": "Klinik ini belum bisa mengirim SMS saat ini. Hapus centang SMS dan isi email.",
-      "smsPhoneNotMobile": "SMS memerlukan nomor ponsel. Isi nomor ponsel (nomor luar negeri dengan kode negaranya, misalnya +44), atau hapus centang SMS dan isi email."
+      "smsPhoneNotMobile": "SMS memerlukan nomor ponsel. Isi nomor ponsel (nomor luar negeri dengan kode negaranya, misalnya +44), atau hapus centang SMS dan isi email.",
+      "smsCodeRequired": "Masukkan kode 6 digit dari SMS.",
+      "smsCodeInvalid": "Kode itu salah. Periksa SMS dan coba lagi.",
+      "smsCodeExpired": "Kode sudah kedaluwarsa atau terlalu sering dicoba. Tekan Kirim kode lewat SMS untuk mendapatkan kode baru.",
+      "smsCodeNotSent": "Kami tidak dapat mengirim SMS ke nomor itu. Periksa nomornya, atau hapus centang SMS dan isi email."
     },
     "slotLabel": "Waktu yang diinginkan",
     "slotLoading": "Memuat waktu yang tersedia…",
@@ -200,6 +204,13 @@
     "smsOptIn": {
       "label": "Kirimkan juga pesan singkat (SMS) kepada saya",
       "help": "Kami juga akan mengirim pesan tentang permintaan ini ke nomor telepon Anda. Jika Anda tidak punya email, kosongkan kolom email."
+    },
+    "smsCode": {
+      "heading": "Konfirmasi nomor ponsel Anda",
+      "sent": "Kami mengirim kode 6 digit ke {phone}. Masukkan di sini untuk mengirim permintaan Anda. Kode berlaku 10 menit.",
+      "label": "Kode dari SMS",
+      "resend": "Kirim kode baru",
+      "send": "Kirim kode lewat SMS"
     }
   },
   "bookingForms": {

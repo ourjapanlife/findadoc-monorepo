@@ -72,7 +72,11 @@
       "regionUnavailable": "Booking is currently available only to people in Japan.",
       "phoneJapan": "Enter a Japanese phone number, such as 090-1234-5678",
       "smsNotOffered": "This clinic cannot send text messages right now. Untick SMS and give an email.",
-      "smsPhoneNotMobile": "Text messages need a mobile number. Give a mobile number (an overseas one with its country code, such as +44), or untick SMS and give an email."
+      "smsPhoneNotMobile": "Text messages need a mobile number. Give a mobile number (an overseas one with its country code, such as +44), or untick SMS and give an email.",
+      "smsCodeRequired": "Enter the 6-digit code from the text.",
+      "smsCodeInvalid": "That code is not right. Check the text and try again.",
+      "smsCodeExpired": "That code has expired or was tried too many times. Press Text me a code to get a new one.",
+      "smsCodeNotSent": "We could not text that number. Check it, or untick SMS and give an email."
     },
     "slotLabel": "Preferred time",
     "slotLoading": "Loading open times…",
@@ -200,6 +204,13 @@
     "smsOptIn": {
       "label": "Also send me text messages (SMS)",
       "help": "We will also send messages about this request to your phone number. If you have no email, leave the email blank."
+    },
+    "smsCode": {
+      "heading": "Confirm your mobile number",
+      "sent": "We texted a 6-digit code to {phone}. Enter it here to send your request. It expires in 10 minutes.",
+      "label": "Code from the text",
+      "resend": "Text me a new code",
+      "send": "Text me a code"
     }
   },
   "bookingForms": {

@@ -53,8 +53,9 @@ export function patientSmsTarget(smsOptIn: boolean, phoneAnswer: unknown): strin
 export const MAX_OPEN_SMS_REQUESTS_PER_PHONE = 3
 
 /**
- * Requests asking for SMS across every clinic, per hour and per day. Each costs texts we pay for,
- * and a burst is what SMS pumping looks like, so the API stops offering SMS until it calms down.
+ * SMS bookings started across every clinic, per hour and per day, counted as codes sent: every
+ * SMS request begins with one (booking/smsVerification.ts). Each costs texts we pay for, and a
+ * burst is what SMS pumping looks like, so the API stops sending codes until it calms down.
  * The SNS monthly spend limit is the last stop.
  */
 export const SMS_REQUESTS_PER_HOUR = 30
@@ -78,10 +79,10 @@ export async function countOpenSmsRequestsForPhone(
     return Number(row.count)
 }
 
-/** Lock key for the SMS budget, held with the clinic lock so two clinics cannot both take the last place. */
+/** Lock key for the SMS budget, so two code requests cannot both take the last place. */
 export const SMS_BUDGET_LOCK_KEY = 'booking-sms-budget'
 
-/** True when the last hour or day already holds as many SMS requests as SMS_REQUESTS_PER_* allow. */
+/** True when the last hour or day already holds as many codes sent as SMS_REQUESTS_PER_* allow. */
 export async function smsRequestBudgetSpent(
     executor: Executor = db,
     now = new Date(),
@@ -89,12 +90,11 @@ export async function smsRequestBudgetSpent(
 ): Promise<boolean> {
     const dayAgo = new Date(now.getTime() - 24 * 60 * 60 * 1000).toISOString()
     const hourAgo = new Date(now.getTime() - 60 * 60 * 1000).toISOString()
-    const row = await executor.selectFrom('booking_submissions')
+    const row = await executor.selectFrom('booking_sms_verifications')
         .select([
             eb => eb.fn.countAll<string>().as('day'),
             sql<string>`count(*) filter (where created_date > ${hourAgo})`.as('hour')
         ])
-        .where('sms_opt_in', '=', true)
         .where('created_date', '>', dayAgo)
         .executeTakeFirstOrThrow()
     return Number(row.day) >= limits.day || Number(row.hour) >= limits.hour

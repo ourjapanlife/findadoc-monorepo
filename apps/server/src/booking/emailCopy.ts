@@ -74,6 +74,8 @@ export type PatientCopy = {
     clinicNote: string
     japanTime: string
     receivedSubject: string
+    /** The one-time SMS code text. Names no clinic, so a wrong number learns nothing. */
+    smsCode: string
     receivedIntro: string
     manageLink: string
     confirmedSubject: string
@@ -94,6 +96,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'Note from the clinic',
         japanTime: 'Japan time',
         receivedSubject: 'We received your request',
+        smsCode: 'Find a Doc code: {code}. It expires in 10 minutes. Do not share it.',
         receivedIntro: 'Your appointment request was received. The clinic will confirm it.',
         manageLink: 'To see or cancel this request, open your private link:',
         confirmedSubject: 'Your appointment is confirmed',
@@ -112,6 +115,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'クリニックからのメッセージ',
         japanTime: '日本時間',
         receivedSubject: '予約リクエストを受け付けました',
+        smsCode: 'Find a Docの確認コード: {code}。10分間有効です。他の人に教えないでください。',
         receivedIntro: '予約リクエストを受け付けました。確定はクリニックからの返信後です。',
         manageLink: 'このリクエストの確認・キャンセルは、こちらの非公開リンクから行えます:',
         confirmedSubject: '予約が確定しました',
@@ -130,6 +134,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: '诊所留言',
         japanTime: '日本时间',
         receivedSubject: '我们已收到您的申请',
+        smsCode: 'Find a Doc 验证码：{code}。10 分钟内有效。请勿告诉他人。',
         receivedIntro: '您的预约申请已收到，诊所确认后才算预约成功。',
         manageLink: '如需查看或取消此申请，请打开您的专属链接：',
         confirmedSubject: '您的预约已确认',
@@ -148,6 +153,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'Lời nhắn từ phòng khám',
         japanTime: 'giờ Nhật Bản',
         receivedSubject: 'Chúng tôi đã nhận được yêu cầu của bạn',
+        smsCode: 'Mã Find a Doc: {code}. Mã hết hạn sau 10 phút. Không chia sẻ mã này.',
         receivedIntro: 'Yêu cầu đặt lịch hẹn của bạn đã được nhận. Phòng khám sẽ xác nhận.',
         manageLink: 'Để xem hoặc hủy yêu cầu này, hãy mở liên kết riêng của bạn:',
         confirmedSubject: 'Lịch hẹn của bạn đã được xác nhận',
@@ -166,6 +172,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: '병원 메시지',
         japanTime: '일본 시간',
         receivedSubject: '예약 요청이 접수되었습니다',
+        smsCode: 'Find a Doc 인증 코드: {code}. 10분 후 만료됩니다. 다른 사람과 공유하지 마세요.',
         receivedIntro: '예약 요청이 접수되었습니다. 병원에서 확정할 예정입니다.',
         manageLink: '이 요청을 확인하거나 취소하려면 개인 링크를 여세요:',
         confirmedSubject: '예약이 확정되었습니다',
@@ -184,6 +191,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'Mensahe mula sa klinika',
         japanTime: 'oras ng Japan',
         receivedSubject: 'Natanggap namin ang iyong kahilingan',
+        smsCode: 'Code ng Find a Doc: {code}. Mag-e-expire ito sa loob ng 10 minuto. Huwag itong ibahagi.',
         receivedIntro: 'Natanggap ang iyong kahilingan para sa appointment. Kukumpirmahin ito ng klinika.',
         manageLink: 'Para tingnan o kanselahin ang kahilingang ito, buksan ang iyong pribadong link:',
         confirmedSubject: 'Kumpirmado na ang iyong appointment',
@@ -202,6 +210,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'क्लिनिकबाट सन्देश',
         japanTime: 'जापानको समय',
         receivedSubject: 'तपाईंको अनुरोध प्राप्त भयो',
+        smsCode: 'Find a Doc कोड: {code}। यो १० मिनेटमा समाप्त हुन्छ। यो कसैलाई नदिनुहोस्।',
         receivedIntro: 'तपाईंको अपोइन्टमेन्ट अनुरोध प्राप्त भयो। क्लिनिकले यसलाई पक्का गर्नेछ।',
         manageLink: 'यो अनुरोध हेर्न वा रद्द गर्न, तपाईंको निजी लिंक खोल्नुहोस्:',
         confirmedSubject: 'तपाईंको अपोइन्टमेन्ट पक्का भयो',
@@ -220,6 +229,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'Catatan dari klinik',
         japanTime: 'waktu Jepang',
         receivedSubject: 'Permintaan Anda sudah kami terima',
+        smsCode: 'Kode Find a Doc: {code}. Berlaku 10 menit. Jangan bagikan kode ini.',
         receivedIntro: 'Permintaan janji temu Anda sudah diterima. Klinik akan mengonfirmasinya.',
         manageLink: 'Untuk melihat atau membatalkan permintaan ini, buka tautan pribadi Anda:',
         confirmedSubject: 'Janji temu Anda sudah dikonfirmasi',
@@ -238,6 +248,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'Mensagem da clínica',
         japanTime: 'horário do Japão',
         receivedSubject: 'Recebemos seu pedido',
+        smsCode: 'Código do Find a Doc: {code}. Expira em 10 minutos. Não compartilhe.',
         receivedIntro: 'Seu pedido de consulta foi recebido. A clínica vai confirmá-lo.',
         manageLink: 'Para ver ou cancelar este pedido, abra seu link privado:',
         confirmedSubject: 'Sua consulta está confirmada',
@@ -256,6 +267,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'Message de la clinique',
         japanTime: 'heure du Japon',
         receivedSubject: 'Nous avons reçu votre demande',
+        smsCode: 'Code Find a Doc : {code}. Il expire dans 10 minutes. Ne le partagez pas.',
         receivedIntro: 'Votre demande de rendez-vous a bien été reçue. La clinique va la confirmer.',
         manageLink: 'Pour voir ou annuler cette demande, ouvrez votre lien privé :',
         confirmedSubject: 'Votre rendez-vous est confirmé',
@@ -274,6 +286,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'Сообщение от клиники',
         japanTime: 'японское время',
         receivedSubject: 'Мы получили ваш запрос',
+        smsCode: 'Код Find a Doc: {code}. Он действует 10 минут. Никому его не сообщайте.',
         receivedIntro: 'Ваш запрос на приём получен. Клиника его подтвердит.',
         manageLink: 'Чтобы посмотреть или отменить запрос, откройте вашу личную ссылку:',
         confirmedSubject: 'Ваш приём подтверждён',
@@ -292,6 +305,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'Nachricht der Praxis',
         japanTime: 'japanische Zeit',
         receivedSubject: 'Wir haben Ihre Anfrage erhalten',
+        smsCode: 'Find a Doc-Code: {code}. Er läuft in 10 Minuten ab. Geben Sie ihn nicht weiter.',
         receivedIntro: 'Ihre Terminanfrage ist eingegangen. Die Praxis wird sie bestätigen.',
         manageLink: 'Um diese Anfrage anzusehen oder zu stornieren, öffnen Sie Ihren persönlichen Link:',
         confirmedSubject: 'Ihr Termin ist bestätigt',
@@ -310,6 +324,7 @@ export const PATIENT_COPY: Record<SiteLocale, PatientCopy> = {
         clinicNote: 'Messaggio della clinica',
         japanTime: 'ora giapponese',
         receivedSubject: 'Abbiamo ricevuto la tua richiesta',
+        smsCode: 'Codice Find a Doc: {code}. Scade tra 10 minuti. Non condividerlo.',
         receivedIntro: 'La tua richiesta di appuntamento è stata ricevuta. La clinica la confermerà.',
         manageLink: 'Per vedere o annullare questa richiesta, apri il tuo link privato:',
         confirmedSubject: 'Il tuo appuntamento è confermato',

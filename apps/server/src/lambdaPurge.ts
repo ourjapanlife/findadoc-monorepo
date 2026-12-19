@@ -1,6 +1,7 @@
 // Deletes booking uploads past retain_until, erases booking answers and cancel notes past
-// the answer retention rule, clears submission notes past retain_until, and applies the
-// listing claim and doctor license retention (src/listing/purge.ts), from inside
+// the answer retention rule, deletes SMS codes (and their phone numbers) a day old, clears
+// submission notes past retain_until, and applies the listing claim and doctor license
+// retention (src/listing/purge.ts), from inside
 // the VPC. An EventBridge rule invokes it once a day. It connects as the API user with an
 // IAM token.
 //
@@ -13,11 +14,12 @@ import { purgeExpiredBookingAnswers, type BookingAnswerPurgeResult } from './boo
 import { purgeExpiredSubmissionNotes, type SubmissionNotesPurgeResult } from './submissions/notesPurge.js'
 import { purgeExpiredBookingUploads, type BookingUploadPurgeResult } from '../utils/purgeExpiredBookingUploads.js'
 import { purgeListingData, type ListingPurgeResult } from './listing/purge.js'
+import { purgeSmsVerifications } from './booking/smsVerification.js'
 
 initializeLogger()
 await initializeKyselyClient()
 
-type BookingPurgeResult = BookingUploadPurgeResult & BookingAnswerPurgeResult
+type BookingPurgeResult = BookingUploadPurgeResult & BookingAnswerPurgeResult & { smsCodesDeleted: number }
 
 /** Runs apart from the booking purge, so one failing does not skip the other. */
 async function purgeSubmissionNotes(): Promise<SubmissionNotesPurgeResult | null> {
@@ -58,7 +60,8 @@ export const handler = async (): Promise<BookingPurgeResult> => {
     try {
         const uploads = await purgeExpiredBookingUploads({ write: true })
         const answers = await purgeExpiredBookingAnswers({ write: true })
-        result = { ...uploads, ...answers }
+        const smsCodes = await purgeSmsVerifications({ write: true })
+        result = { ...uploads, ...answers, ...smsCodes }
     } catch (error) {
         logger.error('booking purge failed', {
             type: 'bookingPurge',

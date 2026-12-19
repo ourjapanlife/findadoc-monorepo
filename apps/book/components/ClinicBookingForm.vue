@@ -343,6 +343,14 @@
                             </span>
                         </label>
                     </fieldset>
+                    <BookingSmsCode
+                        v-if="isLastStep && smsVerificationId !== ''"
+                        v-model="smsCode"
+                        :phone="smsCodePhone"
+                        :error="smsCodeError"
+                        :sending="submitting"
+                        @resend="resendSmsCode"
+                    />
                 </div>
 
                 <template #action>
@@ -354,7 +362,7 @@
                         :disabled="submitting || !confirmationsComplete"
                     >
                         <ButtonSpinner v-if="submitting" />
-                        {{ submitting ? t('bookingPage.submitting') : t('bookingPage.submit') }}
+                        {{ submitLabel }}
                     </button>
                 </template>
             </Stepper>
@@ -385,6 +393,7 @@ import {
     bookingClinicKey,
     bookingConfirmationsComplete,
     isBookingRefusal,
+    requestBookingSmsCode,
     requestBookingUploadUrl,
     submitBookingForm,
     type BookingConfirmations,
@@ -405,6 +414,7 @@ import { siteUrl } from '~/utils/siteLinks'
 import Stepper from '~/components/Stepper.vue'
 import BookingDoctorPicker from '~/components/BookingDoctorPicker.vue'
 import BookingInsuranceGuide from '~/components/BookingInsuranceGuide.vue'
+import BookingSmsCode from '~/components/BookingSmsCode.vue'
 
 const EMAIL_FIELD_ID = 'email'
 const PHONE_FIELD_ID = 'phone'
@@ -453,6 +463,17 @@ const smsOptIn = ref(false)
 const bySms = computed(() => props.form.offersSms && smsOptIn.value)
 // Set at submit: SMS with no email, so the manage link arrives by SMS only.
 const smsOnly = ref(false)
+// Texts go only to a number the patient confirmed with the code sent to it. The code stays in memory.
+const smsVerificationId = ref('')
+const smsCode = ref('')
+const smsCodePhone = ref('')
+const smsCodeError = ref('')
+const submitLabel = computed(() => {
+    if (submitting.value) {
+        return t('bookingPage.submitting')
+    }
+    return bySms.value && smsVerificationId.value === '' ? t('bookingPage.smsCode.send') : t('bookingPage.submit')
+})
 // The payment hint promises an email with the payment instructions. A patient who chose SMS and left
 // the email empty gets none, so the hint says the clinic will contact them instead.
 const PAYMENT_HINT_KEY = 'bookingPage.hints.paymentMethod'
@@ -497,6 +518,20 @@ function isRequired(field: BookingFormField): boolean {
 // The box sits on the step that asks for email, which is the contact step on every form.
 const showSmsOptIn = computed(() => props.form.offersSms
   && props.form.fields.some(field => field.id === EMAIL_FIELD_ID && field.stepKey === currentStepKey.value))
+
+function clearSmsCode() {
+    smsVerificationId.value = ''
+    smsCode.value = ''
+    smsCodePhone.value = ''
+    smsCodeError.value = ''
+}
+
+// A code is for one number. Another number, or unticking SMS, needs a new code.
+watch([() => fieldText(values[PHONE_FIELD_ID]), bySms], ([phone, sms]) => {
+    if (smsVerificationId.value !== '' && (!sms || phone !== smsCodePhone.value)) {
+        clearSmsCode()
+    }
+})
 
 // Ticking or unticking changes whether email and phone are required, so a shown error is checked again.
 watch(smsOptIn, () => {
@@ -967,7 +1002,79 @@ function refusalMessage(refusal: BookingRefusal, otherwise: string): string {
     if (refusal === 'smsPhoneNotMobile') {
         return t('bookingPage.errors.smsPhoneNotMobile')
     }
+    if (refusal === 'smsCodeNotSent') {
+        return t('bookingPage.errors.smsCodeNotSent')
+    }
+    if (refusal === 'smsCodeExpired') {
+        return t('bookingPage.errors.smsCodeExpired')
+    }
     return otherwise
+}
+
+/** Texts a code to the phone answer. True when one was sent and the code box is showing. */
+async function sendSmsCode(): Promise<boolean> {
+    const phone = fieldText(values[PHONE_FIELD_ID])
+    const result = await requestBookingSmsCode({
+        clinicSiteId: clinicKey.value,
+        phone,
+        locale: String(locale.value),
+        confirmedInJapan: confirmations.confirmedInJapan
+    })
+    if (isBookingRefusal(result)) {
+        formError.value = refusalMessage(result, t('bookingPage.errors.submitFailed'))
+        return false
+    }
+    smsVerificationId.value = result.verificationId
+    smsCodePhone.value = phone
+    smsCode.value = ''
+    smsCodeError.value = ''
+    return true
+}
+
+async function resendSmsCode() {
+    formError.value = ''
+    submitting.value = true
+    try {
+        await sendSmsCode()
+    } finally {
+        submitting.value = false
+    }
+}
+
+/** The SMS step before the request: send a code first, then require six digits. False stops the submit. */
+async function smsCodeReady(): Promise<boolean> {
+    if (!bySms.value) {
+        return true
+    }
+    if (smsVerificationId.value === '') {
+        submitting.value = true
+        try {
+            await sendSmsCode()
+        } finally {
+            submitting.value = false
+        }
+        return false
+    }
+    if (!/^[0-9０-９]{6}$/.test(smsCode.value.trim())) {
+        smsCodeError.value = t('bookingPage.errors.smsCodeRequired')
+        return false
+    }
+    smsCodeError.value = ''
+    return true
+}
+
+/** A wrong code stays in its box; an expired one asks for a new code. */
+function showSmsCodeRefusal(refusal: BookingRefusal): boolean {
+    if (refusal === 'smsCodeInvalid') {
+        smsCodeError.value = t('bookingPage.errors.smsCodeInvalid')
+        return true
+    }
+    if (refusal === 'smsCodeExpired') {
+        clearSmsCode()
+        formError.value = t('bookingPage.errors.smsCodeExpired')
+        return true
+    }
+    return false
 }
 
 async function onSubmit() {
@@ -1002,6 +1109,10 @@ async function onSubmit() {
         if (formError.value === '') {
             formError.value = t('bookingPage.errors.form')
         }
+        return
+    }
+
+    if (!await smsCodeReady()) {
         return
     }
 
@@ -1041,16 +1152,20 @@ async function onSubmit() {
             spokenLanguages: spokenLanguages.value,
             service: props.query.service,
             smsOptIn: sentSmsOptIn,
+            ...(sentSmsOptIn ? { smsVerificationId: smsVerificationId.value, smsCode: smsCode.value.trim() } : {}),
             confirmedInJapan: confirmations.confirmedInJapan,
             healthDataConsent: confirmations.healthDataConsent
         })
 
         if (isBookingRefusal(result)) {
-            formError.value = refusalMessage(result, t('bookingPage.errors.submitFailed'))
+            if (!showSmsCodeRefusal(result)) {
+                formError.value = refusalMessage(result, t('bookingPage.errors.submitFailed'))
+            }
             return
         }
 
         makeNonDirty()
+        clearSmsCode()
         submitted.value = true
         smsOnly.value = sentSmsOnly
         submissionId.value = result.id

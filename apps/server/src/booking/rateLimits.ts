@@ -34,6 +34,8 @@ const BUDGETS = {
     submit: budget(10, HOUR_MS),
     // submitBooking with SMS ticked, on top of submit. Each one sends texts we pay for.
     smsSubmit: budget(3, HOUR_MS),
+    // requestBookingSmsCode. Each one texts a code; a patient may ask again once or twice.
+    smsCode: budget(5, HOUR_MS),
     // patientBooking and cancelBookingByToken share one budget.
     token: budget(30, 10 * MINUTE_MS),
     // submitFacilityCorrection. Not a booking call, but the same kind of signed-out
