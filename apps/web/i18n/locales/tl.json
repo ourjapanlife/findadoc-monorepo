@@ -137,7 +137,7 @@
   "privacyPage": {
     "heading": "Patakaran sa Privacy",
     "subheading": "Ano ang kinokolekta namin, bakit, kanino namin ito ibinabahagi, at paano kami makakausap tungkol sa iyong impormasyon.",
-    "date": "Petsa ng bisa: Disyembre 10, 2026",
+    "date": "Petsa ng bisa: Disyembre 19, 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Sino kami",
@@ -150,7 +150,8 @@
         "p3": "Pagmumungkahi ng klinika o doktor: natatanggap namin ang inilagay mo, gaya ng link ng Google Maps, mga pangalan, mga wikang sinasalita, at mga tala. Huwag isama ang sarili mong impormasyong pangkalusugan.",
         "p4": "Pag-book ng appointment: kapag tumatanggap ang isang klinika ng mga kahilingan sa booking sa pamamagitan ng Find a Doc, Japan, kinokolekta namin ang hinihingi ng form nito. Maaaring kasama rito ang iyong pangalan, email address, numero ng telepono, petsa ng kapanganakan, kasarian, dahilan ng pagpapatingin, oras na pinili mo, at mga file gaya ng larawan mo at ng iyong health insurance card o eligibility certificate. Para lang sa mga nasa Japan sa oras ng pagpapadala ng kahilingan ang booking.",
         "p5": "Ang dahilan ng pagpapatingin ay impormasyong pangkalusugan, na itinuturing ng APPI na special care-required personal information. Kinokolekta lang namin ito kapag ikaw mismo ang nagpasa ng form, matapos mong lagyan ng tsek ang kahong pumapayag kang kolektahin namin ito at ipasa sa klinikang pinili mo. Itinatala namin kung kailan ka pumayag.",
-        "p6": "Mga account at teknikal na impormasyon: nagsa-sign in ang mga moderator at kawani ng klinika sa pamamagitan ng Auth0, na nagbibigay sa amin ng kanilang pangalan, email address, at account identifier. Itinatala ng aming mga server ang mga IP address at detalye ng request para mapanatiling gumagana ang serbisyo at maiwasan ang pang-aabuso."
+        "p6": "Mga account at teknikal na impormasyon: nagsa-sign in ang mga moderator at kawani ng klinika sa pamamagitan ng Auth0, na nagbibigay sa amin ng kanilang pangalan, email address, at account identifier. Itinatala ng aming mga server ang mga IP address at detalye ng request para mapanatiling gumagana ang serbisyo at maiwasan ang pang-aabuso.",
+        "p7": "Mga text message: kung nag-aalok nito ang klinika at nilagyan mo ng tsek ang SMS sa pag-book, gagamitin namin ang ibinigay mong numero ng telepono para i-text ka tungkol sa booking na iyon: isang one-time code para kumpirmahin ang numero, resibo na may pribado mong link sa booking, link sa mga detalye ng pagbabayad kapag kailangang magbayad muna, at ang sagot ng klinika, kasama ang tala nito kung mayroon. Nakasaad sa text ang pangalan ng klinika at ang oras ng appointment, kaya malalaman ng sinumang nakakabasa ng mga mensahe sa iyong telepono na may appointment ka roon. Walang ibang sagot mo ang nasa text."
       },
       "use": {
         "heading": "3. Paano namin ito ginagamit",
@@ -161,14 +162,16 @@
         "p1": "Natatanggap ng klinikang pinag-book-an mo ang iyong kahilingan, mga sagot, at mga file, at pinangangasiwaan nito ang mga ito ayon sa sarili nitong obligasyon bilang medical provider.",
         "p2": "Ang mga service provider na nagpapatakbo ng bahagi ng serbisyo para sa amin ay maaaring gumamit ng impormasyon para lamang doon: Amazon Web Services (hosting, database, imbakan ng file, at email, sa Tokyo), Auth0 by Okta (sign-in), Sentry (mga ulat ng error, walang pangalan o email address), Umami (bilang ng bisita at kung aling mga filter sa paghahanap ang ginagamit, nang walang cookie o personal na impormasyon), Google Maps (ang mapa sa resulta ng paghahanap), at Google Ads at Google Analytics (pagkatapos mo lang tanggapin ang mga cookie).",
         "p3": "Maaaring iproseso ng Google, Auth0, at Sentry ang impormasyon sa labas ng Japan, pangunahin sa United States. Pumipili kami ng mga provider na nagpoprotekta sa personal na impormasyon sa pamantayang katumbas ng APPI. Makipag-ugnayan sa amin para sa detalye tungkol sa isang provider at sa bansang sangkot.",
-        "p4": "Ibinubunyag lang namin ang personal na impormasyon sa iba kapag may pahintulot ka, o kapag hinihingi ng batas."
+        "p4": "Ibinubunyag lang namin ang personal na impormasyon sa iba kapag may pahintulot ka, o kapag hinihingi ng batas.",
+        "p5": "Ipinapadala ang mga text message sa pamamagitan ng Amazon Web Services sa Tokyo. Para makarating sa iyong telepono, dumadaan ang text sa mga mobile carrier at sa mga katuwang ng Amazon Web Services, at maaaring nasa labas ng Japan ang ilan sa kanila. Ang text sa numero ng telepono mula sa ibang bansa ay inihahatid ng carrier sa bansang iyon."
       },
       "retention": {
         "heading": "5. Gaano katagal namin ito itinatago",
         "p1": "Binubura ang mga larawan ng insurance card at iba pang identity document na na-upload kasama ng booking 30 araw matapos i-upload. Binubura ang iba pang file ng booking pagkalipas ng isang taon, at ang mga file mula sa booking na hindi naipadala ay binubura pagkalipas ng 24 oras.",
         "p2": "Binubura ang mga sagot mo sa booking, gaya ng pangalan, contact details, petsa ng kapanganakan, at dahilan ng pagbisita, 90 araw matapos ang appointment. Kapag kinansela ang appointment o tinanggihan ng klinika ang request, binubura agad ang mga ito. Ang mga sagot sa request na walang oras ng appointment ay binubura 90 araw matapos itong ipadala, at ang tala na kasama ng pagkansela o pagtanggi ay binubura 90 araw matapos itong ibigay, o 90 araw matapos ang oras ng appointment kung mas maaga iyon. Pagkatapos nito, itinatago namin ang request nang wala ang mga sagot na iyon: ang klinika, ang doktor at serbisyo, ang mga wikang hiniling mo, ang wika ng site na ginamit mo, ang oras at status ng appointment, at mga petsa (gaya ng kung kailan ka pumayag). Ang klinika ang nagtatago ng sarili nitong medical records ayon sa sarili nitong mga legal na tungkulin. Itinatago ang impormasyon ng account habang aktibo ang account. Maaari mong hilinging burahin namin nang mas maaga ang iyong impormasyon (seksyon 8).",
         "p3": "Ang mga tala na idinagdag mo sa pagmumungkahi ng klinika o doktor ay binubura 90 araw matapos aprubahan o tanggihan ng moderator ang mungkahi. Kung walang desisyon, binubura ang mga ito isang taon matapos ipadala. Nananatili ang iba pang bahagi ng mungkahi, gaya ng impormasyon ng klinika at doktor.",
-        "p4": "Isang beses sa isang araw ginagawa ang pagbura, kaya maaaring manatili ang impormasyon nang hanggang isa pang araw matapos ang takdang panahon nito."
+        "p4": "Binubura ang one-time code na nagkukumpirma ng iyong numero ng telepono 24 na oras matapos itong ipadala. Bahagi ng iyong mga sagot sa booking ang numero ng telepono mo at binubura ito kasama nila.",
+        "p5": "Isang beses sa isang araw ginagawa ang pagbura, kaya maaaring manatili ang impormasyon nang hanggang isa pang araw matapos ang takdang panahon nito."
       },
       "cookies": {
         "heading": "6. Mga Cookie at Pagsukat ng Advertising",

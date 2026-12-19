@@ -185,7 +185,7 @@
   "privacyPage": {
     "heading": "Informativa sulla privacy",
     "subheading": "Cosa raccogliamo, perché, con chi lo condividiamo e come contattarci riguardo alle tue informazioni.",
-    "date": "Data di entrata in vigore: 10 dicembre 2026",
+    "date": "Data di entrata in vigore: 19 dicembre 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Chi siamo",
@@ -198,7 +198,8 @@
         "p3": "Suggerimento di una clinica o di un medico: riceviamo ciò che inserisci, come un link di Google Maps, nomi, lingue parlate e note. Non includere informazioni sulla tua salute.",
         "p4": "Prenotazione: quando una clinica riceve richieste di prenotazione tramite Find a Doc, Japan, raccogliamo ciò che il suo modulo richiede. Può includere nome, indirizzo e-mail, numero di telefono, data di nascita, genere, motivo della visita, orario scelto e file come una tua foto e quella della tessera di assicurazione sanitaria o del certificato di idoneità. La prenotazione è offerta solo a chi si trova in Giappone al momento dell'invio della richiesta.",
         "p5": "Il motivo della visita è un'informazione sulla salute, che l'APPI considera un'informazione personale che richiede particolare attenzione. La raccogliamo solo quando invii tu stesso il modulo, dopo aver spuntato una casella con cui acconsenti alla raccolta e alla sua trasmissione alla clinica scelta. Registriamo il momento in cui hai dato il consenso.",
-        "p6": "Account e informazioni tecniche: moderatori e personale delle cliniche accedono tramite Auth0, che ci fornisce nome, indirizzo e-mail e un identificativo dell'account. I nostri server registrano indirizzi IP e dettagli delle richieste per mantenere attivo il servizio e prevenire abusi."
+        "p6": "Account e informazioni tecniche: moderatori e personale delle cliniche accedono tramite Auth0, che ci fornisce nome, indirizzo e-mail e un identificativo dell'account. I nostri server registrano indirizzi IP e dettagli delle richieste per mantenere attivo il servizio e prevenire abusi.",
+        "p7": "SMS: se la clinica li offre e spunti SMS quando prenoti, usiamo il numero di telefono che indichi per inviarti SMS su quella prenotazione: un codice monouso che conferma il numero, una ricevuta con il tuo link privato alla prenotazione, un link ai dati di pagamento quando la visita va pagata prima, e la risposta della clinica, con la sua nota se ne ha lasciata una. Un SMS riporta il nome della clinica e l'orario dell'appuntamento, quindi chi può leggere i messaggi sul tuo telefono può sapere che hai un appuntamento lì. Gli SMS non contengono nessun'altra tua risposta."
       },
       "use": {
         "heading": "3. Come le usiamo",
@@ -209,14 +210,16 @@
         "p1": "La clinica presso cui prenoti riceve la richiesta, le risposte e i file, e li tratta secondo i propri obblighi di struttura sanitaria.",
         "p2": "I fornitori di servizi gestiscono parti del servizio per nostro conto e possono usare le informazioni solo a tale scopo: Amazon Web Services (hosting, database, archiviazione file ed e-mail, a Tokyo), Auth0 by Okta (accesso), Sentry (segnalazioni di errori, senza nomi né indirizzi e-mail), Umami (conteggio delle visite e dei filtri di ricerca usati, senza cookie né dati personali), Google Maps (la mappa nei risultati di ricerca) e Google Ads e Google Analytics (solo dopo che hai accettato i cookie).",
         "p3": "Google, Auth0 e Sentry possono trattare informazioni al di fuori del Giappone, principalmente negli Stati Uniti. Scegliamo fornitori che proteggono le informazioni personali a un livello equivalente all'APPI. Contattaci per i dettagli su un fornitore e sul paese coinvolto.",
-        "p4": "Comunichiamo informazioni personali ad altri solo con il tuo consenso o quando la legge lo richiede."
+        "p4": "Comunichiamo informazioni personali ad altri solo con il tuo consenso o quando la legge lo richiede.",
+        "p5": "Gli SMS vengono inviati tramite Amazon Web Services a Tokyo. Per arrivare al tuo telefono, un SMS passa attraverso operatori di telefonia mobile e partner di Amazon Web Services, alcuni dei quali possono trovarsi fuori dal Giappone. Un SMS a un numero di un altro paese viene consegnato da un operatore di quel paese."
       },
       "retention": {
         "heading": "5. Per quanto tempo le conserviamo",
         "p1": "Le foto delle tessere assicurative e di altri documenti d'identità caricate con una prenotazione vengono eliminate 30 giorni dopo il caricamento. Gli altri file di prenotazione vengono eliminati dopo un anno, e i file di una prenotazione mai inviata dopo 24 ore.",
         "p2": "Le risposte che dai per la prenotazione, come nome, recapiti, data di nascita e motivo della visita, vengono eliminate 90 giorni dopo la fine dell'appuntamento. Se l'appuntamento viene annullato o la clinica rifiuta la richiesta, vengono eliminate subito. Le risposte a una richiesta senza orario vengono eliminate 90 giorni dopo l'invio, e una nota lasciata con un annullamento o un rifiuto 90 giorni dopo l'annullamento o il rifiuto, o 90 giorni dopo l'orario dell'appuntamento se viene prima. Dopo, conserviamo la richiesta senza queste risposte: la clinica, il medico e il servizio, le lingue che hai chiesto, la lingua del sito che hai usato, l'orario e lo stato dell'appuntamento e le date (per esempio quella del tuo consenso). La clinica conserva le proprie cartelle cliniche secondo i propri obblighi di legge. Le informazioni dell'account sono conservate finché l'account è attivo. Puoi chiederci di eliminarle prima (sezione 8).",
         "p3": "Le note che aggiungi quando suggerisci una clinica o un medico vengono eliminate 90 giorni dopo che un moderatore ha approvato o rifiutato il suggerimento. Se non viene presa una decisione, vengono eliminate un anno dopo l'invio. Il resto del suggerimento, come i dati della clinica e del medico, viene conservato.",
-        "p4": "La cancellazione avviene una volta al giorno, quindi le informazioni possono restare fino a un giorno in più dopo la fine del periodo."
+        "p4": "Il codice monouso che conferma il tuo numero di telefono viene eliminato 24 ore dopo l'invio. Il tuo numero di telefono fa parte delle risposte della prenotazione e viene eliminato insieme a esse.",
+        "p5": "La cancellazione avviene una volta al giorno, quindi le informazioni possono restare fino a un giorno in più dopo la fine del periodo."
       },
       "cookies": {
         "heading": "6. Cookie e misurazione pubblicitaria",

@@ -48,11 +48,10 @@ async function logInsteadOfSending(message: OutboundEmail): Promise<'logged'> {
         : await writeEmailPreview(message).catch(() => null)
     logger.info('Booking email logged (SES not configured)', {
         bookingId: message.bookingId,
-        subject: message.subject,
         bodyLength: message.textBody.length,
         ...attachmentSummary(message),
-        // Local runs need the body to follow the patient cancel link. Production never logs it.
-        ...(envVariables.isProduction() ? {} : { textBody: message.textBody }),
+        // The subject and body name the clinic and hold the patient's private links, so they are
+        // never logged. Local runs open the preview instead.
         ...(previewPath === null ? {} : { previewPath })
     })
     return 'logged'

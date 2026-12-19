@@ -1,6 +1,6 @@
 import { expect } from 'vitest'
 import { BookingPhoneRegion } from '@findadoc/graphql'
-import { dateAnswerIsValid, fieldIsShown, japanDateYearsFromToday, phoneAnswer } from '~/utils/formFields'
+import { dateAnswerIsValid, fieldIsShown, japanDateYearsFromToday, phoneAnswer, smsNotMobileMessageKey } from '~/utils/formFields'
 
 describe('booking form fields', () => {
     // 00:30 on 31 October in Japan, still 30 October in UTC.
@@ -34,6 +34,13 @@ describe('booking form fields', () => {
         expect(phoneAnswer(japan, '+1 212 555 0100')).to.equal(null)
         expect(phoneAnswer({ phoneRegion: null }, '+1 212 555 0100')).to.equal('+1 212 555 0100')
         expect(phoneAnswer({ phoneRegion: null }, '090-123')).to.equal(null)
+    })
+
+    it('asks for a Japanese mobile for SMS when the phone field takes only Japanese numbers', () => {
+        expect(smsNotMobileMessageKey({ phoneRegion: BookingPhoneRegion.Jp }))
+            .to.equal('bookingPage.errors.smsPhoneNotMobileJapan')
+        expect(smsNotMobileMessageKey({ phoneRegion: null })).to.equal('bookingPage.errors.smsPhoneNotMobile')
+        expect(smsNotMobileMessageKey(undefined)).to.equal('bookingPage.errors.smsPhoneNotMobile')
     })
 
     it('bounds a date input by calendar years from today in Japan', () => {

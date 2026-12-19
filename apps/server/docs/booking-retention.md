@@ -97,9 +97,15 @@ decline notes past their rule, clears submission notes past `retain_until`
   fetches, and clears `file_name`, which can name the patient;
 - deletes uploads that were never attached to a submission and are older than
   one day, object and row;
+- deletes SMS codes a day after they were sent (`booking_sms_verifications`,
+  `src/booking/smsVerification.ts`), used or not, with the phone number each
+  one went to (`booking-sms.md`);
+- deletes patient notices three days after they were written
+  (`booking_patient_notices`, `src/booking/patientNotices.ts`), sent or not;
 - logs one line of counts (`type = "bookingPurge"`: `scanned`, `purged`,
   `unclaimed`, `unclaimedDeleted`, `failed`, `overdue`, `answersDue`,
-  `answersErased`, `reasonsCleared`, `answersOverdue`). It never logs an
+  `answersErased`, `reasonsCleared`, `answersOverdue`, `smsCodesDeleted`,
+  `patientNoticesDeleted`). It never logs an
   upload id, object key, file name, answer, or error message. The key holds
   the patient's file name, and an S3 error can repeat it. The submission
   notes purge logs its own line (`submissionNotesPurge`).
@@ -136,6 +142,18 @@ and deletes it the same way the daily purge does. A file that call cannot
 delete is still past `retain_until`, so the next daily run takes it. A
 completed visit keeps its files until `retain_until`. The same status change
 erases the answers in its own transaction (see Answers above).
+
+The patient still hears about it. The status transaction also writes the
+email and the text the patient is owed to `booking_patient_notices`: the
+address or number, and the rendered message with the clinic's note. The API
+sends them after the commit and deletes each row it sent. A failed one waits
+1, 2, 4 … minutes, at most an hour, and an EventBridge rule
+(`findadoc-patient-notices-retry`, every five minutes) has the API function
+try again. After eight tries the row is deleted and
+`findadoc-patient-notice-given-up` posts to `#alerts`, with the booking id and
+the channel only. A newer notice for the same booking and channel replaces one
+still waiting, so a late confirmation never follows a cancellation. Any row
+left is deleted by the daily purge three days after it was written.
 
 ## Preview and download
 

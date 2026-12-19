@@ -459,6 +459,14 @@ export type BookingSettings = {
   offersSms: Scalars['Boolean']['output'];
 };
 
+/** A code was texted. Pass verificationId and the code to submitBooking before expiresAt. */
+export type BookingSmsCode = {
+  __typename?: 'BookingSmsCode';
+  /** ISO 8601 UTC. */
+  expiresAt: Scalars['String']['output'];
+  verificationId: Scalars['ID']['output'];
+};
+
 /** Read-only staff detail. Scalar answers only; files are separate download links. */
 export type BookingSubmissionDetail = {
   __typename?: 'BookingSubmissionDetail';
@@ -2090,6 +2098,11 @@ export type Mutation = {
   recordCityPlaceId: City;
   /** Remove a clinic member. Admins remove anyone; an owner removes staff. */
   removeClinicMember: DeleteResult;
+  /**
+   * Texts a six-digit code that confirms the patient's mobile for an SMS booking. Signed-out,
+   * for visitors in Japan, and rate-limited per address, per number, and across every clinic.
+   */
+  requestBookingSmsCode: BookingSmsCode;
   /** Send a name, address, or pin change to the moderators. One open request per clinic. */
   requestListingChange: ListingChangeRequest;
   /** Send a name change to the moderators. */
@@ -2299,6 +2312,11 @@ export type MutationRecordCityPlaceIdArgs = {
 
 export type MutationRemoveClinicMemberArgs = {
   id: Scalars['ID']['input'];
+};
+
+
+export type MutationRequestBookingSmsCodeArgs = {
+  input: RequestBookingSmsCodeInput;
 };
 
 
@@ -2534,6 +2552,15 @@ export enum OrderDirection {
   Desc = 'desc'
 }
 
+export type PatientBankDetails = {
+  __typename?: 'PatientBankDetails';
+  accountHolder: Scalars['String']['output'];
+  accountNumber: Scalars['String']['output'];
+  accountType: BookingBankAccountType;
+  bankBranch: Scalars['String']['output'];
+  bankName: Scalars['String']['output'];
+};
+
 /** What the patient sees on the private cancel page. No answers are returned. */
 export type PatientBookingView = {
   __typename?: 'PatientBookingView';
@@ -2546,8 +2573,29 @@ export type PatientBookingView = {
   /** The clinic site's Japanese (ja-JP) name for Japanese readers, else clinicName. */
   clinicNameJa: Scalars['String']['output'];
   endsAt?: Maybe<Scalars['String']['output']>;
+  /** How to pay, while the visit waits for payment. Null in any other status. */
+  payment?: Maybe<PatientPaymentInstructions>;
   startsAt?: Maybe<Scalars['String']['output']>;
   status?: Maybe<BookingAppointmentStatus>;
+};
+
+/**
+ * The clinic's instructions for the method the patient chose, as the pending-payment email
+ * gives them. Each part is null when the clinic has not set what the method needs.
+ */
+export type PatientPaymentInstructions = {
+  __typename?: 'PatientPaymentInstructions';
+  /** The account for a bank transfer, in Japanese as the bank shows it. */
+  bank?: Maybe<PatientBankDetails>;
+  /** True when the clinic sends the card link itself. */
+  cardSentByStaff: Scalars['Boolean']['output'];
+  /** The clinic's card payment link, for a credit card visit. */
+  cardUrl?: Maybe<Scalars['String']['output']>;
+  feeJpy?: Maybe<Scalars['Int']['output']>;
+  /** Null when the answer is not a known method. */
+  method?: Maybe<BookingPaymentMethod>;
+  /** The clinic's PayPay QR as a data: URL, for a PayPay visit. */
+  payPayQrDataUrl?: Maybe<Scalars['String']['output']>;
 };
 
 /** Represents a payment method accepted at a healthcare facility. */
@@ -3132,6 +3180,21 @@ export enum RelationshipAction {
   Update = 'UPDATE'
 }
 
+/**
+ * Texts a one-time code to the patient's mobile before an SMS booking request (#483).
+ * The clinic must offer SMS. Returns no code and no phone number.
+ */
+export type RequestBookingSmsCodeInput = {
+  /** Facility id, clinic site id, or clinic site slug. */
+  clinicSiteId: Scalars['ID']['input'];
+  /** The patient ticked "I am currently in Japan". Must be true. */
+  confirmedInJapan: Scalars['Boolean']['input'];
+  /** The Book page locale, for the text's language. */
+  locale: Scalars['String']['input'];
+  /** The phone answer the patient will submit. Must be a mobile number. */
+  phone: Scalars['String']['input'];
+};
+
 /** Name, address, or pin changes. A moderator approves them. */
 export type RequestListingChangeInput = {
   address?: InputMaybe<PhysicalAddressInput>;
@@ -3526,10 +3589,20 @@ export type SubmitBookingInput = {
   /** Optional service or appointment-type key from the Book URL. */
   service?: InputMaybe<Scalars['String']['input']>;
   /**
+   * With smsOptIn, the six-digit code texted to the phone answer. A wrong code is SMS_CODE_INVALID;
+   * one past its time, out of tries, or already used is SMS_CODE_EXPIRED.
+   */
+  smsCode?: InputMaybe<Scalars['String']['input']>;
+  /**
    * The patient asked for SMS as well as email (#206). Omitted means false. Refused unless the
    * clinic offers SMS. When true the email answer is optional; one that is given is kept.
    */
   smsOptIn?: InputMaybe<Scalars['Boolean']['input']>;
+  /**
+   * With smsOptIn, the verificationId from requestBookingSmsCode for the phone answer at this
+   * clinic. Refused with SMS_CODE_REQUIRED when missing.
+   */
+  smsVerificationId?: InputMaybe<Scalars['ID']['input']>;
   /** Languages the patient needs. At most 10. */
   spokenLanguages?: InputMaybe<Array<Locale>>;
   /** Required start inside a staff availability window. ISO 8601 UTC. */
@@ -3852,6 +3925,7 @@ export type ResolversTypes = {
   BookingPhoneRegion: BookingPhoneRegion;
   BookingPractitioner: ResolverTypeWrapper<BookingPractitioner>;
   BookingSettings: ResolverTypeWrapper<BookingSettings>;
+  BookingSmsCode: ResolverTypeWrapper<BookingSmsCode>;
   BookingSubmissionDetail: ResolverTypeWrapper<BookingSubmissionDetail>;
   BookingSubmissionListItem: ResolverTypeWrapper<BookingSubmissionListItem>;
   BookingSubmissionResult: ResolverTypeWrapper<BookingSubmissionResult>;
@@ -3959,7 +4033,9 @@ export type ResolversTypes = {
   OpeningHoursInput: OpeningHoursInput;
   OrderBy: OrderBy;
   OrderDirection: OrderDirection;
+  PatientBankDetails: ResolverTypeWrapper<PatientBankDetails>;
   PatientBookingView: ResolverTypeWrapper<PatientBookingView>;
+  PatientPaymentInstructions: ResolverTypeWrapper<PatientPaymentInstructions>;
   PaymentOption: ResolverTypeWrapper<PaymentOption>;
   PaymentOptionsInput: PaymentOptionsInput;
   PaymentQrUploadUrl: ResolverTypeWrapper<PaymentQrUploadUrl>;
@@ -3973,6 +4049,7 @@ export type ResolversTypes = {
   Query: ResolverTypeWrapper<Record<PropertyKey, never>>;
   Relationship: Relationship;
   RelationshipAction: RelationshipAction;
+  RequestBookingSmsCodeInput: RequestBookingSmsCodeInput;
   RequestListingChangeInput: RequestListingChangeInput;
   RequestMyProfileChangeInput: RequestMyProfileChangeInput;
   SaveClinicInterpreterInput: SaveClinicInterpreterInput;
@@ -4029,6 +4106,7 @@ export type ResolversParentTypes = {
   BookingPaymentSettings: BookingPaymentSettings;
   BookingPractitioner: BookingPractitioner;
   BookingSettings: BookingSettings;
+  BookingSmsCode: BookingSmsCode;
   BookingSubmissionDetail: BookingSubmissionDetail;
   BookingSubmissionListItem: BookingSubmissionListItem;
   BookingSubmissionResult: BookingSubmissionResult;
@@ -4113,7 +4191,9 @@ export type ResolversParentTypes = {
   OpeningHours: OpeningHours;
   OpeningHoursInput: OpeningHoursInput;
   OrderBy: OrderBy;
+  PatientBankDetails: PatientBankDetails;
   PatientBookingView: PatientBookingView;
+  PatientPaymentInstructions: PatientPaymentInstructions;
   PaymentOption: PaymentOption;
   PaymentOptionsInput: PaymentOptionsInput;
   PaymentQrUploadUrl: PaymentQrUploadUrl;
@@ -4123,6 +4203,7 @@ export type ResolversParentTypes = {
   ProfessionalLicenseCheck: ProfessionalLicenseCheck;
   Query: Record<PropertyKey, never>;
   Relationship: Relationship;
+  RequestBookingSmsCodeInput: RequestBookingSmsCodeInput;
   RequestListingChangeInput: RequestListingChangeInput;
   RequestMyProfileChangeInput: RequestMyProfileChangeInput;
   SaveClinicInterpreterInput: SaveClinicInterpreterInput;
@@ -4318,6 +4399,11 @@ export type BookingSettingsResolvers<ContextType = any, ParentType extends Resol
   offerableFormDefinitionIds?: Resolver<Array<ResolversTypes['String']>, ParentType, ContextType>;
   offersInterpretation?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
   offersSms?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+};
+
+export type BookingSmsCodeResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookingSmsCode'] = ResolversParentTypes['BookingSmsCode']> = {
+  expiresAt?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  verificationId?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
 };
 
 export type BookingSubmissionDetailResolvers<ContextType = any, ParentType extends ResolversParentTypes['BookingSubmissionDetail'] = ResolversParentTypes['BookingSubmissionDetail']> = {
@@ -4879,6 +4965,7 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   inviteProfessional?: Resolver<ResolversTypes['ManagedProfessional'], ParentType, ContextType, RequireFields<MutationInviteProfessionalArgs, 'input'>>;
   recordCityPlaceId?: Resolver<ResolversTypes['City'], ParentType, ContextType, RequireFields<MutationRecordCityPlaceIdArgs, 'cityId' | 'placeId'>>;
   removeClinicMember?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationRemoveClinicMemberArgs, 'id'>>;
+  requestBookingSmsCode?: Resolver<ResolversTypes['BookingSmsCode'], ParentType, ContextType, RequireFields<MutationRequestBookingSmsCodeArgs, 'input'>>;
   requestListingChange?: Resolver<ResolversTypes['ListingChangeRequest'], ParentType, ContextType, RequireFields<MutationRequestListingChangeArgs, 'input'>>;
   requestMyProfileChange?: Resolver<ResolversTypes['ListingChangeRequest'], ParentType, ContextType, RequireFields<MutationRequestMyProfileChangeArgs, 'input'>>;
   saveClinicInterpreter?: Resolver<ResolversTypes['ClinicInterpreter'], ParentType, ContextType, RequireFields<MutationSaveClinicInterpreterArgs, 'input'>>;
@@ -4928,6 +5015,14 @@ export type OpeningHoursResolvers<ContextType = any, ParentType extends Resolver
   opens?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 };
 
+export type PatientBankDetailsResolvers<ContextType = any, ParentType extends ResolversParentTypes['PatientBankDetails'] = ResolversParentTypes['PatientBankDetails']> = {
+  accountHolder?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  accountNumber?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  accountType?: Resolver<ResolversTypes['BookingBankAccountType'], ParentType, ContextType>;
+  bankBranch?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  bankName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+};
+
 export type PatientBookingViewResolvers<ContextType = any, ParentType extends ResolversParentTypes['PatientBookingView'] = ResolversParentTypes['PatientBookingView']> = {
   branding?: Resolver<Maybe<ResolversTypes['ClinicBranding']>, ParentType, ContextType>;
   canCancel?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
@@ -4935,8 +5030,18 @@ export type PatientBookingViewResolvers<ContextType = any, ParentType extends Re
   clinicName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   clinicNameJa?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   endsAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  payment?: Resolver<Maybe<ResolversTypes['PatientPaymentInstructions']>, ParentType, ContextType>;
   startsAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   status?: Resolver<Maybe<ResolversTypes['BookingAppointmentStatus']>, ParentType, ContextType>;
+};
+
+export type PatientPaymentInstructionsResolvers<ContextType = any, ParentType extends ResolversParentTypes['PatientPaymentInstructions'] = ResolversParentTypes['PatientPaymentInstructions']> = {
+  bank?: Resolver<Maybe<ResolversTypes['PatientBankDetails']>, ParentType, ContextType>;
+  cardSentByStaff?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  cardUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  feeJpy?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
+  method?: Resolver<Maybe<ResolversTypes['BookingPaymentMethod']>, ParentType, ContextType>;
+  payPayQrDataUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
 };
 
 export type PaymentOptionResolvers<ContextType = any, ParentType extends ResolversParentTypes['PaymentOption'] = ResolversParentTypes['PaymentOption']> = {
@@ -5104,6 +5209,7 @@ export type Resolvers<ContextType = any> = {
   BookingPaymentSettings?: BookingPaymentSettingsResolvers<ContextType>;
   BookingPractitioner?: BookingPractitionerResolvers<ContextType>;
   BookingSettings?: BookingSettingsResolvers<ContextType>;
+  BookingSmsCode?: BookingSmsCodeResolvers<ContextType>;
   BookingSubmissionDetail?: BookingSubmissionDetailResolvers<ContextType>;
   BookingSubmissionListItem?: BookingSubmissionListItemResolvers<ContextType>;
   BookingSubmissionResult?: BookingSubmissionResultResolvers<ContextType>;
@@ -5158,7 +5264,9 @@ export type Resolvers<ContextType = any> = {
   MyProfessionalProfile?: MyProfessionalProfileResolvers<ContextType>;
   OpenCorrectionCount?: OpenCorrectionCountResolvers<ContextType>;
   OpeningHours?: OpeningHoursResolvers<ContextType>;
+  PatientBankDetails?: PatientBankDetailsResolvers<ContextType>;
   PatientBookingView?: PatientBookingViewResolvers<ContextType>;
+  PatientPaymentInstructions?: PatientPaymentInstructionsResolvers<ContextType>;
   PaymentOption?: PaymentOptionResolvers<ContextType>;
   PaymentQrUploadUrl?: PaymentQrUploadUrlResolvers<ContextType>;
   PhysicalAddress?: PhysicalAddressResolvers<ContextType>;

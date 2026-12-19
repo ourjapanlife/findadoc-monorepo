@@ -17,7 +17,7 @@ import * as notifications from '../src/booking/notifications.js'
 import { PAYPAY_QR_CONTENT_ID } from '../src/booking/paymentEmailCopy.js'
 import { bookOrigin } from '../src/booking/links.js'
 import { pendingPaymentEmail } from '../src/booking/paymentEmail.js'
-import { writeEmailPreview } from '../src/email/emailPreview.js'
+import { writeEmailPreview, writeSmsPreview } from '../src/email/emailPreview.js'
 import { sendTransactionalEmail } from '../src/email/sesClient.js'
 import { generateRandomCreateFacilityInput } from '../src/fakeData/fakeFacilities.js'
 import { db } from '../src/kyselyClient.js'
@@ -447,6 +447,32 @@ describe('inline attachments when SES is not configured', () => {
         expect(logged).not.toContain('paypay-qr.png')
         expect(logged).not.toContain('uploads/clinic')
         expect(logged).not.toContain(to)
+    })
+
+    it('never logs the subject or the body, which hold the clinic and the patient\'s links', async () => {
+        const subject = faker.lorem.words(4)
+        const textBody = `${faker.lorem.sentence()} https://book.findadoc.jp/manage#${faker.string.alphanumeric(43)}`
+        const info = vi.spyOn(logger, 'info').mockImplementation(() => logger)
+        await sendTransactionalEmail({ to: faker.internet.exampleEmail(), subject, textBody, bookingId: 'booking-1' })
+        const logged = JSON.stringify(info.mock.calls)
+        expect(logged).toContain('booking-1')
+        expect(logged).not.toContain(subject)
+        expect(logged).not.toContain(textBody)
+        expect(logged).not.toContain('manage#')
+    })
+
+    it('writes a text message preview named by booking id only', async () => {
+        const root = await mkdtemp(join(tmpdir(), 'sms-preview-'))
+        const body = faker.lorem.sentence()
+        try {
+            const bodyPath = await writeSmsPreview('booking-1', body, root)
+            expect(await readFile(bodyPath, 'utf8')).toBe(`${body}\n`)
+            const [folder] = await readdir(root)
+            expect(folder).toContain('booking-1')
+            expect(folder?.endsWith('-sms')).toBe(true)
+        } finally {
+            await rm(root, { recursive: true, force: true })
+        }
     })
 
     it('writes a browser preview with the cid image beside it', async () => {

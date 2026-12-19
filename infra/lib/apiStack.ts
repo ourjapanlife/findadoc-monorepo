@@ -4,10 +4,12 @@ import { CfnOutput, Duration, Fn, RemovalPolicy, Stack, type StackProps } from '
 import type { ICertificate } from 'aws-cdk-lib/aws-certificatemanager'
 import { Alarm, ComparisonOperator, Stats, TreatMissingData } from 'aws-cdk-lib/aws-cloudwatch'
 import { SubnetType, type ISecurityGroup, type IVpc } from 'aws-cdk-lib/aws-ec2'
-import { Rule, Schedule } from 'aws-cdk-lib/aws-events'
+import { Rule, RuleTargetInput, Schedule } from 'aws-cdk-lib/aws-events'
 import { LambdaFunction } from 'aws-cdk-lib/aws-events-targets'
 import { Architecture, Runtime } from 'aws-cdk-lib/aws-lambda'
 import { NodejsFunction, OutputFormat, type BundlingOptions } from 'aws-cdk-lib/aws-lambda-nodejs'
+import { smsPublishStatement } from './smsPublishPolicy.js'
+import { PATIENT_NOTICES_TASK } from './scheduledTasks.js'
 import { FilterPattern, LogGroup, MetricFilter, QueryDefinition, QueryString, RetentionDays } from 'aws-cdk-lib/aws-logs'
 import type { DatabaseInstance } from 'aws-cdk-lib/aws-rds'
 import type { ISecret } from 'aws-cdk-lib/aws-secretsmanager'
@@ -173,6 +175,11 @@ export class ApiStack extends Stack {
         props.alerts.submissionsTopic.grantPublish(this.apiFunction)
         this.apiFunction.addEnvironment('SUBMISSIONS_TOPIC_ARN', props.alerts.submissionsTopic.topicArn)
 
+        // Patient texts (apps/server/src/sms/snsSmsClient.ts), to phone numbers only. Patients
+        // get texts only once SMS_ENABLED is true in .env.prod (apps/server/docs/booking-sms.md).
+        this.apiFunction.addToRolePolicy(smsPublishStatement())
+        this.apiFunction.addEnvironment('SMS_REGION', this.region)
+
         // Booking upload retention (apps/server/docs/booking-retention.md). Same network and
         // database user as the API. FindadocUploads grants it S3 delete and sets the bucket.
         this.purgeFunction = new NodejsFunction(this, 'BookingPurge', {
@@ -214,6 +221,18 @@ export class ApiStack extends Stack {
             description: 'Deletes booking uploads past retain_until (#159)',
             schedule: Schedule.cron({ minute: '0', hour: '18' }),
             targets: [new LambdaFunction(this.purgeFunction)],
+        })
+
+        // Resends patient notices that failed (apps/server/src/booking/patientNotices.ts). The
+        // API function runs it for this input; a Function URL request cannot carry it.
+        new Rule(this, 'PatientNoticesRetry', {
+            ruleName: 'findadoc-patient-notices-retry',
+            description: 'Resends patient booking notices that failed to send (#484)',
+            schedule: Schedule.rate(Duration.minutes(5)),
+            targets: [new LambdaFunction(this.apiFunction, {
+                event: RuleTargetInput.fromObject({ findadocTask: PATIENT_NOTICES_TASK }),
+                retryAttempts: 0,
+            })],
         })
 
         new Trigger(this, 'MigrateOnDeploy', {
@@ -302,6 +321,50 @@ export class ApiStack extends Stack {
             alarmName: 'findadoc-api-search-failures',
             alarmDescription: 'A facility or professional search failed on the server.',
             metric: searchFailures.metric({ period: Duration.minutes(5), statistic: Stats.SUM }),
+            threshold: 1,
+            comparisonOperator: ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+            evaluationPeriods: 1,
+            treatMissingData: TreatMissingData.NOT_BREACHING,
+        }))
+
+        // One data point per patient text SNS refused (booking/notifications.ts sendBookingSms):
+        // spend limit reached, a number that opted out, or the account still in the SMS sandbox.
+        const smsFailures = new MetricFilter(this, 'BookingSmsFailures', {
+            logGroup: fn.logGroup,
+            filterName: 'findadoc-api-booking-sms-failures',
+            filterPattern: FilterPattern.stringValue('$.message', '=', 'Booking SMS failed*'),
+            metricNamespace: 'findadoc',
+            metricName: 'BookingSmsFailures',
+            metricValue: '1',
+            defaultValue: 0,
+        })
+
+        alerts.notify(new Alarm(this, 'BookingSmsFailed', {
+            alarmName: 'findadoc-booking-sms-failed',
+            alarmDescription: 'SNS refused a patient booking text. Check the SMS spend limit and sandbox.',
+            metric: smsFailures.metric({ period: Duration.minutes(15), statistic: Stats.SUM }),
+            threshold: 1,
+            comparisonOperator: ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+            evaluationPeriods: 1,
+            treatMissingData: TreatMissingData.NOT_BREACHING,
+        }))
+
+        // One data point per patient notice that failed every try and was dropped
+        // (booking/patientNotices.ts). The patient never got the clinic's answer.
+        const noticesGivenUp = new MetricFilter(this, 'PatientNoticesGivenUp', {
+            logGroup: fn.logGroup,
+            filterName: 'findadoc-api-patient-notices-given-up',
+            filterPattern: FilterPattern.stringValue('$.message', '=', 'Patient notice given up*'),
+            metricNamespace: 'findadoc',
+            metricName: 'PatientNoticesGivenUp',
+            metricValue: '1',
+            defaultValue: 0,
+        })
+
+        alerts.notify(new Alarm(this, 'PatientNoticeGivenUp', {
+            alarmName: 'findadoc-patient-notice-given-up',
+            alarmDescription: 'A patient booking notice failed every retry. Tell the clinic to contact the patient.',
+            metric: noticesGivenUp.metric({ period: Duration.minutes(15), statistic: Stats.SUM }),
             threshold: 1,
             comparisonOperator: ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
             evaluationPeriods: 1,

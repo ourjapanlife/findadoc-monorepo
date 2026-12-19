@@ -36,3 +36,15 @@ export async function writeEmailPreview(message: OutboundEmail, root: string = P
     await writeFile(join(folder, 'body.txt'), `Subject: ${message.subject}\n\n${message.textBody}\n`)
     return indexPath
 }
+
+/**
+ * Writes a logged text message to body.txt in its own preview folder, so a local run can follow
+ * the manage link without the text reaching a log. Local development only. Returns the path.
+ */
+export async function writeSmsPreview(bookingId: string, body: string, root: string = PREVIEW_ROOT): Promise<string> {
+    const folder = join(root, `${previewFolderName(bookingId)}-sms`)
+    await mkdir(folder, { recursive: true })
+    const bodyPath = join(folder, 'body.txt')
+    await writeFile(bodyPath, `${body}\n`)
+    return bodyPath
+}

@@ -22,17 +22,26 @@ function asciiPhoneText(raw: string): string {
 }
 
 /**
+ * Phone text ready to parse: full-width digits and dashes folded to ASCII, or null when it holds
+ * anything but digits, spaces, hyphens, dots, parentheses, and one leading +.
+ */
+export function phoneTextToParse(raw: string | null | undefined): string | null {
+    if (raw === null || raw === undefined) {
+        return null
+    }
+    const text = asciiPhoneText(raw)
+    return text !== '' && PHONE_CHARACTERS.test(text) ? text : null
+}
+
+/**
  * The E.164 form of a Japanese phone number, or null when it is not a valid JP number.
  *
  * Accepts any spacing or hyphens, full-width digits, a leading +81, and the common mistake of
  * keeping the trunk 0 after +81 (`+81 045-641-6961`).
  */
 export function toJapanE164(raw: string | null | undefined): string | null {
-    if (raw === null || raw === undefined) {
-        return null
-    }
-    const text = asciiPhoneText(raw)
-    if (text === '' || !PHONE_CHARACTERS.test(text)) {
+    const text = phoneTextToParse(raw)
+    if (text === null) {
         return null
     }
 

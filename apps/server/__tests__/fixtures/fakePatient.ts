@@ -2,11 +2,14 @@ import { faker } from '@faker-js/faker'
 
 export type FakePatient = { email: string, phone: string, fullName: string, reason: string }
 
-/** A random patient for the default booking form. The phone is a Japanese mobile number in domestic form. */
+/**
+ * A random patient for the default booking form. The phone is a Japanese mobile number in domestic form,
+ * in an assigned range: 070-0, 080-0, and 090-0 are not, so SMS refuses them.
+ */
 export function fakePatient(): FakePatient {
     return {
         email: faker.internet.exampleEmail(),
-        phone: faker.helpers.fromRegExp(/0[789]0-[0-9]{4}-[0-9]{4}/),
+        phone: faker.helpers.fromRegExp(/0[789]0-[1-9][0-9]{3}-[0-9]{4}/),
         fullName: faker.person.fullName(),
         reason: faker.lorem.sentence()
     }

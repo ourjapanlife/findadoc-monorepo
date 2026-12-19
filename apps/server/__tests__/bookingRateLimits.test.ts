@@ -8,6 +8,8 @@ describe('booking rate limits', () => {
     it.each([
         ['upload', 20, 60 * 60 * 1000],
         ['submit', 10, 60 * 60 * 1000],
+        ['smsSubmit', 3, 60 * 60 * 1000],
+        ['smsCode', 5, 60 * 60 * 1000],
         ['token', 30, 10 * 60 * 1000],
         ['correction', 5, 60 * 60 * 1000],
         ['submission', 5, 60 * 60 * 1000],

@@ -71,7 +71,13 @@
       "confirmations": "Tick both boxes before you send the request",
       "regionUnavailable": "Booking is currently available only to people in Japan.",
       "phoneJapan": "Enter a Japanese phone number, such as 090-1234-5678",
-      "smsNotOffered": "This clinic cannot send text messages right now. Untick SMS and give an email."
+      "smsNotOffered": "This clinic cannot send text messages right now. Untick SMS and give an email.",
+      "smsPhoneNotMobile": "Text messages need a mobile number. Give a mobile number (an overseas one with its country code, such as +44), or untick SMS and give an email.",
+      "smsPhoneNotMobileJapan": "Text messages need a mobile number. Give a Japanese mobile number, such as 090-1234-5678, or untick SMS and give an email.",
+      "smsCodeRequired": "Enter the 6-digit code from the text.",
+      "smsCodeInvalid": "That code is not right. Check the text and try again.",
+      "smsCodeExpired": "That code has expired or was tried too many times. Press Text me a code to get a new one.",
+      "smsCodeNotSent": "We could not text that number. Check it, or untick SMS and give an email."
     },
     "slotLabel": "Preferred time",
     "slotLoading": "Loading open times…",
@@ -155,7 +161,7 @@
       "gender": "This can matter for your care.",
       "consultationLanguage": "If your doctor does not speak this language, the clinic will try to arrange an interpreter. An interpreter may not be available for every language or time.",
       "paymentMethod": "Your reservation is not confirmed yet. It is confirmed once the clinic receives the initial payment. We will email you instructions for paying.",
-      "paymentMethodNoEmail": "Your reservation is not confirmed yet. It is confirmed once the clinic receives the initial payment. The clinic will contact you with instructions for paying."
+      "paymentMethodNoEmail": "Your reservation is not confirmed yet. It is confirmed once the clinic receives the initial payment. We will text you a link to the payment instructions."
     },
     "insuranceUpload": {
       "insuranceCard": "Photo of your health insurance card",
@@ -199,6 +205,13 @@
     "smsOptIn": {
       "label": "Also send me text messages (SMS)",
       "help": "We will also send messages about this request to your phone number. If you have no email, leave the email blank."
+    },
+    "smsCode": {
+      "heading": "Confirm your mobile number",
+      "sent": "We texted a 6-digit code to {phone}. Enter it here to send your request. It expires in 10 minutes.",
+      "label": "Code from the text",
+      "resend": "Text me a new code",
+      "send": "Text me a code"
     }
   },
   "bookingForms": {
@@ -220,7 +233,19 @@
     "bookAgain": "Book another appointment",
     "backHome": "Go to {site}",
     "cancelFailed": "Could not cancel. It may have already started or changed. The latest status is shown.",
-    "tooManyRequests": "Too many requests from this connection. Wait a few minutes and try again."
+    "tooManyRequests": "Too many requests from this connection. Wait a few minutes and try again.",
+    "payment": {
+      "heading": "How to pay",
+      "intro": "Your appointment request was received. It is not confirmed yet: it is confirmed once the clinic receives the initial payment.",
+      "method": "Payment method",
+      "fee": "Initial fee",
+      "cardLink": "Pay by credit card",
+      "cardSentByStaff": "The clinic will send you a link to pay by credit card.",
+      "bankIntro": "Pay by bank transfer to this account. The details are in Japanese, as Japanese banks show them.",
+      "payPayIntro": "Pay with PayPay: open the PayPay app and scan this QR code.",
+      "payPayAlt": "PayPay QR code",
+      "fallback": "The clinic will contact you with payment instructions."
+    }
   },
   "bookingDashboard": {
     "columns": {

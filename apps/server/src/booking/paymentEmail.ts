@@ -4,14 +4,16 @@ import {
     PAYMENT_QR_CONTENT_TYPES,
     PAYMENT_QR_MAX_BYTES,
     imageTypeFromBytes,
-    readClinicAsset
+    readClinicAsset,
+    type PaymentQrContentType
 } from '../storage/clinicAssetStorage.js'
 import type { BookingEmail, EmailBrand } from './emailCopy.js'
 import { isPaymentMethod, type PaymentMethod } from './formDefinitions.js'
 import { PAYPAY_QR_CONTENT_ID, patientPendingPaymentEmail } from './paymentEmailCopy.js'
 import { paymentDetailsFromRow, paymentSettingsRow, type ClinicPaymentDetails } from './paymentSettings.js'
 
-async function clinicPaymentDetails(facilityId: string | null): Promise<ClinicPaymentDetails> {
+/** The clinic's payment settings. Unreadable settings read as none, so every method falls back. */
+export async function clinicPaymentDetails(facilityId: string | null): Promise<ClinicPaymentDetails> {
     if (facilityId === null) {
         return paymentDetailsFromRow(undefined)
     }
@@ -27,24 +29,34 @@ async function clinicPaymentDetails(facilityId: string | null): Promise<ClinicPa
     }
 }
 
-/** The stored QR as an inline image, or null when it is missing, too large, or not an image. */
-async function payPayQrAttachment(objectKey: string | null): Promise<InlineAttachment | null> {
+/** The stored QR image, or null when it is missing, too large, or not an image. */
+export async function payPayQrImage(objectKey: string | null): Promise<{
+    content: Buffer
+    contentType: PaymentQrContentType
+} | null> {
     if (objectKey === null) {
         return null
     }
-    const bytes = await readClinicAsset(objectKey)
-    if (bytes === null || bytes.byteLength > PAYMENT_QR_MAX_BYTES) {
+    const content = await readClinicAsset(objectKey)
+    if (content === null || content.byteLength > PAYMENT_QR_MAX_BYTES) {
         return null
     }
-    const contentType = imageTypeFromBytes(bytes)
-    if (contentType === null) {
+    const contentType = imageTypeFromBytes(content)
+    return contentType === null ? null : { content, contentType }
+}
+
+/** The stored QR as an inline image, or null when there is no usable image. */
+async function payPayQrAttachment(objectKey: string | null): Promise<InlineAttachment | null> {
+    const image = await payPayQrImage(objectKey)
+    if (image === null) {
         return null
     }
+    const { content, contentType } = image
     return {
         contentId: PAYPAY_QR_CONTENT_ID,
         fileName: `paypay-qr.${PAYMENT_QR_CONTENT_TYPES[contentType]}`,
         contentType,
-        content: bytes
+        content
     }
 }
 

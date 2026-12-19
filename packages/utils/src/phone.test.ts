@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatJapanPhone, isValidJapanPhone, PHONE_DISPLAY, toJapanE164 } from './phone.js'
+import { formatJapanPhone, isValidJapanPhone, PHONE_DISPLAY, phoneTextToParse, toJapanE164 } from './phone.js'
 
 describe('toJapanE164', () => {
     it('stores any spelling of a Japanese number as E.164', () => {
@@ -62,5 +62,17 @@ describe('formatJapanPhone', () => {
     it('returns null for a value that is not a Japanese number', () => {
         expect(formatJapanPhone('none', PHONE_DISPLAY.NATIONAL)).toBeNull()
         expect(formatJapanPhone('', PHONE_DISPLAY.INTERNATIONAL)).toBeNull()
+    })
+})
+
+describe('phoneTextToParse', () => {
+    it('folds full-width digits and Japanese dashes', () => {
+        expect(phoneTextToParse('０９０－１２３４－５６７８')).toBe('090-1234-5678')
+    })
+
+    it('refuses text that is not a phone number', () => {
+        expect(phoneTextToParse('090-1234-5678 ext 2')).toBeNull()
+        expect(phoneTextToParse('')).toBeNull()
+        expect(phoneTextToParse(undefined)).toBeNull()
     })
 })

@@ -1,19 +1,38 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { ensureBookingPlan } from '../src/listing/bookingPlans.js'
 import { faker } from '@faker-js/faker'
-import { BookingAppointmentStatus, ClinicMemberRole, HoursRecurrence, Locale } from '@findadoc/graphql'
+import {
+    BookingAppointmentStatus,
+    BookingSubmissionStatus,
+    ClinicMemberRole,
+    HoursRecurrence,
+    Locale
+} from '@findadoc/graphql'
 import { sharedFacilityIds } from './testSetup.test.js'
 import { fakePatient, patientAnswers } from './fixtures/fakePatient.js'
 import { db } from '../src/kyselyClient.js'
 import { MEMBERSHIP_ROLE, type BookingAccess } from '../src/booking/access.js'
 import { CURRENT_CONSENT_TEXT_VERSION } from '../src/booking/consentText.js'
 import { DEFAULT_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
+import { MAX_OPEN_SMS_REQUESTS_PER_PHONE, smsRequestBudgetSpent } from '../src/booking/sms.js'
+import { toSmsE164 } from '../src/booking/smsPhone.js'
+import {
+    createSmsVerification,
+    generateSmsCode,
+    MAX_SMS_CODE_ATTEMPTS,
+    purgeSmsVerifications,
+    SMS_CODE_TTL_MINUTES,
+    SMS_VERIFICATION_RETENTION_HOURS
+} from '../src/booking/smsVerification.js'
 import { hashPatientToken } from '../src/booking/links.js'
 import { ErrorCode } from '../src/result.js'
 import { asJsonb } from '../utils/dbUtils.js'
+import { logger } from '../src/logger.js'
 import { generateProfessionalNames } from '../src/fakeData/fakeHealthcareProfessionals.js'
+import * as notifications from '../src/booking/notifications.js'
 import * as availabilityService from '../src/services/availabilityService.js'
 import * as bookingService from '../src/services/bookingService.js'
+import * as bookingSmsCodeService from '../src/services/bookingSmsCodeService.js'
 import * as appointmentService from '../src/services/appointmentService.js'
 import * as clinicAccessService from '../src/services/clinicAccessService.js'
 import * as interpreterService from '../src/services/interpreterService.js'
@@ -50,20 +69,42 @@ async function submit(
         confirmedInJapan?: boolean
         healthDataConsent?: boolean
         smsOptIn?: boolean
+        phone?: string
+        smsVerificationId?: string
+        smsCode?: string
     } = {}
 ) {
+    const { phone, ...rest } = choice
+    const sent = answers.map(answer => {
+        if (answer.fieldId === 'email') {
+            return { ...answer, value: email }
+        }
+        return answer.fieldId === 'phone' && phone !== undefined ? { ...answer, value: phone } : answer
+    })
+    // An SMS request needs the code texted to its number; tests that are not about the code get one.
+    const sentPhone = sent.find(answer => answer.fieldId === 'phone')?.value
+    const e164 = rest.smsOptIn === true && rest.smsVerificationId === undefined ? toSmsE164(sentPhone) : null
+    const verification = e164 === null ? {} : await codeFor(facilityId, e164)
     return bookingService.submitBooking({
+        ...verification,
         clinicSiteId: facilityId,
         formDefinitionId: DEFAULT_BOOKING_FORM_ID,
         formVersion: 1,
         locale: 'en-US',
-        answers: answers.map(answer => (answer.fieldId === 'email' ? { ...answer, value: email } : answer)),
+        answers: sent,
         startsAt,
         durationMinutes: 60,
         confirmedInJapan: true,
         healthDataConsent: true,
-        ...choice
+        ...rest
     })
+}
+
+/** Stores a code for this clinic and number, as requestBookingSmsCode would after texting it. */
+async function codeFor(facilityId: string, e164: string) {
+    const smsCode = generateSmsCode()
+    const { id } = await createSmsVerification({ facilityId, e164, code: smsCode, now: new Date() })
+    return { smsVerificationId: id, smsCode }
 }
 
 async function openStarts(facilityId: string) {
@@ -92,6 +133,7 @@ describe('booking flow', () => {
         await db.deleteFrom('clinic_memberships').where('facility_id', '=', facilityId).execute()
         await db.deleteFrom('booking_settings').where('facility_id', '=', facilityId).execute()
         await db.deleteFrom('booking_interpretation').where('facility_id', '=', facilityId).execute()
+        await db.deleteFrom('booking_sms_verifications').where('facility_id', '=', facilityId).execute()
         await db.deleteFrom('booking_sms').where('facility_id', '=', facilityId).execute()
         await db.deleteFrom('clinic_interpreters').where('facility_id', '=', facilityId).execute()
         await db.deleteFrom('booking_plans').where('facility_id', '=', facilityId).execute()
@@ -844,6 +886,285 @@ describe('booking flow', () => {
             expect((await bookingService.getBookingForm(facilityId))?.offersSms).toBe(false)
         })
 
+        it('texts the receipt and the clinic\'s answer to a patient who asked for SMS', async () => {
+            const facilityId = sharedFacilityIds[0]!
+            const at = (minutes: number) => iso(7 * 24 * 60 + minutes)
+            const window = await availabilityService.createClinicAvailabilityWindow(
+                { clinicSiteId: facilityId, startsAt: at(0), endsAt: at(120) },
+                'test|staff',
+                adminOwner
+            )
+            expect(window.hasErrors).toBe(false)
+            // Spy without replacing it, so each text still goes through the real sender.
+            const sms = vi.spyOn(notifications, 'sendBookingSms')
+            const info = vi.spyOn(logger, 'info')
+            const textsFor = (bookingId: string) => sms.mock.calls
+                .map(([input]) => input)
+                .filter(input => input.bookingId === bookingId)
+                .map(input => input.body)
+
+            try {
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminWithNoClinic)
+
+                // A landline cannot take a text, so SMS with one is refused before anything is stored.
+                const landline = await submit(facilityId, at(0), '', { smsOptIn: true, phone: '03-1234-5678' })
+                expect(landline.errors?.[0]).toMatchObject({
+                    field: 'phone',
+                    errorCode: ErrorCode.SMS_PHONE_NOT_MOBILE
+                })
+                expect(await bookingService.getAvailableBookingStarts(facilityId, at(-60), at(180), 60))
+                    .toContain(at(0))
+
+                const smsOnly = await submit(facilityId, at(0), '', { smsOptIn: true })
+                expect(smsOnly.hasErrors).toBe(false)
+                createdSubmissionIds.push(smsOnly.data.id)
+                // With no email, the text is the patient's receipt and carries the manage link.
+                expect(smsOnly.data.status).toBe(BookingSubmissionStatus.Notified)
+                const [receipt] = textsFor(smsOnly.data.id)
+                expect(receipt).toContain('We received your request')
+                expect(receipt).toContain(`/manage#${smsOnly.data.manageToken}`)
+                expect(receipt).not.toContain(patient.fullName)
+
+                const emailOnly = await submit(facilityId, at(60), otherEmail())
+                expect(emailOnly.hasErrors).toBe(false)
+                createdSubmissionIds.push(emailOnly.data.id)
+                expect(textsFor(emailOnly.data.id)).toEqual([])
+
+                const declined = await appointmentService.updateAppointmentStatus(
+                    {
+                        appointmentId: smsOnly.data.appointmentId!,
+                        status: BookingAppointmentStatus.Declined,
+                        reason: 'Fully booked that day'
+                    },
+                    adminOwner,
+                    'test|staff'
+                )
+                expect(declined.hasErrors).toBe(false)
+                const [, answer] = textsFor(smsOnly.data.id)
+                expect(answer).toContain('Your appointment request was declined')
+                expect(answer).toContain('Note from the clinic: Fully booked that day')
+                // Neither text, its manage link, nor the number reaches the log.
+                const logged = JSON.stringify(info.mock.calls)
+                expect(logged).not.toContain(smsOnly.data.manageToken)
+                expect(logged).not.toContain(patient.phone.slice(1).replaceAll('-', ''))
+                expect(logged).not.toContain('Fully booked that day')
+            } finally {
+                sms.mockRestore()
+                info.mockRestore()
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
+            }
+        })
+
+        it('caps open SMS requests per phone number at a clinic, in any spelling of the number', async () => {
+            const facilityId = sharedFacilityIds[0]!
+            const at = (minutes: number) => iso(8 * 24 * 60 + minutes)
+            const window = await availabilityService.createClinicAvailabilityWindow(
+                { clinicSiteId: facilityId, startsAt: at(0), endsAt: at(300) },
+                'test|staff',
+                adminOwner
+            )
+            expect(window.hasErrors).toBe(false)
+            // One mobile, written domestic and international, so the cap cannot be dodged by spelling.
+            const phone = faker.helpers.fromRegExp(/090-[1-9][0-9]{3}-[0-9]{4}/)
+            const international = `+81 ${phone.slice(1)}`
+            // The trunk 0 kept after +81 is a spelling toSmsE164 accepts too.
+            const spellings = [`+81 ${phone}`, international, phone.replaceAll('-', '')]
+            // The default phone field takes a number with one full-width digit; it still counts as the same number.
+            const lastDigit = Number(phone.slice(-1))
+            const mixedWidth = `${phone.slice(0, -1)}${String.fromCharCode(0xff10 + lastDigit)}`
+
+            try {
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminWithNoClinic)
+                for (const [index, spelling] of spellings.slice(0, MAX_OPEN_SMS_REQUESTS_PER_PHONE).entries()) {
+                    const held = await submit(facilityId, at(index * 60), '', { smsOptIn: true, phone: spelling })
+                    expect(held.hasErrors).toBe(false)
+                    createdSubmissionIds.push(held.data.id)
+                }
+                const over = await submit(facilityId, at(240), '', { smsOptIn: true, phone: mixedWidth })
+                expect(over.errors?.[0]).toMatchObject({ field: 'smsOptIn', errorCode: ErrorCode.SMS_LIMIT_REACHED })
+                expect(await bookingService.getAvailableBookingStarts(facilityId, at(180), at(300), 60))
+                    .toContain(at(240))
+
+                // Another number, or email without SMS, still books.
+                const otherPhone = await submit(facilityId, at(240), '', { smsOptIn: true })
+                expect(otherPhone.hasErrors).toBe(false)
+                createdSubmissionIds.push(otherPhone.data.id)
+            } finally {
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
+            }
+        })
+
+        it('stops taking SMS requests once every clinic\'s budget for the hour or day is spent', async () => {
+            // Earlier tests sent codes in the last hour.
+            expect(await smsRequestBudgetSpent(db, new Date(), { hour: 1, day: 10_000 })).toBe(true)
+            expect(await smsRequestBudgetSpent(db, new Date(), { hour: 10_000, day: 1 })).toBe(true)
+            expect(await smsRequestBudgetSpent(db, new Date(), { hour: 10_000, day: 10_000 })).toBe(false)
+            // Two days on, none of them count.
+            const later = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000)
+            expect(await smsRequestBudgetSpent(db, later, { hour: 1, day: 1 })).toBe(false)
+        })
+
+        describe('the code that confirms the number', () => {
+            // The shared facility exists once the setup file has run.
+            let facilityId = ''
+            const at = (minutes: number) => iso(9 * 24 * 60 + minutes)
+            const mobile = () => faker.helpers.fromRegExp(/080-[1-9][0-9]{3}-[0-9]{4}/)
+            const e164Of = (phone: string) => `+81${phone.slice(1).replaceAll('-', '')}`
+            const requestCode = (phone: string) => bookingSmsCodeService.requestBookingSmsCode({
+                clinicSiteId: facilityId,
+                phone,
+                locale: 'en-US',
+                confirmedInJapan: true
+            })
+
+            beforeAll(async () => {
+                facilityId = sharedFacilityIds[0]!
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminWithNoClinic)
+                const window = await availabilityService.createClinicAvailabilityWindow(
+                    { clinicSiteId: facilityId, startsAt: at(0), endsAt: at(480) },
+                    'test|staff',
+                    adminOwner
+                )
+                expect(window.hasErrors).toBe(false)
+            })
+            afterAll(async () => {
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
+            })
+
+            it('texts six digits to the mobile, stores only their hash, and logs neither', async () => {
+                const phone = mobile()
+                const sms = vi.spyOn(notifications, 'sendBookingSms')
+                const info = vi.spyOn(logger, 'info')
+                try {
+                    const sent = await requestCode(phone)
+                    expect(sent.hasErrors).toBe(false)
+                    const [text] = sms.mock.calls.map(([input]) => input)
+                    expect(text?.to).toBe(e164Of(phone))
+                    expect(text?.bookingId).toBe(sent.data.verificationId)
+                    const code = /[0-9]{6}/.exec(text?.body ?? '')?.[0] ?? ''
+                    expect(code).toMatch(/^[0-9]{6}$/)
+                    // The text names no clinic, so a wrong number learns nothing about the visit.
+                    expect(text?.body).not.toContain('Clinic')
+                    expect(new Date(sent.data.expiresAt).getTime()).toBeGreaterThan(Date.now())
+
+                    const row = await db.selectFrom('booking_sms_verifications').selectAll()
+                        .where('id', '=', sent.data.verificationId).executeTakeFirstOrThrow()
+                    expect(row.phone).toBe(e164Of(phone))
+                    expect(row.code_hash).not.toContain(code)
+                    const logged = JSON.stringify(info.mock.calls)
+                    expect(logged).not.toContain(code)
+                    expect(logged).not.toContain(phone.slice(1).replaceAll('-', ''))
+                } finally {
+                    sms.mockRestore()
+                    info.mockRestore()
+                }
+            })
+
+            it('refuses a landline, a clinic without SMS, and a visitor not in Japan', async () => {
+                const landline = await requestCode('03-1234-5678')
+                expect(landline.errors?.[0]?.errorCode).toBe(ErrorCode.SMS_PHONE_NOT_MOBILE)
+                const notInJapan = await bookingSmsCodeService.requestBookingSmsCode({
+                    clinicSiteId: facilityId, phone: mobile(), locale: 'en-US', confirmedInJapan: false
+                })
+                expect(notInJapan.errors?.[0]).toMatchObject({ field: 'confirmedInJapan' })
+                await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
+                try {
+                    const off = await requestCode(mobile())
+                    expect(off.errors?.[0]?.errorCode).toBe(ErrorCode.SMS_NOT_OFFERED)
+                } finally {
+                    await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminWithNoClinic)
+                }
+            })
+
+            it('sends one number at most three codes an hour, however it is written', async () => {
+                const phone = mobile()
+                for (const spelling of [phone, e164Of(phone), phone.replaceAll('-', '')]) {
+                    expect((await requestCode(spelling)).hasErrors).toBe(false)
+                }
+                const fourth = await requestCode(`+81 ${phone.slice(1)}`)
+                expect(fourth.errors?.[0]).toMatchObject({ field: 'smsOptIn', errorCode: ErrorCode.SMS_LIMIT_REACHED })
+            })
+
+            it('takes an SMS request only with the right code for that number, once', async () => {
+                const phone = mobile()
+                const verification = await codeFor(facilityId, e164Of(phone))
+                const sms = { smsOptIn: true, phone }
+
+                const missing = await submit(facilityId, at(0), '', { ...sms, smsVerificationId: '' })
+                expect(missing.errors?.[0]).toMatchObject({ field: 'smsCode', errorCode: ErrorCode.SMS_CODE_REQUIRED })
+                const wrongDigit = (Number(verification.smsCode.slice(-1)) + 1) % 10
+                const wrong = await submit(facilityId, at(0), '', {
+                    ...sms, ...verification, smsCode: `${verification.smsCode.slice(0, -1)}${wrongDigit}`
+                })
+                expect(wrong.errors?.[0]?.errorCode).toBe(ErrorCode.SMS_CODE_INVALID)
+                // The code went to another number.
+                const otherNumber = await submit(facilityId, at(0), '', { ...sms, ...verification, phone: mobile() })
+                expect(otherNumber.errors?.[0]?.errorCode).toBe(ErrorCode.SMS_CODE_INVALID)
+
+                // Full-width digits, as a Japanese keyboard types them, are the same code.
+                const fullWidth = verification.smsCode.replace(/[0-9]/g, digit => String.fromCharCode(0xff10 + Number(digit)))
+                const booked = await submit(facilityId, at(0), '', { ...sms, ...verification, smsCode: fullWidth })
+                expect(booked.hasErrors).toBe(false)
+                createdSubmissionIds.push(booked.data.id)
+
+                const again = await submit(facilityId, at(60), '', { ...sms, ...verification })
+                expect(again.errors?.[0]?.errorCode).toBe(ErrorCode.SMS_CODE_EXPIRED)
+            })
+
+            it('keeps a code for another try when the request is refused for another reason', async () => {
+                const phone = mobile()
+                const verification = await codeFor(facilityId, e164Of(phone))
+                // Another patient takes the time first, so the request is refused after the code is checked.
+                const taken = await submit(facilityId, at(240), otherEmail())
+                expect(taken.hasErrors).toBe(false)
+                createdSubmissionIds.push(taken.data.id)
+                const refused = await submit(facilityId, at(240), '', { smsOptIn: true, phone, ...verification })
+                expect(refused.errors?.[0]?.field).toBe('startsAt')
+                const booked = await submit(facilityId, at(300), '', { smsOptIn: true, phone, ...verification })
+                expect(booked.hasErrors).toBe(false)
+                createdSubmissionIds.push(booked.data.id)
+            })
+
+            it('refuses a code past its time or after five tries, even when it is right', async () => {
+                const phone = mobile()
+                const stale = await createSmsVerification({
+                    facilityId,
+                    e164: e164Of(phone),
+                    code: '123456',
+                    now: new Date(Date.now() - (SMS_CODE_TTL_MINUTES + 1) * 60 * 1000)
+                })
+                const late = await submit(facilityId, at(180), '', {
+                    smsOptIn: true, phone, smsVerificationId: stale.id, smsCode: '123456'
+                })
+                expect(late.errors?.[0]?.errorCode).toBe(ErrorCode.SMS_CODE_EXPIRED)
+
+                const verification = await codeFor(facilityId, e164Of(phone))
+                const wrongCode = verification.smsCode === '000000' ? '111111' : '000000'
+                for (let attempt = 0; attempt < MAX_SMS_CODE_ATTEMPTS; attempt++) {
+                    await submit(facilityId, at(180), '', { smsOptIn: true, phone, ...verification, smsCode: wrongCode })
+                }
+                const sixth = await submit(facilityId, at(180), '', { smsOptIn: true, phone, ...verification })
+                expect(sixth.errors?.[0]?.errorCode).toBe(ErrorCode.SMS_CODE_EXPIRED)
+            })
+
+            it('deletes codes and their numbers a day after they were made', async () => {
+                const phone = e164Of(mobile())
+                const old = await createSmsVerification({
+                    facilityId,
+                    e164: phone,
+                    code: generateSmsCode(),
+                    now: new Date(Date.now() - (SMS_VERIFICATION_RETENTION_HOURS + 1) * 60 * 60 * 1000)
+                })
+                const fresh = await codeFor(facilityId, phone)
+                const dryRun = await purgeSmsVerifications({ write: false })
+                expect(dryRun.smsCodesDeleted).toBeGreaterThanOrEqual(1)
+                await purgeSmsVerifications({ write: true })
+                const left = await db.selectFrom('booking_sms_verifications').select('id')
+                    .where('id', 'in', [old.id, fresh.smsVerificationId]).execute()
+                expect(left.map(row => row.id)).toEqual([fresh.smsVerificationId])
+            })
+        })
+
         it('takes a request with no email only when the patient asks for SMS at a clinic that offers it (#206)', async () => {
             const facilityId = sharedFacilityIds[0]!
             const at = (minutes: number) => iso(6 * 24 * 60 + minutes)
@@ -879,7 +1200,8 @@ describe('booking flow', () => {
                 const smsOnlyRow = await storedRequest(smsOnly.data.id)
                 expect(smsOnlyRow.sms_opt_in).toBe(true)
                 expect(answersOf(smsOnlyRow).email).toBeUndefined()
-                expect(answersOf(smsOnlyRow).phone).toBe(patient.phone)
+                // An SMS request keeps the number texted, in E.164.
+                expect(answersOf(smsOnlyRow).phone).toBe(`+81${patient.phone.slice(1).replaceAll('-', '')}`)
                 const detail = await staffBookingService.getBookingSubmissionDetail(smsOnly.data.id, adminOwner)
                 expect(detail?.smsOptIn).toBe(true)
 

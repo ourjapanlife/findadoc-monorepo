@@ -85,6 +85,8 @@ test('a patient books the online consult form and the visit waits for payment', 
     await expect(page.getByTestId('clinic-booking-pending-payment')).toContainText('not confirmed yet')
 
     await expectManageStatus(page, booking.manageUrl, /Pending payment/)
+    // The manage page carries the payment instructions, for a patient who has no payment email.
+    await expect(page.getByTestId('patient-booking-payment-method')).toHaveText('Bank transfer')
 
     await page.goto(bookPagePath(day, ONLINE_CONSULT_FORM_ID))
     await fillOnlineConsultContactStep(page, newPatient('ConsultNext'))

@@ -71,7 +71,13 @@
       "confirmations": "Cochez les deux cases avant d'envoyer la demande",
       "regionUnavailable": "La prise de rendez-vous est actuellement réservée aux personnes qui se trouvent au Japon.",
       "phoneJapan": "Saisissez un numéro de téléphone japonais, par exemple 090-1234-5678",
-      "smsNotOffered": "Cette clinique ne peut pas envoyer de SMS pour le moment. Décochez les SMS et indiquez un e-mail."
+      "smsNotOffered": "Cette clinique ne peut pas envoyer de SMS pour le moment. Décochez les SMS et indiquez un e-mail.",
+      "smsPhoneNotMobile": "Les SMS nécessitent un numéro de portable. Indiquez un numéro de portable (un numéro étranger avec son indicatif, par exemple +44), ou décochez les SMS et indiquez un e-mail.",
+      "smsPhoneNotMobileJapan": "Les SMS nécessitent un numéro de portable. Indiquez un numéro de portable japonais, par exemple 090-1234-5678, ou décochez les SMS et indiquez un e-mail.",
+      "smsCodeRequired": "Saisissez le code à 6 chiffres reçu par SMS.",
+      "smsCodeInvalid": "Ce code n’est pas le bon. Vérifiez le SMS et réessayez.",
+      "smsCodeExpired": "Ce code a expiré ou a été essayé trop de fois. Appuyez sur Recevoir un code par SMS pour en obtenir un nouveau.",
+      "smsCodeNotSent": "Nous n’avons pas pu envoyer de SMS à ce numéro. Vérifiez-le, ou décochez SMS et indiquez un e-mail."
     },
     "slotLabel": "Horaire souhaité",
     "slotLoading": "Chargement des créneaux…",
@@ -155,7 +161,7 @@
       "gender": "Cela peut compter pour vos soins.",
       "consultationLanguage": "Si votre médecin ne parle pas cette langue, la clinique essaiera d'organiser un interprète. Un interprète n'est pas toujours disponible pour chaque langue ou horaire.",
       "paymentMethod": "Votre réservation n'est pas encore confirmée. Elle le sera dès que la clinique aura reçu le paiement initial. Nous vous enverrons un e-mail avec les instructions de paiement.",
-      "paymentMethodNoEmail": "Votre réservation n'est pas encore confirmée. Elle le sera dès que la clinique aura reçu le paiement initial. La clinique vous contactera avec les instructions de paiement."
+      "paymentMethodNoEmail": "Votre réservation n'est pas encore confirmée. Elle le sera dès que la clinique aura reçu le paiement initial. Nous vous enverrons par SMS un lien vers les instructions de paiement."
     },
     "insuranceUpload": {
       "insuranceCard": "Photo de votre carte d'assurance maladie",
@@ -199,6 +205,13 @@
     "smsOptIn": {
       "label": "M’envoyer aussi des SMS",
       "help": "Nous enverrons aussi les messages concernant cette demande à votre numéro de téléphone. Si vous n’avez pas d’e-mail, laissez ce champ vide."
+    },
+    "smsCode": {
+      "heading": "Confirmez votre numéro de mobile",
+      "sent": "Nous avons envoyé un code à 6 chiffres par SMS au {phone}. Saisissez-le ici pour envoyer votre demande. Il expire dans 10 minutes.",
+      "label": "Code reçu par SMS",
+      "resend": "M’envoyer un nouveau code",
+      "send": "Recevoir un code par SMS"
     }
   },
   "bookingForms": {
@@ -220,7 +233,19 @@
     "bookAgain": "Prendre un autre rendez-vous",
     "backHome": "Aller sur {site}",
     "cancelFailed": "Impossible d'annuler. Il a peut-être déjà commencé ou changé ; le dernier statut est affiché.",
-    "tooManyRequests": "Trop de demandes depuis cette connexion. Patientez quelques minutes, puis réessayez."
+    "tooManyRequests": "Trop de demandes depuis cette connexion. Patientez quelques minutes, puis réessayez.",
+    "payment": {
+      "heading": "Comment payer",
+      "intro": "Votre demande de rendez-vous a bien été reçue. Elle n'est pas encore confirmée : elle le sera dès que la clinique aura reçu le paiement initial.",
+      "method": "Moyen de paiement",
+      "fee": "Frais initiaux",
+      "cardLink": "Payer par carte bancaire",
+      "cardSentByStaff": "La clinique vous enverra un lien pour payer par carte bancaire.",
+      "bankIntro": "Payez par virement sur ce compte. Les coordonnées sont en japonais, telles que les banques japonaises les affichent.",
+      "payPayIntro": "Payez avec PayPay : ouvrez l'application PayPay et scannez ce QR code.",
+      "payPayAlt": "QR code PayPay",
+      "fallback": "La clinique vous contactera pour vous indiquer comment payer."
+    }
   },
   "bookingDashboard": {
     "columns": {
