@@ -937,6 +937,9 @@ describe('booking flow', () => {
             const international = `+81 ${phone.slice(1)}`
             // The trunk 0 kept after +81 is a spelling toSmsE164 accepts too.
             const spellings = [`+81 ${phone}`, international, phone.replaceAll('-', '')]
+            // The default phone field takes a number with one full-width digit; it still counts as the same number.
+            const lastDigit = Number(phone.slice(-1))
+            const mixedWidth = `${phone.slice(0, -1)}${String.fromCharCode(0xff10 + lastDigit)}`
 
             try {
                 await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminWithNoClinic)
@@ -945,7 +948,7 @@ describe('booking flow', () => {
                     expect(held.hasErrors).toBe(false)
                     createdSubmissionIds.push(held.data.id)
                 }
-                const over = await submit(facilityId, at(240), '', { smsOptIn: true, phone: international })
+                const over = await submit(facilityId, at(240), '', { smsOptIn: true, phone: mixedWidth })
                 expect(over.errors?.[0]).toMatchObject({ field: 'smsOptIn', errorCode: ErrorCode.SMS_LIMIT_REACHED })
                 expect(await bookingService.getAvailableBookingStarts(facilityId, at(180), at(300), 60))
                     .toContain(at(240))
