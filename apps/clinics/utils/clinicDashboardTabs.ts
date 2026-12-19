@@ -45,6 +45,26 @@ export function clinicDashboardTabs(
     return tabs
 }
 
+export type ClinicDashboardTabGroupId = 'bookings' | 'clinic'
+
+const BOOKING_TABS: readonly ClinicDashboardTab[] = ['requests', 'calendar', 'export']
+
+/**
+ * Splits the tabs into Bookings (requests, calendar, export) and Clinic (listing, doctors, settings,
+ * team), keeping their order and leaving out an empty group, so a long tab list reads in two parts.
+ */
+export function clinicDashboardTabGroups<T extends { id: ClinicDashboardTab }>(
+    tabs: readonly T[]
+): { id: ClinicDashboardTabGroupId, tabs: T[] }[] {
+    const bookings = tabs.filter(tab => BOOKING_TABS.includes(tab.id))
+    const clinic = tabs.filter(tab => !BOOKING_TABS.includes(tab.id))
+    const groups = [
+        { id: 'bookings' as const, tabs: bookings },
+        { id: 'clinic' as const, tabs: clinic }
+    ]
+    return groups.filter(group => group.tabs.length > 0)
+}
+
 function isClinicDashboardTab(value: unknown): value is ClinicDashboardTab {
     return CLINIC_DASHBOARD_TABS.some(tab => tab === value)
 }

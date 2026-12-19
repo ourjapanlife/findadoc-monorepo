@@ -31,24 +31,12 @@
                 </h1>
             </header>
 
-            <nav
-                class="flex flex-wrap gap-2 border-b border-accent-bg"
-                :aria-label="t('clinicDashboard.heading')"
-            >
-                <NuxtLink
-                    v-for="item in tabs"
-                    :key="item.id"
-                    :to="{ query: { tab: item.id } }"
-                    class="-mb-px border-b-2 px-4 py-2.5 font-semibold transition-colors"
-                    :class="tab === item.id && !openBookingId
-                        ? 'border-primary text-primary'
-                        : 'border-transparent text-primary-text-muted hover:border-accent-bg hover:text-primary'"
-                    :aria-current="tab === item.id && !openBookingId ? 'page' : undefined"
-                    :data-testid="`clinic-dashboard-tab-${item.id}`"
-                >
-                    {{ item.label }}
-                </NuxtLink>
-            </nav>
+            <ClinicDashboardTabs
+                :tabs="tabs"
+                :current="tab"
+                :booking-open="openBookingId !== ''"
+                :label="t('clinicDashboard.heading')"
+            />
 
             <BookingSubmissionDetail
                 v-if="openBookingId"
@@ -102,6 +90,7 @@ import { useI18n } from 'vue-i18n'
 import { isJapaneseLocale } from '@findadoc/web-base/utils/activeLocale'
 import type { BookingClinic, ManagedListing } from '@findadoc/graphql'
 import { navigateTo, useHead, useRoute } from '#imports'
+import ClinicDashboardTabs from '~/components/ClinicDashboardTabs.vue'
 import { useClinicBranding } from '~/composables/useClinicBranding'
 import {
     clinicDashboardTabs,

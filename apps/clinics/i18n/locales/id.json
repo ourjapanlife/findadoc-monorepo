@@ -39,6 +39,10 @@
       "listing": "Profil klinik",
       "doctors": "Dokter"
     },
+    "tabGroups": {
+      "bookings": "Pemesanan",
+      "clinic": "Klinik"
+    },
     "roles": {
       "owner": "Pemilik",
       "staff": "Staf"

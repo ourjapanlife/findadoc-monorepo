@@ -39,6 +39,10 @@
       "listing": "Eintrag",
       "doctors": "Ärzte"
     },
+    "tabGroups": {
+      "bookings": "Buchungen",
+      "clinic": "Praxis"
+    },
     "roles": {
       "owner": "Inhaber/in",
       "staff": "Mitarbeitende"

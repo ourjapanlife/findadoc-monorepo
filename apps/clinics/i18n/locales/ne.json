@@ -39,6 +39,10 @@
       "listing": "क्लिनिकको विवरण",
       "doctors": "डाक्टरहरू"
     },
+    "tabGroups": {
+      "bookings": "बुकिङ",
+      "clinic": "क्लिनिक"
+    },
     "roles": {
       "owner": "मालिक",
       "staff": "कर्मचारी"

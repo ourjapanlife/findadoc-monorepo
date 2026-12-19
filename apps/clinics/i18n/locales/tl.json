@@ -39,6 +39,10 @@
       "listing": "Impormasyon ng klinika",
       "doctors": "Mga doktor"
     },
+    "tabGroups": {
+      "bookings": "Mga booking",
+      "clinic": "Klinika"
+    },
     "roles": {
       "owner": "May-ari",
       "staff": "Kawani"
