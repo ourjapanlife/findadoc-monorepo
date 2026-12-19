@@ -1,8 +1,7 @@
 // Deletes booking uploads past retain_until, erases booking answers and cancel notes past
-// the answer retention rule, deletes SMS codes (and their phone numbers) a day old, clears
-// submission notes past retain_until, and applies the listing claim and doctor license
-// retention (src/listing/purge.ts), from inside
-// the VPC. An EventBridge rule invokes it once a day. It connects as the API user with an
+// the answer retention rule, deletes SMS codes (and their phone numbers) a day old and
+// patient notices three days old, clears submission notes past retain_until, and applies the
+// listing claim and doctor license retention (src/listing/purge.ts), from inside the VPC. An EventBridge rule invokes it once a day. It connects as the API user with an
 // IAM token.
 //
 // It logs one line of counts per purge. No upload id, object key, file name, answer, note,
@@ -15,11 +14,15 @@ import { purgeExpiredSubmissionNotes, type SubmissionNotesPurgeResult } from './
 import { purgeExpiredBookingUploads, type BookingUploadPurgeResult } from '../utils/purgeExpiredBookingUploads.js'
 import { purgeListingData, type ListingPurgeResult } from './listing/purge.js'
 import { purgeSmsVerifications } from './booking/smsVerification.js'
+import { purgePatientNotices } from './booking/patientNotices.js'
 
 initializeLogger()
 await initializeKyselyClient()
 
-type BookingPurgeResult = BookingUploadPurgeResult & BookingAnswerPurgeResult & { smsCodesDeleted: number }
+type BookingPurgeResult = BookingUploadPurgeResult & BookingAnswerPurgeResult & {
+    smsCodesDeleted: number
+    patientNoticesDeleted: number
+}
 
 /** Runs apart from the booking purge, so one failing does not skip the other. */
 async function purgeSubmissionNotes(): Promise<SubmissionNotesPurgeResult | null> {
@@ -61,7 +64,8 @@ export const handler = async (): Promise<BookingPurgeResult> => {
         const uploads = await purgeExpiredBookingUploads({ write: true })
         const answers = await purgeExpiredBookingAnswers({ write: true })
         const smsCodes = await purgeSmsVerifications({ write: true })
-        result = { ...uploads, ...answers, ...smsCodes }
+        const notices = await purgePatientNotices({ write: true })
+        result = { ...uploads, ...answers, ...smsCodes, ...notices }
     } catch (error) {
         logger.error('booking purge failed', {
             type: 'bookingPurge',

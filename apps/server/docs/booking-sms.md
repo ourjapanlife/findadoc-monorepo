@@ -6,7 +6,7 @@ A clinic's patients may ask for text messages as well as email. This page covers
 
 - **Receipt**: the clinic name, "We received your request", the visit time in Japan time, and the private manage link (`patientRequestSms` in `src/booking/smsCopy.ts`).
 - **Payment needed**: a visit that starts `pending_payment` gets this in place of the receipt: the clinic name, "Payment needed to confirm your appointment", the time, the chosen method's label, and the manage link (`patientPendingPaymentSms`). The manage page shows the payment instructions while the visit waits for payment (`PatientBookingView.payment`, from `src/booking/patientPayment.ts`): the fee, the card link, the bank account in Japanese, or the PayPay QR, as the pending-payment email gives them. So a patient who booked with SMS and no email can still pay.
-- **Confirmed, declined, or cancelled by the clinic**: the clinic name, the status, the time, and the clinic's note when it left one (`patientStatusSms`).
+- **Confirmed, declined, or cancelled by the clinic**: the clinic name, the status, the time, and the clinic's note when it left one (`patientStatusSms`). It goes through the patient notice outbox, with the email: written in the status change, sent after it, and retried when SNS refuses it (`booking-retention.md`, When the visit is cancelled or declined).
 
 Texts reuse the patient email copy (`PATIENT_COPY`), in the locale the patient booked in. Like the emails, they carry no patient answer. A patient who gave an email gets both. A request counts as `notified` once either message is sent.
 

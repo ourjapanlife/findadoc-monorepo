@@ -31,6 +31,7 @@ async function runSeed() {
         await client.query('BEGIN')
         await client.query('DELETE FROM booking_appointments')
         await client.query('DELETE FROM booking_uploads')
+        await client.query('DELETE FROM booking_patient_notices')
         await client.query('DELETE FROM booking_submissions')
         await client.query('DELETE FROM clinic_availability_windows')
         await client.query('DELETE FROM clinic_availability_closures')

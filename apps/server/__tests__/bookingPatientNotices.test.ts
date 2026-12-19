@@ -1,0 +1,192 @@
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { faker } from '@faker-js/faker'
+import { BookingAppointmentStatus } from '@findadoc/graphql'
+import { db } from '../src/kyselyClient.js'
+import { logger } from '../src/logger.js'
+import { MEMBERSHIP_ROLE, type BookingAccess } from '../src/booking/access.js'
+import { DEFAULT_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
+import { APPOINTMENT_STATUS } from '../src/booking/lifecycle.js'
+import { newPatientToken } from '../src/booking/links.js'
+import * as notifications from '../src/booking/notifications.js'
+import {
+    MAX_PATIENT_NOTICE_ATTEMPTS,
+    PATIENT_NOTICE_RETENTION_HOURS,
+    deliverPatientNotices,
+    patientNoticeBackoffMs,
+    purgePatientNotices
+} from '../src/booking/patientNotices.js'
+import { generateRandomCreateFacilityInput } from '../src/fakeData/fakeFacilities.js'
+import * as appointmentService from '../src/services/appointmentService.js'
+import * as facilityService from '../src/services/facilityService.js'
+import { asJsonb } from '../utils/dbUtils.js'
+import { fakePatient } from './fixtures/fakePatient.js'
+
+const HOUR_MS = 60 * 60 * 1000
+const day = new Date(Date.now() + 21 * 24 * HOUR_MS)
+day.setUTCHours(1, 0, 0, 0)
+const iso = (minutes: number) => new Date(day.getTime() + minutes * 60 * 1000).toISOString()
+// A Japanese mobile in E.164, the form an SMS request stores.
+const e164 = () => `+8190${faker.string.numeric(8)}`
+
+describe('patient notice outbox', () => {
+    let facilityId = ''
+    let owner: BookingAccess
+
+    beforeAll(async () => {
+        // Patients get texts only while SMS is on for the API.
+        process.env.SMS_ENABLED = 'true'
+        const created = await facilityService.createFacility(generateRandomCreateFacilityInput(), 'test|moderator')
+        expect(created.hasErrors).toBe(false)
+        facilityId = created.data.id
+        owner = { isAdmin: false, memberships: new Map([[facilityId, MEMBERSHIP_ROLE.OWNER]]) }
+    })
+
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    afterAll(async () => {
+        delete process.env.SMS_ENABLED
+        await db.deleteFrom('booking_appointments').where('facility_id', '=', facilityId).execute()
+        await db.deleteFrom('booking_submissions').where('facility_id', '=', facilityId).execute()
+        await db.deleteFrom('facilities').where('id', '=', facilityId).execute()
+    })
+
+    /** A requested visit whose patient asked for SMS and gave an email. */
+    async function storeRequest(minutes: number, phone = e164()) {
+        const patient = { ...fakePatient(), phone }
+        const submission = await db.insertInto('booking_submissions')
+            .values({
+                facility_id: facilityId,
+                clinic_site_id: null,
+                form_definition_id: DEFAULT_BOOKING_FORM_ID,
+                form_version: 1,
+                locale: 'en-US',
+                answers: asJsonb(patient),
+                status: 'received',
+                sms_opt_in: true,
+                cancel_token_hash: newPatientToken().hash
+            })
+            .returning('id')
+            .executeTakeFirstOrThrow()
+        const appointment = await db.insertInto('booking_appointments')
+            .values({
+                facility_id: facilityId,
+                clinic_site_id: null,
+                booking_submission_id: submission.id,
+                starts_at: iso(minutes),
+                ends_at: iso(minutes + 30),
+                duration_minutes: 30,
+                status: APPOINTMENT_STATUS.REQUESTED
+            })
+            .returning('id')
+            .executeTakeFirstOrThrow()
+        return { bookingId: submission.id, appointmentId: appointment.id, patient }
+    }
+
+    const waiting = (bookingId: string) => db.selectFrom('booking_patient_notices')
+        .selectAll()
+        .where('booking_submission_id', '=', bookingId)
+        .orderBy('channel')
+        .execute()
+
+    it('keeps a decline notice whose text failed, and sends it on the next run after the answers are gone', async () => {
+        const { bookingId, appointmentId, patient } = await storeRequest(0)
+        const note = faker.lorem.sentence()
+        const sms = vi.spyOn(notifications, 'sendBookingSms').mockResolvedValueOnce(false)
+
+        const declined = await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Declined, reason: note },
+            owner,
+            'test|staff'
+        )
+        expect(declined.hasErrors).toBe(false)
+        const submission = await db.selectFrom('booking_submissions').select('answers')
+            .where('id', '=', bookingId).executeTakeFirstOrThrow()
+        expect(JSON.stringify(submission.answers)).not.toContain(patient.email)
+        // The email went out and was deleted; the text waits, with its number and the note.
+        const [text] = await waiting(bookingId)
+        expect(await waiting(bookingId)).toHaveLength(1)
+        expect(text).toMatchObject({ channel: 'sms', destination: patient.phone, attempts: 1 })
+
+        const later = new Date(Date.now() + patientNoticeBackoffMs(1) + 1000)
+        await deliverPatientNotices({ bookingId, now: later })
+        expect(await waiting(bookingId)).toEqual([])
+        const [retry] = sms.mock.calls.at(-1) ?? []
+        expect(retry).toMatchObject({ to: patient.phone, bookingId })
+        expect(retry?.body).toContain(`Note from the clinic: ${note}`)
+    })
+
+    it('replaces an unsent confirmation with the cancellation that follows it', async () => {
+        const { bookingId, appointmentId } = await storeRequest(60)
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(false)
+
+        for (const status of [BookingAppointmentStatus.Confirmed, BookingAppointmentStatus.Cancelled]) {
+            const changed = await appointmentService.updateAppointmentStatus({ appointmentId, status }, owner, 'test|staff')
+            expect(changed.hasErrors).toBe(false)
+        }
+
+        const rows = await waiting(bookingId)
+        expect(rows.map(row => row.channel)).toEqual(['email', 'sms'])
+        for (const row of rows) {
+            const message = JSON.stringify(row.message)
+            expect(message).toContain('cancelled')
+            expect(message).not.toContain('is confirmed')
+        }
+        await db.deleteFrom('booking_patient_notices').where('booking_submission_id', '=', bookingId).execute()
+    })
+
+    it('gives up after the last try, deletes the row, and logs no number or address', async () => {
+        const { bookingId, appointmentId, patient } = await storeRequest(120)
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(false)
+        const error = vi.spyOn(logger, 'error')
+
+        await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+        // Each run is past the longest wait, so every row is due again.
+        for (let run = 1; run < MAX_PATIENT_NOTICE_ATTEMPTS; run += 1) {
+            await deliverPatientNotices({ bookingId, now: new Date(Date.now() + run * 2 * HOUR_MS) })
+        }
+
+        expect(await waiting(bookingId)).toEqual([])
+        // The logger is called as (message, fields).
+        const calls = error.mock.calls as unknown as Array<[string, unknown]>
+        const gaveUp = calls.filter(([message]) => message === 'Patient notice given up')
+        expect(gaveUp.map(([, fields]) => fields)).toEqual(expect.arrayContaining([
+            { bookingId, channel: 'email', attempts: MAX_PATIENT_NOTICE_ATTEMPTS },
+            { bookingId, channel: 'sms', attempts: MAX_PATIENT_NOTICE_ATTEMPTS }
+        ]))
+        expect(gaveUp).toHaveLength(2)
+        const logged = JSON.stringify(error.mock.calls)
+        expect(logged).not.toContain(patient.phone)
+        expect(logged).not.toContain(patient.email)
+    })
+
+    it('waits longer after each failure, up to an hour', () => {
+        expect([1, 2, 3, 7, 20].map(patientNoticeBackoffMs)).toEqual([60_000, 120_000, 240_000, 3_600_000, 3_600_000])
+    })
+
+    it('purges a notice three days old, sent or not, and keeps a newer one', async () => {
+        const { bookingId, appointmentId } = await storeRequest(180)
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(false)
+        await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+        expect(await waiting(bookingId)).toHaveLength(2)
+
+        const almost = new Date(Date.now() + (PATIENT_NOTICE_RETENTION_HOURS - 1) * HOUR_MS)
+        expect((await purgePatientNotices({ write: false, now: almost })).patientNoticesDeleted).toBe(0)
+        const past = new Date(Date.now() + (PATIENT_NOTICE_RETENTION_HOURS + 1) * HOUR_MS)
+        expect((await purgePatientNotices({ write: false, now: past })).patientNoticesDeleted).toBeGreaterThanOrEqual(2)
+        await purgePatientNotices({ write: true, now: past })
+        expect(await waiting(bookingId)).toEqual([])
+    })
+})

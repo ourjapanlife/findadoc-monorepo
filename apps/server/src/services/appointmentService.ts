@@ -17,7 +17,8 @@ import {
 } from '../booking/lifecycle.js'
 import { clinicPatientCancelledEmail, patientStatusEmail, type PatientNoticeStatus } from '../booking/emailCopy.js'
 import { hashPatientToken } from '../booking/links.js'
-import { emailFromUnknown, noticeClinic, sendBookingNotice, sendBookingSms } from '../booking/notifications.js'
+import { emailFromUnknown, noticeClinic } from '../booking/notifications.js'
+import { deliverPatientNotices, enqueuePatientNotices, type PatientNoticeMessage } from '../booking/patientNotices.js'
 import { PAYMENT_METHOD_FIELD_ID } from '../booking/formDefinitions.js'
 import { patientPaymentInstructions } from '../booking/patientPayment.js'
 import { patientSmsTarget } from '../booking/sms.js'
@@ -154,26 +155,30 @@ const PATIENT_NOTICE: Partial<Record<AppointmentStatus, PatientNoticeStatus>> = 
 
 type AppointmentRow = NonNullable<Awaited<ReturnType<ReturnType<typeof appointmentQuery>['executeTakeFirst']>>>
 
-/** Tells the patient by email, and by SMS when they asked for it, that the clinic changed their visit. */
-async function noticePatientOfStatus(
+/**
+ * The email, and the text when the patient asked for SMS, that tell the patient the clinic
+ * changed their visit. Built from the answers before a decline or a cancel erases them.
+ */
+async function patientStatusNotices(
     current: AppointmentRow,
     bookingId: string,
     notice: PatientNoticeStatus,
     reason: string | null
-): Promise<void> {
+): Promise<PatientNoticeMessage[]> {
     const answers = answersRecord(current.answers)
     const patientEmail = emailFromUnknown(answers.email)
     const smsTo = patientSmsTarget(current.sms_opt_in === true, answers.phone)
     if (patientEmail === undefined && smsTo === undefined) {
-        return
+        return []
     }
     const target = await resolveBookingTarget(current.facility_id ?? current.clinic_site_id ?? '')
     const clinicName = target === undefined ? 'Find a Doc, Japan' : clinicNameForLocale(target, current.locale)
     const startsAt = new Date(current.starts_at)
+    const notices: PatientNoticeMessage[] = []
     if (patientEmail !== undefined) {
-        await sendBookingNotice({
-            to: patientEmail,
-            bookingId,
+        notices.push({
+            channel: 'email',
+            destination: patientEmail,
             email: patientStatusEmail({
                 locale: current.locale,
                 status: notice,
@@ -187,12 +192,13 @@ async function noticePatientOfStatus(
         })
     }
     if (smsTo !== undefined) {
-        await sendBookingSms({
-            to: smsTo,
-            bookingId,
+        notices.push({
+            channel: 'sms',
+            destination: smsTo,
             body: patientStatusSms({ locale: current.locale, status: notice, clinicName, startsAt, clinicNote: reason })
         })
     }
+    return notices
 }
 
 /** Staff confirm, decline, cancel, or complete. Declined and cancelled free the slot. */
@@ -221,6 +227,10 @@ export async function updateAppointmentStatus(
     }
 
     const bookingId = current.booking_submission_id
+    const notice = PATIENT_NOTICE[next]
+    const notices = notice === undefined || bookingId === null
+        ? []
+        : await patientStatusNotices(current, bookingId, notice, reason)
     const changed = await db.transaction().execute(async transaction => {
         const updated = await transaction.updateTable('booking_appointments')
             .set({
@@ -238,6 +248,10 @@ export async function updateAppointmentStatus(
         if (Number(updated.numUpdatedRows) !== 1) {
             return false
         }
+        if (bookingId !== null && notices.length > 0) {
+            // Written before the erase, in the same commit, so the notice outlives the answers.
+            await enqueuePatientNotices(transaction, bookingId, notices)
+        }
         if (closesVisit(next) && bookingId !== null) {
             await eraseSubmissionAnswers(transaction, bookingId)
         }
@@ -251,10 +265,9 @@ export async function updateAppointmentStatus(
         await purgeSubmissionUploads(bookingId)
     }
 
-    // The answers were read before the erase, so the patient still hears about it.
-    const notice = PATIENT_NOTICE[next]
-    if (notice !== undefined && current.booking_submission_id !== null) {
-        await noticePatientOfStatus(current, current.booking_submission_id, notice, reason)
+    // A notice that fails here stays in the outbox for the scheduled retry.
+    if (bookingId !== null && notices.length > 0) {
+        await deliverPatientNotices({ bookingId })
     }
 
     return { data: appointmentFromRow({ ...current, status: next }), hasErrors: false }

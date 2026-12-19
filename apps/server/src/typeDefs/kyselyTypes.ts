@@ -356,6 +356,21 @@ export interface BookingSmsVerificationsTable {
     created_date: Generated<string>
 }
 
+/** A patient notice not sent yet (booking/patientNotices.ts). Deleted once sent, or after three days. */
+export interface BookingPatientNoticesTable {
+    id: Generated<string>
+    booking_submission_id: string
+    channel: 'email' | 'sms'
+    /** The email address, or the E.164 number for a text. */
+    destination: string
+    /** The rendered email ({ subject, textBody, htmlBody }) or text ({ body }). */
+    message: unknown
+    attempts: Generated<number>
+    next_attempt_at: Generated<string>
+    claimed_until: string | null
+    created_date: Generated<string>
+}
+
 /** An interpreter, team, or service at a clinic. Null languages: every clinic language. Null capacity: no limit. */
 export interface ClinicInterpretersTable {
     id: Generated<string>
@@ -626,6 +641,7 @@ export interface Database {
     booking_interpretation: BookingInterpretationTable
     booking_sms: BookingSmsTable
     booking_sms_verifications: BookingSmsVerificationsTable
+    booking_patient_notices: BookingPatientNoticesTable
     clinic_interpreters: ClinicInterpretersTable
     clinic_interpreter_hours: ClinicInterpreterHoursTable
     booking_submissions: BookingSubmissionsTable
