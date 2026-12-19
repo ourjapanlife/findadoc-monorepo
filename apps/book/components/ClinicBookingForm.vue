@@ -475,7 +475,7 @@ const submitLabel = computed(() => {
     return bySms.value && smsVerificationId.value === '' ? t('bookingPage.smsCode.send') : t('bookingPage.submit')
 })
 // The payment hint promises an email with the payment instructions. A patient who chose SMS and left
-// the email empty gets none, so the hint says the clinic will contact them instead.
+// the email empty gets a text that links to them on the manage page instead.
 const PAYMENT_HINT_KEY = 'bookingPage.hints.paymentMethod'
 const PAYMENT_HINT_NO_EMAIL_KEY = 'bookingPage.hints.paymentMethodNoEmail'
 const noEmailBySms = computed(() => bySms.value && fieldText(values[EMAIL_FIELD_ID]) === '')

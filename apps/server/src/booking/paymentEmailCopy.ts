@@ -42,10 +42,12 @@ type PaymentCopy = {
     payPayAlt: string
     payPayTextOnly: string
     fallback: string
+    /** The pending-payment text: where an SMS-only patient finds how to pay. */
+    smsInstructions: string
     afterPayment: string
 }
 
-const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
+export const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
     'en-US': {
         pendingSubject: 'Payment needed to confirm your appointment',
         pendingIntro: 'Your appointment request was received. It is not confirmed yet: '
@@ -60,6 +62,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayAlt: 'PayPay QR code',
         payPayTextOnly: 'The QR code is in this email. If you cannot see it, open the email in an app that shows images.',
         fallback: 'The clinic will contact you with payment instructions.',
+        smsInstructions: 'Payment instructions are on your booking page:',
         afterPayment: 'The clinic will email you again when it confirms your appointment.'
     },
     'ja-JP': {
@@ -76,6 +79,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayAlt: 'PayPayのQRコード',
         payPayTextOnly: 'QRコードはこのメールに含まれています。表示されない場合は、画像を表示できるメールアプリで開いてください。',
         fallback: 'お支払い方法は、クリニックからご案内します。',
+        smsInstructions: 'お支払い方法は予約ページでご確認ください:',
         afterPayment: 'クリニックがご予約を確定すると、改めてメールでお知らせします。'
     },
     'zh-CN': {
@@ -91,6 +95,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayAlt: 'PayPay 二维码',
         payPayTextOnly: '二维码在本邮件中。如果看不到，请使用可显示图片的邮件应用打开。',
         fallback: '诊所会与您联系，告知付款方式。',
+        smsInstructions: '付款方式请在预约页面查看：',
         afterPayment: '诊所确认您的预约后，会再次发送电子邮件通知您。'
     },
     'vi-VN': {
@@ -108,6 +113,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayAlt: 'Mã QR PayPay',
         payPayTextOnly: 'Mã QR nằm trong email này. Nếu bạn không thấy, hãy mở email bằng ứng dụng có hiển thị hình ảnh.',
         fallback: 'Phòng khám sẽ liên hệ với bạn để hướng dẫn thanh toán.',
+        smsInstructions: 'Hướng dẫn thanh toán có trên trang đặt lịch của bạn:',
         afterPayment: 'Phòng khám sẽ gửi email lại cho bạn khi xác nhận lịch hẹn.'
     },
     'ko-KR': {
@@ -123,6 +129,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayAlt: 'PayPay QR 코드',
         payPayTextOnly: 'QR 코드는 이 이메일에 들어 있습니다. 보이지 않으면 이미지를 표시하는 메일 앱에서 여세요.',
         fallback: '결제 방법은 클리닉에서 안내해 드립니다.',
+        smsInstructions: '결제 안내는 예약 페이지에서 확인하세요:',
         afterPayment: '클리닉이 예약을 확정하면 다시 이메일로 알려 드립니다.'
     },
     'tl-PH': {
@@ -141,6 +148,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayTextOnly: 'Nasa email na ito ang QR code. '
             + 'Kung hindi mo ito makita, buksan ang email sa app na nagpapakita ng mga larawan.',
         fallback: 'Makikipag-ugnayan sa iyo ang klinika para sa mga tagubilin sa pagbabayad.',
+        smsInstructions: 'Nasa iyong booking page ang mga tagubilin sa pagbabayad:',
         afterPayment: 'Mag-e-email muli sa iyo ang klinika kapag nakumpirma na ang iyong appointment.'
     },
     'ne-NP': {
@@ -158,6 +166,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayAlt: 'PayPay QR कोड',
         payPayTextOnly: 'QR कोड यही इमेलमा छ। देखिएन भने, तस्बिर देखाउने इमेल एपमा खोल्नुहोस्।',
         fallback: 'भुक्तानी निर्देशनका लागि क्लिनिकले तपाईंलाई सम्पर्क गर्नेछ।',
+        smsInstructions: 'भुक्तानी निर्देशन तपाईंको बुकिङ पेजमा छ:',
         afterPayment: 'क्लिनिकले तपाईंको अपोइन्टमेन्ट पक्का गरेपछि फेरि इमेल पठाउनेछ।'
     },
     'id-ID': {
@@ -175,6 +184,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayAlt: 'Kode QR PayPay',
         payPayTextOnly: 'Kode QR ada di email ini. Jika tidak terlihat, buka email di aplikasi yang menampilkan gambar.',
         fallback: 'Klinik akan menghubungi Anda dengan petunjuk pembayaran.',
+        smsInstructions: 'Petunjuk pembayaran ada di halaman janji temu Anda:',
         afterPayment: 'Klinik akan mengirim email lagi setelah mengonfirmasi janji temu Anda.'
     },
     'pt-BR': {
@@ -193,6 +203,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayTextOnly: 'O QR code está neste e-mail. '
             + 'Se não conseguir vê-lo, abra o e-mail em um aplicativo que mostre imagens.',
         fallback: 'A clínica entrará em contato com as instruções de pagamento.',
+        smsInstructions: 'As instruções de pagamento estão na página da sua consulta:',
         afterPayment: 'A clínica enviará outro e-mail quando confirmar sua consulta.'
     },
     'fr-FR': {
@@ -211,6 +222,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayTextOnly: 'Le QR code se trouve dans cet e-mail. '
             + 'Si vous ne le voyez pas, ouvrez l\'e-mail dans une application qui affiche les images.',
         fallback: 'La clinique vous contactera pour vous indiquer comment payer.',
+        smsInstructions: 'Les instructions de paiement sont sur la page de votre rendez-vous :',
         afterPayment: 'La clinique vous enverra un nouvel e-mail lorsqu\'elle confirmera votre rendez-vous.'
     },
     'ru-RU': {
@@ -229,6 +241,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayTextOnly: 'QR-код находится в этом письме. '
             + 'Если вы его не видите, откройте письмо в приложении, которое показывает изображения.',
         fallback: 'Клиника свяжется с вами и сообщит, как оплатить.',
+        smsInstructions: 'Инструкции по оплате — на странице вашей записи:',
         afterPayment: 'Клиника снова напишет вам, когда подтвердит запись.'
     },
     'de-DE': {
@@ -247,6 +260,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayTextOnly: 'Der QR-Code ist in dieser E-Mail enthalten. '
             + 'Wenn Sie ihn nicht sehen, öffnen Sie die E-Mail in einer App, die Bilder anzeigt.',
         fallback: 'Die Klinik meldet sich bei Ihnen mit den Zahlungsinformationen.',
+        smsInstructions: 'Die Zahlungsinformationen finden Sie auf der Seite Ihres Termins:',
         afterPayment: 'Die Klinik schreibt Ihnen erneut, sobald sie Ihren Termin bestätigt.'
     },
     'it-IT': {
@@ -263,6 +277,7 @@ const PAYMENT_COPY: Record<SiteLocale, PaymentCopy> = {
         payPayAlt: 'Codice QR PayPay',
         payPayTextOnly: 'Il codice QR è in questa email. Se non lo vedi, apri l\'email in un\'app che mostra le immagini.',
         fallback: 'La clinica ti contatterà con le istruzioni per il pagamento.',
+        smsInstructions: 'Le istruzioni per il pagamento sono nella pagina della tua prenotazione:',
         afterPayment: 'La clinica ti scriverà di nuovo quando confermerà il tuo appuntamento.'
     }
 }

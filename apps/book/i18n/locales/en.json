@@ -161,7 +161,7 @@
       "gender": "This can matter for your care.",
       "consultationLanguage": "If your doctor does not speak this language, the clinic will try to arrange an interpreter. An interpreter may not be available for every language or time.",
       "paymentMethod": "Your reservation is not confirmed yet. It is confirmed once the clinic receives the initial payment. We will email you instructions for paying.",
-      "paymentMethodNoEmail": "Your reservation is not confirmed yet. It is confirmed once the clinic receives the initial payment. The clinic will contact you with instructions for paying."
+      "paymentMethodNoEmail": "Your reservation is not confirmed yet. It is confirmed once the clinic receives the initial payment. We will text you a link to the payment instructions."
     },
     "insuranceUpload": {
       "insuranceCard": "Photo of your health insurance card",
@@ -233,7 +233,19 @@
     "bookAgain": "Book another appointment",
     "backHome": "Go to {site}",
     "cancelFailed": "Could not cancel. It may have already started or changed. The latest status is shown.",
-    "tooManyRequests": "Too many requests from this connection. Wait a few minutes and try again."
+    "tooManyRequests": "Too many requests from this connection. Wait a few minutes and try again.",
+    "payment": {
+      "heading": "How to pay",
+      "intro": "Your appointment request was received. It is not confirmed yet: it is confirmed once the clinic receives the initial payment.",
+      "method": "Payment method",
+      "fee": "Initial fee",
+      "cardLink": "Pay by credit card",
+      "cardSentByStaff": "The clinic will send you a link to pay by credit card.",
+      "bankIntro": "Pay by bank transfer to this account. The details are in Japanese, as Japanese banks show them.",
+      "payPayIntro": "Pay with PayPay: open the PayPay app and scan this QR code.",
+      "payPayAlt": "PayPay QR code",
+      "fallback": "The clinic will contact you with payment instructions."
+    }
   },
   "bookingDashboard": {
     "columns": {

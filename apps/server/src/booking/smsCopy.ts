@@ -5,6 +5,8 @@ import {
     type PatientCopy,
     type PatientNoticeStatus
 } from './emailCopy.js'
+import type { PaymentMethod } from './formDefinitions.js'
+import { PAYMENT_COPY } from './paymentEmailCopy.js'
 
 /**
  * Patient text messages, in the locale the patient booked in.
@@ -36,6 +38,30 @@ export function patientRequestSms(input: {
         copy.receivedSubject,
         visitTime(copy, locale, input.startsAt),
         copy.manageLink,
+        input.manageUrl
+    ])
+}
+
+/**
+ * The receipt for a visit that waits for payment: the pending subject, the time, the chosen
+ * method's label, and the manage link, where the payment instructions are.
+ */
+export function patientPendingPaymentSms(input: {
+    locale: string | null
+    clinicName: string
+    startsAt: Date
+    method: PaymentMethod | null
+    manageUrl: string
+}): string {
+    const locale = readerLocale(input.locale)
+    const copy = PATIENT_COPY[locale]
+    const payment = PAYMENT_COPY[locale]
+    return smsLines([
+        input.clinicName,
+        payment.pendingSubject,
+        visitTime(copy, locale, input.startsAt),
+        input.method === null ? null : `${payment.paymentMethod}: ${payment.methods[input.method]}`,
+        payment.smsInstructions,
         input.manageUrl
     ])
 }

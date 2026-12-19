@@ -73,6 +73,11 @@
                 </div>
             </dl>
 
+            <BookingPaymentInstructions
+                v-if="booking.payment"
+                :payment="booking.payment"
+            />
+
             <form
                 v-if="booking.canCancel"
                 class="flex flex-col gap-3"
@@ -180,6 +185,7 @@
 
 <script setup lang="ts">
 import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
+import BookingPaymentInstructions from '~/components/BookingPaymentInstructions.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookingAppointmentStatus, type PatientBookingView } from '@findadoc/graphql'

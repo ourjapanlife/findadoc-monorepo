@@ -161,7 +161,7 @@
       "gender": "진료와 관련될 수 있습니다.",
       "consultationLanguage": "의사가 이 언어를 하지 못하는 경우 클리닉에서 통역을 준비하도록 노력합니다. 언어나 시간대에 따라 통역이 어려울 수 있습니다.",
       "paymentMethod": "예약은 아직 확정되지 않았습니다. 클리닉이 첫 결제를 확인하면 예약이 확정됩니다. 결제 안내를 이메일로 보내 드립니다.",
-      "paymentMethodNoEmail": "예약은 아직 확정되지 않았습니다. 클리닉이 첫 결제를 확인하면 예약이 확정됩니다. 결제 안내는 클리닉에서 연락드립니다."
+      "paymentMethodNoEmail": "예약은 아직 확정되지 않았습니다. 클리닉이 첫 결제를 확인하면 예약이 확정됩니다. 결제 안내 링크를 문자로 보내 드립니다."
     },
     "insuranceUpload": {
       "insuranceCard": "건강보험증 사진",
@@ -233,7 +233,19 @@
     "bookAgain": "다른 예약하기",
     "backHome": "{site}(으)로 이동",
     "cancelFailed": "취소할 수 없습니다. 이미 시작되었거나 변경되었을 수 있어 최신 상태를 표시합니다.",
-    "tooManyRequests": "이 연결에서 요청이 너무 많습니다. 몇 분 후에 다시 시도하세요."
+    "tooManyRequests": "이 연결에서 요청이 너무 많습니다. 몇 분 후에 다시 시도하세요.",
+    "payment": {
+      "heading": "결제 방법",
+      "intro": "예약 요청이 접수되었습니다. 아직 확정되지 않았으며, 클리닉이 첫 결제를 확인하면 확정됩니다.",
+      "method": "결제 방법",
+      "fee": "초진 비용",
+      "cardLink": "신용카드로 결제",
+      "cardSentByStaff": "클리닉에서 신용카드 결제 링크를 보내 드립니다.",
+      "bankIntro": "아래 계좌로 이체해 주세요. 계좌 정보는 일본 은행에서 표시하는 대로 일본어로 적혀 있습니다.",
+      "payPayIntro": "PayPay로 결제: PayPay 앱을 열고 이 QR 코드를 스캔하세요.",
+      "payPayAlt": "PayPay QR 코드",
+      "fallback": "결제 방법은 클리닉에서 안내해 드립니다."
+    }
   },
   "bookingDashboard": {
     "columns": {

@@ -161,7 +161,7 @@
       "gender": "Ini bisa berkaitan dengan perawatan Anda.",
       "consultationLanguage": "Jika dokter Anda tidak berbicara bahasa ini, klinik akan berusaha menyediakan penerjemah. Penerjemah mungkin tidak tersedia untuk setiap bahasa atau waktu.",
       "paymentMethod": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Kami akan mengirimkan email berisi petunjuk pembayaran.",
-      "paymentMethodNoEmail": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Klinik akan menghubungi Anda dengan petunjuk pembayaran."
+      "paymentMethodNoEmail": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Kami akan mengirim SMS berisi tautan ke petunjuk pembayaran."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto kartu asuransi kesehatan Anda",
@@ -233,7 +233,19 @@
     "bookAgain": "Buat janji temu lain",
     "backHome": "Buka {site}",
     "cancelFailed": "Tidak dapat membatalkan. Janji temu mungkin sudah dimulai atau berubah. Status terbaru ditampilkan.",
-    "tooManyRequests": "Terlalu banyak permintaan dari koneksi ini. Tunggu beberapa menit, lalu coba lagi."
+    "tooManyRequests": "Terlalu banyak permintaan dari koneksi ini. Tunggu beberapa menit, lalu coba lagi.",
+    "payment": {
+      "heading": "Cara membayar",
+      "intro": "Permintaan janji temu Anda telah diterima. Janji temu belum dikonfirmasi: janji temu dikonfirmasi setelah klinik menerima pembayaran awal.",
+      "method": "Metode pembayaran",
+      "fee": "Biaya awal",
+      "cardLink": "Bayar dengan kartu kredit",
+      "cardSentByStaff": "Klinik akan mengirimkan tautan pembayaran kartu kredit kepada Anda.",
+      "bankIntro": "Bayar dengan transfer bank ke rekening ini. Detailnya dalam bahasa Jepang, seperti yang ditampilkan bank di Jepang.",
+      "payPayIntro": "Bayar dengan PayPay: buka aplikasi PayPay dan pindai kode QR ini.",
+      "payPayAlt": "Kode QR PayPay",
+      "fallback": "Klinik akan menghubungi Anda dengan petunjuk pembayaran."
+    }
   },
   "bookingDashboard": {
     "columns": {

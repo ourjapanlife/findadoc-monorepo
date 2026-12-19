@@ -1975,6 +1975,34 @@ type PatientBookingView {
   endsAt: String
   status: BookingAppointmentStatus
   canCancel: Boolean!
+  """How to pay, while the visit waits for payment. Null in any other status."""
+  payment: PatientPaymentInstructions
+}
+
+"""
+The clinic's instructions for the method the patient chose, as the pending-payment email
+gives them. Each part is null when the clinic has not set what the method needs.
+"""
+type PatientPaymentInstructions {
+  """Null when the answer is not a known method."""
+  method: BookingPaymentMethod
+  feeJpy: Int
+  """The clinic's card payment link, for a credit card visit."""
+  cardUrl: String
+  """True when the clinic sends the card link itself."""
+  cardSentByStaff: Boolean!
+  """The account for a bank transfer, in Japanese as the bank shows it."""
+  bank: PatientBankDetails
+  """The clinic's PayPay QR as a data: URL, for a PayPay visit."""
+  payPayQrDataUrl: String
+}
+
+type PatientBankDetails {
+  bankName: String!
+  bankBranch: String!
+  accountType: BookingBankAccountType!
+  accountNumber: String!
+  accountHolder: String!
 }
 
 """Staff list row. Identity files are never inlined; use bookingUploadDownloadUrl."""

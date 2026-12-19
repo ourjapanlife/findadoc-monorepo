@@ -161,7 +161,7 @@
       "gender": "Thông tin này có thể liên quan đến việc khám chữa bệnh.",
       "consultationLanguage": "Nếu bác sĩ không nói được ngôn ngữ này, phòng khám sẽ cố gắng sắp xếp phiên dịch. Có thể không có phiên dịch cho mọi ngôn ngữ hoặc mọi khung giờ.",
       "paymentMethod": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Chúng tôi sẽ gửi email hướng dẫn thanh toán cho bạn.",
-      "paymentMethodNoEmail": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Phòng khám sẽ liên hệ với bạn để hướng dẫn thanh toán."
+      "paymentMethodNoEmail": "Lịch hẹn của bạn chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên. Chúng tôi sẽ nhắn tin cho bạn đường liên kết đến hướng dẫn thanh toán."
     },
     "insuranceUpload": {
       "insuranceCard": "Ảnh thẻ bảo hiểm y tế",
@@ -233,7 +233,19 @@
     "bookAgain": "Đặt lịch hẹn khác",
     "backHome": "Đến {site}",
     "cancelFailed": "Không thể hủy. Lịch hẹn có thể đã bắt đầu hoặc đã thay đổi; đang hiển thị trạng thái mới nhất.",
-    "tooManyRequests": "Có quá nhiều yêu cầu từ kết nối này. Đợi vài phút rồi thử lại."
+    "tooManyRequests": "Có quá nhiều yêu cầu từ kết nối này. Đợi vài phút rồi thử lại.",
+    "payment": {
+      "heading": "Cách thanh toán",
+      "intro": "Yêu cầu đặt lịch hẹn của bạn đã được nhận nhưng chưa được xác nhận. Lịch hẹn sẽ được xác nhận khi phòng khám nhận được khoản thanh toán đầu tiên.",
+      "method": "Phương thức thanh toán",
+      "fee": "Phí lần đầu",
+      "cardLink": "Thanh toán bằng thẻ tín dụng",
+      "cardSentByStaff": "Phòng khám sẽ gửi cho bạn liên kết để thanh toán bằng thẻ tín dụng.",
+      "bankIntro": "Vui lòng chuyển khoản vào tài khoản dưới đây. Thông tin được ghi bằng tiếng Nhật, như ngân hàng Nhật Bản hiển thị.",
+      "payPayIntro": "Thanh toán bằng PayPay: mở ứng dụng PayPay và quét mã QR này.",
+      "payPayAlt": "Mã QR PayPay",
+      "fallback": "Phòng khám sẽ liên hệ với bạn để hướng dẫn thanh toán."
+    }
   },
   "bookingDashboard": {
     "columns": {

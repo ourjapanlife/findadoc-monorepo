@@ -20,6 +20,7 @@ import {
     fieldIsShown,
     initialAppointmentStatus,
     isOfferedFormId,
+    isPaymentMethod,
     phoneAnswer,
     PAYMENT_METHOD_FIELD_ID,
     PHONE_FIELD_ID,
@@ -37,7 +38,7 @@ import {
     patientRequestEmail,
     type BookingEmail
 } from '../booking/emailCopy.js'
-import { patientRequestSms } from '../booking/smsCopy.js'
+import { patientPendingPaymentSms, patientRequestSms } from '../booking/smsCopy.js'
 import { pendingPaymentEmail } from '../booking/paymentEmail.js'
 import { CURRENT_CONSENT_TEXT_VERSION } from '../booking/consentText.js'
 import {
@@ -480,21 +481,28 @@ async function patientFirstEmail(input: PatientEmailInput): Promise<BookingEmail
     })
 }
 
-/** The receipt by text, for a patient who asked for SMS. False when nothing was sent. */
+/**
+ * The receipt by text, for a patient who asked for SMS. A visit that waits for payment gets
+ * the pending text, which links to the payment instructions. False when nothing was sent.
+ */
 async function patientFirstSms(input: PatientEmailInput): Promise<boolean> {
     const to = patientSmsTarget(input.smsOptIn, input.storedAnswers[PHONE_FIELD_ID])
     if (to === undefined) {
         return false
     }
+    const common = {
+        locale: input.locale,
+        clinicName: clinicNameForLocale(input.target, input.locale),
+        startsAt: input.startsAt,
+        manageUrl: patientBookingUrl(input.patientToken, input.locale)
+    }
+    const paymentAnswer = input.storedAnswers[PAYMENT_METHOD_FIELD_ID]
     return sendBookingSms({
         to,
         bookingId: input.bookingId,
-        body: patientRequestSms({
-            locale: input.locale,
-            clinicName: clinicNameForLocale(input.target, input.locale),
-            startsAt: input.startsAt,
-            manageUrl: patientBookingUrl(input.patientToken, input.locale)
-        })
+        body: input.startStatus === APPOINTMENT_STATUS.PENDING_PAYMENT
+            ? patientPendingPaymentSms({ ...common, method: isPaymentMethod(paymentAnswer) ? paymentAnswer : null })
+            : patientRequestSms(common)
     })
 }
 

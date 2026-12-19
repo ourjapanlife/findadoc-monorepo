@@ -161,7 +161,7 @@
       "gender": "Maaaring mahalaga ito sa iyong pangangalaga.",
       "consultationLanguage": "Kung hindi nagsasalita ng wikang ito ang iyong doktor, sisikapin ng klinika na magsaayos ng interpreter. Maaaring walang interpreter para sa bawat wika o oras.",
       "paymentMethod": "Hindi pa kumpirmado ang iyong reserbasyon. Makukumpirma ito kapag natanggap na ng klinika ang unang bayad. Padadalhan ka namin ng email na may mga tagubilin sa pagbabayad.",
-      "paymentMethodNoEmail": "Hindi pa kumpirmado ang iyong reserbasyon. Makukumpirma ito kapag natanggap na ng klinika ang unang bayad. Kokontakin ka ng klinika para sa mga tagubilin sa pagbabayad."
+      "paymentMethodNoEmail": "Hindi pa kumpirmado ang iyong reserbasyon. Makukumpirma ito kapag natanggap na ng klinika ang unang bayad. Padadalhan ka namin ng text na may link sa mga tagubilin sa pagbabayad."
     },
     "insuranceUpload": {
       "insuranceCard": "Larawan ng iyong health insurance card",
@@ -233,7 +233,19 @@
     "bookAgain": "Mag-book ng ibang appointment",
     "backHome": "Pumunta sa {site}",
     "cancelFailed": "Hindi makansela. Maaaring nagsimula na o nagbago ito; ipinapakita ang pinakabagong katayuan.",
-    "tooManyRequests": "Masyadong maraming kahilingan mula sa koneksyong ito. Maghintay ng ilang minuto at subukan ulit."
+    "tooManyRequests": "Masyadong maraming kahilingan mula sa koneksyong ito. Maghintay ng ilang minuto at subukan ulit.",
+    "payment": {
+      "heading": "Paano magbayad",
+      "intro": "Natanggap ang iyong kahilingan para sa appointment. Hindi pa ito kumpirmado: makukumpirma ito kapag natanggap na ng klinika ang unang bayad.",
+      "method": "Paraan ng pagbabayad",
+      "fee": "Paunang singil",
+      "cardLink": "Magbayad gamit ang credit card",
+      "cardSentByStaff": "Padadalhan ka ng klinika ng link para magbayad gamit ang credit card.",
+      "bankIntro": "Magbayad sa pamamagitan ng bank transfer sa account na ito. Nasa Japanese ang mga detalye, gaya ng ipinapakita ng mga bangko sa Japan.",
+      "payPayIntro": "Magbayad gamit ang PayPay: buksan ang PayPay app at i-scan ang QR code na ito.",
+      "payPayAlt": "QR code ng PayPay",
+      "fallback": "Makikipag-ugnayan sa iyo ang klinika para sa mga tagubilin sa pagbabayad."
+    }
   },
   "bookingDashboard": {
     "columns": {

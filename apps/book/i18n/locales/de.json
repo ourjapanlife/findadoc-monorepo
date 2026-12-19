@@ -161,7 +161,7 @@
       "gender": "Das kann für Ihre Behandlung wichtig sein.",
       "consultationLanguage": "Wenn Ihre Ärztin oder Ihr Arzt diese Sprache nicht spricht, versucht die Praxis, eine Dolmetscherin oder einen Dolmetscher zu organisieren. Das ist nicht für jede Sprache und jede Uhrzeit möglich.",
       "paymentMethod": "Ihre Reservierung ist noch nicht bestätigt. Sie wird bestätigt, sobald die Praxis die erste Zahlung erhalten hat. Wir senden Ihnen eine E-Mail mit der Zahlungsanleitung.",
-      "paymentMethodNoEmail": "Ihre Reservierung ist noch nicht bestätigt. Sie wird bestätigt, sobald die Praxis die erste Zahlung erhalten hat. Die Praxis meldet sich bei Ihnen mit der Zahlungsanleitung."
+      "paymentMethodNoEmail": "Ihre Reservierung ist noch nicht bestätigt. Sie wird bestätigt, sobald die Praxis die erste Zahlung erhalten hat. Wir schicken Ihnen per SMS einen Link zu den Zahlungsinformationen."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto Ihrer Krankenversicherungskarte",
@@ -233,7 +233,19 @@
     "bookAgain": "Einen anderen Termin buchen",
     "backHome": "Zu {site}",
     "cancelFailed": "Stornierung nicht möglich. Der Termin hat vielleicht schon begonnen oder sich geändert; der aktuelle Stand wird angezeigt.",
-    "tooManyRequests": "Zu viele Anfragen von dieser Verbindung. Warten Sie einige Minuten und versuchen Sie es erneut."
+    "tooManyRequests": "Zu viele Anfragen von dieser Verbindung. Warten Sie einige Minuten und versuchen Sie es erneut.",
+    "payment": {
+      "heading": "So zahlen Sie",
+      "intro": "Ihre Terminanfrage ist eingegangen. Sie ist noch nicht bestätigt: Sie wird bestätigt, sobald die Klinik die erste Zahlung erhalten hat.",
+      "method": "Zahlungsart",
+      "fee": "Anfangsgebühr",
+      "cardLink": "Mit Kreditkarte zahlen",
+      "cardSentByStaff": "Die Klinik schickt Ihnen einen Link zur Zahlung per Kreditkarte.",
+      "bankIntro": "Zahlen Sie per Überweisung auf dieses Konto. Die Angaben sind auf Japanisch, so wie japanische Banken sie anzeigen.",
+      "payPayIntro": "Mit PayPay zahlen: Öffnen Sie die PayPay-App und scannen Sie diesen QR-Code.",
+      "payPayAlt": "PayPay-QR-Code",
+      "fallback": "Die Klinik meldet sich bei Ihnen mit den Zahlungsinformationen."
+    }
   },
   "bookingDashboard": {
     "columns": {

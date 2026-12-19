@@ -161,7 +161,7 @@
       "gender": "Può essere importante per le tue cure.",
       "consultationLanguage": "Se il medico non parla questa lingua, la clinica cercherà di organizzare un interprete. Potrebbe non esserci un interprete per ogni lingua o orario.",
       "paymentMethod": "La tua prenotazione non è ancora confermata. Sarà confermata quando la clinica riceverà il pagamento iniziale. Ti invieremo un'email con le istruzioni per il pagamento.",
-      "paymentMethodNoEmail": "La tua prenotazione non è ancora confermata. Sarà confermata quando la clinica riceverà il pagamento iniziale. La clinica ti contatterà con le istruzioni per il pagamento."
+      "paymentMethodNoEmail": "La tua prenotazione non è ancora confermata. Sarà confermata quando la clinica riceverà il pagamento iniziale. Ti invieremo via SMS un link alle istruzioni per il pagamento."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto della tessera sanitaria",
@@ -233,7 +233,19 @@
     "bookAgain": "Prenota un altro appuntamento",
     "backHome": "Vai a {site}",
     "cancelFailed": "Impossibile annullare. Potrebbe essere già iniziato o cambiato; viene mostrato lo stato più recente.",
-    "tooManyRequests": "Troppe richieste da questa connessione. Attendi qualche minuto e riprova."
+    "tooManyRequests": "Troppe richieste da questa connessione. Attendi qualche minuto e riprova.",
+    "payment": {
+      "heading": "Come pagare",
+      "intro": "La tua richiesta di appuntamento è stata ricevuta. Non è ancora confermata: sarà confermata quando la clinica riceverà il pagamento iniziale.",
+      "method": "Metodo di pagamento",
+      "fee": "Quota iniziale",
+      "cardLink": "Paga con carta di credito",
+      "cardSentByStaff": "La clinica ti invierà un link per pagare con carta di credito.",
+      "bankIntro": "Paga con bonifico su questo conto. I dati sono in giapponese, come li mostrano le banche giapponesi.",
+      "payPayIntro": "Paga con PayPay: apri l'app PayPay e scansiona questo codice QR.",
+      "payPayAlt": "Codice QR PayPay",
+      "fallback": "La clinica ti contatterà con le istruzioni per il pagamento."
+    }
   },
   "bookingDashboard": {
     "columns": {

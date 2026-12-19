@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { faker } from '@faker-js/faker'
 import { PublishCommand, SNSClient } from '@aws-sdk/client-sns'
-import { patientRequestSms, patientStatusSms } from '../src/booking/smsCopy.js'
+import { patientPendingPaymentSms, patientRequestSms, patientStatusSms } from '../src/booking/smsCopy.js'
 import { patientSmsTarget } from '../src/booking/sms.js'
 import { toSmsE164 } from '../src/booking/smsPhone.js'
 import { sendBookingSms } from '../src/booking/notifications.js'
@@ -40,6 +40,30 @@ describe('patient SMS copy', () => {
         expect(japanese).toContain('予約リクエストを受け付けました')
         expect(japanese).toContain('日本時間')
         expect(japanese).toContain(manageUrl)
+    })
+
+    it('points a visit that waits for payment to the payment instructions on the manage page', () => {
+        const clinicName = faker.company.name()
+        const manageUrl = `https://book.findadoc.jp/manage#${faker.string.alphanumeric(43)}`
+
+        const text = patientPendingPaymentSms({
+            locale: 'en-US',
+            clinicName,
+            startsAt: STARTS_AT,
+            method: 'bankTransfer',
+            manageUrl
+        })
+        expect(text.split('\n')).toEqual([
+            clinicName,
+            'Payment needed to confirm your appointment',
+            'Monday, November 2, 2026 at 10:00 AM (Japan time)',
+            'Payment method: Bank transfer',
+            'Payment instructions are on your booking page:',
+            manageUrl
+        ])
+        const noMethod = patientPendingPaymentSms({ locale: 'ja-JP', clinicName, startsAt: STARTS_AT, method: null, manageUrl })
+        expect(noMethod).toContain('お支払い方法は予約ページでご確認ください')
+        expect(noMethod).not.toContain('銀行振込')
     })
 
     it('falls back to English for a locale the site does not have', () => {

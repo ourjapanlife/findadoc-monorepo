@@ -357,6 +357,14 @@ const PATIENT_BOOKING_FIELDS = `
   endsAt
   status
   canCancel
+  payment {
+    method
+    feeJpy
+    cardUrl
+    cardSentByStaff
+    bank { bankName bankBranch accountType accountNumber accountHolder }
+    payPayQrDataUrl
+  }
 `
 
 const patientBookingQuery = gql`

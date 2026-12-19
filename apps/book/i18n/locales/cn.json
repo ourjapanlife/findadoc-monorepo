@@ -161,7 +161,7 @@
       "gender": "这可能与您的诊疗有关。",
       "consultationLanguage": "如果医生不会说该语言，诊所会尽量安排口译。部分语言或时段可能无法提供口译。",
       "paymentMethod": "您的预约尚未确定。诊所收到首次付款后，预约即确定。我们会通过电子邮件向您发送付款说明。",
-      "paymentMethodNoEmail": "您的预约尚未确定。诊所收到首次付款后，预约即确定。诊所会联系您并告知付款方式。"
+      "paymentMethodNoEmail": "您的预约尚未确定。诊所收到首次付款后，预约即确定。我们会通过短信向您发送付款说明的链接。"
     },
     "insuranceUpload": {
       "insuranceCard": "健康保险证的照片",
@@ -233,7 +233,19 @@
     "bookAgain": "预约其他时间",
     "backHome": "前往{site}",
     "cancelFailed": "无法取消。预约可能已开始或已变化，已显示最新状态。",
-    "tooManyRequests": "来自此网络连接的请求过多。请等待几分钟后重试。"
+    "tooManyRequests": "来自此网络连接的请求过多。请等待几分钟后重试。",
+    "payment": {
+      "heading": "付款方式",
+      "intro": "您的预约申请已收到，但尚未确定。诊所收到首次付款后，预约即确定。",
+      "method": "付款方式",
+      "fee": "首次费用",
+      "cardLink": "使用信用卡付款",
+      "cardSentByStaff": "诊所会向您发送信用卡付款链接。",
+      "bankIntro": "请转账至以下账户。账户信息为日语，与日本银行显示的一致。",
+      "payPayIntro": "使用 PayPay 付款：打开 PayPay 应用并扫描此二维码。",
+      "payPayAlt": "PayPay 二维码",
+      "fallback": "诊所会与您联系，告知付款方式。"
+    }
   },
   "bookingDashboard": {
     "columns": {

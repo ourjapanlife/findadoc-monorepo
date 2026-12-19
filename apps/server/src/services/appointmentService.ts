@@ -18,6 +18,8 @@ import {
 import { clinicPatientCancelledEmail, patientStatusEmail, type PatientNoticeStatus } from '../booking/emailCopy.js'
 import { hashPatientToken } from '../booking/links.js'
 import { emailFromUnknown, noticeClinic, sendBookingNotice, sendBookingSms } from '../booking/notifications.js'
+import { PAYMENT_METHOD_FIELD_ID } from '../booking/formDefinitions.js'
+import { patientPaymentInstructions } from '../booking/patientPayment.js'
 import { patientSmsTarget } from '../booking/sms.js'
 import { patientStatusSms } from '../booking/smsCopy.js'
 import { clinicNameForLocale, emailBrandFor, resolveBookingTarget } from '../booking/target.js'
@@ -293,7 +295,13 @@ async function patientView(row: TokenRow): Promise<PatientBookingView> {
         startsAt: startsAt?.toISOString() ?? null,
         endsAt: row.ends_at === null ? null : new Date(row.ends_at).toISOString(),
         status: appointmentStatusFromRow(row.status),
-        canCancel: row.status !== null && startsAt !== null && canPatientCancel(row.status, startsAt)
+        canCancel: row.status !== null && startsAt !== null && canPatientCancel(row.status, startsAt),
+        payment: row.status === APPOINTMENT_STATUS.PENDING_PAYMENT
+            ? await patientPaymentInstructions({
+                facilityId: row.facility_id,
+                paymentAnswer: answersRecord(row.answers)[PAYMENT_METHOD_FIELD_ID]
+            })
+            : null
     }
 }
 

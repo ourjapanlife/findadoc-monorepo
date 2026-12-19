@@ -2552,6 +2552,15 @@ export enum OrderDirection {
   Desc = 'desc'
 }
 
+export type PatientBankDetails = {
+  __typename?: 'PatientBankDetails';
+  accountHolder: Scalars['String']['output'];
+  accountNumber: Scalars['String']['output'];
+  accountType: BookingBankAccountType;
+  bankBranch: Scalars['String']['output'];
+  bankName: Scalars['String']['output'];
+};
+
 /** What the patient sees on the private cancel page. No answers are returned. */
 export type PatientBookingView = {
   __typename?: 'PatientBookingView';
@@ -2564,8 +2573,29 @@ export type PatientBookingView = {
   /** The clinic site's Japanese (ja-JP) name for Japanese readers, else clinicName. */
   clinicNameJa: Scalars['String']['output'];
   endsAt?: Maybe<Scalars['String']['output']>;
+  /** How to pay, while the visit waits for payment. Null in any other status. */
+  payment?: Maybe<PatientPaymentInstructions>;
   startsAt?: Maybe<Scalars['String']['output']>;
   status?: Maybe<BookingAppointmentStatus>;
+};
+
+/**
+ * The clinic's instructions for the method the patient chose, as the pending-payment email
+ * gives them. Each part is null when the clinic has not set what the method needs.
+ */
+export type PatientPaymentInstructions = {
+  __typename?: 'PatientPaymentInstructions';
+  /** The account for a bank transfer, in Japanese as the bank shows it. */
+  bank?: Maybe<PatientBankDetails>;
+  /** True when the clinic sends the card link itself. */
+  cardSentByStaff: Scalars['Boolean']['output'];
+  /** The clinic's card payment link, for a credit card visit. */
+  cardUrl?: Maybe<Scalars['String']['output']>;
+  feeJpy?: Maybe<Scalars['Int']['output']>;
+  /** Null when the answer is not a known method. */
+  method?: Maybe<BookingPaymentMethod>;
+  /** The clinic's PayPay QR as a data: URL, for a PayPay visit. */
+  payPayQrDataUrl?: Maybe<Scalars['String']['output']>;
 };
 
 /** Represents a payment method accepted at a healthcare facility. */
@@ -4003,7 +4033,9 @@ export type ResolversTypes = {
   OpeningHoursInput: OpeningHoursInput;
   OrderBy: OrderBy;
   OrderDirection: OrderDirection;
+  PatientBankDetails: ResolverTypeWrapper<PatientBankDetails>;
   PatientBookingView: ResolverTypeWrapper<PatientBookingView>;
+  PatientPaymentInstructions: ResolverTypeWrapper<PatientPaymentInstructions>;
   PaymentOption: ResolverTypeWrapper<PaymentOption>;
   PaymentOptionsInput: PaymentOptionsInput;
   PaymentQrUploadUrl: ResolverTypeWrapper<PaymentQrUploadUrl>;
@@ -4159,7 +4191,9 @@ export type ResolversParentTypes = {
   OpeningHours: OpeningHours;
   OpeningHoursInput: OpeningHoursInput;
   OrderBy: OrderBy;
+  PatientBankDetails: PatientBankDetails;
   PatientBookingView: PatientBookingView;
+  PatientPaymentInstructions: PatientPaymentInstructions;
   PaymentOption: PaymentOption;
   PaymentOptionsInput: PaymentOptionsInput;
   PaymentQrUploadUrl: PaymentQrUploadUrl;
@@ -4981,6 +5015,14 @@ export type OpeningHoursResolvers<ContextType = any, ParentType extends Resolver
   opens?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
 };
 
+export type PatientBankDetailsResolvers<ContextType = any, ParentType extends ResolversParentTypes['PatientBankDetails'] = ResolversParentTypes['PatientBankDetails']> = {
+  accountHolder?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  accountNumber?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  accountType?: Resolver<ResolversTypes['BookingBankAccountType'], ParentType, ContextType>;
+  bankBranch?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  bankName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+};
+
 export type PatientBookingViewResolvers<ContextType = any, ParentType extends ResolversParentTypes['PatientBookingView'] = ResolversParentTypes['PatientBookingView']> = {
   branding?: Resolver<Maybe<ResolversTypes['ClinicBranding']>, ParentType, ContextType>;
   canCancel?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
@@ -4988,8 +5030,18 @@ export type PatientBookingViewResolvers<ContextType = any, ParentType extends Re
   clinicName?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   clinicNameJa?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   endsAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  payment?: Resolver<Maybe<ResolversTypes['PatientPaymentInstructions']>, ParentType, ContextType>;
   startsAt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   status?: Resolver<Maybe<ResolversTypes['BookingAppointmentStatus']>, ParentType, ContextType>;
+};
+
+export type PatientPaymentInstructionsResolvers<ContextType = any, ParentType extends ResolversParentTypes['PatientPaymentInstructions'] = ResolversParentTypes['PatientPaymentInstructions']> = {
+  bank?: Resolver<Maybe<ResolversTypes['PatientBankDetails']>, ParentType, ContextType>;
+  cardSentByStaff?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
+  cardUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  feeJpy?: Resolver<Maybe<ResolversTypes['Int']>, ParentType, ContextType>;
+  method?: Resolver<Maybe<ResolversTypes['BookingPaymentMethod']>, ParentType, ContextType>;
+  payPayQrDataUrl?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
 };
 
 export type PaymentOptionResolvers<ContextType = any, ParentType extends ResolversParentTypes['PaymentOption'] = ResolversParentTypes['PaymentOption']> = {
@@ -5212,7 +5264,9 @@ export type Resolvers<ContextType = any> = {
   MyProfessionalProfile?: MyProfessionalProfileResolvers<ContextType>;
   OpenCorrectionCount?: OpenCorrectionCountResolvers<ContextType>;
   OpeningHours?: OpeningHoursResolvers<ContextType>;
+  PatientBankDetails?: PatientBankDetailsResolvers<ContextType>;
   PatientBookingView?: PatientBookingViewResolvers<ContextType>;
+  PatientPaymentInstructions?: PatientPaymentInstructionsResolvers<ContextType>;
   PaymentOption?: PaymentOptionResolvers<ContextType>;
   PaymentQrUploadUrl?: PaymentQrUploadUrlResolvers<ContextType>;
   PhysicalAddress?: PhysicalAddressResolvers<ContextType>;
