@@ -4,15 +4,23 @@ on:
   workflow_dispatch:
   # directory-refresh.yml calls this when a clinic or doctor page is missing from the live site.
   workflow_call:
+  # Runs only when something the web app is built from changes. Tests are not part of the build.
   push:
     branches: [main]
-    paths:
+    paths: &paths
       - apps/web/**
-      - packages/**
+      - '!apps/web/tests/**'
+      # Shared packages the app builds from, and the API schema they are generated from.
+      - packages/web-base/**
+      - packages/graphql/**
+      - packages/utils/**
+      - apps/server/src/typeDefs/schema.graphql
+      # Workspace and CI setup every build uses.
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
       - package.json
       - .nvmrc
+      - .github/actions/setup/**
       - .github/workflows/web.yml
       - .github/scripts/amplify-hosting.sh
       - .github/scripts/run-lighthouse.sh
@@ -20,18 +28,7 @@ on:
       - .github/scripts/check-site-urls.sh
   pull_request:
     types: [opened, synchronize, reopened]
-    paths:
-      - apps/web/**
-      - packages/**
-      - pnpm-lock.yaml
-      - pnpm-workspace.yaml
-      - package.json
-      - .nvmrc
-      - .github/workflows/web.yml
-      - .github/scripts/amplify-hosting.sh
-      - .github/scripts/run-lighthouse.sh
-      - .github/scripts/preview-comment.mjs
-      - .github/scripts/check-site-urls.sh
+    paths: *paths
 
 permissions:
   contents: read

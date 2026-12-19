@@ -3,6 +3,7 @@ import { AdminStack } from '../lib/adminStack.js'
 import { AlertsStack } from '../lib/alertsStack.js'
 import { ApiSecretsStack } from '../lib/apiSecretsStack.js'
 import { ApiStack } from '../lib/apiStack.js'
+import { BookStack } from '../lib/bookStack.js'
 import { ClinicsStack } from '../lib/clinicsStack.js'
 import { DatabaseStack } from '../lib/databaseStack.js'
 import { DnsStack } from '../lib/dnsStack.js'
@@ -21,6 +22,8 @@ import {
     FINDADOC_HOSTED_ZONE_ID,
     GITHUB_ADMIN_DEPLOY_ROLE_NAME,
     GITHUB_ADMIN_PREVIEW_ROLE_NAME,
+    GITHUB_BOOK_DEPLOY_ROLE_NAME,
+    GITHUB_BOOK_PREVIEW_ROLE_NAME,
     GITHUB_CLINICS_DEPLOY_ROLE_NAME,
     GITHUB_CLINICS_PREVIEW_ROLE_NAME,
     GITHUB_DEPLOY_ROLE_NAME,
@@ -82,6 +85,16 @@ const clinics = new ClinicsStack(app, 'FindadocClinics', {
     previewRoleName: GITHUB_CLINICS_PREVIEW_ROLE_NAME,
 })
 
+const book = new BookStack(app, 'FindadocBook', {
+    env: FINDADOC_ENV,
+    domainName: FINDADOC_DOMAIN,
+    branchName: 'main',
+    repository: GITHUB_REPOSITORY,
+    subjectPrefix: GITHUB_OIDC_SUBJECT_PREFIX,
+    deployRoleName: GITHUB_BOOK_DEPLOY_ROLE_NAME,
+    previewRoleName: GITHUB_BOOK_PREVIEW_ROLE_NAME,
+})
+
 const network = new NetworkStack(app, 'FindadocNetwork', {
     env: FINDADOC_ENV,
 })
@@ -127,7 +140,7 @@ const apiSecrets = new ApiSecretsStack(app, 'FindadocApiSecrets', {
 })
 
 // The API allows these apps' main and pr-<n> origins. Each publishes its app id in SSM first.
-const siteStacks = [web, admin, clinics]
+const siteStacks = [web, admin, clinics, book]
 
 const api = new ApiStack(app, 'FindadocApi', {
     env: FINDADOC_ENV,

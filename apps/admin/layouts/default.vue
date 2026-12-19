@@ -10,68 +10,44 @@
             href="#main-content"
             class="sr-only focus:not-sr-only"
         >{{ t('common.skipToContent') }}</a>
-        <header
-            data-testid="admin-top-nav"
-            class="sticky top-0 z-30 w-full shrink-0 border-b border-accent-bg bg-primary-bg/90 backdrop-blur-md"
+        <AppHeader
+            :app-name="t('admin.appName')"
+            :badge="t('admin.badge')"
+            testid="admin-top-nav"
+            brand-testid="admin-logo"
         >
-            <div class="px-6 landscape:px-12">
-                <div class="page-container flex h-16 items-center justify-between gap-4">
-                    <NuxtLink
-                        to="/"
-                        data-testid="admin-logo"
-                        :aria-current="route.path === '/' ? 'page' : undefined"
-                        class="group flex shrink-0 items-center gap-2 rounded-lg"
+            <nav
+                :aria-label="t('admin.nav.label')"
+                class="hidden xl:block"
+            >
+                <ul class="flex items-center gap-1">
+                    <li
+                        v-for="entry in headerEntries"
+                        :key="entry.id"
                     >
-                        <FindadocLogo
-                            class="size-9 shrink-0 fill-primary transition-colors group-hover:fill-primary-hover"
-                        />
-                        <span
-                            class="text-base leading-none font-semibold text-primary transition-colors
-                                group-hover:text-primary-hover"
+                        <NuxtLink
+                            :to="entry.href"
+                            :class="navLinkClass(entry)"
+                            :aria-current="isAdminHeaderEntryActive(route.path, entry) ? 'page' : undefined"
+                            :data-testid="`admin-nav-${entry.id}`"
                         >
-                            {{ t('common.siteName') }}
-                        </span>
-                        <span
-                            class="rounded-md bg-primary/10 px-2 py-1 text-xs leading-none font-semibold
-                                text-primary-hover"
-                        >
-                            {{ t('admin.badge') }}
-                        </span>
-                    </NuxtLink>
-                    <nav
-                        :aria-label="t('admin.nav.label')"
-                        class="hidden lg:block"
-                    >
-                        <ul class="flex items-center gap-1">
-                            <li
-                                v-for="entry in headerEntries"
-                                :key="entry.id"
-                            >
-                                <NuxtLink
-                                    :to="entry.href"
-                                    :class="navLinkClass(entry)"
-                                    :aria-current="isAdminHeaderEntryActive(route.path, entry) ? 'page' : undefined"
-                                    :data-testid="`admin-nav-${entry.id}`"
-                                >
-                                    {{ t(`admin.nav.${entry.id}`) }}
-                                </NuxtLink>
-                            </li>
-                        </ul>
-                    </nav>
-                    <button
-                        type="button"
-                        class="hidden h-10 shrink-0 items-center rounded-lg px-3 font-medium whitespace-nowrap
-                            text-primary-text-muted transition-colors hover:bg-accent-bg/60 hover:text-primary-text
-                            lg:inline-flex"
-                        data-testid="admin-sign-out"
-                        @click="signOut"
-                    >
-                        {{ t('admin.signOut') }}
-                    </button>
-                    <AdminMenu class="lg:hidden" />
-                </div>
-            </div>
-        </header>
+                            {{ t(`admin.nav.${entry.id}`) }}
+                        </NuxtLink>
+                    </li>
+                </ul>
+            </nav>
+            <template #actions>
+                <!-- Below desktop width, the pages and sign-out are in the menu. -->
+                <AppHeaderButton
+                    class="max-xl:hidden"
+                    icon="signOut"
+                    :label="t('admin.signOut')"
+                    data-testid="admin-sign-out"
+                    @click="signOut"
+                />
+                <AdminMenu class="xl:hidden" />
+            </template>
+        </AppHeader>
         <!-- A page taller than the screen, such as a notice, scrolls here; moderation fills it exactly. -->
         <div class="flex flex-1 flex-col md:min-h-0 md:overflow-y-auto">
             <slot />

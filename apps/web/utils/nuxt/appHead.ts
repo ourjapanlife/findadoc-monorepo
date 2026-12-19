@@ -77,7 +77,7 @@ export function umamiScript() {
         'data-website-id': siteId,
         'data-host-url': UMAMI_DATA_HOST_URL,
         'data-domains': umamiDataDomains(),
-        // /book/manage carries the patient's cancel token in the hash.
+        // A URL hash can carry a token, as the book app's manage link does.
         'data-exclude-hash': 'true',
         // Signed-in pages send nothing. See UMAMI_BEFORE_SEND_BOOTSTRAP.
         'data-before-send': UMAMI_BEFORE_SEND

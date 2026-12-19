@@ -21,7 +21,7 @@ Showcase ids:
 PATIENT (signed out)                     CLINIC (signed in)                 EMAIL
 ────────────────────                     ──────────────────                 ─────
 Clinic page → Book
-  /book/{facilityId}
+  book.findadoc.jp/{facilityId}
 Pick length + open time
 Fill the form, upload files
 Submit ───────────────▶ appointment = REQUESTED (slot held)         ──▶ patient: "We received your request" + manage link
@@ -33,7 +33,7 @@ Success screen shows                                                ──▶ cl
                                            or Decline (+note) ──▶ DECLINED  ──▶ patient: "…declined" + note   (slot freed)
                                            or Cancel (+note) ──▶ CANCELLED  ──▶ patient: "…cancelled" + note  (slot freed)
 Open the manage link
-  /book/manage#{token}
+  book.findadoc.jp/manage#{token}
 Cancel (+reason) ─────▶ CANCELLED by the patient (slot freed)       ──▶ clinic: "Cancelled by the patient"
                                          After the visit:
                                          Mark completed ──▶ COMPLETED
@@ -118,7 +118,7 @@ Replace `localhost:3000` with `www.findadoc.jp` (and `.localhost:3000` with `.fi
 **Act 1: a patient books (patient window)**
 
 1. Open `http://multilingual-online-clinic.localhost:3000/?preview=1` (the preview cookie gates the landing and Book). *"This is a clinic's own page on its subdomain."* Switch the language to show it's multilingual.
-2. Click **Book**. You land on Find a Doc: `localhost:3000/book/c32c316a-…?preview=1`, which sets the cookie there too. *"Booking always happens on Find a Doc, so the patient sees one trusted flow for every clinic."*
+2. Click **Book**. You land on Find a Doc Book (run `pnpm dev:book` too): `localhost:3003/c32c316a-…?preview=1`, which sets the cookie there too. *"Booking always happens on Find a Doc Book, so the patient sees one trusted flow for every clinic."*
 3. Choose **30 minutes** and a time tomorrow. Fill **Contact** (use an email you can show), **Visit**, and **Documents** (any small JPG/PNG/PDF for the insurance card and photo). Submit.
 4. The success screen shows the reference and **View or cancel this request**. *"No account needed. This private link is also emailed."* Keep this tab open.
 5. Go back to the Book page: that time is gone. *"The slot is held while the clinic decides."*
@@ -139,7 +139,7 @@ Replace `localhost:3000` with `www.findadoc.jp` (and `.localhost:3000` with `.fi
 **Act 4: forms and settings, "built for many clinics" (clinic window)**
 
 13. **Settings**: tick **15 minutes** off and save, then show the Book page no longer offers 15 minutes.
-14. **Intake forms**: the clinic offers several form types and picks a default. Locally the showcase offers both. Open `localhost:3000/book/c32c316a-…?form=findadoc-intake-v1` to show the shorter standard form. *"Find a Doc provides the forms; each clinic chooses which ones it uses. Clinic-written forms come next (#166)."*
+14. **Intake forms**: the clinic offers several form types and picks a default. Locally the showcase offers both. Open `localhost:3003/c32c316a-…?form=findadoc-intake-v1` to show the shorter standard form. *"Find a Doc provides the forms; each clinic chooses which ones it uses. Clinic-written forms come next (#166)."*
 15. **Team**: invite a staff email. *"Staff see this clinic only, never another clinic's patients."*
 
 **Optional: decline**
@@ -150,12 +150,12 @@ Replace `localhost:3000` with `www.findadoc.jp` (and `.localhost:3000` with `.fi
 
 Run these before the demo. Expected results assume the local seed.
 
-Playwright runs 1, 5, 6, 7, 8, 10, and 12 on every pull request against the seeded showcase: `apps/web/tests/e2e/bookingFlow.spec.ts` as a signed-out patient, and `apps/clinics/tests/e2e/clinicDashboard.spec.ts` as the Auth0 test user, which it makes an owner of the showcase first (`pnpm --filter @findadoc/server e2e:clinic-owner`). The run's report has a screenshot of each dashboard tab.
+Playwright runs 1, 5, 6, 7, 8, 10, and 12 on every pull request against the seeded showcase: `apps/book/tests/e2e/bookingFlow.spec.ts` as a signed-out patient, and `apps/clinics/tests/e2e/clinicDashboard.spec.ts` as the Auth0 test user, which it makes an owner of the showcase first (`pnpm --filter @findadoc/server e2e:clinic-owner`). The run's report has a screenshot of each dashboard tab.
 
 | # | Test | Steps | Expected |
 |---|---|---|---|
-| 1 | Subdomain Book | Clinic page → Book (header and the Book section) | Lands on `/book/c32c316a-…` with the clinic's name and colour |
-| 1a | Book is hidden | In a private window, open `/book/c32c316a-…` without `?preview=1`, and the directory clinic page | 404, and no Book button on the clinic page |
+| 1 | Subdomain Book | Clinic page → Book (header and the Book section) | Lands on `localhost:3003/c32c316a-…` with the clinic's name and colour |
+| 1a | Book is hidden | In a private window, open `localhost:3003/c32c316a-…` without `?preview=1`, and the directory clinic page | 404, and no Book button on the clinic page |
 | 2 | Open times | Pick 15, 30, 45, 60 min | Only weekday times 09:00–12:00 and 13:00–17:00 JST that fit the whole visit; 60 min never crosses the lunch break |
 | 3 | Required fields | Press Next with an empty required field | Stays on the step with an error |
 | 4 | Upload types | Upload a `.txt` or a file over 8 MB | Rejected with a message |
@@ -168,7 +168,7 @@ Playwright runs 1, 5, 6, 7, 8, 10, and 12 on every pull request against the seed
 | 11 | Clinic cancel | Confirmed booking → Cancel appointment | *Cancelled · by the clinic*; slot freed |
 | 12 | Patient cancel | Manage link → Cancel with a reason | *Cancelled · by the patient* in the dashboard, reason shown; clinic email logged; slot freed |
 | 13 | Closed is closed | Manage link of a cancelled booking | Shows *Cancelled*, no cancel button |
-| 14 | Bad link | `/book/manage#nonsense` | "We could not find this booking" |
+| 14 | Bad link | `localhost:3003/manage#nonsense` | "We could not find this booking" |
 | 15 | Complete | Confirmed booking → Mark completed | *Completed*, no more buttons |
 | 16 | Calendar edit | Drag to add extra time, click it to remove; click a weekly block to close it; Close time mode → all-day row closes a day | Blocks appear, disappear, or show as closed; Book page follows |
 | 16a | Weekly hours | Settings → Weekly hours: close Wednesday, save | No Wednesday times on the Book page |

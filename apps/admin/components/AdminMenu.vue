@@ -30,7 +30,7 @@
             >
                 <div
                     v-show="isOpen"
-                    class="fixed inset-0 z-40 bg-scrim/50 lg:hidden"
+                    class="fixed inset-0 z-40 bg-scrim/50 xl:hidden"
                     aria-hidden="true"
                     @click="close"
                 />
@@ -51,7 +51,7 @@
                     :aria-label="t('common.menu')"
                     data-testid="admin-menu"
                     class="fixed inset-y-0 right-0 z-50 flex w-80 max-w-[88vw] flex-col border-l border-accent-bg
-                        bg-primary-bg shadow-overlay lg:hidden"
+                        bg-primary-bg shadow-overlay xl:hidden"
                 >
                     <div class="flex h-16 shrink-0 items-center justify-between border-b border-accent-bg px-4">
                         <span class="font-semibold text-primary">{{ t('admin.appName') }}</span>
@@ -141,7 +141,7 @@ watch(() => route.fullPath, close)
 // The panel lives on <body>, so the header hiding this button does not hide it: close it at desktop width.
 let desktopQuery: MediaQueryList | undefined
 onMounted(() => {
-    desktopQuery = window.matchMedia('(min-width: 64rem)')
+    desktopQuery = window.matchMedia('(min-width: 80rem)')
     desktopQuery.addEventListener('change', closeOnDesktop)
 })
 onBeforeUnmount(() => desktopQuery?.removeEventListener('change', closeOnDesktop))

@@ -2,11 +2,12 @@
 
 `apps/clinics` is Find a Doc for Clinics, the app clinic owners and staff sign in to at `clinics.findadoc.jp`. They manage their booking requests, calendar, team, and settings there. Like the admin app, it is a static Nuxt single-page app on the shared layer (`packages/web-base`), with its own Amplify app and its own deploy workflow. It uses the same API as the site.
 
-Find a Doc is three apps, each on its own host:
+Find a Doc is four apps, each on its own host:
 
 | App | Host | Who signs in |
 | --- | --- | --- |
-| The directory (`apps/web`) | `findadoc.jp` | Nobody. Patients search and book without an account. |
+| The directory (`apps/web`) | `findadoc.jp` | Nobody. Patients search without an account. |
+| Book (`apps/book`) | `book.findadoc.jp` | Nobody. Patients book without an account. See [Book App](book-app.md). |
 | Admin (`apps/admin`) | `admin.findadoc.jp` | Moderators and admins |
 | Clinics (`apps/clinics`) | `clinics.findadoc.jp` | Clinic owners and staff |
 
@@ -67,7 +68,7 @@ The Playwright specs in `apps/clinics/tests/e2e/` sign in as the Auth0 test user
 pnpm --filter @findadoc/clinics test:e2e:headless
 ```
 
-Playwright starts the clinics app's `dev:e2e` script, a testing-mode build on port 3002. In testing mode the app takes the access token from the `auth_token` cookie that the setup writes, and the API still checks that token. Only the Playwright workflow sets `NUXT_IS_TESTING_MODE`. `tests/testingMode.test.ts` fails if `clinics.yml` ever sets it. Set `E2E_SITE_URL` when the site is not on `http://localhost:4242`.
+Playwright starts the clinics app's `dev:e2e` script, a testing-mode build on port 3002. In testing mode the app takes the access token from the `auth_token` cookie that the setup writes, and the API still checks that token. Only the Playwright workflow sets `NUXT_IS_TESTING_MODE`. `tests/testingMode.test.ts` fails if `clinics.yml` ever sets it. The spec books as a patient in the book app: set `E2E_BOOK_URL` when it is not on `http://localhost:3003`.
 
 ## Security
 
@@ -77,7 +78,7 @@ Playwright starts the clinics app's `dev:e2e` script, a testing-mode build on po
 
 ## Deploy
 
-`.github/workflows/clinics.yml` builds the app on every pull request and every push to `main` that touches `apps/clinics`, the shared packages, or the workspace files. It publishes to the `findadoc-clinics` Amplify app: `main` on a push, and a `pr-<number>` preview on a pull request. `web-preview-cleanup.yml` deletes the preview when the pull request closes.
+`.github/workflows/clinics.yml` builds the app on every pull request and every push to `main` that touches what the app is built from: `apps/clinics` outside `tests/`, the shared packages, the API schema (`apps/server/src/typeDefs/schema.graphql`), or the workspace and CI setup files. A change only to tests does not deploy it. It publishes to the `findadoc-clinics` Amplify app: `main` on a push, and a `pr-<number>` preview on a pull request. `web-preview-cleanup.yml` deletes the preview when the pull request closes.
 
 The `FindadocClinics` stack makes the Amplify app and its GitHub roles, and the infra workflow publishes the app after every deploy. The stack also writes the app id to the SSM parameter `/findadoc/amplify/findadoc-clinics/app-id`. The API stack reads it when it deploys, so the API accepts the app's `main` and `pr-<number>` origins without anyone copying the id.
 

@@ -14,6 +14,13 @@ export const SITE_ORIGIN = 'https://www.findadoc.jp'
 export const CLINICS_ORIGIN = 'https://clinics.findadoc.jp'
 export const CLINICS_LOCAL_ORIGIN = 'http://localhost:3002'
 
+/** Find a Doc Book, where patients book and manage a visit (`apps/book`). Its dev server runs on 3003. */
+export const BOOK_ORIGIN = 'https://book.findadoc.jp'
+export const BOOK_LOCAL_ORIGIN = 'http://localhost:3003'
+
+/** The site's dev server. A local app links to it instead of production. */
+export const SITE_LOCAL_ORIGIN = 'http://localhost:3000'
+
 /**
  * The fallback description, and the only one /search and the other SPA routes show a
  * crawler, because they ship the shared shell. Keep it at or under 125 characters so a
@@ -25,7 +32,7 @@ export const SITE_DESCRIPTION
 
 /**
  * The fallback document title for routes whose head has not run yet: the SPA shell that
- * /search, /login, and /book ship to crawlers. It already carries the brand, so
+ * /search and the other client-only routes ship to crawlers. It already carries the brand, so
  * `formatPageTitle` does not add it twice.
  */
 export const SITE_DEFAULT_TITLE = `English-speaking doctors in Japan · ${SITE_TITLE}`

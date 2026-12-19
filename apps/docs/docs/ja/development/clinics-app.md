@@ -2,11 +2,12 @@
 
 `apps/clinics` は Find a Doc for Clinics です。クリニックのオーナーとスタッフが `clinics.findadoc.jp` でログインし、予約リクエスト、カレンダー、チーム、設定を管理します。管理アプリと同じく、共有レイヤー（`packages/web-base`）の上に作った静的な Nuxt のシングルページアプリで、専用の Amplify アプリとデプロイ用ワークフローを持ちます。API はサイトと同じものを使います。
 
-Find a Doc は3つのアプリからなり、それぞれ別のホストで動きます。
+Find a Doc は4つのアプリからなり、それぞれ別のホストで動きます。
 
 | アプリ | ホスト | ログインする人 |
 | --- | --- | --- |
-| ディレクトリ（`apps/web`） | `findadoc.jp` | いません。患者はアカウントなしで検索と予約ができます。 |
+| ディレクトリ（`apps/web`） | `findadoc.jp` | いません。患者はアカウントなしで検索できます。 |
+| 予約（`apps/book`） | `book.findadoc.jp` | いません。患者はアカウントなしで予約できます。[予約アプリ](book-app.md)を参照。 |
 | 管理（`apps/admin`） | `admin.findadoc.jp` | モデレーターと管理者 |
 | クリニック（`apps/clinics`） | `clinics.findadoc.jp` | クリニックのオーナーとスタッフ |
 
@@ -67,7 +68,7 @@ pnpm --filter @findadoc/clinics test
 pnpm --filter @findadoc/clinics test:e2e:headless
 ```
 
-Playwright はクリニックアプリの `dev:e2e` スクリプトを起動します。ポート 3002 のテストモードのビルドです。テストモードでは、セットアップが書き込む `auth_token` クッキーからアクセストークンを取り、API はそのトークンも確認します。`NUXT_IS_TESTING_MODE` を設定するのは Playwright のワークフローだけです。`clinics.yml` が設定すると `tests/testingMode.test.ts` が失敗します。サイトが `http://localhost:4242` 以外で動いているときは `E2E_SITE_URL` を設定してください。
+Playwright はクリニックアプリの `dev:e2e` スクリプトを起動します。ポート 3002 のテストモードのビルドです。テストモードでは、セットアップが書き込む `auth_token` クッキーからアクセストークンを取り、API はそのトークンも確認します。`NUXT_IS_TESTING_MODE` を設定するのは Playwright のワークフローだけです。`clinics.yml` が設定すると `tests/testingMode.test.ts` が失敗します。スペックは予約アプリで患者として予約します。予約アプリが `http://localhost:3003` 以外で動いているときは `E2E_BOOK_URL` を設定してください。
 
 ## セキュリティ
 
@@ -77,7 +78,7 @@ Playwright はクリニックアプリの `dev:e2e` スクリプトを起動し�
 
 ## デプロイ
 
-`.github/workflows/clinics.yml` は、`apps/clinics`、共有パッケージ、ワークスペースのファイルに触れるプルリクエストと `main` への push のたびにアプリをビルドします。公開先は Amplify アプリ `findadoc-clinics` で、push なら `main`、プルリクエストなら `pr-<番号>` のプレビューです。プルリクエストを閉じると `web-preview-cleanup.yml` がプレビューを削除します。
+`.github/workflows/clinics.yml` は、アプリのビルドに使うもの（`tests/` 以外の `apps/clinics`、共有パッケージ、API のスキーマ `apps/server/src/typeDefs/schema.graphql`、ワークスペースと CI のセットアップのファイル）に触れるプルリクエストと `main` への push のたびにアプリをビルドします。テストだけの変更ではデプロイしません。公開先は Amplify アプリ `findadoc-clinics` で、push なら `main`、プルリクエストなら `pr-<番号>` のプレビューです。プルリクエストを閉じると `web-preview-cleanup.yml` がプレビューを削除します。
 
 `FindadocClinics` スタックが Amplify アプリと GitHub のロールを作り、インフラのワークフローがデプロイのたびにアプリを公開します。スタックはアプリ ID を SSM パラメーター `/findadoc/amplify/findadoc-clinics/app-id` にも書きます。API スタックはデプロイ時にそれを読むので、誰も ID を写さなくても、API はこのアプリの `main` と `pr-<番号>` のオリジンを受け付けます。
 

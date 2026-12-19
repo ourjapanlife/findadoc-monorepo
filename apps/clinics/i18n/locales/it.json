@@ -39,6 +39,10 @@
       "listing": "Scheda",
       "doctors": "Medici"
     },
+    "tabGroups": {
+      "bookings": "Prenotazioni",
+      "clinic": "Clinica"
+    },
     "roles": {
       "owner": "Titolare",
       "staff": "Personale"

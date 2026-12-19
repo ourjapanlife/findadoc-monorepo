@@ -70,6 +70,9 @@ export class UploadsStack extends Stack {
                     // Find a Doc for Clinics in development (apps/clinics).
                     'http://localhost:3002',
                     'http://127.0.0.1:3002',
+                    // Find a Doc Book in development (apps/book), where patients upload files.
+                    'http://localhost:3003',
+                    'http://127.0.0.1:3003',
                 ],
                 allowedHeaders: ['content-type', 'x-amz-*'],
                 exposedHeaders: ['ETag'],

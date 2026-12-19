@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineNuxtConfig } from 'nuxt/config'
 import { COLOR_SCHEME_BOOTSTRAP } from './utils/colorSchemeBootstrap'
 import i18nLocales from './i18n/localeList'
+import { CLINIC_LANDING_MODE } from './utils/clinicPreview'
 
 const { resolve } = createResolver(import.meta.url)
 
@@ -52,6 +53,8 @@ export default defineNuxtConfig({
         public: {
             isTestingMode: process.env.NUXT_IS_TESTING_MODE,
             NUXT_USE_LOCAL_API: process.env.NUXT_USE_LOCAL_API,
+            // The clinic preview gate (utils/clinicPreview.ts), the same in every app.
+            onlineClinic: CLINIC_LANDING_MODE,
             sentry: {
                 dsn: process.env.NUXT_PUBLIC_SENTRY_DSN,
                 environment: process.env.NUXT_PUBLIC_SENTRY_ENVIRONMENT,

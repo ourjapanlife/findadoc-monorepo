@@ -67,8 +67,6 @@ export enum ErrorCode {
     ALREADY_HIDDEN = 'ALREADY_HIDDEN',
     /** Unhide was asked for a facility that is not hidden. */
     NOT_HIDDEN = 'NOT_HIDDEN',
-    /** A hidden facility is not archived. The moderator unhides it first. */
-    FACILITY_HIDDEN = 'FACILITY_HIDDEN',
     INTERPRETER_HAS_BOOKINGS = 'INTERPRETER_HAS_BOOKINGS',
     /**
      * A professional needs exactly one primary clinical license among their degrees. Two or more

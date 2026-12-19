@@ -10,7 +10,7 @@ import type { PaymentMethod } from '../src/booking/formDefinitions.js'
 
 // 09:00 on Monday 2 November 2026 in Japan.
 const startsAt = new Date('2026-11-02T00:00:00.000Z')
-const manageUrl = 'https://www.findadoc.jp/book/manage#token'
+const manageUrl = 'https://book.findadoc.jp/manage#token'
 const cardUrl = 'https://example.com/pay'
 const bank = {
     bankName: 'テスト銀行',

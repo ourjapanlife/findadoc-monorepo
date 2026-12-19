@@ -2,32 +2,28 @@ name: Admin
 
 on:
   workflow_dispatch:
+  # Runs only when something the admin app is built from changes. Tests are not part of the build.
   push:
     branches: [main]
-    paths:
+    paths: &paths
       - apps/admin/**
+      - '!apps/admin/tests/**'
+      # Shared packages the app builds from, and the API schema they are generated from.
       - packages/web-base/**
       - packages/graphql/**
       - packages/utils/**
+      - apps/server/src/typeDefs/schema.graphql
+      # Workspace and CI setup every build uses.
       - pnpm-lock.yaml
       - pnpm-workspace.yaml
       - package.json
       - .nvmrc
+      - .github/actions/setup/**
       - .github/workflows/admin.yml
       - .github/scripts/amplify-hosting.sh
   pull_request:
     types: [opened, synchronize, reopened]
-    paths:
-      - apps/admin/**
-      - packages/web-base/**
-      - packages/graphql/**
-      - packages/utils/**
-      - pnpm-lock.yaml
-      - pnpm-workspace.yaml
-      - package.json
-      - .nvmrc
-      - .github/workflows/admin.yml
-      - .github/scripts/amplify-hosting.sh
+    paths: *paths
 
 permissions:
   contents: read

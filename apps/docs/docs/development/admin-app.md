@@ -65,7 +65,7 @@ Playwright starts the admin app's `dev:e2e` script, a testing-mode build on port
 
 ## Deploy
 
-`.github/workflows/admin.yml` builds the app on every pull request and every push to `main` that touches `apps/admin`, the shared packages, or the workspace files. It publishes to the `findadoc-admin` Amplify app: `main` on a push, and a `pr-<number>` preview on a pull request. `web-preview-cleanup.yml` deletes the preview when the pull request closes. A change only under `apps/admin` does not run the site's workflow. A change in `packages/web-base` runs both.
+`.github/workflows/admin.yml` builds the app on every pull request and every push to `main` that touches what the app is built from: `apps/admin` outside `tests/`, the shared packages, the API schema (`apps/server/src/typeDefs/schema.graphql`), or the workspace and CI setup files. A change only to tests does not deploy it. It publishes to the `findadoc-admin` Amplify app: `main` on a push, and a `pr-<number>` preview on a pull request. `web-preview-cleanup.yml` deletes the preview when the pull request closes. A change only under `apps/admin` does not run the site's workflow. A change in `packages/web-base` runs both.
 
 The `FindadocAdmin` stack makes the Amplify app and its GitHub roles, and the infra workflow publishes the app after every deploy. The stack also writes the app id to the SSM parameter `/findadoc/amplify/findadoc-admin/app-id`, which the API stack reads when it deploys, so the API accepts the app's `main` and `pr-<number>` origins.
 

@@ -143,15 +143,32 @@ describe('hidden and archived', () => {
         expect(hidden.errors?.[0]).toMatchObject({ field: 'hideFacility', errorCode: ErrorCode.ALREADY_ARCHIVED })
     })
 
-    it('refuses to archive a hidden facility until it is unhidden', async () => {
+    it('archives a hidden facility and unhides it in the same write', async () => {
         const facilityId = await createFacility()
         await hide(facilityId)
 
         const archived = await archiveService.archiveFacility(facilityId, reason(), MODERATOR)
-        expect(archived.errors?.[0]).toMatchObject({ field: 'archiveFacility', errorCode: ErrorCode.FACILITY_HIDDEN })
+        expect(archived.hasErrors).toBe(false)
+        expect(archived.data).toMatchObject({ hiddenAt: null, hiddenReason: null })
+        expect(archived.data.archivedAt).not.toBeNull()
 
-        expect((await facilityVisibilityService.unhideFacility(facilityId, MODERATOR)).hasErrors).toBe(false)
+        const row = await db.selectFrom('facilities')
+            .select(['archived_at', 'hidden_at', 'hidden_reason', 'hidden_by'])
+            .where('id', '=', facilityId)
+            .executeTakeFirstOrThrow()
+        expect(row).toMatchObject({ hidden_at: null, hidden_reason: null, hidden_by: null })
+        expect(row.archived_at).not.toBeNull()
+    })
+
+    it('brings an archived, once-hidden facility back listed when it is unarchived', async () => {
+        const facilityId = await createFacility()
+        await hide(facilityId)
         expect((await archiveService.archiveFacility(facilityId, reason(), MODERATOR)).hasErrors).toBe(false)
+
+        const restored = await archiveService.unarchiveFacility(facilityId, MODERATOR)
+
+        expect(restored.hasErrors).toBe(false)
+        expect(restored.data).toMatchObject({ archivedAt: null, hiddenAt: null })
     })
 
     it('is enforced by the database', async () => {
