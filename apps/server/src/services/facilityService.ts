@@ -8,7 +8,7 @@ import {
 import { db } from '../kyselyClient.js'
 import { ErrorCode, Result } from '../result.js'
 import { logger, errorLogFields } from '../logger.js'
-import { createAuditLog } from './auditLogServiceSupabase.js'
+import { createAuditLog } from './auditLogService.js'
 import {
     hasUsableMapPin,
     validateIdInput,

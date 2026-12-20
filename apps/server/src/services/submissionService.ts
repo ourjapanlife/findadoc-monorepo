@@ -11,7 +11,7 @@ import {
     validateUpdateSubmissionInput
 } from '../validation/validateSubmissions.js'
 import { logger, errorLogFields } from '../logger.js'
-import { createAuditLog } from './auditLogServiceSupabase.js'
+import { createAuditLog } from './auditLogService.js'
 import { submissionAuditValue } from './submissionAudit.js'
 import { submissionRetainUntil } from '../submissions/notesRetention.js'
 import { sql, type SelectQueryBuilder, type Transaction } from 'kysely'
@@ -979,7 +979,7 @@ async function tryCreateHealthcareProfessionalForSubmissionInTransaction(
             httpStatus: 400
         }])
     }
-    // Create HP inline in transaction (NO Supabase calls!)
+    // Create the professional inside the approval transaction.
     const insertedHp = await transaction
         .insertInto('hps')
         .values({

@@ -18,7 +18,7 @@ import {
     storedContactText
 } from '../corrections/facilityCorrection.js'
 import { FacilityUpdateRejected, updateFacilityInTransaction } from './facilityService.js'
-import { createAuditLog } from './auditLogServiceSupabase.js'
+import { createAuditLog } from './auditLogService.js'
 import { submissionAuditValue } from './submissionAudit.js'
 import { submissionFromRow } from './mappersEntityService.js'
 import { submissionRetainUntil } from '../submissions/notesRetention.js'

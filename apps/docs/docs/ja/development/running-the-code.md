@@ -157,11 +157,10 @@ pnpm dev:server          # APIを起動
 
 ### ポート54322が使われている { #port-taken }
 
-`pnpm db:start` は、そのポートを使っているものを表示します。たいていは古いローカルSupabase（`supabase_db_findadoc-server`）です。リセットやシードの前に止めてください。止めないと、これらのコマンドは `findadoc-db` ではなくそのデータベースを書き換えます。データは消えません。
+`pnpm db:start` は、そのポートを使っているものと止め方を表示します。リセットやシードの前に止めてください。止めないと、これらのコマンドは `findadoc-db` ではなくそのデータベースを書き換えます。Dockerコンテナを止めてもデータは消えません。
 
 ```bash
-supabase stop                                              # 古いSupabaseプロジェクトで実行、または
-docker stop $(docker ps -q --filter "name=_findadoc-server")  # supabase_*_findadoc-server のコンテナをすべて停止
+docker stop <container>  # pnpm db:start が表示した名前
 pnpm db:start
 ```
 

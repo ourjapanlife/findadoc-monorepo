@@ -33,7 +33,7 @@ try {
     await client.query('DROP SCHEMA IF EXISTS public CASCADE')
     await client.query('CREATE SCHEMA public')
     await client.query('GRANT ALL ON SCHEMA public TO postgres, public')
-    await migrate(client, { importSupabaseHistory: false })
+    await migrate(client)
     console.log('Reset local database.')
 } catch (error) {
     console.error(error instanceof Error ? error.message : error)

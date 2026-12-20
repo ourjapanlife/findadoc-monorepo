@@ -85,7 +85,7 @@ export async function initializeKyselyClient(): Promise<void> {
  * Instead of opening a new connection for every query (slow and resource-intensive),
  * the pool maintains a set of open connections that can be reused.
  * Configuration:
- * - connectionString: Uses DATABASE_URL from .env (same database as Supabase)
+ * - connectionString: Uses DATABASE_URL from .env
  * - max: 10 connections in the pool (enough for dev and moderate production traffic)
  * - idleTimeoutMillis: Close idle connections after 30 seconds to free resources
  * - connectionTimeoutMillis: Fail fast if can't acquire a connection within 2 seconds (10 on RDS)

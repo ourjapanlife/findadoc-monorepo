@@ -83,19 +83,13 @@ function isListening(port: number): Promise<boolean> {
 }
 
 function explainTakenPort(port: number, containers: string[]): void {
-    const oldSupabase = containers.filter(name => name.startsWith('supabase_'))
-
     if (containers.length === 0) {
         console.error(`Port ${port} is taken by something outside Docker, such as a Postgres installed on this machine.`)
     } else {
         console.error(`Port ${port} is taken by the Docker container ${containers.join(', ')}, not ${containerName}.`)
     }
 
-    if (oldSupabase.length > 0) {
-        console.error('That is the old local Supabase stack. Stop it (its data is kept):')
-        console.error('  supabase stop                      # in the old project, or')
-        console.error(`  docker stop ${oldSupabase.join(' ')}`)
-    } else if (containers.length > 0) {
+    if (containers.length > 0) {
         console.error(`Stop it with: docker stop ${containers.join(' ')}`)
     } else {
         console.error('Stop it, then run this again.')

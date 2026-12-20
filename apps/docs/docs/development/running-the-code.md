@@ -157,11 +157,10 @@ pnpm dev:server          # start the API
 
 ### Port 54322 Is Taken { #port-taken }
 
-`pnpm db:start` names what holds the port. Usually it is the old local Supabase stack (`supabase_db_findadoc-server`). Stop it before you reset or seed, or those commands change its database instead of `findadoc-db`. Its data is kept.
+`pnpm db:start` names what holds the port and how to stop it. Stop it before you reset or seed, or those commands change its database instead of `findadoc-db`. Stopping a Docker container keeps its data.
 
 ```bash
-supabase stop                                              # in the old Supabase project, or
-docker stop $(docker ps -q --filter "name=_findadoc-server")  # stops every supabase_*_findadoc-server container
+docker stop <container>  # the name pnpm db:start printed
 pnpm db:start
 ```
 
