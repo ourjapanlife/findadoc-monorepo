@@ -73,11 +73,11 @@ Clinic notices go to the clinic's members only (#161). A clinic with no members 
 
 From the repo root, on this branch.
 
-1. **Free port 54322.** `pnpm dev:seeded` **resets whatever database answers on 54322**, so stop anything else that holds it (`pnpm db:start` names it; a stopped container keeps its data):
+1. **Free port 54322.** `pnpm dev:seeded` **resets whatever database answers on 54322** before it starts Docker, so check the port itself first. This lists any process listening there, in Docker or not:
    ```bash
-   docker stop <container>
+   lsof -nP -iTCP:54322 -sTCP:LISTEN
    ```
-   Check that nothing else is on the port: `docker ps --format '{{.Names}} {{.Ports}}' | grep 54322` should print nothing.
+   It should print nothing, or only `findadoc-db`. Stop anything else: `docker stop <container>` for a container (its data is kept), or stop a Postgres installed on this machine through its service manager (`brew services stop postgresql@17`, `sudo systemctl stop postgresql`). To leave it running, use another port instead, with the same `PGPORT` for every command: `PGPORT=54323 pnpm db:start`, then `PGPORT=54323 pnpm dev:seeded`.
 2. **Start everything with fresh demo data.**
    ```bash
    nvm use

@@ -157,12 +157,15 @@ pnpm dev:server          # start the API
 
 ### Port 54322 Is Taken { #port-taken }
 
-`pnpm db:start` names what holds the port and how to stop it. Stop it before you reset or seed, or those commands change its database instead of `findadoc-db`. Stopping a Docker container keeps its data.
+`pnpm db:start` names the Docker container that holds the port. Something outside Docker, such as a Postgres installed on this machine, it reports only as outside Docker. Find that process with `lsof`. Stop whatever holds the port before you reset or seed, or those commands change its database instead of `findadoc-db`. Stopping a Docker container keeps its data.
 
 ```bash
-docker stop <container>  # the name pnpm db:start printed
+lsof -nP -iTCP:54322 -sTCP:LISTEN  # any process on the port, in Docker or not
+docker stop <container>            # a container: the name pnpm db:start printed
 pnpm db:start
 ```
+
+Stop a Postgres installed on this machine through its service manager (`brew services stop postgresql@17`, `sudo systemctl stop postgresql`), or keep it and use another port as below.
 
 To keep the other database running, use another port, and set the same `PGPORT` for every command and the API:
 

@@ -85,6 +85,7 @@ function isListening(port: number): Promise<boolean> {
 function explainTakenPort(port: number, containers: string[]): void {
     if (containers.length === 0) {
         console.error(`Port ${port} is taken by something outside Docker, such as a Postgres installed on this machine.`)
+        console.error(`Find it with: lsof -nP -iTCP:${port} -sTCP:LISTEN`)
     } else {
         console.error(`Port ${port} is taken by the Docker container ${containers.join(', ')}, not ${containerName}.`)
     }
