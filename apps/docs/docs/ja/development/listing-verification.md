@@ -45,7 +45,7 @@ API のルール文書は `apps/server/docs/listing-claims.md` です。ルー�
 
 ## データモデル
 
-5つのテーブルはすべて `apps/server/supabase/migrations/20261218090000_listing_claims.sql` で作ります。行単位セキュリティを有効にし、公開ロールには権限を与えず、読み書きできるのは `findadoc_api` だけです。
+5つのテーブルはすべて `apps/server/migrations/20261218090000_listing_claims.sql` で作ります。行単位セキュリティを有効にし、公開ロールには権限を与えず、読み書きできるのは `findadoc_api` だけです。
 
 | テーブル | 1行が表すもの | 主な列 |
 | --- | --- | --- |
@@ -169,7 +169,7 @@ IAM は最小限です。API のロールは `uploads/*` への `PutObject` と 
 | API のルール | `apps/server/src/listing/*.ts`、`apps/server/docs/listing-claims.md` |
 | ストレージ | `apps/server/src/storage/claimDocumentStorage.ts`、`objectStorage.ts`、`infra/lib/uploadsStack.ts` |
 | パージ | `apps/server/src/listing/purge.ts`、`apps/server/src/lambdaPurge.ts` |
-| スキーマ | `apps/server/supabase/migrations/20261218090000_listing_claims.sql`、`apps/server/src/typeDefs/schema.graphql` |
+| スキーマ | `apps/server/migrations/20261218090000_listing_claims.sql`、`apps/server/src/typeDefs/schema.graphql` |
 | クリニックアプリ | `pages/claim/`、`pages/profile.vue`、`components/ClinicListingPanel.vue`、`ClinicListingChangeRequest.vue`、`ClinicDoctorsPanel.vue`、`utils/listingQuery.ts`、`utils/listingClaimSteps.ts` |
 | 管理アプリ | `components/moderation/ModListingClaim*.vue`、`ModChangeRequest*.vue`、`ModLicenseChecks.vue`、`utils/listingVerification*.ts` |
 | テスト | `apps/server/__tests__/listingClaims.test.ts`、クリニックアプリと管理アプリの `tests/vitest/unit/` のスペック、`infra/test/uploadsStack.test.ts` |

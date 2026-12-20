@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 JSON_PATH = ROOT / 'src' / 'vocabulary' / 'municipalities.json'
-SQL_PATH = ROOT / 'supabase' / 'migrations' / '20261005024404_add_city_vocabulary.sql'
+SQL_PATH = ROOT / 'migrations' / '20261005024404_add_city_vocabulary.sql'
 
 PREFECTURE_EN = {
     '北海道': 'Hokkaido', '青森県': 'Aomori', '岩手県': 'Iwate', '宮城県': 'Miyagi',

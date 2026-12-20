@@ -16,7 +16,7 @@ import { assertScriptWriteAllowed, describeScriptTarget, scriptDatabaseConfig } 
 
 /**
  * Test clinics: hidden clinics on production for trying the clinics dashboard and listing
- * verification without a real clinic (supabase/migrations/20261218100000_test_listings.sql).
+ * verification without a real clinic (migrations/20261218100000_test_listings.sql).
  *
  *   create --label <who> --phone <number> [--email <address>] [--website <url>]
  *       A hidden test clinic in Minato with one test doctor. The phone is the number a
