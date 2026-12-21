@@ -1,7 +1,7 @@
 /**
  * Write redirects from old clinic and doctor URLs to their current pages, before the site is published.
  *
- * Usage: tsx scripts/writeMovedRedirects.ts <site folder>
+ * Usage: tsx scripts/writeMovedRedirects.ts <site folder> [--history <file>]...
  *
  * A clinic or doctor URL ends in its id, and the slug before it follows the name and city. When a moderator
  * fixes either, the URL changes and the old one would be a 404. The old paths come from the history the
@@ -9,13 +9,16 @@
  * lost before the history existed. Run it on production only, after the shards are merged and before the
  * slashed-URL redirects.
  *
- * The history is required: a deploy without it would publish a new one that has lost every old path. While
- * `lostDirectoryPaths.json` exists, a missing history is the first deploy and is accepted; delete that file
- * once production has published a history. The sitemap is only a second source, so a missing one warns.
+ * `--history` adds a history file the last deploy kept outside the site (a workflow artifact), so a rollback
+ * of the site, which brings back an older live history, loses no path. At least one history is required: a
+ * deploy without any would publish a new one that has lost every old path. While `lostDirectoryPaths.json`
+ * exists, none is the first deploy and is accepted; delete that file once production has published one.
+ * The sitemap is only a second source, so a missing one warns.
  */
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { parseArgs } from 'node:util'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 import {
@@ -54,6 +57,15 @@ async function fetchText(path: string): Promise<string | undefined> {
     throw new Error(`${path} ${reason} after ${FETCH_ATTEMPTS} attempts.`)
 }
 
+/** A history file the last deploy kept, or undefined when that deploy kept none. */
+async function keptHistory(file: string): Promise<string | undefined> {
+    if (!existsSync(file)) {
+        console.warn(`[moved redirects] No kept history at ${file}; using the live one.`)
+        return undefined
+    }
+    return readFile(file, 'utf8')
+}
+
 async function liveSitemapPaths(): Promise<string[]> {
     try {
         const sitemap = await fetchText('/sitemap.xml')
@@ -68,12 +80,17 @@ async function liveSitemapPaths(): Promise<string[]> {
 }
 
 async function main() {
-    const [site] = process.argv.slice(2)
+    const { values, positionals } = parseArgs({
+        allowPositionals: true,
+        options: { history: { type: 'string', multiple: true } }
+    })
+    const [site] = positionals
     if (!site) {
         throw new Error('Pass the generated site folder.')
     }
+    const kept = await Promise.all((values.history ?? []).map(file => keptHistory(file)))
     const seedExists = existsSync(SEED_FILE)
-    const history = publishedHistoryPaths(await fetchText(`/${PATH_HISTORY_FILE}`), seedExists)
+    const history = publishedHistoryPaths([await fetchText(`/${PATH_HISTORY_FILE}`), ...kept], seedExists)
     const seed = seedExists ? parsePathHistory(await readFile(SEED_FILE, 'utf8')) : []
     const oldPaths = [...history, ...await liveSitemapPaths(), ...seed]
     const written = await writeMovedRedirects(site, oldPaths)

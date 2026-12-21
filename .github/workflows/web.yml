@@ -151,6 +151,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      # Reads the path history the last production deploy kept as an artifact.
+      actions: read
       contents: read
       id-token: write
       pull-requests: write
@@ -187,9 +189,42 @@ jobs:
       # A clinic or doctor whose name or city changed keeps its id, and its old URL redirects to the new
       # page instead of ending in a 404. Reads the live site's path history and sitemap and publishes the
       # next history, so it runs on main only. Before the slashed-URL step, which then skips these paths.
+      # Each production deploy keeps its path history as an artifact too, because rolling the site back in
+      # Amplify brings back an older live history. The newest kept one is merged with the live one. A missing
+      # or expired artifact only warns: the live history still applies.
+      - name: Get the kept path history
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts?name=directory-path-history&per_page=100" \
+            --jq '[.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main")]
+              | sort_by(.created_at) | last | .id // empty' || true)
+          if [ -z "$id" ]; then
+            echo "::warning::No kept path history; using the live one."
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/kept-history"
+          if gh api "repos/${GITHUB_REPOSITORY}/actions/artifacts/${id}/zip" > "$RUNNER_TEMP/kept-history.zip"; then
+            unzip -o -q -d "$RUNNER_TEMP/kept-history" "$RUNNER_TEMP/kept-history.zip"
+          else
+            echo "::warning::Could not download kept path history ${id}; using the live one."
+          fi
+
       - name: Write the moved-page redirects
         if: github.event_name != 'pull_request'
-        run: pnpm --filter @findadoc/web prerender:moved-redirects "$GITHUB_WORKSPACE/apps/web/.output/public"
+        run: |
+          pnpm --filter @findadoc/web prerender:moved-redirects "$GITHUB_WORKSPACE/apps/web/.output/public" \
+            --history "$RUNNER_TEMP/kept-history/directory-paths.json"
+
+      - name: Keep the path history
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: directory-path-history
+          path: apps/web/.output/public/directory-paths.json
+          retention-days: 90
+          if-no-files-found: error
 
       # `/about/` gets `about/index.html`, a redirect to `/about`. Only for Amplify: local `serve`
       # would answer `/about` with that file, so generate does not write it.

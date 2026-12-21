@@ -95,16 +95,28 @@ describe('movedDirectoryPaths', () => {
 })
 
 describe('publishedHistoryPaths', () => {
+    const history = (...paths: string[]) => JSON.stringify({ paths })
+
     it('reads the history the live site published', () => {
-        expect(publishedHistoryPaths(JSON.stringify({ paths: [CLINIC_OLD] }), false)).toEqual([CLINIC_OLD])
+        expect(publishedHistoryPaths([history(CLINIC_OLD)], false)).toEqual([CLINIC_OLD])
+    })
+
+    it('keeps the paths of a newer kept history when a rollback brought back an older live one', () => {
+        const paths = publishedHistoryPaths([history(CLINIC_OLD), history(CLINIC_OLD, DOCTOR_OLD)], false)
+
+        expect(paths).toContain(DOCTOR_OLD)
+    })
+
+    it('uses the kept history alone when the live site has none', () => {
+        expect(publishedHistoryPaths([undefined, history(DOCTOR_OLD)], false)).toEqual([DOCTOR_OLD])
     })
 
     it('starts empty on the first deploy, while the seed of lost paths exists', () => {
-        expect(publishedHistoryPaths(undefined, true)).toEqual([])
+        expect(publishedHistoryPaths([undefined, undefined], true)).toEqual([])
     })
 
     it('refuses to start over once the history is required', () => {
-        expect(() => publishedHistoryPaths(undefined, false)).toThrow(PATH_HISTORY_FILE)
+        expect(() => publishedHistoryPaths([undefined, undefined], false)).toThrow(PATH_HISTORY_FILE)
     })
 })
 
