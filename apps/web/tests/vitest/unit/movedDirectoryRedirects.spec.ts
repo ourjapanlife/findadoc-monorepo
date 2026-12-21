@@ -98,25 +98,21 @@ describe('publishedHistoryPaths', () => {
     const history = (...paths: string[]) => JSON.stringify({ paths })
 
     it('reads the history the live site published', () => {
-        expect(publishedHistoryPaths([history(CLINIC_OLD)], false)).toEqual([CLINIC_OLD])
+        expect(publishedHistoryPaths([history(CLINIC_OLD)])).toEqual([CLINIC_OLD])
     })
 
     it('keeps the paths of a newer kept history when a rollback brought back an older live one', () => {
-        const paths = publishedHistoryPaths([history(CLINIC_OLD), history(CLINIC_OLD, DOCTOR_OLD)], false)
+        const paths = publishedHistoryPaths([history(CLINIC_OLD), history(CLINIC_OLD, DOCTOR_OLD)])
 
         expect(paths).toContain(DOCTOR_OLD)
     })
 
     it('uses the kept history alone when the live site has none', () => {
-        expect(publishedHistoryPaths([undefined, history(DOCTOR_OLD)], false)).toEqual([DOCTOR_OLD])
+        expect(publishedHistoryPaths([undefined, history(DOCTOR_OLD)])).toEqual([DOCTOR_OLD])
     })
 
-    it('starts empty on the first deploy, while the seed of lost paths exists', () => {
-        expect(publishedHistoryPaths([undefined, undefined], true)).toEqual([])
-    })
-
-    it('refuses to start over once the history is required', () => {
-        expect(() => publishedHistoryPaths([undefined, undefined], false)).toThrow(PATH_HISTORY_FILE)
+    it('refuses to start over when neither history can be found', () => {
+        expect(() => publishedHistoryPaths([undefined, undefined])).toThrow(PATH_HISTORY_FILE)
     })
 })
 
