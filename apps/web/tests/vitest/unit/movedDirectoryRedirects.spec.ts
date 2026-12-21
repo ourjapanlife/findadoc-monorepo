@@ -10,6 +10,7 @@ import {
     normaliseDirectoryPath,
     parsePathHistory,
     PATH_HISTORY_FILE,
+    publishedHistoryPaths,
     sitemapPaths,
     writeMovedRedirects
 } from '~/utils/nuxt/movedDirectoryRedirects'
@@ -93,6 +94,20 @@ describe('movedDirectoryPaths', () => {
     })
 })
 
+describe('publishedHistoryPaths', () => {
+    it('reads the history the live site published', () => {
+        expect(publishedHistoryPaths(JSON.stringify({ paths: [CLINIC_OLD] }), false)).toEqual([CLINIC_OLD])
+    })
+
+    it('starts empty on the first deploy, while the seed of lost paths exists', () => {
+        expect(publishedHistoryPaths(undefined, true)).toEqual([])
+    })
+
+    it('refuses to start over once the history is required', () => {
+        expect(() => publishedHistoryPaths(undefined, false)).toThrow(PATH_HISTORY_FILE)
+    })
+})
+
 describe('nextPathHistory', () => {
     it('keeps old and current paths of published listings only', () => {
         const gone = `/clinic/tokyo/minato/united-dental-office--${GONE_ID}`
@@ -148,6 +163,16 @@ describe('writeMovedRedirects', () => {
 
         const history = parsePathHistory(await readFile(join(dir, PATH_HISTORY_FILE), 'utf8'))
         expect(history).toEqual([CLINIC_NOW, CLINIC_OLD].sort())
+    })
+
+    it('names the current file as the host spells it', async () => {
+        // A decomposed Hangul slug: NFC would spell it differently from the file.
+        const decomposed = `/doctor/${'민준'.normalize('NFD')}--${DOCTOR_ID}`
+        await page(decomposed)
+
+        await writeMovedRedirects(dir, [DOCTOR_OLD])
+        const html = await readFile(join(dir, `${DOCTOR_OLD.slice(1)}.html`), 'utf8')
+        expect(html).toContain(`url=${decomposed}"`)
     })
 
     it('never replaces a real page', async () => {

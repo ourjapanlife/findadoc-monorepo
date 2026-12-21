@@ -60,7 +60,10 @@ function localeKey(localeCode: string, key: string): string {
     return `${localeCode} ${key}`
 }
 
-/** The clinic and doctor pages a generated site has, by locale and entity. */
+/**
+ * The clinic and doctor pages a generated site has, by locale and entity. Each path keeps the spelling of
+ * its file, so a redirect names the file the host has; compare paths with `.normalize('NFC')`.
+ */
 export async function currentDirectoryPages(publicDir: string): Promise<Map<string, string>> {
     const pages = new Map<string, string>()
     for (const file of await htmlFiles(publicDir)) {
@@ -68,8 +71,8 @@ export async function currentDirectoryPages(publicDir: string): Promise<Map<stri
         if (name.endsWith('/index.html')) {
             continue
         }
-        const path = `/${name.slice(0, -'.html'.length)}`.normalize('NFC')
-        const page = directoryPageKey(path)
+        const path = `/${name.slice(0, -'.html'.length)}`
+        const page = directoryPageKey(path.normalize('NFC'))
         if (page) {
             pages.set(localeKey(page.localeCode, page.key), path)
         }
@@ -83,7 +86,7 @@ export async function currentDirectoryPages(publicDir: string): Promise<Map<stri
  * so it stays a 404.
  */
 export function movedDirectoryPaths(oldPaths: Iterable<string>, current: Map<string, string>): Map<string, string> {
-    const published = new Set(current.values())
+    const published = new Set([...current.values()].map(path => path.normalize('NFC')))
     const moved = new Map<string, string>()
     for (const raw of oldPaths) {
         const path = normaliseDirectoryPath(raw)
@@ -105,8 +108,8 @@ export function movedDirectoryPaths(oldPaths: Iterable<string>, current: Map<str
  * Paths of entities that are gone are dropped, so the file never names a hidden or archived listing.
  */
 export function nextPathHistory(oldPaths: Iterable<string>, current: Map<string, string>): PathHistory {
-    const keys = new Set([...current.values()].flatMap(path => directoryPageKey(path)?.key ?? []))
-    const paths = new Set(current.values())
+    const paths = new Set([...current.values()].map(path => path.normalize('NFC')))
+    const keys = new Set([...paths].flatMap(path => directoryPageKey(path)?.key ?? []))
     for (const raw of oldPaths) {
         const path = normaliseDirectoryPath(raw)
         const page = path === undefined ? undefined : directoryPageKey(path)
@@ -157,6 +160,21 @@ export async function writeMovedRedirects(publicDir: string, oldPaths: Iterable<
 /** The paths in a sitemap's `<loc>` entries. */
 export function sitemapPaths(xml: string): string[] {
     return [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].flatMap(match => match[1] ?? [])
+}
+
+/**
+ * The paths of the history the live site published. A missing history is accepted only while the seed of
+ * lost paths still exists, on the deploys before the first history. After that, a missing history means the
+ * live site lost it, and publishing a new one would drop every old path it held, so this throws.
+ */
+export function publishedHistoryPaths(historyText: string | undefined, seedExists: boolean): string[] {
+    if (historyText !== undefined) {
+        return parsePathHistory(historyText)
+    }
+    if (seedExists) {
+        return []
+    }
+    throw new Error(`The live site has no ${PATH_HISTORY_FILE}. Restore it before deploying, or old URLs end in a 404.`)
 }
 
 /** The paths in a published history file. Throws when the file is not one. */

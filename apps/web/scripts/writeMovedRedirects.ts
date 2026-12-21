@@ -8,28 +8,63 @@
  * live site published last deploy, the live sitemap, and `lostDirectoryPaths.json`: paths that were already
  * lost before the history existed. Run it on production only, after the shards are merged and before the
  * slashed-URL redirects.
+ *
+ * The history is required: a deploy without it would publish a new one that has lost every old path. While
+ * `lostDirectoryPaths.json` exists, a missing history is the first deploy and is accepted; delete that file
+ * once production has published a history. The sitemap is only a second source, so a missing one warns.
  */
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { setTimeout as sleep } from 'node:timers/promises'
 import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 import {
     parsePathHistory,
     PATH_HISTORY_FILE,
+    publishedHistoryPaths,
     sitemapPaths,
     writeMovedRedirects
 } from '../utils/nuxt/movedDirectoryRedirects'
 
 const FETCH_TIMEOUT_MS = 30_000
+const FETCH_ATTEMPTS = 4
+const RETRY_WAIT_MS = 10_000
+const SEED_FILE = join(import.meta.dirname, 'lostDirectoryPaths.json')
 
+/** A live file's text, or undefined when it answers 404. Retries anything else, then throws. */
 async function fetchText(path: string): Promise<string | undefined> {
-    const response = await fetch(`${SITE_ORIGIN}${path}`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
-    if (response.status === 404) {
-        return undefined
+    let reason = ''
+    for (let attempt = 1; attempt <= FETCH_ATTEMPTS; attempt += 1) {
+        try {
+            const response = await fetch(`${SITE_ORIGIN}${path}`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
+            if (response.status === 404) {
+                return undefined
+            }
+            if (response.ok) {
+                return await response.text()
+            }
+            reason = `answered ${response.status}`
+        } catch (error) {
+            reason = error instanceof Error ? error.name : 'failed'
+        }
+        if (attempt < FETCH_ATTEMPTS) {
+            await sleep(RETRY_WAIT_MS)
+        }
     }
-    if (!response.ok) {
-        throw new Error(`${path} answered ${response.status}.`)
+    throw new Error(`${path} ${reason} after ${FETCH_ATTEMPTS} attempts.`)
+}
+
+async function liveSitemapPaths(): Promise<string[]> {
+    try {
+        const sitemap = await fetchText('/sitemap.xml')
+        if (sitemap !== undefined) {
+            return sitemapPaths(sitemap)
+        }
+        console.warn('[moved redirects] The live site has no sitemap.xml; using the history alone.')
+    } catch (error) {
+        console.warn(`[moved redirects] ${error instanceof Error ? error.message : 'sitemap failed'} Using the history alone.`)
     }
-    return response.text()
+    return []
 }
 
 async function main() {
@@ -37,20 +72,13 @@ async function main() {
     if (!site) {
         throw new Error('Pass the generated site folder.')
     }
-    const history = await fetchText(`/${PATH_HISTORY_FILE}`)
-    const sitemap = await fetchText('/sitemap.xml')
-    if (sitemap === undefined) {
-        throw new Error('The live site has no sitemap.xml.')
-    }
-    const lost = await readFile(join(import.meta.dirname, 'lostDirectoryPaths.json'), 'utf8')
-    const oldPaths = [
-        ...history === undefined ? [] : parsePathHistory(history),
-        ...sitemapPaths(sitemap),
-        ...parsePathHistory(lost)
-    ]
+    const seedExists = existsSync(SEED_FILE)
+    const history = publishedHistoryPaths(await fetchText(`/${PATH_HISTORY_FILE}`), seedExists)
+    const seed = seedExists ? parsePathHistory(await readFile(SEED_FILE, 'utf8')) : []
+    const oldPaths = [...history, ...await liveSitemapPaths(), ...seed]
     const written = await writeMovedRedirects(site, oldPaths)
     console.info(`[moved redirects] ${written} old paths redirect, from ${oldPaths.length} known paths`
-      + `${history === undefined ? ' (no published history yet)' : ''}`)
+      + `${history.length === 0 ? ' (no published history yet)' : ''}`)
 }
 
 main().catch((error: unknown) => {
