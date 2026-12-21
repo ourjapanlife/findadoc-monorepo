@@ -10,6 +10,8 @@
 # it until those rules are live everywhere.
 # APEX_URL=https://findadoc.jp also checks that the apex answers with a 301 to the same path on www.
 # HEADERS=1 also checks the custom headers: security headers on pages, markdown content type and noindex, asset cache.
+# PATH_HISTORY=1 also checks that /directory-paths.json is published: the next deploy reads it to redirect
+# old clinic and doctor URLs. Only production writes it.
 set -euo pipefail
 
 BASE_URL="${1:?base URL}"
@@ -19,6 +21,7 @@ SLASHED="${SLASHED:-1}"
 NOT_FOUND_PAGE="${NOT_FOUND_PAGE:-0}"
 APEX_URL="${APEX_URL:-}"
 HEADERS="${HEADERS:-0}"
+PATH_HISTORY="${PATH_HISTORY:-0}"
 CANONICAL_ORIGIN='https://www.findadoc.jp'
 
 # Status of the first response, without following redirects.
@@ -167,6 +170,9 @@ check() {
     fi
     if [ "$HEADERS" = 1 ]; then
         check_headers || failed=1
+    fi
+    if [ "$PATH_HISTORY" = 1 ]; then
+        report /directory-paths.json 200 "$(direct_status /directory-paths.json)" || failed=1
     fi
     if [ -n "$APEX_URL" ]; then
         for page in / /about /ja-JP/search; do

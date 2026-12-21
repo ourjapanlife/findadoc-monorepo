@@ -184,6 +184,13 @@ jobs:
             "$RUNNER_TEMP/unpacked/site-shard-0" $others
           echo "Site: $(find apps/web/.output/public -name '*.html' | wc -l) HTML files"
 
+      # A clinic or doctor whose name or city changed keeps its id, and its old URL redirects to the new
+      # page instead of ending in a 404. Reads the live site's path history and sitemap and publishes the
+      # next history, so it runs on main only. Before the slashed-URL step, which then skips these paths.
+      - name: Write the moved-page redirects
+        if: github.event_name != 'pull_request'
+        run: pnpm --filter @findadoc/web prerender:moved-redirects "$GITHUB_WORKSPACE/apps/web/.output/public"
+
       # `/about/` gets `about/index.html`, a redirect to `/about`. Only for Amplify: local `serve`
       # would answer `/about` with that file, so generate does not write it.
       - name: Write the slashed-URL redirects
@@ -223,6 +230,7 @@ jobs:
       - name: Check the site URLs
         env:
           SITE_URL: ${{ github.event_name == 'pull_request' && steps.publish.outputs.url || 'https://www.findadoc.jp' }}
+          PATH_HISTORY: ${{ github.event_name == 'pull_request' && '0' || '1' }}
         run: bash .github/scripts/check-site-urls.sh "$SITE_URL"
 
       - name: Measure the preview
