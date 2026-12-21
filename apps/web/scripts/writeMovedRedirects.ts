@@ -5,24 +5,20 @@
  *
  * A clinic or doctor URL ends in its id, and the slug before it follows the name and city. When a moderator
  * fixes either, the URL changes and the old one would be a 404. The old paths come from the history the
- * live site published last deploy, the live sitemap, and `lostDirectoryPaths.json`: paths that were already
- * lost before the history existed. Run it on production only, after the shards are merged and before the
- * slashed-URL redirects.
+ * live site published last deploy and the live sitemap. Run it on production only, after the shards are
+ * merged and before the slashed-URL redirects.
  *
  * `--history` adds a history file the last deploy kept outside the site (a workflow artifact), so a rollback
  * of the site, which brings back an older live history, loses no path. At least one history is required: a
- * deploy without any would publish a new one that has lost every old path. While `lostDirectoryPaths.json`
- * exists, none is the first deploy and is accepted; delete that file once production has published one.
- * The sitemap is only a second source, so a missing one warns.
+ * deploy without any would publish a new one that has lost every old path. The sitemap is only a second
+ * source, so a missing one warns.
  */
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
-import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { SITE_ORIGIN } from '@findadoc/web-base/utils/site'
 import {
-    parsePathHistory,
     PATH_HISTORY_FILE,
     publishedHistoryPaths,
     sitemapPaths,
@@ -32,7 +28,6 @@ import {
 const FETCH_TIMEOUT_MS = 30_000
 const FETCH_ATTEMPTS = 4
 const RETRY_WAIT_MS = 10_000
-const SEED_FILE = join(import.meta.dirname, 'lostDirectoryPaths.json')
 
 /** A live file's text, or undefined when it answers 404. Retries anything else, then throws. */
 async function fetchText(path: string): Promise<string | undefined> {
@@ -89,13 +84,10 @@ async function main() {
         throw new Error('Pass the generated site folder.')
     }
     const kept = await Promise.all((values.history ?? []).map(file => keptHistory(file)))
-    const seedExists = existsSync(SEED_FILE)
-    const history = publishedHistoryPaths([await fetchText(`/${PATH_HISTORY_FILE}`), ...kept], seedExists)
-    const seed = seedExists ? parsePathHistory(await readFile(SEED_FILE, 'utf8')) : []
-    const oldPaths = [...history, ...await liveSitemapPaths(), ...seed]
+    const history = publishedHistoryPaths([await fetchText(`/${PATH_HISTORY_FILE}`), ...kept])
+    const oldPaths = [...history, ...await liveSitemapPaths()]
     const written = await writeMovedRedirects(site, oldPaths)
-    console.info(`[moved redirects] ${written} old paths redirect, from ${oldPaths.length} known paths`
-      + `${history.length === 0 ? ' (no published history yet)' : ''}`)
+    console.info(`[moved redirects] ${written} old paths redirect, from ${oldPaths.length} known paths`)
 }
 
 main().catch((error: unknown) => {

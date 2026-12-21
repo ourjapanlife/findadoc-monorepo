@@ -164,19 +164,15 @@ export function sitemapPaths(xml: string): string[] {
 
 /**
  * Every path of the histories found: the one the live site serves, and the one the last deploy kept as a
- * workflow artifact. A rollback of the site brings back an older live history, so both are read. A missing
- * history is accepted only while the seed of lost paths still exists, on the deploys before the first one.
- * After that, finding none means both were lost, and a new history would drop every old path, so this throws.
+ * workflow artifact. A rollback of the site brings back an older live history, so both are read. Finding
+ * none means both were lost, and a new history would drop every old path, so this throws.
  */
-export function publishedHistoryPaths(historyTexts: (string | undefined)[], seedExists: boolean): string[] {
+export function publishedHistoryPaths(historyTexts: (string | undefined)[]): string[] {
     const found = historyTexts.filter((text): text is string => text !== undefined)
-    if (found.length > 0) {
-        return found.flatMap(text => parsePathHistory(text))
+    if (found.length === 0) {
+        throw new Error(`No ${PATH_HISTORY_FILE} on the live site or in the last deploy. Restore it, or old URLs end in a 404.`)
     }
-    if (seedExists) {
-        return []
-    }
-    throw new Error(`No ${PATH_HISTORY_FILE} on the live site or in the last deploy. Restore it, or old URLs end in a 404.`)
+    return found.flatMap(text => parsePathHistory(text))
 }
 
 /** The paths in a published history file. Throws when the file is not one. */
