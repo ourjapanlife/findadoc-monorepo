@@ -43,6 +43,8 @@ jobs:
     uses: ./.github/workflows/web.yml
     secrets: inherit
     permissions:
+      # Web's deploy reads the path history the last deploy kept as an artifact.
+      actions: read
       contents: read
       id-token: write
       pull-requests: write

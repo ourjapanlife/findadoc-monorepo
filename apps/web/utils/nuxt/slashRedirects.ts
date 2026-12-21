@@ -29,7 +29,8 @@ export function slashRedirectHtml(pagePath: string): string {
     ].join('\n')
 }
 
-async function htmlFiles(dir: string): Promise<string[]> {
+/** Every `.html` file under `dir`, outside the build assets. */
+export async function htmlFiles(dir: string): Promise<string[]> {
     const entries = await readdir(dir, { withFileTypes: true })
     const nested = await Promise.all(entries.map(async entry => {
         const path = join(dir, entry.name)

@@ -44,7 +44,7 @@ const production = report(
     },
 )
 
-test('preview comment compares the homepage with production', () => {
+test('preview comment compares the stable scores with production, without performance', () => {
     const body = previewComment({
         previewUrl: 'https://pr-12.d1example.amplifyapp.com',
         preview,
@@ -56,38 +56,19 @@ test('preview comment compares the homepage with production', () => {
     assert.equal(body, [
         '<!-- amplify-preview -->',
         '',
-        '## Preview · 92 performance',
+        '## Preview',
         '',
         'https://pr-12.d1example.amplifyapp.com',
         '',
-        'Mobile Lighthouse, one run of the homepage.',
+        'Mobile Lighthouse scores for the homepage.',
         'Compared with production at https://www.findadoc.jp.',
-        'Change is the preview minus production. A higher score is better. A lower timing is faster.',
-        '',
-        '### Scores',
+        'Change is the preview minus production. A higher score is better.',
         '',
         '| Category | Preview | Production | Change |',
         '| --- | ---: | ---: | ---: |',
-        '| Performance | 92 | 88 | +4 |',
         '| Accessibility | 100 | 97 | +3 |',
         '| Best practices | 96 | 100 | -4 |',
         '| SEO | 90 | 91 | -1 |',
-        '',
-        '### Performance',
-        '',
-        '| Metric | Preview | Production | Change |',
-        '| --- | ---: | ---: | ---: |',
-        '| First Contentful Paint | 1.2 s | 1.4 s | -200 ms |',
-        '| Largest Contentful Paint | 2.1 s | 2.5 s | -400 ms |',
-        '| Total Blocking Time | 80 ms | 120 ms | -40 ms |',
-        '| Cumulative Layout Shift | 0.012 | 0.041 | -0.029 |',
-        '| Speed Index | 1.8 s | 2.0 s | -200 ms |',
-        '',
-        '### Opportunities',
-        '',
-        '- **Render blocking requests** — Est savings of 450 ms',
-        '- **Reduce unused JavaScript** — Est savings of 210 ms',
-        '- **Properly size images** — Est savings of 180 ms',
         '',
         'HTML reports for this run are attached to [the workflow run](https://github.com/ourjapanlife/findadoc-monorepo/actions/runs/1).',
         '',
@@ -106,5 +87,5 @@ test('preview comment keeps the url when lighthouse does not finish', () => {
     assert.match(body, /^<!-- amplify-preview -->/)
     assert.match(body, /https:\/\/pr-12\.d1example\.amplifyapp\.com/)
     assert.match(body, /Lighthouse did not finish/)
-    assert.doesNotMatch(body, /### Scores/)
+    assert.doesNotMatch(body, /\| Category/)
 })
