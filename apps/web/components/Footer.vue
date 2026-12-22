@@ -22,6 +22,7 @@
                 <p class="max-w-xs text-primary-text-muted">
                     {{ t('about.heroSubheading') }}
                 </p>
+                <SocialLinks />
             </div>
 
             <!-- Explore -->
@@ -80,14 +81,6 @@
                             rel="noopener"
                             :class="footerLink"
                         >GitHub</NuxtLink>
-                    </li>
-                    <li>
-                        <NuxtLink
-                            to="https://www.linkedin.com/company/find-a-doc-japan/"
-                            target="_blank"
-                            rel="noopener"
-                            :class="footerLink"
-                        >LinkedIn</NuxtLink>
                     </li>
                 </ul>
             </nav>

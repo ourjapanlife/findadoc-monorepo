@@ -20,8 +20,7 @@ eslint-results.sarif
 # App specific
 .env*
 !.env.sample
-!.env.dev
-!.env.prod
+!.env.example
 
 # eslint results
 eslint-results.sarif
