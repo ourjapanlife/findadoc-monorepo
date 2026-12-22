@@ -305,6 +305,14 @@ export const GITHUB_ORGANIZATION_URL = 'https://github.com/ourjapanlife'
 
 export const LINKEDIN_ORGANIZATION_URL = 'https://www.linkedin.com/company/find-a-doc-japan/'
 
+export const THREADS_PROFILE_URL = 'https://www.threads.com/@findadoc_japan'
+
+export const X_PROFILE_URL = 'https://x.com/findadoc_japan'
+
+export const BLUESKY_PROFILE_URL = 'https://bsky.app/profile/findadoc-japan.bsky.social'
+
+export const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/findadoc_japan/'
+
 export const ORGANIZATION_PROFILE_URLS = [
     GITHUB_ORGANIZATION_URL,
     LINKEDIN_ORGANIZATION_URL

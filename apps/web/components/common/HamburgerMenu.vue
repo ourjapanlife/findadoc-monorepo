@@ -121,6 +121,8 @@
                     >
                         <ThemeManager class="mb-4" />
 
+                        <SocialLinks />
+
                         <div
                             data-testid="hamburger-menu-footer-legal"
                             class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"
