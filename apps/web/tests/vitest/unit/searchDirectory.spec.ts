@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Locale, Specialty, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
+import { Locale, Specialty, SpecialtyCategory, type Facility, type HealthcareProfessional } from '@findadoc/graphql'
 import { buildSearchQuery,
     facilityEmail,
     facilityMapsUrl,
@@ -9,14 +9,22 @@ import { buildSearchQuery,
     facilityWebsiteUrl,
     filterDirectory,
     hasActiveFilters,
-    parseSearchQuery } from '~/utils/searchDirectory'
+    parseSearchQuery,
+    sameSearchQueryState } from '@findadoc/web-base/utils/searchDirectory'
+import { normalizePhoneInput, validatePhoneNumber } from '@findadoc/web-base/utils/formValidations'
 
-function facility(id: string, professionalIds: string[], address: Partial<Facility['contact']['address']> = {}): Facility {
+function facility(
+    id: string,
+    professionalIds: string[],
+    address: Partial<Facility['contact']['address']> = {},
+    supportedLanguages: Locale[] = []
+): Facility {
     return {
         id,
         nameEn: id,
         nameJa: id,
         healthcareProfessionalIds: professionalIds,
+        supportedLanguages,
         contact: {
             address: { cityEn: 'Shibuya', cityJa: '渋谷', prefectureEn: 'Tokyo', prefectureJa: '東京都', ...address }
         }
@@ -39,11 +47,38 @@ const facilities = [
 const professionals = [dentistEn, gpJa, derm]
 
 describe('filterDirectory', () => {
-    it('returns every facility with at least one professional when nothing is selected', () => {
+    it('returns every facility when nothing is selected, a clinic with no listed doctor included (#21)', () => {
         const results = filterDirectory(facilities, professionals, {})
 
-        expect(results.map(result => result.id)).toEqual(['tokyo-clinic', 'osaka-clinic'])
+        expect(results.map(result => result.id)).toEqual(['tokyo-clinic', 'osaka-clinic', 'empty-clinic'])
         expect(results[0]?.healthcareProfessionals.map(hp => hp.id)).toEqual(['p1', 'p2'])
+        expect(results[2]?.healthcareProfessionals).toEqual([])
+    })
+
+    it('lists clinics with a doctor before clinics with none', () => {
+        const results = filterDirectory([facility('no-doctor', []), facility('with-doctor', ['p1'])], professionals, {})
+
+        expect(results.map(result => result.id)).toEqual(['with-doctor', 'no-doctor'])
+    })
+
+    it('matches a language on the clinic itself when no doctor is listed', () => {
+        const english = facility('english-clinic', [], {}, [Locale.EnUs, Locale.JaJp])
+        const japanese = facility('japanese-clinic', [], {}, [Locale.JaJp])
+
+        expect(filterDirectory([english, japanese], professionals, { languages: [Locale.EnUs] }).map(r => r.id))
+            .toEqual(['english-clinic'])
+        expect(filterDirectory([english, japanese], professionals, { languages: [Locale.EnUs, Locale.FrFr] }))
+            .toEqual([])
+    })
+
+    it('needs a matching doctor for a specialty, so clinic languages do not count there', () => {
+        const english = facility('english-clinic', [], {}, [Locale.EnUs])
+
+        expect(filterDirectory([english], professionals, { specialties: [Specialty.Dentistry] })).toEqual([])
+        expect(filterDirectory([english], professionals, {
+            specialties: [Specialty.Dentistry],
+            languages: [Locale.EnUs]
+        })).toEqual([])
     })
 
     it('keeps only professionals matching the specialty, and drops facilities left with none', () => {
@@ -69,18 +104,21 @@ describe('filterDirectory', () => {
 
     it('filters by city in either language', () => {
         expect(filterDirectory(facilities, professionals, { city: 'Kita' }).map(r => r.id)).toEqual(['osaka-clinic'])
-        expect(filterDirectory(facilities, professionals, { city: '渋谷' }).map(r => r.id)).toEqual(['tokyo-clinic'])
+        expect(filterDirectory(facilities, professionals, { city: '渋谷' }).map(r => r.id))
+            .toEqual(['tokyo-clinic', 'empty-clinic'])
     })
 
     it('filters location by slug so URL params match display names', () => {
-        expect(filterDirectory(facilities, professionals, { city: 'shibuya' }).map(r => r.id)).toEqual(['tokyo-clinic'])
+        expect(filterDirectory(facilities, professionals, { city: 'shibuya' }).map(r => r.id))
+            .toEqual(['tokyo-clinic', 'empty-clinic'])
         expect(filterDirectory(facilities, professionals, { prefecture: 'osaka' }).map(r => r.id)).toEqual(['osaka-clinic'])
     })
 
     it('ignores professional IDs the directory does not contain', () => {
         const results = filterDirectory([facility('ghost', ['missing'])], professionals, {})
 
-        expect(results).toEqual([])
+        expect(results.map(result => result.id)).toEqual(['ghost'])
+        expect(results[0]?.healthcareProfessionals).toEqual([])
     })
 })
 
@@ -210,18 +248,49 @@ describe('contact normalisation', () => {
     })
 
     describe('facilityPhone and facilityEmail', () => {
-        it('keeps dialable numbers and drops placeholders', () => {
-            expect(facilityPhone(withContact({ phone: '03-5722-5500' }))).toBe('03-5722-5500')
-            expect(facilityPhone(withContact({ phone: '+81 3 5722 5500' }))).toBe('+81 3 5722 5500')
-            expect(facilityPhone(withContact({ phone: 'none' }))).toBe('')
-            expect(facilityPhone(withContact({ phone: '123' }))).toBe('')
+        it('shows the national form with hyphens on Japanese pages', () => {
+            expect(facilityPhone(withContact({ phone: '+81357225500' }), true)).toBe('03-5722-5500')
+            expect(facilityPhone(withContact({ phone: '+81456416961' }), true)).toBe('045-641-6961')
+            expect(facilityPhone(withContact({ phone: '+81476221234' }), true)).toBe('0476-22-1234')
+            expect(facilityPhone(withContact({ phone: '+81120123456' }), true)).toBe('0120-123-456')
         })
 
-        it('dials a number that keeps the trunk zero after the country code', () => {
-            // Stored verbatim in production; "+81045..." never connects.
+        it('shows +81 with Japanese hyphens on every other locale', () => {
+            expect(facilityPhone(withContact({ phone: '+81357225500' }), false)).toBe('+81 3-5722-5500')
+            expect(facilityPhone(withContact({ phone: '+819012345678' }))).toBe('+81 90-1234-5678')
+        })
+
+        it('formats a legacy row that has not been backfilled yet', () => {
+            expect(facilityPhone(withContact({ phone: '03 5722 5500' }), true)).toBe('03-5722-5500')
+            expect(facilityPhone(withContact({ phone: '+81 045-641-6961' }))).toBe('+81 45-641-6961')
+        })
+
+        it('drops placeholders and shows an unparseable number as stored', () => {
+            expect(facilityPhone(withContact({ phone: 'none' }))).toBe('')
+            expect(facilityPhone(withContact({ phone: '123' }))).toBe('')
+            expect(facilityPhone(withContact({ phone: '03-5722-5500 (reception)' }))).toBe('03-5722-5500 (reception)')
+        })
+
+        it('always links to E.164 so the number dials from an overseas SIM', () => {
+            expect(facilityPhoneHref(withContact({ phone: '+81357225500' }))).toBe('+81357225500')
+            expect(facilityPhoneHref(withContact({ phone: '03-5722-5500' }))).toBe('+81357225500')
+            // Stored verbatim in production before the backfill; "+81045..." never connects.
             expect(facilityPhoneHref(withContact({ phone: '+81 045-641-6961' }))).toBe('+81456416961')
-            expect(facilityPhoneHref(withContact({ phone: '03-5722-5500' }))).toBe('0357225500')
+        })
+
+        it('gives no link for a placeholder or a number that does not parse', () => {
             expect(facilityPhoneHref(withContact({ phone: 'none' }))).toBe('')
+            expect(facilityPhoneHref(withContact({ phone: '03-5722-5500 (reception)' }))).toBe('')
+            expect(facilityPhoneHref(withContact({ phone: '+1 212 555 0100' }))).toBe('')
+        })
+
+        it('accepts any spacing in a form and shows the stored E.164 value', () => {
+            expect(validatePhoneNumber('03 5722 5500')).toBe(true)
+            expect(validatePhoneNumber('０３－５７２２－５５００')).toBe(true)
+            expect(validatePhoneNumber('+1 212 555 0100')).toBe(false)
+            expect(validatePhoneNumber('')).toBe(false)
+            expect(normalizePhoneInput(' 03-5722 5500 ')).toBe('+81357225500')
+            expect(normalizePhoneInput('03-5722')).toBe('03-5722')
         })
 
         it('keeps real addresses and drops placeholders', () => {
@@ -244,6 +313,11 @@ describe('contact normalisation', () => {
             expect(url).toBe('https://www.google.com/maps/search/Clinic/@35.6,139.7,17z')
         })
 
+        it('drops the spaces around a stored name from the search', () => {
+            const spaced = { ...withContact({}), nameEn: ' IS Dental ' } as Facility
+            expect(facilityMapsUrl(spaced)).toBe('https://www.google.com/maps/search/IS%20Dental/@35.6,139.7,17z')
+        })
+
         it('trusts a Google short link, which resolves to a place', () => {
             const short = 'https://maps.app.goo.gl/3eKxTkC4WJ3Vezob9'
             expect(facilityMapsUrl(withContact({ googleMapsUrl: short }))).toBe(short)
@@ -255,9 +329,115 @@ describe('contact normalisation', () => {
                 .toBe('https://www.google.com/maps/search/Clinic/@35.6,139.7,17z')
         })
 
+        it('opens the one stored place, not a name search that lists other clinics (#228)', () => {
+            const url = facilityMapsUrl({ ...withContact({ googleMapsUrl: '' }), googlePlaceId: 'ChIJN1t_tDeuEmsRUsoyG83frY4' })
+            expect(url).toBe('https://www.google.com/maps/search/?api=1&query=Clinic&query_place_id=ChIJN1t_tDeuEmsRUsoyG83frY4')
+        })
+
+        it('reads the place id from a stored Maps URL when the row has none', () => {
+            const stored = 'https://www.google.com/maps/search/?api=1&query=Clinic&query_place_id=ChIJN1t_tDeuEmsRUsoyG83frY4'
+            const url = facilityMapsUrl(withContact({ googleMapsUrl: stored }))
+            expect(url).toContain('&query_place_id=ChIJN1t_tDeuEmsRUsoyG83frY4')
+        })
+
+        it('prefers the place id to a stored place page', () => {
+            const url = facilityMapsUrl({
+                ...withContact({ googleMapsUrl: 'https://www.google.com/maps/place/Clinic/@35.6,139.7,17z' }),
+                googlePlaceId: 'ChIJN1t_tDeuEmsRUsoyG83frY4'
+            })
+            expect(url).toContain('query_place_id=ChIJN1t_tDeuEmsRUsoyG83frY4')
+        })
+
+        it('ignores a place id that is not a Places token', () => {
+            const url = facilityMapsUrl({ ...withContact({ googleMapsUrl: '' }), googlePlaceId: 'bad id"><' })
+            expect(url).toBe('https://www.google.com/maps/search/Clinic/@35.6,139.7,17z')
+        })
+
         it('uses the Japanese name when the reader is Japanese', () => {
             const url = facilityMapsUrl(withContact({ googleMapsUrl: 'https://www.google.com/maps?q=1' }), true)
             expect(url).toContain(encodeURIComponent('クリニック'))
         })
+    })
+})
+
+describe('specialty group (#277)', () => {
+    it('matches every specialty in a group when only the group is picked, like a prefecture', () => {
+        const results = filterDirectory(facilities, professionals, { specialtyGroup: SpecialtyCategory.Dental })
+
+        expect(results.map(result => result.id)).toEqual(['tokyo-clinic', 'osaka-clinic'])
+        expect(results[0]?.healthcareProfessionals.map(hp => hp.id)).toEqual(['p1'])
+    })
+
+    it('narrows to the picked specialty inside the group', () => {
+        const results = filterDirectory(facilities, professionals, {
+            specialtyGroup: SpecialtyCategory.Dermatology,
+            specialties: [Specialty.Dermatology]
+        })
+
+        expect(results.map(result => result.id)).toEqual(['osaka-clinic'])
+    })
+
+    it('round-trips the group through the URL and counts it as a filter', () => {
+        const query = buildSearchQuery({ specialtyGroup: SpecialtyCategory.DigestiveHealth })
+
+        expect(query).toEqual({ group: 'digestive-health' })
+        expect(parseSearchQuery(query).specialtyGroup).toBe(SpecialtyCategory.DigestiveHealth)
+        expect(parseSearchQuery({ group: 'not-a-group' }).specialtyGroup).toBeUndefined()
+        expect(hasActiveFilters({ specialtyGroup: SpecialtyCategory.Dental })).toBe(true)
+    })
+})
+
+describe('region', () => {
+    it('matches every prefecture in the region when only the region is picked', () => {
+        const kansai = filterDirectory(facilities, professionals, { region: 'KANSAI' })
+        const kanto = filterDirectory(facilities, professionals, { region: 'KANTO' })
+
+        expect(kansai.map(result => result.id)).toEqual(['osaka-clinic'])
+        expect(kanto.map(result => result.id)).toEqual(['tokyo-clinic', 'empty-clinic'])
+    })
+
+    it('narrows to the picked prefecture inside the region', () => {
+        const results = filterDirectory(facilities, professionals, { region: 'KANTO', prefecture: 'tokyo' })
+
+        expect(results.map(result => result.id)).toEqual(['tokyo-clinic', 'empty-clinic'])
+    })
+
+    it('agrees with the prefecture filter on an accented English name with no Japanese name', () => {
+        const accented = [facility('macron-clinic', [], { prefectureEn: 'Tōkyō', prefectureJa: undefined })]
+
+        expect(filterDirectory(accented, [], { prefecture: 'tokyo' }).map(result => result.id))
+            .toEqual(['macron-clinic'])
+        expect(filterDirectory(accented, [], { region: 'KANTO' }).map(result => result.id))
+            .toEqual(['macron-clinic'])
+    })
+
+    it('agrees with the prefecture filter on an English name with trailing punctuation', () => {
+        const punctuated = [facility('dotted-clinic', [], { prefectureEn: 'Tokyo.', prefectureJa: undefined })]
+
+        expect(filterDirectory(punctuated, [], { prefecture: 'tokyo' }).map(result => result.id))
+            .toEqual(['dotted-clinic'])
+        expect(filterDirectory(punctuated, [], { region: 'KANTO' }).map(result => result.id))
+            .toEqual(['dotted-clinic'])
+    })
+
+    it('round-trips the region through the URL and counts it as a filter', () => {
+        const query = buildSearchQuery({ region: 'KYUSHU' })
+
+        expect(query).toEqual({ region: 'kyushu' })
+        expect(parseSearchQuery(query).region).toBe('KYUSHU')
+        expect(hasActiveFilters({ region: 'KYUSHU' })).toBe(true)
+    })
+
+    it('reads a region slug in the prefecture param as that region, as the homepage submits it', () => {
+        expect(parseSearchQuery({ prefecture: 'kanto' })).toMatchObject({ region: 'KANTO', prefecture: undefined })
+        expect(sameSearchQueryState({ prefecture: 'kanto' }, { region: 'kanto' })).toBe(true)
+        expect(parseSearchQuery({ prefecture: 'hokkaido' })).toMatchObject({ region: undefined, prefecture: 'hokkaido' })
+        expect(parseSearchQuery({ region: 'kansai', prefecture: 'kanto' }).region).toBe('KANSAI')
+    })
+
+    it('drops a region that contradicts the prefecture in the same link', () => {
+        expect(parseSearchQuery({ region: 'kansai', prefecture: 'tokyo' }).region).toBeUndefined()
+        expect(parseSearchQuery({ region: 'kanto', prefecture: 'tokyo' }).region).toBe('KANTO')
+        expect(parseSearchQuery({ region: 'nowhere' }).region).toBeUndefined()
     })
 })

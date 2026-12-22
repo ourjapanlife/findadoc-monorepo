@@ -1,16 +1,20 @@
 import {
+    combinationFacetLinks,
     relatedFacetLinks,
     siblingCityLinks,
     type RelatedCityLink,
     type RelatedFacetLink
 } from '~/utils/directoryLinks'
+import { hubFacetLabelSource, type HubFacetLabelSource } from '@findadoc/web-base/utils/hubLabels'
 import { loadFacetLinkCatalog, loadPrefectureHub, type loadPrefectureLeaf } from '~/utils/hubDirectory'
 import { useAsyncData } from '#imports'
 
 export type DirectoryRelatedLinks = {
-    prefectureSpecialties: { path: string, label: string }[]
-    prefectureLanguages: { path: string, label: string }[]
+    prefectureSpecialties: ({ path: string } & HubFacetLabelSource)[]
+    prefectureLanguages: ({ path: string } & HubFacetLabelSource)[]
     siblingCities: RelatedCityLink[]
+    /** Language × specialty pages to link from this page. */
+    combinations: ({ path: string } & HubFacetLabelSource)[]
     samePlace: RelatedFacetLink[]
     nearbySame: RelatedFacetLink[]
 }
@@ -28,6 +32,10 @@ export async function useDirectoryRelatedLinks(leaf: DirectoryLeaf) {
 
     const { data } = await useAsyncData(key, async (): Promise<DirectoryRelatedLinks> => {
         const catalog = await loadFacetLinkCatalog()
+        const linkOf = (facet: { path: string } & HubFacetLabelSource) => ({
+            path: facet.path,
+            ...hubFacetLabelSource(facet)
+        })
 
         if (leaf.type === 'city') {
             const bucket = catalog?.[leaf.city.prefectureSlug]
@@ -35,23 +43,33 @@ export async function useDirectoryRelatedLinks(leaf: DirectoryLeaf) {
             return {
                 prefectureSpecialties: (bucket?.specialties ?? []).map(facet => ({
                     path: facet.path,
-                    label: facet.label
+                    ...hubFacetLabelSource(facet)
                 })),
                 prefectureLanguages: (bucket?.languages ?? []).map(facet => ({
                     path: facet.path,
-                    label: facet.label
+                    ...hubFacetLabelSource(facet)
                 })),
                 siblingCities: siblingCityLinks(leaf.city, prefecture?.cities ?? []),
+                combinations: combinationFacetLinks(bucket).map(linkOf),
                 samePlace: [],
                 nearbySame: []
             }
         }
 
         const related = relatedFacetLinks(leaf.facet, catalog ?? {})
+        const bucket = catalog?.[leaf.facet.prefectureSlug]
+        // A language page links its specialties in that language, a specialty page its languages.
+        const combinations = leaf.facet.kind === 'language' || leaf.facet.kind === 'specialty'
+            ? combinationFacetLinks(bucket, {
+                locale: leaf.facet.kind === 'language' ? leaf.facet.locale : undefined,
+                specialty: leaf.facet.kind === 'specialty' ? leaf.facet.specialty : undefined
+            })
+            : []
         return {
             prefectureSpecialties: [],
             prefectureLanguages: [],
             siblingCities: [],
+            combinations: combinations.map(linkOf),
             ...related
         }
     })

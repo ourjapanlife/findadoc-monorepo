@@ -8,31 +8,44 @@
             {{ t('search.pageHeading') }}
         </h1>
 
-        <SearchFilterBar v-model:show-map="showMap" />
+        <!--
+            The filters and results come from the query string, so they render in the browser only.
+            The fallback holds their room, so the footer does not jump when they appear.
+        -->
+        <ClientOnly>
+            <template #fallback>
+                <div
+                    class="min-h-screen"
+                    aria-hidden="true"
+                />
+            </template>
+            <SearchFilterBar v-model:show-map="showMap" />
 
-        <div
-            class="page-container flex flex-col gap-6 px-4 py-6 landscape:flex-row landscape:items-start
-                   landscape:gap-8 landscape:px-6"
-        >
-            <!-- List first. The map is opt-in and sits beside the list in landscape, above it in portrait. -->
-            <SearchMapPanel
-                v-if="showMap"
-                class="w-full landscape:order-last landscape:w-[42%] landscape:shrink-0"
-                @select="openDetails"
-                @deselect="closeDetails"
-            />
-            <SearchResultsList class="min-w-0 flex-1" />
-        </div>
+            <div
+                class="page-container flex flex-col gap-6 px-4 py-6 landscape:flex-row landscape:items-start
+                       landscape:gap-8 landscape:px-6"
+            >
+                <!-- List first. The map is opt-in and sits beside the list in landscape, above it in portrait. -->
+                <SearchMapPanel
+                    v-if="showMap"
+                    class="w-full landscape:order-last landscape:w-[42%] landscape:shrink-0"
+                    @select="openDetails"
+                    @deselect="closeDetails"
+                />
+                <SearchResultsList class="min-w-0 flex-1" />
+            </div>
 
-        <SearchDetailsPanel
-            :open="!!searchResultsStore.activeFacility"
-            @close="closeDetails"
-        >
-            <SearchResultDetails
-                v-if="searchResultsStore.activeFacility"
-                :facility="searchResultsStore.activeFacility"
-            />
-        </SearchDetailsPanel>
+            <SearchDetailsPanel
+                :open="!!activeFacility"
+                @close="closeDetails"
+            >
+                <SearchResultDetails
+                    v-if="activeFacility"
+                    :facility="activeFacility"
+                    :filters="searchResultsStore.filters"
+                />
+            </SearchDetailsPanel>
+        </ClientOnly>
     </div>
 </template>
 
@@ -41,13 +54,16 @@ import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter, type LocationQuery, type LocationQueryRaw } from 'vue-router'
 import { useSearchResultsStore } from '~/stores/searchResultsStore'
+import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import { resetSearchDetailsContact, takeSearchDetailsActed, track } from '~/utils/analyticsEvents'
-import { buildSearchQuery, parseSearchQuery, sameSearchQueryState } from '~/utils/searchDirectory'
+import { buildSearchQuery, parseSearchQuery, sameSearchQueryState } from '@findadoc/web-base/utils/searchDirectory'
+import { DEFAULT_OPEN_TIME } from '@findadoc/web-base/utils/searchOpenTime'
 
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const searchResultsStore = useSearchResultsStore()
+const { activeFacility } = useSearchDirectory()
 
 const SHOW_MAP_STORAGE_KEY = 'search.showMap'
 const showMap = ref(false)
@@ -79,15 +95,43 @@ function applyQuery(query: LocationQuery) {
     if (searchResultsStore.selectedPrefecture !== state.prefecture) {
         searchResultsStore.selectedPrefecture = state.prefecture
     }
+    if (searchResultsStore.selectedRegion !== state.region) {
+        searchResultsStore.selectedRegion = state.region
+    }
+    if (searchResultsStore.selectedSpecialtyGroup !== state.specialtyGroup) {
+        searchResultsStore.selectedSpecialtyGroup = state.specialtyGroup
+    }
     if (!sameList(searchResultsStore.selectedSpecialties, state.specialties)) {
         searchResultsStore.selectedSpecialties = state.specialties
+    }
+    if (!sameList(searchResultsStore.selectedCareServices, state.careServices)) {
+        searchResultsStore.selectedCareServices = state.careServices
     }
     if (!sameList(searchResultsStore.selectedLanguages, state.languages)) {
         searchResultsStore.selectedLanguages = state.languages
     }
+    if (searchResultsStore.selectedProfessionalType !== state.professionalType) {
+        searchResultsStore.selectedProfessionalType = state.professionalType
+    }
+    if (searchResultsStore.selectedGender !== state.gender) {
+        searchResultsStore.selectedGender = state.gender
+    }
+    if (searchResultsStore.selectedInsurance !== state.insurance) {
+        searchResultsStore.selectedInsurance = state.insurance
+    }
+    if (!sameList(searchResultsStore.selectedPayments, state.payments)) {
+        searchResultsStore.selectedPayments = state.payments
+    }
+    if (searchResultsStore.sort !== state.sort) {
+        searchResultsStore.sort = state.sort
+    }
+    const openTime = state.openTime ?? DEFAULT_OPEN_TIME
+    if (searchResultsStore.selectedOpenTime !== openTime) {
+        searchResultsStore.selectedOpenTime = openTime
+    }
     searchResultsStore.activeFacilityId = state.facilityId
 
-    // After filters: the store resets the page to 1 whenever they change.
+    // After filters and sort: the store resets the page to 1 whenever they change.
     const page = state.page ?? 1
     if (searchResultsStore.currentPage !== page) {
         searchResultsStore.currentPage = page
@@ -98,7 +142,9 @@ function queryFromStore(): LocationQueryRaw {
     return buildSearchQuery({
         ...searchResultsStore.filters,
         facilityId: searchResultsStore.activeFacilityId,
-        page: searchResultsStore.currentPage
+        page: searchResultsStore.currentPage,
+        sort: searchResultsStore.sort,
+        openTime: searchResultsStore.selectedOpenTime
     })
 }
 
@@ -125,7 +171,8 @@ watch(() => route.query, query => {
 })
 
 watch(queryFromStore, query => {
-    if (sameQuery(query, route.query)) return
+    // The prerendered page has no query string. Only the browser writes the URL.
+    if (import.meta.server || sameQuery(query, route.query)) return
 
     /*
      * Same filters in a different spelling (`DENTISTRY` vs `dentistry`) rewrite in place.
@@ -182,8 +229,6 @@ onMounted(() => {
     } catch {
         // Storage may be unavailable; the map simply starts hidden.
     }
-
-    searchResultsStore.loadDirectory()
 })
 
 watch(showMap, value => {

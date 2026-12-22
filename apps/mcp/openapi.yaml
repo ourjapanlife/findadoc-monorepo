@@ -19,7 +19,7 @@ paths:
       summary: Search healthcare professionals
       description: >-
         Search for individual healthcare professionals in Japan by spoken
-        language, medical specialty, degree, or accepted insurance.
+        language, medical specialty, or degree.
       parameters:
         - name: limit
           in: query
@@ -35,43 +35,41 @@ paths:
           schema:
             type: integer
             minimum: 0
+            maximum: 10000
             default: 0
         - name: spokenLanguages
           in: query
-          description: Filter by spoken language codes (e.g. "en_US"). Use /api/languages for valid values.
+          description: Filter by spoken language codes (e.g. "en_US"). Use /api/languages for valid values. Comma-separated or repeated.
           style: form
           explode: true
           schema:
             type: array
+            maxItems: 5
             items:
               type: string
+              maxLength: 10
         - name: specialties
           in: query
-          description: Filter by medical specialties (e.g. "PEDIATRICS"). Use /api/specialties for valid values.
+          description: Filter by medical specialties (e.g. "PEDIATRICS"). Use /api/specialties for valid values. Comma-separated or repeated.
           style: form
           explode: true
           schema:
             type: array
+            maxItems: 5
             items:
               type: string
+              maxLength: 40
         - name: degrees
           in: query
-          description: Filter by degrees (e.g. "MD", "DO", "PhD").
+          description: Filter by degrees (e.g. "MD", "DO", "PhD"). Comma-separated or repeated.
           style: form
           explode: true
           schema:
             type: array
+            maxItems: 5
             items:
               type: string
-        - name: acceptedInsurance
-          in: query
-          description: Filter by accepted insurance (e.g. "JAPANESE_HEALTH_INSURANCE").
-          style: form
-          explode: true
-          schema:
-            type: array
-            items:
-              type: string
+              maxLength: 10
       responses:
         '200':
           description: Matching healthcare professionals.
@@ -86,6 +84,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/HealthcareProfessional'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '502':
           $ref: '#/components/responses/UpstreamError'
   /api/healthcare-professionals/{id}:
@@ -99,6 +99,7 @@ paths:
           description: The unique ID (UUID) of the healthcare professional.
           schema:
             type: string
+            format: uuid
       responses:
         '200':
           description: The healthcare professional.
@@ -106,6 +107,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthcareProfessional'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '502':
@@ -115,10 +118,9 @@ paths:
       operationId: searchFacilities
       summary: Search healthcare facilities
       description: >-
-        Search for clinics and hospitals in Japan. Note: filtering is currently
-        limited to facility name and associated professional name. To find
-        facilities by language or specialty, search healthcare professionals and
-        look up facilities by their facilityIds.
+        Search for clinics and hospitals in Japan. Filter by prefecture, spoken
+        language, and specialty in one call. There is no city filter; filter by
+        prefecture and narrow by address.cityEn.
       parameters:
         - name: limit
           in: query
@@ -132,22 +134,54 @@ paths:
           schema:
             type: integer
             minimum: 0
+            maximum: 10000
             default: 0
         - name: nameEn
           in: query
           description: Filter by English facility name (partial match).
           schema:
             type: string
+            maxLength: 128
         - name: nameJa
           in: query
           description: Filter by Japanese facility name (partial match).
           schema:
             type: string
+            maxLength: 128
         - name: healthcareProfessionalName
           in: query
           description: Filter to facilities that have a professional matching this name.
           schema:
             type: string
+            maxLength: 128
+        - name: prefecture
+          in: query
+          description: Prefecture as an English key (e.g. Okinawa) or Japanese name (e.g. 沖縄県).
+          schema:
+            type: string
+            maxLength: 20
+        - name: spokenLanguages
+          in: query
+          description: Only facilities where all of these languages are supported (e.g. en_US). Comma-separated or repeated.
+          style: form
+          explode: true
+          schema:
+            type: array
+            maxItems: 5
+            items:
+              type: string
+              maxLength: 10
+        - name: specialties
+          in: query
+          description: Only facilities with a professional in all of these specialties (e.g. INTERNAL_MEDICINE). Comma-separated or repeated.
+          style: form
+          explode: true
+          schema:
+            type: array
+            maxItems: 5
+            items:
+              type: string
+              maxLength: 40
       responses:
         '200':
           description: Matching facilities.
@@ -162,6 +196,8 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/FacilitySummary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '502':
           $ref: '#/components/responses/UpstreamError'
   /api/facilities/{id}:
@@ -175,6 +211,7 @@ paths:
           description: The unique ID (UUID) of the facility.
           schema:
             type: string
+            format: uuid
       responses:
         '200':
           description: The facility.
@@ -182,6 +219,8 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Facility'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '404':
           $ref: '#/components/responses/NotFound'
         '502':
@@ -189,11 +228,22 @@ paths:
   /api/specialties:
     get:
       operationId: listSpecialties
-      summary: List all medical specialties
-      description: Returns all valid values for the specialties filter.
+      summary: List medical specialties and their categories
+      description: >-
+        Returns the valid values for the specialties filter, with English and Japanese names,
+        and the categories that group them (for example MENTAL_HEALTH holds PSYCHIATRY).
+        Search filters on specialties, not categories: to search a category, pass its specialty codes.
+      parameters:
+        - name: category
+          in: query
+          required: false
+          description: Only the specialties in this category, and only this category.
+          schema:
+            type: string
+            enum: [ALLERGY_IMMUNITY_AND_INFECTION, BRAIN_AND_NERVES, CANCER_AND_DIAGNOSTICS, CHILDRENS_HEALTH, COSMETIC_AND_PLASTIC_SURGERY, DENTAL, DERMATOLOGY, DIABETES_HORMONES_AND_KIDNEYS, DIGESTIVE_HEALTH, EMERGENCY_CARE, ENT, EYE_AND_VISION, HEART_AND_CIRCULATION, LGBTQ_CARE, LUNGS_AND_BREATHING, MENS_HEALTH, MENTAL_HEALTH, PHARMACY_AND_GENETICS, PHYSICAL_THERAPY, PRIMARY_CARE, SEXUAL_AND_REPRODUCTIVE_HEALTH, SPORTS_AND_REHAB, SURGERY_AND_ANESTHESIA, WOMENS_HEALTH]
       responses:
         '200':
-          description: All specialties.
+          description: Specialties and categories.
           content:
             application/json:
               schema:
@@ -201,20 +251,37 @@ paths:
                 properties:
                   count:
                     type: integer
+                    description: Number of specialties returned.
                   specialties:
                     type: array
                     items:
-                      type: string
+                      $ref: '#/components/schemas/Specialty'
+                  categories:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SpecialtyCategory'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '502':
           $ref: '#/components/responses/UpstreamError'
   /api/languages:
     get:
       operationId: listLanguages
-      summary: List all spoken languages
-      description: Returns all valid values for the spokenLanguages filter, with human-readable labels.
+      summary: List spoken languages
+      description: >-
+        Returns the valid values for the spokenLanguages filter, with names in English, Japanese,
+        and the language itself. Codes with published true are the search filters the site offers; by default only those are listed.
+      parameters:
+        - name: includeUnpublished
+          in: query
+          required: false
+          description: Also list language codes that are not offered as search filters.
+          schema:
+            type: boolean
+            default: false
       responses:
         '200':
-          description: All languages.
+          description: Languages.
           content:
             application/json:
               schema:
@@ -225,12 +292,9 @@ paths:
                   languages:
                     type: array
                     items:
-                      type: object
-                      properties:
-                        code:
-                          type: string
-                        label:
-                          type: string
+                      $ref: '#/components/schemas/Language'
+        '400':
+          $ref: '#/components/responses/BadRequest'
         '502':
           $ref: '#/components/responses/UpstreamError'
 components:
@@ -241,8 +305,18 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/Error'
+    BadRequest:
+      description: >-
+        A parameter has a value the route or the API does not accept. The error
+        names the field, e.g. "Invalid input: limit.".
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
     UpstreamError:
-      description: The upstream Find a Doc GraphQL API returned an error.
+      description: >-
+        The upstream Find a Doc GraphQL API could not answer. The message is
+        fixed and does not repeat the upstream response.
       content:
         application/json:
           schema:
@@ -259,7 +333,7 @@ components:
         firstName:
           type: string
         middleName:
-          type: string
+          type: ['string', 'null']
         lastName:
           type: string
         locale:
@@ -276,7 +350,7 @@ components:
         addressLine1En:
           type: string
         addressLine2En:
-          type: string
+          type: ['string', 'null']
         prefectureJa:
           type: string
         cityJa:
@@ -284,7 +358,7 @@ components:
         addressLine1Ja:
           type: string
         addressLine2Ja:
-          type: string
+          type: ['string', 'null']
     HealthcareProfessional:
       type: object
       properties:
@@ -303,10 +377,6 @@ components:
           items:
             type: string
         specialties:
-          type: array
-          items:
-            type: string
-        acceptedInsurance:
           type: array
           items:
             type: string
@@ -333,11 +403,23 @@ components:
             website:
               type: ['string', 'null']
             address:
-              $ref: '#/components/schemas/Address'
+              description: Null on an online facility, which has no street address.
+              oneOf:
+                - $ref: '#/components/schemas/Address'
+                - type: 'null'
+        supportedLanguages:
+          type: array
+          description: >-
+            Languages the clinic says it supports, with or without a named
+            doctor. Not every doctor may speak them.
+          items:
+            type: string
         healthcareProfessionalIds:
           type: array
           items:
             type: string
+        verificationStatus:
+          $ref: '#/components/schemas/VerificationStatus'
     Facility:
       type: object
       properties:
@@ -359,23 +441,131 @@ components:
             googleMapsUrl:
               type: string
             address:
-              $ref: '#/components/schemas/Address'
+              description: Null on an online facility, which has no street address.
+              oneOf:
+                - $ref: '#/components/schemas/Address'
+                - type: 'null'
         mapLatitude:
-          type: number
+          type: ['number', 'null']
+          description: Null on an online facility.
         mapLongitude:
-          type: number
+          type: ['number', 'null']
+          description: Null on an online facility.
         healthcareProfessionalIds:
           type: array
           items:
             type: string
         paymentOptions:
-          type: array
+          type: ['array', 'null']
+          description: >-
+            Payment methods the clinic accepts. An empty list or null is
+            unknown, not cash only.
           items:
             type: object
             properties:
               paymentType:
                 type: string
+                enum: ['CASH', 'CREDIT_CARD', 'DEBIT_CARD', 'ELECTRONIC_MONEY', 'QR_CODE']
               paymentBrands:
                 type: ['array', 'null']
                 items:
                   type: string
+                  enum: ['Visa', 'Mastercard', 'American Express', 'JCB', 'Diners Club', 'UnionPay', 'IC', 'PayPay', 'Other']
+        japaneseInsurance:
+          type: ['string', 'null']
+          enum: ['ACCEPTED', 'NOT_ACCEPTED', null]
+          description: >-
+            Whether the clinic takes Japanese public health insurance. Null is
+            unknown. NOT_ACCEPTED means the visit is self-pay.
+        supportedLanguages:
+          type: array
+          description: >-
+            Languages the clinic says it supports, with or without a named
+            doctor. Not every doctor may speak them.
+          items:
+            type: string
+        openingHours:
+          type: array
+          description: >-
+            Opening hours in Japan time. An empty list is unknown. Once any
+            block is known, a day with no block is closed, public holidays
+            included.
+          items:
+            type: object
+            additionalProperties: false
+            required: ['day', 'opens', 'closes']
+            properties:
+              day:
+                type: string
+                enum: ['MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY', 'SUNDAY', 'PUBLIC_HOLIDAY']
+              opens:
+                type: string
+                description: HH:MM, 24-hour clock.
+              closes:
+                type: string
+                description: HH:MM, 24-hour clock. May be 24:00.
+        additionalInfoEn:
+          type: ['string', 'null']
+          description: Short visitor note in English. Set together with additionalInfoJa.
+        additionalInfoJa:
+          type: ['string', 'null']
+          description: Short visitor note in Japanese. Set together with additionalInfoEn.
+        verificationStatus:
+          $ref: '#/components/schemas/VerificationStatus'
+    VerificationStatus:
+      type: string
+      enum: ['CONFIRMED', 'UNVERIFIED', 'UNVERIFIED_LOCATION']
+      description: >-
+        CONFIRMED means a moderator or the clinic confirmed the listing.
+        UNVERIFIED (often a clinic imported from a public list) and
+        UNVERIFIED_LOCATION mean it has not been confirmed: check the details
+        with the clinic before relying on them.
+    Specialty:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Value for the specialties filter, e.g. PSYCHIATRY.
+        nameEn:
+          type: string
+        nameJa:
+          type: string
+        categories:
+          type: array
+          description: Categories this specialty is grouped under. May be empty.
+          items:
+            type: string
+    SpecialtyCategory:
+      type: object
+      properties:
+        code:
+          type: string
+          description: A category code, e.g. MENTAL_HEALTH.
+        nameEn:
+          type: string
+        nameJa:
+          type: string
+        specialties:
+          type: array
+          description: Specialty codes in this category.
+          items:
+            type: string
+    Language:
+      type: object
+      properties:
+        code:
+          type: string
+          description: Value for the spokenLanguages filter, e.g. en_US.
+        nameEn:
+          type: string
+        nameJa:
+          type: string
+        nameNative:
+          type: string
+          description: The language in its own name, e.g. 日本語.
+        published:
+          type: boolean
+          description: >-
+            True when the code is a search filter the site offers. Another code
+            is not offered as a filter, but it still matches the few
+            professionals who list it.

@@ -1,10 +1,10 @@
 import type { HealthcareProfessional, LocalizedName } from '@findadoc/graphql'
-import { FACILITY_ID_SEPARATOR, facilityIdFromSlugParam, slugifySegment } from './clinicPath'
-import { SITE_TITLE } from './site'
+import { FACILITY_ID_SEPARATOR, facilityIdFromSlugParam, slugifySegment } from '@findadoc/web-base/utils/clinicPath'
+import { directoryDocumentTitle } from '@findadoc/web-base/utils/site'
 
 /**
  * Same `--` join as clinic URLs: professional IDs are UUIDs, so a single hyphen
- * between slug and id cannot be parsed. Issue #1790 wrote `/doctor/[slug]-[id]`.
+ * between slug and id cannot be parsed.
  */
 export const DOCTOR_ID_SEPARATOR = FACILITY_ID_SEPARATOR
 
@@ -18,6 +18,7 @@ export const professionalIdFromSlugParam = facilityIdFromSlugParam
 
 /**
  * Slug source: English name when present, then Japanese, then the first locale.
+ * The slug stays romanised in every locale; `/ja-JP` is only a prefix.
  */
 export function professionalSlugName(names: readonly LocalizedName[] | null | undefined): string {
     const english = names?.find(name => name.locale === 'en_US')
@@ -37,21 +38,7 @@ export function professionalPath(professional: Pick<HealthcareProfessional, 'id'
     return `/doctor/${slug}${DOCTOR_ID_SEPARATOR}${professional.id}`
 }
 
-/**
- * Document title *before* `formatPageTitle` adds the brand suffix, so the
- * branded result stays within 60 characters.
- */
-export function professionalDocumentTitle(name: string): string {
-    const maxName = 60 - ` · ${SITE_TITLE}`.length
-    const trimmed = name.trim()
-
-    if (trimmed.length <= maxName) {
-        return trimmed
-    }
-
-    if (maxName <= 1) {
-        return '…'
-    }
-
-    return `${trimmed.slice(0, maxName - 1).trimEnd()}…`
+/** The title of a doctor page before `formatPageTitle` adds the brand: see `directoryDocumentTitle`. */
+export function professionalDocumentTitle(name: string, city = '', localeCode = 'en-US'): string {
+    return directoryDocumentTitle(name, city, localeCode)
 }

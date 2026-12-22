@@ -1,5 +1,6 @@
 import enUS from '../../i18n/locales/en.json' with { type: 'json' }
-import { test, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './fixtures'
 
 test.describe('NPO disclosure page', () => {
     test('is reachable from the footer on desktop', async ({ page }) => {
@@ -9,7 +10,7 @@ test.describe('NPO disclosure page', () => {
         await expect(page).toHaveURL(/\/npo/)
     })
 
-    test('shows the registered name and registration number', async ({ page }) => {
+    test('shows the registered name and corporate number', async ({ page }) => {
         await page.goto('/npo')
         await expect(page.getByTestId('npo-entity-name')).toHaveText(enUS.footer.copyright)
         await expect(page.getByTestId('npo-registration-number')).toHaveText('9011005010215')
@@ -30,7 +31,7 @@ test.describe('NPO disclosure page', () => {
         await expect(page.locator('a[href*="forms.gle"]')).toHaveCount(0)
     })
 
-    test('the registration number is plain text, not a link', async ({ page }) => {
+    test('the corporate number is plain text, not a link', async ({ page }) => {
         await page.goto('/npo')
         await expect(page.getByTestId('npo-registration-number').locator('a')).toHaveCount(0)
     })

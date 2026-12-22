@@ -1,6 +1,7 @@
 import { gql } from 'graphql-request'
 import type { HealthcareProfessional as GqlHealthcareProfessional } from '@findadoc/graphql'
 import { gqlClient } from '../graphql.js'
+import { isNotFound } from './upstreamError.js'
 
 // Shared GraphQL logic for healthcare professionals. Both the MCP tools
 // (src/tools/*) and the REST routes (src/rest.ts) call these functions so the
@@ -18,7 +19,6 @@ const PROFESSIONAL_FIELDS = gql`
         spokenLanguages
         degrees
         specialties
-        acceptedInsurance
         facilityIds
         additionalInfoForPatients
     }
@@ -52,7 +52,6 @@ export type HealthcareProfessional = Pick<
     | 'spokenLanguages'
     | 'degrees'
     | 'specialties'
-    | 'acceptedInsurance'
     | 'facilityIds'
     | 'additionalInfoForPatients'
 >
@@ -63,7 +62,6 @@ export interface SearchProfessionalsParams {
     spokenLanguages?: string[]
     specialties?: string[]
     degrees?: string[]
-    acceptedInsurance?: string[]
 }
 
 export interface SearchProfessionalsResult {
@@ -82,7 +80,6 @@ export async function searchHealthcareProfessionals(
     if (params.spokenLanguages?.length) { filters.spokenLanguages = params.spokenLanguages }
     if (params.specialties?.length) { filters.specialties = params.specialties }
     if (params.degrees?.length) { filters.degrees = params.degrees }
-    if (params.acceptedInsurance?.length) { filters.acceptedInsurance = params.acceptedInsurance }
 
     const data = await gqlClient.request<{
         healthcareProfessionals: HealthcareProfessional[]
@@ -95,11 +92,17 @@ export async function searchHealthcareProfessionals(
     }
 }
 
+/** The professional, or null when the API has no public professional with that id. */
 export async function getHealthcareProfessional(id: string): Promise<HealthcareProfessional | null> {
-    const data = await gqlClient.request<{ healthcareProfessional: HealthcareProfessional | null }>(
-        GET_HEALTHCARE_PROFESSIONAL,
-        { id }
-    )
+    try {
+        const data = await gqlClient.request<{ healthcareProfessional: HealthcareProfessional | null }>(
+            GET_HEALTHCARE_PROFESSIONAL,
+            { id }
+        )
 
-    return data.healthcareProfessional
+        return data.healthcareProfessional
+    } catch (error) {
+        if (isNotFound(error)) { return null }
+        throw error
+    }
 }

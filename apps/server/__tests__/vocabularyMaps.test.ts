@@ -135,6 +135,14 @@ describe('resolveSearchCity', () => {
         })).toMatchObject({ status: 'mapped', value: { nameEn: 'Nozawaonsen', nameJa: '野沢温泉村' } })
     })
 
+    it('keeps the 府 of 府中 when it starts the address (#21)', () => {
+        expect(resolveFacilityLocation({ prefectureEn: 'Tokyo', cityEn: '', cityJa: '', addressLine1Ja: '府中市武蔵台2-6-1' }))
+            .toMatchObject({ status: 'mapped', value: { nameEn: 'Fuchu', nameJa: '府中市' } })
+        expect(resolveFacilityLocation({ prefectureEn: 'Hiroshima', cityEn: '', cityJa: '', addressLine1Ja: '府中町青崎南2-15' }))
+            .toMatchObject({ status: 'mapped', value: { nameJa: '府中町' } })
+        expect(mappedCity('Osaka', 'Osaka', '府大阪市')).toMatchObject({ nameJa: '大阪市' })
+    })
+
     it('refuses a municipality that is not in the official list', () => {
         expect(city('Hokkaido', 'Foo', 'フー市')).toEqual({ status: 'needs_review', reason: 'unmapped' })
         expect(city('Hokkaido', 'Esashi', '枝幸町')).toEqual({ status: 'needs_review', reason: 'unmapped' })
@@ -273,5 +281,18 @@ describe('vocabularyCities', () => {
             expect(searchCity.lgCode).toMatch(/^\d{6}$/)
             expect(searchCity.nameEn).not.toMatch(/city|ward|district/i)
         }
+    })
+
+    it('names a same-reading town or village by its kind, and keeps the code only when the kind matches (#228)', () => {
+        const cities = vocabularyCities()
+        const coded = cities.filter(searchCity => /\d/.test(searchCity.nameEn))
+
+        expect(cities).toContainEqual({ lgCode: '133621', prefectureEn: 'Tokyo', nameEn: 'Toshima Village', nameJa: '利島村' })
+        expect(cities).toContainEqual({ lgCode: '016616', prefectureEn: 'Hokkaido', nameEn: 'Kushiro Town', nameJa: '釧路町' })
+        expect(cities).toContainEqual({ lgCode: '016934', prefectureEn: 'Hokkaido', nameEn: 'Shibetsu Town', nameJa: '標津町' })
+        expect(cities).toContainEqual({ lgCode: '204251', prefectureEn: 'Nagano', nameEn: 'Kiso Village', nameJa: '木祖村' })
+        expect(cities).toContainEqual({ lgCode: '393631', prefectureEn: 'Kochi', nameEn: 'Tosa Town', nameJa: '土佐町' })
+        // 江差町 is also a town, so Town cannot tell 枝幸町 apart.
+        expect(coded).toEqual([{ lgCode: '015148', prefectureEn: 'Hokkaido', nameEn: 'Esashi 015148', nameJa: '枝幸町' }])
     })
 })

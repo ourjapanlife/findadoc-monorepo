@@ -1,0 +1,175 @@
+name: Infra
+
+on:
+  # Runs only when a stack or something a Lambda is bundled from changes. Tests outside infra are not
+  # bundled; infra/test runs in the synth job.
+  pull_request:
+    paths: &paths
+      - infra/**
+      # The API, migration, purge and MCP Lambdas are bundled from these apps and the shared packages.
+      - apps/server/**
+      - '!apps/server/__tests__/**'
+      - '!apps/server/docs/**'
+      - apps/mcp/**
+      - '!apps/mcp/tests/**'
+      - packages/graphql/**
+      - packages/utils/**
+      - packages/tsconfig/**
+      # Read by the site rule tests.
+      - packages/web-base/i18n/localeList.ts
+      - apps/web/public/404.md
+      # Workspace and CI setup.
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - package.json
+      - .nvmrc
+      - .github/actions/setup/**
+      - .github/workflows/infra.yml
+      - .github/scripts/check-site-urls.sh
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  synth:
+    name: CDK synth
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: infra-synth-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      # CDK bundles the API Lambdas, which import the shared packages' dist/.
+      - name: Build shared packages
+        run: |
+          pnpm --filter @findadoc/graphql build
+          pnpm --filter @findadoc/utils build
+
+      # No AWS credentials here. Lookups come from the committed cdk.context.json,
+      # so a new lookup that is not in that file fails the check.
+      - name: Site rule tests
+        run: pnpm --filter @findadoc/infra test
+
+      - name: Synth
+        run: pnpm --filter @findadoc/infra synth --quiet
+
+      # Synth builds each Lambda bundle but never loads one. A bundle that does not parse
+      # (a package declaring the banner's createRequire again) deploys and answers 502.
+      - name: Check the Lambda bundles parse
+        run: |
+          shopt -s nullglob
+          bundles=(infra/cdk.out/asset.*/index.mjs)
+          if [ ${#bundles[@]} -eq 0 ]; then echo "No Lambda bundles in cdk.out"; exit 1; fi
+          for bundle in "${bundles[@]}"; do node --check "$bundle"; done
+
+  deploy:
+    name: CDK deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # A first CloudFront distribution, or a rollback that deletes a VPC Lambda's network
+    # interfaces, can each take 20+ minutes. A timeout mid-deploy leaves stacks half-done.
+    timeout-minutes: 60
+    # Never cancel a deploy halfway. Queue the next one behind it.
+    concurrency:
+      group: infra-deploy
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+      # Starts the Web and Admin workflows after the deploy.
+      actions: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      # The role trusts only this repository's main branch. It is created by the
+      # FindadocGithubDeploy stack in infra/.
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::677501681118:role/findadoc-github-cdk-deploy
+          aws-region: ap-northeast-1
+
+      # CDK bundles the API Lambdas, which import the shared packages' dist/.
+      - name: Build shared packages
+        run: |
+          pnpm --filter @findadoc/graphql build
+          pnpm --filter @findadoc/utils build
+
+      # FindadocGithubDeploy goes first, on its own. It decides which regions' bootstrap
+      # roles this role may assume, and deploy --all publishes every stack's assets before
+      # it deploys any stack. A new region (us-east-1 for CloudFront) has to be allowed first.
+      - name: Deploy the CI role
+        run: pnpm --filter @findadoc/infra run deploy FindadocGithubDeploy --require-approval never
+
+      - name: Deploy
+        run: pnpm --filter @findadoc/infra run deploy --all --require-approval never
+
+      # Amplify rules cannot be tested before deploy: previews use the production app's rules.
+      # Fails on a wrong status or a redirect loop on the live site. The slashed URLs come from the
+      # web build, which deploys on its own, so the Web workflow checks those.
+      - name: Check the live site rules
+        run: bash .github/scripts/check-site-urls.sh https://www.findadoc.jp
+        env:
+          SLASHED: '0'
+          NOT_FOUND_PAGE: '1'
+          APEX_URL: https://findadoc.jp
+
+      # Amplify applies new custom headers only when the site is next published, so publish main again.
+      - name: Publish the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run web.yml --ref main
+
+      # The same for the admin app.
+      - name: Publish the admin app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run admin.yml --ref main
+
+      # And for the clinics app.
+      - name: Publish the clinics app
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run clinics.yml --ref main
+
+      # And for the book app.
+      - name: Publish the book app
+        if: vars.BOOK_APP_DEPLOYED == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run book.yml --ref main
+
+  headers:
+    name: Check the live headers
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # Waits out the Web run, which can queue behind another one and then prerender for half an hour.
+    timeout-minutes: 75
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Passes once any Web run published after the deploy. A newer push to main can replace the run
+      # the deploy started while it waits; that newer run publishes instead.
+      - name: Wait for the new headers on the live site
+        run: bash .github/scripts/check-site-urls.sh https://www.findadoc.jp
+        env:
+          SLASHED: '0'
+          HEADERS: '1'
+          ATTEMPTS: '45'
+          WAIT_SECONDS: '90'

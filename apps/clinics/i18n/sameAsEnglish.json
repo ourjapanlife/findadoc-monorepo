@@ -1,0 +1,51 @@
+{
+  "all": [
+    "bookingPage.options.backupContactChannel.line",
+    "bookingPage.options.backupContactChannel.messenger",
+    "bookingPage.options.backupContactChannel.whatsapp",
+    "bookingPage.options.paymentMethod.payPay",
+    "bookingPage.placeholders.age",
+    "bookingPage.placeholders.email",
+    "bookingPage.placeholders.phone",
+    "clinicDashboard.payment.payPay",
+    "clinicsApp.name",
+    "listing.claim.documentKinds.insuranceDesignation.name",
+    "listing.claim.documentKinds.registryCertificate.name",
+    "listing.profile.registrationNumber",
+    "paymentOptions.brands.americanExpress",
+    "paymentOptions.brands.dinersClub",
+    "paymentOptions.brands.jcb",
+    "paymentOptions.brands.mastercard",
+    "paymentOptions.brands.payPay",
+    "paymentOptions.brands.unionPay",
+    "paymentOptions.brands.visa"
+  ],
+  "fr": [
+    "bookingPage.dateLabel",
+    "bookingPage.durationMinutes",
+    "bookingPage.options.consultationLanguage.tl"
+  ],
+  "de": [
+    "bookingPage.options.consultationLanguage.tl",
+    "clinicDashboard.export.columns.status",
+    "clinicDashboard.tabs.team"
+  ],
+  "it": [
+    "bookingPage.options.consultationLanguage.tl",
+    "clinicDashboard.export.values.no"
+  ],
+  "tl": [
+    "bookingPage.options.consultationLanguage.tl",
+    "bookingPage.options.paymentMethod.creditCard",
+    "bookingPage.regionNotice.email",
+    "bookingPage.regionNotice.website",
+    "clinicDashboard.payment.card",
+    "paymentOptions.types.cash",
+    "paymentOptions.types.creditCard",
+    "paymentOptions.types.debitCard"
+  ],
+  "id": [
+    "bookingDashboard.columns.status",
+    "bookingPage.regionNotice.email"
+  ]
+}

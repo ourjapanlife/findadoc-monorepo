@@ -16,7 +16,7 @@
 </template>
 
 <script setup lang="ts">
-import type { FacilitySearchResult } from '~/utils/searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 defineProps<{
     facilities: FacilitySearchResult[]

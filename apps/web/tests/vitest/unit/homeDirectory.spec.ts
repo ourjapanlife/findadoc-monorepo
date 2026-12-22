@@ -2,14 +2,21 @@
 import { expect } from 'chai'
 import {
     ALL_PREFECTURES,
+    allPrefectureHubs,
     areaPrefectureLink,
     categorySpecialtyLink,
     homeAreaPrefectures,
+    HOME_POPULAR_LANGUAGE_LIMIT,
+    HOME_POPULAR_LIMIT,
+    homePopularLinks,
+    prefectureOptionLabel,
     SEARCHABLE_LANGUAGES,
     TOP_PREFECTURES,
+    totalFacilities,
     type PrefectureEntry
 } from '@/utils/homeDirectory'
 import { Specialty, Locale } from '@findadoc/graphql'
+import { listPrefectureJapanEn, listPrefectureJapanJa } from '@findadoc/web-base/utils/prefectureNames'
 
 function prefecture(name: string): PrefectureEntry {
     const entry = ALL_PREFECTURES.find(item => item.name === name)
@@ -21,6 +28,70 @@ function prefecture(name: string): PrefectureEntry {
 
 const tokyo = prefecture('Tokyo')
 const osaka = prefecture('Osaka')
+
+describe('ALL_PREFECTURES', () => {
+    // The hand-measured fallback had no Hiroshima, so the pickers dropped it.
+    it('lists every prefecture once, in code order, with its standard names', () => {
+        expect(ALL_PREFECTURES.map(entry => entry.name)).to.deep.equal([...listPrefectureJapanEn])
+        expect(ALL_PREFECTURES.map(entry => entry.nameJa)).to.deep.equal([...listPrefectureJapanJa])
+    })
+
+    it('writes no count by hand', () => {
+        expect(ALL_PREFECTURES.every(entry => entry.approximateFacilities === undefined)).to.equal(true)
+    })
+})
+
+describe('allPrefectureHubs', () => {
+    it('lists every generated prefecture hub north to south, whatever its size', () => {
+        const hubs = allPrefectureHubs(['/tokyo', '/saga', '/aomori', '/iwate'])
+
+        expect(hubs.map(entry => entry.name)).to.deep.equal(['Aomori', 'Iwate', 'Tokyo', 'Saga'])
+    })
+
+    it('leaves out a prefecture this build has no hub for', () => {
+        expect(allPrefectureHubs(['/tokyo']).map(entry => entry.name))
+            .to.deep.equal(['Tokyo'])
+    })
+
+    it('lists nothing outside generate', () => {
+        expect(allPrefectureHubs(null)).to.deep.equal([])
+    })
+
+    it('starts from every prefecture, so a generated hub missing from the stats is still listed', () => {
+        expect(allPrefectureHubs(['/tokyo', '/osaka']).map(entry => entry.name)).to.deep.equal(['Tokyo', 'Osaka'])
+    })
+})
+
+describe('prefectureOptionLabel', () => {
+    it('shows the count only when the directory gave one', () => {
+        expect(prefectureOptionLabel({ name: 'Hiroshima', nameJa: '広島県', approximateFacilities: 24 }, 'en-US'))
+            .to.equal('Hiroshima (24)')
+        expect(prefectureOptionLabel({ name: 'Hiroshima', nameJa: '広島県', approximateFacilities: 24 }, 'ja-JP'))
+            .to.equal('広島県 (24)')
+        expect(prefectureOptionLabel({ name: 'Hiroshima', nameJa: '広島県' }, 'en-US')).to.equal('Hiroshima')
+    })
+
+    it('uses the place name in Simplified characters for Chinese readers and romaji for the rest, as the hubs do', () => {
+        const entry = { name: 'Tokyo', nameJa: '東京都' }
+
+        expect(prefectureOptionLabel(entry, 'zh-CN')).to.equal('东京都')
+        expect(prefectureOptionLabel(entry, 'ko-KR')).to.equal('Tokyo')
+        expect(prefectureOptionLabel(entry, 'vi-VN')).to.equal('Tokyo')
+    })
+})
+
+describe('totalFacilities', () => {
+    it('sums a region only when every prefecture has a count', () => {
+        expect(totalFacilities([
+            { name: 'Osaka', nameJa: '大阪府', approximateFacilities: 30 },
+            { name: 'Kyoto', nameJa: '京都府', approximateFacilities: 12 }
+        ])).to.equal(42)
+        expect(totalFacilities([
+            { name: 'Osaka', nameJa: '大阪府', approximateFacilities: 30 },
+            { name: 'Kyoto', nameJa: '京都府' }
+        ])).to.equal(undefined)
+    })
+})
 
 describe('areaPrefectureLink', () => {
     it('points at the prefecture hub when generate has not filtered the list', () => {
@@ -53,13 +124,13 @@ describe('homeAreaPrefectures', () => {
     })
 
     it('keeps volume order among hubs this generate actually built', () => {
-        expect(homeAreaPrefectures(['/hokkaido', '/tokyo']).map(entry => entry.name))
-            .to.deep.equal(['Tokyo', 'Hokkaido'])
+        expect(homeAreaPrefectures(['/osaka', '/tokyo']).map(entry => entry.name))
+            .to.deep.equal(['Tokyo', 'Osaka'])
     })
 
     it('falls back to generated hubs outside the top eight when the seed missed them', () => {
-        expect(homeAreaPrefectures(['/kanagawa']).map(entry => entry.name))
-            .to.deep.equal(['Kanagawa'])
+        expect(homeAreaPrefectures(['/hiroshima']).map(entry => entry.name))
+            .to.deep.equal(['Hiroshima'])
     })
 
     it('keeps the static top eight when generate found no hubs', () => {
@@ -95,5 +166,59 @@ describe('SEARCHABLE_LANGUAGES', () => {
         expect(SEARCHABLE_LANGUAGES.indexOf(Locale.KoKr)).to.be.lessThan(
             SEARCHABLE_LANGUAGES.indexOf(Locale.TlPh)
         )
+    })
+})
+
+describe('homePopularLinks (#344, #368)', () => {
+    it('links only the gender pages this build generated, in area order, female first', () => {
+        const links = homePopularLinks(
+            ['/osaka/male-doctors', '/tokyo/dentistry', '/tokyo/male-doctors', '/tokyo/female-doctors'],
+            [tokyo, osaka]
+        )
+
+        expect(links.map(link => link.path)).to.deep.equal([
+            '/tokyo/female-doctors',
+            '/tokyo/male-doctors',
+            '/osaka/male-doctors'
+        ])
+    })
+
+    it('leads with the English-speaking pages this build generated', () => {
+        const links = homePopularLinks(
+            ['/osaka/english-speaking', '/tokyo/female-doctors', '/tokyo/english-speaking', '/osaka/korean-speaking'],
+            [tokyo, osaka]
+        )
+
+        expect(links.map(link => link.path)).to.deep.equal([
+            '/tokyo/english-speaking',
+            '/osaka/english-speaking',
+            '/tokyo/female-doctors'
+        ])
+        expect(links.at(0)).to.include({ kind: 'language', locale: Locale.EnUs })
+    })
+
+    it('keeps room for gender pages and stays within the limit', () => {
+        const areas = homeAreaPrefectures(null)
+        const generated = areas.flatMap(area => {
+            const slug = area.name.toLowerCase()
+            return [`/${slug}/english-speaking`, `/${slug}/female-doctors`, `/${slug}/male-doctors`]
+        })
+        const links = homePopularLinks(generated, areas)
+
+        expect(links).to.have.length(HOME_POPULAR_LIMIT)
+        expect(links.filter(link => link.kind === 'language')).to.have.length(HOME_POPULAR_LANGUAGE_LIMIT)
+        expect(links.slice(HOME_POPULAR_LANGUAGE_LIMIT).every(link => link.kind === 'gender')).to.equal(true)
+    })
+
+    it('shows nothing when generate built no language or gender page', () => {
+        expect(homePopularLinks([], [tokyo, osaka])).to.deep.equal([])
+    })
+
+    it('offers Tokyo outside generate, where the list is unknown', () => {
+        expect(homePopularLinks(null, [osaka, tokyo]).map(link => link.path)).to.deep.equal([
+            '/tokyo/english-speaking',
+            '/tokyo/female-doctors',
+            '/tokyo/male-doctors'
+        ])
     })
 })

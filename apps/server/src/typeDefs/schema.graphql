@@ -8,19 +8,47 @@ type Facility {
   nameEn: String!
   """Name of the facility in Japanese."""
   nameJa: String!
+  """
+  True only when a moderator selected online (no street address).
+  Default is false. Address, city, and map are not required when true.
+  """
+  online: Boolean!
   """Contact information for the facility."""
   contact: Contact!
-  """Latitude coordinate for map placement."""
-  mapLatitude: Float!
-  """Longitude coordinate for map placement."""
-  mapLongitude: Float!
+  """
+  Latitude for map placement.
+  Null on an online facility (no street address / no pin).
+  """
+  mapLatitude: Float
+  """
+  Longitude for map placement.
+  Null on an online facility (no street address / no pin).
+  """
+  mapLongitude: Float
   """IDs of healthcare professionals associated with this facility."""
   healthcareProfessionalIds: [ID!]!
+  """
+  True once the clinic owner has saved booking settings for this facility.
+  The clinic page shows Book, and patients may book, only then.
+  """
+  bookingEnabled: Boolean!
+  """
+  Languages this facility advertises without a named professional.
+  Only values from the published language list. Storing these does not create a healthcare professional.
+  """
+  supportedLanguages: [Locale!]!
+  """
+  Services this facility offers, from the controlled list. An empty list is unknown, and readers see nothing.
+  """
+  careServices: [CareService!]!
   """ISO 8601 timestamp of when this facility was created."""
   createdDate: String!
   """ISO 8601 timestamp of the last update to this facility."""
   updatedDate: String!
-  """The payment methods accepted by this facility."""
+  """
+  Payment methods this facility accepts (#20). An empty list is unknown, not cash only.
+  Brands come from a controlled list for each type.
+  """
   paymentOptions: [PaymentOption!]
   """City this facility is published under. Null until a city we own is chosen."""
   cityId: ID
@@ -32,6 +60,49 @@ type Facility {
   source: FacilitySource
   """Whether the location is confirmed. Unresolved rows are UNVERIFIED_LOCATION."""
   verificationStatus: FacilityVerificationStatus!
+  """Whether this clinic takes Japanese public health insurance. Null is unknown."""
+  japaneseInsurance: JapaneseInsurance
+  """
+  Internal moderator note on where japaneseInsurance came from: a link, or a call.
+  Null for anyone who cannot edit facilities, and when there is no note.
+  """
+  japaneseInsuranceSource: String
+  """
+  Published opening hours in Japan time (#294). An empty list is unknown, and readers see nothing.
+  Once any block is known, a day with no block is closed, public holidays included.
+  """
+  openingHours: [OpeningHours!]!
+  """Short note for visitors in English (#294). Set together with additionalInfoJa, or neither."""
+  additionalInfoEn: String
+  """Short note for visitors in Japanese (#294). Set together with additionalInfoEn, or neither."""
+  additionalInfoJa: String
+  """
+  When a moderator archived this facility. Null while it is active.
+  Archived facilities are hidden from the public, and only moderators can read them.
+  """
+  archivedAt: String
+  """Why a moderator archived this facility. Null when active, and for anyone who cannot edit facilities."""
+  archivedReason: String
+  """
+  When a moderator hid this facility. Null while it is listed.
+  A hidden facility is left out of public directory reads but still takes bookings, and only moderators can read it.
+  """
+  hiddenAt: String
+  """Why a moderator hid this facility. Null when listed, and for anyone who cannot edit facilities."""
+  hiddenReason: String
+}
+
+"""
+Which records a moderation list returns. Archived records are kept but hidden from the public.
+Only ACTIVE is open to everyone. ARCHIVED and ALL need the scope to edit that kind of record.
+"""
+enum ArchiveFilter {
+  """Records that are not archived. The default."""
+  ACTIVE
+  """Only archived records."""
+  ARCHIVED
+  """Active and archived records."""
+  ALL
 }
 
 """Input for creating a new facility."""
@@ -40,15 +111,31 @@ input CreateFacilityInput {
   nameEn: String!
   """Name of the facility in Japanese."""
   nameJa: String!
+  """
+  Optional. Set true only for an online facility with no street address.
+  Omit or false for a normal facility. Defaults to false.
+  When true, address, city, and map may be omitted.
+  """
+  online: Boolean
   """Contact information for the facility."""
   contact: ContactInput!
-  """Latitude coordinate for map placement."""
-  mapLatitude: Float!
-  """Longitude coordinate for map placement."""
-  mapLongitude: Float!
+  """
+  Latitude for map placement.
+  Required for a normal facility (a real pin, not 0). Omit for an online facility; stored as null.
+  """
+  mapLatitude: Float
+  """
+  Longitude for map placement.
+  Required for a normal facility (a real pin, not 0). Omit for an online facility; stored as null.
+  """
+  mapLongitude: Float
   """IDs of healthcare professionals to associate with this facility."""
   healthcareProfessionalIds: [ID!]
-  """Payment options for the facility, Type and Brand"""
+  """Published languages this facility advertises. Does not create a professional."""
+  supportedLanguages: [Locale!]
+  """Services from the controlled list, each once. Omit or send [] for unknown."""
+  careServices: [CareService!]
+  """Payment types and brands from the controlled list. Each type once. An empty list is unknown."""
   paymentOptions: [PaymentOptionsInput!]
   """Id of a city in the vocabulary. Publishing under a city requires this."""
   cityId: ID
@@ -58,6 +145,16 @@ input CreateFacilityInput {
   source: FacilitySource
   """CONFIRMED requires cityId. Omit this to leave an unresolved facility as UNVERIFIED_LOCATION."""
   verificationStatus: FacilityVerificationStatus
+  """Omit to leave it unknown."""
+  japaneseInsurance: JapaneseInsurance
+  """Optional. A link, or a short note such as a call to the clinic. At most 500 characters."""
+  japaneseInsuranceSource: String
+  """Opening hours from the clinic's site or a call, never from Places. Omit or send [] for unknown."""
+  openingHours: [OpeningHoursInput!]
+  """Visitor note in English, at most 1000 characters. Send with additionalInfoJa."""
+  additionalInfoEn: String
+  """Visitor note in Japanese, at most 1000 characters. Send with additionalInfoEn."""
+  additionalInfoJa: String
 }
 
 """Input for updating an existing facility. All fields are optional — only provided fields are updated."""
@@ -66,15 +163,24 @@ input UpdateFacilityInput {
   nameEn: String
   """Updated name of the facility in Japanese."""
   nameJa: String
+  """
+  Optional. Set true only for an online facility with no street address.
+  Omit to leave the stored value unchanged.
+  """
+  online: Boolean
   """Updated contact information."""
   contact: ContactInput
-  """Updated latitude coordinate."""
+  """Updated latitude coordinate. Cleared when the facility becomes online."""
   mapLatitude: Float
-  """Updated longitude coordinate."""
+  """Updated longitude coordinate. Cleared when the facility becomes online."""
   mapLongitude: Float
   """Healthcare professional relationships to add, update, or remove."""
   healthcareProfessionalIds: [Relationship!]
-  """Payment options for the facility, Type and Brand"""
+  """Replacement published language list. An empty list clears it. Does not create a professional."""
+  supportedLanguages: [Locale!]
+  """Replacement service list, each once. An empty list clears it back to unknown."""
+  careServices: [CareService!]
+  """Payment types and brands from the controlled list. Each type once. An empty list is unknown."""
   paymentOptions: [PaymentOptionsInput!]
   """Id of a city in the vocabulary. Null clears the city and marks the row unresolved."""
   cityId: ID
@@ -84,6 +190,22 @@ input UpdateFacilityInput {
   source: FacilitySource
   """CONFIRMED requires a cityId on the facility."""
   verificationStatus: FacilityVerificationStatus
+  """
+  Send with japaneseInsuranceSource. Null with a null source clears it back to unknown.
+  Omit both to leave the stored value unchanged.
+  """
+  japaneseInsurance: JapaneseInsurance
+  """Optional. A link, or a short note such as a call to the clinic. At most 500 characters."""
+  japaneseInsuranceSource: String
+  """Replacement opening hours. An empty list clears them back to unknown."""
+  openingHours: [OpeningHoursInput!]
+  """
+  Send with additionalInfoJa. Null or blank in both clears the note.
+  Omit both to leave the stored note unchanged.
+  """
+  additionalInfoEn: String
+  """Send with additionalInfoEn."""
+  additionalInfoJa: String
 }
 
 """Search filters for querying facilities. All filters are combined with AND logic."""
@@ -109,8 +231,9 @@ input FacilitySearchFilters {
   """
   prefecture: String
   """
-  Only return facilities with at least one healthcare professional who speaks all of these languages.
-  Combined with specialties, the same professional must match both.
+  Only return facilities that advertise every one of these languages.
+  A facility matches when supportedLanguages includes them all, or when one professional speaks them all.
+  Combined with specialties, the same professional must match both. Facility-level languages do not.
   """
   spokenLanguages: [Locale!]
   """
@@ -118,6 +241,8 @@ input FacilitySearchFilters {
   Combined with spokenLanguages, the same professional must match both.
   """
   specialties: [Specialty!]
+  """Active (the default), archived, or both. ARCHIVED and ALL are for moderators."""
+  archive: ArchiveFilter
   """Filter by creation date (ISO 8601)."""
   createdDate: String
   """Filter by last updated date (ISO 8601)."""
@@ -148,10 +273,15 @@ type HealthcareProfessional {
   licenseReview: LicenseReviewStatus
   """Suggestion for a dual license. A moderator decides whether to apply it."""
   licenseRecommendation: String
+  """NEEDS_REVIEW means the backfill guessed or could not fill one of the two names (#282)."""
+  nameReview: NameReviewStatus
+  """
+  The professional's gender (#224). UNKNOWN until a moderator sets it from a source.
+  Doctor pages show MALE and FEMALE only; UNSPECIFIED and UNKNOWN show nothing.
+  """
+  gender: Gender!
   """Medical specialties practiced."""
   specialties: [Specialty!]!
-  """Insurance types accepted by this professional."""
-  acceptedInsurance: [Insurance!]!
   """IDs of facilities where this professional practices."""
   facilityIds: [ID!]!
   """ISO 8601 timestamp of when this record was created."""
@@ -160,6 +290,13 @@ type HealthcareProfessional {
   updatedDate: String!
   """Free-text notes or instructions for patients."""
   additionalInfoForPatients: String
+  """
+  When a moderator archived this professional. Null while active.
+  Archived professionals are hidden from the public, and only moderators can read them.
+  """
+  archivedAt: String
+  """Why a moderator archived this professional. Null when active, and for anyone who cannot edit professionals."""
+  archivedReason: String
 }
 
 """Input for creating a new healthcare professional."""
@@ -172,8 +309,8 @@ input CreateHealthcareProfessionalInput {
   degrees: [Degree!]
   """Medical specialties practiced."""
   specialties: [Specialty!]
-  """Insurance types accepted."""
-  acceptedInsurance: [Insurance!]
+  """Gender from a source (#224). Omit it for UNKNOWN."""
+  gender: Gender
   """IDs of facilities where this professional practices."""
   facilityIds: [ID!]!
   """Free-text notes or instructions for patients."""
@@ -192,8 +329,8 @@ input UpdateHealthcareProfessionalInput {
   licenseReview: LicenseReviewStatus
   """Updated specialties."""
   specialties: [Specialty!]
-  """Updated accepted insurance types."""
-  acceptedInsurance: [Insurance!]
+  """Updated gender (#224)."""
+  gender: Gender
   """Facility relationships to add, update, or remove."""
   facilityIds: [Relationship!]
   """Updated free-text notes or instructions for patients."""
@@ -217,12 +354,14 @@ input HealthcareProfessionalSearchFilters {
   degrees: [Degree!]
   """Only professionals in this license queue. NEEDS_REVIEW is the dual-license queue."""
   licenseReview: LicenseReviewStatus
+  """Only professionals in this name queue. NEEDS_REVIEW lists names a moderator must check (#282)."""
+  nameReview: NameReviewStatus
   """Filter by specialties."""
   specialties: [Specialty!]
-  """Filter by accepted insurance types."""
-  acceptedInsurance: [Insurance!]
   """Filter to professionals linked to at least one of these facility IDs."""
   facilityIds: [ID!]
+  """Active (the default), archived, or both. ARCHIVED and ALL are for moderators."""
+  archive: ArchiveFilter
   """Filter by creation date (ISO 8601)."""
   createdDate: String
   """Filter by last updated date (ISO 8601)."""
@@ -261,6 +400,138 @@ type Submission {
   updatedDate: String!
   """Optional notes from the submitter or moderator."""
   notes: String
+  """
+  The directory facility the submitter picked, or the one approval linked the professional to.
+  On a CORRECTION this is the reported facility.
+  """
+  facilityId: ID
+  """
+  The healthcare professional approval created from this listing, or the first existing one the
+  moderator chose and approval linked. Null until then.
+  """
+  healthcareProfessionalId: ID
+  """LISTING for a new clinic or professional. CORRECTION for a visitor's report from a clinic page."""
+  kind: SubmissionKind!
+  """The visitor's report. Null unless kind is CORRECTION."""
+  correction: FacilityCorrection
+}
+
+"""Whether a submission proposes a new listing or corrects a published facility."""
+enum SubmissionKind {
+  """A new clinic or professional for the directory."""
+  LISTING
+  """A visitor's correction to a published facility, sent from the clinic page."""
+  CORRECTION
+}
+
+"""A moderation queue: the kind and status one dashboard filter stands for."""
+enum SubmissionQueue {
+  """New listings: sent, and not yet under review or decided."""
+  NEW
+  """Listings under review."""
+  FOR_REVIEW
+  """Approved listings and corrections."""
+  APPROVED
+  """Declined listings and corrections."""
+  REJECTED
+  """Corrections nobody has decided: new or under review."""
+  USER_FEEDBACK
+}
+
+"""What a visitor says is wrong with a clinic listing."""
+enum FacilityCorrectionReason {
+  """The address or the city is wrong. A moderator picks the city before approval."""
+  WRONG_CITY
+  """The clinic has closed or moved. Approval does not unpublish it."""
+  CLOSED
+  """The languages the facility supports are wrong."""
+  WRONG_LANGUAGES
+  """The payment or insurance options are wrong."""
+  WRONG_PAYMENT
+  """The phone number or website is wrong."""
+  WRONG_CONTACT
+  """The clinic is listed twice. Approval never merges listings."""
+  DUPLICATE
+  """Something else, described in the notes."""
+  OTHER
+}
+
+"""How the visitor knows. A fixed label, never personal data."""
+enum CorrectionReporterRelation {
+  PATIENT
+  STAFF
+  CALLED
+  WEBSITE
+}
+
+"""The fields a visitor changed. A field the visitor did not change is null."""
+type FacilityCorrectionChanges {
+  """Corrected address. Sent with WRONG_CITY."""
+  address: PhysicalAddress
+  """Corrected phone number. Sent with WRONG_CONTACT."""
+  phone: String
+  """Corrected website. Sent with WRONG_CONTACT."""
+  website: String
+  """Corrected facility languages. Sent with WRONG_LANGUAGES. Does not change any professional."""
+  supportedLanguages: [Locale!]
+  """Corrected payment options. Sent with WRONG_PAYMENT."""
+  paymentOptions: [PaymentOption!]
+  """City a moderator chose from the vocabulary. A WRONG_CITY correction is not approved without it."""
+  cityId: ID
+}
+
+"""A visitor's report against one published facility."""
+type FacilityCorrection {
+  """The facility the report is about."""
+  facilityId: ID!
+  """What the visitor says is wrong."""
+  reasons: [FacilityCorrectionReason!]!
+  """Only the fields the visitor changed. Approval writes only these."""
+  changes: FacilityCorrectionChanges!
+  """How the visitor knows, when they said."""
+  reporterRelation: CorrectionReporterRelation
+  """The other Find a Doc listing, for a DUPLICATE report."""
+  duplicateListingUrl: String
+}
+
+"""How many open corrections (new or under review) one facility has."""
+type OpenCorrectionCount {
+  """The facility the corrections are about."""
+  facilityId: ID!
+  """Open corrections on that facility."""
+  count: Int!
+}
+
+"""
+A visitor's report from a clinic page. No name, email, or phone of the visitor.
+Each changed field belongs to one reason and is refused without it.
+"""
+input FacilityCorrectionInput {
+  """A published facility."""
+  facilityId: ID!
+  """At least one reason."""
+  reasons: [FacilityCorrectionReason!]!
+  """Corrected address. Needs WRONG_CITY."""
+  address: PhysicalAddressInput
+  """Corrected phone number. Needs WRONG_CONTACT."""
+  phone: String
+  """Corrected website, https only. Needs WRONG_CONTACT."""
+  website: String
+  """Corrected facility languages from the published list. Needs WRONG_LANGUAGES."""
+  supportedLanguages: [Locale!]
+  """Corrected payment options. Needs WRONG_PAYMENT."""
+  paymentOptions: [PaymentOptionsInput!]
+  """The other Find a Doc listing, https only. Needs DUPLICATE."""
+  duplicateListingUrl: String
+  """Anything else, up to 1000 characters."""
+  notes: String
+  """How the visitor knows."""
+  reporterRelation: CorrectionReporterRelation
+}
+
+"""The answer to a correction. It carries no id, so a visitor cannot read the submission back."""
+type FacilityCorrectionResult {
+  isSuccessful: Boolean!
 }
 
 """Facility data embedded within a submission."""
@@ -273,12 +544,22 @@ type FacilitySubmission {
   nameJa: String
   """Submitted contact information."""
   contact: Contact
-  """IDs of healthcare professionals associated with this facility."""
+  """City a moderator chose for this facility, from the city vocabulary. Null until one is chosen."""
+  cityId: ID
+  """
+  Existing healthcare professionals the moderator chose for this listing. Approval links them to
+  the facility and creates no new professional.
+  """
   healthcareProfessionalIds: [ID!]!
   """Submitted latitude coordinate."""
   mapLatitude: Float
   """Submitted longitude coordinate."""
   mapLongitude: Float
+  """
+  True when this facility is online (no street address): a moderator marked it, or the visitor
+  named an online-only clinic. Absent or false means a normal facility.
+  """
+  online: Boolean
 }
 
 """Healthcare professional data embedded within a submission."""
@@ -293,8 +574,8 @@ type HealthcareProfessionalSubmission {
   degrees: [Degree!]
   """Submitted specialties."""
   specialties: [Specialty!]
-  """Submitted accepted insurance types."""
-  acceptedInsurance: [Insurance!]
+  """Gender a moderator set on the draft (#224). Absent means UNKNOWN."""
+  gender: Gender
   """Submitted free-text notes for patients."""
   additionalInfoForPatients: String
   """IDs of facilities where this professional practices."""
@@ -303,8 +584,19 @@ type HealthcareProfessionalSubmission {
 
 """Input for creating a new community submission."""
 input CreateSubmissionInput {
-  """Google Maps URL for the facility."""
+  """
+  Google Maps URL for the facility. A submission names its facility with googleMapsUrl,
+  facilityId, or both, or with onlineClinicWebsite alone.
+  """
   googleMapsUrl: String
+  """A facility from the directory where the professional works."""
+  facilityId: ID
+  """
+  The https website of an online-only clinic run from Japan, when the professional works there and
+  it is not in the directory. Not with googleMapsUrl or facilityId. Stored on the draft facility,
+  which is marked online.
+  """
+  onlineClinicWebsite: String
   """Name of the healthcare professional being submitted."""
   healthcareProfessionalName: String
   """Languages spoken by the healthcare professional."""
@@ -333,10 +625,20 @@ input UpdateSubmissionInput {
   isRejected: Boolean
   """Optional notes from the moderator."""
   notes: String
+  """
+  City a moderator chose for a CORRECTION, from the city vocabulary.
+  Refused on a LISTING. facility and healthcareProfessionals are refused on a CORRECTION.
+  """
+  correctionCityId: ID
 }
 
 """Search filters for querying submissions. All filters are combined with AND logic."""
 input SubmissionSearchFilters {
+  """
+  One text query matched against the id, the professional's name, or the clinic's English or Japanese name.
+  Applied before pagination. Blank leaves the list unfiltered.
+  """
+  query: String
   """Filter by Google Maps URL."""
   googleMapsUrl: String
   """Filter by healthcare professional name."""
@@ -349,6 +651,16 @@ input SubmissionSearchFilters {
   isApproved: Boolean
   """Filter to rejected submissions."""
   isRejected: Boolean
+  """Filter to new submissions: sent, and not yet under review or decided."""
+  isPending: Boolean
+  """Filter to open submissions: new or under review. Use one status filter at a time."""
+  isOpen: Boolean
+  """Filter to listings or to corrections. Omit for both."""
+  kind: SubmissionKind
+  """Filter to submissions in any of these queues. Omit or leave empty for every queue. Not with a status flag."""
+  queues: [SubmissionQueue!]
+  """Filter to submissions about this facility, such as every report on one clinic."""
+  facilityId: ID
   """Filter by creation date (ISO 8601)."""
   createdDate: String
   """Filter by last updated date (ISO 8601)."""
@@ -359,44 +671,6 @@ input SubmissionSearchFilters {
   limit: Int
   """Number of results to skip for pagination."""
   offset: Int
-}
-
-"""A reservation made by a user (e.g. for an appointment)."""
-type Reservation {
-  """Unique identifier for the reservation."""
-  id: ID!
-  """ID of the user who made this reservation."""
-  userId: ID!
-  """ISO 8601 timestamp of when this reservation was created."""
-  createdDate: String!
-  """ISO 8601 timestamp of the last update to this reservation."""
-  updatedDate: String!
-  """Current status of the reservation."""
-  status: ReservationStatus!
-}
-
-"""Input for creating a new reservation."""
-input CreateReservationInput {
-  """ID of the user making the reservation."""
-  userId: ID!
-}
-
-"""Input for updating an existing reservation."""
-input UpdateReservationInput {
-  """ID of the user who owns the reservation."""
-  userId: ID!
-  """New status for the reservation."""
-  status: ReservationStatus!
-}
-
-"""The current status of a reservation."""
-enum ReservationStatus {
-  """The reservation is confirmed and active."""
-  BOOKED
-  """The reservation has been cancelled."""
-  CANCELLED
-  """The reservation has been fulfilled."""
-  COMPLETED
 }
 
 """A registered user of the Find a Doc platform."""
@@ -637,7 +911,7 @@ input LocalizedNameInput {
 
 """Contact information for a facility."""
 type Contact {
-  """Google Maps URL for the facility location."""
+  """Google Maps URL for the facility location. Empty on an online facility."""
   googleMapsUrl: String!
   """Email address."""
   email: String
@@ -645,22 +919,28 @@ type Contact {
   phone: String!
   """Website URL."""
   website: String
-  """Physical mailing address."""
-  address: PhysicalAddress!
+  """
+  Physical mailing address.
+  Null on an online facility (no street address).
+  """
+  address: PhysicalAddress
 }
 
 """Input for providing contact information."""
 input ContactInput {
-  """Google Maps URL for the facility location."""
-  googleMapsUrl: String!
+  """Google Maps URL for the facility location. Omit or empty for an online facility."""
+  googleMapsUrl: String
   """Email address."""
   email: String
   """Phone number."""
   phone: String!
   """Website URL."""
   website: String
-  """Physical mailing address."""
-  address: PhysicalAddressInput!
+  """
+  Physical mailing address.
+  Required for a normal facility. Omit for an online facility.
+  """
+  address: PhysicalAddressInput
 }
 
 """A physical address with bilingual (English and Japanese) fields."""
@@ -713,8 +993,16 @@ enum Specialty {
   ALLERGY_AND_IMMUNOLOGY
   """Anesthesiology"""
   ANESTHESIOLOGY
+  """Breast Surgery (乳腺外科)"""
+  BREAST_SURGERY
   """Cardiology"""
   CARDIOLOGY
+  """Cardiovascular Surgery (心臓血管外科)"""
+  CARDIOVASCULAR_SURGERY
+  """Child and Adolescent Psychiatry (児童精神科)"""
+  CHILD_PSYCHIATRY
+  """Cosmetic Dermatology (美容皮膚科)"""
+  COSMETIC_DERMATOLOGY
   """Cosmetic Surgery"""
   COSMETIC_SURGERY
   """Dentistry"""
@@ -725,20 +1013,38 @@ enum Specialty {
   DIAGNOSTIC_RADIOLOGY
   """Emergency Medicine"""
   EMERGENCY_MEDICINE
+  """Diabetes and Endocrinology (糖尿病・内分泌内科)"""
+  ENDOCRINOLOGY_AND_DIABETES
   """Ear, Nose, and Throat (ENT)"""
   ENT_SPECIALIST
   """Family Medicine"""
   FAMILY_MEDICINE
+  """Gastroenterology, including 胃腸内科 and 内視鏡内科 (消化器内科)"""
+  GASTROENTEROLOGY
   """General Medicine"""
   GENERAL_MEDICINE
+  """Geriatric Medicine (老年内科)"""
+  GERIATRICS
+  """Hematology (血液内科)"""
+  HEMATOLOGY
+  """Hepatology (肝臓内科)"""
+  HEPATOLOGY
   """Infectious Diseases"""
   INFECTIOUS_DISEASES
   """Internal Medicine"""
   INTERNAL_MEDICINE
+  """Kampo, traditional Japanese herbal medicine (漢方内科)"""
+  KAMPO_MEDICINE
   """Medical Genetics"""
   MEDICAL_GENETICS
+  """Medical Oncology (腫瘍内科)"""
+  MEDICAL_ONCOLOGY
+  """Nephrology, including dialysis (腎臓内科)"""
+  NEPHROLOGY
   """Neurology"""
   NEUROLOGY
+  """Neurosurgery (脳神経外科)"""
+  NEUROSURGERY
   """Nuclear Medicine"""
   NUCLEAR_MEDICINE
   """Obstetrics and Gynecology"""
@@ -747,22 +1053,32 @@ enum Specialty {
   OPHTHALMOLOGY
   """Optometry"""
   OPTOMETRY
+  """Oral Surgery (歯科口腔外科)"""
+  ORAL_SURGERY
   """Orthodontics"""
   ORTHODONTICS
   """Orthopedic Surgery"""
   ORTHOPEDIC_SURGERY
   """Otolaryngology"""
   OTOLARYNGOLOGY
+  """Pain Medicine (ペインクリニック)"""
+  PAIN_MEDICINE
+  """Palliative Care (緩和ケア内科)"""
+  PALLIATIVE_CARE
   """Pathology"""
   PATHOLOGY
   """Pediatrics"""
   PEDIATRICS
+  """Pediatric Dentistry (小児歯科)"""
+  PEDIATRIC_DENTISTRY
+  """Pediatric Surgery (小児外科)"""
+  PEDIATRIC_SURGERY
   """Pharmacy"""
   PHARMACY
-  """Physiotherapy"""
-  PHYSIOTHERAPY
   """Physical Medicine and Rehabilitation"""
   PHYSICAL_MEDICINE_AND_REHABILITATION
+  """Physiotherapy"""
+  PHYSIOTHERAPY
   """Plastic Surgery"""
   PLASTIC_SURGERY
   """Preventive Medicine"""
@@ -771,8 +1087,16 @@ enum Specialty {
   PROCTOLOGY
   """Psychiatry"""
   PSYCHIATRY
+  """Psychosomatic Medicine (心療内科)"""
+  PSYCHOSOMATIC_MEDICINE
+  """Pulmonology, respiratory medicine (呼吸器内科)"""
+  PULMONOLOGY
   """Radiation Oncology"""
   RADIATION_ONCOLOGY
+  """Reproductive Medicine, fertility (生殖医療)"""
+  REPRODUCTIVE_MEDICINE
+  """Rheumatology (リウマチ科)"""
+  RHEUMATOLOGY
   """Sports Medicine"""
   SPORTS_MEDICINE
   """General Surgery"""
@@ -785,6 +1109,12 @@ enum Specialty {
 
 """Grouping categories for medical specialties, used for filtering in the UI."""
 enum SpecialtyCategory {
+  """Allergy, immunity, and infection specialties."""
+  ALLERGY_IMMUNITY_AND_INFECTION
+  """Brain and nerve specialties."""
+  BRAIN_AND_NERVES
+  """Cancer care, imaging, and diagnostic specialties."""
+  CANCER_AND_DIAGNOSTICS
   """Children's health and pediatric specialties."""
   CHILDRENS_HEALTH
   """Cosmetic and plastic surgery specialties."""
@@ -793,22 +1123,65 @@ enum SpecialtyCategory {
   DENTAL
   """Dermatology specialties."""
   DERMATOLOGY
+  """Diabetes, hormone, and kidney specialties."""
+  DIABETES_HORMONES_AND_KIDNEYS
+  """Digestive and liver specialties."""
+  DIGESTIVE_HEALTH
+  """Emergency care."""
+  EMERGENCY_CARE
   """Ear, Nose, and Throat specialties."""
   ENT
   """Eye and vision care specialties."""
   EYE_AND_VISION
-  """Mental health specialties."""
-  MENTAL_HEALTH
+  """Heart and circulation specialties."""
+  HEART_AND_CIRCULATION
+  """LGBTQ+ care: named services such as gender-affirming care. Matched by facility care services."""
+  LGBTQ_CARE
+  """Lung and breathing specialties."""
+  LUNGS_AND_BREATHING
   """Men's health specialties."""
   MENS_HEALTH
+  """Mental health specialties."""
+  MENTAL_HEALTH
+  """Pharmacy and medical genetics."""
+  PHARMACY_AND_GENETICS
   """Physical therapy specialties."""
   PHYSICAL_THERAPY
   """Primary care specialties."""
   PRIMARY_CARE
+  """Sexual and reproductive health: STI and HIV care, PrEP and PEP, contraception, and abortion. Matched by facility care services."""
+  SEXUAL_AND_REPRODUCTIVE_HEALTH
   """Sports medicine and rehabilitation specialties."""
   SPORTS_AND_REHAB
+  """General surgery and anesthesia."""
+  SURGERY_AND_ANESTHESIA
   """Women's health specialties."""
   WOMENS_HEALTH
+}
+
+"""
+A service a facility offers that is not a medical department. A moderator records one only from the
+clinic's own site or a call. Each service counts toward one or more SpecialtyCategory care areas.
+"""
+enum CareService {
+  """Testing for sexually transmitted infections."""
+  STI_TESTING
+  """Ongoing HIV care and treatment."""
+  HIV_CARE
+  """HIV pre-exposure prophylaxis (PrEP)."""
+  PREP
+  """Post-exposure prophylaxis (PEP)."""
+  PEP
+  """Doxycycline post-exposure prophylaxis for bacterial STIs (doxy-PEP)."""
+  DOXY_PEP
+  """Contraception, such as the pill or an IUD."""
+  CONTRACEPTION
+  """Emergency contraception."""
+  EMERGENCY_CONTRACEPTION
+  """Abortion, performed by a doctor designated under the Maternal Health Act (母体保護法指定医)."""
+  ABORTION
+  """Gender-affirming care."""
+  GENDER_AFFIRMING_CARE
 }
 
 """Academic or professional degrees held by healthcare professionals."""
@@ -855,6 +1228,18 @@ enum Degree {
   PsyD
 }
 
+"""
+A healthcare professional's gender (#224). A moderator sets it from a source, never from a name or a photo.
+"""
+enum Gender {
+  MALE
+  FEMALE
+  """The professional or clinic chose not to say."""
+  UNSPECIFIED
+  """Nobody has checked yet."""
+  UNKNOWN
+}
+
 """Moderator queue for a professional license. CONFIRMED keeps a dual license."""
 enum LicenseReviewStatus {
   """A moderator still needs to choose the primary license."""
@@ -863,18 +1248,54 @@ enum LicenseReviewStatus {
   CONFIRMED
 }
 
-"""Insurance types that healthcare professionals may accept."""
-enum Insurance {
-  """Japanese national health insurance (kokumin kenko hoken / shakai hoken)."""
-  JAPANESE_HEALTH_INSURANCE
-  """International or overseas health insurance plans."""
-  INTERNATIONAL_HEALTH_INSURANCE
-  """Travel insurance with medical coverage."""
-  TRAVEL_INSURANCE
-  """The provider does not accept any insurance."""
-  INSURANCE_NOT_ACCEPTED
-  """For patients without insurance coverage."""
-  UNINSURED
+"""
+Moderator queue for a professional's two names (#282). Saving names in moderation confirms them.
+"""
+enum NameReviewStatus {
+  """The romaji or Japanese name was generated or is missing. A moderator checks it."""
+  NEEDS_REVIEW
+  """A moderator saved both names."""
+  CONFIRMED
+}
+
+"""The day an opening-hours block applies to (#294). PUBLIC_HOLIDAY is a Japanese national holiday."""
+enum OpeningDay {
+  MONDAY
+  TUESDAY
+  WEDNESDAY
+  THURSDAY
+  FRIDAY
+  SATURDAY
+  SUNDAY
+  PUBLIC_HOLIDAY
+}
+
+"""
+One block of a facility's published opening hours, in Japan time (#294).
+Times are HH:MM on a 24-hour clock. closes is after opens, and may be 24:00.
+"""
+type OpeningHours {
+  day: OpeningDay!
+  opens: String!
+  closes: String!
+}
+
+"""One opening-hours block. A day has at most four blocks, and blocks on one day do not overlap."""
+input OpeningHoursInput {
+  day: OpeningDay!
+  opens: String!
+  closes: String!
+}
+
+"""
+Whether a clinic is designated to bill Japanese public health insurance (保険医療機関).
+A null value on a facility is unknown.
+"""
+enum JapaneseInsurance {
+  """The clinic takes Japanese public health insurance."""
+  ACCEPTED
+  """The clinic does not take Japanese public health insurance. The visit is self-pay (自由診療)."""
+  NOT_ACCEPTED
 }
 
 """Specifies a field and direction to order query results by."""
@@ -901,7 +1322,7 @@ type DeleteResult {
 
 """Auth roles and scopes for the GraphQL caller, as evaluated by the API (JWT + role mapping + production rules)."""
 type CurrentUserAccess {
-  """Application roles from the token (e.g. Admin, Moderator)."""
+  """Application roles: Admin, Moderator, and so on from the token, plus FacilityOwner and FacilityStaff from claimed clinic memberships."""
   roles: [String!]!
   """Space-delimited OAuth scopes from the access token `scope` claim."""
   jwtScopes: [String!]!
@@ -926,7 +1347,8 @@ type FacilityPlaceCandidate {
 }
 
 """
-Live place details for the submit form. Do not store the name, address, or category.
+Live place details for an open form. Do not store this response.
+A moderator may copy these values into empty facility fields.
 """
 type MapsPlacePreview {
   placeId: String
@@ -934,11 +1356,1150 @@ type MapsPlacePreview {
   address: String
   """Short place type, such as Medical clinic."""
   category: String
+  postalCode: String
+  prefecture: String
+  city: String
+  """Street line only. The postal code, prefecture, and city stay in their own fields."""
+  street: String
+  latitude: Float
+  longitude: Float
+}
+
+"""
+Whether a hosted clinic page is a draft, a showcase, or published.
+Drafts are hidden from the public queries.
+"""
+enum ClinicSiteStatus {
+  DRAFT
+  PREVIEW
+  PUBLISHED
+}
+
+"""
+Role of an account on a hosted clinic. Owner manages the clinic. Staff uses the future CRM.
+"""
+enum ClinicMembershipRole {
+  OWNER
+  STAFF
+}
+
+"""
+An account linked to a hosted clinic. Not returned by the public page query.
+A future CRM authorizes appointments and patients with this row.
+"""
+type ClinicMembership {
+  id: ID!
+  clinicSiteId: ID!
+  userId: ID!
+  role: ClinicMembershipRole!
+  createdDate: String!
+}
+
+"""A language the clinic consults in. This is not a site UI locale."""
+type ClinicSiteLanguage {
+  code: String!
+  native: String!
+  bcp47: String!
+}
+
+"""
+A doctor shown on the hosted page.
+hpId is the directory professional once that record exists.
+"""
+type ClinicSiteDoctor {
+  id: ID!
+  nameJa: String!
+  nameEn: String!
+  imagePath: String!
+  objectPosition: String!
+  hpId: ID
+}
+
+type ClinicSiteDoctorCopy {
+  role: String!
+  tag: String!
+  paragraphs: [String!]!
+  alt: String!
+}
+
+type ClinicSiteCase {
+  title: String!
+  detail: String!
+}
+
+type ClinicSiteNotice {
+  title: String!
+  detail: String!
+  feesLink: Boolean
+}
+
+type ClinicSitePlan {
+  amount: String!
+  note: String!
+}
+
+type ClinicSiteStep {
+  title: String!
+  detail: String!
+}
+
+"""The hosted page in one site locale."""
+type ClinicSiteLocale {
+  locale: String!
+  name: String!
+  description: String!
+  book: String!
+  seeFees: String!
+  sectionNavLabel: String!
+  heroBadge: String!
+  heroTitleBefore: String!
+  heroTitleHighlight: String!
+  heroLead: String!
+  heroNote: String!
+  heroAlt: String!
+  badgeTitle: String!
+  badgeDetail: String!
+  highlights: [String!]!
+  aboutEyebrow: String!
+  aboutTitle: String!
+  about: [String!]!
+  navDoctors: String!
+  navCases: String!
+  navFees: String!
+  navFlow: String!
+  doctorsEyebrow: String!
+  doctorsTitle: String!
+  doctorCopy: [ClinicSiteDoctorCopy!]!
+  casesEyebrow: String!
+  casesTitle: String!
+  casesLead: String!
+  cases: [ClinicSiteCase!]!
+  noticeEyebrow: String!
+  noticeTitle: String!
+  noticeLead: String!
+  notices: [ClinicSiteNotice!]!
+  feesLink: String!
+  feesEyebrow: String!
+  feesTitle: String!
+  feesLead: String!
+  rangeLabel: String!
+  plans: [ClinicSitePlan!]!
+  includedLabel: String!
+  fees: [String!]!
+  referralNote: String!
+  flowEyebrow: String!
+  flowTitle: String!
+  steps: [ClinicSiteStep!]!
+  bookEyebrow: String!
+  bookTitle: String!
+  bookLead: String!
+  bookNote: String!
+  ctaTitle: String!
+  ctaLead: String!
+  ctaButton: String!
+  emergency: String!
+}
+
+"""
+Brand color for a hosted clinic. A later picker writes `primary`.
+The page turns it into the theme primary. Null keeps the Find a Doc primary.
+"""
+type ClinicSiteTheme {
+  primary: String
+}
+
+"""Clinic wordmark text (online consult v2 §4). Japanese pages show ja; every other locale shows en."""
+type ClinicWordmark {
+  ja: String
+  en: String
+}
+
+"""
+How a clinic with a hosted clinic page brands its booking pages and dashboard (online consult v2 §4).
+Read from clinic_sites.theme. Null on a clinic with no clinic page, or a draft one: those pages keep
+the Find a Doc header.
+"""
+type ClinicBranding {
+  """theme.displayName, or the clinic name. Alt text for the logo, and the header when there is no wordmark."""
+  displayName: String!
+  wordmark: ClinicWordmark
+  """A static site path such as /clinic-landings/{slug}/logo.svg. Shown instead of the wordmark when set."""
+  logoPath: String
+  """Brand color as #RRGGBB. Null keeps the Find a Doc primary."""
+  primary: String
+}
+
+"""
+A clinic-owned page. id is the id accounts and a future CRM attach to.
+facilityId is the directory listing, null until that facility exists.
+"""
+type ClinicSite {
+  id: ID!
+  slug: String!
+  facilityId: ID
+  status: ClinicSiteStatus!
+  shareImagePath: String!
+  heroPath: String!
+  theme: ClinicSiteTheme!
+  languages: [ClinicSiteLanguage!]!
+  doctors: [ClinicSiteDoctor!]!
+  locales: [ClinicSiteLocale!]!
+}
+
+"""Enough of a hosted clinic to redirect its directory address to the clean link."""
+type ClinicSiteSummary {
+  id: ID!
+  slug: String!
+  facilityId: ID
+  status: ClinicSiteStatus!
+  shareImagePath: String!
+  """
+  Site locales the clinic has page copy for, sorted. The page, its generated
+  HTML, the sitemap, and hreflang offer only these.
+  """
+  localeCodes: [String!]!
+}
+
+"""
+Field type on a clinic booking form.
+A later CRM picks the fields; the web renderer stays generic.
+"""
+enum BookingFormFieldType {
+  EMAIL
+  PHONE
+  NUMBER
+  TEXT
+  TEXTAREA
+  FILE
+  SELECT
+  """A calendar date, sent as YYYY-MM-DD. min and max are whole calendar years from today in Japan time."""
+  DATE
+}
+
+"""
+How carefully an answer or upload must be retained.
+IDENTITY_DOCUMENT covers insurance cards, eligibility certificates, マイナポータル insurance screenshots,
+and the patient's photo. A My Number card or its number is never collected.
+"""
+enum BookingFieldSensitivity {
+  STANDARD
+  IDENTITY_DOCUMENT
+  MEDICAL
+}
+
+"""One choice on a SELECT booking field."""
+type BookingFormFieldOption {
+  value: String!
+  labelKey: String!
+  label: String
+}
+
+"""
+Shows a field only while another field's answer equals a value, or is one of several values.
+anyOf lets one condition cover every choice of a select, such as any backup contact app.
+"""
+type BookingFormFieldCondition {
+  fieldId: ID!
+  equals: String
+  anyOf: [String!]
+}
+
+"""
+Country a PHONE answer must belong to.
+JP accepts Japanese numbers only and stores them in domestic hyphenated form, such as 090-1234-5678.
+"""
+enum BookingPhoneRegion {
+  JP
+}
+
+"""
+One input on a clinic booking form.
+labelKey is the site i18n key when label is null. A CRM may set label per locale.
+"""
+type BookingFormField {
+  id: ID!
+  type: BookingFormFieldType!
+  """Required while the field is shown. A field hidden by showWhen is never required."""
+  required: Boolean!
+  labelKey: String!
+  label: String
+  placeholderKey: String
+  """Site i18n key for a line under the field, such as why it is asked."""
+  hintKey: String
+  accept: String
+  maxLength: Int
+  maxBytes: Int
+  """NUMBER: the lowest value. DATE: the earliest date, in calendar years from today in Japan time."""
+  min: Float
+  """NUMBER: the highest value. DATE: the latest date, in calendar years from today in Japan time."""
+  max: Float
+  sensitivity: BookingFieldSensitivity!
+  """Groups fields into one step of the intake form. The site renders steps in first-seen order."""
+  stepKey: String!
+  options: [BookingFormFieldOption!]
+  """The field is shown, and its answer kept, only while this condition holds."""
+  showWhen: BookingFormFieldCondition
+  """PHONE only. Null accepts a number from any country, stored as typed."""
+  phoneRegion: BookingPhoneRegion
+}
+
+"""
+The intake form for one clinic.
+Find a Doc owns the fields. The clinic owns allowed visit lengths.
+clinicId in the URL is facilityId when the directory listing exists.
+"""
+type BookingForm {
+  id: ID!
+  version: Int!
+  """Directory facility id. The reusable Book URL uses this when present."""
+  facilityId: ID
+  """Hosted clinic page id. Null when the clinic has no Find a Doc landing."""
+  clinicSiteId: ID
+  clinicSiteSlug: String
+  """The clinic's English name. Every reader who is not Japanese sees this."""
+  clinicName: String!
+  """The clinic site's Japanese (ja-JP) name for Japanese readers, else clinicName."""
+  clinicNameJa: String!
+  themePrimary: String
+  branding: ClinicBranding
+  """Visit lengths the clinic offers, in minutes. Each value is 15, 30, 45, or 60."""
+  allowedDurations: [Int!]!
+  """The offered length the Book page preselects."""
+  defaultDuration: Int!
+  fields: [BookingFormField!]!
+  """Doctors at this clinic the patient may choose."""
+  practitioners: [BookingPractitioner!]!
+  """Languages the clinic or one of its doctors speaks, for the patient's language filter."""
+  languages: [Locale!]!
+  """True when the clinic has interpretation on and at least one interpreter (#205)."""
+  offersInterpretation: Boolean!
+  """
+  True when the patient may ask for SMS as well as email (#206). The contact step then shows
+  an "also send me text messages" box; when it is ticked the email is optional.
+  """
+  offersSms: Boolean!
+  """
+  What each interpreter covers, for the doctor list. A doctor who does not speak a chosen
+  language is listed when one interpreter covers every such language. Times come from
+  bookingAvailableStarts, which also checks each interpreter's hours and capacity.
+  """
+  interpreters: [BookingFormInterpreter!]!
+}
+
+"""One interpreter as the Book page sees it: languages only. The label stays with staff."""
+type BookingFormInterpreter {
+  languages: [Locale!]!
+}
+
+"""A doctor at a booking clinic."""
+type BookingPractitioner {
+  id: ID!
+  names: [LocalizedName!]!
+  spokenLanguages: [Locale!]!
+  specialties: [Specialty!]!
+  """
+  True when the doctor has weekly hours or open windows of their own, and is
+  booked separately from other doctors. Otherwise they book on the clinic schedule.
+  """
+  hasOwnSchedule: Boolean!
+}
+
+"""A pending upload slot. The browser PUTs the file to uploadUrl, then submits the booking."""
+type BookingUploadUrl {
+  uploadId: ID!
+  objectKey: String!
+  uploadUrl: String!
+  headers: [BookingUploadHeader!]!
+  expiresAt: String!
+}
+
+type BookingUploadHeader {
+  name: String!
+  value: String!
+}
+
+"""Result of a patient booking submission. No medical free-text is returned."""
+type BookingSubmissionResult {
+  id: ID!
+  clinicSiteId: ID
+  facilityId: ID
+  status: BookingSubmissionStatus!
+  appointmentId: ID
+  """
+  The status the visit starts in. PENDING_PAYMENT on a form that asks for a payment method:
+  the confirmation screen then says the visit is not confirmed until the clinic has the payment.
+  """
+  appointmentStatus: BookingAppointmentStatus
+  createdDate: String!
+  """
+  The private token for the book app's /manage#{token} link, returned once to the submitter.
+  The same link is in the confirmation email, which may not arrive (SES sandbox, typo).
+  """
+  manageToken: String
+}
+
+"""Whether the request emails went out. The visit itself is BookingAppointmentStatus."""
+enum BookingSubmissionStatus {
+  RECEIVED
+  NOTIFIED
+  FAILED_NOTIFY
+}
+
+"""
+Appointment lifecycle. A submit creates REQUESTED, or PENDING_PAYMENT on a form that asks for a
+payment method. Staff confirm or decline it, and may move a CONFIRMED visit back to PENDING_PAYMENT.
+Staff or the patient may cancel. REQUESTED, PENDING_PAYMENT, and CONFIRMED hold the slot.
+"""
+enum BookingAppointmentStatus {
+  REQUESTED
+  PENDING_PAYMENT
+  CONFIRMED
+  DECLINED
+  CANCELLED
+  COMPLETED
+}
+
+"""The patient's paymentMethod answer, on forms that ask it."""
+enum BookingPaymentMethod {
+  CREDIT_CARD
+  BANK_TRANSFER
+  PAY_PAY
+}
+
+enum BookingCancelledBy {
+  PATIENT
+  CLINIC
+}
+
+"""OWNER also manages members and booking settings. STAFF reads bookings and edits the calendar."""
+enum ClinicMemberRole {
+  OWNER
+  STAFF
+}
+
+"""One intake form type a clinic may offer. Definitions are owned by Find a Doc."""
+type BookingFormType {
+  id: ID!
+  version: Int!
+  """Site i18n key for the form name."""
+  labelKey: String!
+}
+
+"""One appointment on the clinic calendar."""
+type BookingAppointment {
+  id: ID!
+  bookingSubmissionId: ID
+  facilityId: ID
+  startsAt: String!
+  endsAt: String!
+  durationMinutes: Int!
+  status: BookingAppointmentStatus!
+  """The fullName answer, when the form asked for it."""
+  patientName: String
+  """The doctor schedule this visit holds time on. Null is clinic time."""
+  practitionerId: ID
+}
+
+"""A clinic the signed-in user may open in the booking dashboard."""
+type BookingClinic {
+  facilityId: ID!
+  clinicName: String!
+  clinicSiteSlug: String
+  """
+  The user's clinic membership here: OWNER or STAFF. Only a clinic member reads this clinic's
+  bookings, calendar, and settings, and only the owner changes settings and staff (#192).
+  Null when the user is not a member (an admin opening the clinic to set up its account).
+  """
+  role: ClinicMemberRole
+  """
+  True when the user is an admin. An admin sets up clinic accounts: owners, staff, and
+  interpretation. Being an admin grants no booking access; only role does.
+  """
+  isAdmin: Boolean!
+  """
+  Appointments still REQUESTED or PENDING_PAYMENT, waiting for the clinic to confirm or decline.
+  0 when the user is not a member.
+  """
+  requestedCount: Int!
+  """
+  True when the clinic offers a form that asks how the patient pays, so new visits
+  start as PENDING_PAYMENT. The staff list opens on that status only then.
+  """
+  takesPayment: Boolean!
+  branding: ClinicBranding
+}
+
+"""A person invited to, or signed in to, one clinic's booking dashboard."""
+type ClinicMember {
+  id: ID!
+  facilityId: ID!
+  email: String
+  role: ClinicMemberRole!
+  """True after the invited person signed in with that verified email."""
+  claimed: Boolean!
+  createdDate: String!
+}
+
+"""Clinic-chosen booking options."""
+type BookingSettings {
+  facilityId: ID!
+  """Visit lengths in minutes. Each value is 15, 30, 45, or 60."""
+  allowedDurations: [Int!]!
+  """The offered length the Book page preselects."""
+  defaultDuration: Int!
+  """Intake forms the clinic offers. The first is the default."""
+  formDefinitionIds: [String!]!
+  """
+  Intake forms this user may offer at this clinic. The online consult form is limited to
+  preview clinic sites, clinics that already offer it, and a clinic owner who is also an admin,
+  until its answers have a purge path.
+  """
+  offerableFormDefinitionIds: [String!]!
+  """The clinic may use interpreters (#205). Admins turn it on; it is meant to be a paid add-on."""
+  offersInterpretation: Boolean!
+  """True when this user may turn offersInterpretation on or off. Clinic members may not."""
+  canChangeInterpretation: Boolean!
+  """Patients may ask for SMS as well as email (#206). Admins turn it on; it is meant to be a paid add-on."""
+  offersSms: Boolean!
+  """True when this user may turn offersSms on or off. Clinic members may not."""
+  canChangeSms: Boolean!
+  """Languages the clinic lists: its own, its doctors', and its interpreters'."""
+  clinicLanguages: [Locale!]!
+}
+
+"""How the email tells a patient to pay by card (online consult v2 §3.3)."""
+enum BookingCardPaymentMode {
+  """The email gives every patient the clinic's one https payment link."""
+  FIXED_LINK
+  """Staff send each patient a payment link by hand. The email says so."""
+  SENT_BY_STAFF
+}
+
+"""A Japanese bank account type. The email shows 普通 or 当座."""
+enum BookingBankAccountType {
+  ORDINARY
+  CHECKING
+}
+
+"""
+How a clinic takes the initial fee, for the pending-payment email (online consult v2 §3.3, §3.4).
+Clinic members read it. The clinic owner changes it. Clinic data, not patient data.
+"""
+type BookingPaymentSettings {
+  facilityId: ID!
+  cardMode: BookingCardPaymentMode!
+  """https only. Set when cardMode is FIXED_LINK."""
+  cardUrl: String
+  bankName: String
+  bankBranch: String
+  bankAccountType: BookingBankAccountType
+  """1 to 8 digits."""
+  bankAccountNumber: String
+  bankAccountHolder: String
+  """True when the clinic uploaded a PayPay QR."""
+  hasPayPayQr: Boolean!
+  """A link that shows the QR for 5 minutes. Null when there is no QR."""
+  payPayQrPreviewUrl: String
+  """Whole yen. Null leaves the fee out of the email."""
+  feeJpy: Int
+  """True when this user may change the settings."""
+  canManage: Boolean!
+}
+
+"""A short-lived PUT for one PayPay QR image."""
+type PaymentQrUploadUrl {
+  """Pass this to updateBookingPaymentSettings once the PUT has finished."""
+  objectKey: String!
+  uploadUrl: String!
+  headers: [BookingUploadHeader!]!
+  expiresAt: String!
+}
+
+"""
+An interpreter, team, or phone service at a clinic (#205). docs/booking-interpretation.md.
+Each empty field means "all": every clinic language, every open time, no limit.
+"""
+type ClinicInterpreter {
+  id: ID!
+  facilityId: ID!
+  """Staff-facing, such as "Nepali line". Patients never see it."""
+  label: String!
+  """Null: every language the clinic lists."""
+  languages: [Locale!]
+  """Visits at once. Null: no limit."""
+  capacity: Int
+  """When this interpreter works, in Japan time. Empty: whenever the clinic is open."""
+  hours: [ClinicInterpreterHours!]!
+}
+
+type ClinicInterpreterHours {
+  """ISO weekday: 1 is Monday, 7 is Sunday."""
+  weekday: Int!
+  """Minutes after midnight JST, on a 30-minute boundary."""
+  startMinute: Int!
+  endMinute: Int!
+}
+
+"""What the patient sees on the private cancel page. No answers are returned."""
+type PatientBookingView {
+  """Id for the clinic's Book page (/book/{clinicId}), to book again after a cancel. Not secret: the Book URL carries it."""
+  clinicId: ID
+  """The clinic's English name. Every reader who is not Japanese sees this."""
+  clinicName: String!
+  """The clinic site's Japanese (ja-JP) name for Japanese readers, else clinicName."""
+  clinicNameJa: String!
+  branding: ClinicBranding
+  startsAt: String
+  endsAt: String
+  status: BookingAppointmentStatus
+  canCancel: Boolean!
+}
+
+"""Staff list row. Identity files are never inlined; use bookingUploadDownloadUrl."""
+type BookingSubmissionListItem {
+  id: ID!
+  clinicSiteId: ID
+  facilityId: ID
+  clinicSiteSlug: String
+  clinicName: String!
+  locale: String!
+  status: BookingSubmissionStatus!
+  formDefinitionId: String!
+  formVersion: Int!
+  startsAt: String
+  endsAt: String
+  appointmentId: ID
+  appointmentStatus: BookingAppointmentStatus
+  patientName: String
+  """The paymentMethod answer. Null when the form did not ask."""
+  paymentMethod: BookingPaymentMethod
+  createdDate: String!
+  updatedDate: String!
+  hasIdentityUploads: Boolean!
+}
+
+"""Read-only staff detail. Scalar answers only; files are separate download links."""
+type BookingSubmissionDetail {
+  id: ID!
+  clinicSiteId: ID
+  facilityId: ID
+  clinicSiteSlug: String
+  clinicName: String!
+  locale: String!
+  status: BookingSubmissionStatus!
+  formDefinitionId: String!
+  formVersion: Int!
+  startsAt: String
+  endsAt: String
+  appointmentId: ID
+  appointmentStatus: BookingAppointmentStatus
+  """The paymentMethod answer. Null when the form did not ask."""
+  paymentMethod: BookingPaymentMethod
+  """The patient asked for SMS as well as email (#206). Then there may be no email answer."""
+  smsOptIn: Boolean!
+  cancelledBy: BookingCancelledBy
+  """Reason staff or the patient gave for a decline or cancel."""
+  statusReason: String
+  """
+  When the daily purge cleared statusReason (#236): 90 days after the visit, or after the
+  cancel or decline. Null: not cleared.
+  """
+  statusReasonPurgedAt: String
+  practitionerId: ID
+  """The chosen or assigned doctor's names. Empty when no doctor was named."""
+  practitionerNames: [LocalizedName!]!
+  """Languages the patient asked for."""
+  spokenLanguages: [Locale!]!
+  """The staff label of the interpreter this visit holds (#205). Null: none."""
+  interpreterLabel: String
+  service: String
+  createdDate: String!
+  updatedDate: String!
+  """
+  When the patient's answers were erased (#212): 90 days after the visit, or at a cancel
+  or decline. answers is empty from then on. Null while the answers are kept.
+  """
+  answersPurgedAt: String
+  answers: [BookingAnswerView!]!
+  uploads: [BookingUploadView!]!
+}
+
+type BookingAnswerView {
+  fieldId: String!
+  value: String
+  """Site i18n key the form labels this answer with. Null for an answer the form no longer asks, such as age."""
+  labelKey: String
+}
+
+type BookingUploadView {
+  id: ID!
+  fieldId: String!
+  fileName: String!
+  contentType: String!
+  sensitivity: BookingFieldSensitivity!
+  retainUntil: String
+  purgedAt: String
+  byteSize: Int
+}
+
+"""How the browser should open a booking upload."""
+enum BookingUploadDisposition {
+  """Show the file in the browser."""
+  INLINE
+  """Save the file."""
+  ATTACHMENT
+}
+
+type BookingUploadDownloadUrl {
+  uploadId: ID!
+  downloadUrl: String!
+  expiresAt: String!
+}
+
+input BookingSubmissionSearchFilters {
+  clinicSiteId: ID
+  facilityId: ID
+  appointmentStatus: BookingAppointmentStatus
+  limit: Int
+  offset: Int
+  orderBy: [OrderBy!]
+}
+
+"""Which part of the Export tab offers a column (#207)."""
+enum BookingExportColumnGroup {
+  """About the request: id, status, times, doctor, languages, and whether a document was sent."""
+  BOOKING
+  """A form answer that is not health information, such as the name or email."""
+  ANSWER
+  """A form answer that is health information. The Export tab leaves these unchecked."""
+  MEDICAL
+}
+
+"""One column a clinic member may put in an export (#207)."""
+type BookingExportColumn {
+  """Send this id back in BookingExportInput.columns."""
+  id: ID!
+  """Site i18n key for the column heading."""
+  labelKey: String!
+  group: BookingExportColumnGroup!
+  """Site i18n keys for the values this column can hold. Send their text in BookingExportInput.labels."""
+  valueLabelKeys: [String!]!
+}
+
+enum BookingExportFormat {
+  """UTF-8 with a byte order mark, so Excel in Japan opens it without an import step."""
+  CSV
+  """An Excel workbook with one sheet."""
+  XLSX
+}
+
+"""Text for one site i18n key, in the reader's language. The server has no site translations."""
+input BookingExportLabel {
+  key: String!
+  text: String!
+}
+
+input BookingExportInput {
+  facilityId: ID!
+  format: BookingExportFormat!
+  """First Japan day of appointment start, YYYY-MM-DD. Send both from and to, or neither for all time."""
+  from: String
+  """Last Japan day of appointment start, YYYY-MM-DD, inclusive."""
+  to: String
+  """Column ids from bookingExportColumns, in file order."""
+  columns: [ID!]!
+  """Headings and values for the chosen columns. A missing heading prints the column id, a missing value the stored value."""
+  labels: [BookingExportLabel!]!
+  """en_US or ja_JP: which name a doctor and a language get in the file."""
+  nameLocale: Locale!
+}
+
+"""One export file (#207). The server builds it; nothing is stored."""
+type BookingExportFile {
+  fileName: String!
+  contentType: String!
+  """The file bytes, base64."""
+  contentBase64: String!
+  rowCount: Int!
+  """True when more requests matched than one file holds (1000)."""
+  truncated: Boolean!
+}
+
+"""Staff-painted availability. Boundaries are 30-minute aligned."""
+type ClinicAvailabilityWindow {
+  id: ID!
+  clinicSiteId: ID
+  facilityId: ID
+  """Null is the clinic's own schedule."""
+  practitionerId: ID
+  startsAt: String!
+  endsAt: String!
+  createdDate: String!
+}
+
+input CreateClinicAvailabilityWindowInput {
+  clinicSiteId: ID!
+  """A doctor at this clinic. Null paints clinic time."""
+  practitionerId: ID
+  startsAt: String!
+  endsAt: String!
+}
+
+"""
+One usual opening block in Japan time. Open starts are weekly hours plus painted
+windows, minus closures, minus held appointments.
+"""
+type ClinicWeeklyHours {
+  id: ID!
+  facilityId: ID!
+  """Null is the clinic's own schedule."""
+  practitionerId: ID
+  """ISO weekday: 1 is Monday, 7 is Sunday."""
+  weekday: Int!
+  """Minutes after midnight JST, on a 30-minute boundary."""
+  startMinute: Int!
+  """Minutes after midnight JST, on a 30-minute boundary. At most 1440."""
+  endMinute: Int!
+  """Which weeks the block applies to (#203)."""
+  repeat: HoursRepeat!
+}
+
+"""How often a weekly-hours block repeats (#203). Dates are Japan days, YYYY-MM-DD."""
+enum HoursRecurrence {
+  """Every week."""
+  WEEKLY
+  """Every intervalWeeks weeks, starting on anchorDate."""
+  INTERVAL
+  """One weekday of each month: weekOfMonth is 1 to 4, or -1 for the last."""
+  MONTHLY_NTH
+}
+
+type HoursRepeat {
+  recurrence: HoursRecurrence!
+  """INTERVAL only: 2 to 12."""
+  intervalWeeks: Int
+  """INTERVAL only: the first day, on the block's weekday."""
+  anchorDate: String
+  """MONTHLY_NTH only: 1 to 4, or -1 for the last."""
+  weekOfMonth: Int
+  """First day the block applies, or null."""
+  startsOn: String
+  """Last day the block applies, or null."""
+  endsOn: String
+}
+
+input HoursRepeatInput {
+  recurrence: HoursRecurrence!
+  """INTERVAL only: 2 to 12. Ignored for other rules."""
+  intervalWeeks: Int
+  """INTERVAL only: the first day, YYYY-MM-DD, on the block's weekday. Ignored for other rules."""
+  anchorDate: String
+  """MONTHLY_NTH only: 1 to 4, or -1 for the last. Ignored for other rules."""
+  weekOfMonth: Int
+  """First day the block applies, YYYY-MM-DD, or null."""
+  startsOn: String
+  """Last day the block applies, YYYY-MM-DD, or null. Not before startsOn."""
+  endsOn: String
+}
+
+"""One block of a clinic's or doctor's week. Interpreter hours use ClinicWeeklyHoursInput and repeat every week."""
+input ClinicScheduleHoursInput {
+  weekday: Int!
+  startMinute: Int!
+  endMinute: Int!
+  """Null repeats every week."""
+  repeat: HoursRepeatInput
+}
+
+input ClinicWeeklyHoursInput {
+  weekday: Int!
+  startMinute: Int!
+  endMinute: Int!
+}
+
+input SetClinicWeeklyHoursInput {
+  """Facility id, clinic site id, or clinic site slug."""
+  facilityId: ID!
+  """A doctor at this clinic. Null sets the clinic's own week. Other schedules are unchanged."""
+  practitionerId: ID
+  """The whole week. Blocks on one day with the same repeat that overlap or touch are joined."""
+  hours: [ClinicScheduleHoursInput!]!
+}
+
+"""A dated range with no open time: a holiday, a day off, or one closed weekly block."""
+type ClinicAvailabilityClosure {
+  id: ID!
+  facilityId: ID!
+  """Null closes the whole clinic, every doctor included."""
+  practitionerId: ID
+  startsAt: String!
+  endsAt: String!
+  reason: String
+  createdDate: String!
+}
+
+input CreateClinicAvailabilityClosureInput {
+  """Facility id, clinic site id, or clinic site slug."""
+  clinicId: ID!
+  """A doctor at this clinic. Null closes the whole clinic."""
+  practitionerId: ID
+  """Snapped down to 30 minutes. ISO 8601 UTC."""
+  startsAt: String!
+  """Snapped up to 30 minutes. ISO 8601 UTC. At most 62 days after startsAt."""
+  endsAt: String!
+  reason: String
+}
+
+input CreateBookingUploadUrlInput {
+  """Facility id, clinic site id, or clinic site slug."""
+  clinicSiteId: ID!
+  """The form the file belongs to. Defaults to the clinic's default form."""
+  formDefinitionId: String
+  fieldId: String!
+  contentType: String!
+  fileName: String!
+  byteSize: Int
+}
+
+input BookingAnswerInput {
+  fieldId: String!
+  """Scalar answer as text. FILE fields use uploadId instead."""
+  value: String
+  uploadId: ID
+}
+
+input UpdateBookingAppointmentStatusInput {
+  appointmentId: ID!
+  """
+  CONFIRMED, DECLINED, CANCELLED, or COMPLETED. PENDING_PAYMENT marks a confirmed visit as unpaid
+  again, and sends the patient no email.
+  """
+  status: BookingAppointmentStatus!
+  reason: String
+}
+
+input CancelBookingByTokenInput {
+  """The private token from the confirmation email link."""
+  token: String!
+  reason: String
+}
+
+input InviteClinicMemberInput {
+  facilityId: ID!
+  email: String!
+  role: ClinicMemberRole!
+}
+
+input UpdateBookingSettingsInput {
+  facilityId: ID!
+  allowedDurations: [Int!]!
+  """One of allowedDurations. Omit for 30 minutes when offered, else the shortest."""
+  defaultDuration: Int
+  """Known form ids. The first is the default."""
+  formDefinitionIds: [String!]!
+}
+
+"""Every field is saved as sent: a blank or omitted field clears that setting."""
+input UpdateBookingPaymentSettingsInput {
+  facilityId: ID!
+  cardMode: BookingCardPaymentMode!
+  """https only, up to 2048 characters. Required for FIXED_LINK."""
+  cardUrl: String
+  """Up to 100 characters."""
+  bankName: String
+  """Up to 100 characters."""
+  bankBranch: String
+  bankAccountType: BookingBankAccountType
+  """1 to 8 digits."""
+  bankAccountNumber: String
+  """Up to 100 characters."""
+  bankAccountHolder: String
+  """
+  A new QR: the objectKey from createPaymentQrUploadUrl, after the upload finished.
+  Omit to keep the current QR.
+  """
+  payPayQrObjectKey: String
+  """True removes the current QR. Ignored when payPayQrObjectKey is set."""
+  removePayPayQr: Boolean
+  """Whole yen, 0 or more. Null leaves the fee out of the email."""
+  feeJpy: Int
+}
+
+input CreatePaymentQrUploadUrlInput {
+  facilityId: ID!
+  """image/png, image/jpeg, or image/webp."""
+  contentType: String!
+  """Up to 1 MB (1048576 bytes)."""
+  byteSize: Int!
+}
+
+input SaveClinicInterpreterInput {
+  """Omit to add an interpreter."""
+  id: ID
+  facilityId: ID!
+  """1 to 80 characters."""
+  label: String!
+  """Null: every clinic language. Otherwise 1 to 20 languages."""
+  languages: [Locale!]
+  """1 to 20, or null for no limit."""
+  capacity: Int
+  """The whole week. Empty: whenever the clinic is open. Blocks on one day that overlap or touch are joined."""
+  hours: [ClinicWeeklyHoursInput!]!
+}
+
+input SetBookingInterpretationInput {
+  facilityId: ID!
+  offersInterpretation: Boolean!
+}
+
+input SetBookingSmsInput {
+  facilityId: ID!
+  offersSms: Boolean!
+}
+
+input SubmitBookingInput {
+  """Facility id, clinic site id, or clinic site slug."""
+  clinicSiteId: ID!
+  formDefinitionId: String!
+  formVersion: Int!
+  locale: String!
+  answers: [BookingAnswerInput!]!
+  """
+  The patient asked for SMS as well as email (#206). Omitted means false. Refused unless the
+  clinic offers SMS. When true the email answer is optional; one that is given is kept.
+  """
+  smsOptIn: Boolean
+  """Required start inside a staff availability window. ISO 8601 UTC."""
+  startsAt: String!
+  """Visit length in minutes. Must be one of the clinic's allowedDurations."""
+  durationMinutes: Int
+  """
+  Optional directory professional id at this facility. With no id, the visit goes
+  to a free doctor who speaks every language in spokenLanguages, or to clinic time.
+  """
+  practitionerId: ID
+  """Languages the patient needs. At most 10."""
+  spokenLanguages: [Locale!]
+  """Optional service or appointment-type key from the Book URL."""
+  service: String
+  """The patient ticked "I am currently in Japan". Must be true."""
+  confirmedInJapan: Boolean!
+  """
+  The patient consented to Find a Doc, Japan collecting the health information in this
+  form (current symptoms and past illnesses or chronic conditions) and providing it to
+  this clinic, the only named recipient, to arrange the consultation. Must be true. The
+  consent time and the server's current consent wording version are stored with the
+  request. The client does not send the version.
+  """
+  healthDataConsent: Boolean!
 }
 
 type Query {
   """Roles and effective API scopes for the authenticated user (always allowed when a user context exists)."""
   currentUserAccess: CurrentUserAccess!
+
+  """
+  A hosted clinic page. Drafts are null. The clean link is /clinic/{slug}.
+  """
+  clinicSite(slug: String!): ClinicSite
+
+  """Hosted clinics that are in preview or published. Drafts are omitted."""
+  clinicSites: [ClinicSiteSummary!]!
+
+  """
+  The booking intake form for a directory facility or hosted clinic.
+  Pass a facility id, clinic site id, or slug. Unknown clinics are null.
+  Open to a signed-out visitor. create:bookings is on the anonymous user role.
+  """
+  bookingForm(clinicSiteId: ID!, formId: String): BookingForm
+
+  """
+  Whether this visitor may send a booking request. Booking is offered only to people
+  in Japan (CloudFront's viewer country). Always true in local development and tests.
+  submitBooking and createBookingUploadUrl refuse with BOOKING_REGION_UNAVAILABLE otherwise.
+  """
+  bookingAvailable: Boolean!
+
+  """
+  Open appointment starts that fit the requested duration inside staff availability.
+  Times are ISO 8601 UTC. The range must be 16 days or shorter.
+  With practitionerId, only that doctor's times. Without it, times any doctor who
+  speaks every language in spokenLanguages has free, plus clinic time.
+  """
+  availableBookingStarts(
+    clinicSiteId: ID!
+    from: String!
+    to: String!
+    durationMinutes: Int
+    practitionerId: ID
+    spokenLanguages: [Locale!]
+  ): [String!]!
+
+  """Intake form types a clinic may offer."""
+  bookingFormTypes: [BookingFormType!]!
+
+  """Clinics the signed-in user belongs to. Claims a pending invite for a verified email."""
+  myBookingClinics: [BookingClinic!]!
+
+  """Every clinic set up for booking, for the admin clinic-account picker. Admins only. Reads no bookings (#192)."""
+  bookingClinics: [BookingClinic!]!
+
+  """
+  One clinic for the dashboard header. Needs a clinic scope: an admin's clinic-account scope or a
+  member's own-clinic booking scope. Anyone else gets UNAUTHORIZED (403). With a scope, null when
+  the user may not open this clinic or it does not exist.
+  """
+  bookingClinic(facilityId: ID!): BookingClinic
+
+  """Appointments on one clinic calendar. The range must be 62 days or shorter."""
+  clinicAppointments(clinicId: ID!, from: String!, to: String!): [BookingAppointment!]!
+
+  """Invited and signed-in members of one clinic. Owners and admins only."""
+  clinicMembers(facilityId: ID!): [ClinicMember!]!
+
+  """Booking options for one clinic. Clinic members, and admins setting up the clinic (no patient data)."""
+  bookingSettings(facilityId: ID!): BookingSettings
+
+  """How one clinic takes the initial fee. Clinic members only. Null when the clinic saved none."""
+  bookingPaymentSettings(facilityId: ID!): BookingPaymentSettings
+
+  """A clinic's interpreters (#205). Clinic members only."""
+  clinicInterpreters(facilityId: ID!): [ClinicInterpreter!]!
+
+  """The patient's own booking, found by the private token from the email link."""
+  patientBooking(token: String!): PatientBookingView
+
+  """
+  Staff list of booking submissions, limited to the clinics the user is a member of.
+  Being an admin adds no clinic (#192).
+  """
+  bookingSubmissions(filters: BookingSubmissionSearchFilters!): [BookingSubmissionListItem!]!
+
+  bookingSubmissionsTotalCount(filters: BookingSubmissionSearchFilters!): Int!
+
+  """Staff read-only detail for one booking submission."""
+  bookingSubmission(id: ID!): BookingSubmissionDetail
+
+  """Columns a clinic member may export for this clinic (#207)."""
+  bookingExportColumns(facilityId: ID!): [BookingExportColumn!]!
+
+  """
+  One clinic's booking requests as a CSV or Excel file (#207). Owners and staff of that clinic only.
+  Purged answers and uploads are left out, and files are never included. Each call is access-logged.
+  """
+  bookingSubmissionsExport(input: BookingExportInput!): BookingExportFile!
+
+  """Staff availability windows for the calendar editor."""
+  clinicAvailabilityWindows(clinicSiteId: ID!, from: String!, to: String!): [ClinicAvailabilityWindow!]!
+
+  """Doctors at one clinic, for the schedule picker. Clinic members only."""
+  clinicPractitioners(clinicId: ID!): [BookingPractitioner!]!
+
+  """Every schedule's usual week in Japan time. Clinic members only."""
+  clinicWeeklyHours(clinicId: ID!): [ClinicWeeklyHours!]!
+
+  """Closures on one clinic calendar. The range must be 62 days or shorter."""
+  clinicAvailabilityClosures(clinicId: ID!, from: String!, to: String!): [ClinicAvailabilityClosure!]!
 
   """Look up a single facility by its unique ID. Returns null if not found."""
   facility(id: ID!): Facility
@@ -963,7 +2524,7 @@ type Query {
   facilitiesTotalCount(filters: FacilitySearchFilters!): Int!
 
   """
-  Live name, address, and category for a Maps link on the submit form.
+  Live place details for a Maps link on an open form.
   Nothing in this response is saved.
   """
   mapsPlacePreview(url: String!, languageCode: String): MapsPlacePreview
@@ -1004,20 +2565,63 @@ type Query {
   """Get the total count of submissions matching the given filters. Useful for pagination."""
   submissionsTotalCount(filters: SubmissionSearchFilters!): Int!
 
+  """
+  Open corrections (new or under review) on each of these facilities, so the moderation queue
+  can show that a clinic has more than one report. At most 100 ids. A facility with none is left out.
+  """
+  openCorrectionCounts(facilityIds: [ID!]!): [OpenCorrectionCount!]!
+
   """Look up a single audit log entry by its ID. Returns null if not found."""
   auditLog(id: ID): AuditLog
 
   """Look up a single user by their unique ID. Returns null if not found."""
   user(id: ID!): User
 
-  """Look up a single reservation by its unique ID. Returns null if not found."""
-  reservation(id: ID!): Reservation
+  """
+  Languages a search facet may offer. This is the published allowlist, not every Locale value.
+  """
+  publishedLanguages: [Locale!]! @deprecated(reason: "Use languages, which returns the same codes with names.")
+
+  """
+  Every Specialty value with English and Japanese labels and its categories, in display order.
+  Use it instead of introspecting the enum.
+  """
+  specialties: [SpecialtyDefinition!]!
+
+  """Every SpecialtyCategory value with English and Japanese labels and the specialties it holds."""
+  specialtyCategories: [SpecialtyCategoryDefinition!]!
+
+  """
+  Spoken-language codes with labels. By default only the search facets, the published allowlist, in
+  that order. With publishedOnly false, every Locale value, the facets first.
+  """
+  languages(publishedOnly: Boolean = true): [LanguageDefinition!]!
 
   """Prefectures this server owns. One row per prefecture in the frozen key list."""
   prefectures: [Prefecture!]!
 
   """Every current municipality. Pass a prefecture key or Japanese name to filter."""
   cities(prefecture: String): [City!]!
+
+  """
+  Prefectures that have at least one facility with an address, most facilities first.
+  Counted from the directory on each read, so a new prefecture appears without a code change.
+  The count matches what the facilities prefecture filter returns.
+  """
+  availablePrefectures: [AvailablePrefecture!]!
+
+  """
+  Cities with at least one facility linked to them, most facilities first.
+  Pass a prefecture key or Japanese name to filter. An unknown prefecture is rejected.
+  """
+  availableCities(prefecture: String): [AvailableCity!]!
+
+  """
+  Specialties practiced by at least one healthcare professional linked to a facility,
+  most facilities first, then most professionals.
+  Pass a prefecture key or Japanese name to count only professionals at facilities there.
+  """
+  availableSpecialties(prefecture: String): [AvailableSpecialty!]!
 
   """
   Japan-only city suggestions from Places. The label is live Google text for this screen.
@@ -1027,6 +2631,36 @@ type Query {
 
   """Facilities published under one city. Unresolved locations are excluded."""
   cityFacilities(prefecture: String!, citySlug: String!): [Facility!]!
+
+  """The signed-in user's own listing claims, newest first."""
+  myListingClaims: [ListingClaim!]!
+
+  """
+  Listings the signed-in user manages: claimed owner or staff at a verified clinic. Claims pending
+  clinic and doctor invites for a verified email.
+  """
+  myListings: [ManagedListing!]!
+
+  """One managed listing. Null when the user does not manage it."""
+  managedListing(facilityId: ID!): ManagedListing
+
+  """The signed-in doctor's profile account. Null when the user has none."""
+  myProfessionalProfile: MyProfessionalProfile
+
+  """Listing claims for moderators, oldest first. At most 200."""
+  listingClaims(status: ListingClaimStatus!): [ListingClaimReview!]!
+
+  """One listing claim for a moderator."""
+  listingClaimReview(claimId: ID!): ListingClaimReview
+
+  """A 5-minute link to the claim's document. Moderators only."""
+  listingClaimDocumentUrl(claimId: ID!): String
+
+  """Owner and doctor changes waiting for a moderator, oldest first. At most 200."""
+  listingChangeRequests(status: ListingChangeRequestStatus!): [ListingChangeRequest!]!
+
+  """Doctor license numbers waiting for a moderator, oldest first. At most 200."""
+  professionalLicenseChecks: [ProfessionalLicenseCheck!]!
 }
 
 """A live Places city suggestion. Only placeId may be stored, and only on the matched city."""
@@ -1039,6 +2673,35 @@ type CitySuggestion {
   city: City
 }
 
+"""A medical specialty with its labels and the categories it is filed under."""
+type SpecialtyDefinition {
+  code: Specialty!
+  nameEn: String!
+  nameJa: String!
+  """Categories this specialty is grouped under on the site. May be empty, and may hold more than one."""
+  categories: [SpecialtyCategory!]!
+}
+
+"""A browse category and the specialties it holds."""
+type SpecialtyCategoryDefinition {
+  code: SpecialtyCategory!
+  nameEn: String!
+  nameJa: String!
+  """The specialties in this category. The first is the one the site's category tile links to."""
+  specialties: [Specialty!]!
+}
+
+"""A spoken-language code with its labels. A label names the language, not the region."""
+type LanguageDefinition {
+  code: Locale!
+  nameEn: String!
+  nameJa: String!
+  """The language's own name, for example 日本語 or Español."""
+  nameNative: String!
+  """True when the code is a search facet. Only these are useful as search filters."""
+  published: Boolean!
+}
+
 """A prefecture from the frozen key list."""
 type Prefecture {
   id: ID!
@@ -1048,6 +2711,26 @@ type Prefecture {
   nameJa: String!
   """Lowercase English key."""
   slug: String!
+}
+
+"""A prefecture with how many facilities have an address there."""
+type AvailablePrefecture {
+  prefecture: Prefecture!
+  facilityCount: Int!
+}
+
+"""A city with how many facilities are linked to it."""
+type AvailableCity {
+  city: City!
+  facilityCount: Int!
+}
+
+"""A specialty with how many professionals practice it and at how many facilities."""
+type AvailableSpecialty {
+  specialty: Specialty!
+  professionalCount: Int!
+  """Facilities with at least one of those professionals. This is what a specialty search returns."""
+  facilityCount: Int!
 }
 
 """A search city owned by one prefecture. The same English slug may exist in two prefectures."""
@@ -1080,7 +2763,7 @@ enum FacilityVerificationStatus {
 }
 
 """
-Payment Options input for adding facility 
+One payment type and its brands from the controlled list (#20).
 """
 input PaymentOptionsInput {
     paymentType: PaymentType!
@@ -1088,16 +2771,16 @@ input PaymentOptionsInput {
 }
 
 """
-List of payment types for healthcare facilities
+Payment types a healthcare facility accepts (#20). Japanese public insurance is
+Facility.japaneseInsurance, not a payment type.
 """
- enum PaymentType{
+enum PaymentType {
   CASH
   CREDIT_CARD
   DEBIT_CARD
-  ELECTRONIC_MONEY    
-  QR_CODE             
-  INSURANCE  
-  }
+  ELECTRONIC_MONEY
+  QR_CODE
+}
 
 """
 Represents a payment method accepted at a healthcare facility.
@@ -1106,7 +2789,10 @@ type PaymentOption {
   """The general category of payment (e.g., 'Credit Card', 'Cash', 'Electronic Money')."""
   paymentType: PaymentType!
   
-  """Specific brands or networks accepted (e.g., 'Visa', 'Mastercard', 'Suica', 'PayPay')."""
+  """
+  Brands accepted for this type: Visa, Mastercard, American Express, JCB, Diners Club,
+  UnionPay, IC (Suica, PASMO), PayPay, or Other. Empty when the type has no brand or none is known.
+  """
   paymentBrands: [String!]
 }
 
@@ -1122,8 +2808,14 @@ type Mutation {
     input: UpdateHealthcareProfessionalInput!
   ): HealthcareProfessional!
 
-  """Delete a healthcare professional by ID."""
-  deleteHealthcareProfessional(id: ID!): DeleteResult!
+  """
+  Archive a healthcare professional: hide them from the public and keep the record and its facility links.
+  The reason is required, at most 500 characters, and only moderators can read it.
+  """
+  archiveHealthcareProfessional(id: ID!, reason: String!): HealthcareProfessional!
+
+  """Bring an archived healthcare professional back. Clears the archive reason."""
+  unarchiveHealthcareProfessional(id: ID!): HealthcareProfessional!
 
   """Create a new facility record."""
   createFacility(input: CreateFacilityInput!): Facility!
@@ -1137,11 +2829,34 @@ type Mutation {
   """
   confirmFacilityPlaceId(facilityId: ID!, placeId: String!): Facility!
 
-  """Delete a facility by ID."""
-  deleteFacility(id: ID!): DeleteResult!
+  """
+  Archive a facility: hide it from the public and booking, and keep the record, its professional
+  links, and its import rows. The reason is required, at most 500 characters, and only moderators
+  can read it. A facility with an upcoming requested or confirmed appointment is refused.
+  """
+  archiveFacility(id: ID!, reason: String!): Facility!
+
+  """Bring an archived facility back. Clears the archive reason."""
+  unarchiveFacility(id: ID!): Facility!
+
+  """
+  Hide a facility from the public directory: search, its clinic page, hubs, the sitemap, and
+  doctor pages. It still takes bookings, so a clinic can test booking before it is listed.
+  The reason is required, at most 500 characters, and only moderators can read it.
+  """
+  hideFacility(id: ID!, reason: String!): Facility!
+
+  """List a hidden facility again. Clears the hidden reason."""
+  unhideFacility(id: ID!): Facility!
 
   """Create a new community submission for a healthcare professional or facility."""
   createSubmission(input: CreateSubmissionInput!): Submission!
+
+  """
+  Report an error on a published clinic. Signed-out visitors may call it, within a small
+  per-address budget. The report waits for a moderator as a CORRECTION submission.
+  """
+  submitFacilityCorrection(input: FacilityCorrectionInput!): FacilityCorrectionResult!
 
   """Update an existing submission by ID."""
   updateSubmission(id: ID!, input: UpdateSubmissionInput!): Submission!
@@ -1158,9 +2873,375 @@ type Mutation {
   """Store a city place id. Does not store a Places name, address, or coordinate."""
   recordCityPlaceId(cityId: ID!, placeId: String!): City!
 
-  """Create a new reservation."""
-  createReservation(input: CreateReservationInput!): Reservation!
+  """
+  Create a short-lived upload URL for one booking file field.
+  The browser uploads the file, then passes uploadId to submitBooking.
+  """
+  createBookingUploadUrl(input: CreateBookingUploadUrlInput!): BookingUploadUrl!
 
-  """Update an existing reservation."""
-  updateReservation(input: UpdateReservationInput!): Reservation!
+  """
+  Submit a clinic booking form.
+  Sends a SES notification when email is configured; otherwise records the row only.
+  """
+  submitBooking(input: SubmitBookingInput!): BookingSubmissionResult!
+
+  """
+  Short-lived GET URL for a booking upload. Identity files are never inlined in GraphQL.
+  INLINE (the default) opens the file in the browser; ATTACHMENT saves a copy.
+  """
+  bookingUploadDownloadUrl(uploadId: ID!, disposition: BookingUploadDisposition): BookingUploadDownloadUrl!
+
+  """Paint a 30-minute-aligned availability window on the clinic calendar."""
+  createClinicAvailabilityWindow(input: CreateClinicAvailabilityWindowInput!): ClinicAvailabilityWindow!
+
+  """Remove one availability window. Existing appointments are unchanged."""
+  deleteClinicAvailabilityWindow(id: ID!): DeleteResult!
+
+  """Replace the clinic's usual week. Members and moderators."""
+  setClinicWeeklyHours(input: SetClinicWeeklyHoursInput!): [ClinicWeeklyHours!]!
+
+  """Close a range on the clinic calendar. Appointments already in it are unchanged."""
+  createClinicAvailabilityClosure(input: CreateClinicAvailabilityClosureInput!): ClinicAvailabilityClosure!
+
+  """Reopen a closed range."""
+  deleteClinicAvailabilityClosure(id: ID!): DeleteResult!
+
+  """Staff confirm, decline, cancel, complete, or mark a confirmed visit unpaid. Declined and cancelled free the slot."""
+  updateBookingAppointmentStatus(input: UpdateBookingAppointmentStatusInput!): BookingAppointment!
+
+  """The patient cancels with the private token from the email link. Frees the slot."""
+  cancelBookingByToken(input: CancelBookingByTokenInput!): PatientBookingView!
+
+  """Invite an email to one clinic. Admins invite anyone; an owner invites staff."""
+  inviteClinicMember(input: InviteClinicMemberInput!): ClinicMember!
+
+  """Remove a clinic member. Admins remove anyone; an owner removes staff."""
+  removeClinicMember(id: ID!): DeleteResult!
+
+  """Change visit lengths and offered forms. The clinic owner only."""
+  updateBookingSettings(input: UpdateBookingSettingsInput!): BookingSettings!
+
+  """Change how the clinic takes the initial fee (online consult v2 §3.3). The clinic owner only."""
+  updateBookingPaymentSettings(input: UpdateBookingPaymentSettingsInput!): BookingPaymentSettings!
+
+  """
+  A short-lived upload URL for the clinic's PayPay QR. The clinic owner only. PNG, JPEG, or WebP up to
+  1 MB; the server checks the stored file again on save.
+  """
+  createPaymentQrUploadUrl(input: CreatePaymentQrUploadUrlInput!): PaymentQrUploadUrl!
+
+  """Turn clinic interpretation on or off (#205). Admins only; it is meant to be a paid add-on."""
+  setBookingInterpretation(input: SetBookingInterpretationInput!): BookingSettings!
+  """Let patients ask for SMS as well as email, or stop (#206). Admins only; it is meant to be a paid add-on."""
+  setBookingSms(input: SetBookingSmsInput!): BookingSettings!
+
+  """Add or change one interpreter, with their whole week (#205). The clinic owner only."""
+  saveClinicInterpreter(input: SaveClinicInterpreterInput!): ClinicInterpreter!
+
+  """Remove an interpreter. Refused while an upcoming visit holds them (INTERPRETER_HAS_BOOKINGS)."""
+  deleteClinicInterpreter(id: ID!): DeleteResult!
+
+  """Start, or return the open, claim on a published clinic for the signed-in user."""
+  startListingClaim(facilityId: ID!): ListingClaim!
+  """Save the claimant's name, title, and attestation on a draft claim."""
+  updateListingClaim(input: UpdateListingClaimInput!): ListingClaim!
+  """A short-lived upload URL for the claim's document."""
+  createListingClaimDocumentUploadUrl(input: CreateListingClaimDocumentUploadUrlInput!): ListingClaimDocumentUploadUrl!
+  """Attach an uploaded document to a draft claim. It replaces the earlier one."""
+  setListingClaimDocument(input: SetListingClaimDocumentInput!): ListingClaim!
+  """The 6-digit code a moderator read out on the clinic's phone. Five wrong tries lock the step."""
+  confirmListingClaimContactCode(claimId: ID!, code: String!): ListingClaim!
+  """Send a complete draft claim to the moderators."""
+  submitListingClaim(claimId: ID!): ListingClaim!
+  """Withdraw a draft or pending claim."""
+  withdrawListingClaim(claimId: ID!): ListingClaim!
+
+  """
+  A new 6-digit code for a moderator to read out when they call the clinic's listed phone. It
+  replaces the last one and resets the tries. Moderators only. The API keeps only its hash.
+  """
+  startListingClaimCall(claimId: ID!): String!
+  """Approve or reject a pending claim. Approval makes the claimant the clinic's owner."""
+  decideListingClaim(input: DecideListingClaimInput!): ListingClaimReview!
+
+  """Save the fields a verified owner changes at once."""
+  updateManagedListing(input: UpdateManagedListingInput!): ManagedListing!
+  """Send a name, address, or pin change to the moderators. One open request per clinic."""
+  requestListingChange(input: RequestListingChangeInput!): ListingChangeRequest!
+  """Withdraw your own pending change request."""
+  withdrawListingChangeRequest(requestId: ID!): ListingChangeRequest!
+  """Approve or reject an owner or doctor change. Moderators only."""
+  decideListingChangeRequest(input: DecideListingChangeRequestInput!): ListingChangeRequest!
+
+  """Invite a doctor linked to your verified clinic to manage their own profile. Owners only."""
+  inviteProfessional(input: InviteProfessionalInput!): ManagedProfessional!
+  """Save the fields a doctor changes at once on their own profile."""
+  updateMyProfessionalProfile(input: UpdateMyProfessionalProfileInput!): MyProfessionalProfile!
+  """Send your 医籍登録番号 and registration year for a moderator to check."""
+  submitMyLicense(input: SubmitMyLicenseInput!): MyProfessionalProfile!
+  """Send a name change to the moderators."""
+  requestMyProfileChange(input: RequestMyProfileChangeInput!): ListingChangeRequest!
+  """Mark a doctor's license verified or rejected. Moderators only."""
+  decideProfessionalLicense(input: DecideProfessionalLicenseInput!): ProfessionalLicenseCheck!
+
+  """Let a clinic take bookings, or stop. Admins only. It is meant to be a paid plan."""
+  setBookingPlan(input: SetBookingPlanInput!): Boolean!
+}
+
+"""Where a listing claim is (apps/server/docs/listing-claims.md)."""
+enum ListingClaimStatus {
+  """Started. It still needs the claimant's details, a contact check, or a document."""
+  DRAFT
+  """Sent, waiting for a moderator."""
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+"""The document that shows the claimant's clinic is a real medical institution."""
+enum ListingClaimDocumentKind {
+  """保険医療機関指定通知書"""
+  INSURANCE_DESIGNATION
+  """A copy of the 診療所開設届 (or 開設許可)."""
+  OPENING_NOTICE
+  """履歴事項全部証明書 for the clinic's medical corporation."""
+  REGISTRY_CERTIFICATE
+}
+
+"""One person's request to manage one clinic's listing, as the claimant sees it."""
+type ListingClaim {
+  id: ID!
+  facilityId: ID!
+  facilityNameEn: String!
+  facilityNameJa: String!
+  """The phone number on the listing. A moderator calls it to check the claimant works there."""
+  facilityPhone: String
+  status: ListingClaimStatus!
+  claimantName: String
+  claimantTitle: String
+  """True once the claimant confirmed they may act for the clinic."""
+  attested: Boolean!
+  """True when the verified sign-in email is on the clinic website's domain. No call is needed then."""
+  emailDomainMatched: Boolean!
+  """True once the email matched or the claimant typed the code a moderator read out on the phone."""
+  contactVerified: Boolean!
+  """Code tries left. At 0 the step is locked until a moderator calls again."""
+  contactCodeAttemptsLeft: Int!
+  documentKind: ListingClaimDocumentKind
+  hasDocument: Boolean!
+  submittedAt: String
+  decidedAt: String
+  """The moderator's reason, shown to the claimant on a rejected claim."""
+  decisionNote: String
+  createdDate: String!
+}
+
+"""A listing claim as a moderator reviews it."""
+type ListingClaimReview {
+  claim: ListingClaim!
+  """The claimant's verified sign-in email."""
+  email: String!
+  facilityWebsite: String
+  """True while a code from startListingClaimCall waits to be typed in."""
+  callCodeActive: Boolean!
+}
+
+input UpdateListingClaimInput {
+  claimId: ID!
+  """1 to 100 characters."""
+  claimantName: String!
+  """1 to 100 characters, such as 院長 or 事務長."""
+  claimantTitle: String!
+  """Must be true: the claimant may act for this clinic and the documents are genuine."""
+  attest: Boolean!
+}
+
+input CreateListingClaimDocumentUploadUrlInput {
+  claimId: ID!
+  """application/pdf, image/jpeg, or image/png."""
+  contentType: String!
+  """Bytes, 1 to 8 MB."""
+  byteSize: Int!
+}
+
+type ListingClaimDocumentUploadUrl {
+  """Pass this to setListingClaimDocument once the PUT has finished."""
+  objectKey: String!
+  uploadUrl: String!
+  headers: [BookingUploadHeader!]!
+  expiresAt: String!
+}
+
+input SetListingClaimDocumentInput {
+  claimId: ID!
+  kind: ListingClaimDocumentKind!
+  objectKey: String!
+}
+
+input DecideListingClaimInput {
+  claimId: ID!
+  approve: Boolean!
+  """Required to reject, up to 1,000 characters. The claimant sees it."""
+  note: String
+}
+
+"""A listing the signed-in user may manage in the clinics app."""
+type ManagedListing {
+  facilityId: ID!
+  nameEn: String!
+  nameJa: String!
+  role: ClinicMemberRole!
+  """True when the clinic also takes bookings, so the booking tabs show."""
+  hasBookingPlan: Boolean!
+  """The owner's name, address, or pin change waiting for a moderator."""
+  pendingChange: ListingChangeRequest
+  """Doctors linked to this clinic, with their sign-in status. Owners only; empty for staff."""
+  professionals: [ManagedProfessional!]!
+}
+
+"""A doctor linked to a managed clinic."""
+type ManagedProfessional {
+  professionalId: ID!
+  names: [LocalizedName!]!
+  """The email the clinic invited, or null when there is no invite."""
+  invitedEmail: String
+  """True once the doctor signed in with that email."""
+  claimed: Boolean!
+  """True when another clinic already invited this doctor. Only that invite counts."""
+  invitedByAnotherClinic: Boolean!
+  licenseStatus: ProfessionalLicenseStatus!
+}
+
+"""
+Fields a verified clinic owner changes at once. Every field is saved as sent. The site shows the
+change after its next directory build.
+"""
+input UpdateManagedListingInput {
+  facilityId: ID!
+  phone: String!
+  website: String
+  email: String
+  supportedLanguages: [Locale!]!
+  careServices: [CareService!]!
+  paymentOptions: [PaymentOptionsInput!]!
+  openingHours: [OpeningHoursInput!]!
+  """Send with additionalInfoJa. Blank in both clears the note."""
+  additionalInfoEn: String
+  additionalInfoJa: String
+}
+
+"""Name, address, or pin changes. A moderator approves them."""
+input RequestListingChangeInput {
+  facilityId: ID!
+  nameEn: String
+  nameJa: String
+  address: PhysicalAddressInput
+  """A Google Maps link to the clinic's new place. Send with an address change."""
+  googleMapsUrl: String
+  """Up to 1,000 characters for the moderator."""
+  note: String
+}
+
+enum ListingChangeRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+"""An owner's or doctor's change that waits for a moderator."""
+type ListingChangeRequest {
+  id: ID!
+  """Set for a clinic change."""
+  facilityId: ID
+  """Set for a doctor change."""
+  professionalId: ID
+  """The requested values as JSON: nameEn, nameJa, address, googleMapsUrl, note, or names."""
+  changes: String!
+  status: ListingChangeRequestStatus!
+  decidedAt: String
+  decisionNote: String
+  createdDate: String!
+}
+
+input DecideListingChangeRequestInput {
+  requestId: ID!
+  approve: Boolean!
+  """Required for an approved address change: the city from the vocabulary (city-rules.md)."""
+  cityId: ID
+  """Required to reject, up to 1,000 characters."""
+  note: String
+}
+
+input InviteProfessionalInput {
+  facilityId: ID!
+  professionalId: ID!
+  email: String!
+}
+
+enum ProfessionalLicenseStatus {
+  """No registration number yet, or no account."""
+  UNSUBMITTED
+  """Waiting for a moderator to check it in the MHLW search."""
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+"""The signed-in doctor's own profile account."""
+type MyProfessionalProfile {
+  professionalId: ID!
+  licenseStatus: ProfessionalLicenseStatus!
+  """The moderator's reason on a rejected license."""
+  licenseDecisionNote: String
+  """The name or license change waiting for a moderator."""
+  pendingChange: ListingChangeRequest
+}
+
+"""Fields a doctor changes at once on their own profile. Every field is saved as sent."""
+input UpdateMyProfessionalProfileInput {
+  spokenLanguages: [Locale!]!
+  specialties: [Specialty!]!
+  gender: Gender
+  """Up to 2,000 characters."""
+  additionalInfoForPatients: String
+}
+
+input SubmitMyLicenseInput {
+  """医籍登録番号: 1 to 6 digits."""
+  registrationNumber: String!
+  """The year of registration, as the MHLW search shows it."""
+  registrationYear: Int!
+}
+
+input RequestMyProfileChangeInput {
+  """Both names: romaji (en_US) and Japanese (ja_JP). professional-names.md."""
+  names: [LocalizedNameInput!]!
+  """Up to 1,000 characters for the moderator."""
+  note: String
+}
+
+"""A doctor's license number for a moderator to check in the MHLW 医師等資格確認検索."""
+type ProfessionalLicenseCheck {
+  accountId: ID!
+  professionalId: ID!
+  names: [LocalizedName!]!
+  registrationNumber: String!
+  registrationYear: Int!
+  """The clinic whose owner invited the doctor."""
+  invitedByFacilityId: ID!
+  submittedAt: String!
+}
+
+input DecideProfessionalLicenseInput {
+  accountId: ID!
+  verified: Boolean!
+  """Required to reject, up to 1,000 characters. The doctor sees it."""
+  note: String
+}
+
+input SetBookingPlanInput {
+  facilityId: ID!
+  enabled: Boolean!
 }

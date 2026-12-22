@@ -5,6 +5,44 @@ import {
     umamiDataDomains,
     umamiUpstreams
 } from './umamiProxy'
+import { LOCALE_CODES, unlocalizedPath } from '@findadoc/web-base/utils/localePath'
+import { SIGNED_IN_PAGE_ROOTS } from '../analyticsExclusions'
+
+/**
+ * Umami skips the signed-in pages (see `SIGNED_IN_PAGE_ROOTS`) and `/login` that leads to them. Moderators and
+ * clinic staff are a handful of people who open these all day, so their visits would drown out the visitors.
+ */
+export const UMAMI_SIGNED_IN_ROOTS = [...SIGNED_IN_PAGE_ROOTS, 'login'] as const
+
+/** Name of the `window` function the tracker calls through `data-before-send`. */
+export const UMAMI_BEFORE_SEND = 'findadocUmamiBeforeSend'
+
+/** True for a signed-in page, with or without a locale prefix. Query and hash do not count. */
+export function isUmamiExcludedPath(path: string): boolean {
+    const root = unlocalizedPath(path).split('/')[1] ?? ''
+    return (UMAMI_SIGNED_IN_ROOTS as readonly string[]).includes(root)
+}
+
+/**
+ * Defines the `data-before-send` hook before the tracker loads. Umami calls it for
+ * every pageview and event, including the automatic ones on client navigation, and
+ * drops the send when it returns false. The tracker's `url` is a full URL or a path
+ * depending on its version, so both are read against the current origin.
+ * Mirrors `isUmamiExcludedPath`.
+ */
+export const UMAMI_BEFORE_SEND_BOOTSTRAP = `(function () {
+  var roots = ${JSON.stringify([...UMAMI_SIGNED_IN_ROOTS])}
+  var locales = ${JSON.stringify(LOCALE_CODES)}
+  window.${UMAMI_BEFORE_SEND} = function (type, payload) {
+    try {
+      var url = payload && payload.url ? payload.url : location.href
+      var segments = new URL(url, location.origin).pathname.split('/').filter(Boolean)
+      if (segments.length && locales.indexOf(segments[0]) !== -1) segments.shift()
+      if (segments.length && roots.indexOf(segments[0]) !== -1) return false
+    } catch (e) {}
+    return payload
+  }
+})()`
 
 /**
  * The analytics tag, only when it is actually configured.
@@ -17,7 +55,7 @@ import {
  * `Unexpected token '<'` before the app can hydrate.
  *
  * The src is a same-origin path, not NUXT_PUBLIC_UMAMI_URL. That variable is the
- * upstream script (cloud.umami.is or a self-hosted tracker). Netlify proxies
+ * upstream script (cloud.umami.is or a self-hosted tracker). Amplify proxies
  * `/stats.js` and `/api/send` to it so the browser never contacts Umami's hosts,
  * which ad blockers drop. See public/_redirects.
  */
@@ -30,27 +68,18 @@ export function umamiScript() {
     }
 
     return [{
+        innerHTML: UMAMI_BEFORE_SEND_BOOTSTRAP,
+        tagPosition: 'head' as const
+    }, {
         src: UMAMI_SCRIPT_PATH,
         async: true,
         defer: true,
         'data-website-id': siteId,
         'data-host-url': UMAMI_DATA_HOST_URL,
-        'data-domains': umamiDataDomains()
+        'data-domains': umamiDataDomains(),
+        // A URL hash can carry a token, as the book app's manage link does.
+        'data-exclude-hash': 'true',
+        // Signed-in pages send nothing. See UMAMI_BEFORE_SEND_BOOTSTRAP.
+        'data-before-send': UMAMI_BEFORE_SEND
     }]
 }
-
-/**
- * Applies the stored colour scheme before first paint.
- *
- * Runs inline in <head> so a returning dark-mode visitor never sees a light flash on a
- * prerendered page. Mirrors the migration in composables/useColorScheme.ts: only an explicit
- * dark choice survives from the old five-colourway picker. Anything else means "auto", which
- * is no class at all — the stylesheet then follows prefers-color-scheme.
- */
-export const COLOR_SCHEME_BOOTSTRAP = `(function () {
-  try {
-    var s = localStorage.getItem('colorScheme')
-    if (s !== 'dark' && s !== 'light') s = localStorage.getItem('isDarkMode') === 'true' ? 'dark' : ''
-    if (s) document.documentElement.classList.add('theme-' + s)
-  } catch (e) {}
-})()`

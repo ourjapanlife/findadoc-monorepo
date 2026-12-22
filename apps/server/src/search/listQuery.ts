@@ -1,4 +1,4 @@
-/** One moderation-list query. Blank means the list is not filtered (#1046). */
+/** One moderation-list query. Blank means the list is not filtered. */
 export const LIST_QUERY_MAX = 128
 
 export function listQueryValue(query: string | null | undefined): string | null {

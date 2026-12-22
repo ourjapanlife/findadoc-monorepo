@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { effectScope, ref } from 'vue'
-import { useScrollLock } from '~/composables/useScrollLock'
+import { useScrollLock } from '@findadoc/web-base/composables/useScrollLock'
 
 /*
  * Two overlays can be up at once (the search details panel and the hamburger sheet). Before

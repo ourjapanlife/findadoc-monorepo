@@ -12,12 +12,12 @@ This is the MCP server for Find a Doc, providing AI-powered tools for interactin
 
 | Tool | Description |
 |---|---|
-| `search_healthcare_professionals` | Search professionals by spoken language, specialty, degree, or insurance |
-| `search_facilities` | Search clinics and hospitals by name or affiliated professional |
+| `search_healthcare_professionals` | Search professionals by spoken language, specialty, or degree |
+| `search_facilities` | Search clinics and hospitals by prefecture, spoken language, specialty, name, or affiliated professional |
 | `get_facility` | Full details for a single facility by ID |
 | `get_healthcare_professional` | Full details for a single professional by ID |
-| `list_specialties` | All searchable medical specialties (valid `specialties` filter values) |
-| `list_languages` | All supported spoken languages (valid `spokenLanguages` filter values) |
+| `list_specialties` | Medical specialties (valid `specialties` filter values) with English and Japanese names, and the categories that group them. Optional `category` returns one category |
+| `list_languages` | Spoken languages you can search by (valid `spokenLanguages` filter values), named in English, Japanese, and the language itself. `includeUnpublished` also lists codes that are not search filters |
 | `healthcheck` | Confirm the server is running |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to add a tool and [docs/testing.md](docs/testing.md) for example calls.
@@ -80,7 +80,8 @@ The server listens on `http://localhost:3000/mcp` by default. Set `PORT` in your
 The HTTP server also exposes the same tools as REST endpoints under `/api/*`, described by [`openapi.yaml`](openapi.yaml) (served at `/openapi.yaml`). This is for OpenAPI clients such as ChatGPT custom GPTs that use REST Actions rather than MCP. The REST routes are thin wrappers over the same core logic as the MCP tools — see [docs/chatgpt-setup.md](docs/chatgpt-setup.md).
 
 ```bash
-curl 'http://localhost:3000/api/specialties'
+curl 'http://localhost:3000/api/specialties?category=MENTAL_HEALTH'
+curl 'http://localhost:3000/api/languages'
 ```
 
 ### Connecting to an MCP Client
@@ -161,8 +162,8 @@ Tools live in `src/tools/` as individual modules. Each tool exports a registrati
 | Decision | Choice | Rationale |
 |---|---|---|
 | **Transport** | Streamable HTTP (primary), STDIO (local dev) | Streamable HTTP is the current MCP spec standard for remote servers. STDIO kept for local dev with Claude Code and MCP Inspector. |
-| **Hosting** | DigitalOcean Droplet | Direct control over the server environment. |
-| **Domain** | `mcp.findadoc.jp` | Dedicated subdomain for the MCP endpoint. |
+| **Hosting** | AWS Lambda behind CloudFront (`FindadocMcp` in `infra/`) | `src/lambda.ts` serves the same app as `src/http.ts`. MCP is stateless (no sessions), so any Lambda instance can answer any request. Inside the Lambda and CloudFront free tiers. |
+| **Domain** | `mcp-staging.findadoc.jp`, then `mcp.findadoc.jp` at the cutover | Dedicated subdomain for the MCP endpoint. The tools call `https://api.findadoc.jp`. |
 | **GraphQL client** | `graphql-request` | Lightweight, minimal client for querying the Find a Doc GraphQL API. |
 | **Test framework** | Vitest | Fast, native ESM support, compatible with the MCP SDK's `InMemoryTransport`. |
 | **Package manager** | pnpm (via Corepack) | One lockfile for web, server, MCP, and shared packages. |

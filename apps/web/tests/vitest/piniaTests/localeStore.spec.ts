@@ -1,6 +1,10 @@
 import { setActivePinia, createPinia } from 'pinia'
 import { expect } from 'chai'
-import { localeDisplayOptions as spokenLanguageOptions, spokenLanguageSortKey, useLocaleStore } from '@/stores/localeStore'
+import {
+    localeDisplayOptions as spokenLanguageOptions,
+    spokenLanguageSortKey,
+    useLocaleStore
+} from '@findadoc/web-base/stores/localeStore'
 import { Locale } from '@findadoc/graphql'
 
 describe('LocalStore', () => {
@@ -77,6 +81,8 @@ describe('LocalStore', () => {
             Locale.ViVn,
             Locale.KoKr,
             Locale.TlPh,
+            Locale.NeNp,
+            Locale.IdId,
             Locale.PtBr,
             Locale.FrFr,
             Locale.RuRu,
@@ -109,5 +115,12 @@ describe('LocalStore', () => {
 
         expect(localeStore.activeLocale.code).to.equal(Locale.KoKr)
         expect(localeStore.activeLocale.simpleText).to.equal('한국어')
+    })
+
+    it('names every spoken language a professional can have', () => {
+        const named = new Set<string>(spokenLanguageOptions.map(option => option.code))
+        const unnamed = Object.values(Locale).filter(locale => locale !== Locale.Und && !named.has(locale))
+
+        expect(unnamed).to.deep.equal([])
     })
 })

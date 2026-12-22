@@ -3,7 +3,7 @@ import { expect, describe, test } from 'vitest'
 import { Error, ErrorCode } from '../src/result.js'
 import { generateRandomCreateHealthcareProfessionalInput as generateCreateProfessionalInput } from '../src/fakeData/fakeHealthcareProfessionals.js'
 import { gqlMutation, gqlRequest } from '../utils/gqlTool.js'
-import { CreateHealthcareProfessionalInput, Degree, HealthcareProfessional, Specialty } from '@findadoc/graphql'
+import { CreateHealthcareProfessionalInput, Degree, Gender, HealthcareProfessional, Specialty } from '@findadoc/graphql'
 import { gqlApiUrl, sharedFacilityIds } from './testSetup.test.js'
 import { logger } from '../src/logger.js'
 
@@ -51,14 +51,16 @@ describe('createHealthcareProfessional', () => {
         expect(searchedProfessional.names[0].middleName).toEqual(originalInputValues.names[0].middleName || null)
         expect(searchedProfessional.degrees).toEqual(originalInputValues.degrees)
         expect(searchedProfessional.spokenLanguages).toEqual(originalInputValues.spokenLanguages)
-        expect(searchedProfessional.acceptedInsurance).toEqual(originalInputValues.acceptedInsurance)
+        // Nobody has checked a new professional's gender yet.
+        expect(originalInputValues.gender).toBeUndefined()
+        expect(searchedProfessional.gender).toBe(Gender.Unknown)
         expect(searchedProfessional.createdDate).toBeDefined()
         expect(searchedProfessional.updatedDate).toBeDefined()
     })
 })
 
 describe('updateHealthcareProfessional', () => {
-    test('updates JSONB array fields (names, degrees, specialties, spokenLanguages, acceptedInsurance)', async () => {
+    test('updates JSONB array fields (names, degrees, specialties, spokenLanguages)', async () => {
         // -- Create a professional to update --
         const createRequest = {
             query: createHealthcareProfessionalMutation,
@@ -91,7 +93,7 @@ describe('updateHealthcareProfessional', () => {
                     degrees: updatedValues.degrees,
                     specialties: updatedValues.specialties,
                     spokenLanguages: updatedValues.spokenLanguages,
-                    acceptedInsurance: updatedValues.acceptedInsurance
+                    gender: Gender.Female
                 }
             }
         } as gqlRequest
@@ -126,13 +128,63 @@ describe('updateHealthcareProfessional', () => {
         expect(persistedProfessional.degrees).toEqual(updatedValues.degrees)
         expect(persistedProfessional.specialties).toEqual(updatedValues.specialties)
         expect(persistedProfessional.spokenLanguages).toEqual(updatedValues.spokenLanguages)
-        expect(persistedProfessional.acceptedInsurance).toEqual(updatedValues.acceptedInsurance)
+        expect(persistedProfessional.gender).toBe(Gender.Female)
     })
 })
 
-describe('deleteHealthcareProfessional', () => {
-    test('deletes a new healthcare professional', async () => {
-        // -- Create a new professional that we plan to delete --
+describe('primary license', () => {
+    async function createWithDegrees(degrees: Degree[]) {
+        return request(gqlApiUrl).post('').send({
+            query: createHealthcareProfessionalMutation,
+            variables: { input: { ...generateCreateProfessionalInput({ facilityIds: sharedFacilityIds }), degrees } }
+        })
+    }
+
+    function errorsOf(response: { body?: { errors?: { extensions: { errors: Error[] } }[] } }): Error[] {
+        return response.body?.errors?.[0]?.extensions.errors ?? []
+    }
+
+    test('creates a professional with one clinical license as its primary license', async () => {
+        const created = await createWithDegrees([Degree.Dds, Degree.PhD])
+
+        expect(created.body?.errors).toBeUndefined()
+        expect(created.body.data.createHealthcareProfessional.primaryLicense).toBe(Degree.Dds)
+    })
+
+    test('refuses a professional with no clinical license', async () => {
+        const created = await createWithDegrees([Degree.PhD])
+
+        expect(errorsOf(created)).toEqual([
+            { field: 'degrees', errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED, httpStatus: 400 }
+        ])
+    })
+
+    test('refuses two clinical licenses until the moderator picks one', async () => {
+        const created = await createWithDegrees([Degree.Md, Degree.Do])
+
+        expect(errorsOf(created)[0]?.errorCode).toBe(ErrorCode.PRIMARY_LICENSE_REQUIRED)
+    })
+
+    test('refuses an edit that would leave the professional without a primary license', async () => {
+        const created = await createWithDegrees([Degree.Md])
+        const id = created.body.data.createHealthcareProfessional.id as string
+
+        const cleared = await request(gqlApiUrl).post('').send({
+            query: updateHealthcareProfessionalMutation,
+            variables: { id, input: { degrees: [Degree.Mph] } }
+        })
+        expect(errorsOf(cleared)[0]?.errorCode).toBe(ErrorCode.PRIMARY_LICENSE_REQUIRED)
+
+        const kept = await request(gqlApiUrl).post('').send({
+            query: updateHealthcareProfessionalMutation,
+            variables: { id, input: { degrees: [Degree.Md, Degree.Mph] } }
+        })
+        expect(kept.body?.errors).toBeUndefined()
+    })
+})
+
+describe('archiveHealthcareProfessional', () => {
+    test('hides a professional from public reads, keeps the record, and unarchives it', async () => {
         const createRequest = {
             query: createHealthcareProfessionalMutation,
             variables: {
@@ -143,188 +195,58 @@ describe('deleteHealthcareProfessional', () => {
         } as gqlMutation<CreateHealthcareProfessionalInput>
 
         const createResult = await request(gqlApiUrl).post('').send(createRequest)
+        expect(createResult.body?.errors).toBeUndefined()
+        const professionalId = (createResult.body.data.createHealthcareProfessional as HealthcareProfessional).id
+        const getByIdRequest = { query: getHealthcareProfessionalByIdQuery, variables: { id: professionalId } }
 
-        //should not have errors
-        const createErrors = createResult.body?.errors
+        const blank = await request(gqlApiUrl).post('').send({
+            query: archiveProfessionalMutation,
+            variables: { id: professionalId, reason: '   ' }
+        })
+        const blankErrors = blank.body?.errors[0].extensions.errors as Error[]
+        expect(blankErrors).toEqual([{ field: 'reason', errorCode: ErrorCode.REQUIRED, httpStatus: 400 }])
 
-        if (createErrors) {
-            logger.error(JSON.stringify(createErrors))
-            expect(createErrors).toBeUndefined()
-        }
+        const archived = await request(gqlApiUrl).post('').send({
+            query: archiveProfessionalMutation,
+            variables: { id: professionalId, reason: 'Retired from practice' }
+        })
+        expect(archived.body?.errors).toBeUndefined()
+        const archivedProfessional = archived.body.data.archiveHealthcareProfessional as HealthcareProfessional
+        expect(archivedProfessional.archivedAt).toBeTruthy()
+        // The test user cannot edit professionals, so the moderator note stays hidden.
+        expect(archivedProfessional.archivedReason).toBeNull()
+        expect(archivedProfessional.facilityIds).toEqual(sharedFacilityIds)
 
-        const originalInputValues = createRequest.variables.input
-        const newProfessional = createResult.body.data.createHealthcareProfessional as HealthcareProfessional
-        const newProfessionalId = newProfessional.id
+        // A public read by id behaves like a missing professional.
+        const missing = await request(gqlApiUrl).post('').send(getByIdRequest)
+        const missingErrors = missing.body?.errors[0].extensions.errors as Error[]
+        expect(missingErrors[0].field).toBe('getHealthcareProfessionalById')
+        expect(missingErrors[0].errorCode).toBe(ErrorCode.NOT_FOUND)
 
-        const getByIdRequest = {
-            query: getHealthcareProfessionalByIdQuery,
-            variables: {
-                id: newProfessional.id
-            }
-        } as gqlRequest
+        const listed = await request(gqlApiUrl).post('').send({
+            query: searchHealthcareProfessionals,
+            variables: { filters: { ids: [professionalId] } }
+        })
+        expect(listed.body.data.healthcareProfessionals).toEqual([])
 
-        // -- Query the professional by id --
-        const validQueryResult = await request(gqlApiUrl).post('').send(getByIdRequest)
+        const again = await request(gqlApiUrl).post('').send({
+            query: archiveProfessionalMutation,
+            variables: { id: professionalId, reason: 'Retired from practice' }
+        })
+        const againErrors = again.body?.errors[0].extensions.errors as Error[]
+        expect(againErrors[0].field).toBe('archiveHealthcareProfessional')
+        expect(againErrors[0].errorCode).toBe(ErrorCode.ALREADY_ARCHIVED)
 
-        //should not have errors
-        const queryErrors = createResult.body?.errors
+        const restored = await request(gqlApiUrl).post('').send({
+            query: unarchiveProfessionalMutation,
+            variables: { id: professionalId }
+        })
+        expect(restored.body?.errors).toBeUndefined()
+        expect(restored.body.data.unarchiveHealthcareProfessional.archivedAt).toBeNull()
 
-        if (queryErrors) {
-            logger.error(JSON.stringify(queryErrors))
-            expect(queryErrors).toBeUndefined()
-        }
-
-        const searchedProfessional = validQueryResult.body.data.healthcareProfessional as HealthcareProfessional
-
-        // We want to ensure the professional was created before we delete it.
-        expect(searchedProfessional.spokenLanguages).toEqual(originalInputValues.spokenLanguages)
-        expect(searchedProfessional.id).toBeDefined()
-
-        const deleteRequest = {
-            query: deleteProfessionalMutation,
-            variables: {
-                id: newProfessionalId
-            }
-        } as gqlRequest
-
-        // -- Let's try to delete the professional! --
-        const deleteResult = await request(gqlApiUrl).post('').send(deleteRequest)
-
-        //should not have errors
-        const deleteErrors = deleteResult.body?.errors
-
-        if (deleteErrors) {
-            logger.error(JSON.stringify(deleteErrors))
-            expect(deleteErrors).toBeUndefined()
-        }
-
-        // we should have a success response
-        expect(deleteResult.body.data.deleteHealthcareProfessional.isSuccessful).toBe(true)
-
-        // -- Let's try to fetch the professional again to confirm it's deleted --
-        const missingQueryResult = await request(gqlApiUrl).post('').send(getByIdRequest)
-
-        //should have an error that it doesn't exist
-        const validQueryGqlErrors = missingQueryResult.body?.errors
-        const validQueryErrors = validQueryGqlErrors[0].extensions.errors as Error[]
-
-        logger.error(JSON.stringify(validQueryErrors))
-        expect(validQueryErrors.length).toBe(1)
-        expect(validQueryErrors[0]).toBeDefined()
-        expect(validQueryErrors[0].field).toBe('getHealthcareProfessionalById')
-        expect(validQueryErrors[0].errorCode).toBe(ErrorCode.INTERNAL_SERVER_ERROR)
-
-        // -- Let's try to delete the professional again! We should receive an error now that it doesn't exist --
-        const deleteAgainResult = await request(gqlApiUrl).post('').send(deleteRequest)
-
-        //should have an error that it doesn't exist
-        const deleteAgainErrors = deleteAgainResult.body?.errors[0].extensions.errors as Error[]
-
-        logger.error(JSON.stringify(deleteAgainErrors))
-        expect(deleteAgainResult.body?.deleteHealthcareProfessional).toBeFalsy()
-        expect(deleteAgainErrors.length).toBe(1)
-        expect(deleteAgainErrors[0]).toBeDefined()
-        expect(deleteAgainErrors[0].field).toBe('deleteHealthcareProfessional')
-        expect(deleteAgainErrors[0].errorCode).toBe(ErrorCode.INVALID_ID)
-    })
-})
-
-describe('deleteHealthcareProfessional', () => {
-    test('deletes a new healthcare professional', async () => {
-        // -- Create a new professional that we plan to delete --
-        const createRequest = {
-            query: createHealthcareProfessionalMutation,
-            variables: {
-                input: generateCreateProfessionalInput({
-                    facilityIds: sharedFacilityIds
-                }) satisfies CreateHealthcareProfessionalInput
-            }
-        } as gqlMutation<CreateHealthcareProfessionalInput>
-
-        const createResult = await request(gqlApiUrl).post('').send(createRequest)
-
-        //should not have errors
-        const createErrors = createResult.body?.errors
-
-        if (createErrors) {
-            logger.error(JSON.stringify(createErrors))
-            expect(createErrors).toBeUndefined()
-        }
-
-        const originalInputValues = createRequest.variables.input
-        const newProfessional = createResult.body.data.createHealthcareProfessional as HealthcareProfessional
-        const newProfessionalId = newProfessional.id
-
-        const getByIdRequest = {
-            query: getHealthcareProfessionalByIdQuery,
-            variables: {
-                id: newProfessional.id
-            }
-        } as gqlRequest
-
-        // -- Query the professional by id --
-        const validQueryResult = await request(gqlApiUrl).post('').send(getByIdRequest)
-
-        //should not have errors
-        const queryErrors = createResult.body?.errors
-
-        if (queryErrors) {
-            logger.error(JSON.stringify(queryErrors))
-            expect(queryErrors).toBeUndefined()
-        }
-
-        const searchedProfessional = validQueryResult.body.data.healthcareProfessional as HealthcareProfessional
-
-        // We want to ensure the professional was created before we delete it.
-        expect(searchedProfessional.spokenLanguages).toEqual(originalInputValues.spokenLanguages)
-        expect(searchedProfessional.id).toBeDefined()
-
-        const deleteRequest = {
-            query: deleteProfessionalMutation,
-            variables: {
-                id: newProfessionalId
-            }
-        } as gqlRequest
-
-        // -- Let's try to delete the professional! --
-        const deleteResult = await request(gqlApiUrl).post('').send(deleteRequest)
-
-        //should not have errors
-        const deleteErrors = deleteResult.body?.errors
-
-        if (deleteErrors) {
-            logger.error(JSON.stringify(deleteErrors))
-            expect(deleteErrors).toBeUndefined()
-        }
-
-        // we should have a success response
-        expect(deleteResult.body.data.deleteHealthcareProfessional.isSuccessful).toBe(true)
-
-        // -- Let's try to fetch the professional again to confirm it's deleted --
-        const missingQueryResult = await request(gqlApiUrl).post('').send(getByIdRequest)
-
-        //should have an error that it doesn't exist
-        const validQueryGqlErrors = missingQueryResult.body?.errors
-        const validQueryErrors = validQueryGqlErrors[0].extensions.errors as Error[]
-
-        logger.error(JSON.stringify(validQueryErrors))
-        expect(validQueryErrors.length).toBe(1)
-        expect(validQueryErrors[0]).toBeDefined()
-        expect(validQueryErrors[0].field).toBe('getHealthcareProfessionalById')
-        expect(validQueryErrors[0].errorCode).toBe(ErrorCode.INTERNAL_SERVER_ERROR)
-
-        // -- Let's try to delete the professional again! We should receive an error now that it doesn't exist --
-        const deleteAgainResult = await request(gqlApiUrl).post('').send(deleteRequest)
-
-        //should have an error that it doesn't exist
-        const deleteAgainErrors = deleteAgainResult.body?.errors[0].extensions.errors as Error[]
-
-        logger.error(JSON.stringify(deleteAgainErrors))
-        expect(deleteAgainResult.body?.deleteHealthcareProfessional).toBeFalsy()
-        expect(deleteAgainErrors.length).toBe(1)
-        expect(deleteAgainErrors[0]).toBeDefined()
-        expect(deleteAgainErrors[0].field).toBe('deleteHealthcareProfessional')
-        expect(deleteAgainErrors[0].errorCode).toBe(ErrorCode.INVALID_ID)
+        const found = await request(gqlApiUrl).post('').send(getByIdRequest)
+        expect(found.body?.errors).toBeUndefined()
+        expect(found.body.data.healthcareProfessional.id).toBe(professionalId)
     })
 })
 
@@ -534,10 +456,11 @@ export const createHealthcareProfessionalMutation = `mutation test_createHealthc
             locale
         }
         degrees
+        primaryLicense
         specialties
         facilityIds
         spokenLanguages
-        acceptedInsurance
+        gender
         createdDate
         updatedDate
         additionalInfoForPatients
@@ -557,7 +480,7 @@ const updateHealthcareProfessionalMutation = `mutation test_updateHealthcareProf
         specialties
         facilityIds
         spokenLanguages
-        acceptedInsurance
+        gender
         createdDate
         updatedDate
         additionalInfoForPatients
@@ -577,7 +500,7 @@ const getHealthcareProfessionalByIdQuery = `query test_getHealthcareProfessional
         specialties
         facilityIds
         spokenLanguages
-        acceptedInsurance
+        gender
         createdDate
         updatedDate
     }
@@ -597,12 +520,21 @@ const searchHealthcareProfessionalsWithDetails = `query test_searchHealthcarePro
         degrees
         specialties
         spokenLanguages
-        acceptedInsurance
     }
 }`
 
-const deleteProfessionalMutation = `mutation test_deleteHealthcareProfessional($id: ID!) {
-    deleteHealthcareProfessional(id: $id) {
-        isSuccessful
+const archiveProfessionalMutation = `mutation test_archiveHealthcareProfessional($id: ID!, $reason: String!) {
+    archiveHealthcareProfessional(id: $id, reason: $reason) {
+        id
+        archivedAt
+        archivedReason
+        facilityIds
+    }
+}`
+
+const unarchiveProfessionalMutation = `mutation test_unarchiveHealthcareProfessional($id: ID!) {
+    unarchiveHealthcareProfessional(id: $id) {
+        id
+        archivedAt
     }
 }`

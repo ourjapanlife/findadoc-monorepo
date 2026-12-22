@@ -1,0 +1,37 @@
+# Find a Doc, Japan
+
+> A free directory of clinics and healthcare professionals in Japan, filtered by the languages the staff speak and by medical specialty. Published by the registered non-profit NPO法人Find a Doc Japan.
+
+The site lists clinics and doctors so a person in Japan can find care in a language they speak. It does not give medical advice, diagnoses, or appointments. To get care, open a clinic or doctor page and contact that clinic directly.
+
+English pages have no locale prefix. Other languages use the locale code: `/ja-JP/about`, `/zh-CN/about`, and the same pattern for vi-VN, ko-KR, tl-PH, ne-NP, id-ID, pt-BR, fr-FR, ru-RU, de-DE, and it-IT. Not every page is in every language: clinic and doctor pages are in English and Japanese, area and specialty pages are also in zh-CN, vi-VN and ko-KR, and the other pages are in every language. The sitemap and each page's hreflang list only the languages a page is published in. Clinic and doctor slugs stay romanised in every language. The id is the suffix after `--`.
+
+Each page below has a plain markdown twin at its `.md` URL. Fetch that URL: the production site serves static files and does not vary a page on `Accept: text/markdown`.
+
+## Start here
+
+- [Home](https://www.findadoc.jp/index.md): what the directory is for
+- [About](https://www.findadoc.jp/about.md): the organisation and why it exists
+- [Contact](https://www.findadoc.jp/contact.md): email, and what we can and cannot help with
+- [Privacy](https://www.findadoc.jp/privacypolicy.md): what the site collects
+- [Terms](https://www.findadoc.jp/terms.md): the terms of use
+- [NPO disclosures](https://www.findadoc.jp/npo.md): registration number, representative, filed documents
+- [Paying for care in Japan](https://www.findadoc.jp/insurance.md): public health insurance, what you pay, self-pay, and overseas insurance claims
+- [Sitemap](https://www.findadoc.jp/sitemap.xml): every public URL, including locale alternates
+- [Search](https://www.findadoc.jp/search): clinics and doctors, filtered in the browser. This page is HTML only and has no markdown twin.
+
+## Data
+
+- [GraphQL API](https://api.findadoc.jp): public reads of facilities and healthcare professionals. Machine-readable description: https://www.findadoc.jp/graphql.json
+- [OpenAPI document](https://www.findadoc.jp/openapi.json): website resources, plus the GraphQL and MCP endpoints
+- [MCP server](https://mcp.findadoc.jp/mcp): streamable HTTP. Tools search and fetch facilities and professionals, and list specialties and languages. Discovery: https://www.findadoc.jp/.well-known/mcp.json
+- [MCP OpenAPI](https://mcp.findadoc.jp/openapi.yaml): the same tools as REST
+
+## Logo
+
+- [Logo, PNG 512×512](https://www.findadoc.jp/findadoc-logo.png): the official mark, a magnifying glass around a heart. Use this, not a social card or a clinic photo, when showing Find a Doc
+- [Logo, SVG](https://www.findadoc.jp/favicon.svg): the same mark as a vector
+
+## If a URL 404s
+
+The HTML error page and [404.md](https://www.findadoc.jp/404.md) both point back at the sitemap, search, and this file. Do not guess a clinic id. Take the URL from the sitemap or from search.

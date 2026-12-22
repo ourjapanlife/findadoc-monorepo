@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { faker } from '@faker-js/faker'
 import { FacilityVerificationStatus } from '@findadoc/graphql'
 import {
     isCityRecordId,
@@ -6,8 +7,8 @@ import {
     verificationStatusForUpdate
 } from '../src/services/facilityPublication.js'
 
-const CITY = '11111111-1111-4111-8111-111111111111'
-const OTHER_CITY = '22222222-2222-4222-8222-222222222222'
+const CITY = faker.string.uuid()
+const OTHER_CITY = faker.string.uuid()
 
 describe('resolveFacilityPublication', () => {
     it('leaves a facility with no city unresolved', () => {

@@ -1,12 +1,13 @@
 <template>
     <section
         :aria-label="t('search.resultsRegion')"
-        :aria-busy="searchResultsStore.isLoading"
+        :aria-busy="isLoading"
         class="flex flex-col gap-4"
+        :class="{ 'min-h-screen': isLoading }"
     >
         <!-- Failed load -->
         <div
-            v-if="searchResultsStore.hasLoadError"
+            v-if="hasLoadError"
             data-testid="search-load-error"
             role="alert"
             class="card flex flex-col items-start gap-4 p-6"
@@ -23,9 +24,19 @@
             </button>
         </div>
 
+        <!-- Offline: the read waits for the connection, so say so instead of loading for ever. -->
+        <p
+            v-else-if="isOffline"
+            data-testid="search-offline"
+            role="status"
+            class="card m-0 p-6 text-primary-text"
+        >
+            {{ t('search.offline') }}
+        </p>
+
         <!-- Loading -->
         <ul
-            v-else-if="searchResultsStore.isLoading"
+            v-else-if="isLoading"
             data-testid="search-skeleton"
             class="m-0 flex list-none flex-col gap-4 p-0"
             aria-hidden="true"
@@ -47,7 +58,7 @@
 
         <!-- Nothing matched -->
         <div
-            v-else-if="!searchResultsStore.totalResults"
+            v-else-if="!totalResults"
             data-testid="search-empty"
             class="card flex flex-col items-center gap-4 p-8 text-center"
         >
@@ -81,7 +92,7 @@
                 class="m-0 flex list-none flex-col gap-4 p-0"
             >
                 <li
-                    v-for="(result, index) in searchResultsStore.paginatedResults"
+                    v-for="(result, index) in paginatedResults"
                     :key="result.id"
                     :data-testid="`search-result-list-item-${index}`"
                 >
@@ -89,12 +100,13 @@
                         :result="result"
                         from="results"
                         :active="searchResultsStore.activeFacilityId === result.id"
+                        :show-match-count="hasDoctorFilters"
                     />
                 </li>
             </ul>
 
             <div
-                v-if="searchResultsStore.hasMore"
+                v-if="hasMore"
                 class="flex flex-col items-center gap-2 py-2"
             >
                 <button
@@ -116,18 +128,31 @@ import { useI18n } from 'vue-i18n'
 import SVGNoSearchResults from '~/assets/icons/no-search-results-graphic.svg'
 import SearchResultCard from '~/components/search/SearchResultCard.vue'
 import { useSearchResultsStore } from '~/stores/searchResultsStore'
+import { useSearchDirectory } from '~/composables/useSearchDirectory'
 import { useUmami } from '~/composables/useUmamiTracking'
 import { resultsShownProps } from '~/utils/analyticsEvents'
-import { hasActiveFilters } from '~/utils/searchDirectory'
+import { hasActiveFilters, hasProfessionalFilters } from '@findadoc/web-base/utils/searchDirectory'
 
 const { t } = useI18n()
 const searchResultsStore = useSearchResultsStore()
+const {
+    isLoading,
+    isOffline,
+    isReady,
+    hasLoadError,
+    reloadDirectory,
+    paginatedResults,
+    totalResults,
+    hasMore,
+    loadMore
+} = useSearchDirectory()
 const { track } = useUmami()
 
 const hasFilters = computed(() => hasActiveFilters(searchResultsStore.filters))
+const hasDoctorFilters = computed(() => hasProfessionalFilters(searchResultsStore.filters))
 
 const remainingResults = computed(() =>
-    searchResultsStore.totalResults - searchResultsStore.paginatedResults.length)
+    totalResults.value - paginatedResults.value.length)
 
 /*
  * One interpolated string, not three fragments glued together: "load more" + count +
@@ -137,17 +162,17 @@ const remainingResults = computed(() =>
 const loadMoreLabel = computed(() => t('searchResultsList.loadMoreCount', { n: remainingResults.value }))
 
 function handleLoadMore() {
-    searchResultsStore.loadMore()
+    loadMore()
 
     track('Load more results', {
-        shown: searchResultsStore.paginatedResults.length,
-        total: searchResultsStore.totalResults
+        shown: paginatedResults.value.length,
+        total: totalResults.value
     })
 }
 
 function retrySearch() {
     track('Search retried')
-    void searchResultsStore.reloadDirectory()
+    void reloadDirectory()
 }
 
 function clearFromEmpty() {
@@ -160,26 +185,32 @@ function clearFromEmpty() {
  * count still report separately. Those values are not part of the event.
  */
 const resultsSignature = computed(() => {
-    if (!searchResultsStore.isReady) return ''
+    if (!isReady.value) return ''
     const filters = searchResultsStore.filters
     return [
+        filters.specialtyGroup ?? '',
         filters.specialties?.[0] ?? '',
         filters.languages?.[0] ?? '',
+        filters.region ?? '',
         filters.prefecture ?? '',
         filters.city ?? '',
-        searchResultsStore.totalResults
+        filters.professionalType ?? '',
+        filters.gender ?? '',
+        filters.insurance ?? '',
+        filters.payments?.join(',') ?? '',
+        totalResults.value
     ].join('|')
 })
 
 watch(resultsSignature, () => {
-    if (!searchResultsStore.isReady) return
+    if (!isReady.value) return
     track('Results shown', resultsShownProps(
-        searchResultsStore.totalResults ? 'some' : 'empty',
+        totalResults.value ? 'some' : 'empty',
         hasFilters.value
     ))
 }, { immediate: true })
 
-watch(() => searchResultsStore.hasLoadError, failed => {
+watch(hasLoadError, failed => {
     if (failed) track('Search failed')
 }, { immediate: true })
 </script>

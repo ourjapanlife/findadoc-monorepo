@@ -1,0 +1,74 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Find a Doc, Japan",
+    "version": "1.0.0",
+    "description": "Public directory of clinics and healthcare professionals in Japan. Directory records are served as GraphQL at https://api.findadoc.jp. The same records are available to agents through the MCP server at https://mcp.findadoc.jp/mcp, whose REST wrappers are described by https://mcp.findadoc.jp/openapi.yaml.",
+    "contact": {
+      "email": "contact@findadoc.jp",
+      "url": "https://www.findadoc.jp/contact"
+    }
+  },
+  "externalDocs": {
+    "description": "Agent guide",
+    "url": "https://www.findadoc.jp/llms.txt"
+  },
+  "servers": [
+    { "url": "https://www.findadoc.jp", "description": "Website" }
+  ],
+  "paths": {
+    "/llms.txt": {
+      "get": {
+        "summary": "How to use the directory without executing JavaScript",
+        "responses": { "200": { "description": "Plain-text agent guide" } }
+      }
+    },
+    "/graphql.json": {
+      "get": {
+        "summary": "Machine-readable description of the public GraphQL endpoint",
+        "responses": { "200": { "description": "JSON description" } }
+      }
+    },
+    "/sitemap.xml": {
+      "get": {
+        "summary": "Every public URL, with locale alternates",
+        "responses": { "200": { "description": "Sitemap" } }
+      }
+    },
+    "/contact": {
+      "get": {
+        "summary": "How to reach the non-profit",
+        "responses": { "200": { "description": "Contact page" } }
+      }
+    },
+    "/": {
+      "servers": [{ "url": "https://api.findadoc.jp", "description": "GraphQL API. Public reads need no account." }],
+      "post": {
+        "summary": "Public GraphQL endpoint. POST a query; public reads of facilities and healthcare professionals need no account.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["query"],
+                "properties": {
+                  "query": { "type": "string" },
+                  "variables": { "type": "object" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "GraphQL response with data and errors" } }
+      }
+    },
+    "/mcp": {
+      "servers": [{ "url": "https://mcp.findadoc.jp", "description": "MCP server. Its REST wrappers are described at /openapi.yaml." }],
+      "post": {
+        "summary": "MCP streamable HTTP",
+        "responses": { "200": { "description": "JSON-RPC" } }
+      }
+    }
+  }
+}

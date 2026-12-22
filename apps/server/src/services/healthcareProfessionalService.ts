@@ -1,23 +1,36 @@
 import * as gqlTypes from '@findadoc/graphql'
-import * as dbSchema from '../typeDefs/dbSchema.js'
 import { ErrorCode, Result } from '../result.js'
 import { validateProfessionalsSearchInput, validateUpdateProfessionalInput, validateCreateProfessionalInput } from '../validation/validationHealthcareProfessional.js'
 import { validateIdInput } from '../validation/validateFacility.js'
-import { logger } from '../logger.js'
-import { getSupabaseClient } from '../supabaseClient.js'
+import { logger, errorLogFields } from '../logger.js'
 import { createAuditLog } from './auditLogServiceSupabase.js'
 import { db } from '../kyselyClient.js'
+import { sql } from 'kysely'
 import { asJsonb } from '../../utils/dbUtils.js'
-import type { HasContains, HasEq, HasIlike, HasIn } from '../../utils/dbUtils.js'
-import { likeContainsPattern, listQueryValue } from '../search/listQuery.js'
+import type { SelectQueryBuilder } from 'kysely'
+import type { Database } from '../typeDefs/kyselyTypes.js'
+import type { ProfessionalParent } from '../typeDefs/resolverParents.js'
+import { listQueryValue } from '../search/listQuery.js'
+import { nameQueryWords, professionalNameExact, professionalNameMatches } from '../search/nameSearch.js'
+import {
+    databaseOrderColumn,
+    PROFESSIONAL_NAME_ORDER_FIELD,
+    PROFESSIONAL_ORDER_COLUMNS
+} from '../search/orderColumn.js'
 import { licenseColumnsForDegrees } from '../licenses/professionalLicense.js'
-import { mapDbHpToGql, mapKyselyHpToGraphQL} from '../services/mappersEntityService.js'
-/** Row type used as Supabase select generic — matches DbHealthcareProfessionalRow from dbSchema */
-type HpRow = dbSchema.DbHealthcareProfessionalRow
-
+import { professionalFromRow, professionalWithFacilityIds } from '../services/mappersEntityService.js'
 type StoredLicenseContext = {
     primaryLicense: string | null
     licenseReview: string | null
+}
+
+/** The refusal for a professional left without one primary clinical license. */
+export function primaryLicenseRequired(): Result<gqlTypes.HealthcareProfessional> {
+    return {
+        data: {} as gqlTypes.HealthcareProfessional,
+        hasErrors: true,
+        errors: [{ field: 'degrees', errorCode: ErrorCode.PRIMARY_LICENSE_REQUIRED, httpStatus: 400 }]
+    }
 }
 
 // Builds a partial update patch for Healthcare Professional rows.
@@ -29,7 +42,11 @@ export function buildHpUpdatePatch(
 
     // JSONB columns must be wrapped with asJsonb(): the pg driver serializes raw JS
     // arrays as PostgreSQL array literals ({...}) which jsonb columns reject.
-    if (fields.names !== undefined) { updatePatch.names = asJsonb(fields.names) }
+    if (fields.names !== undefined) {
+        updatePatch.names = asJsonb(fields.names)
+        // A moderator saved both names, so they leave the name queue.
+        updatePatch.name_review = gqlTypes.NameReviewStatus.Confirmed
+    }
     if (fields.licenseReview === gqlTypes.LicenseReviewStatus.Confirmed) {
         updatePatch.license_review = gqlTypes.LicenseReviewStatus.Confirmed
         updatePatch.license_recommendation = null
@@ -59,7 +76,8 @@ export function buildHpUpdatePatch(
     }
     if (fields.spokenLanguages !== undefined) { updatePatch.spoken_languages = asJsonb(fields.spokenLanguages) }
     if (fields.specialties !== undefined) { updatePatch.specialties = asJsonb(fields.specialties) }
-    if (fields.acceptedInsurance !== undefined) { updatePatch.accepted_insurance = asJsonb(fields.acceptedInsurance) }
+    // Null leaves the stored gender alone, like an omitted field.
+    if (fields.gender !== undefined && fields.gender !== null) { updatePatch.gender = fields.gender }
     if (fields.additionalInfoForPatients !== undefined) {
         updatePatch.additional_info_for_patients = fields.additionalInfoForPatients
     }
@@ -67,39 +85,92 @@ export function buildHpUpdatePatch(
     return updatePatch
 }
 
-// Applies JSONB array filters (degrees, specialties, languages, insurance) and the facility filter to an HP query builder.
-export function applyHpFilters<T extends HasContains & HasIn & HasEq & HasIlike>(
-  builder: T,
-  filters: gqlTypes.HealthcareProfessionalSearchFilters
-): T {
-    let query = builder
+/** Whether a read by id may return an archived professional. Only moderators may. */
+export type ArchivedReadOptions = { includeArchived?: boolean }
 
-    const queryText = listQueryValue(filters.query)
-    if (queryText) { query = query.ilike('search_text', likeContainsPattern(queryText)) as T }
-    if (filters.degrees?.length) { query = query.contains('degrees', JSON.stringify(filters.degrees)) as T }
-    if (filters.licenseReview) { query = query.eq('license_review', filters.licenseReview) as T }
-    if (filters.specialties?.length) { query = query.contains('specialties', JSON.stringify(filters.specialties)) as T }
-    if (filters.spokenLanguages?.length) { query = query.contains('spoken_languages', JSON.stringify(filters.spokenLanguages)) as T }
-    if (filters.acceptedInsurance?.length) { query = query.contains('accepted_insurance', JSON.stringify(filters.acceptedInsurance)) as T }
-    // Runs against the inner-joined hps_facilities embed added by buildHpSelect.
-    if (filters.facilityIds?.length) { query = query.in('hps_facilities.facilities_id', filters.facilityIds) as T }
-    return query
+/**
+ * Keeps the professionals the archive filter asks for. Unset is ACTIVE, so a public read never
+ * sees an archived professional; the resolver only lets moderators ask for ARCHIVED or ALL.
+ */
+export function applyHpArchiveFilter<O>(
+    query: SelectQueryBuilder<Database, 'hps', O>,
+    archive: gqlTypes.ArchiveFilter | null | undefined
+): SelectQueryBuilder<Database, 'hps', O> {
+    if (archive === gqlTypes.ArchiveFilter.All) {
+        return query
+    }
+
+    // ACTIVE is the public list, so it leaves test doctors out too. They are still read by id.
+    return archive === gqlTypes.ArchiveFilter.Archived
+        ? query.where('hps.archived_at', 'is not', null)
+        : query.where('hps.archived_at', 'is', null).where('hps.is_test', '=', false)
+}
+
+// Applies JSONB array filters (degrees, specialties, languages) and the facility filter to an HP query.
+export function applyHpFilters<O>(
+  query: SelectQueryBuilder<Database, 'hps', O>,
+  filters: gqlTypes.HealthcareProfessionalSearchFilters
+): SelectQueryBuilder<Database, 'hps', O> {
+    let filtered = applyHpArchiveFilter(query, filters.archive)
+
+    const nameWords = nameQueryWords(listQueryValue(filters.query) ?? '')
+    if (nameWords.length) { filtered = filtered.where(eb => professionalNameMatches(eb, nameWords)) }
+    if (filters.degrees?.length) { filtered = filtered.where('hps.degrees', '@>', asJsonb(filters.degrees)) }
+    if (filters.licenseReview) { filtered = filtered.where('hps.license_review', '=', filters.licenseReview) }
+    if (filters.nameReview) { filtered = filtered.where('hps.name_review', '=', filters.nameReview) }
+    if (filters.specialties?.length) { filtered = filtered.where('hps.specialties', '@>', asJsonb(filters.specialties)) }
+    if (filters.spokenLanguages?.length) { filtered = filtered.where('hps.spoken_languages', '@>', asJsonb(filters.spokenLanguages)) }
+    // Keeps professionals linked to at least one of the facilities. facilityIds on the result are still loaded separately.
+    const facilityIds = filters.facilityIds ?? []
+    if (facilityIds.length) {
+        filtered = filtered.where(eb => eb.exists(
+            eb.selectFrom('hps_facilities')
+                .select('hps_facilities.hps_id')
+                .whereRef('hps_facilities.hps_id', '=', 'hps.id')
+                .where('hps_facilities.facilities_id', 'in', facilityIds)
+        ))
+    }
+    return filtered
 }
 
 /**
- * Builds the select string for an hps query. When filtering by facility, adds an inner-joined
- * hps_facilities embed so PostgREST drops professionals without a link to one of those facilities.
- * The embed only filters; facilityIds on the result are still loaded from the junction table.
- *
- * @param selectColumns - Comma-separated DB columns to fetch.
- * @param filters - The HP search filters from GraphQL input.
+ * Loads the facility ids for each professional from the junction table in one query.
+ * The per-request DataLoader in loaders.ts batches every professional in a response into one call.
+ * Archived facilities are left out unless includeArchived is set, so a public doctor page never
+ * links to a clinic page that is gone. The links themselves are kept.
+ * @param hpIds Professional ids to look up.
+ * @param options includeArchived keeps archived facilities, for moderators.
+ * @returns A map from professional id to its facility ids. A professional with none is not in the map.
  */
-export function buildHpSelect(selectColumns: string, filters: gqlTypes.HealthcareProfessionalSearchFilters): string {
-    if (!filters.facilityIds?.length) {
-        return selectColumns
+export async function facilityIdsByHpIds(
+    hpIds: string[],
+    options: ArchivedReadOptions = {}
+): Promise<Map<string, string[]>> {
+    const facilityIdsByHp = new Map<string, string[]>()
+
+    if (!hpIds.length) {
+        return facilityIdsByHp
     }
 
-    return `${selectColumns}, hps_facilities!inner(facilities_id)`
+    const relations = await db
+        .selectFrom('hps_facilities')
+        .innerJoin('facilities', 'facilities.id', 'hps_facilities.facilities_id')
+        .select(['hps_facilities.hps_id', 'hps_facilities.facilities_id'])
+        .where('hps_facilities.hps_id', 'in', hpIds)
+        // A hidden facility is not linked from a public doctor page, like an archived one.
+        .$if(options.includeArchived !== true, query => query
+            .where('facilities.archived_at', 'is', null)
+            .where('facilities.hidden_at', 'is', null))
+        .execute()
+
+    for (const relation of relations) {
+        const list = facilityIdsByHp.get(relation.hps_id) ?? []
+
+        list.push(relation.facilities_id)
+        facilityIdsByHp.set(relation.hps_id, list)
+    }
+
+    return facilityIdsByHp
 }
 
 // Derives the facilityId to associate from relationship edits (create/delete).
@@ -144,21 +215,23 @@ export function resolveFacilityIdFromRelationships(
 
 /**
  * Gets the Healthcare Professional from the database that matches on the id.
- * @param id A string that matches the id of the Supabase for the professional.
- * @param selectColumns Comma-separated DB columns to fetch (defaults to '*' for all columns).
- * @param needsFacilityIds Whether to query the junction table for related facility IDs (defaults to true).
- * @returns A Healthcare Professional object.
+ * An archived professional is NOT_FOUND, like a deleted one, unless includeArchived is set for a moderator.
+ * @param id The id of the professional.
+ * @param options includeArchived returns an archived professional too.
+ * @returns A Healthcare Professional object, without its facility ids.
  */
 export async function getHealthcareProfessionalById(
     id: string,
-    selectColumns = '*',
-    needsFacilityIds = true
-): Promise<Result<gqlTypes.HealthcareProfessional>> {
+    options: ArchivedReadOptions = {}
+): Promise<Result<ProfessionalParent>> {
     try {
         const validationResult = validateIdInput(id)
 
         if (validationResult.hasErrors) {
-            logger.warn(`Validation Error: User passed invalid HP id: ${id}`)
+            logger.warn('Validation Error: invalid healthcare professional id', {
+                field: 'id',
+                errorCode: ErrorCode.INVALID_ID
+            })
 
             return {
                 data: {} as gqlTypes.HealthcareProfessional,
@@ -170,58 +243,36 @@ export async function getHealthcareProfessionalById(
             }
         }
 
-        const supabase = getSupabaseClient()
+        // Fetch the HP row by primary key
+        const hpEntity = await db
+            .selectFrom('hps')
+            .selectAll()
+            .where('id', '=', id)
+            .$if(options.includeArchived !== true, query => query.where('archived_at', 'is', null))
+            .executeTakeFirst()
 
-        // Fetch the HP row by primary key; .single() requires exactly one row
-        const { data: hpEntity, error: matchingHpError } = await supabase
-            .from('hps')
-            .select<string, HpRow>(selectColumns)
-            .eq('id', id)
-            .single()
-
-        // Supabase returns PGRST116 when .single() finds no rows.
-        if (matchingHpError?.code === 'PGRST116' || !hpEntity) {
+        // A missing professional is the caller's to handle, not a server failure (and not a Sentry event).
+        if (!hpEntity) {
             return {
                 data: {} as gqlTypes.HealthcareProfessional,
                 hasErrors: true,
                 errors: [{
                     field: 'getHealthcareProfessionalById',
-                    errorCode: ErrorCode.INTERNAL_SERVER_ERROR,
-                    httpStatus: 500
+                    errorCode: ErrorCode.NOT_FOUND,
+                    httpStatus: 404
                 }]
             }
         }
 
-        if (matchingHpError) {
-            throw matchingHpError
-        }
-
-        // Load relations from junction table (facility links for this HP, skip if not requested)
-        let facilityIds: string[] = []
-
-        if (needsFacilityIds) {
-            const { data: facilityLinks, error: facilityLinkRowsError } = await supabase
-                .from('hps_facilities')
-                .select('facilities_id')
-                .eq('hps_id', id)
-
-            if (facilityLinkRowsError) {
-                throw facilityLinkRowsError
-            }
-
-            facilityIds = (facilityLinks ?? []).map(link => link.facilities_id as string)
-        }
-
         // Convert database entity to GraphQL shape
-        const dbHealthcareProfessional = hpEntity as dbSchema.DbHealthcareProfessionalRow
-        const gqlHealthcareProfessional = mapDbHpToGql(dbHealthcareProfessional, facilityIds)
+        const gqlHealthcareProfessional = professionalFromRow(hpEntity)
 
         return {
             data: gqlHealthcareProfessional,
             hasErrors: false
         }
     } catch (error) {
-        logger.error(`ERROR: Error retrieving healthcareProfessional by id ${id}: ${error}`)
+        logger.error('ERROR: Error retrieving healthcareProfessional by id', errorLogFields(error))
 
         return {
             data: {} as gqlTypes.HealthcareProfessional,
@@ -235,20 +286,32 @@ export async function getHealthcareProfessionalById(
     }
 }
 
+/** One part of the romaji name, lower-cased. Every professional has a romaji name. */
+function romajiNamePart(part: 'lastName' | 'firstName') {
+    return sql<string>`(
+        select lower(coalesce(name->>${part}, ''))
+        from jsonb_array_elements(hps.names) as name
+        where name->>'locale' = 'en_US'
+        limit 1
+    )`
+}
+
+/**
+ * The family name, then the given name, as two keys. One joined string would let a linguistic
+ * collation sort "Li Zhang" after "Lin A".
+ */
+const ROMAJI_NAME_ORDER = [romajiNamePart('lastName'), romajiNamePart('firstName')] as const
+
 /**
  * Searches for a paginated list of HealthcareProfessionals based on various criteria.
- * - Facility filtering uses an inner-joined hps_facilities embed, so it stays in the main query.
+ * - Facility filtering is an EXISTS on hps_facilities, so it stays in the main query.
  * - It applies scalar filters, ordering, and pagination to the main hps table.
  * @param filters Optional search and pagination filters for HP.
- * @param selectColumns Comma-separated DB columns to fetch (defaults to '*' for all columns).
- * @param needsFacilityIds Whether to query the junction table for related facility IDs (defaults to true).
- * @returns A Promise that resolves to a Result object containing an array of HPs.
+ * @returns A Promise that resolves to a Result object containing an array of HPs, without their facility ids.
  */
 export async function searchProfessionals(
-  filters: gqlTypes.HealthcareProfessionalSearchFilters = {},
-  selectColumns = '*',
-  needsFacilityIds = true
-): Promise<Result<gqlTypes.HealthcareProfessional[]>> {
+  filters: gqlTypes.HealthcareProfessionalSearchFilters = {}
+): Promise<Result<ProfessionalParent[]>> {
     try {
         const validation = validateProfessionalsSearchInput(filters)
 
@@ -271,92 +334,43 @@ export async function searchProfessionals(
         const limit = filters.limit ?? 20
         const offset = filters.offset ?? 0
 
-        const supabase = getSupabaseClient()
-
         // Start base query on hps table and apply JSONB filters via helper
-        let hpSelect = applyHpFilters(
-            supabase.from('hps').select<string, HpRow>(buildHpSelect(selectColumns, filters)),
-            filters
-        )
+        let hpSelect = applyHpFilters(db.selectFrom('hps').selectAll('hps'), filters)
 
         if (Array.isArray(filters.ids)) {
-            hpSelect = hpSelect.in('id', filters.ids)
+            hpSelect = hpSelect.where('hps.id', 'in', filters.ids)
         }
 
         // Fallback to createdDate DESC.
         const orderBy = filters.orderBy?.[0]
+        const orderColumn = databaseOrderColumn(orderBy?.fieldToOrder, PROFESSIONAL_ORDER_COLUMNS)
 
-        if (orderBy?.fieldToOrder) {
-            hpSelect = hpSelect.order(orderBy.fieldToOrder, {
-                ascending: orderBy.orderDirection !== 'desc'
-            })
+        const direction = orderBy?.orderDirection === 'desc' ? 'desc' : 'asc'
+        if (orderBy?.fieldToOrder === PROFESSIONAL_NAME_ORDER_FIELD) {
+            for (const namePart of ROMAJI_NAME_ORDER) {
+                hpSelect = hpSelect.orderBy(namePart, direction)
+            }
+        } else if (orderColumn !== null) {
+            hpSelect = hpSelect.orderBy(sql.ref(`hps.${orderColumn}`), direction)
         } else {
-            hpSelect = hpSelect.order('created_date', { ascending: false })
+            // A typed name lists the exact matches before the near ones.
+            const nameWords = nameQueryWords(listQueryValue(filters.query) ?? '')
+            if (nameWords.length) {
+                hpSelect = hpSelect.orderBy(eb => professionalNameExact(eb, nameWords), 'desc')
+            }
+            hpSelect = hpSelect.orderBy('hps.created_date', 'desc')
         }
+        // Rows created together share a timestamp, so the id breaks ties and every page is stable.
+        hpSelect = hpSelect.orderBy('hps.id', 'asc')
 
         // Perform paged fetch after all filters are applied so the page is computed
-        const { data: matchingHps, error: matchingHpsError } = await hpSelect.range(
-            offset,
-            offset + limit - 1
-        )
+        const matchingHps = await hpSelect.limit(limit).offset(offset).execute()
 
-        if (matchingHpsError) {
-            logger.error(`searchProfessionals: main query failed: ${JSON.stringify(matchingHpsError)}`)
-            throw matchingHpsError
-        }
-
-        if (!matchingHps?.length) {
-            return { data: [], hasErrors: false }
-        }
-
-        // Extract IDs from this page to batch-load relations from the junction table
-        const hpIds = matchingHps.map(row => row.id as string)
-
-        if (!hpIds.length) {
-            // extremely defensive; should not happen, but keeps the function safe
-            const list = (matchingHps as dbSchema.DbHealthcareProfessionalRow[])
-                .map(hp => mapDbHpToGql(hp, []))
-
-            return { data: list, hasErrors: false }
-        }
-
-        // Load facilities relations for these HPs to avoid N+1 queries
-        // Skip if not requested by the client
-        const facilityIdsByHpId = new Map<string, string[]>()
-
-        if (needsFacilityIds) {
-            const { data: facilityRelationsForHPs, error: facilityRelationsForHPsError} = await supabase
-                .from('hps_facilities')
-                .select('hps_id, facilities_id')
-                .in('hps_id', hpIds)
-
-            if (facilityRelationsForHPsError) {
-                logger.error(`searchProfessionals: junction table query failed: ${JSON.stringify(facilityRelationsForHPsError)}`)
-                throw facilityRelationsForHPsError
-            }
-
-            // Build a lookup map: hpId → [facilityId, ...]
-            for (const relation of facilityRelationsForHPs ?? []) {
-                const hpId = relation.hps_id as string
-                const list = facilityIdsByHpId.get(hpId) ?? []
-
-                list.push(relation.facilities_id as string)
-                facilityIdsByHpId.set(hpId, list)
-            }
-        }
-
-        // Map DB rows to GraphQL shape, merging each HP row with its facilityIds
-        const result: gqlTypes.HealthcareProfessional[] =
-            (matchingHps as dbSchema.DbHealthcareProfessionalRow[])
-                .map(hp => {
-                    const facilityIds = facilityIdsByHpId.get(hp.id) ?? []
-
-                    return mapDbHpToGql(hp, facilityIds)
-                })
+        const result = matchingHps.map(hp => professionalFromRow(hp))
 
         return { data: result, hasErrors: false }
     } catch (err) {
-        logger.error(`ERROR: searchProfessionals ${JSON.stringify(filters)} -> ${err instanceof Error ? err.message : JSON.stringify(err)}`)
+        logger.error('ERROR: searchProfessionals', { ...errorLogFields(err), filterKeys: Object.keys(filters) })
         return {
             data: [],
             hasErrors: true,
@@ -386,24 +400,18 @@ export async function countProfessionals(
             return { data: 0, hasErrors: true, errors: validationResult.errors }
         }
 
-        const supabase = getSupabaseClient()
-
         // Build a COUNT(*) query with the same JSONB-based filters used in the search endpoint.
-        // The 'head: true' flag means no rows are actually returned, only metadata.
         const countQuery = applyHpFilters(
-            supabase.from('hps').select<string, HpRow>(buildHpSelect('*', filters), { count: 'exact', head: true }),
+            db.selectFrom('hps').select(eb => eb.fn.countAll<string>().as('count')),
             filters
         )
 
-        // Execute the count query and extract count 
-        const { count: hpCount, error: hpCountError } = await countQuery
+        // Postgres returns count(*) as a bigint string.
+        const { count } = await countQuery.executeTakeFirstOrThrow()
 
-        if (hpCountError) { throw hpCountError }
-
-        // Return normalized result (0 fallback if count is null)
-        return { data: hpCount ?? 0, hasErrors: false }
+        return { data: Number(count), hasErrors: false }
     } catch (err) {
-        logger.error(`ERROR: countProfessionals ${JSON.stringify(filters)} -> ${err}`)
+        logger.error('ERROR: countProfessionals', { ...errorLogFields(err), filterKeys: Object.keys(filters) })
         return {
             data: 0,
             hasErrors: true,
@@ -438,6 +446,9 @@ export async function createHealthcareProfessional(
 
         if (validationResult.hasErrors) {
             return validationResult as Result<gqlTypes.HealthcareProfessional>
+        }
+        if (licensed.primaryLicense === null) {
+            return primaryLicenseRequired()
         }
 
         // Business rule - validate facility IDs
@@ -485,7 +496,8 @@ export async function createHealthcareProfessional(
                     license_recommendation: licensed.licenseRecommendation,
                     specialties: asJsonb(createInput.specialties ?? []),
                     spoken_languages: asJsonb(input.spokenLanguages ?? []),
-                    accepted_insurance: asJsonb(input.acceptedInsurance ?? []),
+                    // A professional nobody has checked is UNKNOWN.
+                    gender: input.gender ?? gqlTypes.Gender.Unknown,
                     additional_info_for_patients: input.additionalInfoForPatients ?? null,
                     email: null,
                     created_date: new Date().toISOString(),
@@ -511,7 +523,7 @@ export async function createHealthcareProfessional(
 
             // Map Kysely row to plain GraphQL object
             // CRITICAL: This removes Kysely's internal #props members
-            const plainGqlHp = mapKyselyHpToGraphQL(insertedHp, [facilityId])
+            const plainGqlHp = professionalWithFacilityIds(insertedHp, [facilityId])
 
             // Create audit log entry
             // Uses the same transaction (transaction) to ensure atomicity
@@ -536,7 +548,7 @@ export async function createHealthcareProfessional(
     } catch (error) {
         // Transaction was automatically rolled back
         // No HP, no relations, no audit log were created
-        logger.error(`ERROR: Error creating healthcare professional: ${error}`)
+        logger.error('ERROR: Error creating healthcare professional', errorLogFields(error))
 
         return {
             data: {} as gqlTypes.HealthcareProfessional,
@@ -602,6 +614,13 @@ export const updateHealthcareProfessional = async (
                 licenseReview: currentHp.license_review
             })
 
+            // Every saved professional keeps one primary license, so an edit cannot clear it, and an
+            // edit to a row that never had one must pick one.
+            const nextPrimary = 'primary_license' in updatePatch ? updatePatch.primary_license : currentHp.primary_license
+            if (nextPrimary === null || nextPrimary === undefined) {
+                throw new Error('PRIMARY_LICENSE_REQUIRED')
+            }
+
             // Update scalar fields (always touch updatedDate)
             const hasChanges = Object.keys(updatePatch).length > 1 // More than just updatedDate
 
@@ -665,8 +684,8 @@ export const updateHealthcareProfessional = async (
             }
 
             // Map to GraphQL for audit log
-            const oldGqlHp = mapKyselyHpToGraphQL(currentHp, currentFacilityIds)
-            const newGqlHp = mapKyselyHpToGraphQL(updatedHp, finalFacilityIds)
+            const oldGqlHp = professionalWithFacilityIds(currentHp, currentFacilityIds)
+            const newGqlHp = professionalWithFacilityIds(updatedHp, finalFacilityIds)
 
             // Create audit log entry
             await createAuditLog(transaction, {
@@ -704,6 +723,10 @@ export const updateHealthcareProfessional = async (
             }
         }
 
+        if (errorMessage === 'PRIMARY_LICENSE_REQUIRED') {
+            return primaryLicenseRequired()
+        }
+
         // Handle INVALID_FACILITY_RELATIONSHIP error
         if (errorMessage === 'INVALID_FACILITY_RELATIONSHIP') {
             return {
@@ -731,123 +754,12 @@ export const updateHealthcareProfessional = async (
         }
 
         // Generic error
-        logger.error(`ERROR: Error updating healthcareProfessional ${id}: ${error}`)
+        logger.error(`ERROR: Error updating healthcareProfessional ${id}`, errorLogFields(error))
         return {
             data: {} as gqlTypes.HealthcareProfessional,
             hasErrors: true,
             errors: [{
                 field: 'updateHealthcareProfessional',
-                errorCode: ErrorCode.INTERNAL_SERVER_ERROR,
-                httpStatus: 500
-            }]
-        }
-    }
-}
-
-/**
- * Deletes a Healthcare Professional from the database.
- * - Fetch existing HP (validation)
- * - Delete HP (CASCADE automatically deletes hps_facilities relations)
- * - Create audit log
- * - All operations are atomic: if audit log fails, deletion is rolled back 
- * ON DELETE CASCADE:
- * The database schema has ON DELETE CASCADE on hps_facilities.hps_id,
- * so when we delete the HP, all relations are automatically deleted.
- * No need to manually delete from hps_facilities.
- * @param id - The ID of the professional to delete
- * @param updatedBy - User performing the deletion (for audit)
- * @returns Result indicating success or failure
- */
-export async function deleteHealthcareProfessional(
-    id: string,
-    updatedBy: string
-): Promise<Result<gqlTypes.DeleteResult>> {
-    try {
-        // Validate ID format before starting transaction
-        const validationResult = validateIdInput(id)
-
-        if (validationResult.hasErrors) {
-            logger.warn(`Validation Error: invalid id for deleteHealthcareProfessional: ${id}`)
-            return {
-                data: { isSuccessful: false },
-                hasErrors: true,
-                errors: validationResult.errors
-            }
-        }
-
-        // Execute deletion in atomic transaction
-        await db.transaction().execute(async transaction => {
-            // Fetch existing HP (for validation and audit log)
-            const existingHp = await transaction
-                .selectFrom('hps')
-                .selectAll()
-                .where('id', '=', id)
-                .executeTakeFirst()
-
-            if (!existingHp) {
-                throw new Error('HP_NOT_FOUND')
-            }
-
-            // Fetch related facility IDs (for audit log)
-            // Note: These will be automatically deleted by CASCADE,
-            // but we need them for the audit log's oldValue
-            const relations = await transaction
-                .selectFrom('hps_facilities')
-                .select('facilities_id')
-                .where('hps_id', '=', id)
-                .execute()
-
-            const facilityIds = relations.map(row => row.facilities_id)
-
-            // Delete the HP
-            // CASCADE will automatically delete rows in hps_facilities
-            await transaction
-                .deleteFrom('hps')
-                .where('id', '=', id)
-                .execute()
-
-            // Create audit log entry
-            // Map Kysely row to GraphQL for audit log
-            const oldGqlHp = mapKyselyHpToGraphQL(existingHp, facilityIds)
-
-            await createAuditLog(transaction, {
-                actionType: gqlTypes.ActionType.Delete,
-                objectType: gqlTypes.ObjectType.HealthcareProfessional,
-                updatedBy,
-                oldValue: oldGqlHp
-            })
-        })
-
-        logger.info(`DB-DELETE: healthcare professional ${id} was deleted`)
-
-        return {
-            data: { isSuccessful: true },
-            hasErrors: false
-        }
-    } catch (error) {
-        const errorMessage = (error as Error).message
-
-        // Handle HP_NOT_FOUND error
-        if (errorMessage === 'HP_NOT_FOUND') {
-            logger.warn(`deleteHealthcareProfessional: professional not found: ${id}`)
-            return {
-                data: { isSuccessful: false },
-                hasErrors: true,
-                errors: [{
-                    field: 'deleteHealthcareProfessional',
-                    errorCode: ErrorCode.INVALID_ID,
-                    httpStatus: 404
-                }]
-            }
-        }
-
-        // Generic error
-        logger.error(`ERROR: Error deleting professional ${id}: ${error}`)
-        return {
-            data: { isSuccessful: false },
-            hasErrors: true,
-            errors: [{
-                field: 'deleteHealthcareProfessional',
                 errorCode: ErrorCode.INTERNAL_SERVER_ERROR,
                 httpStatus: 500
             }]
@@ -971,7 +883,7 @@ export async function updateHealthcareProfessionalsWithFacilityIdChanges(
         }
 
         // Generic error
-        logger.error(`Error updating healthcareProfessional facilityId list: ${error}`)
+        logger.error('Error updating healthcareProfessional facilityId list', errorLogFields(error))
         return {
             data: undefined,
             hasErrors: true,

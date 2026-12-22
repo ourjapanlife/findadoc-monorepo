@@ -1,4 +1,5 @@
-import { facilityDocumentTitle, locationCitySlug, locationPrefectureSlug } from './clinicPath'
+import { locationCitySlug, locationPrefectureSlug } from '@findadoc/web-base/utils/clinicPath'
+import { LOCALE_CODES } from '@findadoc/web-base/utils/localePath'
 
 /**
  * First path segments that already belong to a real page. A geography hub at
@@ -12,6 +13,8 @@ export const RESERVED_HUB_SEGMENTS = new Set([
     'privacypolicy',
     'submit',
     'npo',
+    'insurance',
+    'contact',
     'search',
     'login',
     'my-page',
@@ -21,6 +24,15 @@ export const RESERVED_HUB_SEGMENTS = new Set([
     'moderation',
     '404'
 ])
+
+// A locale prefix must not be captured as a prefecture if it ever reaches this check.
+for (const code of LOCALE_CODES) {
+    RESERVED_HUB_SEGMENTS.add(code)
+    RESERVED_HUB_SEGMENTS.add(code.toLowerCase())
+}
+
+/** Language facet slugs end with this (`/tokyo/english-speaking`). Lives here so `facetPath` can import it. */
+export const LANGUAGE_FACET_SUFFIX = '-speaking'
 
 /** City hubs with fewer than this many facilities get `noindex` and stay out of the sitemap. */
 export const INDEXABLE_CITY_HUB_MIN_FACILITIES = 2
@@ -58,28 +70,25 @@ export function cityHubPath(
     return cityHubPathFromSlugs(locationPrefectureSlug(prefectureEn), locationCitySlug(cityEn))
 }
 
-export function hubPrefectureDocumentTitle(prefecture: string): string {
-    return facilityDocumentTitle(`Healthcare in ${prefecture}`)
-}
-
-export function hubCityDocumentTitle(city: string, prefecture: string): string {
-    return facilityDocumentTitle(`Healthcare in ${city}, ${prefecture}`)
-}
-
 /**
- * Runtime `/tokyo` and `/tokyo/shibuya`, plus the filesystem placeholders
- * `/[prefecture]` that `siteTitle.spec.ts` derives from the Vue page files.
+ * Runtime `/tokyo`, `/tokyo/shibuya` and `/tokyo/english-speaking/dentistry`, plus the filesystem
+ * placeholders `/[prefecture]` that `siteTitle.spec.ts` derives from the Vue page files.
  */
 export function isGeographyHubRoute(path: string): boolean {
     const trimmed = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path
     const parts = trimmed.split('/').filter(Boolean)
 
-    if (parts.length < 1 || parts.length > 2) {
+    if (parts.length < 1 || parts.length > 3) {
         return false
     }
 
     if (parts[0] === '[prefecture]') {
         return true
+    }
+
+    // A third segment is only a language × specialty facet (`/tokyo/english-speaking/dentistry`).
+    if (parts.length === 3 && !(parts[1] ?? '').endsWith(LANGUAGE_FACET_SUFFIX)) {
+        return false
     }
 
     return !isReservedHubSegment(parts[0] ?? '')

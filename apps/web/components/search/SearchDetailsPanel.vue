@@ -40,7 +40,7 @@
                         @click="emit('close')"
                     >
                         <svg
-                            class="h-5 w-5 stroke-current"
+                            class="size-5 stroke-current"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke-width="2"
@@ -64,8 +64,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useScrollLock } from '~/composables/useScrollLock'
-import { useFocusTrap } from '~/composables/useFocusTrap'
+import { useScrollLock } from '@findadoc/web-base/composables/useScrollLock'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
 
 const props = defineProps<{ open: boolean }>()
 const emit = defineEmits<{ (e: 'close'): void }>()

@@ -1,6 +1,7 @@
 /// <reference types="vitest/globals" />
 import { expect } from 'chai'
 import {
+    combinationFacetLinks,
     cityHubCrumbs,
     facilityCrumbs,
     facilityFacetLinks,
@@ -14,7 +15,7 @@ import {
     type FacetIndexByPrefecture
 } from '@/utils/directoryLinks'
 import { buildFacetIndex } from '@/utils/facetIndex'
-import { Locale, Specialty } from '@findadoc/graphql'
+import { Gender, Locale, Specialty } from '@findadoc/graphql'
 
 function professional(
     id: string,
@@ -115,6 +116,19 @@ describe('directory breadcrumb trails', () => {
         })).to.deep.equal([
             { label: 'Home', to: '/' },
             { label: 'Tokyo', to: '/tokyo' },
+            { label: 'Dentistry' }
+        ])
+        expect(facetCrumbs({
+            homeLabel: 'Home',
+            prefectureLabel: 'Tokyo',
+            prefecturePath: '/tokyo',
+            parentFacetLabel: 'English-speaking',
+            parentFacetPath: '/tokyo/english-speaking',
+            facetLabel: 'Dentistry'
+        })).to.deep.equal([
+            { label: 'Home', to: '/' },
+            { label: 'Tokyo', to: '/tokyo' },
+            { label: 'English-speaking', to: '/tokyo/english-speaking' },
             { label: 'Dentistry' }
         ])
         expect(professionalCrumbs({
@@ -227,6 +241,39 @@ describe('relatedFacetLinks', () => {
         expect(related.nearbySame.map(link => link.path)).to.include('/osaka/english-speaking')
     })
 
+    it('links the same language with another specialty here and the same pair elsewhere (#366)', () => {
+        const { byPrefecture: combos } = buildFacetIndex([
+            facility('t1', 'Tokyo', 'Minato', [
+                ...threeOf('ten', [Specialty.Dentistry], [Locale.EnUs]),
+                ...threeOf('tps', [Specialty.Psychiatry], [Locale.EnUs]),
+                ...threeOf('tzh', [Specialty.Psychiatry], [Locale.ZhCn])
+            ]),
+            facility('o1', 'Osaka', 'Kita', threeOf('oen', [Specialty.Dentistry], [Locale.EnUs]))
+        ])
+        const current = combos.tokyo!.combinations.find(facet => facet.path === '/tokyo/english-speaking/dentistry')!
+        const related = relatedFacetLinks(current, combos)
+
+        expect(related.samePlace.map(link => link.path)).to.deep.equal(['/tokyo/english-speaking/psychiatry'])
+        expect(related.nearbySame.map(link => link.path)).to.deep.equal(['/osaka/english-speaking/dentistry'])
+    })
+
+    it('links the other gender here and the same gender elsewhere (#344)', () => {
+        const women = (prefix: string) => threeOf(prefix, [Specialty.Psychiatry], [Locale.JaJp])
+            .map(row => ({ ...row, gender: Gender.Female }))
+        const men = (prefix: string) => threeOf(prefix, [Specialty.Psychiatry], [Locale.JaJp])
+            .map(row => ({ ...row, gender: Gender.Male }))
+        const index = buildFacetIndex([
+            facility('tokyo-team', 'Tokyo', 'Minato', [...women('tw'), ...men('tm')]),
+            facility('osaka-team', 'Osaka', 'Kita', women('ow'))
+        ])
+        const tokyoWomen = index.byPrefecture.tokyo!.genders.find(facet => facet.gender === 'female')!
+
+        const related = relatedFacetLinks(tokyoWomen, index.byPrefecture)
+
+        expect(related.samePlace.map(link => link.path)).to.deep.equal(['/tokyo/male-doctors'])
+        expect(related.nearbySame.map(link => link.path)).to.deep.equal(['/osaka/female-doctors'])
+    })
+
     it('caps each group at RELATED_LINK_LIMIT', () => {
         const extras: FacetIndexByPrefecture = {
             tokyo: {
@@ -304,5 +351,43 @@ describe('facilityFacetLinks', () => {
             contact: tokyoFacility.contact,
             healthcareProfessionals: []
         }, byPrefecture)).to.deep.equal([])
+    })
+
+    it('links the language pages the clinic itself supports', () => {
+        const clinic = (id: string) => ({ ...facility(id, 'Osaka', 'Kita', []), supportedLanguages: [Locale.ZhCn] })
+        const first = clinic('o1')
+        const { byPrefecture } = buildFacetIndex([first, clinic('o2'), clinic('o3')])
+
+        expect(facilityFacetLinks(first, byPrefecture).map(link => link.path))
+            .to.deep.equal(['/osaka/chinese-cn-speaking'])
+    })
+})
+
+describe('combinationFacetLinks (#367)', () => {
+    const { byPrefecture } = buildFacetIndex([
+        facility('t1', 'Tokyo', 'Minato', [
+            ...threeOf('ten', [Specialty.Dentistry], [Locale.EnUs]),
+            professional('ten-4', [Specialty.Dentistry], [Locale.EnUs]),
+            ...threeOf('tps', [Specialty.Psychiatry], [Locale.EnUs]),
+            ...threeOf('tko', [Specialty.Dentistry], [Locale.KoKr]),
+            // Two French dentists: no page, so no link.
+            professional('tfr-1', [Specialty.Dentistry], [Locale.FrFr]),
+            professional('tfr-2', [Specialty.Dentistry], [Locale.FrFr])
+        ])
+    ])
+
+    it('lists every generated pair in a prefecture, busiest first', () => {
+        expect(combinationFacetLinks(byPrefecture.tokyo).map(link => link.path)).to.deep.equal([
+            '/tokyo/english-speaking/dentistry',
+            '/tokyo/english-speaking/psychiatry',
+            '/tokyo/korean-speaking/dentistry'
+        ])
+    })
+
+    it('narrows to one language for a language page and one specialty for a specialty page', () => {
+        expect(combinationFacetLinks(byPrefecture.tokyo, { locale: Locale.EnUs }).map(link => link.path))
+            .to.deep.equal(['/tokyo/english-speaking/dentistry', '/tokyo/english-speaking/psychiatry'])
+        expect(combinationFacetLinks(byPrefecture.tokyo, { specialty: Specialty.Dentistry }).map(link => link.path))
+            .to.deep.equal(['/tokyo/english-speaking/dentistry', '/tokyo/korean-speaking/dentistry'])
     })
 })

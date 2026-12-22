@@ -1,5 +1,6 @@
 import * as gqlTypes from '@findadoc/graphql'
 import { faker, fakerJA } from '@faker-js/faker'
+import { normalizePaymentOptions, PAYMENT_TYPE_BRANDS, PAYMENT_TYPES } from '@findadoc/utils'
 
 /**
  * Generates random data for a CreateFacilityInput GraphQL object.
@@ -7,6 +8,12 @@ import { faker, fakerJA } from '@faker-js/faker'
  * The UUID ('id') and relationships (like 'hps_facilities') must be managed by the seeding script.
  * * @returns {gqlTypes.CreateFacilityInput} The core facility data structure.
  */
+
+/** A Places-shaped id that cannot be mistaken for a real one. */
+export function fakeGooglePlaceId(): string {
+    return `ChIJFake${faker.string.alphanumeric(19)}`
+}
+
 export function generateRandomCreateFacilityInput()
 : gqlTypes.CreateFacilityInput {
     const fullEnglishName = faker.company.name()
@@ -16,8 +23,8 @@ export function generateRandomCreateFacilityInput()
     // Select random location from Tokyo, Kyoto, or Hokkaido
     const locations = [
         {
-            cityEn: 'Tokyo',
-            cityJa: '東京',
+            cityEn: 'Chiyoda',
+            cityJa: '千代田区',
             prefectureEn: 'Tokyo',
             prefectureJa: '東京都',
             latMin: 35.6,
@@ -28,7 +35,7 @@ export function generateRandomCreateFacilityInput()
         },
         {
             cityEn: 'Kyoto',
-            cityJa: '京都',
+            cityJa: '京都市',
             prefectureEn: 'Kyoto',
             prefectureJa: '京都府',
             latMin: 35.0,
@@ -39,7 +46,7 @@ export function generateRandomCreateFacilityInput()
         },
         {
             cityEn: 'Sapporo',
-            cityJa: '札幌',
+            cityJa: '札幌市',
             prefectureEn: 'Hokkaido',
             prefectureJa: '北海道',
             latMin: 43.0,
@@ -57,10 +64,13 @@ export function generateRandomCreateFacilityInput()
         nameJa: fullJapaneseName,
         mapLatitude: faker.location.latitude({ min: selectedLocation.latMin, max: selectedLocation.latMax }),
         mapLongitude: faker.location.longitude({ min: selectedLocation.lngMin, max: selectedLocation.lngMax }),
+        // A clinic with an address needs a place id. Fake ids say so in the token.
+        googlePlaceId: fakeGooglePlaceId(),
         contact: {
             googleMapsUrl: faker.internet.url(),
             email: email,
-            phone: faker.phone.number().replace(/-/g, ''),
+            // Stored phones are E.164 Japanese numbers; a US-style faker number fails validation.
+            phone: `+8135${faker.string.numeric(7)}`,
             website: faker.internet.url(),
             address: {
                 addressLine1En: faker.location.streetAddress(),
@@ -74,24 +84,23 @@ export function generateRandomCreateFacilityInput()
                 prefectureJa: selectedLocation.prefectureJa
             }
         },
-        paymentOptions: faker.helpers.multiple(
-            () => ({
-                paymentType: faker.helpers.arrayElement([
-                    gqlTypes.PaymentType.Cash,
-                    gqlTypes.PaymentType.CreditCard,
-                    gqlTypes.PaymentType.DebitCard,
-                    gqlTypes.PaymentType.ElectronicMoney,
-                    gqlTypes.PaymentType.Insurance,
-                    gqlTypes.PaymentType.QrCode
-                ]),
-                paymentBrands: faker.helpers.multiple(
-                    () => faker.company.name(),
-                    { count: { min: 1, max: 3 } }
-                )
-            }),
-            { count: { min: 1, max: 3 } }
-        )
+        paymentOptions: fakePaymentOptions()
     }
+}
+
+/** Payment from the controlled list. Some facilities stay unknown, like most real ones. */
+function fakePaymentOptions(): gqlTypes.PaymentOptionsInput[] {
+    if (faker.datatype.boolean()) {
+        return []
+    }
+
+    const types = faker.helpers.arrayElements([...PAYMENT_TYPES], { min: 1, max: 3 })
+
+    // Stored lists come back in display order, so fake input uses that order too.
+    return normalizePaymentOptions(types.map(paymentType => ({
+        paymentType,
+        paymentBrands: faker.helpers.arrayElements([...PAYMENT_TYPE_BRANDS[paymentType]])
+    })))
 }
 
 export function generateRandomCreateFacilityInputArray({ count }: { count: number } = { count: 30 })

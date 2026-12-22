@@ -14,14 +14,14 @@
             </header>
 
             <!-- Entity identity -->
-            <dl class="flex flex-col gap-5 m-0">
+            <dl class="m-0 flex flex-col gap-5">
                 <div class="flex flex-col gap-1">
                     <dt class="text-sm font-semibold text-primary-text-muted">
                         {{ t('npoPage.entityLabel') }}
                     </dt>
                     <dd
                         data-testid="npo-entity-name"
-                        class="m-0 text-primary-text text-lg font-semibold"
+                        class="m-0 text-lg font-semibold text-primary-text"
                     >
                         {{ t('footer.copyright') }}
                     </dd>
@@ -32,7 +32,7 @@
                     </dt>
                     <dd
                         data-testid="npo-registration-number"
-                        class="m-0 text-primary-text text-lg font-mono tabular-nums"
+                        class="m-0 font-mono text-lg text-primary-text tabular-nums"
                     >
                         {{ NPO_REGISTRATION_NUMBER }}
                     </dd>
@@ -71,7 +71,7 @@
                 <h2 class="text-xl font-bold text-primary-text">
                     {{ t('npoPage.documentsHeading') }}
                 </h2>
-                <ul class="flex flex-col gap-3 list-none p-0 m-0">
+                <ul class="m-0 flex list-none flex-col gap-3 p-0">
                     <li
                         v-for="document in documents"
                         :key="document.key"
@@ -80,11 +80,12 @@
                         <NuxtLink
                             :to="document.url"
                             target="_blank"
-                            rel="noopener"
+                            rel="noopener noreferrer"
                             :data-testid="`npo-document-${document.key}`"
-                            class="link inline-flex min-h-11 items-center w-fit"
+                            class="link inline-flex min-h-11 w-fit items-center"
                         >
                             {{ document.label }}
+                            <span class="sr-only">{{ t('common.opensInNewTab') }}</span>
                         </NuxtLink>
                         <span class="text-sm text-primary-text-muted">{{ document.note }}</span>
                     </li>
@@ -105,7 +106,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { CONTACT_EMAIL, CONTACT_MAILTO } from '~/utils/site'
+import { CONTACT_EMAIL, CONTACT_MAILTO, NPO_BALANCE_SHEET_URL, NPO_REGISTRATION_NUMBER } from '@findadoc/web-base/utils/site'
 
 const { t } = useI18n()
 
@@ -117,12 +118,9 @@ const { t } = useI18n()
  * URL should stay stable — previously these lived only in the mobile hamburger menu,
  * where desktop visitors could not reach them at all.
  *
- * The registration number is shown as plain text rather than linked: it is a fact about
+ * The corporate number (法人番号) is shown as plain text rather than linked: it is a fact about
  * the entity, and the directory that used to be linked is a third party, not a registry.
- */
-const NPO_REGISTRATION_NUMBER = '9011005010215'
-
-/**
+ *
  * The 団体概要 a bank or partner checks against the registry (東京都 NPO法人台帳). Keep the
  * representative and activities in step with the 登記 and 定款. The registered office is a
  * virtual office, so the address is offered on request rather than published here.
@@ -145,7 +143,7 @@ const documents = computed(() => [
         key: 'balance-sheet',
         label: t('npoPage.balanceSheet'),
         note: t('npoPage.balanceSheetNote'),
-        url: 'https://docs.google.com/spreadsheets/d/1CafQoHn1NNNoRy35QSt_nUZcgKL8QN2M'
+        url: NPO_BALANCE_SHEET_URL
     }
 ])
 </script>

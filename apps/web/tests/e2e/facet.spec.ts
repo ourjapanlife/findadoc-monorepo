@@ -4,8 +4,12 @@ import {
     specialtyFacetPathFromSlugs
 } from '../../utils/facetPath'
 import { prefectureHubPath } from '../../utils/hubPath'
-import { test, expect } from '@playwright/test'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
+import { expect } from '@playwright/test'
+import { test } from './fixtures'
 import { Locale, Specialty } from '@findadoc/graphql'
+import { jsonLdBlocks } from './jsonLd'
+import { assertLocalApiOk, requireLocalRows, skipIfLocalApiIsDown } from './localApi'
 
 test.describe('Specialty and language facet pages', () => {
     test('an unknown specialty combination is a real HTTP 404', async ({ request }) => {
@@ -15,27 +19,22 @@ test.describe('Specialty and language facet pages', () => {
     })
 
     /*
-     * Facet HTML is only emitted for combinations with INDEXABLE_FACET_MIN_RESULTS
-     * professionals. The CI seed is five random HPs, so most runs have no facet
-     * pages at all (`0 facet pages` in the generate log). Walk the live API the
-     * same way generate does, then only assert against a path that was actually
-     * prerendered — otherwise skip rather than treating a seed gap as a regression.
+     * Facet HTML is emitted for combinations with INDEXABLE_FACET_MIN_RESULTS
+     * professionals. The CI seed pins three Tokyo dentists so generate always
+     * writes that page. Walk the live API the same way generate does.
      */
     test('renders a seeded specialty facet when generate produced one', async ({ page, request }) => {
-        let candidates: Array<{ prefectureEn: string, prefecturePath: string, facetPath: string }> = []
+        let candidates: Array<{ prefectureEn: string, prefecturePath: string, facetPath: string }>
 
         try {
             const response = await request.post('http://127.0.0.1:4000', {
                 data: {
                     query: `query {
                         healthcareProfessionals(filters: { limit: 100 }) {
-                            id
-                            specialties
-                            facilityIds
+                            ${professionalSelection}
                         }
                         facilities(filters: { limit: 100 }) {
-                            id
-                            contact { address { prefectureEn } }
+                            ${facilitySelection}
                         }
                     }`
                 }
@@ -49,7 +48,11 @@ test.describe('Specialty and language facet pages', () => {
                     }>
                     facilities?: Array<{ id: string, contact?: { address?: { prefectureEn?: string } } }>
                 }
+                errors?: unknown[]
             }
+            assertLocalApiOk(json)
+            requireLocalRows(json.data?.healthcareProfessionals, 'local API returned no professionals')
+            requireLocalRows(json.data?.facilities, 'local API returned no facilities')
             const facilityPrefecture = new Map(
                 (json.data?.facilities ?? []).map(facility => [
                     facility.id,
@@ -89,8 +92,8 @@ test.describe('Specialty and language facet pages', () => {
                         ? [{ prefectureEn: prefectureEn!, prefecturePath, facetPath }]
                         : []
                 })
-        } catch {
-            test.skip(true, 'local API is not running')
+        } catch (error) {
+            skipIfLocalApiIsDown(error)
             return
         }
 
@@ -103,11 +106,11 @@ test.describe('Specialty and language facet pages', () => {
             }
         }
 
+        expect(
+            chosen,
+            `no prerendered specialty facet (API had ${candidates.length} indexable combination(s))`
+        ).toBeTruthy()
         if (!chosen) {
-            test.skip(
-                true,
-                `no prerendered specialty facet (API had ${candidates.length} indexable combination(s); CI seed often has none)`
-            )
             return
         }
 
@@ -119,7 +122,32 @@ test.describe('Specialty and language facet pages', () => {
         await page.goto(facetPath)
         await expect(page.getByTestId('hub-facet-page')).toBeVisible()
         await expect(page.getByTestId('breadcrumbs').locator(`a[href="${prefecturePath}"]`)).toBeVisible()
+        const facetBlocks = await jsonLdBlocks(page)
+        expect(facetBlocks.some(block => block['@type'] === 'BreadcrumbList')).toBe(true)
         await expect(page.getByTestId('search-result-card').first()).toBeVisible()
         expect(languageFacetPathFromSlugs(prefecturePath.slice(1), Locale.EnUs)).toMatch(/-speaking$/)
+    })
+
+    /*
+     * The seed puts three women on record among its six Tokyo doctors, so generate and the
+     * dev server both have `/tokyo/female-doctors`. A gender with fewer than three stays a 404.
+     */
+    test('renders the seeded female doctors page for Tokyo and links it from the prefecture (#344)', async ({ page }) => {
+        try {
+            await page.request.post('http://127.0.0.1:4000', { data: { query: '{ __typename }' } })
+        } catch (error) {
+            skipIfLocalApiIsDown(error)
+            return
+        }
+
+        await page.goto('/tokyo')
+        await expect(page.getByTestId('hub-gender-list').locator('a[href="/tokyo/female-doctors"]')).toBeVisible()
+
+        await page.goto('/tokyo/female-doctors')
+        await expect(page.getByTestId('hub-facet-page')).toBeVisible()
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Female Doctors in Tokyo')
+        await expect(page.getByTestId('hub-gender-note')).toBeVisible()
+        await expect(page.locator('meta[name="robots"][content="noindex"]')).toHaveCount(0)
+        await expect(page.getByTestId('search-result-card').first()).toBeVisible()
     })
 })

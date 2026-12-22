@@ -30,6 +30,16 @@ const meta = {
         inputValidationCheck: {
             control: false,
             description: 'Validation function: `(value: string | undefined) => boolean`. Returns true if valid, false otherwise.'
+        },
+        validateOn: {
+            control: 'select',
+            options: ['input', 'blur'],
+            description: 'When a touched field re-checks itself: as the value changes, or on blur'
+        },
+        inputmode: {
+            control: 'select',
+            options: ['text', 'tel', 'numeric', 'decimal', 'email', 'url'],
+            description: 'Keyboard hint for touch devices'
         }
     }
 } satisfies Meta<typeof ModInputField>

@@ -5,9 +5,8 @@ import { prefectureTranslations } from '../../utils/japanesePrefectures.js'
 import { mapped, needsReview, type MapOutcome } from './types.js'
 
 /**
- * Search-city aliases from docs/city-rules.md (#1006).
- * Not imported by resolvers or services. Stored `cityEn` values stay as they
- * are until the backfill in #1011.
+ * Search-city aliases from docs/city-rules.md.
+ * Not imported by resolvers or services.
  */
 export type CanonicalCity = {
     prefectureEn: string
@@ -274,7 +273,8 @@ function squash(value: string): string {
 function cleanJa(value: string): string {
     const squashed = squash(value).normalize('NFKC')
 
-    return squashed.replace(/^[府県](?=.*[市区町村])/, '')
+    // A leftover 府 or 県 from the prefecture goes, but not the 府 of 府中市 or 府中町.
+    return squashed.replace(/^[府県](?!中[市町])(?=.*[市区町村])/, '')
 }
 
 function englishKey(value: string): string {

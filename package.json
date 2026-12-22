@@ -4,43 +4,40 @@
     "private": true,
     "packageManager": "pnpm@10.27.0",
     "engines": {
-        "node": ">=22.12.0"
+        "node": "^22.21.0 || ^24.11.0 || >=26.0.0"
     },
     "scripts": {
-        "dev": "turbo run dev",
-        "dev:web": "turbo run dev --filter=@findadoc/web",
-        "dev:server": "turbo run dev --filter=@findadoc/server",
-        "dev:mcp": "turbo run dev --filter=@findadoc/mcp",
-        "dev:mcp:http": "turbo run dev:http --filter=@findadoc/mcp",
-        "build": "turbo run build",
-        "lint": "turbo run lint",
-        "lint:fix": "turbo run lint:fix",
-        "lint:locales": "turbo run lint:locales --filter=@findadoc/web",
-        "typecheck": "turbo run typecheck",
-        "test": "turbo run test --filter=@findadoc/web --filter=@findadoc/mcp",
-        "test:server": "turbo run test --filter=@findadoc/server",
-        "test:e2e": "turbo run test:e2e:headless --filter=@findadoc/web",
-        "generate": "turbo run generate",
+        "dev": "pnpm exec turbo dev",
+        "dev:web": "pnpm exec turbo dev --filter=@findadoc/web --filter=@findadoc/server",
+        "dev:server": "pnpm exec turbo dev --filter=@findadoc/server",
+        "dev:admin": "pnpm exec turbo dev --filter=@findadoc/admin --filter=@findadoc/server",
+        "dev:clinics": "pnpm exec turbo dev --filter=@findadoc/clinics --filter=@findadoc/server",
+        "dev:book": "pnpm exec turbo dev --filter=@findadoc/book --filter=@findadoc/server",
+        "dev:seeded": "pnpm exec turbo dev:seeded --filter=@findadoc/web --filter=@findadoc/server",
+        "check:db": "pnpm exec turbo check:db --filter=@findadoc/server",
+        "db:seed": "pnpm exec turbo db:seed",
+        "db:reset": "pnpm exec turbo db:reset",
+        "db:start": "pnpm --filter @findadoc/server db:start",
+        "db:prod": "pnpm --silent --filter @findadoc/server db:prod",
+        "db:stop": "pnpm --filter @findadoc/server db:stop",
+        "dev:mcp": "pnpm exec turbo dev --filter=@findadoc/mcp",
+        "dev:mcp:http": "pnpm exec turbo dev:http --filter=@findadoc/mcp",
+        "build": "pnpm exec turbo build",
+        "lint": "pnpm exec turbo lint",
+        "lint:fix": "pnpm exec turbo lint:fix",
+        "lint:locales": "pnpm exec turbo lint:locales --filter=@findadoc/web --filter=@findadoc/admin --filter=@findadoc/clinics --filter=@findadoc/book",
+        "lint:docs": "pnpm --filter @findadoc/docs lint",
+        "typecheck": "pnpm exec turbo typecheck",
+        "test": "pnpm exec turbo test --filter=@findadoc/web --filter=@findadoc/admin --filter=@findadoc/clinics --filter=@findadoc/book --filter=@findadoc/mcp --filter=@findadoc/utils",
+        "test:server": "pnpm exec turbo test --filter=@findadoc/server",
+        "test:e2e": "pnpm exec turbo test:e2e:headless --filter=@findadoc/web --filter=@findadoc/admin --filter=@findadoc/clinics --filter=@findadoc/book",
+        "generate": "pnpm exec turbo run generate",
+        "docs": "pnpm --filter @findadoc/docs docs:serve",
+        "docs:build": "pnpm --filter @findadoc/docs docs:build",
         "prepare": "husky"
     },
     "devDependencies": {
         "husky": "^9.1.7",
-        "turbo": "^2.6.1"
-    },
-    "pnpm": {
-        "overrides": {
-            "@simple-git/argv-parser": "2.0.1",
-            "long": "^4.0.0"
-        },
-        "onlyBuiltDependencies": [
-            "@apollo/protobufjs",
-            "@swc/core",
-            "browser-tabs-lock",
-            "esbuild",
-            "protobufjs",
-            "supabase",
-            "unrs-resolver",
-            "vue-demi"
-        ]
+        "turbo": "^2.11.6"
     }
 }

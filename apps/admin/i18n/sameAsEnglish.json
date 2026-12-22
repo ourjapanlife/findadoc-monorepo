@@ -1,0 +1,13 @@
+{
+    "all": [
+        "modFacilitySection.citySuggestionAttribution",
+        "paymentOptions.brands.visa",
+        "paymentOptions.brands.mastercard",
+        "paymentOptions.brands.americanExpress",
+        "paymentOptions.brands.jcb",
+        "paymentOptions.brands.dinersClub",
+        "paymentOptions.brands.unionPay",
+        "paymentOptions.brands.payPay",
+        "clinicAccount.emailPlaceholder"
+    ]
+}

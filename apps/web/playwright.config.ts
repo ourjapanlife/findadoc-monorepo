@@ -1,15 +1,21 @@
 import { defineConfig, devices } from '@playwright/test'
 
-// Load .env so AUTH0_* etc. are available for shouldRunModerationTests() when running locally
-import 'dotenv/config'
+import { consentDeniedCookie } from './tests/e2e/fixtures'
 
-import { shouldRunModerationTests } from './tests/e2e/fixtures'
+// The site signs nobody in. Signed-in specs live with their apps: moderation in apps/admin,
+// the clinic dashboard in apps/clinics.
 
-const moderationSpecGlob = '**/moderation*.spec.ts'
-const moderationSetupGlob = '**/moderation-auth.setup.ts'
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:4242'
 
-/** CI always runs moderation (expects secrets); locally only when Auth0 env is complete. */
-const runModerationSuite = Boolean(process.env.CI) || shouldRunModerationTests()
+/**
+ * Every spec except consent.spec.ts starts with a stored cookie choice, so the
+ * banner (shown to undecided visitors on builds with a Google tag) never covers
+ * what a test clicks. consent.spec.ts clears this and starts undecided.
+ */
+const consentDecided = {
+    cookies: [consentDeniedCookie(new URL(baseURL).hostname)],
+    origins: []
+}
 
 function buildProjects(ciBrowsers: boolean) {
     const browserDefs = ciBrowsers
@@ -20,43 +26,17 @@ function buildProjects(ciBrowsers: boolean) {
         ]
         : [{ name: 'chromium', device: devices['Desktop Chrome'] }]
 
-    if (!runModerationSuite) {
-        return browserDefs.map(({ name, device }) => ({
-            name,
-            use: { ...device },
-            testIgnore: [moderationSetupGlob, moderationSpecGlob]
-        }))
-    }
-
-    return [
-        {
-            name: 'setup-moderation',
-            testMatch: moderationSetupGlob,
-            use: { ...devices['Desktop Chrome'] }
-        },
-        ...browserDefs.map(({ name, device }) => ({
-            name,
-            use: { ...device },
-            testIgnore: [moderationSpecGlob, moderationSetupGlob]
-        })),
-        {
-            name: 'chromium-moderation',
-            dependencies: ['setup-moderation'],
-            testMatch: moderationSpecGlob,
-            testIgnore: [moderationSetupGlob],
-            use: {
-                ...devices['Desktop Chrome'],
-                storageState: 'playwright/.auth/moderation.json'
-            }
-        }
-    ]
+    return browserDefs.map(({ name, device }) => ({
+        name,
+        use: { ...device, storageState: consentDecided }
+    }))
 }
 
 export default defineConfig({
     testDir: './tests/e2e',
     fullyParallel: true,
     webServer: {
-        command: 'yarn dev:e2e',
+        command: 'pnpm dev:e2e',
         url: 'http://localhost:4242',
         reuseExistingServer: true,
         timeout: 120000
@@ -71,7 +51,7 @@ export default defineConfig({
             ['html', { outputFolder: 'playwright-report' }]]
         : 'html',
     use: {
-        baseURL: process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:4242',
+        baseURL,
         trace: 'on-first-retry',
         actionTimeout: 10000,
         navigationTimeout: 30000

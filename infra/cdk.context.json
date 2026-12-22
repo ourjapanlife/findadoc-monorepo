@@ -1,0 +1,12 @@
+{
+  "hosted-zone:account=677501681118:domainName=findadoc.jp:region=ap-northeast-1": {
+    "Id": "/hostedzone/Z02936621Z4BCXTP4RWL0",
+    "Name": "findadoc.jp."
+  },
+  "availability-zones:account=677501681118:region=ap-northeast-1": [
+    "ap-northeast-1a",
+    "ap-northeast-1c",
+    "ap-northeast-1d"
+  ],
+  "ssm:account=677501681118:parameterName=/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-6.1-arm64:region=ap-northeast-1": "ami-0ef945912144cc452"
+}

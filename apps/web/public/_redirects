@@ -1,10 +1,11 @@
 # SPA fallbacks for client-routed pages that `nuxi generate` does not prerender.
-# This file is copied into the publish directory. Nitro's netlify-static preset
-# writes `/* /404.html 404` into `_redirects`, which is processed before
-# netlify.toml — so a toml `/* → /index.html 200` catch-all never wins.
-# Specific 200 rewrites here run first; keep the 404 catch-all last.
+# This file is copied into the Amplify publish directory. Specific 200 rewrites
+# run first; keep the 404 catch-all last.
 # CI `nuxi start` uses `serve`, which ignores this file — keep public/serve.json
-# in sync for the same fallbacks (see #1785).
+# in sync for the same fallbacks. The per-locale directory splats
+# below are the exception: `serve` applies a matching rewrite instead of the
+# clean URL, so `/zh-CN/about` would become the SPA shell. Amplify serves an
+# existing file first, so marketing HTML still wins here.
 # Add new dynamic prefixes here rather than a blanket 200 rewrite.
 #
 # Umami. The page loads /stats.js and posts to /api/send on this origin.
@@ -15,12 +16,45 @@
 /stats.js       https://cloud.umami.is/script.js       200
 /api/send       https://gateway.umami.is/api/send      200
 
-/search         /200.html   200
-/u/*            /200.html   200
-/login          /200.html   200
-/login/*        /200.html   200
-/my-page        /200.html   200
-/my-page/*      /200.html   200
+# The clinic dashboard moved to Find a Doc for Clinics, which has no locale in
+# its paths. The site signs nobody in, so sign-in goes home.
+/clinic-dashboard           https://clinics.findadoc.jp/              301
+/clinic-dashboard/:id       https://clinics.findadoc.jp/:id           301
+/:locale/clinic-dashboard   https://clinics.findadoc.jp/              301
+/:locale/clinic-dashboard/:id https://clinics.findadoc.jp/:id         301
+/login              /           301
+/login/*            /           301
+/:locale/login      /:locale    301
+/:locale/login/*    /:locale    301
+
+# Booking moved to Find a Doc Book, which keeps the locale prefix. The manage
+# link's token is in the #fragment, which the browser keeps across the redirect.
+# `/book` itself stays: on a clinic hostname it bounces to that clinic's Book page.
+/book/*             https://book.findadoc.jp/:splat          301
+/:locale/book/*     https://book.findadoc.jp/:locale/:splat  301
+
+/u/*                /200.html   200
+/book               /200.html   200
+/dashboard          /200.html   200
+/:locale/u/*        /200.html   200
+/:locale/book       /200.html   200
+/:locale/dashboard  /200.html   200
+
+# Clinic and doctor HTML is generated for en-US and ja-JP only. Hub and facet
+# HTML also exists for HUB_PRERENDER_LOCALE_CODES (utils/localePath.ts); Amplify
+# serves those files before this rewrite. These locales still have static
+# marketing pages; this rewrite covers the directory URLs generate skipped. Do not add /ja-JP/* — unknown Japanese clinics must stay a hard 404.
+/zh-CN/*            /200.html   200
+/vi-VN/*            /200.html   200
+/ko-KR/*            /200.html   200
+/tl-PH/*            /200.html   200
+/ne-NP/*            /200.html   200
+/id-ID/*            /200.html   200
+/pt-BR/*            /200.html   200
+/fr-FR/*            /200.html   200
+/ru-RU/*            /200.html   200
+/de-DE/*            /200.html   200
+/it-IT/*            /200.html   200
 
 # Unknown paths stay a real 404 (not a soft 200 SPA shell).
 /*              /404.html   404

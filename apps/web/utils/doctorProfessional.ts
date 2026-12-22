@@ -1,8 +1,8 @@
 import { gql } from 'graphql-request'
-import { gqlClient, graphQLClientRequestWithRetry } from './graphql'
+import { graphQLClientRequestWithRetry, publicReadRequest } from '@findadoc/web-base/utils/graphql'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
 import type { ProfessionalSearchResult } from './clinicPrerender'
-import { useRuntimeConfig } from '#imports'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 
 const PUBLIC_REQUEST_OPTIONS = {
     skipAuth: true,
@@ -14,21 +14,7 @@ const PUBLIC_REQUEST_OPTIONS = {
 const doctorProfessionalQuery = gql`
     query DoctorProfessional($id: ID!) {
         healthcareProfessional(id: $id) {
-            id
-            names {
-                lastName
-                firstName
-                middleName
-                locale
-            }
-            degrees
-            specialties
-            facilityIds
-            spokenLanguages
-            acceptedInsurance
-            additionalInfoForPatients
-            createdDate
-            updatedDate
+            ${professionalSelection}
         }
     }
 `
@@ -36,31 +22,7 @@ const doctorProfessionalQuery = gql`
 const doctorFacilitiesQuery = gql`
     query DoctorFacilities($filters: FacilitySearchFilters!) {
         facilities(filters: $filters) {
-            id
-            nameEn
-            nameJa
-            mapLatitude
-            mapLongitude
-            healthcareProfessionalIds
-            contact {
-                address {
-                    addressLine1En
-                    addressLine2En
-                    addressLine1Ja
-                    addressLine2Ja
-                    cityJa
-                    cityEn
-                    prefectureJa
-                    prefectureEn
-                    postalCode
-                }
-                email
-                googleMapsUrl
-                phone
-                website
-            }
-            createdDate
-            updatedDate
+            ${facilitySelection}
         }
     }
 `
@@ -74,13 +36,6 @@ function doctorFromPrerenderDirectory(
     }
 
     return directory[id] ?? null
-}
-
-function doctorFromRuntimeConfig(id: string): ProfessionalSearchResult | null | undefined {
-    const directory = useRuntimeConfig().doctorPrerenderDirectory as
-        Record<string, ProfessionalSearchResult> | undefined
-
-    return doctorFromPrerenderDirectory(directory, id)
 }
 
 async function doctorFromBundledDirectory(id: string): Promise<ProfessionalSearchResult | null | undefined> {
@@ -111,11 +66,7 @@ function facilitiesInListedOrder(
 
 export async function fetchDoctorById(id: string): Promise<ProfessionalSearchResult | null> {
     if (import.meta.server) {
-        const fromConfig = doctorFromRuntimeConfig(id)
-        if (fromConfig !== undefined) {
-            return fromConfig
-        }
-
+        // Bundled, not runtime config, so a prerendered route does not copy the directory.
         const fromBundle = await doctorFromBundledDirectory(id)
         if (fromBundle !== undefined) {
             return fromBundle
@@ -125,7 +76,7 @@ export async function fetchDoctorById(id: string): Promise<ProfessionalSearchRes
     const response = await graphQLClientRequestWithRetry<{
         healthcareProfessional?: HealthcareProfessional | null
     }>(
-        gqlClient.request.bind(gqlClient),
+        publicReadRequest(),
         doctorProfessionalQuery,
         { id },
         PUBLIC_REQUEST_OPTIONS
@@ -137,7 +88,7 @@ export async function fetchDoctorById(id: string): Promise<ProfessionalSearchRes
     }
 
     const facilitiesResponse = await graphQLClientRequestWithRetry<{ facilities?: Facility[] }>(
-        gqlClient.request.bind(gqlClient),
+        publicReadRequest(),
         doctorFacilitiesQuery,
         { filters: { healthcareProfessionalIds: [id], limit: 100 } },
         PUBLIC_REQUEST_OPTIONS

@@ -1,17 +1,19 @@
-import { locationCitySlug, locationPrefectureSlug } from './clinicPath'
-import { matchOfficialCity, type CityOption } from './cityOptions'
+import { locationCitySlug, locationPrefectureSlug } from '@findadoc/web-base/utils/clinicPath'
+import { matchOfficialCity, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 import {
     cityHubPathFromSlugs,
     isIndexableCityHub,
     prefectureHubPathFromSlug
 } from './hubPath'
-import type { FacilitySearchResult } from './searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 export type HubLocationSource = {
     id: string
     nameEn?: string | null
     nameJa?: string | null
     updatedDate?: string | null
+    /** Online clinics are not geography hubs. */
+    online?: boolean | null
     contact?: {
         address?: {
             cityEn?: string | null
@@ -219,12 +221,32 @@ function finishPrefecture(prefecture: HubPrefecture): HubPrefecture {
     return prefecture
 }
 
+/** The cities a prefecture hub lists: the indexable ones, the same rule as the sitemap and sibling-city links. */
+export function listedHubCities<T extends { facilities: readonly unknown[] }>(cities: readonly T[]): T[] {
+    return cities.filter(city => isIndexableCityHub(city.facilities.length))
+}
+
+/**
+ * Whether a city hub path is a page we ask search engines to index: the city is in this hub index
+ * and lists enough clinics. Breadcrumbs link a city only then, the same rule as the sitemap.
+ */
+export function isIndexableCityHubPath(byPrefecture: Readonly<Record<string, HubPrefecture>>, path: string): boolean {
+    const prefectureSlug = path.split('/').filter(Boolean)[0] ?? ''
+    const city = byPrefecture[prefectureSlug]?.cities.find(candidate => candidate.path === path)
+    return city !== undefined && isIndexableCityHub(city.facilities.length)
+}
+
 export function buildHubIndex(
     facilities: readonly HubLocationSource[],
     officialCities: readonly CityOption[] = []
 ): { prefectures: HubPrefecture[], byPrefecture: Record<string, HubPrefecture> } {
     const cities = new Map<string, MutableCity>()
     for (const facility of facilities) {
+        // Online clinics use /clinic/japan/online/... and must not create /japan
+        // or /japan/unknown geography hubs.
+        if (facility.online === true) {
+            continue
+        }
         addFacilityToCity(cities, facility, officialCities)
     }
 

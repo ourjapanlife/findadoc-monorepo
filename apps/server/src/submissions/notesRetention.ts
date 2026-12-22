@@ -1,0 +1,39 @@
+import { SUBMISSION_STATUS, type SubmissionStatusEnum } from '../typeDefs/kyselyTypes.js'
+
+/**
+ * Retention for submission notes. Notes are free text that a visitor or a moderator can fill
+ * with a name, a phone number, or health details, so one rule covers every submission
+ * (`apps/server/docs/submission-retention.md` gives the APPI reasoning).
+ *
+ * retain_until is set on submit, moved on every decision, and moved back on a reopen. The
+ * daily purge (notesPurge.ts) clears notes once retain_until has passed.
+ */
+
+const DAY_MS = 24 * 60 * 60 * 1000
+
+/** Days notes stay on a submission nobody has approved or declined. */
+export const UNDECIDED_NOTES_RETENTION_DAYS = 365
+
+/** Days notes stay after a moderator approves or declines the submission. */
+export const DECIDED_NOTES_RETENTION_DAYS = 90
+
+/** True for approved and rejected: the statuses that start the decided clock. */
+export function isDecidedSubmissionStatus(status: SubmissionStatusEnum): boolean {
+    return status === SUBMISSION_STATUS.APPROVED || status === SUBMISSION_STATUS.REJECTED
+}
+
+/**
+ * When a submission's notes are cleared. A decided submission keeps them 90 days from
+ * `decidedAt`. An undecided one, including one a moderator reopens, keeps them 365 days
+ * from when it was sent, so a submission nobody decides is covered too.
+ */
+export function submissionRetainUntil(
+    status: SubmissionStatusEnum,
+    createdDate: string,
+    decidedAt: Date = new Date()
+): string {
+    if (isDecidedSubmissionStatus(status)) {
+        return new Date(decidedAt.getTime() + DECIDED_NOTES_RETENTION_DAYS * DAY_MS).toISOString()
+    }
+    return new Date(new Date(createdDate).getTime() + UNDECIDED_NOTES_RETENTION_DAYS * DAY_MS).toISOString()
+}

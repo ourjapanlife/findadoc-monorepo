@@ -1,0 +1,77 @@
+{
+  "all": [
+    "about.heroHeading",
+    "about.mascotsAwa",
+    "about.mascotsChiko",
+    "about.mascotsMichael",
+    "about.mascotsSachi",
+    "about.mascotsTamika",
+    "footer.copyright",
+    "footer.npo",
+    "hamburgerMenu.copyright",
+    "modFacilitySection.citySuggestionAttribution",
+    "privacyPage.sections.contact.p1",
+    "paymentOptions.brands.visa",
+    "paymentOptions.brands.mastercard",
+    "paymentOptions.brands.americanExpress",
+    "paymentOptions.brands.jcb",
+    "paymentOptions.brands.dinersClub",
+    "paymentOptions.brands.unionPay",
+    "paymentOptions.brands.payPay",
+    "regions.hokkaido",
+    "regions.tohoku",
+    "regions.kanto",
+    "regions.tokai",
+    "regions.kansai",
+    "regions.chugoku",
+    "regions.shikoku"
+  ],
+  "fr": [
+    "pageMeta.contactTitle",
+    "contactPage.heading",
+    "npoPage.contactLabel",
+    "footer.contact",
+    "submitPage.previewNotes",
+    "submitPage.previewLocation",
+    "modFacilitySection.japaneseInsuranceSourceLabel"
+  ],
+  "de": [
+    "submitPage.previewName",
+    "submitPage.optional",
+    "submitPage.previewLocation",
+    "clinicPage.onlineBreadcrumb",
+    "clinicCorrection.optional"
+  ],
+  "it": [
+    "footer.privacy",
+    "submitPage.previewLocation",
+    "clinicPage.onlineBreadcrumb"
+  ],
+  "pt": [
+    "submitPage.previewLocation",
+    "clinicPage.onlineBreadcrumb"
+  ],
+  "tl": [
+    "submitPage.previewLocation",
+    "clinicPage.onlineBreadcrumb",
+    "paymentOptions.types.cash",
+    "paymentOptions.types.creditCard",
+    "paymentOptions.types.debitCard",
+    "clinicCorrection.postalCode",
+    "clinicCorrection.prefecture",
+    "clinicCorrection.paymentCash",
+    "clinicCorrection.paymentCreditCard",
+    "clinicCorrection.paymentDebitCard",
+    "clinicCorrection.paymentElectronicMoney",
+    "clinicCorrection.website"
+  ],
+  "vi": [
+    "submitPage.previewLocation"
+  ],
+  "id": [
+    "clinicPage.onlineBreadcrumb",
+    "contactPage.emailLabel",
+    "search.email",
+    "submitPage.previewLocation"
+  ]
+}

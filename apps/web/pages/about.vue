@@ -24,13 +24,13 @@
                     </p>
                     <div class="flex flex-wrap gap-3">
                         <NuxtLink
-                            to="/search"
+                            :to="linkTo('/search')"
                             class="btn btn-primary"
                         >
                             {{ t('about.heroGetStarted') }}
                         </NuxtLink>
                         <NuxtLink
-                            to="/submit"
+                            :to="linkTo('/submit')"
                             class="btn btn-secondary"
                         >
                             {{ t('about.involveAdd') }}
@@ -143,7 +143,7 @@
                             :linked-in-url="member.linkedInUrl"
                             :name="member.name"
                             :data-test-id="index"
-                            :title="member.title"
+                            :title="memberRoleTitle(member.title, t)"
                         />
                     </li>
                 </ul>
@@ -174,7 +174,7 @@
                             :linked-in-url="member.linkedInUrl"
                             :name="member.name"
                             :data-test-id="index"
-                            :title="member.title"
+                            :title="memberRoleTitle(member.title, t)"
                         />
                     </li>
                 </ul>
@@ -205,7 +205,7 @@
                             :linked-in-url="member.linkedInUrl"
                             :name="member.name"
                             :data-test-id="index"
-                            :title="member.title"
+                            :title="memberRoleTitle(member.title, t)"
                         />
                     </li>
                 </ul>
@@ -261,16 +261,22 @@
                         <NuxtLink
                             :to="link.to"
                             :target="link.external ? '_blank' : undefined"
-                            :rel="link.external ? 'noopener' : undefined"
+                            :rel="link.external ? 'noopener noreferrer' : undefined"
                             class="card flex items-center gap-4 p-5 transition-colors hover:border-primary hover:bg-primary/5"
                         >
                             <component
                                 :is="link.icon"
-                                class="h-8 w-8 shrink-0 fill-primary"
+                                class="size-8 shrink-0 fill-primary"
                                 :class="link.iconClass"
                                 aria-hidden="true"
                             />
-                            <span class="font-semibold text-primary-text">{{ link.label }}</span>
+                            <span class="font-semibold text-primary-text">
+                                {{ link.label }}
+                                <span
+                                    v-if="link.external"
+                                    class="sr-only"
+                                >{{ t('common.opensInNewTab') }}</span>
+                            </span>
                         </NuxtLink>
                     </li>
                 </ul>
@@ -280,18 +286,23 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useState } from '#imports'
 import data from '../member_directory/members.json'
-import MemberComponent from '~/components/MemberComponent.vue'
-import { shuffleArray } from '~/utils/arrayUtils'
-import { DIRECTORY_STATS } from '~/utils/homeDirectory'
-import { CONTACT_MAILTO } from '~/utils/site'
+import MemberComponent from '~/components/about/MemberComponent.vue'
+import { shuffleArray } from '@findadoc/web-base/utils/arrayUtils'
+import { memberRoleTitle } from '~/utils/memberRoles'
+import { directoryCounts, formatDirectoryCount } from '~/utils/homeDirectory'
+import directoryStats from '#directory-stats'
+import { CONTACT_MAILTO, LINKEDIN_ORGANIZATION_URL } from '@findadoc/web-base/utils/site'
 import SvgNotes from '~/assets/icons/note-stack-add.svg'
 import SvgLinkedin from '~/assets/icons/social-linkedin.svg'
 import SvgFeedback from '~/assets/icons/feedback-icon.svg'
 import SvgAdd from '~/assets/icons/add-square-icon.svg'
+
+const { linkTo } = useLocaleLink()
 
 interface Member {
     avatarImg: string
@@ -302,7 +313,7 @@ interface Member {
     personalWebsite?: string | null
 }
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const heroIllustration = '/illustrations/characters-together-welcomescreen.svg'
 
@@ -330,11 +341,12 @@ const sectionLinks = computed(() => [
     { id: 'involve', label: t('about.involveHeader') }
 ])
 
-// Framed as approximate so they do not read as a live counter; see DIRECTORY_STATS.
+// Exact counts from this build's directory (#directory-stats), grouped the reader's way.
+const counts = directoryCounts(directoryStats)
 const stats = computed(() => [
-    t('home.statFacilities', { n: DIRECTORY_STATS.facilities }),
-    t('home.statProfessionals', { n: DIRECTORY_STATS.professionals }),
-    t('home.statLanguages', { n: DIRECTORY_STATS.languages })
+    t('home.statFacilities', { n: formatDirectoryCount(counts.facilities, locale.value) }),
+    t('home.statProfessionals', { n: formatDirectoryCount(counts.professionals, locale.value) }),
+    t('home.statLanguages', { n: formatDirectoryCount(counts.languages, locale.value) })
 ])
 
 /*
@@ -359,7 +371,7 @@ const mascots = computed(() => [
 const involveLinks = computed(() => [
     {
         label: t('about.involveAdd'),
-        to: '/submit',
+        to: linkTo('/submit'),
         icon: SvgAdd,
         iconClass: '**:fill-primary',
         external: false
@@ -379,7 +391,7 @@ const involveLinks = computed(() => [
     },
     {
         label: t('about.involveLinkedin'),
-        to: 'https://www.linkedin.com/company/find-a-doc-japan/',
+        to: LINKEDIN_ORGANIZATION_URL,
         icon: SvgLinkedin,
         iconClass: '[&_path:first-child]:fill-primary [&_path:last-child]:fill-secondary-bg',
         external: true

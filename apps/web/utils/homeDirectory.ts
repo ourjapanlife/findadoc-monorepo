@@ -1,84 +1,108 @@
 import { Locale, SpecialtyCategory } from '@findadoc/graphql'
 import type { Specialty } from '@findadoc/graphql'
-import { specialtyFacetPathFromSlugs, specialtyFacetSlug } from './facetPath'
+import type { DirectoryStats } from './directoryStats'
+import {
+    genderFacetPathFromSlugs,
+    languageFacetPathFromSlugs,
+    specialtyFacetPathFromSlugs,
+    specialtyFacetSlug
+} from './facetPath'
 import { prefectureHubPath } from './hubPath'
-import { specialtySearchParam } from './searchDirectory'
+import { hubPlaceName } from '@findadoc/web-base/utils/hubLabels'
+import { listPrefectureJapanEn, listPrefectureJapanJa } from '@findadoc/web-base/utils/prefectureNames'
+import { specialtySearchParam } from '@findadoc/web-base/utils/searchDirectory'
+import { DOCTOR_GENDERS, type DoctorGender } from '@findadoc/web-base/utils/searchMoreFilters'
 
 /**
  * Entry points for the homepage.
  *
- * These are static on purpose. The homepage must not pay for an API round trip before
- * it can paint, and the API exposes no facet endpoint — deriving any of this at runtime
- * means paging the entire facility table, which is the cost the homepage exists to avoid.
- *
- * Measured against production on 2026-09-02. Re-measure when the directory grows.
+ * The homepage must not pay for an API round trip before it can paint. The counts and the
+ * prefecture list come from `#directory-stats`, which `nuxi generate` computes from the
+ * directory it prerenders (`utils/directoryStats.ts`), so they are baked into the HTML and
+ * match the build. The static values below are only the fallback for `nuxi dev` and a build
+ * without the directory.
  */
 export interface PrefectureEntry {
     /** Must match `contact.address.prefectureEn` exactly — it is used as the filter value. */
     name: string
     /** Shown to Japanese readers. Place names are data, not UI copy, so they are not i18n keys. */
     nameJa: string
-    approximateFacilities: number
+    /** Facilities there, from the directory. Unknown in the fallback list, and then not shown. */
+    approximateFacilities?: number
+}
+
+/** The picker label: the name for the reader's language, with the count when it is known. */
+export function prefectureOptionLabel(entry: PrefectureEntry, uiLocale: string): string {
+    const name = hubPlaceName(entry.name, entry.nameJa, uiLocale)
+    return entry.approximateFacilities === undefined ? name : `${name} (${entry.approximateFacilities})`
 }
 
 /**
- * Every prefecture that currently has at least one facility, ordered by how many.
- *
- * Ordered by volume rather than alphabetically because the distribution is extreme —
- * Tokyo has 96 and Nagasaki has 1 — so the first handful covers most searches, and the
- * ordering itself tells the reader where coverage actually is.
+ * Facilities across the given prefectures, for a whole-region option. Undefined when any count
+ * is unknown, so a partial sum is never shown as the region's total.
  */
-export const ALL_PREFECTURES: readonly PrefectureEntry[] = [
-    { name: 'Tokyo', nameJa: '東京都', approximateFacilities: 96 },
-    { name: 'Fukuoka', nameJa: '福岡県', approximateFacilities: 68 },
-    { name: 'Osaka', nameJa: '大阪府', approximateFacilities: 43 },
-    { name: 'Mie', nameJa: '三重県', approximateFacilities: 34 },
-    { name: 'Hokkaido', nameJa: '北海道', approximateFacilities: 32 },
-    { name: 'Tokushima', nameJa: '徳島県', approximateFacilities: 14 },
-    { name: 'Tochigi', nameJa: '栃木県', approximateFacilities: 13 },
-    { name: 'Ishikawa', nameJa: '石川県', approximateFacilities: 13 },
-    { name: 'Hyogo', nameJa: '兵庫県', approximateFacilities: 12 },
-    { name: 'Kagoshima', nameJa: '鹿児島県', approximateFacilities: 12 },
-    { name: 'Fukui', nameJa: '福井県', approximateFacilities: 12 },
-    { name: 'Yamanashi', nameJa: '山梨県', approximateFacilities: 11 },
-    { name: 'Toyama', nameJa: '富山県', approximateFacilities: 11 },
-    { name: 'Yamaguchi', nameJa: '山口県', approximateFacilities: 10 },
-    { name: 'Akita', nameJa: '秋田県', approximateFacilities: 9 },
-    { name: 'Miyagi', nameJa: '宮城県', approximateFacilities: 9 },
-    { name: 'Okinawa', nameJa: '沖縄県', approximateFacilities: 8 },
-    { name: 'Yamagata', nameJa: '山形県', approximateFacilities: 8 },
-    { name: 'Kumamoto', nameJa: '熊本県', approximateFacilities: 6 },
-    { name: 'Iwate', nameJa: '岩手県', approximateFacilities: 6 },
-    { name: 'Fukushima', nameJa: '福島県', approximateFacilities: 6 },
-    { name: 'Niigata', nameJa: '新潟県', approximateFacilities: 6 },
-    { name: 'Nagano', nameJa: '長野県', approximateFacilities: 5 },
-    { name: 'Ehime', nameJa: '愛媛県', approximateFacilities: 5 },
-    { name: 'Kochi', nameJa: '高知県', approximateFacilities: 3 },
-    { name: 'Kanagawa', nameJa: '神奈川県', approximateFacilities: 3 },
-    { name: 'Oita', nameJa: '大分県', approximateFacilities: 2 },
-    { name: 'Saga', nameJa: '佐賀県', approximateFacilities: 2 },
-    { name: 'Aomori', nameJa: '青森県', approximateFacilities: 1 },
-    { name: 'Saitama', nameJa: '埼玉県', approximateFacilities: 1 },
-    { name: 'Aichi', nameJa: '愛知県', approximateFacilities: 1 },
-    { name: 'Miyazaki', nameJa: '宮崎県', approximateFacilities: 1 },
-    { name: 'Nagasaki', nameJa: '長崎県', approximateFacilities: 1 }
-] as const
+export function totalFacilities(entries: readonly PrefectureEntry[]): number | undefined {
+    let total = 0
+    for (const entry of entries) {
+        if (entry.approximateFacilities === undefined) {
+            return undefined
+        }
+        total += entry.approximateFacilities
+    }
+    return total
+}
 
 /**
- * The directory's size, measured against production on 2026-09-02.
- *
- * Shown on the homepage and the about page. Carried statically for the same reason as the
- * prefecture list, and framed in copy as approximate so it never reads as a live counter.
- * Re-measure when the directory grows — the query is in docs/refresh-audit.md, Appendix.
+ * Every prefecture in code order, north to south, with no count. Only the fallback when the
+ * build has no directory and the API has not answered: the pickers otherwise list what the
+ * directory has, most facilities first (`#directory-stats`, then `availablePrefectures`).
+ * No count is written here by hand, so nothing here goes stale.
+ */
+export const ALL_PREFECTURES: readonly PrefectureEntry[] = listPrefectureJapanEn.map((name, index) => ({
+    name,
+    nameJa: listPrefectureJapanJa[index] ?? ''
+}))
+
+/**
+ * Fallback directory size, measured against production on 2026-11-22.
+ * Framed in copy as approximate so it never reads as a live counter.
  */
 export const DIRECTORY_STATS = {
-    facilities: 465,
-    professionals: 400,
+    facilities: 1719,
+    professionals: 403,
     languages: 14
 } as const
 
+/** How many prefecture chips "Browse by area" shows. */
+const TOP_PREFECTURE_COUNT = 8
+
 /** The subset shown as chips under "Browse by area" when generate has not filtered them. */
-export const TOP_PREFECTURES: readonly PrefectureEntry[] = ALL_PREFECTURES.slice(0, 8)
+export const TOP_PREFECTURES: readonly PrefectureEntry[] = ALL_PREFECTURES.slice(0, TOP_PREFECTURE_COUNT)
+
+/** The counts from this build's directory, or the fallback when the build has none. */
+export function directoryCounts(
+    generated: DirectoryStats | null | undefined
+): { facilities: number, professionals: number, languages: number } {
+    if (!generated || generated.facilities === 0) {
+        return DIRECTORY_STATS
+    }
+
+    return {
+        facilities: generated.facilities,
+        professionals: generated.professionals,
+        languages: generated.languages
+    }
+}
+
+/** A directory count with the reader's digit grouping ("1,627" in English, "1.627" in German). */
+export function formatDirectoryCount(value: number, localeCode: string): string {
+    return new Intl.NumberFormat(localeCode).format(value)
+}
+
+/** Prefectures with facilities in this build's directory, or the fallback list. */
+export function directoryPrefectures(generated: DirectoryStats | null | undefined): readonly PrefectureEntry[] {
+    return generated && generated.prefectures.length > 0 ? generated.prefectures : ALL_PREFECTURES
+}
 
 export type AreaPrefectureLink = string | { path: string, query: { prefecture: string } }
 
@@ -101,19 +125,35 @@ function prefectureIsInGenerate(
  * fall back to search so Nitro is not asked to crawl missing `/tokyo`.
  */
 export function homeAreaPrefectures(
-    generatedPrefectureHubs: readonly string[] | null | undefined
+    generatedPrefectureHubs: readonly string[] | null | undefined,
+    prefectures: readonly PrefectureEntry[] = ALL_PREFECTURES
 ): readonly PrefectureEntry[] {
+    const topPrefectures = prefectures === ALL_PREFECTURES
+        ? TOP_PREFECTURES
+        : prefectures.slice(0, TOP_PREFECTURE_COUNT)
     if (!Array.isArray(generatedPrefectureHubs) || generatedPrefectureHubs.length === 0) {
-        return TOP_PREFECTURES
+        return topPrefectures
     }
 
-    const top = TOP_PREFECTURES.filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
+    const top = topPrefectures.filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
     if (top.length > 0) {
         return top
     }
 
-    const rest = ALL_PREFECTURES.filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
-    return rest.length > 0 ? rest.slice(0, TOP_PREFECTURES.length) : TOP_PREFECTURES
+    const rest = prefectures.filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
+    return rest.length > 0 ? rest.slice(0, TOP_PREFECTURE_COUNT) : topPrefectures
+}
+
+/**
+ * Every prefecture hub this build generates, north to south, so each one has a link from the
+ * homepage and not only from its own clinics. It reads the full prefecture list, never the
+ * stats, which can miss a prefecture whose name is spelled another way. Empty outside generate.
+ */
+export function allPrefectureHubs(generatedPrefectureHubs: readonly string[] | null | undefined): PrefectureEntry[] {
+    if (!Array.isArray(generatedPrefectureHubs)) {
+        return []
+    }
+    return ALL_PREFECTURES.filter(entry => prefectureIsInGenerate(entry, generatedPrefectureHubs))
 }
 
 /**
@@ -147,7 +187,7 @@ export function areaPrefectureLink(
 /**
  * Largest directory coverage. Homepage "Browse by need" chips prefer this
  * prefecture's specialty facet (`/tokyo/dentistry`) so crawlers and people land
- * on an indexable page instead of noindex `/search?specialty=…` (#1828).
+ * on an indexable page instead of noindex `/search?specialty=…`.
  */
 export const HOME_NEED_PREFECTURE_SLUG = 'tokyo'
 
@@ -225,3 +265,54 @@ export const BROWSE_CATEGORIES: readonly SpecialtyCategory[] = [
     SpecialtyCategory.EyeAndVision,
     SpecialtyCategory.Ent
 ] as const
+
+/** At most this many links in the homepage "Popular searches" row. */
+export const HOME_POPULAR_LIMIT = 6
+
+/** English-speaking pages lead the row, but leave room for the gender pages. */
+export const HOME_POPULAR_LANGUAGE_LIMIT = 3
+
+/** The language page the row leads with: the biggest search demand. */
+export const HOME_POPULAR_LANGUAGE = Locale.EnUs
+
+export type HomePopularLink = { path: string, prefecture: PrefectureEntry }
+  & ({ kind: 'language', locale: Locale } | { kind: 'gender', gender: DoctorGender })
+
+function languageLinksFor(prefecture: PrefectureEntry): HomePopularLink[] {
+    const hub = prefectureHubPath(prefecture.name)
+    const path = hub ? languageFacetPathFromSlugs(hub.slice(1), HOME_POPULAR_LANGUAGE) : undefined
+    return path ? [{ kind: 'language', path, locale: HOME_POPULAR_LANGUAGE, prefecture }] : []
+}
+
+function genderLinksFor(prefecture: PrefectureEntry): HomePopularLink[] {
+    return DOCTOR_GENDERS.flatMap(gender => {
+        const hub = prefectureHubPath(prefecture.name)
+        const path = hub ? genderFacetPathFromSlugs(hub.slice(1), gender) : undefined
+        return path ? [{ kind: 'gender' as const, path, gender, prefecture }] : []
+    })
+}
+
+/**
+ * The homepage "Popular searches" row: indexable facet pages this build generated, in the order
+ * of the homepage area chips. English-speaking pages come first, up to
+ * `HOME_POPULAR_LANGUAGE_LIMIT`, then the gender pages, female first. They are
+ * indexable pages, so the homepage links them instead of a noindex filtered search. Outside
+ * generate (`nuxi dev`) the list is not known, so the row offers Tokyo's pages, as
+ * "Browse by need" offers Tokyo's specialties.
+ */
+export function homePopularLinks(
+    generatedFacetPaths: readonly string[] | null | undefined,
+    prefectures: readonly PrefectureEntry[]
+): HomePopularLink[] {
+    if (!Array.isArray(generatedFacetPaths)) {
+        const busiest = ALL_PREFECTURES.find(entry => prefectureHubPath(entry.name) === `/${HOME_NEED_PREFECTURE_SLUG}`)
+        return busiest ? [...languageLinksFor(busiest), ...genderLinksFor(busiest)] : []
+    }
+    const generated = (link: HomePopularLink) => generatedFacetPaths.includes(link.path)
+    const language = prefectures
+        .flatMap(languageLinksFor)
+        .filter(generated)
+        .slice(0, HOME_POPULAR_LANGUAGE_LIMIT)
+    const gender = prefectures.flatMap(genderLinksFor).filter(generated)
+    return [...language, ...gender].slice(0, HOME_POPULAR_LIMIT)
+}

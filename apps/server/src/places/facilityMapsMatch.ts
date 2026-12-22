@@ -1,3 +1,4 @@
+import { distanceMeters } from '@findadoc/utils'
 import type { MapsPreviewTarget } from './mapsLink.js'
 
 export type FacilityMapIdentity = {
@@ -14,7 +15,8 @@ const PIN_MATCH_METERS = 80
 /**
  * One clinic for a Maps link that does not already share a stored place id.
  * The longest facility name inside the link wins, so a street token does not beat the clinic.
- * A pin within 80 meters is used only when no name matches. Two different answers are not a match.
+ * A pin within 80 meters is used only for a link that names no place: a link that names a place
+ * we do not have is a different clinic, even next door. Two different answers are not a match.
  */
 export function matchingFacilityId(
     target: Pick<MapsPreviewTarget, 'name' | 'latitude' | 'longitude'>,
@@ -35,7 +37,8 @@ export function matchingFacilityId(
         .map(facility => facility.id))
 
     if (nameId && pinId && nameId !== pinId) { return null }
-    return nameId ?? pinId ?? null
+    if (nameId) { return nameId }
+    return label ? null : pinId
 }
 
 export function normalizePlaceLabel(value: string): string {
@@ -62,7 +65,7 @@ function pinsMatch(
     const left = readPin(leftLat, leftLng)
     const right = readPin(rightLat, rightLng)
     if (!left || !right) { return false }
-    return distanceMeters(left.latitude, left.longitude, right.latitude, right.longitude) <= PIN_MATCH_METERS
+    return distanceMeters(left, right) <= PIN_MATCH_METERS
 }
 
 function readPin(
@@ -73,14 +76,4 @@ function readPin(
     if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) { return null }
     if (latitude === 0 && longitude === 0) { return null }
     return { latitude, longitude }
-}
-
-function distanceMeters(lat1: number, lng1: number, lat2: number, lng2: number): number {
-    const radians = Math.PI / 180
-    const dLat = (lat2 - lat1) * radians
-    const dLng = (lng2 - lng1) * radians
-    const lat = ((lat1 + lat2) / 2) * radians
-    const x = dLng * Math.cos(lat) * 6371000
-    const y = dLat * 6371000
-    return Math.hypot(x, y)
 }

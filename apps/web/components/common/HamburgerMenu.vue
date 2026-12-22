@@ -1,0 +1,246 @@
+<template>
+    <div
+        data-testid="hamburger-menu-container"
+        class="flex items-center"
+    >
+        <button
+            ref="triggerRef"
+            type="button"
+            :aria-label="t('common.menu')"
+            :aria-expanded="isMenuOpen"
+            aria-controls="hamburger-menu-panel"
+            class="inline-flex size-11 items-center justify-center rounded-lg transition-colors hover:bg-accent-bg/60"
+            data-testid="hamburger-menu-icon"
+            @click="openMenu"
+        >
+            <SVGHamburgerMenuIcon
+                class="size-7 fill-primary"
+                aria-hidden="true"
+            />
+        </button>
+
+        <Teleport to="body">
+            <!-- Backdrop -->
+            <Transition
+                enter-active-class="transition-opacity duration-200"
+                enter-from-class="opacity-0"
+                leave-active-class="transition-opacity duration-150"
+                leave-to-class="opacity-0"
+            >
+                <div
+                    v-show="isMenuOpen"
+                    class="fixed inset-0 z-40 bg-scrim/50"
+                    aria-hidden="true"
+                    @click="closeMenu"
+                />
+            </Transition>
+
+            <!-- Panel -->
+            <Transition
+                enter-active-class="transition-transform duration-250 ease-out"
+                enter-from-class="translate-x-full"
+                leave-active-class="transition-transform duration-200 ease-in"
+                leave-to-class="translate-x-full"
+            >
+                <div
+                    v-show="isMenuOpen"
+                    id="hamburger-menu-panel"
+                    ref="panelRef"
+                    role="dialog"
+                    aria-modal="true"
+                    :aria-label="t('common.menu')"
+                    data-testid="hamburger-menu"
+                    class="fixed inset-y-0 right-0 z-50 flex w-80 max-w-[88vw] flex-col
+                           border-l border-accent-bg bg-primary-bg shadow-overlay"
+                >
+                    <!-- Header -->
+                    <div
+                        data-testid="hamburger-header"
+                        class="flex h-16 shrink-0 items-center justify-between border-b border-accent-bg px-4"
+                    >
+                        <span
+                            class="font-semibold text-primary"
+                            data-testid="logo"
+                        >{{ t('common.siteName') }}</span>
+                        <button
+                            ref="closeButtonRef"
+                            type="button"
+                            data-testid="hamburger-menu-close-button"
+                            :aria-label="t('common.close')"
+                            class="inline-flex size-11 items-center justify-center rounded-lg
+                                   transition-colors hover:bg-accent-bg/60"
+                            @click="closeMenu"
+                        >
+                            <svg
+                                class="size-5 stroke-primary"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke-width="2.5"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M6 6l12 12M18 6L6 18" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="flex-1 overflow-y-auto">
+                        <!-- Language -->
+                        <div
+                            data-testid="hamburger-menu-language-section"
+                            class="flex items-center justify-between gap-3 border-b border-accent-bg px-4 py-3"
+                        >
+                            <span class="text-sm font-semibold text-primary-text-muted">
+                                {{ t('hamburgerMenu.languageDropdownTitle') }}
+                            </span>
+                            <LocaleSelector />
+                        </div>
+
+                        <!-- Links -->
+                        <nav
+                            data-testid="hamburger-menu-items"
+                            :aria-label="t('common.menu')"
+                            class="flex flex-col gap-1 px-2 py-3"
+                        >
+                            <NuxtLink
+                                v-for="item in navItems"
+                                :key="item.to"
+                                :to="linkTo(item.to)"
+                                :class="menuLinkClass(item.to)"
+                                @click="closeMenu"
+                            >
+                                {{ item.label }}
+                            </NuxtLink>
+                        </nav>
+                    </div>
+
+                    <!-- Footer -->
+                    <div
+                        data-testid="hamburger-menu-footer-section"
+                        class="shrink-0 border-t border-accent-bg p-4"
+                    >
+                        <ThemeManager class="mb-4" />
+
+                        <SocialLinks />
+
+                        <div
+                            data-testid="hamburger-menu-footer-legal"
+                            class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"
+                        >
+                            <NuxtLink
+                                :to="linkTo('/terms')"
+                                data-testid="hamburger-menu-footer-legal-terms"
+                                class="inline-flex min-h-11 items-center text-primary-text-muted
+                                       transition-colors hover:text-primary"
+                                @click="closeMenu"
+                            >{{ t('footer.terms') }}</NuxtLink>
+                            <NuxtLink
+                                :to="linkTo('/privacypolicy')"
+                                data-testid="hamburger-menu-footer-legal-privacy"
+                                class="inline-flex min-h-11 items-center text-primary-text-muted
+                                       transition-colors hover:text-primary"
+                                @click="closeMenu"
+                            >{{ t('footer.privacy') }}</NuxtLink>
+                            <NuxtLink
+                                :to="linkTo('/npo')"
+                                data-testid="hamburger-menu-footer-legal-npo"
+                                class="inline-flex min-h-11 items-center text-primary-text-muted
+                                       transition-colors hover:text-primary"
+                                @click="closeMenu"
+                            >{{ t('footer.npo') }}</NuxtLink>
+                            <NuxtLink
+                                :to="GITHUB_ORGANIZATION_URL"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                :aria-label="`GitHub ${t('common.opensInNewTab')}`"
+                                class="inline-flex min-h-11 min-w-11 items-center justify-center
+                                       text-primary-text-muted transition-colors hover:text-primary"
+                            >
+                                <!-- The mark carries a hardcoded dark fill, invisible on the dark ground. -->
+                                <SVGGithubIcon
+                                    data-testid="hamburger-menu-github-icon"
+                                    class="size-5 [&_path]:fill-current"
+                                    aria-hidden="true"
+                                />
+                            </NuxtLink>
+                        </div>
+
+                        <p
+                            data-testid="hamburger-menu-footer-copyright"
+                            class="m-0 mt-3 text-xs text-primary-text-muted"
+                        >
+                            © {{ currentYear }} {{ t('hamburgerMenu.copyright') }}
+                        </p>
+                    </div>
+                </div>
+            </Transition>
+        </Teleport>
+    </div>
+</template>
+
+<script lang="ts" setup>
+import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
+import { useScrollLock } from '@findadoc/web-base/composables/useScrollLock'
+import { useFocusTrap } from '@findadoc/web-base/composables/useFocusTrap'
+import SVGHamburgerMenuIcon from '~/assets/icons/hamburger-menu.svg'
+import SVGGithubIcon from '~/assets/icons/social-github.svg'
+import { routeMatchesPath } from '@findadoc/web-base/utils/localePath'
+import { INSURANCE_GUIDE_PATH } from '@findadoc/web-base/utils/japaneseInsurance'
+import { GITHUB_ORGANIZATION_URL } from '@findadoc/web-base/utils/site'
+
+const { t } = useI18n()
+const route = useRoute()
+const { linkTo } = useLocaleLink()
+
+const isMenuOpen = ref(false)
+const panelRef = ref<HTMLElement | null>(null)
+const closeButtonRef = ref<HTMLButtonElement | null>(null)
+const triggerRef = ref<HTMLButtonElement | null>(null)
+const currentYear = new Date().getUTCFullYear()
+
+const navItems = computed(() => [
+    { to: '/', label: t('topNav.home') },
+    { to: '/search', label: t('topNav.search') },
+    { to: '/about', label: t('topNav.about') },
+    { to: '/submit', label: t('topNav.submit') },
+    {
+        to: INSURANCE_GUIDE_PATH,
+        label: t('pageMeta.insuranceTitle')
+    },
+    { to: '/contact', label: t('footer.contact') }
+])
+
+function isActive(path: string): boolean {
+    if (!path) return false
+    return routeMatchesPath(route.path, path)
+}
+
+function menuLinkClass(path: string): string {
+    const base = 'flex min-h-11 items-center rounded-lg px-3 font-medium transition-colors'
+
+    return isActive(path)
+        ? `${base} bg-primary/10 text-primary-hover`
+        : `${base} text-primary-text hover:bg-accent-bg/60`
+}
+
+function openMenu() {
+    isMenuOpen.value = true
+}
+
+function closeMenu() {
+    isMenuOpen.value = false
+}
+
+/*
+ * Tab cycles inside the panel and Escape is bound to the document, so the dialog honours the
+ * aria-modal it declares. Focus moves to the close button on open and back to the trigger on
+ * close, both handled by the trap.
+ */
+useFocusTrap(panelRef, isMenuOpen, { onEscape: closeMenu, initialFocus: closeButtonRef })
+
+// Released on unmount as well as on close, and reference-counted so closing this sheet cannot
+// unlock the page while the search details panel is still open.
+useScrollLock(isMenuOpen)
+</script>

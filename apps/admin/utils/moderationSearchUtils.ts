@@ -1,0 +1,51 @@
+import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
+
+/** One search menu page. A facility list that asks for professional ids cannot return more. */
+export const DIRECTORY_PICKER_LIMIT = 100
+
+function normalizeInput(value: string): string {
+    return value.toLowerCase().trim()
+}
+
+export function matchesFacilitySearch(facility: Facility, rawInput: string): boolean {
+    const input = normalizeInput(rawInput)
+    if (!input) {
+        return true
+    }
+
+    return facility.nameEn.toLowerCase().includes(input)
+      || facility.nameJa.toLowerCase().includes(input)
+      || facility.id.toLowerCase().includes(input)
+}
+
+export function matchesHealthcareProfessionalSearch(
+    healthcareProfessional: HealthcareProfessional,
+    rawInput: string
+): boolean {
+    const input = normalizeInput(rawInput)
+    if (!input) {
+        return true
+    }
+
+    const idMatches = healthcareProfessional.id.toLowerCase().startsWith(input)
+    const nameMatches = healthcareProfessional.names.some(name => {
+        const firstNameMatch = name.firstName.toLowerCase().includes(input)
+        const middleNameMatch = name.middleName?.toLowerCase().includes(input)
+        const lastNameMatch = name.lastName.toLowerCase().includes(input)
+        return firstNameMatch || middleNameMatch || lastNameMatch
+    })
+
+    return idMatches || nameMatches
+}
+
+export function mapIdsToEntities<T extends { id: string }>(ids: string[], entities: T[]): T[] {
+    const byId = new Map(entities.map(entity => [entity.id, entity] as const))
+    return ids
+        .map(id => byId.get(id))
+        .filter((entity): entity is T => entity !== undefined)
+}
+
+/** A copy of the list without the item at `index`, for a picker chip's × button. */
+export function withoutIndex<T>(items: readonly T[], index: number): T[] {
+    return items.filter((item, itemIndex) => itemIndex !== index)
+}

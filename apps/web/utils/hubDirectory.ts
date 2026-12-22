@@ -1,13 +1,14 @@
-import { useRuntimeConfig } from '#imports'
-import { graphqlEndpoint } from './graphqlEndpoint'
-import { buildFacetIndex, type FacetPage } from './facetIndex'
+import prerenderCities from '#prerender-cities'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
+import { buildFacetIndex, emptyFacetBucket, type FacetBucket, type FacetPage } from './facetIndex'
 import type { FacetIndexByPrefecture } from './directoryLinks'
-import { parsePrefectureSecondSegment } from './facetPath'
-import { buildHubIndex, type HubCity, type HubPrefecture } from './hubIndex'
+import { parseLanguageSpecialtySegments, parsePrefectureSecondSegment } from './facetPath'
+import { buildHubIndex, isIndexableCityHubPath, type HubCity, type HubPrefecture } from './hubIndex'
 import { cityHubSlugToLoad } from './legacyCityHubs'
-import { fetchCities, type CityOption } from './cityOptions'
-import type { FacilitySearchResult } from './searchDirectory'
+import { fetchCities, type CityOption } from '@findadoc/web-base/utils/cityOptions'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 
 const PAGE_SIZE = 100
 const LIVE_FETCH_TIMEOUT_MS = 10000
@@ -15,31 +16,7 @@ const LIVE_FETCH_TIMEOUT_MS = 10000
 const FACILITIES_QUERY = `
     query HubFacilities($filters: FacilitySearchFilters!, $countFilters: FacilitySearchFilters!) {
         facilities(filters: $filters) {
-            id
-            nameEn
-            nameJa
-            mapLatitude
-            mapLongitude
-            healthcareProfessionalIds
-            contact {
-                address {
-                    addressLine1En
-                    addressLine2En
-                    addressLine1Ja
-                    addressLine2Ja
-                    cityJa
-                    cityEn
-                    prefectureJa
-                    prefectureEn
-                    postalCode
-                }
-                email
-                googleMapsUrl
-                phone
-                website
-            }
-            createdDate
-            updatedDate
+            ${facilitySelection}
         }
         facilitiesTotalCount(filters: $countFilters)
     }
@@ -48,21 +25,7 @@ const FACILITIES_QUERY = `
 const PROFESSIONALS_QUERY = `
     query HubProfessionals($filters: HealthcareProfessionalSearchFilters!) {
         healthcareProfessionals(filters: $filters) {
-            id
-            names {
-                lastName
-                firstName
-                middleName
-                locale
-            }
-            degrees
-            specialties
-            facilityIds
-            spokenLanguages
-            acceptedInsurance
-            additionalInfoForPatients
-            createdDate
-            updatedDate
+            ${professionalSelection}
         }
     }
 `
@@ -180,7 +143,7 @@ async function fetchProfessionalsByIds(ids: readonly string[]): Promise<Healthca
 
 async function fetchFacilitiesLive(): Promise<FacilitySearchResult[] | null> {
     const rows: Facility[] = []
-    let totalCount = 0
+    let totalCount: number
 
     for (let offset = 0; ; offset += PAGE_SIZE) {
         const data = await graphqlPost<{
@@ -211,13 +174,7 @@ async function fetchFacilitiesLive(): Promise<FacilitySearchResult[] | null> {
 
 export async function loadFacilityDirectory(): Promise<FacilitySearchResult[] | null> {
     if (import.meta.server) {
-        const fromConfig = directoryValues(
-            useRuntimeConfig().clinicPrerenderDirectory as Record<string, FacilitySearchResult> | undefined
-        )
-        if (fromConfig?.length) {
-            return fromConfig
-        }
-
+        // Bundled, not runtime config, so a prerendered route does not copy the directory.
         const fromBundle = await directoryFromBundle()
         if (fromBundle?.length) {
             return fromBundle
@@ -239,11 +196,7 @@ function prerenderedCities(): CityOption[] | undefined {
     if (!import.meta.server) {
         return undefined
     }
-    const baked = useRuntimeConfig().prerenderCities
-    if (!baked?.baked) {
-        return undefined
-    }
-    return baked.cities
+    return prerenderCities.baked ? prerenderCities.cities : undefined
 }
 
 async function loadDirectoryIndexes(): Promise<DirectoryIndexes | null> {
@@ -301,6 +254,12 @@ export async function loadCityHub(prefectureSlug: string, citySlug: string): Pro
     return prefecture?.cities.find(city => city.citySlug === citySlug) ?? null
 }
 
+/** Whether the city hub at `path` is indexable, or undefined when the directory could not be loaded. */
+export async function loadCityHubIndexable(path: string): Promise<boolean | undefined> {
+    const indexes = await loadDirectoryIndexes()
+    return indexes ? isIndexableCityHubPath(indexes.hub.byPrefecture, path) : undefined
+}
+
 async function loadFacetIndex(): Promise<ReturnType<typeof buildFacetIndex> | null> {
     const indexes = await loadDirectoryIndexes()
     return indexes?.facets ?? null
@@ -316,6 +275,7 @@ function withoutFacilities(facet: FacetPage): Omit<FacetPage, 'facilities'> {
         slug: facet.slug,
         specialty: facet.specialty,
         locale: facet.locale,
+        gender: facet.gender,
         label: facet.label,
         professionalCount: facet.professionalCount,
         updatedDate: facet.updatedDate
@@ -346,7 +306,9 @@ export async function loadFacetLinkCatalog(): Promise<FacetIndexByPrefecture | n
             for (const [slug, bucket] of Object.entries(index.byPrefecture)) {
                 byPrefecture[slug] = {
                     specialties: bucket.specialties.map(withoutFacilities),
-                    languages: bucket.languages.map(withoutFacilities)
+                    languages: bucket.languages.map(withoutFacilities),
+                    genders: bucket.genders.map(withoutFacilities),
+                    combinations: bucket.combinations.map(withoutFacilities)
                 }
             }
             cachedLinkCatalog = byPrefecture
@@ -363,23 +325,44 @@ export async function loadFacetLinkCatalog(): Promise<FacetIndexByPrefecture | n
 
 export async function loadPrefectureFacets(
     prefectureSlug: string
-): Promise<{ specialties: FacetPage[], languages: FacetPage[] }> {
+): Promise<FacetBucket> {
     const index = await loadFacetIndex()
-    return index?.byPrefecture[prefectureSlug] ?? { specialties: [], languages: [] }
+    return index?.byPrefecture[prefectureSlug] ?? emptyFacetBucket()
+}
+
+/** `/tokyo/english-speaking/dentistry`: the published combination, or null. */
+async function loadLanguageSpecialtyFacet(
+    prefectureSlug: string,
+    languageSlug: string,
+    specialtySlug: string
+): Promise<{ type: 'facet', facet: FacetPage } | null> {
+    if (!parseLanguageSpecialtySegments(languageSlug, specialtySlug)) {
+        return null
+    }
+    const facets = await loadPrefectureFacets(prefectureSlug)
+    const slug = `${languageSlug}/${specialtySlug}`
+    const facet = facets.combinations.find(entry => entry.slug === slug)
+    return facet ? { type: 'facet', facet } : null
 }
 
 export async function loadPrefectureLeaf(
     prefectureSlug: string,
-    secondSlug: string
+    secondSlug: string,
+    thirdSlug?: string
 ): Promise<{ type: 'city', city: HubCity } | { type: 'facet', facet: FacetPage } | null> {
+    if (thirdSlug) {
+        return loadLanguageSpecialtyFacet(prefectureSlug, secondSlug, thirdSlug)
+    }
+
     const parsed = parsePrefectureSecondSegment(secondSlug)
     if (!parsed) {
         return null
     }
 
-    if (parsed.kind === 'specialty' || parsed.kind === 'language') {
+    if (parsed.kind !== 'city') {
         const facets = await loadPrefectureFacets(prefectureSlug)
-        const list = parsed.kind === 'specialty' ? facets.specialties : facets.languages
+        const lists = { specialty: facets.specialties, language: facets.languages, gender: facets.genders }
+        const list = lists[parsed.kind]
         const facet = list.find(entry => entry.slug === parsed.slug)
         return facet ? { type: 'facet', facet } : null
     }

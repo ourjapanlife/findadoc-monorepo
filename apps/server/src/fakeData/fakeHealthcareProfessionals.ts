@@ -1,6 +1,6 @@
 import * as gqlTypes from '@findadoc/graphql'
 import { faker, fakerJA } from '@faker-js/faker'
-import { logger } from '../logger.js'
+import { ADDITIONAL_CREDENTIALS, CLINICAL_LICENSES } from '@findadoc/utils'
 
 /**
  * Generates random data for a CreateHealthcareProfessionalInput object,
@@ -22,11 +22,10 @@ export function generateRandomCreateHealthcareProfessionalData(
     return {
         coreData: {
             // Note: facilityIds is omitted here for the core table
-            names: faker.helpers.multiple(generateLocalizedNameInput, { count: 1 }),
+            names: generateProfessionalNames(),
             degrees: generateDegrees(),
             specialties: generateSpecialties(),
             spokenLanguages: generateSpokenLanguages(),
-            acceptedInsurance: [faker.helpers.enumValue(gqlTypes.Insurance)],
             additionalInfoForPatients: ''
         },
         selectedFacilityIds: randomSelectedFacilityIds
@@ -71,39 +70,32 @@ export function generateRandomCreateHealthcareProfessionalInputArray({ count, fa
     })
 }
 
-export function generateLocalizedNameInput(): gqlTypes.LocalizedNameInput {
-    const randomLocal = faker.number.int({ min: 1, max: 10 }) < 5 ? gqlTypes.Locale.EnUs : gqlTypes.Locale.JaJp 
-
-    switch (randomLocal) {
-        case gqlTypes.Locale.EnUs:
-            return {
-                firstName: faker.person.firstName(),
-                middleName: faker.person.middleName(),
-                lastName: faker.person.lastName(),
-                locale: randomLocal
-            }
-        case gqlTypes.Locale.JaJp:
-            return {
-                firstName: fakerJA.person.firstName(),
-                lastName: fakerJA.person.lastName(),
-                locale: randomLocal
-            }
-        default:
-            logger.error(`Generating professional name: Unexpected locale value: ${randomLocal}`)
-            throw new Error(`Generating professional name: Unexpected locale value: ${randomLocal}`)
-    }
+/** A romaji name and a Japanese name, the two names every professional has. */
+export function generateProfessionalNames(): gqlTypes.LocalizedNameInput[] {
+    return [
+        {
+            firstName: faker.person.firstName(),
+            middleName: faker.person.middleName(),
+            lastName: faker.person.lastName(),
+            locale: gqlTypes.Locale.EnUs
+        },
+        {
+            firstName: fakerJA.person.firstName(),
+            lastName: fakerJA.person.lastName(),
+            locale: gqlTypes.Locale.JaJp
+        }
+    ]
 }
 
-export function generateDegrees({ count = 2 } = {}): gqlTypes.Degree[] {
-    return faker.helpers.multiple(
-        () => faker.helpers.enumValue(gqlTypes.Degree),
-        {
-            count: count
-                ? count
-                : faker.number.int({ min: 1, max: 2 })
-        }
-
-    )
+/**
+ * One clinical license, sometimes with one extra credential. Every saved professional has exactly
+ * one primary license, so random data never lists two clinical licenses or none.
+ */
+export function generateDegrees(): gqlTypes.Degree[] {
+    const license = faker.helpers.arrayElement(CLINICAL_LICENSES)
+    return faker.datatype.boolean()
+        ? [license, faker.helpers.arrayElement(ADDITIONAL_CREDENTIALS)]
+        : [license]
 }
 
 export function generateSpecialties({ count = 2 } = {}): gqlTypes.Specialty[] {
@@ -135,10 +127,6 @@ export function generateSpokenLanguages({ count = 0, onlyEnglish = false } = {})
     )
 
     return faker.helpers.arrayElements(locales, localeCount)
-}
-
-export function generateAcceptedInsurance() {
-    return faker.helpers.enumValue(gqlTypes.Insurance)
 }
 
 export function generateFailingNameInvalidAlphabet(locale: gqlTypes.Locale): gqlTypes.LocalizedNameInput {

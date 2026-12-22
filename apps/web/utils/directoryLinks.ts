@@ -1,10 +1,11 @@
 import type { Locale, Specialty } from '@findadoc/graphql'
 import type { FacetPage } from './facetIndex'
-import { locationPrefectureSlug } from './clinicPath'
+import { locationPrefectureSlug } from '@findadoc/web-base/utils/clinicPath'
 import { prefectureHubPath, cityHubPath, isIndexableCityHub } from './hubPath'
+import { hubFacetLabelSource, type HubFacetLabelSource } from '@findadoc/web-base/utils/hubLabels'
 
 /**
- * Cross-links and breadcrumb trails for directory pages (#1794, #1828).
+ * Cross-links and breadcrumb trails for directory pages.
  *
  * Templates should call these helpers rather than assembling relationships inline:
  * nearby prefectures, sibling cities/specialties, and facility/professional → facet
@@ -23,6 +24,8 @@ export type RelatedFacetLink = {
     path: string
     label: string
     labelJa: string
+    /** Set on a facet chip so the page can name it in the reader's language (`hubFacetLabel`). */
+    facet?: HubFacetLabelSource
 }
 
 export type RelatedCityLink = {
@@ -38,7 +41,56 @@ export type FacetLinkEntry = Omit<FacetPage, 'facilities'>
 export type FacetIndexByPrefecture = Record<string, {
     specialties: readonly FacetLinkEntry[]
     languages: readonly FacetLinkEntry[]
+    /** Doctors by gender. Older catalogs may not carry it. */
+    genders?: readonly FacetLinkEntry[]
+    /** Language × specialty. Older catalogs may not carry it. */
+    combinations?: readonly FacetLinkEntry[]
 }>
+
+function facetsOfKind(
+    entry: FacetIndexByPrefecture[string] | undefined,
+    kind: FacetLinkEntry['kind']
+): readonly FacetLinkEntry[] {
+    if (kind === 'specialty') return entry?.specialties ?? []
+    if (kind === 'language') return entry?.languages ?? []
+    if (kind === 'languageSpecialty') return entry?.combinations ?? []
+    return entry?.genders ?? []
+}
+
+/** The same specialty, language, or gender as `current`, wherever it is. */
+function isSameFacet(
+    facet: FacetLinkEntry,
+    current: Pick<FacetPage, 'kind' | 'specialty' | 'locale' | 'gender'>
+): boolean {
+    if (current.kind === 'specialty') return facet.specialty === current.specialty
+    if (current.kind === 'language') return facet.locale === current.locale
+    if (current.kind === 'languageSpecialty') {
+        return facet.locale === current.locale && facet.specialty === current.specialty
+    }
+    return facet.gender === current.gender
+}
+
+/**
+ * Generated language × specialty pages in one prefecture, busiest first. A language facet
+ * passes its locale and a specialty facet its specialty; hubs pass neither. Only pages the facet
+ * index generated are in the catalog, so a thin pair is never linked.
+ */
+export function combinationFacetLinks(
+    entry: FacetIndexByPrefecture[string] | undefined,
+    filter: { locale?: Locale, specialty?: Specialty } = {},
+    limit = RELATED_LINK_LIMIT
+): FacetLinkEntry[] {
+    return (entry?.combinations ?? [])
+        .filter(facet => (
+            (filter.locale === undefined || facet.locale === filter.locale)
+            && (filter.specialty === undefined || facet.specialty === filter.specialty)
+        ))
+        .slice()
+        .sort((left, right) => (
+            (right.professionalCount - left.professionalCount) || compareLabel(left.path, right.path)
+        ))
+        .slice(0, limit)
+}
 
 export type ProfessionalFacetLink = {
     path: string
@@ -58,15 +110,21 @@ export function facilityCrumbs(input: {
     prefecturePath?: string
     cityLabel: string
     cityPath?: string
+    /** When set, geography crumbs are skipped and this label is used instead. */
+    onlineLabel?: string
     facilityLabel: string
 }): BreadcrumbItem[] {
     const crumbs: BreadcrumbItem[] = [{ label: input.homeLabel, to: '/' }]
 
-    if (input.prefectureLabel && input.prefecturePath) {
-        crumbs.push({ label: input.prefectureLabel, to: input.prefecturePath })
-    }
-    if (input.cityLabel && input.cityPath) {
-        crumbs.push({ label: input.cityLabel, to: input.cityPath })
+    if (input.onlineLabel) {
+        crumbs.push({ label: input.onlineLabel })
+    } else {
+        if (input.prefectureLabel && input.prefecturePath) {
+            crumbs.push({ label: input.prefectureLabel, to: input.prefecturePath })
+        }
+        if (input.cityLabel && input.cityPath) {
+            crumbs.push({ label: input.cityLabel, to: input.cityPath })
+        }
     }
 
     crumbs.push({ label: input.facilityLabel })
@@ -97,18 +155,25 @@ export function cityHubCrumbs(input: {
     return crumbs
 }
 
+/** Home › prefecture › facet. A combined facet adds its language page in between. */
 export function facetCrumbs(input: {
     homeLabel: string
     prefectureLabel: string
     prefecturePath?: string
+    parentFacetLabel?: string
+    parentFacetPath?: string
     facetLabel: string
 }): BreadcrumbItem[] {
-    return cityHubCrumbs({
+    const crumbs = cityHubCrumbs({
         homeLabel: input.homeLabel,
         prefectureLabel: input.prefectureLabel,
         prefecturePath: input.prefecturePath,
         cityLabel: input.facetLabel
     })
+    if (input.parentFacetLabel && input.parentFacetPath) {
+        crumbs.splice(crumbs.length - 1, 0, { label: input.parentFacetLabel, to: input.parentFacetPath })
+    }
+    return crumbs
 }
 
 export function professionalCrumbs(input: {
@@ -130,10 +195,16 @@ export function professionalCrumbs(input: {
     return crumbs
 }
 
-export function facilityHubPaths(address: {
-    prefectureEn?: string | null
-    cityEn?: string | null
-} | null | undefined): { prefecturePath?: string, cityPath?: string } {
+export function facilityHubPaths(
+    address: {
+        prefectureEn?: string | null
+        cityEn?: string | null
+    } | null | undefined,
+    online?: boolean | null
+): { prefecturePath?: string, cityPath?: string } {
+    if (online === true) {
+        return {}
+    }
     return {
         prefecturePath: prefectureHubPath(address?.prefectureEn),
         cityPath: cityHubPath(address?.prefectureEn, address?.cityEn)
@@ -146,24 +217,24 @@ export function facilityHubPaths(address: {
  * no adjacency graph.
  */
 export function relatedFacetLinks(
-    current: Pick<FacetPage, 'kind' | 'path' | 'prefectureSlug' | 'specialty' | 'locale'>,
+    current: Pick<FacetPage, 'kind' | 'path' | 'prefectureSlug' | 'specialty' | 'locale' | 'gender'>,
     byPrefecture: FacetIndexByPrefecture,
     limit = RELATED_LINK_LIMIT
 ): { samePlace: RelatedFacetLink[], nearbySame: RelatedFacetLink[] } {
-    const bucket = byPrefecture[current.prefectureSlug]
-    const sameKindHere = current.kind === 'specialty'
-        ? (bucket?.specialties ?? [])
-        : (bucket?.languages ?? [])
+    const sameKindHere = facetsOfKind(byPrefecture[current.prefectureSlug], current.kind)
 
+    // A combined facet's siblings share its language: other specialties in English.
     const samePlace = sameKindHere
         .filter(facet => facet.path !== current.path)
+        .filter(facet => current.kind !== 'languageSpecialty' || facet.locale === current.locale)
         .slice()
         .sort((left, right) => compareLabel(left.label, right.label))
         .slice(0, limit)
         .map(facet => ({
             path: facet.path,
             label: facet.label,
-            labelJa: facet.label
+            labelJa: facet.label,
+            facet: hubFacetLabelSource(facet)
         }))
 
     const nearby: FacetLinkEntry[] = []
@@ -171,10 +242,7 @@ export function relatedFacetLinks(
         if (prefectureSlug === current.prefectureSlug) {
             continue
         }
-        const list = current.kind === 'specialty' ? entry.specialties : entry.languages
-        const match = current.kind === 'specialty'
-            ? list.find(facet => facet.specialty === current.specialty)
-            : list.find(facet => facet.locale === current.locale)
+        const match = facetsOfKind(entry, current.kind).find(facet => isSameFacet(facet, current))
         if (match) {
             nearby.push(match)
         }
@@ -299,12 +367,15 @@ export function professionalFacetLinks(
 }
 
 /**
- * Facet pages this facility's staff qualify for in its prefecture. Uses the same
- * thresholded catalog as professional pages so thin combinations stay unlinkable.
+ * Facet pages this facility qualifies for in its prefecture: its staff's specialties and
+ * languages, and the clinic's own languages. Uses the same thresholded catalog as professional
+ * pages so thin combinations stay unlinkable.
  */
 export function facilityFacetLinks(
     facility: {
+        online?: boolean | null
         contact?: { address?: { prefectureEn?: string | null } | null } | null
+        supportedLanguages?: readonly Locale[] | null
         healthcareProfessionals?: readonly {
             specialties?: Specialty[] | null
             spokenLanguages?: Locale[] | null
@@ -312,15 +383,24 @@ export function facilityFacetLinks(
     },
     byPrefecture: FacetIndexByPrefecture
 ): ProfessionalFacetLink[] {
+    if (facility.online === true) {
+        return []
+    }
+
     const professionals = facility.healthcareProfessionals ?? []
-    if (!professionals.length) {
+    // The clinic's own languages put it on those language pages, so link them too.
+    const languages = [
+        ...professionals.flatMap(professional => professional.spokenLanguages ?? []),
+        ...facility.supportedLanguages ?? []
+    ]
+    if (!professionals.length && !languages.length) {
         return []
     }
 
     return professionalFacetLinks(
         {
             specialties: [...new Set(professionals.flatMap(professional => professional.specialties ?? []))],
-            spokenLanguages: [...new Set(professionals.flatMap(professional => professional.spokenLanguages ?? []))]
+            spokenLanguages: [...new Set(languages)]
         },
         [facility],
         byPrefecture

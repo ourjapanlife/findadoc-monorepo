@@ -6,7 +6,7 @@
         <BreadcrumbNav :items="crumbs" />
 
         <header class="flex flex-col gap-2">
-            <h1 class="text-2xl font-bold leading-tight text-primary-text">
+            <h1 class="text-2xl/tight font-bold text-primary-text">
                 {{ heading }}
             </h1>
             <p class="m-0 text-sm text-primary-text-muted">
@@ -15,7 +15,7 @@
         </header>
 
         <section
-            v-if="prefecture.cities.length"
+            v-if="listedCities.length"
             class="flex flex-col gap-3"
         >
             <h2 class="text-lg font-semibold text-primary-text">
@@ -26,12 +26,12 @@
                 data-testid="hub-city-list"
             >
                 <li
-                    v-for="city in prefecture.cities"
+                    v-for="city in listedCities"
                     :key="city.path"
                 >
                     <NuxtLink
-                        :to="city.path"
-                        class="chip h-8 px-3 text-sm"
+                        :to="linkTo(city.path)"
+                        class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
                     >
                         {{ cityLabel(city) }}
                     </NuxtLink>
@@ -55,10 +55,10 @@
                     :key="entry.path"
                 >
                     <NuxtLink
-                        :to="entry.path"
-                        class="chip h-8 px-3 text-sm"
+                        :to="linkTo(entry.path)"
+                        class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
                     >
-                        {{ entry.label }}
+                        {{ facetLabel(entry) }}
                     </NuxtLink>
                 </li>
             </ul>
@@ -80,10 +80,60 @@
                     :key="entry.path"
                 >
                     <NuxtLink
-                        :to="entry.path"
-                        class="chip h-8 px-3 text-sm"
+                        :to="linkTo(entry.path)"
+                        class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
                     >
-                        {{ t('hubPage.languageChip', { language: entry.label }) }}
+                        {{ t('hubPage.languageChip', { language: facetLabel(entry) }) }}
+                    </NuxtLink>
+                </li>
+            </ul>
+        </section>
+
+        <section
+            v-if="facets.combinations.length"
+            class="flex flex-col gap-3"
+        >
+            <h2 class="text-lg font-semibold text-primary-text">
+                {{ t('hubPage.combinationsHeading') }}
+            </h2>
+            <ul
+                class="m-0 flex list-none flex-wrap gap-2 p-0"
+                data-testid="hub-combination-list"
+            >
+                <li
+                    v-for="entry in facets.combinations"
+                    :key="entry.path"
+                >
+                    <NuxtLink
+                        :to="linkTo(entry.path)"
+                        class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
+                    >
+                        {{ combinationLabel(entry) }}
+                    </NuxtLink>
+                </li>
+            </ul>
+        </section>
+
+        <section
+            v-if="facets.genders.length"
+            class="flex flex-col gap-3"
+        >
+            <h2 class="text-lg font-semibold text-primary-text">
+                {{ t('hubPage.gendersHeading') }}
+            </h2>
+            <ul
+                class="m-0 flex list-none flex-wrap gap-2 p-0"
+                data-testid="hub-gender-list"
+            >
+                <li
+                    v-for="entry in facets.genders"
+                    :key="entry.path"
+                >
+                    <NuxtLink
+                        :to="linkTo(entry.path)"
+                        class="chip h-auto min-h-8 max-w-full px-3 py-1 text-sm whitespace-normal"
+                    >
+                        {{ facetLabel(entry) }}
                     </NuxtLink>
                 </li>
             </ul>
@@ -99,19 +149,30 @@
 </template>
 
 <script setup lang="ts">
+import { useLocaleLink } from '~/composables/useLocaleLink'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import generatedPrefectureHubs from '#generated-prefecture-hubs'
 import { createError, navigateTo, useAsyncData, useHead, useRoute } from '#imports'
-import { isJapaneseLocale } from '~/utils/activeLocale'
-import { canonicalPathMatches, slugifySegment } from '~/utils/clinicPath'
+import { canonicalPathMatches, slugifySegment } from '@findadoc/web-base/utils/clinicPath'
+import { localeCodeFromPath, localizedPath } from '@findadoc/web-base/utils/localePath'
 import { loadPrefectureFacets, loadPrefectureHub } from '~/utils/hubDirectory'
-import { prefectureHubCrumbs } from '~/utils/directoryLinks'
-import { hubPrefectureDocumentTitle, isReservedHubSegment } from '~/utils/hubPath'
-import { formatPageTitle } from '~/utils/site'
-import type { HubCity } from '~/utils/hubIndex'
+import { combinationFacetLinks, prefectureHubCrumbs } from '~/utils/directoryLinks'
+import { breadcrumbListJsonLd, facilityItemListEntries, itemListJsonLd, jsonLdScript } from '~/utils/structuredData'
+import { isReservedHubSegment } from '~/utils/hubPath'
+import { hubFacetLabel, hubFacetLabelSource, hubPlaceName, type HubFacetLabelSource } from '@findadoc/web-base/utils/hubLabels'
+import { languageName } from '@findadoc/web-base/utils/languageName'
+import { formatPageTitle, headingDocumentTitle } from '@findadoc/web-base/utils/site'
+import { listedHubCities, type HubCity } from '~/utils/hubIndex'
+
+type FacetChip = { path: string } & HubFacetLabelSource
+
+function facetLink(facet: FacetChip): FacetChip {
+    return { path: facet.path, ...hubFacetLabelSource(facet) }
+}
 
 const route = useRoute()
+const { linkTo } = useLocaleLink()
 const { t, locale } = useI18n()
 
 const prefectureSlug = slugifySegment(String(route.params.prefecture ?? ''))
@@ -121,7 +182,7 @@ if (!prefectureSlug || isReservedHubSegment(prefectureSlug)) {
 }
 
 // Client only: the static 404 hydrates onto this route for unknown URLs.
-// Prerender must not throw here, or a list mismatch fails the Netlify build.
+// Prerender must not throw here, or a list mismatch fails the generate.
 if (
     import.meta.client
       && Array.isArray(generatedPrefectureHubs)
@@ -133,7 +194,16 @@ if (
 const { data } = await useAsyncData(`hub-prefecture:${prefectureSlug}`, () => loadPrefectureHub(prefectureSlug))
 const { data: facetData } = await useAsyncData(
     `hub-facets:${prefectureSlug}`,
-    () => loadPrefectureFacets(prefectureSlug)
+    async () => {
+        const bucket = await loadPrefectureFacets(prefectureSlug)
+        // Links only: a facet's clinics are not part of this page's payload.
+        return {
+            specialties: bucket.specialties.map(facetLink),
+            languages: bucket.languages.map(facetLink),
+            genders: bucket.genders.map(facetLink),
+            combinations: combinationFacetLinks(bucket).map(facetLink)
+        }
+    }
 )
 
 if (!data.value) {
@@ -141,15 +211,13 @@ if (!data.value) {
 }
 
 const prefecture = computed(() => data.value!)
-const facets = computed(() => facetData.value ?? { specialties: [], languages: [] })
-const isJapanese = computed(() => isJapaneseLocale(locale.value))
-
-const displayPrefecture = computed(() => {
-    if (isJapanese.value) {
-        return prefecture.value.prefectureJa || prefecture.value.prefectureEn
-    }
-    return prefecture.value.prefectureEn
-})
+const listedCities = computed(() => listedHubCities(prefecture.value.cities))
+const facets = computed(() => facetData.value ?? { specialties: [], languages: [], genders: [], combinations: [] })
+const displayPrefecture = computed(() => hubPlaceName(
+    prefecture.value.prefectureEn,
+    prefecture.value.prefectureJa,
+    locale.value
+))
 
 const heading = computed(() => t('hubPage.prefectureHeading', { prefecture: displayPrefecture.value }))
 const crumbs = computed(() => prefectureHubCrumbs({
@@ -157,18 +225,33 @@ const crumbs = computed(() => prefectureHubCrumbs({
     prefectureLabel: displayPrefecture.value
 }))
 const facilityCountText = computed(() => t('hubPage.facilityCount', prefecture.value.facilities.length))
-const documentTitle = computed(() => hubPrefectureDocumentTitle(displayPrefecture.value))
+// The heading is translated, so the title is too ("Doctors and Clinics in Tokyo").
+const documentTitle = computed(() => headingDocumentTitle(heading.value))
 const brandedTitle = computed(() => formatPageTitle(documentTitle.value))
 const metaDescription = computed(() => t('hubPage.prefectureMeta', { prefecture: displayPrefecture.value }))
 
+/** A facet in the reader's language ("英語", "牙医"). English keeps the indexed label. */
+function facetLabel(entry: FacetChip): string {
+    return hubFacetLabel(entry, locale.value, t)
+}
+
+/** "Dentistry (English-speaking)" for a language × specialty page. */
+function combinationLabel(entry: FacetChip): string {
+    return t('hubPage.languageSpecialtyChip', {
+        specialty: hubFacetLabel({ ...entry, kind: 'specialty' }, locale.value, t),
+        language: entry.locale ? languageName(entry.locale, locale.value) : ''
+    })
+}
+
 function cityLabel(city: HubCity): string {
-    return isJapanese.value
-        ? (city.cityJa || city.cityEn)
-        : city.cityEn
+    return hubPlaceName(city.cityEn, city.cityJa, locale.value)
 }
 
 if (!canonicalPathMatches(route.path, data.value.path)) {
-    await navigateTo(data.value.path, { redirectCode: 301, replace: true })
+    await navigateTo(localizedPath(data.value.path, localeCodeFromPath(route.path)), {
+        redirectCode: 301,
+        replace: true
+    })
 } else {
     useHead({
         title: documentTitle,
@@ -178,6 +261,13 @@ if (!canonicalPathMatches(route.path, data.value.path)) {
             { property: 'og:description', content: metaDescription.value, key: 'og:description' },
             { name: 'twitter:title', content: brandedTitle.value, key: 'twitter:title' },
             { name: 'twitter:description', content: metaDescription.value, key: 'twitter:description' }
+        ]),
+        script: computed(() => [
+            jsonLdScript('ld-breadcrumb', breadcrumbListJsonLd(crumbs.value, prefecture.value.path, locale.value)),
+            jsonLdScript('ld-item-list', itemListJsonLd(
+                facilityItemListEntries(prefecture.value.facilities, locale.value),
+                locale.value
+            ))
         ])
     })
 }

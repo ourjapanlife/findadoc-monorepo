@@ -20,8 +20,12 @@ describe('searchFacilities', () => {
         const input = generateRandomCreateFacilityInput()
 
         input.nameEn = `${searchTag} ${suffix}`
-        input.contact.address.prefectureEn = prefectureEn
-        input.contact.address.prefectureJa = prefectureJa
+        const address = input.contact.address
+        if (address === undefined || address === null) {
+            throw new Error('expected generateRandomCreateFacilityInput to include an address')
+        }
+        address.prefectureEn = prefectureEn
+        address.prefectureJa = prefectureJa
 
         const result = await request(gqlApiUrl).post('').send({
             query: createFacilityMutation,
@@ -132,6 +136,150 @@ describe('searchFacilities', () => {
         expect(body.errors).toBeUndefined()
         expect((body.data.facilities as gqlType.Facility[]).map(facility => facility.id))
             .toEqual([englishPediatricsFacility.id])
+    })
+
+    test('matches a facility language list without creating a professional', async () => {
+        const input = generateRandomCreateFacilityInput()
+
+        input.nameEn = `${searchTag} HospitalLanguages`
+        input.supportedLanguages = [gqlType.Locale.EnUs, gqlType.Locale.JaJp]
+
+        const created = await request(gqlApiUrl).post('').send({
+            query: createFacilityMutation,
+            variables: { input }
+        } as gqlMutation<gqlType.CreateFacilityInput>)
+
+        expect(created.body.errors).toBeUndefined()
+        const facility = created.body.data.createFacility as gqlType.Facility
+
+        expect(facility.healthcareProfessionalIds).toEqual([])
+        expect(facility.supportedLanguages).toEqual([gqlType.Locale.EnUs, gqlType.Locale.JaJp])
+
+        const byLanguage = await search({
+            spokenLanguages: [gqlType.Locale.EnUs, gqlType.Locale.JaJp]
+        })
+        const languageIds = (byLanguage.data.facilities as gqlType.Facility[]).map(row => row.id)
+
+        expect(languageIds.sort()).toEqual([englishPediatricsFacility.id, facility.id].sort())
+
+        const bySpecialty = await search({
+            spokenLanguages: [gqlType.Locale.EnUs],
+            specialties: [gqlType.Specialty.Pediatrics]
+        })
+        const specialtyIds = (bySpecialty.data.facilities as gqlType.Facility[]).map(row => row.id)
+
+        expect(specialtyIds).not.toContain(facility.id)
+        expect(specialtyIds).toContain(englishPediatricsFacility.id)
+    })
+
+    test('treats % and _ in a facility name filter as plain characters', async () => {
+        const withPercent = await search({ nameEn: `${searchTag}%` })
+        const withUnderscore = await search({ nameEn: `_${searchTag.slice(1)}` })
+        const japaneseWildcard = await search({ nameJa: '%' })
+
+        expect(withPercent.errors).toBeUndefined()
+        expect(withPercent.data.facilitiesTotalCount).toBe(0)
+        expect(withUnderscore.data.facilitiesTotalCount).toBe(0)
+        expect(japaneseWildcard.data.facilitiesTotalCount).toBe(0)
+    })
+
+    test('filters by the name of a linked professional, in romaji or Japanese', async () => {
+        const facility = await createFacility('ByProfessionalName', 'Okinawa', '沖縄県')
+        const lastName = `Zq${randomUUID().replace(/[^a-f]/g, '').slice(0, 10)}`
+        const created = await request(gqlApiUrl).post('').send({
+            query: createHealthcareProfessionalMutation,
+            variables: {
+                input: {
+                    ...generateRandomCreateHealthcareProfessionalInput(),
+                    facilityIds: [facility.id],
+                    names: [
+                        { firstName: 'Hanako', lastName, locale: gqlType.Locale.EnUs },
+                        { firstName: '花子', lastName: '試験名前', locale: gqlType.Locale.JaJp }
+                    ]
+                } satisfies gqlType.CreateHealthcareProfessionalInput
+            }
+        } as gqlMutation<gqlType.CreateHealthcareProfessionalInput>)
+        expect(created.body.errors).toBeUndefined()
+
+        for (const healthcareProfessionalName of [lastName, `Hanako ${lastName}`, '試験名前']) {
+            const body = await search({ healthcareProfessionalName })
+
+            expect(body.errors).toBeUndefined()
+            expect((body.data.facilities as gqlType.Facility[]).map(row => row.id)).toEqual([facility.id])
+            expect(body.data.facilitiesTotalCount).toBe(1)
+        }
+
+        const nobody = await search({ healthcareProfessionalName: `${lastName}NoSuchPerson` })
+        expect(nobody.data.facilities).toEqual([])
+        expect(nobody.data.facilitiesTotalCount).toBe(0)
+    })
+
+    test('requires the same professional to match the name and the specialty', async () => {
+        const facility = await createFacility('NameAndSpecialty', 'Okinawa', '沖縄県')
+        const lastName = `Zq${randomUUID().replace(/[^a-f]/g, '').slice(0, 10)}`
+        const named = await request(gqlApiUrl).post('').send({
+            query: createHealthcareProfessionalMutation,
+            variables: {
+                input: {
+                    ...generateRandomCreateHealthcareProfessionalInput(),
+                    facilityIds: [facility.id],
+                    specialties: [gqlType.Specialty.Dermatology],
+                    names: [
+                        { firstName: 'Hanako', lastName, locale: gqlType.Locale.EnUs },
+                        { firstName: '花子', lastName: '渡辺', locale: gqlType.Locale.JaJp }
+                    ]
+                } satisfies gqlType.CreateHealthcareProfessionalInput
+            }
+        } as gqlMutation<gqlType.CreateHealthcareProfessionalInput>)
+        expect(named.body.errors).toBeUndefined()
+        // A colleague practises the other specialty under another name.
+        await createProfessional(facility.id, [gqlType.Locale.JaJp], [gqlType.Specialty.Pediatrics])
+
+        const split = await search({
+            healthcareProfessionalName: lastName,
+            specialties: [gqlType.Specialty.Pediatrics]
+        })
+        expect(split.errors).toBeUndefined()
+        expect(split.data.facilities).toEqual([])
+        expect(split.data.facilitiesTotalCount).toBe(0)
+
+        const same = await search({
+            healthcareProfessionalName: lastName,
+            specialties: [gqlType.Specialty.Dermatology]
+        })
+        expect((same.data.facilities as gqlType.Facility[]).map(row => row.id)).toEqual([facility.id])
+        expect(same.data.facilitiesTotalCount).toBe(1)
+    })
+
+    test('refuses a professional name filter over the length limit', async () => {
+        const body = await search({ healthcareProfessionalName: 'a'.repeat(129) })
+        const errors = body.errors[0].extensions.errors as Error[]
+
+        expect(errors[0].field).toBe('healthcareProfessionalName')
+        expect(errors[0].errorCode).toBe(ErrorCode.INVALID_LENGTH_TOO_LONG)
+    })
+
+    test('refuses a negative offset with a 400, not a server error', async () => {
+        const body = await search({ offset: -5 })
+        const errors = body.errors[0].extensions.errors as Error[]
+
+        expect(errors[0]).toMatchObject({ field: 'offset', errorCode: ErrorCode.MIN_LIMIT, httpStatus: 400 })
+    })
+
+    test('rejects a facility language that is not on the published list', async () => {
+        const input = generateRandomCreateFacilityInput()
+
+        input.nameEn = `${searchTag} UnpublishedLanguage`
+        input.supportedLanguages = [gqlType.Locale.AkGh]
+
+        const created = await request(gqlApiUrl).post('').send({
+            query: createFacilityMutation,
+            variables: { input }
+        } as gqlMutation<gqlType.CreateFacilityInput>)
+        const errors = created.body.errors[0].extensions.errors as Error[]
+
+        expect(errors[0].field).toBe('supportedLanguages')
+        expect(errors[0].errorCode).toBe(ErrorCode.INVALID_INPUT)
     })
 })
 

@@ -8,9 +8,9 @@ import {
     facilityPath,
     normaliseRoutePath,
     slugifySegment
-} from '@/utils/clinicPath'
-import { formatPageTitle, SITE_TITLE } from '@/utils/site'
-import { isNuxtGenerateCommand } from '@/utils/clinicPrerender'
+} from '@findadoc/web-base/utils/clinicPath'
+import { formatPageTitle, SITE_TITLE, titleDisplayWidth } from '@findadoc/web-base/utils/site'
+import { isNuxtGenerateCommand, skipDirectoryPrerender } from '@/utils/clinicPrerender'
 import type { Facility } from '@findadoc/graphql'
 
 function facility(overrides: Partial<Facility> & Pick<Facility, 'id' | 'nameEn'>): Pick<Facility, 'id' | 'nameEn'> & {
@@ -68,6 +68,30 @@ describe('facilityPath', () => {
             nameEn: 'Tokyo Family Clinic'
         }))).to.equal(`/clinic/japan/unknown/tokyo-family-clinic${FACILITY_ID_SEPARATOR}f1`)
     })
+
+    it('uses /clinic/japan/online for an online facility so it stays SEO-visible', () => {
+        expect(facilityPath({
+            id: sampleId,
+            nameEn: 'Multilingual online clinic',
+            online: true
+        })).to.equal(
+            `/clinic/japan/online/multilingual-online-clinic${FACILITY_ID_SEPARATOR}${sampleId}`
+        )
+    })
+
+    it('does not use unknown when online even if an address is still on the row', () => {
+        expect(facilityPath({
+            id: 'f2',
+            nameEn: 'Online Care',
+            online: true,
+            contact: {
+                address: {
+                    cityEn: 'Minato',
+                    prefectureEn: 'Tokyo'
+                }
+            } as Facility['contact']
+        })).to.equal(`/clinic/japan/online/online-care${FACILITY_ID_SEPARATOR}f2`)
+    })
 })
 
 describe('facilityIdFromSlugParam', () => {
@@ -100,6 +124,14 @@ describe('canonicalPathMatches', () => {
         expect(canonicalPathMatches(`${unicodePath}/`, unicodePath)).to.equal(true)
     })
 
+    it('treats a locale prefix as the same entity', () => {
+        expect(canonicalPathMatches(`/ja-JP${unicodePath}`, unicodePath)).to.equal(true)
+        expect(canonicalPathMatches(
+            '/ja-JP/clinic/tokyo/shibuya/clinic--abc',
+            '/clinic/tokyo/shibuya/clinic--abc'
+        )).to.equal(true)
+    })
+
     it('still redirects when the slug actually differs', () => {
         expect(canonicalPathMatches('/doctor/other--dba9e895-cb00-49af-bedb-1a993a16b704', unicodePath))
             .to.equal(false)
@@ -113,12 +145,42 @@ describe('facilityDocumentTitle', () => {
         expect(formatPageTitle(title)).to.equal(`A-ONE Dental Clinic · ${SITE_TITLE}`)
     })
 
-    it('truncates a long clinic name so the branded title fits 60 characters', () => {
-        const longName = 'The International Academic Medical Centre of Greater Tokyo Bay'
-        const branded = formatPageTitle(facilityDocumentTitle(longName))
-        expect(branded.length).to.be.at.most(60)
-        expect(branded.endsWith(` · ${SITE_TITLE}`)).to.equal(true)
-        expect(branded).to.include('…')
+    it('adds the city so two clinics with one name get different titles', () => {
+        expect(formatPageTitle(facilityDocumentTitle('Kojima Dental Clinic', 'Shinjuku')))
+            .to.equal(`Kojima Dental Clinic, Shinjuku · ${SITE_TITLE}`)
+        expect(facilityDocumentTitle('小島歯科クリニック', '新宿区', 'ja-JP')).to.equal('小島歯科クリニック（新宿区）')
+    })
+
+    it('cuts the middle of a long name and keeps its end and the city', () => {
+        const name = 'International University of Health and Welfare Narita Hospital'
+        expect(name.length).to.be.above(60)
+        const cut = facilityDocumentTitle(name, 'Narita')
+        expect(cut.length).to.be.at.most(60)
+        expect(cut).to.equal('International University … Welfare Narita Hospital, Narita')
+    })
+
+    it('gives branches of one long-named group different titles', () => {
+        const titles = [
+            ['Japan Association for Development of Community Medicine, Izuimaihama Hospital', 'Kawazu'],
+            ['Japan Association for Development of Community Medicine Tokai Hospital', 'Tokai'],
+            ['International University of Health and Welfare Hospital', 'Nasushiobara'],
+            ['International University of Health and Welfare Narita Hospital', 'Narita'],
+            ['International University of Health and Welfare, Mita Hospital', 'Minato']
+        ].map(([name = '', city = '']) => formatPageTitle(facilityDocumentTitle(name, city)))
+
+        expect(new Set(titles).size).to.equal(titles.length)
+        for (const title of titles) {
+            expect(title.length, title).to.be.at.most(60)
+        }
+        expect(titles[1]).to.include('Tokai Hospital, Tokai')
+    })
+
+    it('cuts the middle of a long Japanese name by width and keeps the city', () => {
+        const title = facilityDocumentTitle('地方独立行政法人東京都立病院機構東京都立東部地域病院', '葛飾区', 'ja-JP')
+
+        expect(titleDisplayWidth(title)).to.be.at.most(60)
+        expect(title.endsWith('東部地域病院（葛飾区）')).to.equal(true)
+        expect(title.startsWith('地方独立行政法人')).to.equal(true)
     })
 })
 
@@ -128,5 +190,11 @@ describe('isNuxtGenerateCommand', () => {
         expect(isNuxtGenerateCommand(['node', 'graphql-codegen', '--config', './typesgeneratorconfig.ts']))
             .to.equal(false)
         expect(isNuxtGenerateCommand(['vitest'])).to.equal(false)
+    })
+
+    it('skips directory prerender only when the CI flag is true', () => {
+        expect(skipDirectoryPrerender('true')).to.equal(true)
+        expect(skipDirectoryPrerender(undefined)).to.equal(false)
+        expect(skipDirectoryPrerender('false')).to.equal(false)
     })
 })

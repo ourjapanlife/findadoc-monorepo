@@ -1,27 +1,30 @@
 import { gql, GraphQLClient } from 'graphql-request'
-import { useRuntimeConfig } from '#imports'
-import { facilityPath } from './clinicPath'
+import generatedDirectoryPaths from '#generated-directory-paths'
+import prerenderCities from '#prerender-cities'
+import { facilityPath } from '@findadoc/web-base/utils/clinicPath'
+import { withLocaleAlternates } from './sitemap'
 import { professionalPath } from './doctorPath'
 import { hubSitemapUrls } from './hubIndex'
-import { fetchCities, type CityOption } from './cityOptions'
+import { fetchCities, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 import { attachProfessionalsToFacilities, facetSitemapUrls } from './facetIndex'
-import { graphqlEndpoint } from './graphqlEndpoint'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import type { FacilitySearchFilters, HealthcareProfessionalSearchFilters,
     Locale, LocalizedName, Specialty } from '@findadoc/graphql'
 
 /**
  * Same cap the directory store uses. The API silently truncates or errors above this
- * (see `FACILITY_PAGE_SIZE` in `stores/searchResultsStore.ts`).
+ * (see `FACILITY_PAGE_SIZE` in `utils/searchDirectoryQuery.ts`).
  */
 export const SITEMAP_DIRECTORY_PAGE_SIZE = 100
 
 /**
  * Entity URL prefixes. A set prefix means that kind is listed. Facility locs
- * are `facilityPath` (#1789); professional locs are `professionalPath` (#1790).
+ * are `facilityPath`; professional locs are `professionalPath`.
  * The prefix is only the enable flag. The sitemap fetch is skipped while every
  * prefix is unset so `nuxi generate` does not advertise URLs that 404.
  *
- * Hub pages (#1791) and specialty/language facets (#1792) are derived from the
+ * Hub pages and specialty/language facets are derived from the
  * facility and professional rows already fetched — not a separate kind. City
  * hubs with a single facility are omitted (noindex / thin content). Facets
  * below three matching professionals 404 and are omitted.
@@ -40,12 +43,14 @@ export type SitemapDirectoryEntry = {
     nameEn?: string | null
     cityEn?: string | null
     prefectureEn?: string | null
+    online?: boolean | null
     names?: LocalizedName[] | null
 }
 
 export type SitemapDirectoryUrl = {
     loc: string
     lastmod?: string
+    alternatives?: Array<{ hreflang: string, href: string }>
 }
 
 type DirectoryPage<T> = {
@@ -65,6 +70,7 @@ export function directorySitemapLoc(
         return facilityPath({
             id: entry.id,
             nameEn: entry.nameEn ?? '',
+            online: entry.online === true,
             contact: {
                 address: {
                     cityEn: entry.cityEn,
@@ -125,18 +131,7 @@ export function directoryKindsToFetch(
 const sitemapFacilitiesQuery = gql`
     query SitemapFacilities($filters: FacilitySearchFilters!, $countFilters: FacilitySearchFilters!) {
         facilities(filters: $filters) {
-            id
-            nameEn
-            updatedDate
-            healthcareProfessionalIds
-            contact {
-                address {
-                    cityEn
-                    cityJa
-                    prefectureEn
-                    prefectureJa
-                }
-            }
+            ${facilitySelection}
         }
         facilitiesTotalCount(filters: $countFilters)
     }
@@ -148,17 +143,7 @@ const sitemapProfessionalsQuery = gql`
         $countFilters: HealthcareProfessionalSearchFilters!
     ) {
         healthcareProfessionals(filters: $filters) {
-            id
-            updatedDate
-            specialties
-            spokenLanguages
-            facilityIds
-            names {
-                firstName
-                middleName
-                lastName
-                locale
-            }
+            ${professionalSelection}
         }
         healthcareProfessionalsTotalCount(filters: $countFilters)
     }
@@ -168,6 +153,8 @@ type SitemapFacilityRow = {
     id: string
     nameEn?: string | null
     updatedDate?: string | null
+    online?: boolean | null
+    supportedLanguages?: Locale[] | null
     contact?: {
         address?: {
             cityEn?: string | null
@@ -241,15 +228,7 @@ function bakedPrerenderCities(): CityOption[] | undefined {
     if (!import.meta.server) {
         return undefined
     }
-    try {
-        const baked = useRuntimeConfig().prerenderCities
-        if (!baked?.baked) {
-            return undefined
-        }
-        return baked.cities
-    } catch {
-        return undefined
-    }
+    return prerenderCities.baked ? prerenderCities.cities : undefined
 }
 
 async function officialCitiesForSitemap(): Promise<CityOption[]> {
@@ -263,9 +242,26 @@ async function officialCitiesForSitemap(): Promise<CityOption[]> {
     })
 }
 
+/**
+ * Keep only the URLs this generate rendered. The sitemap reads the live API while the pages come
+ * from the prerender snapshot, so without this a clinic, doctor, hub, or facet the two disagree on
+ * would be listed and answer 404. `null` (dev, no generate) keeps every URL.
+ */
+export function keepGeneratedDirectoryUrls(
+    urls: readonly SitemapDirectoryUrl[],
+    generatedPaths: readonly string[] | null
+): SitemapDirectoryUrl[] {
+    if (generatedPaths === null) {
+        return [...urls]
+    }
+    const generated = new Set(generatedPaths)
+    return urls.filter(url => generated.has(url.loc))
+}
+
 export async function loadDirectorySitemapUrls(
     fetcher: DirectoryFetcher = graphqlDirectoryFetcher(),
-    paths: typeof DIRECTORY_SITEMAP_PATHS = DIRECTORY_SITEMAP_PATHS
+    paths: typeof DIRECTORY_SITEMAP_PATHS = DIRECTORY_SITEMAP_PATHS,
+    generatedPaths: readonly string[] | null = generatedDirectoryPaths
 ): Promise<SitemapDirectoryUrl[]> {
     const kinds = directoryKindsToFetch(paths)
     if (kinds.length === 0) {
@@ -285,6 +281,7 @@ export async function loadDirectorySitemapUrls(
                 nameEn: row.nameEn,
                 cityEn: row.contact?.address?.cityEn,
                 prefectureEn: row.contact?.address?.prefectureEn,
+                online: row.online === true,
                 updatedDate: row.updatedDate
             })))
         }
@@ -309,7 +306,7 @@ export async function loadDirectorySitemapUrls(
             urls.push(...facetSitemapUrls(attachProfessionalsToFacilities(facilityRows, professionalRows)))
         }
 
-        return urls
+        return withLocaleAlternates(keepGeneratedDirectoryUrls(urls, generatedPaths))
     } catch (error) {
         // Dev/e2e often have no directory API. A broken sitemap.xml is worse than
         // omitting entity URLs until generate can reach production.

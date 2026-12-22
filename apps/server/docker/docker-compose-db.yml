@@ -1,0 +1,24 @@
+# Local Postgres for the API, its tests, and Playwright. Same port as the old local Supabase.
+# Start it with `pnpm db:start`, which passes PGPORT (default 54322) and explains a taken port.
+# Published on 127.0.0.1 only: the database is not reachable from the network, and the bind does
+# not clash with an outgoing connection that happens to use the same port on another address.
+name: findadoc-db
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: findadoc-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "127.0.0.1:${PGPORT:-54322}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - findadoc-db:/var/lib/postgresql/data
+volumes:
+  findadoc-db:

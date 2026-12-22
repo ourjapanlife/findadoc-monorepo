@@ -1,7 +1,25 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { authorize, buildUserContext, getEffectiveScopes, Role, Scope } from '../src/auth'
+import { faker } from '@faker-js/faker'
+import {
+    ANONYMOUS_USER_SUB,
+    authorize,
+    authorizeAnyScope,
+    buildUserContext,
+    getEffectiveScopes,
+    isAuthenticatedUser,
+    Role,
+    Scope,
+    withAnyScope
+} from '../src/auth'
+import { logger } from '../src/logger'
+import type { GraphQLResolveInfo } from 'graphql'
 import { envVariables } from '../utils/environmentVariables'
 import { FastifyRequest } from 'fastify'
+
+/** Who the user is. The roles and scopes are what these tests are about. */
+function fakeIdentity(): { sub: string, name: string, email: string } {
+    return { sub: `auth0|${faker.string.alphanumeric(24)}`, name: faker.person.fullName(), email: faker.internet.exampleEmail() }
+}
 
 // Mock envVariables to control testing environment
 beforeEach(() => {
@@ -11,7 +29,7 @@ beforeEach(() => {
 describe('authorize()', () => {
     it('should skip auth checks in testing environment', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(true)
-        const result = authorize({ sub: 'test1', name: 'Test', email: 'findadoctest@test.com', roles: [], scope: '' }, [Scope['read:facilities']])
+        const result = authorize({ ...fakeIdentity(), roles: [], scope: '' }, [Scope['read:facilities']])
 
         expect(result).toBe(true)
     })
@@ -19,9 +37,7 @@ describe('authorize()', () => {
     it('should allow Admin to access all admin scopes', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const adminUser = {
-            sub: 'adminTest',
-            name: 'Findadoc Admin',
-            email: 'findadocAdmin@admin.com',
+            ...fakeIdentity(),
             roles: [Role.Admin],
             scope: ''
         }
@@ -43,16 +59,12 @@ describe('authorize()', () => {
         expect(authorize(adminUser, [Scope['write:posts']])).toBe(true)
         expect(authorize(adminUser, [Scope['read:logs']])).toBe(true)
         expect(authorize(adminUser, [Scope['write:logs']])).toBe(true)
-        expect(authorize(adminUser, [Scope['read:reservations']])).toBe(true)
-        expect(authorize(adminUser, [Scope['write:reservations']])).toBe(true)
     })
 
     it('should allow Moderator to access moderator scopes', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const adminUser = {
-            sub: 'moderatorTest',
-            name: 'Findadoc moderator',
-            email: 'findadocModerator@moderator.com',
+            ...fakeIdentity(),
             roles: [Role.Moderator],
             scope: ''
         }
@@ -69,16 +81,12 @@ describe('authorize()', () => {
         expect(authorize(adminUser, [Scope['delete:submissions']])).toBe(true)
         expect(authorize(adminUser, [Scope['read:profile']])).toBe(true)
         expect(authorize(adminUser, [Scope['write:posts']])).toBe(true)
-        expect(authorize(adminUser, [Scope['read:reservations']])).toBe(true)
-        expect(authorize(adminUser, [Scope['write:reservations']])).toBe(true)
     })
 
     it('should not allow Moderator to access admin scopes', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const adminUser = {
-            sub: 'moderatorTest',
-            name: 'Findadoc moderator',
-            email: 'findadocModerator@moderator.com',
+            ...fakeIdentity(),
             roles: [Role.Moderator],
             scope: ''
         }
@@ -93,9 +101,7 @@ describe('authorize()', () => {
     it('should allow User to access user scopes', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const adminUser = {
-            sub: 'userTest',
-            name: 'Findadoc user',
-            email: 'findadocUser@auser.com',
+            ...fakeIdentity(),
             roles: [Role.User],
             scope: ''
         }
@@ -105,16 +111,12 @@ describe('authorize()', () => {
         expect(authorize(adminUser, [Scope['read:facilities']])).toBe(true)
         expect(authorize(adminUser, [Scope['create:submissions']])).toBe(true)
         expect(authorize(adminUser, [Scope['read:profile']])).toBe(true)
-        expect(authorize(adminUser, [Scope['read:reservations']])).toBe(true)
-        expect(authorize(adminUser, [Scope['write:reservations']])).toBe(true)
     })
 
     it('should not allow User to access moderator or admin scopes', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const adminUser = {
-            sub: 'userTest',
-            name: 'Findadoc user',
-            email: 'findadocUser@auser.com',
+            ...fakeIdentity(),
             roles: [Role.User],
             scope: ''
         }
@@ -138,9 +140,7 @@ describe('authorize()', () => {
     it('should allow a User from to read facilities', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const normalUser = {
-            sub: 'findadocNormalUser',
-            name: 'User',
-            email: 'findadocUser@user.com',
+            ...fakeIdentity(),
             roles: [Role.User],
             scope: ''
         }
@@ -151,9 +151,7 @@ describe('authorize()', () => {
     it('should deny User from deleting facilities', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const normalUser = {
-            sub: 'findadocNormalUser',
-            name: 'User',
-            email: 'findadocUser@user.com',
+            ...fakeIdentity(),
             roles: [Role.User],
             scope: ''
         }
@@ -164,9 +162,7 @@ describe('authorize()', () => {
     it('should allow a Moderator to delete facilities', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const modUser = {
-            sub: 'findadocMod',
-            name: 'findadocModName',
-            email: 'findadocMod@findadocMod.com',
+            ...fakeIdentity(),
             roles: [Role.Moderator],
             scope: ''
         }
@@ -177,9 +173,7 @@ describe('authorize()', () => {
     it('should deny Moderator from reading logs', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const modUser = {
-            sub: 'findadocMod',
-            name: 'findadocModName',
-            email: 'findadocMod@findadocMod.com',
+            ...fakeIdentity(),
             roles: [Role.Moderator],
             scope: ''
         }
@@ -190,9 +184,7 @@ describe('authorize()', () => {
     it('should combine explicit scopes and role-derived scopes', () => {
         vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
         const modUser = {
-            sub: 'findadocMod',
-            name: 'findadocModName',
-            email: 'findadocMod@findadocMod.com',
+            ...fakeIdentity(),
             roles: [Role.Moderator],
             scope: Scope['read:logs'] // explicit scope not in Moderator role if we give access to that
         }
@@ -203,14 +195,92 @@ describe('authorize()', () => {
 
     it('should allow Admin to delete facilities', () => {
         const findadocAdmin = {
-            sub: 'findadocAdmin',
-            name: 'Admin',
-            email: 'findadocAdmin@findadoc.com',
+            ...fakeIdentity(),
             roles: [Role.Admin],
             scope: ''
         }
 
         expect(authorize(findadocAdmin, [Scope['delete:facilities']])).toBe(true)
+    })
+})
+
+describe('authorizeAnyScope()', () => {
+    const reader = { ...fakeIdentity(), roles: [Role.User], scope: '' }
+
+    function spyOnLogs() {
+        return {
+            warn: vi.spyOn(logger, 'warn').mockImplementation(() => logger),
+            info: vi.spyOn(logger, 'info').mockImplementation(() => logger)
+        }
+    }
+
+    it('allows a user who holds a later accepted scope without logging a denial for an earlier one', () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const logs = spyOnLogs()
+
+        expect(authorizeAnyScope(reader, [Scope['write:facilities'], Scope['read:facilities']])).toBe(true)
+        expect(logs.warn).not.toHaveBeenCalled()
+        expect(logs.info).toHaveBeenCalledTimes(1)
+        expect(logs.info).toHaveBeenCalledWith(
+            `Auth: ✅ User ${reader.sub} is authorized for the required scopes: read:facilities`
+        )
+    })
+
+    it('denies a user with none of the accepted scopes and logs the denial once', () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const logs = spyOnLogs()
+
+        expect(authorizeAnyScope(reader, [Scope['write:facilities'], Scope['delete:facilities']])).toBe(false)
+        expect(logs.warn).toHaveBeenCalledTimes(2)
+        expect(logs.warn).toHaveBeenNthCalledWith(
+            1,
+            `Auth: ❌ User ${reader.sub} is NOT authorized for the required scopes: write:facilities, delete:facilities`
+        )
+        expect(logs.warn.mock.calls[1]?.[0]).toMatch(/^Auth: User's current roles User and scopes: /)
+        expect(logs.info).not.toHaveBeenCalled()
+    })
+
+    it('denies a missing user', () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const logs = spyOnLogs()
+
+        expect(authorizeAnyScope(undefined as unknown as typeof reader, [Scope['read:facilities']])).toBe(false)
+        expect(logs.warn).toHaveBeenCalledWith('Auth: User is not defined')
+    })
+
+    it('skips the check in the testing environment', () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(true)
+
+        expect(authorizeAnyScope(reader, [Scope['delete:facilities']])).toBe(true)
+    })
+
+    it('allows no one for an empty list', () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(true)
+
+        expect(authorizeAnyScope(reader, [])).toBe(false)
+    })
+})
+
+describe('withAnyScope()', () => {
+    const info = {} as GraphQLResolveInfo
+    const reader = { ...fakeIdentity(), roles: [Role.User], scope: '' }
+
+    it('runs the resolver on a later accepted scope with no denial warning', () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const warn = vi.spyOn(logger, 'warn').mockImplementation(() => logger)
+        vi.spyOn(logger, 'info').mockImplementation(() => logger)
+        const resolver = withAnyScope([Scope['write:facilities'], Scope['read:facilities']], () => 'ran')
+
+        expect(resolver({}, {}, { user: reader }, info)).toBe('ran')
+        expect(warn).not.toHaveBeenCalled()
+    })
+
+    it('throws UNAUTHORIZED when no accepted scope matches', () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        vi.spyOn(logger, 'warn').mockImplementation(() => logger)
+        const resolver = withAnyScope([Scope['write:facilities'], Scope['delete:facilities']], () => 'ran')
+
+        expect(() => resolver({}, {}, { user: reader }, info)).toThrow('User is not authorized')
     })
 })
 
@@ -223,9 +293,7 @@ describe('getEffectiveScopes()', () => {
     it('deduplicates scopes present in both JWT and role-derived lists', () => {
         vi.spyOn(envVariables, 'isProduction').mockReturnValue(false)
         const user = {
-            sub: 'u1',
-            name: 'U',
-            email: 'u@u.com',
+            ...fakeIdentity(),
             roles: [Role.User],
             scope: `${Scope['read:facilities']} ${Scope['read:profile']}`
         }
@@ -236,23 +304,114 @@ describe('getEffectiveScopes()', () => {
     it('strips write/delete scopes in production for non-admin non-moderator', () => {
         vi.spyOn(envVariables, 'isProduction').mockReturnValue(true)
         const devUser = {
-            sub: 'dev1',
-            name: 'Dev',
-            email: 'd@d.com',
+            ...fakeIdentity(),
             roles: [Role.Dev],
             scope: ''
         }
         const scopes = getEffectiveScopes(devUser)
         expect(scopes.includes(Scope['write:facilities'])).toBe(false)
         expect(scopes.includes(Scope['read:facilities'])).toBe(true)
+        expect(scopes.includes(Scope['create:bookings'])).toBe(true)
+    })
+
+    it('strips write:clinic_memberships in production for Dev', () => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(true)
+        const devUser = {
+            ...fakeIdentity(),
+            roles: [Role.Dev],
+            scope: 'write:clinic_memberships'
+        }
+        expect(getEffectiveScopes(devUser).includes(Scope['write:clinic_memberships'])).toBe(false)
+    })
+
+    it.each([Role.Admin, Role.Dev, Role.Moderator, Role.User])('drops the retired every-clinic booking scopes for %s (#192)', role => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(false)
+        const user = { ...fakeIdentity(), roles: [role], scope: 'read:bookings write:clinic_availability' }
+        const scopes: string[] = getEffectiveScopes(user)
+        expect(scopes).not.toContain('read:bookings')
+        expect(scopes).not.toContain('write:clinic_availability')
+    })
+
+    it.each([Role.Admin, Role.Dev, Role.Moderator, Role.User])('drops the removed reservation scopes for %s', role => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(false)
+        const user = { sub: 'r2', name: 'Retired', email: 'r@r.com', roles: [role], scope: 'read:reservations write:reservations' }
+        const scopes: string[] = getEffectiveScopes(user)
+        expect(scopes).not.toContain('read:reservations')
+        expect(scopes).not.toContain('write:reservations')
+    })
+
+    it.each([true, false])('never gives a Moderator the every-clinic account scope (production %s)', production => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(production)
+        const mod = {
+            ...fakeIdentity(),
+            roles: [Role.Moderator],
+            // Even when Auth0 puts them on the token.
+            scope: 'read:bookings write:clinic_availability write:clinic_memberships'
+        }
+        const scopes: string[] = getEffectiveScopes(mod)
+        expect(scopes).not.toContain('read:bookings')
+        expect(scopes).not.toContain('write:clinic_availability')
+        expect(scopes.includes(Scope['write:clinic_memberships'])).toBe(false)
+        expect(scopes.includes(Scope['create:bookings'])).toBe(true)
+    })
+
+    it('gives an Admin in production the clinic-account scope and no booking scope (#192)', () => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(true)
+        const admin = {
+            ...fakeIdentity(),
+            roles: [Role.Admin],
+            scope: ''
+        }
+        const scopes = getEffectiveScopes(admin)
+        expect(scopes.includes(Scope['write:clinic_memberships'])).toBe(true)
+        expect(scopes.includes(Scope['read:own_clinic_bookings'])).toBe(false)
+        expect(scopes.includes(Scope['write:own_clinic_availability'])).toBe(false)
+        expect(scopes.includes(Scope['write:own_clinic_settings'])).toBe(false)
+    })
+
+    it.each([Role.User, Role.Moderator, Role.Admin])('drops own-clinic scopes the token names for %s', role => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(false)
+        const user = {
+            ...fakeIdentity(),
+            roles: [role],
+            scope: 'read:own_clinic_bookings write:own_clinic_availability write:own_clinic_memberships'
+        }
+        const scopes = getEffectiveScopes(user)
+        expect(scopes.includes(Scope['read:own_clinic_bookings'])).toBe(false)
+        expect(scopes.includes(Scope['write:own_clinic_availability'])).toBe(false)
+        expect(scopes.includes(Scope['write:own_clinic_memberships'])).toBe(false)
+    })
+
+    it('keeps the own-clinic write scopes in production for a clinic owner', () => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(true)
+        const owner = {
+            ...fakeIdentity(),
+            roles: [Role.User, Role.FacilityOwner],
+            scope: ''
+        }
+        const scopes = getEffectiveScopes(owner)
+        expect(scopes.includes(Scope['write:own_clinic_memberships'])).toBe(true)
+        expect(scopes.includes(Scope['write:own_clinic_settings'])).toBe(true)
+        expect(scopes.includes(Scope['write:own_clinic_availability'])).toBe(true)
+        expect(scopes.includes(Scope['write:clinic_memberships'])).toBe(false)
+    })
+
+    it('gives a Moderator who owns a clinic only the own-clinic scopes', () => {
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(true)
+        const mod = {
+            ...fakeIdentity(),
+            roles: [Role.Moderator, Role.FacilityOwner],
+            scope: ''
+        }
+        const scopes = getEffectiveScopes(mod)
+        expect(scopes.includes(Scope['read:own_clinic_bookings'])).toBe(true)
+        expect(scopes.includes(Scope['write:clinic_memberships'])).toBe(false)
     })
 
     it('does not strip write scopes in production for Moderator', () => {
         vi.spyOn(envVariables, 'isProduction').mockReturnValue(true)
         const mod = {
-            sub: 'm1',
-            name: 'Mod',
-            email: 'm@m.com',
+            ...fakeIdentity(),
             roles: [Role.Moderator],
             scope: ''
         }
@@ -270,15 +429,15 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['read:profile'],
             Scope['write:posts'],
             Scope['read:logs'], Scope['write:logs'],
-            Scope['read:reservations'], Scope['write:reservations']
+            Scope['create:bookings'], Scope['write:clinic_memberships'], Scope['write:listing_claims']
         ],
         [Role.Moderator]: [
             Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
             Scope['read:facilities'], Scope['write:facilities'], Scope['delete:facilities'],
             Scope['read:submissions'], Scope['write:submissions'], Scope['delete:submissions'],
-            Scope['read:profile'],
+            Scope['read:profile'], 
             Scope['write:posts'],
-            Scope['read:reservations'], Scope['write:reservations']
+            Scope['create:bookings'], Scope['write:listing_claims']
         ],
         [Role.Dev]: [
             Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
@@ -288,14 +447,21 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['read:profile'], 
             Scope['write:posts'],
             Scope['read:logs'], Scope['write:logs'],
-            Scope['read:reservations'], Scope['write:reservations']
+            Scope['create:bookings'], Scope['write:clinic_memberships'], Scope['write:listing_claims']
         ],
         [Role.User]: [
             Scope['read:healthcareprofessionals'],
             Scope['read:facilities'],
             Scope['create:submissions'],
-            Scope['read:profile'],
-            Scope['read:reservations'], Scope['write:reservations']
+            Scope['create:bookings'],
+            Scope['read:profile']
+        ],
+        [Role.FacilityOwner]: [
+            Scope['read:own_clinic_bookings'], Scope['write:own_clinic_bookings'], Scope['write:own_clinic_availability'],
+            Scope['write:own_clinic_settings'], Scope['write:own_clinic_memberships']
+        ],
+        [Role.FacilityStaff]: [
+            Scope['read:own_clinic_bookings'], Scope['write:own_clinic_bookings'], Scope['write:own_clinic_availability']
         ]
     }
 
@@ -304,9 +470,7 @@ describe('roleScopes invariant: no accidental changes', () => {
     for (const role of Object.values(Role)) {
         it(`${role} should have exactly the expected scopes`, () => {
             vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
-            const user = { sub: 'unintendedScopeChange',
-                name: 'unintendedScopeChangePerson',
-                email: 'unintendedScopeChange@unintendedScopeChange.com',
+            const user = { ...fakeIdentity(),
                 roles: [role],
                 scope: '' }
             // Check each expected scope is allowed
@@ -322,22 +486,57 @@ describe('roleScopes invariant: no accidental changes', () => {
     }
 })
 
+describe('isAuthenticatedUser()', () => {
+    it('rejects the anonymous stub stamped on JWT-less requests', () => {
+        expect(isAuthenticatedUser({
+            sub: ANONYMOUS_USER_SUB,
+            name: 'Anonymous',
+            email: '',
+            roles: [Role.User],
+            scope: ''
+        })).toBe(false)
+    })
+
+    it('accepts a real Auth0 subject', () => {
+        expect(isAuthenticatedUser({
+            sub: 'auth0|abc',
+            name: faker.person.fullName(),
+            email: faker.internet.exampleEmail(),
+            roles: [Role.User],
+            scope: ''
+        })).toBe(true)
+    })
+
+    it('rejects missing users', () => {
+        expect(isAuthenticatedUser(null)).toBe(false)
+        expect(isAuthenticatedUser(undefined)).toBe(false)
+        expect(isAuthenticatedUser({
+            sub: '',
+            name: '',
+            email: '',
+            roles: [],
+            scope: ''
+        })).toBe(false)
+    })
+})
+
 describe('buildUserContext()', () => {
     it('should map Auth0 roles claim and standard roles', async () => {
-        const fakeReq = { user: { sub: 'findadocSubTest', name: 'FindaDocName', email: 'findadocSubTest@FindadocSubTest.com', scope: 'read:profile write:posts', 'https://findadoc.jp/roles': [Role.User] } } as FastifyRequest
+        const identity = fakeIdentity()
+        const fakeReq = {
+            user: { ...identity, scope: 'read:profile write:posts', 'https://findadoc.jp/roles': [Role.User] }
+        } as FastifyRequest
         const ctx = await buildUserContext(fakeReq)
 
-        expect(ctx.user.sub).toBe('findadocSubTest')
-        expect(ctx.user.name).toBe('FindaDocName')
-        expect(ctx.user.email).toBe('findadocSubTest@FindadocSubTest.com')
+        expect(ctx.user.sub).toBe(identity.sub)
+        expect(ctx.user.name).toBe(identity.name)
+        expect(ctx.user.email).toBe(identity.email)
         expect(ctx.user.scope).toBe('read:profile write:posts')
         expect(ctx.user.roles).toContain(Role.User)
     })
 
     it('should fallback to standard roles claim if custom claim missing', async () => {
-        const fakeReq = { user: { sub: 'fallbackStandardSub',
-            name: 'fallbackStandardSub',
-            email: 'fallbackStandardSub@fallbackStandardSub.com',
+        const fakeReq = { user: { ...fakeIdentity(),
             scope: 'read:facilities',
             roles: [Role.Moderator] } } as FastifyRequest
         const ctx = await buildUserContext(fakeReq)
@@ -345,8 +544,17 @@ describe('buildUserContext()', () => {
         expect(ctx.user.roles).toContain(Role.Moderator)
     })
 
+    it('drops facility roles from the token. The API derives them from clinic_memberships', async () => {
+        const fakeReq = { user: { ...fakeIdentity(),
+            scope: '',
+            'https://findadoc.jp/roles': [Role.User, Role.FacilityOwner, Role.FacilityStaff] } } as FastifyRequest
+        const ctx = await buildUserContext(fakeReq)
+
+        expect(ctx.user.roles).toEqual([Role.User])
+    })
+
     it('should default to empty roles if none provided', async () => {
-        const fakeReq = { user: { sub: 'noRoleSub', name: 'NoRole', email: 'norole@norole.com', scope: '' } } as FastifyRequest
+        const fakeReq = { user: { ...fakeIdentity(), scope: '' } } as FastifyRequest
         const ctx = await buildUserContext(fakeReq)
 
         expect(ctx.user.roles).toEqual([])

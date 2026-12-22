@@ -1,5 +1,5 @@
 /**
- * Old hub slugs from the facility city backfill (findadoc-server#1011).
+ * Old hub slugs from before the facility city backfill.
  * A slug that still has facilities keeps its current page.
  * The redirect applies once that slug is no longer published.
  * A slug that maps to more than one city, such as Fukuoka's Kasuya District, is omitted.

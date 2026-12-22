@@ -7,13 +7,14 @@ export type ServeJson = {
     cleanUrls?: boolean
     trailingSlash?: boolean
     rewrites?: ServeRewrite[]
+    redirects?: Array<ServeRewrite & { type: number }>
 }
 
 function publicPath(filename: string): string {
     return join(process.cwd(), 'public', filename)
 }
 
-/** Netlify publish-dir redirects (ignored by `nuxi start` / `serve`). */
+/** Amplify publish-dir redirects (ignored by `nuxi start` / `serve`). */
 export function readRedirects(): string {
     return readFileSync(publicPath('_redirects'), 'utf8')
 }

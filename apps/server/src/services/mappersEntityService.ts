@@ -1,7 +1,16 @@
 import * as gqlTypes from '@findadoc/graphql'
-import * as dbSchema from '../typeDefs/dbSchema.js'
-import type { HpsTable, FacilitiesTable, SubmissionsTable } from '../typeDefs/kyselyTypes.js'
-import type { Selectable } from 'kysely'
+import { SUBMISSION_KIND, SUBMISSION_STATUS, type HpsTable, type FacilitiesTable, type SubmissionsTable } from '../typeDefs/kyselyTypes.js'
+import { facilityCorrectionFromColumns } from '../corrections/facilityCorrection.js'
+import { isPublishedLocale, uniqueLocales } from '../languages/publishedLocales.js'
+import type { Insertable, Selectable } from 'kysely'
+import {
+    cleanAdditionalInfo,
+    normalizeCareServices,
+    normalizeOpeningHours,
+    normalizePaymentOptions
+} from '@findadoc/utils'
+import type { FacilityParent, ProfessionalParent } from '../typeDefs/resolverParents.js'
+import { isGender } from '../validation/validationHealthcareProfessional.js'
 
 function toLicenseReview(value: string | null | undefined): gqlTypes.LicenseReviewStatus | null {
     if (value === gqlTypes.LicenseReviewStatus.NeedsReview || value === gqlTypes.LicenseReviewStatus.Confirmed) {
@@ -9,6 +18,19 @@ function toLicenseReview(value: string | null | undefined): gqlTypes.LicenseRevi
     }
 
     return null
+}
+
+function toNameReview(value: string | null | undefined): gqlTypes.NameReviewStatus | null {
+    if (value === gqlTypes.NameReviewStatus.NeedsReview || value === gqlTypes.NameReviewStatus.Confirmed) {
+        return value
+    }
+
+    return null
+}
+
+/** A stored gender outside the four values reads as UNKNOWN; the CHECK constraint keeps that from happening. */
+function toGender(value: string | null | undefined): gqlTypes.Gender {
+    return isGender(value) ? value : gqlTypes.Gender.Unknown
 }
 
 function toPrimaryLicense(value: string | null | undefined): gqlTypes.Degree | null {
@@ -20,98 +42,167 @@ function toPrimaryLicense(value: string | null | undefined): gqlTypes.Degree | n
 }
 
 // ==== HEALTHCARE PROFESSIONAL MAPPERS ====
+// Rows from Kysely are plain objects, so a mapper returns them to GraphQL without copying.
 
-export function mapDbHpToGql(
-  hp: dbSchema.DbHealthcareProfessionalRow,
-  facilityIds: string[]
-): gqlTypes.HealthcareProfessional {
+/**
+ * Maps an hps row to the GraphQL HealthcareProfessional.
+ * The `facilityIds` field resolver loads its facility ids.
+ */
+export function professionalFromRow(row: Selectable<HpsTable>): ProfessionalParent {
     return {
-        id: hp.id,
-        names: hp.names ?? [],
-        degrees: hp.degrees ?? [],
-        primaryLicense: toPrimaryLicense(hp.primary_license),
-        additionalCredentials: hp.additional_credentials ?? [],
-        licenseReview: toLicenseReview(hp.license_review),
-        licenseRecommendation: hp.license_recommendation ?? null,
-        spokenLanguages: hp.spoken_languages ?? [],
-        specialties: hp.specialties ?? [],
-        acceptedInsurance: hp.accepted_insurance ?? [],
-        facilityIds,
-        createdDate: hp.created_date,
-        updatedDate: hp.updated_date,
-        additionalInfoForPatients: hp.additional_info_for_patients
+        id: row.id,
+        names: row.names ?? [],
+        degrees: row.degrees ?? [],
+        primaryLicense: toPrimaryLicense(row.primary_license),
+        additionalCredentials: row.additional_credentials ?? [],
+        licenseReview: toLicenseReview(row.license_review),
+        licenseRecommendation: row.license_recommendation ?? null,
+        nameReview: toNameReview(row.name_review),
+        gender: toGender(row.gender),
+        spokenLanguages: row.spoken_languages ?? [],
+        specialties: row.specialties ?? [],
+        createdDate: row.created_date,
+        updatedDate: row.updated_date,
+        additionalInfoForPatients: row.additional_info_for_patients ?? null,
+        ...archiveFields(row)
     }
 }
 
-/**
- * Maps Kysely HP result to plain GraphQL HealthcareProfessional object.
- * 
- * PURPOSE:
- * - Converts Kysely database row types to GraphQL types
- * - Removes Kysely internal members (like #props) that would break GraphQL serialization
- * - Handles nullable fields with proper fallbacks (?? operator)
- * 
- * CRITICAL FOR GRAPHQL:
- * - GraphQL cannot serialize objects with private JavaScript members
- * - Kysely rows returned from .returningAll() have internal #props
- * - This function creates a "plain" JavaScript object safe for GraphQL responses
- * 
- * @param hpRow - Raw Kysely row from database
- * @param facilityIds - Related facility IDs for this HP
- * @returns Plain GraphQL HealthcareProfessional object (safe for serialization)
- */
-export function mapKyselyHpToGraphQL(
-    hpRow: Selectable<HpsTable>,
+/** A professional with facility ids the caller already has, such as a mutation result or an audit log value. */
+export function professionalWithFacilityIds(
+    row: Selectable<HpsTable>,
     facilityIds: string[]
 ): gqlTypes.HealthcareProfessional {
-    const cleanHpRow = JSON.parse(JSON.stringify(hpRow))
-
-    return {
-        id: cleanHpRow.id,
-        names: cleanHpRow.names ?? [],
-        degrees: cleanHpRow.degrees ?? [],
-        primaryLicense: toPrimaryLicense(cleanHpRow.primary_license),
-        additionalCredentials: cleanHpRow.additional_credentials ?? [],
-        licenseReview: toLicenseReview(cleanHpRow.license_review),
-        licenseRecommendation: cleanHpRow.license_recommendation ?? null,
-        spokenLanguages: cleanHpRow.spoken_languages ?? [],
-        specialties: cleanHpRow.specialties ?? [],
-        acceptedInsurance: cleanHpRow.accepted_insurance ?? [],
-        facilityIds,
-        createdDate: cleanHpRow.created_date,
-        updatedDate: cleanHpRow.updated_date,
-        additionalInfoForPatients: cleanHpRow.additional_info_for_patients ?? null
-    }
+    return { ...professionalFromRow(row), facilityIds }
 }
 
 // ==== FACILITIES MAPPERS ====
 
 /**
- * Maps Kysely Facility result to GraphQL Facility type
- * Use this when you need to transform DB types to GraphQL types
+ * Maps a facilities row to the GraphQL Facility.
+ * The `healthcareProfessionalIds` field resolver loads its professional ids.
  */
-/**
- * Maps Kysely Facility result to plain GraphQL Facility object.
- * CRITICAL: This function MUST return a plain JavaScript object without any
- * Kysely internal members (#props) that would cause GraphQL serialization errors.
- */
-export function mapKyselyFacilityToGraphQL(
-    facilityRow: Selectable<FacilitiesTable>,
-    healthcareProfessionalIds: string[]
-): gqlTypes.Facility {
-    const cleanRow = JSON.parse(JSON.stringify(facilityRow))
-    
+export function facilityFromRow(row: Selectable<FacilitiesTable>): FacilityParent {
     return {
-        id: cleanRow.id,
-        nameEn: cleanRow.name_en,
-        nameJa: cleanRow.name_ja,
-        contact: cleanRow.contact,
-        mapLatitude: cleanRow.map_latitude,
-        mapLongitude: cleanRow.map_longitude,
-        healthcareProfessionalIds,
-        createdDate: cleanRow.created_date,
-        updatedDate: cleanRow.updated_date,
-        ...facilityLocationFields(cleanRow)
+        id: row.id,
+        nameEn: row.name_en,
+        nameJa: row.name_ja,
+        contact: row.contact,
+        mapLatitude: row.map_latitude,
+        mapLongitude: row.map_longitude,
+        online: row.online,
+        createdDate: row.created_date,
+        updatedDate: row.updated_date,
+        ...paymentOptionFields(row),
+        ...supportedLanguageFields(row),
+        careServices: normalizeCareServices(row.care_services),
+        ...japaneseInsuranceFields(row),
+        ...visitorInfoFields(row),
+        ...facilityLocationFields(row),
+        ...archiveFields(row),
+        ...hiddenFields(row)
+    }
+}
+
+/**
+ * When and why a moderator hid the facility. The reason is a moderator note: the hiddenReason
+ * field resolver hides it from anyone who cannot edit facilities.
+ */
+export function hiddenFields(row: {
+    hidden_at?: string | null
+    hidden_reason?: string | null
+}): { hiddenAt: string | null, hiddenReason: string | null } {
+    return {
+        hiddenAt: row.hidden_at ?? null,
+        hiddenReason: row.hidden_at ? row.hidden_reason ?? null : null
+    }
+}
+
+/**
+ * When and why a moderator archived the row. The reason is a moderator note: the
+ * archivedReason field resolver hides it from anyone who cannot edit the record.
+ */
+export function archiveFields(row: {
+    archived_at?: string | null
+    archived_reason?: string | null
+}): { archivedAt: string | null, archivedReason: string | null } {
+    return {
+        archivedAt: row.archived_at ?? null,
+        archivedReason: row.archived_at ? row.archived_reason ?? null : null
+    }
+}
+
+/** A facility with professional ids the caller already has, such as a mutation result or an audit log value. */
+export function facilityWithProfessionalIds(
+    row: Selectable<FacilitiesTable>,
+    healthcareProfessionalIds: string[]
+): FacilityParent & Pick<gqlTypes.Facility, 'healthcareProfessionalIds'> {
+    return { ...facilityFromRow(row), healthcareProfessionalIds }
+}
+
+export function paymentOptionFields(row: {
+    payment_options?: unknown
+}): Pick<gqlTypes.Facility, 'paymentOptions'> {
+    let stored = row.payment_options
+
+    if (typeof stored === 'string') {
+        try {
+            stored = JSON.parse(stored)
+        } catch {
+            stored = []
+        }
+    }
+
+    // Only known types and controlled brands reach a reader. Empty is unknown.
+    return {
+        paymentOptions: normalizePaymentOptions(stored)
+    }
+}
+
+export function supportedLanguageFields(row: {
+    supported_languages?: unknown
+}): Pick<gqlTypes.Facility, 'supportedLanguages'> {
+    const stored = Array.isArray(row.supported_languages)
+        ? row.supported_languages.filter((language): language is gqlTypes.Locale => typeof language === 'string')
+        : []
+
+    return {
+        supportedLanguages: uniqueLocales(stored).filter(isPublishedLocale) as gqlTypes.Locale[]
+    }
+}
+
+/**
+ * Opening hours and the bilingual visitor note. Only valid blocks reach a reader, in day
+ * order. A note is shown only when both languages are stored, which the database also enforces.
+ */
+export function visitorInfoFields(row: {
+    opening_hours?: unknown
+    additional_info_en?: string | null
+    additional_info_ja?: string | null
+}): Pick<gqlTypes.Facility, 'openingHours' | 'additionalInfoEn' | 'additionalInfoJa'> {
+    const en = cleanAdditionalInfo(row.additional_info_en)
+    const ja = cleanAdditionalInfo(row.additional_info_ja)
+    const bothLanguages = en !== null && ja !== null
+
+    return {
+        openingHours: normalizeOpeningHours(row.opening_hours),
+        additionalInfoEn: bothLanguages ? en : null,
+        additionalInfoJa: bothLanguages ? ja : null
+    }
+}
+
+/** Unknown stays null. An unexpected stored value is treated as unknown. */
+export function japaneseInsuranceFields(row: {
+    japanese_insurance?: string | null
+    japanese_insurance_source?: string | null
+}): Pick<gqlTypes.Facility, 'japaneseInsurance' | 'japaneseInsuranceSource'> {
+    const value = (Object.values(gqlTypes.JapaneseInsurance) as string[]).includes(row.japanese_insurance ?? '')
+        ? row.japanese_insurance as gqlTypes.JapaneseInsurance
+        : null
+
+    return {
+        japaneseInsurance: value,
+        japaneseInsuranceSource: value === null ? null : (row.japanese_insurance_source ?? null)
     }
 }
 
@@ -132,71 +223,93 @@ export function facilityLocationFields(row: {
 
 // ==== SUBMISSIONS MAPPERS ====
 
-export function mapDbEntityTogqlEntity(row: dbSchema.SubmissionRow): gqlTypes.Submission {
+/** The Contact of a stored contact input. googleMapsUrl is non-null in GraphQL, so a missing one reads as ''. */
+function contactFromStored(contact: gqlTypes.ContactInput): gqlTypes.Contact {
     return {
-        id: row.id,
-        googleMapsUrl: row.google_maps_url,
-        healthcareProfessionalName: row.healthcare_professional_name,
-        spokenLanguages: row.spoken_languages as gqlTypes.Locale[],
-        facility: row.facility_partial ? {
-            ...row.facility_partial,
-            healthcareProfessionalIds: row.facility_partial.healthcareProfessionalIds ?? [] // ← FIX!
-        } : undefined,
-        healthcareProfessionals: row.healthcare_professionals_partial ?? [],
-        isUnderReview: row.status === dbSchema.SUBMISSION_STATUS.UNDER_REVIEW,
-        isApproved: row.status === dbSchema.SUBMISSION_STATUS.APPROVED,
-        isRejected: row.status === dbSchema.SUBMISSION_STATUS.REJECTED,
-        createdDate: row.created_date,
-        updatedDate: row.updated_date,
-        notes: row.notes ?? undefined
+        phone: contact.phone,
+        email: contact.email ?? null,
+        website: contact.website ?? null,
+        googleMapsUrl: contact.googleMapsUrl ?? '',
+        address: contact.address ?? null
     }
 }
 
-export function mapGqlEntityToDbEntity(
-    input: gqlTypes.CreateSubmissionInput
-): dbSchema.SubmissionInsertRow {
+/** facility_partial holds the facility input a moderator saved; Submission.facility shows its public fields. */
+function facilitySubmissionFromStored(stored: gqlTypes.CreateFacilityInput): gqlTypes.FacilitySubmission {
     return {
-        status: dbSchema.SUBMISSION_STATUS.PENDING,
+        nameEn: stored.nameEn,
+        nameJa: stored.nameJa,
+        contact: contactFromStored(stored.contact),
+        mapLatitude: stored.mapLatitude ?? null,
+        mapLongitude: stored.mapLongitude ?? null,
+        online: stored.online ?? null,
+        cityId: stored.cityId ?? null,
+        healthcareProfessionalIds: stored.healthcareProfessionalIds ?? []
+    }
+}
+
+/** healthcare_professionals_partial holds professional inputs. spokenLanguages is non-null in GraphQL. */
+function professionalSubmissionFromStored(
+    stored: gqlTypes.CreateHealthcareProfessionalInput
+): gqlTypes.HealthcareProfessionalSubmission {
+    return {
+        names: stored.names,
+        facilityIds: stored.facilityIds,
+        spokenLanguages: stored.spokenLanguages ?? [],
+        degrees: stored.degrees ?? null,
+        specialties: stored.specialties ?? null,
+        gender: stored.gender ?? null,
+        additionalInfoForPatients: stored.additionalInfoForPatients ?? null
+    }
+}
+
+/** Maps a submissions row to the GraphQL Submission. The three status flags come from `status`. */
+export function submissionFromRow(row: Selectable<SubmissionsTable>): gqlTypes.Submission {
+    const isCorrection = row.kind === SUBMISSION_KIND.CORRECTION
+
+    return {
+        id: row.id,
+        // Nullable in the table and non-null in GraphQL. A correction stores none of them.
+        googleMapsUrl: row.google_maps_url ?? '',
+        healthcareProfessionalName: row.healthcare_professional_name ?? '',
+        spokenLanguages: row.spoken_languages ?? [],
+        facility: row.facility_partial ? facilitySubmissionFromStored(row.facility_partial) : undefined,
+        healthcareProfessionals: (row.healthcare_professionals_partial ?? []).map(professionalSubmissionFromStored),
+        isUnderReview: row.status === SUBMISSION_STATUS.UNDER_REVIEW,
+        isApproved: row.status === SUBMISSION_STATUS.APPROVED,
+        isRejected: row.status === SUBMISSION_STATUS.REJECTED,
+        createdDate: row.created_date,
+        updatedDate: row.updated_date,
+        notes: row.notes ?? undefined,
+        facilityId: row.facilities_id,
+        healthcareProfessionalId: row.hps_id,
+        kind: isCorrection ? gqlTypes.SubmissionKind.Correction : gqlTypes.SubmissionKind.Listing,
+        // The database requires facilities_id on a correction. The check keeps the type honest.
+        correction: isCorrection && row.facilities_id !== null
+            ? facilityCorrectionFromColumns({
+                facilityId: row.facilities_id,
+                reasons: row.correction_reasons,
+                changes: row.correction_changes,
+                reporterRelation: row.reporter_relation,
+                duplicateListingUrl: row.duplicate_listing_url
+            })
+            : null
+    }
+}
+
+/** The insert row for a new, pending submission. */
+export function submissionInsertRow(input: gqlTypes.CreateSubmissionInput): Insertable<SubmissionsTable> {
+    return {
+        status: SUBMISSION_STATUS.PENDING,
         google_maps_url: input.googleMapsUrl ?? '',
         healthcare_professional_name: input.healthcareProfessionalName ?? '',
         spoken_languages: (input.spokenLanguages ?? []) as gqlTypes.Locale[],
         facility_partial: null,
-         
         healthcare_professionals_partial: null,
-         
         hps_id: null,
-         
-        facilities_id: null,
-        
+        facilities_id: input.facilityId ?? null,
         notes: input.notes ?? null,
         created_date: new Date().toISOString(),
         updated_date: new Date().toISOString()
     }
 }
-
-export function mapKyselySubmissionToGraphQL(
-    submissionRow: Selectable<SubmissionsTable>
-): gqlTypes.Submission {
-    // Test are failing because we didn't use
-    // clean and cleanInput inside functions
-    const cleanSubmissionRow = JSON.parse(JSON.stringify(submissionRow))
-
-    return {
-        id: cleanSubmissionRow.id,
-        googleMapsUrl: cleanSubmissionRow.google_maps_url!,
-        healthcareProfessionalName: cleanSubmissionRow.healthcare_professional_name!,
-        spokenLanguages: cleanSubmissionRow.spoken_languages!,
-        facility: cleanSubmissionRow.facility_partial ? {
-            ...cleanSubmissionRow.facility_partial,
-            healthcareProfessionalIds: cleanSubmissionRow.facility_partial.healthcareProfessionalIds ?? []
-        } : undefined,
-        healthcareProfessionals: cleanSubmissionRow.healthcare_professionals_partial ?? [],
-        isUnderReview: cleanSubmissionRow.status === 'under_review',
-        isApproved: cleanSubmissionRow.status === 'approved',
-        isRejected: cleanSubmissionRow.status === 'rejected',
-        createdDate: cleanSubmissionRow.created_date,
-        updatedDate: cleanSubmissionRow.updated_date,
-        notes: cleanSubmissionRow.notes ?? undefined
-    }
-}
-

@@ -1,13 +1,14 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
-import { facilityPath } from './clinicPath'
+import { facilityPath } from '@findadoc/web-base/utils/clinicPath'
 import { professionalPath } from './doctorPath'
 import { hubPathsFromFacilities } from './hubIndex'
-import { fetchCities, type CityOption } from './cityOptions'
+import { fetchCities, type CityOption } from '@findadoc/web-base/utils/cityOptions'
 import { facetPathsFromFacilities } from './facetIndex'
-import { graphqlEndpoint } from './graphqlEndpoint'
+import { graphqlEndpoint } from '@findadoc/web-base/utils/graphqlEndpoint'
+import { facilitySelection, professionalSelection } from '@findadoc/web-base/utils/graphqlSelection'
 import type { Facility, HealthcareProfessional } from '@findadoc/graphql'
-import type { FacilitySearchResult } from './searchDirectory'
+import type { FacilitySearchResult } from '@findadoc/web-base/utils/searchDirectory'
 
 const PAGE_SIZE = 100
 export const CLINIC_PRERENDER_CACHE_ENV = 'NUXT_CLINIC_PRERENDER_CACHE'
@@ -15,31 +16,7 @@ export const CLINIC_PRERENDER_CACHE_ENV = 'NUXT_CLINIC_PRERENDER_CACHE'
 const FACILITIES_QUERY = `
     query ClinicPrerenderFacilities($filters: FacilitySearchFilters!, $countFilters: FacilitySearchFilters!) {
         facilities(filters: $filters) {
-            id
-            nameEn
-            nameJa
-            mapLatitude
-            mapLongitude
-            healthcareProfessionalIds
-            contact {
-                address {
-                    addressLine1En
-                    addressLine2En
-                    addressLine1Ja
-                    addressLine2Ja
-                    cityJa
-                    cityEn
-                    prefectureJa
-                    prefectureEn
-                    postalCode
-                }
-                email
-                googleMapsUrl
-                phone
-                website
-            }
-            createdDate
-            updatedDate
+            ${facilitySelection}
         }
         facilitiesTotalCount(filters: $countFilters)
     }
@@ -51,21 +28,7 @@ const PROFESSIONALS_QUERY = `
         $countFilters: HealthcareProfessionalSearchFilters!
     ) {
         healthcareProfessionals(filters: $filters) {
-            id
-            names {
-                lastName
-                firstName
-                middleName
-                locale
-            }
-            degrees
-            specialties
-            facilityIds
-            spokenLanguages
-            acceptedInsurance
-            additionalInfoForPatients
-            createdDate
-            updatedDate
+            ${professionalSelection}
         }
         healthcareProfessionalsTotalCount(filters: $countFilters)
     }
@@ -106,7 +69,7 @@ async function graphqlPost<T>(query: string, variables: unknown): Promise<T | nu
 
 async function fetchAllPages<T>(
     requestPage: (offset: number) => Promise<{ rows: T[], totalCount: number } | null>
-): Promise<T[] | null> {
+): Promise<{ rows: T[], complete: boolean } | null> {
     const first = await requestPage(0)
     if (!first) {
         return null
@@ -117,12 +80,12 @@ async function fetchAllPages<T>(
         const page = await requestPage(offset)
         if (!page) {
             console.warn(`[clinic prerender] stopped paging at offset ${offset}`)
-            break
+            return { rows, complete: false }
         }
         rows.push(...page.rows)
     }
 
-    return rows
+    return { rows, complete: rows.length >= first.totalCount }
 }
 
 export type ProfessionalSearchResult = HealthcareProfessional & {
@@ -145,6 +108,16 @@ export function joinDoctorDirectory(
     }
 
     return directory
+}
+
+/**
+ * The doctor pages the sitemap lists: those with at least one public clinic. A doctor whose every
+ * clinic is hidden or archived still gets a page, but it is noindex and stays out of the sitemap.
+ */
+export function indexableProfessionalPaths(directory: Record<string, ProfessionalSearchResult>): string[] {
+    return Object.values(directory)
+        .filter(professional => professional.facilities.length > 0)
+        .map(professional => professionalPath(professional))
 }
 
 export function joinClinicDirectory(
@@ -231,9 +204,15 @@ export function readClinicPrerenderCache(id: string): FacilitySearchResult | nul
     }
 }
 
-async function fetchDirectoryRows(): Promise<{
+/**
+ * Every published facility and professional from the public API. `complete` is false when a
+ * page failed or professionals could not be read, so callers that compare against the live
+ * site (`scripts/checkDirectoryDrift.ts`) do not act on a partial list.
+ */
+export async function fetchDirectoryRows(): Promise<{
     facilities: Facility[]
     professionals: HealthcareProfessional[]
+    complete: boolean
 } | null> {
     const facilities = await fetchAllPages(async offset => {
         const data = await graphqlPost<FacilitiesPage>(FACILITIES_QUERY, {
@@ -261,9 +240,13 @@ async function fetchDirectoryRows(): Promise<{
             rows: data.healthcareProfessionals ?? [],
             totalCount: data.healthcareProfessionalsTotalCount ?? data.healthcareProfessionals?.length ?? 0
         }
-    }) ?? []
+    })
 
-    return { facilities, professionals }
+    return {
+        facilities: facilities.rows,
+        professionals: professionals?.rows ?? [],
+        complete: facilities.complete && professionals?.complete === true
+    }
 }
 
 /**
@@ -273,7 +256,7 @@ async function fetchDirectoryRows(): Promise<{
  *
  * The directory is stored on private `runtimeConfig` so prerender workers can
  * fill each page without calling `facility(id)`. Disk cache + env were invisible
- * to those workers, which 429'd production and failed Netlify.
+ * to those workers, which 429'd production and failed generate.
  *
  * If the API is unreachable the generate still succeeds — it just ships no clinic,
  * doctor, or hub HTML, and those URLs 404 until the next build that can see the directory.
@@ -287,6 +270,8 @@ export async function buildClinicPrerenderDirectory(): Promise<{
     facetPaths: string[]
     /** Null when the city fetch failed. An empty array is a successful empty result. */
     officialCities: CityOption[] | null
+    /** The rows as fetched, for the /search snapshot. */
+    rows: { facilities: Facility[], professionals: HealthcareProfessional[], complete: boolean }
 } | null> {
     const rows = await fetchDirectoryRows()
 
@@ -310,7 +295,8 @@ export async function buildClinicPrerenderDirectory(): Promise<{
         professionalPaths: Object.values(professionalDirectory).map(professional => professionalPath(professional)),
         hubPaths: hubPathsFromFacilities(Object.values(directory), officialCities ?? []),
         facetPaths: facetPathsFromFacilities(Object.values(directory)),
-        officialCities
+        officialCities,
+        rows
     }
 }
 
@@ -320,4 +306,9 @@ export async function listClinicPrerenderPaths(): Promise<string[]> {
 
 export function isNuxtGenerateCommand(argv: readonly string[] = process.argv): boolean {
     return argv.includes('generate') && !argv.some(arg => arg.includes('typesgeneratorconfig'))
+}
+
+// The Amplify workflow sets this so a preview does not write clinic, doctor, hub, and facet HTML.
+export function skipDirectoryPrerender(value: string | undefined = process.env.NUXT_SKIP_DIRECTORY_PRERENDER): boolean {
+    return value === 'true'
 }

@@ -1,25 +1,68 @@
 import { expect } from 'chai'
-import { PAGE_META_TITLE_ROUTES } from '@/utils/pageTitles'
-import { isNoindexRoute, ROBOTS_DISALLOW_PATHS } from '@/utils/seo'
-import { publicSitemapUrls, SITEMAP_EXCLUDE } from '@/utils/sitemap'
+import {
+    DIRECTORY_PRERENDER_LOCALE_CODES,
+    HUB_PRERENDER_LOCALE_CODES,
+    LOCALE_CODES,
+    localizedPath,
+    unlocalizedPath
+} from '@findadoc/web-base/utils/localePath'
+import { hreflangAlternates, isNoindexRoute, ROBOTS_DISALLOW_PATHS } from '@/utils/seo'
+import { indexableMarketingPaths, publicSitemapUrls, SITEMAP_EXCLUDE } from '@/utils/sitemap'
 import {
     collectPagedRows,
     directoryKindsToFetch,
     DIRECTORY_SITEMAP_PATHS,
+    keepGeneratedDirectoryUrls,
     loadDirectorySitemapUrls,
     SITEMAP_DIRECTORY_PAGE_SIZE,
     sitemapUrlFromEntry
 } from '@/utils/sitemapDirectory'
 import { Locale, Specialty } from '@findadoc/graphql'
 
+// Outside generate, the sitemap reads the official city list from the API. A unit test must not
+// call production: the request made this file time out on a slow runner. With no official list,
+// hub names stay as stored, which is what these tests check.
+vi.mock('@findadoc/web-base/utils/cityOptions', async importOriginal => ({
+    ...await importOriginal<typeof import('@findadoc/web-base/utils/cityOptions')>(),
+    fetchCities: vi.fn(async () => [])
+}))
+
+function defaultLocaleEntries<T extends { loc: string, lastmod?: string }>(
+    urls: readonly T[]
+): Array<{ loc: string, lastmod?: string }> {
+    return urls
+        .filter(url => url.loc === unlocalizedPath(url.loc))
+        .map(url => url.lastmod ? { loc: url.loc, lastmod: url.lastmod } : { loc: url.loc })
+}
+
 describe('publicSitemapUrls', () => {
     it('lists every titled public page and none of the robots-disallowed trees', () => {
-        const locs = publicSitemapUrls().map(entry => entry.loc)
+        const urls = publicSitemapUrls()
+        const locs = defaultLocaleEntries(urls).map(entry => entry.loc)
 
-        expect(locs.sort()).to.deep.equal(Object.values(PAGE_META_TITLE_ROUTES).slice().sort())
-        for (const loc of locs) {
+        expect(locs.sort()).to.deep.equal(indexableMarketingPaths().slice().sort())
+        expect(urls).to.have.length(locs.length * LOCALE_CODES.length)
+        for (const loc of urls.map(entry => entry.loc)) {
             expect(isNoindexRoute(loc), loc).to.equal(false)
         }
+
+        const about = urls.find(entry => entry.loc === '/about')
+        expect(about?.alternatives).to.deep.equal(hreflangAlternates('/about'))
+        expect(urls.map(entry => entry.loc)).to.include(localizedPath('/about', 'ja-JP'))
+    })
+
+    it('dates every marketing page in every locale', () => {
+        const undated = publicSitemapUrls().filter(entry => !/^\d{4}-\d{2}-\d{2}$/u.test(entry.lastmod ?? ''))
+        expect(undated.map(entry => entry.loc)).to.deep.equal([])
+    })
+
+    it('lists the translated terms page in every locale', () => {
+        const terms = publicSitemapUrls().filter(entry => unlocalizedPath(entry.loc) === '/terms')
+        expect(terms.map(entry => entry.loc).sort())
+            .to.deep.equal(LOCALE_CODES.map(code => localizedPath('/terms', code)).sort())
+        expect(terms[0]?.alternatives).to.deep.equal(hreflangAlternates('/terms'))
+        expect(isNoindexRoute('/terms')).to.equal(false)
+        expect(isNoindexRoute(localizedPath('/terms', 'de-DE'))).to.equal(false)
     })
 })
 
@@ -134,11 +177,21 @@ describe('loadDirectorySitemapUrls', () => {
         })
 
         expect(directoryKindsToFetch()).to.deep.equal(['facility', 'professional'])
-        expect(urls).to.deep.equal([
+        expect(defaultLocaleEntries(urls)).to.deep.equal([
             { loc: '/clinic/tokyo/shibuya/tokyo-family-clinic--f1', lastmod: '2026-08-01T00:00:00.000Z' },
             { loc: '/doctor/aiko-tanaka--p1', lastmod: '2026-08-01T00:00:00.000Z' },
             { loc: '/tokyo', lastmod: '2026-08-01T00:00:00.000Z' }
         ])
+        expect(urls.map(url => url.loc)).to.include('/ja-JP/tokyo')
+        expect(urls.map(url => url.loc)).to.include('/zh-CN/tokyo')
+        expect(urls.map(url => url.loc)).to.not.include('/ne-NP/tokyo')
+        expect(urls.map(url => url.loc)).to.not.include('/zh-CN/clinic/tokyo/shibuya/tokyo-family-clinic--f1')
+        expect(urls.filter(url => unlocalizedPath(url.loc) === '/tokyo'))
+            .to.have.length(HUB_PRERENDER_LOCALE_CODES.length)
+        expect(urls.filter(url => unlocalizedPath(url.loc) === '/clinic/tokyo/shibuya/tokyo-family-clinic--f1'))
+            .to.have.length(DIRECTORY_PRERENDER_LOCALE_CODES.length)
+        expect(urls.find(url => url.loc === '/ja-JP/tokyo')?.alternatives?.map(alt => alt.hreflang))
+            .to.deep.equal([...HUB_PRERENDER_LOCALE_CODES, 'x-default'])
     })
 
     it('omits entity URLs when the directory API fails', async () => {
@@ -175,10 +228,50 @@ describe('loadDirectorySitemapUrls', () => {
             { facility: '/clinic', professional: undefined }
         )
 
-        expect(urls).to.deep.equal([
+        expect(defaultLocaleEntries(urls)).to.deep.equal([
             { loc: '/clinic/tokyo/shibuya/tokyo-family-clinic--f1', lastmod: '2026-08-01T00:00:00.000Z' },
             { loc: '/tokyo', lastmod: '2026-08-01T00:00:00.000Z' }
         ])
+    })
+
+    it('lists only the directory pages this generate rendered', async () => {
+        const urls = await loadDirectorySitemapUrls(
+            {
+                fetchFacilities: async () => ({
+                    rows: [
+                        {
+                            id: 'f1',
+                            nameEn: 'Tokyo Family Clinic',
+                            contact: { address: { cityEn: 'Shibuya', prefectureEn: 'Tokyo' } },
+                            updatedDate: '2026-08-01T00:00:00.000Z'
+                        },
+                        {
+                            id: 'f2',
+                            nameEn: 'Akita Clinic',
+                            contact: { address: { cityEn: 'Akita', prefectureEn: 'Akita' } },
+                            updatedDate: '2026-08-02T00:00:00.000Z'
+                        }
+                    ],
+                    totalCount: 2
+                }),
+                fetchProfessionals: async () => ({ rows: [], totalCount: 0 })
+            },
+            { facility: '/clinic', professional: undefined },
+            ['/clinic/tokyo/shibuya/tokyo-family-clinic--f1', '/tokyo']
+        )
+
+        expect(defaultLocaleEntries(urls).map(url => url.loc)).to.deep.equal([
+            '/clinic/tokyo/shibuya/tokyo-family-clinic--f1',
+            '/tokyo'
+        ])
+        expect(urls.map(url => url.loc)).to.not.include('/ja-JP/akita')
+    })
+
+    it('keeps every URL outside generate', () => {
+        const urls = [{ loc: '/tokyo' }, { loc: '/akita/female-doctors' }]
+
+        expect(keepGeneratedDirectoryUrls(urls, null)).to.deep.equal(urls)
+        expect(keepGeneratedDirectoryUrls(urls, ['/tokyo'])).to.deep.equal([{ loc: '/tokyo' }])
     })
 
     it('lists a city hub once that city has two facilities', async () => {
@@ -203,7 +296,7 @@ describe('loadDirectorySitemapUrls', () => {
             fetchProfessionals: async () => ({ rows: [], totalCount: 0 })
         }, { facility: '/clinic', professional: undefined })
 
-        expect(urls.map(url => url.loc)).to.deep.equal([
+        expect(defaultLocaleEntries(urls).map(url => url.loc)).to.deep.equal([
             '/clinic/tokyo/shibuya/tokyo-family-clinic--f1',
             '/clinic/tokyo/shibuya/shibuya-dental--f2',
             '/tokyo',
@@ -255,10 +348,10 @@ describe('loadDirectorySitemapUrls', () => {
             })
         })
 
-        expect(urls.map(url => url.loc)).to.include.members([
+        expect(urls.map(url => unlocalizedPath(url.loc))).to.include.members([
             '/tokyo/dentistry',
             '/tokyo/english-speaking'
         ])
-        expect(urls.map(url => url.loc)).to.not.include('/tokyo/japanese-speaking')
+        expect(urls.map(url => unlocalizedPath(url.loc))).to.not.include('/tokyo/japanese-speaking')
     })
 })

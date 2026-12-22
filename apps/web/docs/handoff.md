@@ -26,7 +26,7 @@ Merged today, in order:
 ### Read this before merging #1815
 
 - **The translations have had no native review.** 29 keys across nine languages, written by Claude during the session. The Japanese matters most. One factual error was already caught in draft — an unsupported `認定` claim on the disclosure page — which is the reason to get a second reader rather than a reason to trust the rest.
-- **The directory counts are hardcoded** in `utils/homeDirectory.ts`, measured against production on 2026-09-02: 465 clinics, 400 professionals, 14 languages, and per-prefecture figures. Re-measure as the directory grows. The reproduction query is in §Appendix of the audit.
+- **The directory counts come from the build.** `nuxi generate` counts clinics, professionals, languages, and facilities per prefecture from the directory it prerenders (`utils/directoryStats.ts`, `#directory-stats`). The values in `utils/homeDirectory.ts` are only the fallback for `nuxi dev` and a build without the directory.
 
 ---
 
@@ -183,12 +183,11 @@ accepts, not what the query can serve. Measure the endpoint.
 
 ### Second round of browser feedback, fixed
 
-- **Moving search to `/search` silently broke the map on Netlify previews.** The Maps API key's
-  HTTP-referrer allowlist carried `*findadoc.netlify.app/` — a path of `/` and nothing else.
-  That was fine while the map lived on the homepage. Once the map moved to `/search` the path
-  stopped matching and Google returned `RefererNotAllowedMapError` on every preview. The fix was
-  one character: `*findadoc.netlify.app/*`. Partial-label wildcards do work, so the host pattern
-  was never the problem.
+- **Moving search to `/search` silently broke the map on deploy previews.** The Maps API key's
+  HTTP-referrer allowlist carried a host path of `/` and nothing else. That was fine while the
+  map lived on the homepage. Once the map moved to `/search` the path stopped matching and
+  Google returned `RefererNotAllowedMapError` on every preview. The fix was to allow `/*` on
+  the preview host. Partial-label wildcards do work, so the host pattern was never the problem.
 
   **The allowlist is coupled to our route structure.** Moving or adding a page that renders a
   map can break previews without any code looking wrong. `MapContainer` now implements

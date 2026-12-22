@@ -5,14 +5,14 @@ import type {
     PhysicalAddress
 } from '@findadoc/graphql'
 import { gqlClient } from '../graphql.js'
+import { isNotFound } from './upstreamError.js'
 
 // Shared GraphQL logic for facilities. Used by both the MCP tools and the REST
 // routes so the queries are defined once.
 //
-// NOTE: the upstream `FacilitySearchFilters` does NOT support filtering by
-// location, prefecture, spoken language, specialty, or "accepting new patients".
-// See findadoc-server#999. Until that lands, search is limited to name and
-// associated-professional filters.
+// `FacilitySearchFilters` filters by prefecture, spoken language, and specialty
+// on the API. There is no city filter: results carry `cityEn` and `cityJa` so a
+// client can narrow within a prefecture.
 
 const SEARCH_FACILITIES = gql`
     query SearchFacilities($filters: FacilitySearchFilters!) {
@@ -27,11 +27,14 @@ const SEARCH_FACILITIES = gql`
                     postalCode
                     prefectureEn
                     cityEn
+                    cityJa
                     addressLine1En
                     addressLine2En
                 }
             }
+            supportedLanguages
             healthcareProfessionalIds
+            verificationStatus
         }
         facilitiesTotalCount(filters: $filters)
     }
@@ -67,16 +70,32 @@ const GET_FACILITY = gql`
                 paymentType
                 paymentBrands
             }
+            japaneseInsurance
+            supportedLanguages
+            openingHours {
+                day
+                opens
+                closes
+            }
+            additionalInfoEn
+            additionalInfoJa
+            verificationStatus
         }
     }
 `
 
 // Shapes returned by the queries above: the subsets of the generated `Facility`
 // type that each selection set actually requests. Field names and value types
-// stay in sync with the schema via `yarn generate`.
-export type FacilitySummary = Pick<GqlFacility, 'id' | 'nameEn' | 'nameJa' | 'healthcareProfessionalIds'> & {
+// stay in sync with the schema via `pnpm generate`.
+export type FacilitySummary = Pick<
+    GqlFacility,
+    'id' | 'nameEn' | 'nameJa' | 'supportedLanguages' | 'healthcareProfessionalIds' | 'verificationStatus'
+> & {
     contact: Pick<Contact, 'phone' | 'website'> & {
-        address: Pick<PhysicalAddress, 'postalCode' | 'prefectureEn' | 'cityEn' | 'addressLine1En' | 'addressLine2En'>
+        address?: Pick<
+            PhysicalAddress,
+            'postalCode' | 'prefectureEn' | 'cityEn' | 'cityJa' | 'addressLine1En' | 'addressLine2En'
+        > | null
     }
 }
 
@@ -90,6 +109,12 @@ export type Facility = Pick<
     | 'mapLongitude'
     | 'healthcareProfessionalIds'
     | 'paymentOptions'
+    | 'japaneseInsurance'
+    | 'supportedLanguages'
+    | 'openingHours'
+    | 'additionalInfoEn'
+    | 'additionalInfoJa'
+    | 'verificationStatus'
 >
 
 export interface SearchFacilitiesParams {
@@ -98,6 +123,9 @@ export interface SearchFacilitiesParams {
     nameEn?: string
     nameJa?: string
     healthcareProfessionalName?: string
+    prefecture?: string
+    spokenLanguages?: string[]
+    specialties?: string[]
 }
 
 export interface SearchFacilitiesResult {
@@ -114,6 +142,9 @@ export async function searchFacilities(params: SearchFacilitiesParams): Promise<
     if (params.nameEn) { filters.nameEn = params.nameEn }
     if (params.nameJa) { filters.nameJa = params.nameJa }
     if (params.healthcareProfessionalName) { filters.healthcareProfessionalName = params.healthcareProfessionalName }
+    if (params.prefecture) { filters.prefecture = params.prefecture }
+    if (params.spokenLanguages?.length) { filters.spokenLanguages = params.spokenLanguages }
+    if (params.specialties?.length) { filters.specialties = params.specialties }
 
     const data = await gqlClient.request<{
         facilities: FacilitySummary[]
@@ -126,8 +157,14 @@ export async function searchFacilities(params: SearchFacilitiesParams): Promise<
     }
 }
 
+/** The facility, or null when the API has no public facility with that id. */
 export async function getFacility(id: string): Promise<Facility | null> {
-    const data = await gqlClient.request<{ facility: Facility | null }>(GET_FACILITY, { id })
+    try {
+        const data = await gqlClient.request<{ facility: Facility | null }>(GET_FACILITY, { id })
 
-    return data.facility
+        return data.facility
+    } catch (error) {
+        if (isNotFound(error)) { return null }
+        throw error
+    }
 }

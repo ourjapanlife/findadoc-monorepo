@@ -1,6 +1,7 @@
 import { db } from '../kyselyClient.js'
 import { ErrorCode, Result } from '../result.js'
-import { logger } from '../logger.js'
+import { logger, errorLogFields } from '../logger.js'
+import { createLookupCache } from '../lookupCache.js'
 import { resolvePrefectureKey } from '../../utils/japanesePrefectures.js'
 import type { City, Prefecture } from '@findadoc/graphql'
 
@@ -53,7 +54,16 @@ function cityQuery() {
         ])
 }
 
-export async function listPrefectures(): Promise<Result<Prefecture[]>> {
+// Kept in container memory, so a warm Lambda answers these lists without a query.
+const prefectureLists = createLookupCache<Prefecture[]>()
+const cityLists = createLookupCache<City[]>()
+
+/** Every prefecture, sorted by English name. Served from memory for `LOOKUP_TTL_MS`. */
+export function listPrefectures(): Promise<Result<Prefecture[]>> {
+    return prefectureLists.get('all', loadPrefectures)
+}
+
+async function loadPrefectures(): Promise<Result<Prefecture[]>> {
     try {
         const rows = await db.selectFrom('prefectures')
             .select(['id', 'slug', 'name_en', 'name_ja'])
@@ -70,7 +80,7 @@ export async function listPrefectures(): Promise<Result<Prefecture[]>> {
             hasErrors: false
         }
     } catch (error) {
-        logger.error(`ERROR: listPrefectures ${error}`)
+        logger.error('ERROR: listPrefectures', errorLogFields(error))
         return {
             data: [],
             hasErrors: true,
@@ -79,22 +89,27 @@ export async function listPrefectures(): Promise<Result<Prefecture[]>> {
     }
 }
 
+/** Every city, or one prefecture's, sorted by English name. Served from memory for `LOOKUP_TTL_MS`. */
 export async function listCities(prefecture?: string | null): Promise<Result<City[]>> {
-    try {
-        let prefectureKey: string | undefined
+    let prefectureKey: string | undefined
 
-        if (prefecture?.trim()) {
-            prefectureKey = resolvePrefectureKey(prefecture)
+    if (prefecture?.trim()) {
+        prefectureKey = resolvePrefectureKey(prefecture)
 
-            if (!prefectureKey) {
-                return {
-                    data: [],
-                    hasErrors: true,
-                    errors: [{ field: 'prefecture', errorCode: ErrorCode.INVALID_INPUT, httpStatus: 400 }]
-                }
+        if (!prefectureKey) {
+            return {
+                data: [],
+                hasErrors: true,
+                errors: [{ field: 'prefecture', errorCode: ErrorCode.INVALID_INPUT, httpStatus: 400 }]
             }
         }
+    }
 
+    return cityLists.get(prefectureKey ?? '', () => loadCities(prefectureKey))
+}
+
+async function loadCities(prefectureKey: string | undefined): Promise<Result<City[]>> {
+    try {
         let query = cityQuery().orderBy('cities.name_en')
 
         if (prefectureKey) {
@@ -105,7 +120,7 @@ export async function listCities(prefecture?: string | null): Promise<Result<Cit
 
         return { data: rows.map(row => mapCity(row)), hasErrors: false }
     } catch (error) {
-        logger.error(`ERROR: listCities ${error}`)
+        logger.error('ERROR: listCities', errorLogFields(error))
         return {
             data: [],
             hasErrors: true,
@@ -118,6 +133,21 @@ export async function getCityById(id: string): Promise<City | null> {
     const row = await cityQuery().where('cities.id', '=', id).executeTakeFirst()
 
     return row ? mapCity(row) : null
+}
+
+/**
+ * Loads several cities in one query. The per-request DataLoader in loaders.ts batches every
+ * Facility.city in a response into one call.
+ * @returns A map from city id to city. An id with no city is not in the map.
+ */
+export async function getCitiesByIds(ids: readonly string[]): Promise<Map<string, City>> {
+    if (!ids.length) {
+        return new Map()
+    }
+
+    const rows = await cityQuery().where('cities.id', 'in', [...ids]).execute()
+
+    return new Map(rows.map(row => [row.id, mapCity(row)]))
 }
 
 export async function cityExists(id: string): Promise<boolean> {
