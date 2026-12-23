@@ -1,5 +1,5 @@
 import * as gqlTypes from '@findadoc/graphql'
-import { sql, type Transaction } from 'kysely'
+import { sql, type RawBuilder, type Transaction } from 'kysely'
 import { db } from '../kyselyClient.js'
 import { ErrorCode, type Result } from '../result.js'
 import { logger, errorLogFields } from '../logger.js'
@@ -15,7 +15,10 @@ import type { Database } from '../typeDefs/kyselyTypes.js'
 // - the hps row, and by ON DELETE CASCADE its facility links, affiliations, schedules, closures,
 //   professional account, change requests, and every submission that names it in hps_id;
 // - the clinic site doctor rows linked to it, which hold the name a second time;
-// - the name and details in earlier audit log values of the professional and of those submissions.
+// - the person fields of any other submission that lists it among the chosen professionals. That
+//   submission stays, because it is also the record of a clinic and maybe of other professionals;
+// - the name and details in earlier audit log values of the professional and of every submission that
+//   names it by id, now or in its history, including submissions deleted before.
 // What stays: bookings and appointments, which drop the practitioner (ON DELETE SET NULL), and one
 // new audit row that says who deleted which id, with no name in it.
 
@@ -81,11 +84,56 @@ async function redactAuditValues(
         .execute()
 }
 
-async function deleteProfessionalRows(id: string, deletedBy: string): Promise<void> {
+/** True when a stored list of professional ids holds this one. The ids may be stored in either case. */
+function listsProfessional(ids: RawBuilder<unknown>, hpId: string): RawBuilder<boolean> {
+    return sql<boolean>`COALESCE(lower((${ids})::text) LIKE ${`%"${hpId}"%`}, false)`
+}
+
+/**
+ * Clears a professional from submissions that chose it next to another one (hps_id holds only the
+ * first). The name, draft, and notes go too: nothing says which of the professionals they describe.
+ */
+async function clearFromOtherSubmissions(transaction: Transaction<Database>, hpId: string): Promise<string[]> {
+    const chosenIds = sql`facility_partial->'healthcareProfessionalIds'`
+    const rows = await transaction.updateTable('submissions')
+        .set({
+            facility_partial: sql`jsonb_set(facility_partial, '{healthcareProfessionalIds}', (
+                SELECT COALESCE(jsonb_agg(chosen), '[]'::jsonb)
+                FROM jsonb_array_elements_text(${chosenIds}) AS chosen
+                WHERE lower(chosen) <> ${hpId}
+            ))`,
+            healthcare_professional_name: null,
+            healthcare_professionals_partial: null,
+            notes: null
+        })
+        .where(listsProfessional(chosenIds, hpId))
+        .returning('id')
+        .execute()
+
+    return rows.map(row => row.id)
+}
+
+/** Submissions whose audit history names this professional by id, whether or not the submission still exists. */
+async function submissionIdsInAuditHistory(transaction: Transaction<Database>, hpId: string): Promise<string[]> {
+    const names = (column: 'old_value' | 'new_value') => sql<boolean>`(
+        COALESCE(lower(${sql.ref(column)}::jsonb->>'healthcareProfessionalId') = ${hpId}, false)
+        OR ${listsProfessional(sql`${sql.ref(column)}::jsonb->'facility'->'healthcareProfessionalIds'`, hpId)}
+    )`
+    const rows = await transaction.selectFrom('audit_logs')
+        .select(sql<string | null>`COALESCE(new_value::jsonb->>'id', old_value::jsonb->>'id')`.as('submission_id'))
+        .distinct()
+        .where('object_type', '=', gqlTypes.ObjectType.Submission)
+        .where(eb => eb.or([names('old_value'), names('new_value')]))
+        .execute()
+
+    return rows.map(row => row.submission_id).filter(submissionId => submissionId !== null)
+}
+
+async function deleteProfessionalRows(requestedId: string, deletedBy: string): Promise<void> {
     await db.transaction().execute(async transaction => {
         const existing = await transaction.selectFrom('hps')
             .select('id')
-            .where('id', '=', id)
+            .where('id', '=', requestedId)
             .forUpdate()
             .executeTakeFirst()
 
@@ -93,6 +141,8 @@ async function deleteProfessionalRows(id: string, deletedBy: string): Promise<vo
             throw new DeletionRefused(ErrorCode.NOT_FOUND, 404)
         }
 
+        // The stored lowercase id. A request may use uppercase, which would match no JSON text below.
+        const { id } = existing
         const upcoming = await countUpcomingAppointments(transaction, id)
 
         if (upcoming > 0) {
@@ -105,11 +155,15 @@ async function deleteProfessionalRows(id: string, deletedBy: string): Promise<vo
             .execute()).map(row => row.id)
 
         await transaction.deleteFrom('clinic_site_doctors').where('hp_id', '=', id).execute()
+        const historyIds = await submissionIdsInAuditHistory(transaction, id)
         // Cascades to the facility links, affiliations, schedules, account, change requests, and submissions.
         await transaction.deleteFrom('hps').where('id', '=', id).execute()
+        const clearedIds = await clearFromOtherSubmissions(transaction, id)
 
         await redactAuditValues(transaction, gqlTypes.ObjectType.HealthcareProfessional, [id])
-        await redactAuditValues(transaction, gqlTypes.ObjectType.Submission, submissionIds)
+        await redactAuditValues(transaction, gqlTypes.ObjectType.Submission, [
+            ...new Set([...submissionIds, ...clearedIds, ...historyIds])
+        ])
 
         await createAuditLog(transaction, {
             actionType: gqlTypes.ActionType.Delete,

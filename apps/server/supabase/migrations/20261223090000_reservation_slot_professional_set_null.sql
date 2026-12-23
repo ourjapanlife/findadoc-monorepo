@@ -1,5 +1,5 @@
--- Admins can now delete a healthcare professional permanently (deleteHealthcareProfessional), for a
--- person's request to erase their data. Every other table that points at hps cascades or sets null,
+-- Admins can now delete a healthcare professional permanently (deleteHealthcareProfessional, PR #497),
+-- for a person's request to erase their data. Every other table that points at hps cascades or sets null,
 -- but the legacy "ReservationSlot".hp_id has no ON DELETE action, so one old slot would block the
 -- delete. Nothing reads that table any more; the slot keeps its row and loses the professional.
 

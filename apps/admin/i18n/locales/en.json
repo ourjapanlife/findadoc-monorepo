@@ -373,7 +373,7 @@
         "hiddenBannerFacility": "This facility is left out of the public directory. It still takes bookings.",
         "delete": "Delete permanently",
         "deleteTitleHealthcareProfessional": "Delete this healthcare professional permanently?",
-        "deleteExplanationHealthcareProfessional": "The healthcare professional {healthcareProfessional} (ID: {id}) and everything we hold about them will be deleted: their profile, clinic links, clinic site entry, the submissions that name them, and their details in the change history. This cannot be undone.\n\nUse this only for a request to erase their data. To take a profile down for now, archive it instead.\n\nBefore you delete, write down where the profile came from if you need to tell the person.",
+        "deleteExplanationHealthcareProfessional": "The healthcare professional {healthcareProfessional} (ID: {id}) will be deleted: their profile, clinic links, clinic site entry, the submissions linked to them, and their details in the change history. This cannot be undone.\n\nNot deleted: a photo on a clinic site, which has to be removed separately, and a submission that only mentions their name without being linked. Their public page stays up until the next site build.\n\nUse this only for a request to erase their data. To take a profile down for now, archive it instead.\n\nBefore you delete, write down where the profile came from if you need to tell the person.",
         "deleteTypeToConfirm": "Type {word} to confirm",
         "deleteButtonText": "Delete permanently",
         "healthcareProfessionalDeletedSuccessfully": "Healthcare professional deleted permanently.",

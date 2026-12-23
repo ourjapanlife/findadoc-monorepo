@@ -63,6 +63,15 @@ async function auditValuesFor(objectType: ObjectType, id: string): Promise<strin
         .map(value => (typeof value === 'string' ? value : JSON.stringify(value)))
 }
 
+/** Every audit value of the submission holds its id and nothing else. */
+async function expectRedacted(submissionId: string): Promise<void> {
+    const values = await auditValuesFor(ObjectType.Submission, submissionId)
+    expect(values).not.toEqual([])
+    for (const value of values) {
+        expect(JSON.parse(value)).toEqual({ id: submissionId, redacted: true })
+    }
+}
+
 afterAll(async () => {
     for (const facilityId of bookedFacilityIds) {
         await db.deleteFrom('booking_appointments').where('facility_id', '=', facilityId).execute()
@@ -143,6 +152,89 @@ describe('deleteHealthcareProfessional', () => {
             .where(sql`old_value::text`, 'like', `%${professionalId}%`)
             .executeTakeFirst()
         expect(deletion?.updated_by).toBe(ADMIN)
+    })
+
+    it('redacts every audit value of a linked submission', async () => {
+        const professionalId = await createProfessional(await createFacility())
+        const submissionId = await createLinkedSubmission(professionalId)
+        expect(await auditValuesFor(ObjectType.Submission, submissionId)).not.toEqual([])
+
+        await deleteHealthcareProfessional(professionalId, ADMIN)
+
+        await expectRedacted(submissionId)
+    })
+
+    it('redacts the history of a linked submission that was deleted before', async () => {
+        const professionalId = await createProfessional(await createFacility())
+        const submissionId = await createLinkedSubmission(professionalId)
+        const removed = await submissionService.deleteSubmission(submissionId, ADMIN)
+        expect(removed.hasErrors).toBe(false)
+
+        await deleteHealthcareProfessional(professionalId, ADMIN)
+
+        // The create row, written before the link, is redacted as well as the delete row.
+        expect(await auditValuesFor(ObjectType.Submission, submissionId)).toHaveLength(2)
+        await expectRedacted(submissionId)
+    })
+
+    it('redacts the audit log when the id is sent in uppercase', async () => {
+        const professionalId = await createProfessional(await createFacility())
+        const submissionId = await createLinkedSubmission(professionalId)
+
+        const deleted = await deleteHealthcareProfessional(professionalId.toUpperCase(), ADMIN)
+
+        expect(deleted.hasErrors).toBe(false)
+        const values = await auditValuesFor(ObjectType.HealthcareProfessional, professionalId)
+        expect(values.map(value => JSON.parse(value))).toEqual(expect.arrayContaining([
+            { id: professionalId, redacted: true },
+            { id: professionalId, permanentlyDeleted: true, submissionsDeleted: 1 }
+        ]))
+        expect(values).toHaveLength(2)
+        await expectRedacted(submissionId)
+    })
+
+    it('clears the professional from a submission that belongs to another one, and keeps the submission', async () => {
+        const facilityId = await createFacility()
+        const primaryId = await createProfessional(facilityId)
+        const professionalId = await createProfessional(facilityId)
+        const submissionId = await createLinkedSubmission(primaryId)
+        const facility = generateRandomCreateFacilityInput()
+        // Approval keeps every chosen professional here and only the first in hps_id.
+        await db.updateTable('submissions').set({
+            facility_partial: { ...facility, healthcareProfessionalIds: [primaryId, professionalId.toUpperCase()] },
+            notes: faker.lorem.sentence()
+        }).where('id', '=', submissionId).execute()
+
+        await deleteHealthcareProfessional(professionalId, ADMIN)
+
+        const kept = await db.selectFrom('submissions')
+            .select([
+                'hps_id', 'facility_partial', 'healthcare_professional_name', 'healthcare_professionals_partial', 'notes'
+            ])
+            .where('id', '=', submissionId)
+            .executeTakeFirst()
+        expect(kept).toMatchObject({
+            hps_id: primaryId,
+            facility_partial: { nameEn: facility.nameEn, healthcareProfessionalIds: [primaryId] },
+            healthcare_professional_name: null,
+            healthcare_professionals_partial: null,
+            notes: null
+        })
+        await expectRedacted(submissionId)
+    })
+
+    it('leaves submissions of other professionals alone', async () => {
+        const facilityId = await createFacility()
+        const professionalId = await createProfessional(facilityId)
+        const otherSubmissionId = await createLinkedSubmission(await createProfessional(facilityId))
+        const before = await auditValuesFor(ObjectType.Submission, otherSubmissionId)
+
+        await deleteHealthcareProfessional(professionalId, ADMIN)
+
+        expect(await auditValuesFor(ObjectType.Submission, otherSubmissionId)).toEqual(before)
+        const kept = await db.selectFrom('submissions').select('healthcare_professional_name')
+            .where('id', '=', otherSubmissionId).executeTakeFirst()
+        expect(kept?.healthcare_professional_name).toBeTruthy()
     })
 
     it('removes the name from the clinic site doctor list', async () => {

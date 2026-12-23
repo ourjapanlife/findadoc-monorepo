@@ -599,6 +599,11 @@ const openUnhideConfirmation = () => {
 const accessStore = useCurrentUserAccessStore()
 const deleteDialogOpen = ref(false)
 
+// Browser Back can change the professional under the open dialog. The typed word was for the last one.
+watch(selectedId, () => {
+    deleteDialogOpen.value = false
+})
+
 const canDeleteSelected = computed(() => moderationScreenStore.editHealthcareProfessionalScreenIsActive()
   && accessStore.hasScope(ADMIN_SCOPE.purgeHealthcareProfessionals))
 
