@@ -1203,6 +1203,7 @@
   "policyNotice": {
     "label": "Cập nhật chính sách quyền riêng tư",
     "message": "Ngày 23 tháng 12 năm 2026, chúng tôi đã cập nhật chính sách quyền riêng tư để giải thích cách bác sĩ được đưa vào danh bạ và cách bác sĩ yêu cầu gỡ thông tin.",
+    "short": "Chúng tôi đã cập nhật chính sách quyền riêng tư.",
     "link": "Xem những thay đổi",
     "dismiss": "Đóng"
   }

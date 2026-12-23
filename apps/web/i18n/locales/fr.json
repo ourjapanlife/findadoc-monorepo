@@ -1203,6 +1203,7 @@
   "policyNotice": {
     "label": "Mise à jour de la politique de confidentialité",
     "message": "Le 23 décembre 2026, nous avons mis à jour notre politique de confidentialité pour expliquer comment les médecins sont référencés et comment un médecin peut demander à être retiré.",
+    "short": "Nous avons mis à jour notre politique de confidentialité.",
     "link": "Voir les modifications",
     "dismiss": "Fermer"
   }

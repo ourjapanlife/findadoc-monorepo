@@ -1203,6 +1203,7 @@
   "policyNotice": {
     "label": "Pembaruan kebijakan privasi",
     "message": "Pada 23 Desember 2026 kami memperbarui kebijakan privasi untuk menjelaskan cara dokter dicantumkan dan cara dokter meminta penghapusan.",
+    "short": "Kami memperbarui kebijakan privasi.",
     "link": "Baca perubahannya",
     "dismiss": "Tutup"
   }

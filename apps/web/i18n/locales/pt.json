@@ -1203,6 +1203,7 @@
   "policyNotice": {
     "label": "Atualização da política de privacidade",
     "message": "Em 23 de dezembro de 2026, atualizamos nossa política de privacidade para explicar como os médicos são listados e como um médico pode pedir para ser removido.",
+    "short": "Atualizamos nossa política de privacidade.",
     "link": "Ver o que mudou",
     "dismiss": "Fechar"
   }

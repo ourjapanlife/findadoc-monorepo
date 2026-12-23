@@ -1203,6 +1203,7 @@
   "policyNotice": {
     "label": "Privacy policy update",
     "message": "We updated our privacy policy on December 23, 2026 to explain how doctor listings work and how a doctor can ask to be removed.",
+    "short": "We updated our privacy policy.",
     "link": "Read what changed",
     "dismiss": "Dismiss"
   }

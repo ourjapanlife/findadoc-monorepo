@@ -1203,6 +1203,7 @@
   "policyNotice": {
     "label": "Update sa patakaran sa privacy",
     "message": "Noong Disyembre 23, 2026, in-update namin ang aming patakaran sa privacy para ipaliwanag kung paano inililista ang mga doktor at kung paano hihilingin ng isang doktor na alisin siya.",
+    "short": "In-update namin ang aming patakaran sa privacy.",
     "link": "Basahin ang mga pagbabago",
     "dismiss": "Isara"
   }

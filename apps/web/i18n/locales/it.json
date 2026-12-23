@@ -1203,6 +1203,7 @@
   "policyNotice": {
     "label": "Aggiornamento dell'informativa sulla privacy",
     "message": "Il 23 dicembre 2026 abbiamo aggiornato l'informativa sulla privacy per spiegare come vengono inseriti i medici e come un medico può chiedere di essere rimosso.",
+    "short": "Abbiamo aggiornato l'informativa sulla privacy.",
     "link": "Leggi cosa è cambiato",
     "dismiss": "Chiudi"
   }

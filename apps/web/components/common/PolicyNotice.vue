@@ -8,7 +8,9 @@
         <!-- A thin strip above the nav: centred text, and the close button pinned to the right. -->
         <div class="relative flex items-center justify-center">
             <p class="px-10 text-center text-sm text-primary-text">
-                {{ t('policyNotice.message') }}
+                <!-- Phones get one short line, so the strip does not push the page down. -->
+                <span class="hidden sm:inline">{{ t('policyNotice.message') }}</span>
+                <span class="sm:hidden">{{ t('policyNotice.short') }}</span>
                 <NuxtLink
                     :to="privacyPath"
                     class="ml-1 font-semibold whitespace-nowrap text-primary underline"

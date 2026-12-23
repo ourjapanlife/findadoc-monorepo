@@ -1203,6 +1203,7 @@
   "policyNotice": {
     "label": "Aktualisierung der Datenschutzerklärung",
     "message": "Am 23. Dezember 2026 haben wir unsere Datenschutzerklärung aktualisiert. Sie erklärt jetzt, wie Arzteinträge entstehen und wie eine Ärztin oder ein Arzt die Entfernung verlangen kann.",
+    "short": "Wir haben unsere Datenschutzerklärung aktualisiert.",
     "link": "Änderungen lesen",
     "dismiss": "Schließen"
   }
