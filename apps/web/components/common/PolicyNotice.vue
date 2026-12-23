@@ -1,23 +1,23 @@
 <template>
     <section
         v-if="isOpen"
-        class="border-b border-accent-bg bg-secondary-bg px-4 py-2 print:hidden"
+        class="border-b border-primary/15 bg-primary/8 px-4 py-1.5 print:hidden"
         :aria-label="t('policyNotice.label')"
         data-testid="policy-notice"
     >
-        <!-- One row at every width: the text wraps, and the close button stays on the right. -->
-        <div class="mx-auto flex max-w-4xl items-center gap-2 text-sm">
-            <p class="min-w-0 flex-1 text-primary-text">
+        <!-- A thin strip above the nav: centred text, and the close button pinned to the right. -->
+        <div class="relative flex items-center justify-center">
+            <p class="px-10 text-center text-sm text-primary-text">
                 {{ t('policyNotice.message') }}
                 <NuxtLink
                     :to="privacyPath"
-                    class="text-primary underline"
+                    class="ml-1 font-semibold whitespace-nowrap text-primary underline"
                     data-testid="policy-notice-link"
                 >{{ t('policyNotice.link') }}</NuxtLink>
             </p>
             <button
                 type="button"
-                class="btn btn-ghost btn-sm -my-1 -mr-2 shrink-0 px-2 text-primary-text"
+                class="btn btn-ghost btn-sm absolute top-1/2 right-0 -translate-y-1/2 px-2 text-primary-text"
                 :aria-label="t('policyNotice.dismiss')"
                 :title="t('policyNotice.dismiss')"
                 data-testid="policy-notice-dismiss"
