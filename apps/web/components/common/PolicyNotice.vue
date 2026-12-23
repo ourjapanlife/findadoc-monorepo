@@ -5,8 +5,9 @@
         :aria-label="t('policyNotice.label')"
         data-testid="policy-notice"
     >
-        <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2 text-sm">
-            <p class="text-primary-text">
+        <!-- One row at every width: the text wraps, and the close button stays on the right. -->
+        <div class="mx-auto flex max-w-4xl items-center gap-2 text-sm">
+            <p class="min-w-0 flex-1 text-primary-text">
                 {{ t('policyNotice.message') }}
                 <NuxtLink
                     :to="privacyPath"
@@ -16,11 +17,15 @@
             </p>
             <button
                 type="button"
-                class="btn btn-secondary shrink-0"
+                class="-my-1 flex size-8 shrink-0 items-center justify-center rounded-full text-lg leading-none
+                text-primary-text-muted hover:bg-accent-bg hover:text-primary-text
+                focus-visible:outline-2 focus-visible:outline-primary"
+                :aria-label="t('policyNotice.dismiss')"
+                :title="t('policyNotice.dismiss')"
                 data-testid="policy-notice-dismiss"
                 @click="dismiss"
             >
-                {{ t('policyNotice.dismiss') }}
+                <span aria-hidden="true">×</span>
             </button>
         </div>
     </section>
