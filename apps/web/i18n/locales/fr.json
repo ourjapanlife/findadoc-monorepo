@@ -139,6 +139,7 @@
     "heading": "Politique de confidentialité",
     "subheading": "Ce que nous collectons, pourquoi, avec qui nous le partageons, et comment nous contacter au sujet de vos informations.",
     "date": "Date d'entrée en vigueur : 23 décembre 2026",
+    "latestChange": "Modifications du 23 décembre 2026 : la section 2 décrit le contenu d'une fiche de médecin et sa provenance, la section 4 précise que les fiches sont publiques et peuvent être publiées sans le consentement du médecin, et la section 8 explique comment un médecin peut faire corriger ou retirer sa fiche.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Qui nous sommes",
@@ -1198,5 +1199,11 @@
     "emergencyContraception": "Contraception d'urgence",
     "abortion": "Avortement (IVG)",
     "genderAffirmingCare": "Soins d'affirmation de genre"
+  },
+  "policyNotice": {
+    "label": "Mise à jour de la politique de confidentialité",
+    "message": "Le 23 décembre 2026, nous avons mis à jour notre politique de confidentialité pour expliquer comment les médecins sont référencés et comment un médecin peut demander à être retiré.",
+    "link": "Voir les modifications",
+    "dismiss": "Fermer"
   }
 }

@@ -233,6 +233,7 @@
     "heading": "Kebijakan Privasi",
     "subheading": "Data apa yang kami kumpulkan, mengapa kami mengumpulkannya, dengan siapa kami membagikannya, dan cara menghubungi kami tentang informasi Anda.",
     "date": "Tanggal berlaku: 23 Desember 2026",
+    "latestChange": "Perubahan pada 23 Desember 2026: bagian 2 kini menjelaskan isi profil dokter dan asal informasinya, bagian 4 menyatakan bahwa profil bersifat publik dan mungkin dibuat tanpa persetujuan dokter, dan bagian 8 menjelaskan cara dokter meminta profilnya diperbaiki atau dihapus.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Siapa kami",
@@ -1198,5 +1199,11 @@
     "emergencyContraception": "Kontrasepsi darurat",
     "abortion": "Aborsi",
     "genderAffirmingCare": "Perawatan afirmasi gender"
+  },
+  "policyNotice": {
+    "label": "Pembaruan kebijakan privasi",
+    "message": "Pada 23 Desember 2026 kami memperbarui kebijakan privasi untuk menjelaskan cara dokter dicantumkan dan cara dokter meminta penghapusan.",
+    "link": "Baca perubahannya",
+    "dismiss": "Tutup"
   }
 }

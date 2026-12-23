@@ -2,6 +2,8 @@
 
 This is a short guide for agents and readers. The policy people agree to is https://www.findadoc.jp/privacypolicy, and it wins where this summary is shorter. The Japanese version, https://www.findadoc.jp/ja-JP/privacypolicy, governs if any version differs. Effective date published there: December 23, 2026.
 
+What changed on December 23, 2026: the policy now says what a doctor listing shows and where it comes from, that listings are public on the site, API and MCP server and may be made without the doctor's consent, and how a doctor can ask to correct or remove a listing.
+
 ## Who we are
 
 NPO法人Find a Doc Japan, a specified non-profit corporation in Tokyo (corporate number 9011005010215), runs findadoc.jp and the clinic pages on its subdomains. It handles personal information under Japan's Act on the Protection of Personal Information (APPI).

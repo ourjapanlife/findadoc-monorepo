@@ -233,6 +233,7 @@
     "heading": "Privacy Policy",
     "subheading": "What we collect, why we collect it, who we share it with, and how to reach us about your information.",
     "date": "Effective date: December 23, 2026",
+    "latestChange": "What changed on December 23, 2026: section 2 now says what a doctor listing shows and where it comes from, section 4 says listings are public and may be made without the doctor's consent, and section 8 explains how a doctor can ask to correct or remove a listing.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Who we are",
@@ -1198,5 +1199,11 @@
     "emergencyContraception": "Emergency contraception",
     "abortion": "Abortion",
     "genderAffirmingCare": "Gender-affirming care"
+  },
+  "policyNotice": {
+    "label": "Privacy policy update",
+    "message": "We updated our privacy policy on December 23, 2026 to explain how doctor listings work and how a doctor can ask to be removed.",
+    "link": "Read what changed",
+    "dismiss": "Dismiss"
   }
 }

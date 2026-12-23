@@ -139,6 +139,7 @@
     "heading": "Chính sách bảo mật",
     "subheading": "Chúng tôi thu thập gì, vì sao, chia sẻ với ai, và cách liên hệ với chúng tôi về thông tin của bạn.",
     "date": "Ngày hiệu lực: 23 tháng 12 năm 2026",
+    "latestChange": "Thay đổi ngày 23 tháng 12 năm 2026: mục 2 nêu hồ sơ bác sĩ gồm những gì và thông tin lấy từ đâu, mục 4 nêu hồ sơ được công khai và có thể được đăng mà chưa có sự đồng ý của bác sĩ, và mục 8 giải thích cách bác sĩ yêu cầu sửa hoặc gỡ hồ sơ.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Chúng tôi là ai",
@@ -1198,5 +1199,11 @@
     "emergencyContraception": "Tránh thai khẩn cấp",
     "abortion": "Phá thai",
     "genderAffirmingCare": "Chăm sóc khẳng định giới"
+  },
+  "policyNotice": {
+    "label": "Cập nhật chính sách quyền riêng tư",
+    "message": "Ngày 23 tháng 12 năm 2026, chúng tôi đã cập nhật chính sách quyền riêng tư để giải thích cách bác sĩ được đưa vào danh bạ và cách bác sĩ yêu cầu gỡ thông tin.",
+    "link": "Xem những thay đổi",
+    "dismiss": "Đóng"
   }
 }

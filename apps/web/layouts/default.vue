@@ -3,6 +3,10 @@
         <!-- Normal document flow: the page scrolls, and the footer sits after the content. -->
         <SkipLink />
         <TopNav class="shrink-0" />
+        <!-- Reads localStorage and today's date, so it only renders in the browser. -->
+        <ClientOnly>
+            <PolicyNotice />
+        </ClientOnly>
 
         <main
             :id="MAIN_CONTENT_ID"

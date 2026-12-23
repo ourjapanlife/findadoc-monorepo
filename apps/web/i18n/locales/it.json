@@ -187,6 +187,7 @@
     "heading": "Informativa sulla privacy",
     "subheading": "Cosa raccogliamo, perché, con chi lo condividiamo e come contattarci riguardo alle tue informazioni.",
     "date": "Data di entrata in vigore: 23 dicembre 2026",
+    "latestChange": "Modifiche del 23 dicembre 2026: la sezione 2 descrive cosa contiene la scheda di un medico e da dove provengono le informazioni, la sezione 4 chiarisce che le schede sono pubbliche e possono essere pubblicate senza il consenso del medico, e la sezione 8 spiega come un medico può far correggere o rimuovere la propria scheda.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Chi siamo",
@@ -1198,5 +1199,11 @@
     "emergencyContraception": "Contraccezione d'emergenza",
     "abortion": "Aborto",
     "genderAffirmingCare": "Cure di affermazione di genere"
+  },
+  "policyNotice": {
+    "label": "Aggiornamento dell'informativa sulla privacy",
+    "message": "Il 23 dicembre 2026 abbiamo aggiornato l'informativa sulla privacy per spiegare come vengono inseriti i medici e come un medico può chiedere di essere rimosso.",
+    "link": "Leggi cosa è cambiato",
+    "dismiss": "Chiudi"
   }
 }

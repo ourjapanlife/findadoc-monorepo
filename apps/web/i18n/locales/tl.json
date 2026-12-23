@@ -139,6 +139,7 @@
     "heading": "Patakaran sa Privacy",
     "subheading": "Ano ang kinokolekta namin, bakit, kanino namin ito ibinabahagi, at paano kami makakausap tungkol sa iyong impormasyon.",
     "date": "Petsa ng bisa: Disyembre 23, 2026",
+    "latestChange": "Mga pagbabago noong Disyembre 23, 2026: sinasabi na ngayon ng seksyon 2 kung ano ang nasa profile ng doktor at kung saan galing ang impormasyon, ng seksyon 4 na pampubliko ang mga profile at maaaring nailista nang walang pahintulot ng doktor, at ng seksyon 8 kung paano hihilingin ng doktor na itama o alisin ang profile.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Sino kami",
@@ -1198,5 +1199,11 @@
     "emergencyContraception": "Emergency na kontrasepsyon",
     "abortion": "Aborsyon",
     "genderAffirmingCare": "Gender-affirming na pangangalaga"
+  },
+  "policyNotice": {
+    "label": "Update sa patakaran sa privacy",
+    "message": "Noong Disyembre 23, 2026, in-update namin ang aming patakaran sa privacy para ipaliwanag kung paano inililista ang mga doktor at kung paano hihilingin ng isang doktor na alisin siya.",
+    "link": "Basahin ang mga pagbabago",
+    "dismiss": "Isara"
   }
 }

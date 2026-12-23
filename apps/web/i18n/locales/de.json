@@ -133,6 +133,7 @@
     "heading": "Datenschutzerklärung",
     "subheading": "Was wir erheben, warum, an wen wir es weitergeben und wie Sie uns zu Ihren Daten erreichen.",
     "date": "Gültig ab: 23. Dezember 2026",
+    "latestChange": "Änderungen vom 23. Dezember 2026: Abschnitt 2 beschreibt jetzt, was ein Arzteintrag enthält und woher die Angaben stammen, Abschnitt 4, dass Einträge öffentlich sind und ohne Einwilligung der Ärztin oder des Arztes entstanden sein können, und Abschnitt 8, wie ein Eintrag berichtigt oder entfernt werden kann.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Wer wir sind",
@@ -1198,5 +1199,11 @@
     "emergencyContraception": "Notfallverhütung",
     "abortion": "Schwangerschaftsabbruch",
     "genderAffirmingCare": "Geschlechtsangleichende Versorgung"
+  },
+  "policyNotice": {
+    "label": "Aktualisierung der Datenschutzerklärung",
+    "message": "Am 23. Dezember 2026 haben wir unsere Datenschutzerklärung aktualisiert. Sie erklärt jetzt, wie Arzteinträge entstehen und wie eine Ärztin oder ein Arzt die Entfernung verlangen kann.",
+    "link": "Änderungen lesen",
+    "dismiss": "Schließen"
   }
 }

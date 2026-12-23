@@ -139,6 +139,7 @@
     "heading": "Política de Privacidade",
     "subheading": "O que coletamos, por que coletamos, com quem compartilhamos e como falar conosco sobre suas informações.",
     "date": "Data de vigência: 23 de dezembro de 2026",
+    "latestChange": "Mudanças de 23 de dezembro de 2026: a seção 2 descreve o que o perfil de um médico mostra e de onde vêm as informações, a seção 4 informa que os perfis são públicos e podem ser publicados sem o consentimento do médico, e a seção 8 explica como um médico pode pedir a correção ou a remoção do perfil.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Quem somos",
@@ -1198,5 +1199,11 @@
     "emergencyContraception": "Contracepção de emergência",
     "abortion": "Aborto",
     "genderAffirmingCare": "Cuidado de afirmação de gênero"
+  },
+  "policyNotice": {
+    "label": "Atualização da política de privacidade",
+    "message": "Em 23 de dezembro de 2026, atualizamos nossa política de privacidade para explicar como os médicos são listados e como um médico pode pedir para ser removido.",
+    "link": "Ver o que mudou",
+    "dismiss": "Fechar"
   }
 }
