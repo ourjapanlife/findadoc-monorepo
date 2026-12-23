@@ -232,7 +232,7 @@
   "privacyPage": {
     "heading": "Privacy Policy",
     "subheading": "What we collect, why we collect it, who we share it with, and how to reach us about your information.",
-    "date": "Effective date: December 10, 2026",
+    "date": "Effective date: December 23, 2026",
     "sections": {
       "whoWeAre": {
         "heading": "1. Who we are",
@@ -243,9 +243,10 @@
         "p1": "Searching the directory: you can search without an account. We receive your search terms, filters, and language. Your language, theme, and recent filters are saved in your own browser.",
         "p2": "Clinics near you: if you tap Near me, your browser asks whether to share your location. It is used on your device to sort clinics by distance. We do not receive it, and it is not saved. If the map is open, it moves to your area, so Google Maps loads the map of that area, as it does for any place you view on the map.",
         "p3": "Suggesting a clinic or doctor: we receive what you enter, such as a Google Maps link, names, languages spoken, and notes. Please do not include your own health information.",
-        "p4": "Booking an appointment: when a clinic takes booking requests through Find a Doc, Japan, we collect what its form asks for. This can include your name, email address, phone number, date of birth, gender, the reason for your visit, the time you choose, and files such as a photo of you and of your health insurance card or eligibility certificate. Booking is offered only to people who are in Japan when they send the request.",
-        "p5": "The reason for your visit is health information, which the APPI treats as special care-required personal information. We collect it only when you submit the form yourself, after you tick a box consenting to us collecting it and passing it to the clinic you chose. We record when you gave that consent.",
-        "p6": "Accounts and technical information: moderators and clinic staff sign in through Auth0, which gives us their name, email address, and an account identifier. Our servers record IP addresses and request details to keep the service running and to prevent abuse."
+        "p4": "Doctors and clinics in the directory: to help patients find care in their language, we publish information about clinics and the doctors who work there. For a doctor, that is their name, specialties, the languages they speak, the clinics where they work, a short note for patients, and their gender when a public source states it. It comes from the clinic's own website, public lists from the Ministry of Health, Labour and Welfare and from prefectures, suggestions from visitors that a moderator checks, and the doctors and clinics themselves. We do not publish a doctor's personal contact details or health information.",
+        "p5": "Booking an appointment: when a clinic takes booking requests through Find a Doc, Japan, we collect what its form asks for. This can include your name, email address, phone number, date of birth, gender, the reason for your visit, the time you choose, and files such as a photo of you and of your health insurance card or eligibility certificate. Booking is offered only to people who are in Japan when they send the request.",
+        "p6": "The reason for your visit is health information, which the APPI treats as special care-required personal information. We collect it only when you submit the form yourself, after you tick a box consenting to us collecting it and passing it to the clinic you chose. We record when you gave that consent.",
+        "p7": "Accounts and technical information: moderators and clinic staff sign in through Auth0, which gives us their name, email address, and an account identifier. Our servers record IP addresses and request details to keep the service running and to prevent abuse."
       },
       "use": {
         "heading": "3. How we use it",
@@ -256,7 +257,7 @@
         "p1": "The clinic you book with receives your request, your answers, and your files, and handles them under its own obligations as a medical provider.",
         "p2": "Service providers run parts of the service for us and may use the information only to do so: Amazon Web Services (hosting, database, file storage, and email, in Tokyo), Auth0 by Okta (sign-in), Sentry (error reports, without names or email addresses), Umami (visit counts and which search filters are used, without cookies or personal data), Google Maps (the map on search results), and Google Ads and Google Analytics (only after you accept cookies).",
         "p3": "Google, Auth0, and Sentry may process information outside Japan, mainly in the United States. We choose providers that protect personal information to a standard equivalent to the APPI. Contact us for details about a provider and the country involved.",
-        "p4": "We disclose personal information to others only with your consent, or when the law requires it."
+        "p4": "We publish the directory information described in section 2 on our site, where anyone can read it. Apart from that, we disclose personal information to others only with your consent, or when the law requires it."
       },
       "retention": {
         "heading": "5. How long we keep it",
@@ -277,7 +278,8 @@
       },
       "rights": {
         "heading": "8. Your rights",
-        "p1": "Under the APPI you can ask us to disclose the personal information we hold about you, to correct it, to stop using it, to delete it, or to stop sharing it with others. Email contact{'@'}findadoc.jp. We may first need to confirm who you are. You can also cancel a booking yourself with the private link in your confirmation email."
+        "p1": "Under the APPI you can ask us to disclose the personal information we hold about you, to correct it, to stop using it, to delete it, or to stop sharing it with others. Email contact{'@'}findadoc.jp. We may first need to confirm who you are. You can also cancel a booking yourself with the private link in your confirmation email.",
+        "p2": "If you are a doctor listed in the directory, you can ask us to correct your profile, to tell you where its information came from, or to remove it. Email contact{'@'}findadoc.jp. We take a profile down while we look into a removal request, and once you ask us not to list you, we will not list you again."
       },
       "children": {
         "heading": "9. Children",

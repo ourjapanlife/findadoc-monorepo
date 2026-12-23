@@ -1,6 +1,6 @@
 # Privacy policy
 
-This is a short guide for agents and readers. The policy people agree to is https://www.findadoc.jp/privacypolicy, and it wins where this summary is shorter. The Japanese version, https://www.findadoc.jp/ja-JP/privacypolicy, governs if any version differs. Effective date published there: December 10, 2026.
+This is a short guide for agents and readers. The policy people agree to is https://www.findadoc.jp/privacypolicy, and it wins where this summary is shorter. The Japanese version, https://www.findadoc.jp/ja-JP/privacypolicy, governs if any version differs. Effective date published there: December 23, 2026.
 
 ## Who we are
 
@@ -13,13 +13,14 @@ NPO法人Find a Doc Japan, a specified non-profit corporation in Tokyo (corporat
 - Suggesting a clinic or doctor: what the visitor enters, such as a Google Maps link, names, languages and notes.
 - Booking: when a clinic takes requests through the site, what its form asks for. That can include name, email, phone, date of birth, gender, the reason for the visit, the chosen time, and files such as a photo and an insurance card. Booking is only for people in Japan.
 - The reason for a visit is health information (special care-required personal information under the APPI). It is collected only after the visitor ticks a consent box, and the time of consent is recorded.
+- Doctors and clinics in the directory: to help patients find care in their language, we publish each doctor's name, specialties, languages, the clinics where they work, a short note for patients, and their gender when a public source states it. It comes from the clinic's own website, public lists from the Ministry of Health, Labour and Welfare and from prefectures, visitor suggestions a moderator checks, and the doctors and clinics themselves. We do not publish a doctor's personal contact details or health information.
 - Moderators and clinic staff sign in through Auth0. Servers record IP addresses and request details to run the service and prevent abuse.
 
 ## How it is used and shared
 
 The information runs the directory, sends a booking request to the chosen clinic, emails the visitor about it, lets clinic staff manage their bookings, fixes errors and prevents abuse. Advertising is measured only after the visitor accepts cookies. We do not sell personal information or use it to personalise ads.
 
-The booked clinic receives the request, answers and files. Service providers run parts of the service: Amazon Web Services (hosting, database, files and email, in Tokyo), Auth0 (sign-in), Sentry (error reports without names or emails), Umami (visit counts and which search filters are used, without cookies or personal data), Google Maps, and Google Ads and Google Analytics after cookie consent. Some process data outside Japan, mainly in the United States. Otherwise we disclose personal information only with consent or when the law requires it.
+The booked clinic receives the request, answers and files. Service providers run parts of the service: Amazon Web Services (hosting, database, files and email, in Tokyo), Auth0 (sign-in), Sentry (error reports without names or emails), Umami (visit counts and which search filters are used, without cookies or personal data), Google Maps, and Google Ads and Google Analytics after cookie consent. Some process data outside Japan, mainly in the United States. The directory information is published on the site for anyone to read. Otherwise we disclose personal information only with consent or when the law requires it.
 
 ## How long it is kept
 
@@ -34,6 +35,6 @@ Google Ads and Google Analytics load only after the visitor accepts, and Cookie 
 
 Information is encrypted in transit. Moderators cannot see bookings. Only the booked clinic's staff see a booking, and only their own clinic's.
 
-Under the APPI a person can ask us to disclose, correct, stop using, delete or stop sharing their information. Visitors from the EEA, the UK and Switzerland also have GDPR rights, set out on the page. A parent or guardian should book for a child. A booking can be cancelled with the private link in its confirmation email.
+Under the APPI a person can ask us to disclose, correct, stop using, delete or stop sharing their information. A listed doctor can ask us to correct their profile, say where its information came from, or remove it. We take the profile down while we look into a removal request, and do not list the doctor again once they ask us not to. Visitors from the EEA, the UK and Switzerland also have GDPR rights, set out on the page. A parent or guardian should book for a child. A booking can be cancelled with the private link in its confirmation email.
 
 Questions and requests go to contact@findadoc.jp. The organisation and its registration details are on https://www.findadoc.jp/npo.
