@@ -544,6 +544,31 @@ export const useHealthcareProfessionalsStore = defineStore(
             return serverResponse
         }
 
+        /**
+         * Deletes the professional permanently, for a request to erase their data. Admins only; it cannot be
+         * undone. On success the professional leaves the store and the list.
+         */
+        async function deleteHealthcareProfessional(professionalId: string): Promise<ServerResponse<boolean>> {
+            const response = await graphQLClientRequestWithRetry<Mutation>(
+                gqlClient.request.bind(gqlClient),
+                deleteHealthcareProfessionalGqlMutation,
+                { id: professionalId },
+                { abortAfterMs: 15000 }
+            )
+            const deleted = response.data?.deleteHealthcareProfessional?.isSuccessful === true
+
+            if (!hasServerErrors(response) && deleted) {
+                if (selectedHealthcareProfessionalId.value === professionalId) {
+                    selectedHealthcareProfessionalData.value = undefined
+                }
+                healthcareProfessionalsData.value = healthcareProfessionalsData.value
+                    .filter(professional => professional.id !== professionalId)
+                await loadHealthcareProfessionalList()
+            }
+
+            return { ...response, data: deleted }
+        }
+
         function setArchiveFilter(value: ArchiveFilter) {
             archiveFilter.value = value
             currentOffset.value = 0
@@ -632,6 +657,7 @@ export const useHealthcareProfessionalsStore = defineStore(
             updateHealthcareProfessional,
             selectedHealthcareProfessionalId,
             setHealthcareProfessionalArchived,
+            deleteHealthcareProfessional,
             archiveFilter,
             setArchiveFilter,
             healthcareProfessionalSectionFields,
@@ -670,6 +696,14 @@ const archiveHealthcareProfessionalGqlMutation = gql`
 mutation Mutation($id: ID!, $reason: String!) {
   archiveHealthcareProfessional(id: $id, reason: $reason) {
     ${professionalSelection}
+  }
+}
+`
+
+const deleteHealthcareProfessionalGqlMutation = gql`
+mutation Mutation($id: ID!) {
+  deleteHealthcareProfessional(id: $id) {
+    isSuccessful
   }
 }
 `

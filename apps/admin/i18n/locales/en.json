@@ -370,7 +370,14 @@
         "facilityUnhiddenSuccessfully": "Facility unhidden. It is in the public directory again.",
         "unhideConfirmationFacility": "Show the facility {facility} (ID: {id}) in the public directory again?",
         "hiddenBannerTitle": "Hidden",
-        "hiddenBannerFacility": "This facility is left out of the public directory. It still takes bookings."
+        "hiddenBannerFacility": "This facility is left out of the public directory. It still takes bookings.",
+        "delete": "Delete permanently",
+        "deleteTitleHealthcareProfessional": "Delete this healthcare professional permanently?",
+        "deleteExplanationHealthcareProfessional": "The healthcare professional {healthcareProfessional} (ID: {id}) and everything we hold about them will be deleted: their profile, clinic links, clinic site entry, the submissions that name them, and their details in the change history. This cannot be undone.\n\nUse this only for a request to erase their data. To take a profile down for now, archive it instead.\n\nBefore you delete, write down where the profile came from if you need to tell the person.",
+        "deleteTypeToConfirm": "Type {word} to confirm",
+        "deleteButtonText": "Delete permanently",
+        "healthcareProfessionalDeletedSuccessfully": "Healthcare professional deleted permanently.",
+        "professionalHasUpcomingBookings": "This healthcare professional cannot be deleted while they have upcoming bookings ({count}). Each one must be declined, cancelled, or past first."
     },
     "modEditSubmissionTopbar": {
         "update": "Update",

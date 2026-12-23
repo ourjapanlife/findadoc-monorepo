@@ -95,6 +95,17 @@
                 >
                     {{ t('modEditFacilityOrHPTopbar.archive') }}
                 </button>
+                <!-- Admins only: the API refuses everyone else, and moderators archive instead. -->
+                <button
+                    v-if="canDeleteSelected"
+                    type="button"
+                    :class="[buttonBaseClass, actionButtonClass, buttonDangerClass, buttonPaddingClass]"
+                    data-testid="mod-edit-hp-topbar-delete"
+                    :disabled="pending || !selectedRecordLoaded"
+                    @click="deleteDialogOpen = true"
+                >
+                    {{ t('modEditFacilityOrHPTopbar.delete') }}
+                </button>
             </div>
         </div>
         <p
@@ -166,6 +177,14 @@
             @cancel="archiveDialogOpen = false"
             @confirm="reason => run('archive', () => archiveSelected(reason))"
         />
+        <ModDeleteDialog
+            :open="deleteDialogOpen"
+            :title="t('modEditFacilityOrHPTopbar.deleteTitleHealthcareProfessional')"
+            :message="deleteDialogMessage"
+            :pending="isPending('delete')"
+            @cancel="deleteDialogOpen = false"
+            @confirm="run('delete', deleteSelected)"
+        />
     </div>
 </template>
 
@@ -177,6 +196,9 @@ import { usePendingAction } from '~/composables/usePendingAction'
 import ButtonSpinner from '@findadoc/web-base/components/common/ButtonSpinner.vue'
 import ModCopyId from '~/components/moderation/ModCopyId.vue'
 import ModArchiveDialog from '~/components/moderation/ModArchiveDialog.vue'
+import ModDeleteDialog from '~/components/moderation/ModDeleteDialog.vue'
+import { useCurrentUserAccessStore } from '~/stores/currentUserAccessStore'
+import { ADMIN_SCOPE } from '~/utils/adminAccess'
 import { isArchived, isHidden } from '~/utils/archive'
 import { useRouter } from 'vue-router'
 import { useI18n } from '#imports'
@@ -572,6 +594,42 @@ const openUnhideConfirmation = () => {
         textConfirm: t('modEditFacilityOrHPTopbar.unhide'),
         textCancel: t('common.cancel')
     })
+}
+
+const accessStore = useCurrentUserAccessStore()
+const deleteDialogOpen = ref(false)
+
+const canDeleteSelected = computed(() => moderationScreenStore.editHealthcareProfessionalScreenIsActive()
+  && accessStore.hasScope(ADMIN_SCOPE.purgeHealthcareProfessionals))
+
+const deleteDialogMessage = computed(() => t('modEditFacilityOrHPTopbar.deleteExplanationHealthcareProfessional', {
+    id: selectedId.value,
+    healthcareProfessional: bilingualName(
+        formatHealthcareProfessionalName(healthcareProfessionalsStore.selectedHealthcareProfessionalData?.names, Locale.EnUs),
+        formatHealthcareProfessionalName(healthcareProfessionalsStore.selectedHealthcareProfessionalData?.names, Locale.JaJp)
+    )
+}))
+
+/** Deletes the open professional for good, then returns to the list. */
+const deleteSelected = async () => {
+    const listSection = moderationSectionForScreen(moderationScreenStore.activeScreen)
+    const response = await healthcareProfessionalsStore.deleteHealthcareProfessional(selectedId.value)
+
+    // Patients with an upcoming visit must hear from the clinic first.
+    const upcoming = response.errors?.find(error => error.code === ErrorCode.PROFESSIONAL_HAS_UPCOMING_BOOKINGS)
+    if (upcoming !== undefined) {
+        toast.error(t('modEditFacilityOrHPTopbar.professionalHasUpcomingBookings', { count: upcoming.count ?? 0 }))
+        return response
+    }
+
+    if (handleModerationResponseErrors(response, toast, t, te)) {
+        return response
+    }
+
+    deleteDialogOpen.value = false
+    toast.success(t('modEditFacilityOrHPTopbar.healthcareProfessionalDeletedSuccessfully'))
+    await leaveToModerationList(router, moderationScreenStore, modalStore, listSection)
+    return response
 }
 
 const navigateBackToList = () => {

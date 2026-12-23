@@ -55,6 +55,8 @@ export enum ErrorCode {
     SMS_NOT_AVAILABLE = 'SMS_NOT_AVAILABLE',
     /** A facility with an upcoming requested or confirmed appointment is not archived. count says how many. */
     FACILITY_HAS_UPCOMING_BOOKINGS = 'FACILITY_HAS_UPCOMING_BOOKINGS',
+    /** A professional with an upcoming requested or confirmed appointment is not deleted. count says how many. */
+    PROFESSIONAL_HAS_UPCOMING_BOOKINGS = 'PROFESSIONAL_HAS_UPCOMING_BOOKINGS',
     /** The facility or professional is already archived. Reload to see the reason. */
     ALREADY_ARCHIVED = 'ALREADY_ARCHIVED',
     /** Unarchive was asked for a facility or professional that is not archived. */
