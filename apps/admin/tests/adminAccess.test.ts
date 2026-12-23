@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
     ADMIN_NAV_ID,
+    ADMIN_SCOPE,
     adminNavEntries,
     canOpenAdminSection,
     hasAdminAppAccess,
@@ -17,9 +18,19 @@ const MODERATOR = [
     'read:submissions', 'write:submissions', 'delete:submissions',
     'read:profile', 'write:posts', 'create:bookings', 'write:listing_claims'
 ]
-const ADMIN = [...MODERATOR, 'read:users', 'write:users', 'delete:users', 'read:logs', 'write:logs', 'write:clinic_memberships']
+const ADMIN = [
+    ...MODERATOR, 'read:users', 'write:users', 'delete:users', 'read:logs', 'write:logs', 'write:clinic_memberships',
+    'purge:healthcareprofessionals'
+]
 const USER = ['read:healthcareprofessionals', 'read:facilities', 'create:submissions', 'create:bookings', 'read:profile']
 const CLINIC_OWNER = ['read:own_clinic_bookings', 'write:own_clinic_bookings', 'write:own_clinic_settings']
+
+describe('permanent delete scope', () => {
+    it('is held by admins and not by moderators', () => {
+        expect(ADMIN).toContain(ADMIN_SCOPE.purgeHealthcareProfessionals)
+        expect(MODERATOR).not.toContain(ADMIN_SCOPE.purgeHealthcareProfessionals)
+    })
+})
 
 describe('admin app access', () => {
     it('opens for moderators and admins', () => {

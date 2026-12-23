@@ -36,6 +36,7 @@ import * as interpreterService from './services/interpreterService.js'
 import * as paymentSettingsService from './services/paymentSettingsService.js'
 import * as taxonomyService from './services/taxonomyService.js'
 import * as archiveService from './services/archiveService.js'
+import * as professionalDeletionService from './services/professionalDeletionService.js'
 import * as facilityVisibilityService from './services/facilityVisibilityService.js'
 import * as claimService from './listing/claimService.js'
 import * as listingService from './listing/listingService.js'
@@ -817,6 +818,14 @@ const resolvers = {
             id: string
         }, context: UserContext): Promise<ProfessionalParent> => {
             const result = await archiveService.unarchiveHealthcareProfessional(args.id, context.user.sub)
+
+            convertErrorsToGqlErrors(result)
+            return result.data
+        }),
+        deleteHealthcareProfessional: withScope(Scope['purge:healthcareprofessionals'], async (_parent: unknown, args: {
+            id: string
+        }, context: UserContext): Promise<gqlType.DeleteResult> => {
+            const result = await professionalDeletionService.deleteHealthcareProfessional(args.id, context.user.sub)
 
             convertErrorsToGqlErrors(result)
             return result.data

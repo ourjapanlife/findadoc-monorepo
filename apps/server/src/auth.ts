@@ -26,6 +26,8 @@ export enum Scope {
     'read:healthcareprofessionals' = 'read:healthcareprofessionals',
     'write:healthcareprofessionals' = 'write:healthcareprofessionals',
     'delete:healthcareprofessionals' = 'delete:healthcareprofessionals',
+    // Delete a professional permanently, for a request to erase their data. Admins only: moderators archive.
+    'purge:healthcareprofessionals' = 'purge:healthcareprofessionals',
     'read:facilities' = 'read:facilities',
     'write:facilities' = 'write:facilities',
     'delete:facilities' = 'delete:facilities',
@@ -60,6 +62,9 @@ export enum Scope {
 // and staff reach their own clinic's bookings through clinic_memberships (src/booking/access.ts).
 const ALL_CLINIC_SCOPES: readonly Scope[] = [Scope['write:clinic_memberships']]
 
+// Only the Admin role holds these, in every environment. A token scope or another role cannot grant them.
+const ADMIN_ROLE_SCOPES: readonly Scope[] = [Scope['purge:healthcareprofessionals']]
+
 // Removed scopes. An Auth0 token may still name them; they are dropped.
 const RETIRED_SCOPES: readonly string[] = [
     'read:bookings', 'write:clinic_availability', 'read:reservations', 'write:reservations'
@@ -84,7 +89,8 @@ const roleScopes: Record<Role, Scope[]> = {
         Scope['read:profile'], 
         Scope['write:posts'],
         Scope['read:logs'], Scope['write:logs'],
-        Scope['create:bookings'], Scope['write:clinic_memberships'], Scope['write:listing_claims']
+        Scope['create:bookings'], Scope['write:clinic_memberships'], Scope['write:listing_claims'],
+        Scope['purge:healthcareprofessionals']
     ],
     [Role.Moderator]: [
         Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],
@@ -155,6 +161,10 @@ export function getEffectiveScopes(user: User | null | undefined): Scope[] {
         || (!envVariables.isProduction() && currentUserRoles.includes(Role.Dev))
     if (!keepsAllClinics) {
         merged = merged.filter(scope => !ALL_CLINIC_SCOPES.includes(scope))
+    }
+
+    if (!currentUserRoles.includes(Role.Admin)) {
+        merged = merged.filter(scope => !ADMIN_ROLE_SCOPES.includes(scope))
     }
 
     if (envVariables.isProduction() &&
