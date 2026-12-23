@@ -17,15 +17,23 @@
             </p>
             <button
                 type="button"
-                class="-my-1 flex size-8 shrink-0 items-center justify-center rounded-full text-lg leading-none
-                text-primary-text-muted hover:bg-accent-bg hover:text-primary-text
-                focus-visible:outline-2 focus-visible:outline-primary"
+                class="btn btn-ghost btn-sm -my-1 -mr-2 shrink-0 px-2 text-primary-text"
                 :aria-label="t('policyNotice.dismiss')"
                 :title="t('policyNotice.dismiss')"
                 data-testid="policy-notice-dismiss"
                 @click="dismiss"
             >
-                <span aria-hidden="true">×</span>
+                <!-- The same cross as the site's dialogs, so it reads as a close button. -->
+                <svg
+                    class="size-5 stroke-current"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                >
+                    <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
             </button>
         </div>
     </section>
