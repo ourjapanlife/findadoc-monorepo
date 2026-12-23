@@ -138,7 +138,8 @@
   "privacyPage": {
     "heading": "Politique de confidentialité",
     "subheading": "Ce que nous collectons, pourquoi, avec qui nous le partageons, et comment nous contacter au sujet de vos informations.",
-    "date": "Date d'entrée en vigueur : 10 décembre 2026",
+    "date": "Date d'entrée en vigueur : 23 décembre 2026",
+    "latestChange": "Modifications du 23 décembre 2026 : la section 2 décrit le contenu d'une fiche de médecin et sa provenance, la section 4 précise que les fiches sont publiques et peuvent être publiées sans le consentement du médecin, et la section 8 explique comment un médecin peut faire corriger ou retirer sa fiche.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Qui nous sommes",
@@ -149,9 +150,10 @@
         "p1": "Recherche dans l'annuaire : vous pouvez chercher sans compte. Nous recevons vos termes de recherche, vos filtres et votre langue. Votre langue, votre thème et vos filtres récents sont enregistrés dans votre propre navigateur.",
         "p2": "Cliniques près de chez vous : si vous touchez « Près de moi », votre navigateur vous demande si vous voulez partager votre position. Elle sert, sur votre appareil, à trier les cliniques par distance. Nous ne la recevons pas et elle n'est pas enregistrée. Si la carte est ouverte, elle se déplace vers votre secteur : Google Maps charge alors la carte de ce secteur, comme pour tout endroit que vous affichez sur la carte.",
         "p3": "Suggestion d'une clinique ou d'un médecin : nous recevons ce que vous saisissez, par exemple un lien Google Maps, des noms, les langues parlées et des remarques. N'y mettez pas d'informations sur votre propre santé.",
-        "p4": "Prise de rendez-vous : lorsqu'une clinique reçoit des demandes de rendez-vous via Find a Doc, Japan, nous collectons ce que son formulaire demande. Cela peut inclure votre nom, votre adresse e-mail, votre numéro de téléphone, votre date de naissance, votre genre, le motif de consultation, l'horaire choisi et des fichiers comme une photo de vous et de votre carte d'assurance maladie ou de votre certificat d'éligibilité. La prise de rendez-vous n'est proposée qu'aux personnes qui se trouvent au Japon au moment de l'envoi de la demande.",
-        "p5": "Le motif de consultation est une information de santé, que l'APPI considère comme une information personnelle nécessitant une attention particulière. Nous ne la collectons que lorsque vous envoyez vous-même le formulaire, après avoir coché une case par laquelle vous consentez à ce que nous la collections et la transmettions à la clinique choisie. Nous enregistrons la date et l'heure de ce consentement.",
-        "p6": "Comptes et informations techniques : les modérateurs et le personnel des cliniques se connectent via Auth0, qui nous transmet leur nom, leur adresse e-mail et un identifiant de compte. Nos serveurs enregistrent les adresses IP et le détail des requêtes pour assurer le fonctionnement du service et prévenir les abus."
+        "p4": "Médecins et cliniques de l'annuaire : pour aider les patients à trouver des soins dans leur langue, nous publions des informations sur les cliniques et les médecins qui y travaillent. Pour un médecin, il s'agit de son nom, de ses diplômes, de ses spécialités, des langues qu'il parle, des cliniques où il exerce, d'une courte note pour les patients et de son genre lorsqu'une source publique l'indique. Ces informations proviennent du site web de la clinique, des listes publiques du ministère de la Santé, du Travail et des Affaires sociales (MHLW) et des préfectures, de suggestions de visiteurs vérifiées par un modérateur, et des médecins et cliniques eux-mêmes. Nous ne publions ni les coordonnées personnelles ni les informations de santé d'un médecin.",
+        "p5": "Prise de rendez-vous : lorsqu'une clinique reçoit des demandes de rendez-vous via Find a Doc, Japan, nous collectons ce que son formulaire demande. Cela peut inclure votre nom, votre adresse e-mail, votre numéro de téléphone, votre date de naissance, votre genre, le motif de consultation, l'horaire choisi et des fichiers comme une photo de vous et de votre carte d'assurance maladie ou de votre certificat d'éligibilité. La prise de rendez-vous n'est proposée qu'aux personnes qui se trouvent au Japon au moment de l'envoi de la demande.",
+        "p6": "Le motif de consultation est une information de santé, que l'APPI considère comme une information personnelle nécessitant une attention particulière. Nous ne la collectons que lorsque vous envoyez vous-même le formulaire, après avoir coché une case par laquelle vous consentez à ce que nous la collections et la transmettions à la clinique choisie. Nous enregistrons la date et l'heure de ce consentement.",
+        "p7": "Comptes et informations techniques : les modérateurs et le personnel des cliniques se connectent via Auth0, qui nous transmet leur nom, leur adresse e-mail et un identifiant de compte. Nos serveurs enregistrent les adresses IP et le détail des requêtes pour assurer le fonctionnement du service et prévenir les abus."
       },
       "use": {
         "heading": "3. Comment nous les utilisons",
@@ -162,7 +164,7 @@
         "p1": "La clinique auprès de laquelle vous prenez rendez-vous reçoit votre demande, vos réponses et vos fichiers, et les traite selon ses propres obligations de professionnel de santé.",
         "p2": "Des prestataires font fonctionner une partie du service pour nous et ne peuvent utiliser les informations qu'à cette fin : Amazon Web Services (hébergement, base de données, stockage de fichiers et e-mail, à Tokyo), Auth0 by Okta (connexion), Sentry (rapports d'erreurs, sans nom ni adresse e-mail), Umami (comptage des visites et des filtres de recherche utilisés, sans cookie ni donnée personnelle), Google Maps (la carte des résultats de recherche), ainsi que Google Ads et Google Analytics (uniquement après acceptation des cookies).",
         "p3": "Google, Auth0 et Sentry peuvent traiter des informations hors du Japon, principalement aux États-Unis. Nous choisissons des prestataires qui protègent les informations personnelles à un niveau équivalent à l'APPI. Contactez-nous pour obtenir des précisions sur un prestataire et le pays concerné.",
-        "p4": "Nous ne communiquons des informations personnelles à des tiers qu'avec votre consentement ou lorsque la loi l'exige."
+        "p4": "Nous publions sur notre site, ainsi que via notre API publique et notre serveur MCP, où chacun peut les consulter, les informations de l'annuaire décrites à la section 2. Il se peut que nous n'ayons pas demandé son consentement à un médecin avant de le référencer. En dehors de cela, nous ne communiquons des informations personnelles à des tiers qu'avec votre consentement ou lorsque la loi l'exige."
       },
       "retention": {
         "heading": "5. Durée de conservation",
@@ -183,7 +185,8 @@
       },
       "rights": {
         "heading": "8. Vos droits",
-        "p1": "En vertu de l'APPI, vous pouvez nous demander de vous communiquer les informations personnelles que nous détenons sur vous, de les corriger, de cesser de les utiliser, de les supprimer ou de cesser de les partager. Écrivez à contact{'@'}findadoc.jp. Nous pourrons d'abord vous demander de confirmer votre identité. Vous pouvez aussi annuler un rendez-vous vous-même grâce au lien privé de votre e-mail de confirmation."
+        "p1": "En vertu de l'APPI, vous pouvez nous demander de vous communiquer les informations personnelles que nous détenons sur vous, de les corriger, de cesser de les utiliser, de les supprimer ou de cesser de les partager. Écrivez à contact{'@'}findadoc.jp. Nous pourrons d'abord vous demander de confirmer votre identité. Vous pouvez aussi annuler un rendez-vous vous-même grâce au lien privé de votre e-mail de confirmation.",
+        "p2": "Si vous êtes un médecin présent dans l'annuaire, vous pouvez nous demander de corriger votre profil, de vous indiquer ce que nous savons de l'origine de ses informations ou de le supprimer. Écrivez à contact{'@'}findadoc.jp. Nous retirons le profil pendant l'examen d'une demande de suppression, et une fois que vous nous avez demandé de ne pas vous référencer, nous ne vous référençons plus sciemment."
       },
       "children": {
         "heading": "9. Enfants",
@@ -1196,5 +1199,12 @@
     "emergencyContraception": "Contraception d'urgence",
     "abortion": "Avortement (IVG)",
     "genderAffirmingCare": "Soins d'affirmation de genre"
+  },
+  "policyNotice": {
+    "label": "Mise à jour de la politique de confidentialité",
+    "message": "Le 23 décembre 2026, nous avons mis à jour notre politique de confidentialité pour expliquer comment les médecins sont référencés et comment un médecin peut demander à être retiré.",
+    "short": "Nous avons mis à jour notre politique de confidentialité.",
+    "link": "Voir les modifications",
+    "dismiss": "Fermer"
   }
 }

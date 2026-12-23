@@ -2,6 +2,11 @@
     <div class="flex min-h-dvh w-full flex-col bg-primary-bg font-sans text-primary-text">
         <!-- Normal document flow: the page scrolls, and the footer sits after the content. -->
         <SkipLink />
+        <!-- Reads localStorage and today's date, so it only renders in the browser.
+            Above the sticky nav, so it scrolls away with the page. -->
+        <ClientOnly>
+            <PolicyNotice />
+        </ClientOnly>
         <TopNav class="shrink-0" />
 
         <main

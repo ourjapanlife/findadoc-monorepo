@@ -138,7 +138,8 @@
   "privacyPage": {
     "heading": "Chính sách bảo mật",
     "subheading": "Chúng tôi thu thập gì, vì sao, chia sẻ với ai, và cách liên hệ với chúng tôi về thông tin của bạn.",
-    "date": "Ngày hiệu lực: 10 tháng 12 năm 2026",
+    "date": "Ngày hiệu lực: 23 tháng 12 năm 2026",
+    "latestChange": "Thay đổi ngày 23 tháng 12 năm 2026: mục 2 nêu hồ sơ bác sĩ gồm những gì và thông tin lấy từ đâu, mục 4 nêu hồ sơ được công khai và có thể được đăng mà chưa có sự đồng ý của bác sĩ, và mục 8 giải thích cách bác sĩ yêu cầu sửa hoặc gỡ hồ sơ.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Chúng tôi là ai",
@@ -149,9 +150,10 @@
         "p1": "Tìm kiếm danh bạ: bạn có thể tìm kiếm mà không cần tài khoản. Chúng tôi nhận từ khóa, bộ lọc và ngôn ngữ của bạn. Ngôn ngữ, giao diện và các bộ lọc gần đây được lưu trong chính trình duyệt của bạn.",
         "p2": "Phòng khám gần bạn: khi bạn chạm vào Gần tôi, trình duyệt sẽ hỏi bạn có muốn chia sẻ vị trí không. Vị trí được dùng trên thiết bị của bạn để sắp xếp phòng khám theo khoảng cách. Chúng tôi không nhận được vị trí đó, và vị trí không được lưu. Nếu bản đồ đang mở, bản đồ sẽ di chuyển đến khu vực của bạn, nên Google Maps sẽ tải bản đồ của khu vực đó, giống như với bất kỳ nơi nào bạn xem trên bản đồ.",
         "p3": "Đề xuất phòng khám hoặc bác sĩ: chúng tôi nhận những gì bạn nhập, như liên kết Google Maps, tên, ngôn ngữ sử dụng và ghi chú. Vui lòng không đưa thông tin sức khỏe của chính bạn.",
-        "p4": "Đặt lịch hẹn: khi một phòng khám nhận yêu cầu đặt lịch qua Find a Doc, Japan, chúng tôi thu thập những gì mẫu của họ yêu cầu. Thông tin này có thể gồm họ tên, email, số điện thoại, ngày sinh, giới tính, lý do khám, thời gian bạn chọn, và các tệp như ảnh của bạn và ảnh thẻ bảo hiểm y tế hoặc giấy xác nhận tư cách. Dịch vụ đặt lịch chỉ dành cho người đang ở Nhật Bản tại thời điểm gửi yêu cầu.",
-        "p5": "Lý do khám là thông tin sức khỏe, được APPI coi là thông tin cá nhân cần lưu ý đặc biệt. Chúng tôi chỉ thu thập khi bạn tự gửi mẫu, sau khi bạn đánh dấu ô đồng ý để chúng tôi thu thập và chuyển thông tin này cho phòng khám bạn đã chọn. Chúng tôi ghi lại thời điểm bạn đồng ý.",
-        "p6": "Tài khoản và thông tin kỹ thuật: người kiểm duyệt và nhân viên phòng khám đăng nhập qua Auth0, cho chúng tôi biết tên, email và mã định danh tài khoản. Máy chủ ghi lại địa chỉ IP và chi tiết yêu cầu để duy trì dịch vụ và ngăn lạm dụng."
+        "p4": "Bác sĩ và phòng khám trong danh bạ: để giúp người bệnh tìm nơi khám bằng ngôn ngữ của mình, chúng tôi công bố thông tin về các phòng khám và bác sĩ làm việc tại đó. Với bác sĩ, thông tin gồm họ tên, học vị, chuyên khoa, ngôn ngữ sử dụng, các phòng khám nơi họ làm việc, một ghi chú ngắn cho người bệnh, và giới tính khi một nguồn công khai có ghi. Thông tin này lấy từ trang web của chính phòng khám, các danh sách công khai của Bộ Y tế, Lao động và Phúc lợi (MHLW) và các tỉnh, đề xuất của khách truy cập đã được người kiểm duyệt xem xét, và từ chính bác sĩ và phòng khám. Chúng tôi không công bố thông tin liên lạc cá nhân hay thông tin sức khỏe của bác sĩ.",
+        "p5": "Đặt lịch hẹn: khi một phòng khám nhận yêu cầu đặt lịch qua Find a Doc, Japan, chúng tôi thu thập những gì mẫu của họ yêu cầu. Thông tin này có thể gồm họ tên, email, số điện thoại, ngày sinh, giới tính, lý do khám, thời gian bạn chọn, và các tệp như ảnh của bạn và ảnh thẻ bảo hiểm y tế hoặc giấy xác nhận tư cách. Dịch vụ đặt lịch chỉ dành cho người đang ở Nhật Bản tại thời điểm gửi yêu cầu.",
+        "p6": "Lý do khám là thông tin sức khỏe, được APPI coi là thông tin cá nhân cần lưu ý đặc biệt. Chúng tôi chỉ thu thập khi bạn tự gửi mẫu, sau khi bạn đánh dấu ô đồng ý để chúng tôi thu thập và chuyển thông tin này cho phòng khám bạn đã chọn. Chúng tôi ghi lại thời điểm bạn đồng ý.",
+        "p7": "Tài khoản và thông tin kỹ thuật: người kiểm duyệt và nhân viên phòng khám đăng nhập qua Auth0, cho chúng tôi biết tên, email và mã định danh tài khoản. Máy chủ ghi lại địa chỉ IP và chi tiết yêu cầu để duy trì dịch vụ và ngăn lạm dụng."
       },
       "use": {
         "heading": "3. Cách chúng tôi sử dụng",
@@ -162,7 +164,7 @@
         "p1": "Phòng khám bạn đặt lịch nhận yêu cầu, câu trả lời và tệp của bạn, và xử lý theo nghĩa vụ riêng của họ với tư cách cơ sở y tế.",
         "p2": "Các nhà cung cấp dịch vụ vận hành một phần dịch vụ cho chúng tôi và chỉ được dùng thông tin cho mục đích đó: Amazon Web Services (lưu trữ, cơ sở dữ liệu, lưu tệp và email, tại Tokyo), Auth0 by Okta (đăng nhập), Sentry (báo lỗi, không kèm tên hay email), Umami (đếm lượt truy cập và các bộ lọc tìm kiếm được dùng, không dùng cookie và không có dữ liệu cá nhân), Google Maps (bản đồ trong kết quả tìm kiếm), cùng Google Ads và Google Analytics (chỉ sau khi bạn chấp nhận cookie).",
         "p3": "Google, Auth0 và Sentry có thể xử lý thông tin bên ngoài Nhật Bản, chủ yếu tại Hoa Kỳ. Chúng tôi chọn nhà cung cấp bảo vệ thông tin cá nhân ở mức tương đương APPI. Hãy liên hệ để biết chi tiết về nhà cung cấp và quốc gia liên quan.",
-        "p4": "Chúng tôi chỉ tiết lộ thông tin cá nhân cho người khác khi có sự đồng ý của bạn hoặc khi pháp luật yêu cầu."
+        "p4": "Chúng tôi công bố trên trang web, cũng như qua API công khai và máy chủ MCP của chúng tôi, nơi ai cũng có thể đọc, thông tin danh bạ được mô tả ở mục 2. Có thể chúng tôi chưa xin sự đồng ý của bác sĩ trước khi đưa họ vào danh bạ. Ngoài ra, chúng tôi chỉ cung cấp thông tin cá nhân cho người khác khi có sự đồng ý của bạn, hoặc khi pháp luật yêu cầu."
       },
       "retention": {
         "heading": "5. Thời gian lưu giữ",
@@ -183,7 +185,8 @@
       },
       "rights": {
         "heading": "8. Quyền của bạn",
-        "p1": "Theo APPI, bạn có thể yêu cầu chúng tôi công bố thông tin cá nhân của bạn mà chúng tôi lưu giữ, sửa, ngừng sử dụng, xóa, hoặc ngừng chia sẻ cho người khác. Gửi email tới contact{'@'}findadoc.jp. Chúng tôi có thể cần xác minh danh tính của bạn trước. Bạn cũng có thể tự hủy lịch hẹn bằng liên kết riêng trong email xác nhận."
+        "p1": "Theo APPI, bạn có thể yêu cầu chúng tôi công bố thông tin cá nhân của bạn mà chúng tôi lưu giữ, sửa, ngừng sử dụng, xóa, hoặc ngừng chia sẻ cho người khác. Gửi email tới contact{'@'}findadoc.jp. Chúng tôi có thể cần xác minh danh tính của bạn trước. Bạn cũng có thể tự hủy lịch hẹn bằng liên kết riêng trong email xác nhận.",
+        "p2": "Nếu bạn là bác sĩ có tên trong danh bạ, bạn có thể yêu cầu chúng tôi sửa hồ sơ, cho biết những gì chúng tôi biết về nguồn của thông tin, hoặc gỡ hồ sơ. Gửi email đến contact{'@'}findadoc.jp. Chúng tôi tạm gỡ hồ sơ trong khi xem xét yêu cầu gỡ bỏ, và sau khi bạn yêu cầu không đưa tên mình lên, chúng tôi sẽ không cố ý đưa lên lại."
       },
       "children": {
         "heading": "9. Trẻ em",
@@ -1196,5 +1199,12 @@
     "emergencyContraception": "Tránh thai khẩn cấp",
     "abortion": "Phá thai",
     "genderAffirmingCare": "Chăm sóc khẳng định giới"
+  },
+  "policyNotice": {
+    "label": "Cập nhật chính sách quyền riêng tư",
+    "message": "Ngày 23 tháng 12 năm 2026, chúng tôi đã cập nhật chính sách quyền riêng tư để giải thích cách bác sĩ được đưa vào danh bạ và cách bác sĩ yêu cầu gỡ thông tin.",
+    "short": "Chúng tôi đã cập nhật chính sách quyền riêng tư.",
+    "link": "Xem những thay đổi",
+    "dismiss": "Đóng"
   }
 }

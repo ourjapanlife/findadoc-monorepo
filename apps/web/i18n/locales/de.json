@@ -132,7 +132,8 @@
   "privacyPage": {
     "heading": "Datenschutzerklärung",
     "subheading": "Was wir erheben, warum, an wen wir es weitergeben und wie Sie uns zu Ihren Daten erreichen.",
-    "date": "Gültig ab: 10. Dezember 2026",
+    "date": "Gültig ab: 23. Dezember 2026",
+    "latestChange": "Änderungen vom 23. Dezember 2026: Abschnitt 2 beschreibt jetzt, was ein Arzteintrag enthält und woher die Angaben stammen, Abschnitt 4, dass Einträge öffentlich sind und ohne Einwilligung der Ärztin oder des Arztes entstanden sein können, und Abschnitt 8, wie ein Eintrag berichtigt oder entfernt werden kann.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Wer wir sind",
@@ -143,9 +144,10 @@
         "p1": "Suche im Verzeichnis: Sie können ohne Konto suchen. Wir erhalten Ihre Suchbegriffe, Filter und Sprache. Ihre Sprache, Ihr Design und Ihre letzten Filter werden in Ihrem eigenen Browser gespeichert.",
         "p2": "Praxen in Ihrer Nähe: Wenn Sie auf „In meiner Nähe“ tippen, fragt Ihr Browser, ob Sie Ihren Standort teilen möchten. Er wird auf Ihrem Gerät verwendet, um Praxen nach Entfernung zu sortieren. Wir erhalten ihn nicht, und er wird nicht gespeichert. Ist die Karte geöffnet, bewegt sie sich zu Ihrer Umgebung, sodass Google Maps die Karte dieser Umgebung lädt, wie bei jedem Ort, den Sie auf der Karte ansehen.",
         "p3": "Vorschlag einer Praxis oder eines Arztes: Wir erhalten Ihre Eingaben, etwa einen Google-Maps-Link, Namen, gesprochene Sprachen und Notizen. Bitte geben Sie keine Angaben zu Ihrer eigenen Gesundheit an.",
-        "p4": "Terminanfrage: Wenn eine Praxis Terminanfragen über Find a Doc, Japan annimmt, erheben wir, was ihr Formular abfragt. Dazu können Ihr Name, Ihre E-Mail-Adresse, Telefonnummer, Ihr Geburtsdatum, Ihr Geschlecht, der Besuchsgrund, die gewählte Zeit sowie Dateien wie ein Foto von Ihnen und von Ihrer Krankenversicherungskarte oder Berechtigungsbescheinigung gehören. Terminanfragen bieten wir nur Personen an, die sich beim Absenden in Japan befinden.",
-        "p5": "Der Besuchsgrund ist eine Gesundheitsangabe, die das APPI als besonders schutzbedürftige personenbezogene Information einstuft. Wir erheben sie nur, wenn Sie das Formular selbst absenden, nachdem Sie per Häkchen eingewilligt haben, dass wir sie erheben und an die gewählte Praxis weitergeben. Wir speichern, wann Sie diese Einwilligung erteilt haben.",
-        "p6": "Konten und technische Daten: Moderatoren und Praxispersonal melden sich über Auth0 an, wodurch wir Name, E-Mail-Adresse und eine Kontokennung erhalten. Unsere Server protokollieren IP-Adressen und Anfragedetails, um den Dienst zu betreiben und Missbrauch zu verhindern."
+        "p4": "Ärztinnen, Ärzte und Praxen im Verzeichnis: Damit Patientinnen und Patienten Behandlung in ihrer Sprache finden, veröffentlichen wir Angaben zu Praxen und den dort tätigen Ärztinnen und Ärzten. Bei einer Ärztin oder einem Arzt sind das Name, akademische Grade, Fachgebiete, gesprochene Sprachen, die Praxen, in denen sie arbeiten, ein kurzer Hinweis für Patienten und das Geschlecht, wenn eine öffentliche Quelle es nennt. Die Angaben stammen von der eigenen Website der Praxis, aus öffentlichen Listen des Gesundheitsministeriums (MHLW) und der Präfekturen, aus Vorschlägen von Besuchern, die ein Moderator prüft, und von den Ärztinnen, Ärzten und Praxen selbst. Private Kontaktdaten oder Gesundheitsdaten von Ärztinnen und Ärzten veröffentlichen wir nicht.",
+        "p5": "Terminanfrage: Wenn eine Praxis Terminanfragen über Find a Doc, Japan annimmt, erheben wir, was ihr Formular abfragt. Dazu können Ihr Name, Ihre E-Mail-Adresse, Telefonnummer, Ihr Geburtsdatum, Ihr Geschlecht, der Besuchsgrund, die gewählte Zeit sowie Dateien wie ein Foto von Ihnen und von Ihrer Krankenversicherungskarte oder Berechtigungsbescheinigung gehören. Terminanfragen bieten wir nur Personen an, die sich beim Absenden in Japan befinden.",
+        "p6": "Der Besuchsgrund ist eine Gesundheitsangabe, die das APPI als besonders schutzbedürftige personenbezogene Information einstuft. Wir erheben sie nur, wenn Sie das Formular selbst absenden, nachdem Sie per Häkchen eingewilligt haben, dass wir sie erheben und an die gewählte Praxis weitergeben. Wir speichern, wann Sie diese Einwilligung erteilt haben.",
+        "p7": "Konten und technische Daten: Moderatoren und Praxispersonal melden sich über Auth0 an, wodurch wir Name, E-Mail-Adresse und eine Kontokennung erhalten. Unsere Server protokollieren IP-Adressen und Anfragedetails, um den Dienst zu betreiben und Missbrauch zu verhindern."
       },
       "use": {
         "heading": "3. Wofür wir sie nutzen",
@@ -156,7 +158,7 @@
         "p1": "Die Praxis, bei der Sie einen Termin anfragen, erhält Ihre Anfrage, Ihre Antworten und Ihre Dateien und verarbeitet sie nach ihren eigenen Pflichten als medizinischer Leistungserbringer.",
         "p2": "Dienstleister betreiben Teile des Dienstes für uns und dürfen die Daten nur dafür nutzen: Amazon Web Services (Hosting, Datenbank, Dateispeicher und E-Mail, in Tokio), Auth0 by Okta (Anmeldung), Sentry (Fehlerberichte, ohne Namen oder E-Mail-Adressen), Umami (Besuchszählung und welche Suchfilter genutzt werden, ohne Cookies und ohne personenbezogene Daten), Google Maps (die Karte in den Suchergebnissen) sowie Google Ads und Google Analytics (nur nachdem Sie Cookies akzeptiert haben).",
         "p3": "Google, Auth0 und Sentry verarbeiten Daten möglicherweise außerhalb Japans, vor allem in den USA. Wir wählen Anbieter, die personenbezogene Daten auf einem dem APPI gleichwertigen Niveau schützen. Fragen Sie uns nach Einzelheiten zu einem Anbieter und dem betroffenen Land.",
-        "p4": "Wir geben personenbezogene Daten nur mit Ihrer Einwilligung oder aufgrund gesetzlicher Pflicht an andere weiter."
+        "p4": "Die in Abschnitt 2 beschriebenen Verzeichnisangaben veröffentlichen wir auf unserer Website und über unsere öffentliche API und unseren MCP-Server, wo sie jeder lesen kann. Möglicherweise haben wir eine Ärztin oder einen Arzt vor der Aufnahme nicht um Einwilligung gebeten. Darüber hinaus geben wir personenbezogene Daten nur mit Ihrer Einwilligung oder aufgrund gesetzlicher Pflichten an andere weiter."
       },
       "retention": {
         "heading": "5. Wie lange wir sie speichern",
@@ -177,7 +179,8 @@
       },
       "rights": {
         "heading": "8. Ihre Rechte",
-        "p1": "Nach dem APPI können Sie verlangen, dass wir Ihnen die über Sie gespeicherten personenbezogenen Daten offenlegen, sie berichtigen, ihre Nutzung einstellen, sie löschen oder ihre Weitergabe beenden. Schreiben Sie an contact{'@'}findadoc.jp. Gegebenenfalls müssen wir zuerst Ihre Identität prüfen. Einen Termin können Sie auch selbst über den privaten Link in Ihrer Bestätigungs-E-Mail stornieren."
+        "p1": "Nach dem APPI können Sie verlangen, dass wir Ihnen die über Sie gespeicherten personenbezogenen Daten offenlegen, sie berichtigen, ihre Nutzung einstellen, sie löschen oder ihre Weitergabe beenden. Schreiben Sie an contact{'@'}findadoc.jp. Gegebenenfalls müssen wir zuerst Ihre Identität prüfen. Einen Termin können Sie auch selbst über den privaten Link in Ihrer Bestätigungs-E-Mail stornieren.",
+        "p2": "Wenn Sie als Ärztin oder Arzt im Verzeichnis stehen, können Sie verlangen, dass wir Ihr Profil berichtigen, Ihnen mitteilen, was wir über die Herkunft der Angaben wissen, oder es entfernen. Schreiben Sie an contact{'@'}findadoc.jp. Während wir einen Löschantrag prüfen, nehmen wir das Profil offline, und wenn Sie uns bitten, Sie nicht aufzuführen, nehmen wir Sie nicht wissentlich wieder auf."
       },
       "children": {
         "heading": "9. Kinder",
@@ -1196,5 +1199,12 @@
     "emergencyContraception": "Notfallverhütung",
     "abortion": "Schwangerschaftsabbruch",
     "genderAffirmingCare": "Geschlechtsangleichende Versorgung"
+  },
+  "policyNotice": {
+    "label": "Aktualisierung der Datenschutzerklärung",
+    "message": "Am 23. Dezember 2026 haben wir unsere Datenschutzerklärung aktualisiert. Sie erklärt jetzt, wie Arzteinträge entstehen und wie eine Ärztin oder ein Arzt die Entfernung verlangen kann.",
+    "short": "Wir haben unsere Datenschutzerklärung aktualisiert.",
+    "link": "Änderungen lesen",
+    "dismiss": "Schließen"
   }
 }
