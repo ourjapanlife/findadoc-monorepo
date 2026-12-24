@@ -2877,6 +2877,14 @@ type Mutation {
   """Bring an archived healthcare professional back. Clears the archive reason."""
   unarchiveHealthcareProfessional(id: ID!): HealthcareProfessional!
 
+  """
+  Permanently delete a healthcare professional, for a request to erase their data. Admins only; it
+  cannot be undone. It removes the professional, their facility links, the submissions that name them,
+  and their details in earlier audit log values. Refused with PROFESSIONAL_HAS_UPCOMING_BOOKINGS while
+  they have an upcoming appointment.
+  """
+  deleteHealthcareProfessional(id: ID!): DeleteResult!
+
   """Create a new facility record."""
   createFacility(input: CreateFacilityInput!): Facility!
 

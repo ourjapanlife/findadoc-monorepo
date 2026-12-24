@@ -7,13 +7,13 @@ export type PrivacySection = { id: string, paragraphs: number, anchor?: string }
 
 export const PRIVACY_SECTIONS: readonly PrivacySection[] = [
     { id: 'whoWeAre', paragraphs: 1 },
-    { id: 'collect', paragraphs: 7 },
+    { id: 'collect', paragraphs: 8 },
     { id: 'use', paragraphs: 1 },
     { id: 'share', paragraphs: 5 },
     { id: 'retention', paragraphs: 5 },
     { id: 'cookies', paragraphs: 3, anchor: 'cookies' },
     { id: 'security', paragraphs: 1 },
-    { id: 'rights', paragraphs: 1 },
+    { id: 'rights', paragraphs: 2 },
     { id: 'children', paragraphs: 1 },
     { id: 'changes', paragraphs: 1 },
     { id: 'gdpr', paragraphs: 3, anchor: 'gdpr' },

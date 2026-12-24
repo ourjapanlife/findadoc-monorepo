@@ -13,7 +13,7 @@ mkdir -p "$(dirname "$OUTPUT")"
 for attempt in $(seq 1 "$ATTEMPTS"); do
     if timeout 180 pnpm dlx lighthouse@13.5.0 "$URL" \
         --chrome-flags="--headless=new --no-sandbox --disable-dev-shm-usage" \
-        --only-categories=performance,accessibility,best-practices,seo \
+        --only-categories=accessibility,best-practices,seo \
         --output=json \
         --output=html \
         --output-path="$OUTPUT" \

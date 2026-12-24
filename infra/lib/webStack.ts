@@ -112,8 +112,9 @@ export function siteRules(domainName = 'findadoc.jp'): CfnApp.CustomRuleProperty
         { source: '/stats.js', target: 'https://cloud.umami.is/script.js', status: '200' },
         { source: '/api/send', target: 'https://gateway.umami.is/api/send', status: '200' },
         // A missing markdown file gets the markdown 404, so a `.md` URL never returns HTML, even under a
-        // client route such as `/book/<*>`. `<*>` works only at the end of a source, so this one is a regular
-        // expression. Existing twins are served before any rule.
+        // client route such as `/u/<*>`. A redirect still wins: `/book/x.md` moves to the book app. `<*>`
+        // works only at the end of a source, so this one is a regular expression. Existing twins are served
+        // before any rule.
         { source: MISSING_MARKDOWN_SOURCE, target: '/404.md', status: '404-200' },
         ...movedPageRules(),
         ...clientRules,

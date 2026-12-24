@@ -2082,6 +2082,13 @@ export type Mutation = {
   deleteClinicAvailabilityWindow: DeleteResult;
   /** Remove an interpreter. Refused while an upcoming visit holds them (INTERPRETER_HAS_BOOKINGS). */
   deleteClinicInterpreter: DeleteResult;
+  /**
+   * Permanently delete a healthcare professional, for a request to erase their data. Admins only; it
+   * cannot be undone. It removes the professional, their facility links, the submissions that name them,
+   * and their details in earlier audit log values. Refused with PROFESSIONAL_HAS_UPCOMING_BOOKINGS while
+   * they have an upcoming appointment.
+   */
+  deleteHealthcareProfessional: DeleteResult;
   /** Delete a submission by ID. */
   deleteSubmission: DeleteResult;
   /**
@@ -2279,6 +2286,11 @@ export type MutationDeleteClinicAvailabilityWindowArgs = {
 
 
 export type MutationDeleteClinicInterpreterArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type MutationDeleteHealthcareProfessionalArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -4959,6 +4971,7 @@ export type MutationResolvers<ContextType = any, ParentType extends ResolversPar
   deleteClinicAvailabilityClosure?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicAvailabilityClosureArgs, 'id'>>;
   deleteClinicAvailabilityWindow?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicAvailabilityWindowArgs, 'id'>>;
   deleteClinicInterpreter?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteClinicInterpreterArgs, 'id'>>;
+  deleteHealthcareProfessional?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteHealthcareProfessionalArgs, 'id'>>;
   deleteSubmission?: Resolver<ResolversTypes['DeleteResult'], ParentType, ContextType, RequireFields<MutationDeleteSubmissionArgs, 'id'>>;
   hideFacility?: Resolver<ResolversTypes['Facility'], ParentType, ContextType, RequireFields<MutationHideFacilityArgs, 'id' | 'reason'>>;
   inviteClinicMember?: Resolver<ResolversTypes['ClinicMember'], ParentType, ContextType, RequireFields<MutationInviteClinicMemberArgs, 'input'>>;

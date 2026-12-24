@@ -21,6 +21,13 @@
                     {{ t('privacyPage.date') }}
                 </p>
                 <p
+                    id="latest-change"
+                    data-testid="privacy-latest-change"
+                    class="text-sm text-primary-text"
+                >
+                    {{ t('privacyPage.latestChange') }}
+                </p>
+                <p
                     data-testid="privacy-governing-language"
                     class="text-sm text-primary-text-muted"
                 >

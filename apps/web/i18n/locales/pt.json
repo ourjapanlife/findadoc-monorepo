@@ -128,7 +128,8 @@
     "copyright": "NPO法人Find a Doc Japan",
     "exploreHeading": "Explorar",
     "communityHeading": "Comunidade",
-    "legalHeading": "Informações legais"
+    "legalHeading": "Informações legais",
+    "followUs": "Siga-nos"
   },
   "hamburgerMenu": {
     "languageDropdownTitle": "Idioma:",
@@ -137,7 +138,8 @@
   "privacyPage": {
     "heading": "Política de Privacidade",
     "subheading": "O que coletamos, por que coletamos, com quem compartilhamos e como falar conosco sobre suas informações.",
-    "date": "Data de vigência: 19 de dezembro de 2026",
+    "date": "Data de vigência: 24 de dezembro de 2026",
+    "latestChange": "Mudanças de 23 de dezembro de 2026: a seção 2 descreve o que o perfil de um médico mostra e de onde vêm as informações, a seção 4 informa que os perfis são públicos e podem ser publicados sem o consentimento do médico, e a seção 8 explica como um médico pode pedir a correção ou a remoção do perfil. Em 24 de dezembro de 2026, as seções 2, 4 e 5 foram atualizadas para incluir as mensagens de texto sobre agendamentos.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Quem somos",
@@ -148,10 +150,11 @@
         "p1": "Busca no diretório: você pode buscar sem conta. Recebemos seus termos de busca, filtros e idioma. Seu idioma, tema e filtros recentes ficam salvos no seu próprio navegador.",
         "p2": "Clínicas perto de você: se você tocar em Perto de mim, o navegador pergunta se você quer compartilhar sua localização. Ela é usada no seu aparelho para ordenar as clínicas por distância. Nós não a recebemos, e ela não é salva. Se o mapa estiver aberto, ele se move para a sua área, e o Google Maps carrega o mapa dessa área, como acontece com qualquer lugar que você vê no mapa.",
         "p3": "Sugestão de clínica ou médico: recebemos o que você informa, como um link do Google Maps, nomes, idiomas falados e observações. Não inclua informações sobre a sua própria saúde.",
-        "p4": "Agendamento de consulta: quando uma clínica recebe pedidos de agendamento pelo Find a Doc, Japan, coletamos o que o formulário dela pede. Isso pode incluir seu nome, e-mail, telefone, data de nascimento, gênero, o motivo da consulta, o horário escolhido e arquivos como uma foto sua e do seu cartão do seguro de saúde ou certificado de elegibilidade. O agendamento é oferecido apenas a quem está no Japão no momento do envio do pedido.",
-        "p5": "O motivo da consulta é uma informação de saúde, que a APPI trata como informação pessoal que exige cuidado especial. Só a coletamos quando você mesmo envia o formulário, depois de marcar uma caixa consentindo que a coletemos e a repassemos à clínica escolhida. Registramos quando você deu esse consentimento.",
-        "p6": "Contas e informações técnicas: moderadores e equipe das clínicas entram pelo Auth0, que nos fornece nome, e-mail e um identificador de conta. Nossos servidores registram endereços IP e detalhes das requisições para manter o serviço funcionando e evitar abusos.",
-        "p7": "Mensagens de texto: se a clínica oferecer e você marcar SMS ao agendar, usamos o número de telefone informado para enviar mensagens sobre esse agendamento: um código de uso único que confirma o número, um comprovante com o seu link particular do agendamento, um link para os dados de pagamento quando a consulta precisa ser paga antes, e a resposta da clínica, com a observação dela, se houver. A mensagem traz o nome da clínica e o horário da consulta, então quem puder ler as mensagens do seu telefone saberá que você tem uma consulta ali. As mensagens não trazem nenhuma outra resposta sua."
+        "p4": "Médicos e clínicas no diretório: para ajudar pacientes a encontrar atendimento no próprio idioma, publicamos informações sobre clínicas e os médicos que trabalham nelas. Para um médico, isso inclui nome, títulos acadêmicos, especialidades, idiomas que fala, as clínicas onde atende, uma breve nota para pacientes e o gênero quando uma fonte pública o informa. Essas informações vêm do site da própria clínica, de listas públicas do Ministério da Saúde, Trabalho e Bem-Estar (MHLW) e das províncias, de sugestões de visitantes verificadas por um moderador e dos próprios médicos e clínicas. Não publicamos contatos pessoais nem informações de saúde de médicos.",
+        "p5": "Agendamento de consulta: quando uma clínica recebe pedidos de agendamento pelo Find a Doc, Japan, coletamos o que o formulário dela pede. Isso pode incluir seu nome, e-mail, telefone, data de nascimento, gênero, o motivo da consulta, o horário escolhido e arquivos como uma foto sua e do seu cartão do seguro de saúde ou certificado de elegibilidade. O agendamento é oferecido apenas a quem está no Japão no momento do envio do pedido.",
+        "p6": "O motivo da consulta é uma informação de saúde, que a APPI trata como informação pessoal que exige cuidado especial. Só a coletamos quando você mesmo envia o formulário, depois de marcar uma caixa consentindo que a coletemos e a repassemos à clínica escolhida. Registramos quando você deu esse consentimento.",
+        "p7": "Contas e informações técnicas: moderadores e equipe das clínicas entram pelo Auth0, que nos fornece nome, e-mail e um identificador de conta. Nossos servidores registram endereços IP e detalhes das requisições para manter o serviço funcionando e evitar abusos.",
+        "p8": "Mensagens de texto: se a clínica oferecer e você marcar SMS ao agendar, usamos o número de telefone informado para enviar mensagens sobre esse agendamento: um código de uso único que confirma o número, um comprovante com o seu link particular do agendamento, um link para os dados de pagamento quando a consulta precisa ser paga antes, e a resposta da clínica, com a observação dela, se houver. A mensagem traz o nome da clínica e o horário da consulta, então quem puder ler as mensagens do seu telefone saberá que você tem uma consulta ali. As mensagens não trazem nenhuma outra resposta sua."
       },
       "use": {
         "heading": "3. Como usamos",
@@ -162,7 +165,7 @@
         "p1": "A clínica com quem você agenda recebe seu pedido, suas respostas e seus arquivos, e os trata conforme suas próprias obrigações como prestadora de serviços de saúde.",
         "p2": "Prestadores de serviço operam partes do serviço para nós e só podem usar as informações para isso: Amazon Web Services (hospedagem, banco de dados, armazenamento de arquivos e e-mail, em Tóquio), Auth0 by Okta (login), Sentry (relatórios de erro, sem nomes ou e-mails), Umami (contagem de visitas e dos filtros de busca usados, sem cookies nem dados pessoais), Google Maps (o mapa nos resultados de busca) e Google Ads e Google Analytics (somente depois que você aceitar cookies).",
         "p3": "Google, Auth0 e Sentry podem tratar informações fora do Japão, principalmente nos Estados Unidos. Escolhemos prestadores que protegem informações pessoais em padrão equivalente à APPI. Fale conosco para saber detalhes sobre um prestador e o país envolvido.",
-        "p4": "Só divulgamos informações pessoais a terceiros com seu consentimento ou quando a lei exige.",
+        "p4": "Publicamos em nosso site e por meio da nossa API pública e do nosso servidor MCP, onde qualquer pessoa pode ler, as informações do diretório descritas na seção 2. Talvez não tenhamos pedido o consentimento do médico antes de listá-lo. Fora isso, só divulgamos informações pessoais a terceiros com o seu consentimento ou quando a lei exige.",
         "p5": "As mensagens de texto são enviadas pela Amazon Web Services em Tóquio. Para chegar ao seu telefone, a mensagem passa por operadoras de celular e por parceiros da Amazon Web Services, e alguns deles podem estar fora do Japão. Uma mensagem para um número de outro país é entregue por uma operadora desse país."
       },
       "retention": {
@@ -185,7 +188,8 @@
       },
       "rights": {
         "heading": "8. Seus direitos",
-        "p1": "Pela APPI, você pode pedir que divulguemos as informações pessoais que temos sobre você, que as corrijamos, deixemos de usá-las, as excluamos ou deixemos de compartilhá-las com outros. Escreva para contact{'@'}findadoc.jp. Talvez precisemos confirmar sua identidade antes. Você também pode cancelar um agendamento pelo link privado no seu e-mail de confirmação."
+        "p1": "Pela APPI, você pode pedir que divulguemos as informações pessoais que temos sobre você, que as corrijamos, deixemos de usá-las, as excluamos ou deixemos de compartilhá-las com outros. Escreva para contact{'@'}findadoc.jp. Talvez precisemos confirmar sua identidade antes. Você também pode cancelar um agendamento pelo link privado no seu e-mail de confirmação.",
+        "p2": "Se você é um médico listado no diretório, pode nos pedir para corrigir seu perfil, informar o que sabemos sobre a origem das informações ou removê-lo. Escreva para contact{'@'}findadoc.jp. Retiramos o perfil do ar enquanto analisamos um pedido de remoção e, depois que você pedir para não ser listado, não o listaremos novamente de forma consciente."
       },
       "children": {
         "heading": "9. Crianças",
@@ -1198,5 +1202,12 @@
     "emergencyContraception": "Contracepção de emergência",
     "abortion": "Aborto",
     "genderAffirmingCare": "Cuidado de afirmação de gênero"
+  },
+  "policyNotice": {
+    "label": "Atualização da política de privacidade",
+    "message": "Em 23 de dezembro de 2026, atualizamos nossa política de privacidade para explicar como os médicos são listados e como um médico pode pedir para ser removido.",
+    "short": "Atualizamos nossa política de privacidade.",
+    "link": "Ver o que mudou",
+    "dismiss": "Fechar"
   }
 }

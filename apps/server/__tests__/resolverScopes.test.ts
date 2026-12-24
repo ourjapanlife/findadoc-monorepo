@@ -9,6 +9,7 @@ import {
     Scope,
     canReadArchivedFacilities,
     canReadArchivedProfessionals,
+    getEffectiveScopes,
     withAnyScope,
     withScope,
     type UserContext
@@ -436,9 +437,8 @@ describe('archive scopes', () => {
         }
     )
 
-    it('removes the hard-delete mutations', () => {
+    it('has no hard delete for facilities', () => {
         expect(Object.keys(resolvers.Mutation)).not.toContain('deleteFacility')
-        expect(Object.keys(resolvers.Mutation)).not.toContain('deleteHealthcareProfessional')
     })
 
     it.each([
@@ -448,6 +448,43 @@ describe('archive scopes', () => {
         const archived = { filters: { archive: ArchiveFilter.Archived } }
 
         await expect(Promise.resolve().then(() => query(name)({}, archived, anonymousContext, info)))
+            .rejects.toMatchObject(unauthorized)
+    })
+})
+
+describe('deleteHealthcareProfessional scope', () => {
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    const deleteProfessional = resolvers.Mutation.deleteHealthcareProfessional as AnyResolver
+    const args = { id: 'not-a-uuid' }
+    const withRoles = (roles: Role[], scope = ''): UserContext => ({ user: { ...fakeIdentity(), roles, scope } })
+
+    it('lets an admin through to validation', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+
+        await expect(Promise.resolve().then(() => deleteProfessional({}, args, withRoles([Role.Admin]), info)))
+            .rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+    })
+
+    it.each([
+        ['a moderator', [Role.Moderator]],
+        ['a developer', [Role.Dev]],
+        ['a signed-in user', [Role.User]]
+    ])('refuses %s', async (_who, roles) => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+
+        await expect(Promise.resolve().then(() => deleteProfessional({}, args, withRoles(roles), info)))
+            .rejects.toMatchObject(unauthorized)
+    })
+
+    it('refuses a moderator whose token names the scope', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const context = withRoles([Role.Moderator], Scope['purge:healthcareprofessionals'])
+
+        expect(getEffectiveScopes(context.user)).not.toContain(Scope['purge:healthcareprofessionals'])
+        await expect(Promise.resolve().then(() => deleteProfessional({}, args, context, info)))
             .rejects.toMatchObject(unauthorized)
     })
 })

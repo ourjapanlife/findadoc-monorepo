@@ -128,7 +128,8 @@
     "copyright": "NPO法人Find a Doc Japan",
     "exploreHeading": "Tuklasin",
     "communityHeading": "Komunidad",
-    "legalHeading": "Impormasyong legal"
+    "legalHeading": "Impormasyong legal",
+    "followUs": "I-follow kami"
   },
   "hamburgerMenu": {
     "languageDropdownTitle": "Lengwahe:",
@@ -137,7 +138,8 @@
   "privacyPage": {
     "heading": "Patakaran sa Privacy",
     "subheading": "Ano ang kinokolekta namin, bakit, kanino namin ito ibinabahagi, at paano kami makakausap tungkol sa iyong impormasyon.",
-    "date": "Petsa ng bisa: Disyembre 19, 2026",
+    "date": "Petsa ng bisa: Disyembre 24, 2026",
+    "latestChange": "Mga pagbabago noong Disyembre 23, 2026: sinasabi na ngayon ng seksyon 2 kung ano ang nasa profile ng doktor at kung saan galing ang impormasyon, ng seksyon 4 na pampubliko ang mga profile at maaaring nailista nang walang pahintulot ng doktor, at ng seksyon 8 kung paano hihilingin ng doktor na itama o alisin ang profile. Noong Disyembre 24, 2026, in-update ang mga seksyon 2, 4, at 5 para isama ang mga text message tungkol sa mga booking.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Sino kami",
@@ -148,10 +150,11 @@
         "p1": "Paghahanap sa direktoryo: makakapaghanap ka nang walang account. Natatanggap namin ang iyong mga hinahanap, filter, at wika. Nakatago sa sarili mong browser ang iyong wika, tema, at mga kamakailang filter.",
         "p2": "Mga klinikang malapit sa iyo: kapag pinindot mo ang Malapit sa akin, tatanungin ng iyong browser kung ibabahagi mo ang iyong lokasyon. Ginagamit ito sa iyong device para ayusin ang mga klinika ayon sa layo. Hindi namin ito natatanggap, at hindi ito sine-save. Kung bukas ang mapa, lilipat ito sa iyong lugar, kaya ilo-load ng Google Maps ang mapa ng lugar na iyon, gaya ng anumang lugar na tinitingnan mo sa mapa.",
         "p3": "Pagmumungkahi ng klinika o doktor: natatanggap namin ang inilagay mo, gaya ng link ng Google Maps, mga pangalan, mga wikang sinasalita, at mga tala. Huwag isama ang sarili mong impormasyong pangkalusugan.",
-        "p4": "Pag-book ng appointment: kapag tumatanggap ang isang klinika ng mga kahilingan sa booking sa pamamagitan ng Find a Doc, Japan, kinokolekta namin ang hinihingi ng form nito. Maaaring kasama rito ang iyong pangalan, email address, numero ng telepono, petsa ng kapanganakan, kasarian, dahilan ng pagpapatingin, oras na pinili mo, at mga file gaya ng larawan mo at ng iyong health insurance card o eligibility certificate. Para lang sa mga nasa Japan sa oras ng pagpapadala ng kahilingan ang booking.",
-        "p5": "Ang dahilan ng pagpapatingin ay impormasyong pangkalusugan, na itinuturing ng APPI na special care-required personal information. Kinokolekta lang namin ito kapag ikaw mismo ang nagpasa ng form, matapos mong lagyan ng tsek ang kahong pumapayag kang kolektahin namin ito at ipasa sa klinikang pinili mo. Itinatala namin kung kailan ka pumayag.",
-        "p6": "Mga account at teknikal na impormasyon: nagsa-sign in ang mga moderator at kawani ng klinika sa pamamagitan ng Auth0, na nagbibigay sa amin ng kanilang pangalan, email address, at account identifier. Itinatala ng aming mga server ang mga IP address at detalye ng request para mapanatiling gumagana ang serbisyo at maiwasan ang pang-aabuso.",
-        "p7": "Mga text message: kung nag-aalok nito ang klinika at nilagyan mo ng tsek ang SMS sa pag-book, gagamitin namin ang ibinigay mong numero ng telepono para i-text ka tungkol sa booking na iyon: isang one-time code para kumpirmahin ang numero, resibo na may pribado mong link sa booking, link sa mga detalye ng pagbabayad kapag kailangang magbayad muna, at ang sagot ng klinika, kasama ang tala nito kung mayroon. Nakasaad sa text ang pangalan ng klinika at ang oras ng appointment, kaya malalaman ng sinumang nakakabasa ng mga mensahe sa iyong telepono na may appointment ka roon. Walang ibang sagot mo ang nasa text."
+        "p4": "Mga doktor at klinika sa direktoryo: para matulungan ang mga pasyente na makahanap ng pangangalaga sa sarili nilang wika, inilalathala namin ang impormasyon tungkol sa mga klinika at sa mga doktor na nagtatrabaho roon. Para sa isang doktor, ito ang kanyang pangalan, mga degree, mga espesyalidad, mga wikang sinasalita, mga klinikang pinagtatrabahuhan, maikling tala para sa mga pasyente, at ang kasarian kapag nakasaad ito sa isang pampublikong pinagmulan. Galing ang impormasyong ito sa sariling website ng klinika, sa mga pampublikong listahan ng Ministry of Health, Labour and Welfare (MHLW) at ng mga prefecture, sa mga mungkahi ng mga bisita na sinusuri ng moderator, at sa mga doktor at klinika mismo. Hindi namin inilalathala ang personal na contact details o impormasyong pangkalusugan ng isang doktor.",
+        "p5": "Pag-book ng appointment: kapag tumatanggap ang isang klinika ng mga kahilingan sa booking sa pamamagitan ng Find a Doc, Japan, kinokolekta namin ang hinihingi ng form nito. Maaaring kasama rito ang iyong pangalan, email address, numero ng telepono, petsa ng kapanganakan, kasarian, dahilan ng pagpapatingin, oras na pinili mo, at mga file gaya ng larawan mo at ng iyong health insurance card o eligibility certificate. Para lang sa mga nasa Japan sa oras ng pagpapadala ng kahilingan ang booking.",
+        "p6": "Ang dahilan ng pagpapatingin ay impormasyong pangkalusugan, na itinuturing ng APPI na special care-required personal information. Kinokolekta lang namin ito kapag ikaw mismo ang nagpasa ng form, matapos mong lagyan ng tsek ang kahong pumapayag kang kolektahin namin ito at ipasa sa klinikang pinili mo. Itinatala namin kung kailan ka pumayag.",
+        "p7": "Mga account at teknikal na impormasyon: nagsa-sign in ang mga moderator at kawani ng klinika sa pamamagitan ng Auth0, na nagbibigay sa amin ng kanilang pangalan, email address, at account identifier. Itinatala ng aming mga server ang mga IP address at detalye ng request para mapanatiling gumagana ang serbisyo at maiwasan ang pang-aabuso.",
+        "p8": "Mga text message: kung nag-aalok nito ang klinika at nilagyan mo ng tsek ang SMS sa pag-book, gagamitin namin ang ibinigay mong numero ng telepono para i-text ka tungkol sa booking na iyon: isang one-time code para kumpirmahin ang numero, resibo na may pribado mong link sa booking, link sa mga detalye ng pagbabayad kapag kailangang magbayad muna, at ang sagot ng klinika, kasama ang tala nito kung mayroon. Nakasaad sa text ang pangalan ng klinika at ang oras ng appointment, kaya malalaman ng sinumang nakakabasa ng mga mensahe sa iyong telepono na may appointment ka roon. Walang ibang sagot mo ang nasa text."
       },
       "use": {
         "heading": "3. Paano namin ito ginagamit",
@@ -162,7 +165,7 @@
         "p1": "Natatanggap ng klinikang pinag-book-an mo ang iyong kahilingan, mga sagot, at mga file, at pinangangasiwaan nito ang mga ito ayon sa sarili nitong obligasyon bilang medical provider.",
         "p2": "Ang mga service provider na nagpapatakbo ng bahagi ng serbisyo para sa amin ay maaaring gumamit ng impormasyon para lamang doon: Amazon Web Services (hosting, database, imbakan ng file, at email, sa Tokyo), Auth0 by Okta (sign-in), Sentry (mga ulat ng error, walang pangalan o email address), Umami (bilang ng bisita at kung aling mga filter sa paghahanap ang ginagamit, nang walang cookie o personal na impormasyon), Google Maps (ang mapa sa resulta ng paghahanap), at Google Ads at Google Analytics (pagkatapos mo lang tanggapin ang mga cookie).",
         "p3": "Maaaring iproseso ng Google, Auth0, at Sentry ang impormasyon sa labas ng Japan, pangunahin sa United States. Pumipili kami ng mga provider na nagpoprotekta sa personal na impormasyon sa pamantayang katumbas ng APPI. Makipag-ugnayan sa amin para sa detalye tungkol sa isang provider at sa bansang sangkot.",
-        "p4": "Ibinubunyag lang namin ang personal na impormasyon sa iba kapag may pahintulot ka, o kapag hinihingi ng batas.",
+        "p4": "Inilalathala namin sa aming site at sa pamamagitan ng aming pampublikong API at MCP server, kung saan mababasa ito ng sinuman, ang impormasyon ng direktoryo na inilarawan sa seksyon 2. Maaaring hindi namin hiningi ang pahintulot ng doktor bago siya ilista. Bukod doon, ibinabahagi lang namin ang personal na impormasyon sa iba kapag may pahintulot ka, o kapag hinihingi ng batas.",
         "p5": "Ipinapadala ang mga text message sa pamamagitan ng Amazon Web Services sa Tokyo. Para makarating sa iyong telepono, dumadaan ang text sa mga mobile carrier at sa mga katuwang ng Amazon Web Services, at maaaring nasa labas ng Japan ang ilan sa kanila. Ang text sa numero ng telepono mula sa ibang bansa ay inihahatid ng carrier sa bansang iyon."
       },
       "retention": {
@@ -185,7 +188,8 @@
       },
       "rights": {
         "heading": "8. Ang iyong mga karapatan",
-        "p1": "Sa ilalim ng APPI, maaari mong hilingin sa amin na ibunyag ang personal na impormasyon mo na hawak namin, itama ito, itigil ang paggamit nito, burahin ito, o itigil ang pagbabahagi nito sa iba. Mag-email sa contact{'@'}findadoc.jp. Maaaring kailanganin muna naming kumpirmahin kung sino ka. Maaari mo ring kanselahin ang isang booking gamit ang pribadong link sa iyong email ng kumpirmasyon."
+        "p1": "Sa ilalim ng APPI, maaari mong hilingin sa amin na ibunyag ang personal na impormasyon mo na hawak namin, itama ito, itigil ang paggamit nito, burahin ito, o itigil ang pagbabahagi nito sa iba. Mag-email sa contact{'@'}findadoc.jp. Maaaring kailanganin muna naming kumpirmahin kung sino ka. Maaari mo ring kanselahin ang isang booking gamit ang pribadong link sa iyong email ng kumpirmasyon.",
+        "p2": "Kung ikaw ay doktor na nakalista sa direktoryo, maaari mong hilingin sa amin na itama ang iyong profile, sabihin ang alam namin tungkol sa kung saan galing ang impormasyon nito, o alisin ito. Mag-email sa contact{'@'}findadoc.jp. Inaalis namin ang profile habang sinusuri ang kahilingang alisin ito, at kapag hiniling mong huwag kang ilista, hindi ka na namin sadyang ililista muli."
       },
       "children": {
         "heading": "9. Mga bata",
@@ -1198,5 +1202,12 @@
     "emergencyContraception": "Emergency na kontrasepsyon",
     "abortion": "Aborsyon",
     "genderAffirmingCare": "Gender-affirming na pangangalaga"
+  },
+  "policyNotice": {
+    "label": "Update sa patakaran sa privacy",
+    "message": "Noong Disyembre 23, 2026, in-update namin ang aming patakaran sa privacy para ipaliwanag kung paano inililista ang mga doktor at kung paano hihilingin ng isang doktor na alisin siya.",
+    "short": "In-update namin ang aming patakaran sa privacy.",
+    "link": "Basahin ang mga pagbabago",
+    "dismiss": "Isara"
   }
 }

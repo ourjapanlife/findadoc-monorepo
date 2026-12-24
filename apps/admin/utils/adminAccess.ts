@@ -11,7 +11,9 @@ export const ADMIN_SCOPE = {
     writeClinicMemberships: 'write:clinic_memberships',
     writeListingClaims: 'write:listing_claims',
     readUsers: 'read:users',
-    readLogs: 'read:logs'
+    readLogs: 'read:logs',
+    /** Delete a professional permanently. The API gives it to the Admin role only. */
+    purgeHealthcareProfessionals: 'purge:healthcareprofessionals'
 } as const
 
 export type AdminScope = typeof ADMIN_SCOPE[keyof typeof ADMIN_SCOPE]

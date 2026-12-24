@@ -429,7 +429,8 @@ describe('roleScopes invariant: no accidental changes', () => {
             Scope['read:profile'],
             Scope['write:posts'],
             Scope['read:logs'], Scope['write:logs'],
-            Scope['create:bookings'], Scope['write:clinic_memberships'], Scope['write:listing_claims']
+            Scope['create:bookings'], Scope['write:clinic_memberships'], Scope['write:listing_claims'],
+            Scope['purge:healthcareprofessionals']
         ],
         [Role.Moderator]: [
             Scope['read:healthcareprofessionals'], Scope['write:healthcareprofessionals'], Scope['delete:healthcareprofessionals'],

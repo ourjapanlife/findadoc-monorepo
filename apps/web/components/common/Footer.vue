@@ -23,6 +23,7 @@
                     <p class="max-w-xs text-primary-text-muted">
                         {{ t('about.heroSubheading') }}
                     </p>
+                    <SocialLinks />
                 </div>
 
                 <!-- Explore -->
@@ -91,14 +92,6 @@
                                 :class="footerLink"
                             >GitHub<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></NuxtLink>
                         </li>
-                        <li>
-                            <NuxtLink
-                                :to="LINKEDIN_ORGANIZATION_URL"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                :class="footerLink"
-                            >LinkedIn<span class="sr-only">{{ ` ${t('common.opensInNewTab')}` }}</span></NuxtLink>
-                        </li>
                     </ul>
                 </nav>
 
@@ -165,7 +158,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import SVGSiteLogo from '~/assets/icons/site-logo.svg'
-import { GITHUB_ORGANIZATION_URL, LINKEDIN_ORGANIZATION_URL } from '@findadoc/web-base/utils/site'
+import { GITHUB_ORGANIZATION_URL } from '@findadoc/web-base/utils/site'
 import { useConsent } from '~/composables/useConsent'
 import { CONSENT_SETTINGS_HASH } from '~/utils/consent'
 import { INSURANCE_GUIDE_PATH } from '@findadoc/web-base/utils/japaneseInsurance'

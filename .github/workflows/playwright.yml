@@ -51,7 +51,7 @@ jobs:
       - name: Start and seed the API database
         working-directory: apps/server
         run: |
-          cp .env.dev .env 2>/dev/null || true
+          cp .env.dev .env 2>/dev/null || cp .env.example .env 2>/dev/null || true
           # A registry can rate-limit the Postgres image. Retry the start instead of
           # failing the job before any test runs.
           for attempt in 1 2 3 4 5; do

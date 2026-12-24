@@ -48,7 +48,7 @@ describe('siteRules', () => {
 
     it('serves the markdown 404 for a missing .md URL, and the HTML 404 for anything else', () => {
         for (const path of [
-            '/missing.md', '/ja-JP/about.md', '/guides/nope.md', '/ja-JP/book/missing.md', '/u/someone/notes.md'
+            '/missing.md', '/ja-JP/about.md', '/guides/nope.md', '/u/someone/notes.md'
         ]) {
             assert.deepEqual(firstMatch(path), { source: MISSING_MARKDOWN_SOURCE, target: '/404.md', status: '404-200' })
         }
@@ -136,7 +136,9 @@ describe('siteRules', () => {
         }
         // A clinic hostname's `/book` stays: it bounces to that clinic's Book page.
         assert.equal(firstMatch('/book', 'sample-clinic.findadoc.jp')?.target, '/200.html')
-        assert.equal(firstMatch('/ja-JP/book/missing.md')?.target, '/404.md')
+        // Amplify applies a redirect before a 404-200 rule whatever their order, so a .md path moves too.
+        const bookRule = rules.find(rule => rule.source === '/ja-JP/book/<*>')
+        assert.ok(bookRule && sourcePattern(bookRule.source).test('/ja-JP/book/missing.md'))
     })
 
     it('sends sign-in to the home page, since the site signs nobody in', () => {

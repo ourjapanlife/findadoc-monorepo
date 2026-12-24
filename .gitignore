@@ -14,11 +14,11 @@ yarn.lock
 package-lock.json
 
 .env
-.env.test
-apps/server/.env
+.env.*
+!.env.sample
+!.env.example
+apps/web/.env
 apps/mcp/.env
-!apps/server/.env.dev
-!apps/server/.env.prod
 !apps/web/.env.sample
 !apps/mcp/.env.example
 
