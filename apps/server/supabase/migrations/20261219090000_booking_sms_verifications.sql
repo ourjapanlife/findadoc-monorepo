@@ -7,6 +7,10 @@
 -- sixth. A row holds a phone number, so the daily purge deletes it a day after it was made
 -- (booking/smsVerification.ts), used or not. The rows also count toward the account-wide
 -- SMS budget (booking/sms.ts).
+--
+-- booking_submissions.sms_verified_at: when the request used a code for its SMS number.
+-- Status texts go only to a request that has it, so an opt-in stored without a code never
+-- gets one.
 
 CREATE TABLE booking_sms_verifications (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -28,6 +32,8 @@ CREATE INDEX booking_sms_verifications_created_idx
   ON booking_sms_verifications (created_date);
 
 ALTER TABLE booking_sms_verifications ENABLE ROW LEVEL SECURITY;
+
+ALTER TABLE booking_submissions ADD COLUMN sms_verified_at timestamptz;
 REVOKE ALL ON TABLE booking_sms_verifications FROM PUBLIC, anon, authenticated;
 
 -- The API only. Operator and read-only roles get nothing: this is patient personal data.

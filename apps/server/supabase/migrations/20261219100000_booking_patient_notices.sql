@@ -3,8 +3,9 @@
 -- booking_patient_notices: one row per email or text owed to a patient about a status change.
 -- A decline or a cancel erases the patient's answers in the same transaction, so the notice
 -- is written there too: destination is the email address or E.164 number, and message the
--- rendered email or text. appointment_status is the status the notice reports: a row whose
--- appointment has another status when it is sent is deleted instead. The API sends it after
+-- rendered email or text. appointment_status and appointment_changed_at are the status the
+-- notice reports and when the appointment took it: a row whose appointment has changed status
+-- since, even back to the same one, is deleted instead of sent. The API sends it after
 -- the commit and deletes the row; a scheduled
 -- run retries a failed one with backoff and gives up after a few tries. A send holds the row
 -- lock, and every status change replaces the booking's unsent rows. The daily purge deletes
@@ -15,6 +16,7 @@ CREATE TABLE booking_patient_notices (
   booking_submission_id uuid NOT NULL
     REFERENCES booking_submissions (id) ON UPDATE CASCADE ON DELETE CASCADE,
   appointment_status text NOT NULL,
+  appointment_changed_at timestamptz,
   channel text NOT NULL,
   destination text NOT NULL,
   message jsonb NOT NULL,

@@ -117,6 +117,7 @@ function appointmentQuery() {
             'booking.answers',
             'booking.locale',
             'booking.sms_opt_in',
+            'booking.sms_verified_at',
             sql<string | null>`booking.answers->>'fullName'`.as('patient_name')
         ])
 }
@@ -168,8 +169,9 @@ async function patientStatusNotices(
 ): Promise<PatientNoticeMessage[]> {
     const answers = answersRecord(current.answers)
     const patientEmail = emailFromUnknown(answers.email)
-    // Queued even while SMS is off: the outbox holds the text until SMS is on again.
-    const smsTo = patientSmsDestination(current.sms_opt_in === true, answers.phone)
+    // Only to a number the patient confirmed with a code. Queued even while SMS is off:
+    // the outbox holds the text until SMS is on again.
+    const smsTo = patientSmsDestination(current.sms_opt_in === true && current.sms_verified_at !== null, answers.phone)
     if (patientEmail === undefined && smsTo === undefined) {
         return []
     }
@@ -264,7 +266,7 @@ export async function updateAppointmentStatus(
         }
         if (bookingId !== null) {
             // Written before the erase, in the same commit, so the notice outlives the answers.
-            await replacePatientNotices(transaction, bookingId, next, notices)
+            await replacePatientNotices(transaction, { bookingId, appointmentId: current.id, status: next }, notices)
         }
         if (closesVisit(next) && bookingId !== null) {
             await eraseSubmissionAnswers(transaction, bookingId)
@@ -370,7 +372,11 @@ export async function cancelBookingByToken(input: CancelBookingByTokenInput): Pr
             return false
         }
         // The patient cancelled, so a clinic notice still waiting to be sent no longer holds.
-        await replacePatientNotices(transaction, row.booking_id, APPOINTMENT_STATUS.CANCELLED, [])
+        await replacePatientNotices(
+            transaction,
+            { bookingId: row.booking_id, appointmentId, status: APPOINTMENT_STATUS.CANCELLED },
+            []
+        )
         await eraseSubmissionAnswers(transaction, row.booking_id)
         return true
     })

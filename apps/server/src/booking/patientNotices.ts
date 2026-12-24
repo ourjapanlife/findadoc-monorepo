@@ -1,4 +1,4 @@
-import type { Transaction } from 'kysely'
+import { sql, type Transaction } from 'kysely'
 import { asJsonb } from '../../utils/dbUtils.js'
 import { db } from '../kyselyClient.js'
 import { logger } from '../logger.js'
@@ -51,10 +51,10 @@ function noticeMessage(notice: PatientNoticeMessage): Record<string, string> {
  */
 export async function replacePatientNotices(
     transaction: Transaction<Database>,
-    bookingId: string,
-    appointmentStatus: string,
+    change: { bookingId: string, appointmentId: string, status: string },
     notices: PatientNoticeMessage[]
 ): Promise<void> {
+    const { bookingId } = change
     await transaction.deleteFrom('booking_patient_notices')
         .where('booking_submission_id', '=', bookingId)
         .execute()
@@ -62,7 +62,10 @@ export async function replacePatientNotices(
         await transaction.insertInto('booking_patient_notices')
             .values({
                 booking_submission_id: bookingId,
-                appointment_status: appointmentStatus,
+                appointment_status: change.status,
+                appointment_changed_at: eb => eb.selectFrom('booking_appointments')
+                    .select('status_changed_at')
+                    .where('id', '=', change.appointmentId),
                 channel: notice.channel,
                 destination: notice.destination,
                 message: asJsonb(noticeMessage(notice))
@@ -128,14 +131,23 @@ async function recordFailure(row: NoticeRow, now: Date, transaction: Transaction
     return 'retry'
 }
 
-/** True when the booking's appointment still has the status this notice reports. */
+/**
+ * True when the booking's appointment has not changed status since this notice was written.
+ * The time is compared too, so a change and back (confirmed, pending payment, confirmed) counts.
+ */
 async function noticeIsCurrent(row: NoticeRow, transaction: Transaction<Database>): Promise<boolean> {
-    const appointment = await transaction.selectFrom('booking_appointments')
-        .select('status')
-        .where('booking_submission_id', '=', row.booking_submission_id)
-        .orderBy('created_date', 'desc')
+    const appointment = await transaction.selectFrom('booking_appointments as appointment')
+        .innerJoin(
+            'booking_patient_notices as notice',
+            'notice.booking_submission_id',
+            'appointment.booking_submission_id'
+        )
+        .select('appointment.id')
+        .where('notice.id', '=', row.id)
+        .whereRef('appointment.status', '=', 'notice.appointment_status')
+        .where(sql<boolean>`appointment.status_changed_at is not distinct from notice.appointment_changed_at`)
         .executeTakeFirst()
-    return appointment?.status === row.appointment_status
+    return appointment !== undefined
 }
 
 type RowOutcome = 'sent' | 'retry' | 'gaveUp' | 'stale' | 'skipped'

@@ -360,8 +360,10 @@ export interface BookingSmsVerificationsTable {
 export interface BookingPatientNoticesTable {
     id: Generated<string>
     booking_submission_id: string
-    /** The appointment status the notice reports. Sent only while the appointment still has it. */
+    /** The appointment status the notice reports, and when the appointment took it. */
     appointment_status: string
+    /** Sent only while the appointment's status_changed_at is still this. */
+    appointment_changed_at: string | null
     channel: 'email' | 'sms'
     /** The email address, or the E.164 number for a text. */
     destination: string
@@ -411,6 +413,8 @@ export interface BookingSubmissionsTable {
     notify_email_sent_at: string | null
     /** The patient asked for SMS as well as email. Then the answers may have no email. */
     sms_opt_in: ColumnType<boolean, boolean | undefined, boolean>
+    /** When the request used a code for its SMS number. Status texts need it. */
+    sms_verified_at: ColumnType<string | null, string | null | undefined, string | null>
     cancel_token_hash: string | null
     /** When the patient ticked the health-data consent box. Null on requests sent before it existed. */
     health_data_consented_at: string | null

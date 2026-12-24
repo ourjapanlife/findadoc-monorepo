@@ -63,7 +63,15 @@ Test with your own mobile on the showcase clinic before you tell a clinic it is 
 
 To stop texts, set `SMS_ENABLED=false` and deploy. Queued status texts wait in the outbox, and the API's purge still deletes codes after a day and notices after three days.
 
-Fix forward rather than rolling the API back past this change. The tables `booking_sms_verifications` and `booking_patient_notices` stay, because migrations only go forward, but the purge that empties them and the retry that sends notices are in this code. An older API leaves phone numbers, email addresses, and clinic notes in them with no cleanup, and a status change made by an older API does not replace queued notices. If a rollback cannot be avoided, keep it short. When this code is back, the sender drops any notice whose appointment status has changed, and the purge deletes the rest by age.
+Fix forward rather than rolling the API back past this change. The tables `booking_sms_verifications` and `booking_patient_notices` stay, because migrations only go forward, but the purge that empties them and the retry that sends notices are in this code. An older API leaves phone numbers, email addresses, and clinic notes in them with no cleanup.
+
+An older API also cannot text. When its staff confirm, decline, or cancel a visit, it erases the answers and emails the patient if there is an email, and it writes no outbox row. A patient who asked for SMS only gets nothing, and this code cannot send it later, because the number went with the answers. So once any clinic offers SMS, a rollback is not safe until these steps are done:
+
+1. Turn SMS off for every clinic (`booking_sms`, in the admin app) before you deploy the older API, so no new SMS-only request is made.
+2. Ask each clinic to call, rather than change in the dashboard, any SMS-only patient with an open request, until this code is back.
+3. When this code is back, the sender drops a queued notice whose appointment has changed status since it was written. It compares `status_changed_at` as well as the status, so a change and back again (confirmed, pending payment, confirmed) also drops it. The purge deletes the rest by age.
+
+A status text goes only to a request that confirmed its number with a code (`booking_submissions.sms_verified_at`). An opt-in stored without a code never gets one.
 
 ## Logging
 

@@ -54,8 +54,8 @@ describe('patient notice outbox', () => {
         await db.deleteFrom('facilities').where('id', '=', facilityId).execute()
     })
 
-    /** A requested visit whose patient asked for SMS and gave an email. */
-    async function storeRequest(minutes: number, phone = e164()) {
+    /** A requested visit whose patient asked for SMS, confirmed the number, and gave an email. */
+    async function storeRequest(minutes: number, phone = e164(), verified = true) {
         const patient = { ...fakePatient(), phone }
         const patientToken = newPatientToken()
         const submission = await db.insertInto('booking_submissions')
@@ -68,6 +68,7 @@ describe('patient notice outbox', () => {
                 answers: asJsonb(patient),
                 status: 'received',
                 sms_opt_in: true,
+                sms_verified_at: verified ? new Date().toISOString() : null,
                 cancel_token_hash: patientToken.hash
             })
             .returning('id')
@@ -247,6 +248,50 @@ describe('patient notice outbox', () => {
         expect(run).toEqual({ sent: 0, retrying: 0, gaveUp: 0, stale: 2 })
         expect(sms).not.toHaveBeenCalled()
         expect(email).not.toHaveBeenCalled()
+        expect(await waiting(bookingId)).toEqual([])
+    })
+
+    it('drops a notice whose appointment changed status and back since it was written', async () => {
+        const { bookingId, appointmentId } = await storeRequest(240)
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(false)
+        await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+        expect(await waiting(bookingId)).toHaveLength(2)
+        // An older API moves the visit to pending payment and back, without touching the queue.
+        for (const status of [APPOINTMENT_STATUS.PENDING_PAYMENT, APPOINTMENT_STATUS.CONFIRMED]) {
+            await db.updateTable('booking_appointments')
+                .set({ status, status_changed_at: new Date(Date.now() + 60_000).toISOString() })
+                .where('id', '=', appointmentId)
+                .execute()
+        }
+        vi.restoreAllMocks()
+        const sms = vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(true)
+        const email = vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
+
+        const run = await deliverPatientNotices({ bookingId, now: new Date(Date.now() + HOUR_MS) })
+
+        expect(run).toEqual({ sent: 0, retrying: 0, gaveUp: 0, stale: 2 })
+        expect(sms).not.toHaveBeenCalled()
+        expect(email).not.toHaveBeenCalled()
+    })
+
+    it('texts no status notice to a number the patient never confirmed with a code', async () => {
+        const { bookingId, appointmentId } = await storeRequest(255, e164(), false)
+        const sms = vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(true)
+        const email = vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
+
+        await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+
+        expect(sms).not.toHaveBeenCalled()
+        expect(email).toHaveBeenCalledTimes(1)
         expect(await waiting(bookingId)).toEqual([])
     })
 

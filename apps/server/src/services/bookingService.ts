@@ -776,6 +776,7 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
                     status: 'received',
                     notify_email_sent_at: null,
                     sms_opt_in: smsOptIn,
+                    sms_verified_at: smsPhone === undefined ? null : new Date().toISOString(),
                     cancel_token_hash: patientToken.hash,
                     health_data_consented_at: healthDataConsentedAt,
                     consent_text_version: CURRENT_CONSENT_TEXT_VERSION
