@@ -507,8 +507,8 @@ async function patientFirstSms(input: PatientEmailInput): Promise<boolean> {
 }
 
 /**
- * Patient receipt (with the private manage link) by email and, when asked for, by SMS,
- * then the clinic notice. The clinic is told even when the patient messages fail.
+ * Patient receipt (with the private manage link) by email and, when asked for, by SMS, and the
+ * clinic notice, all at once. The clinic is told even when the patient messages fail.
  */
 async function notifyBookingParties(input: PatientEmailInput & {
     languages: readonly string[]
@@ -518,31 +518,29 @@ async function notifyBookingParties(input: PatientEmailInput & {
     const clinicName = input.target.clinicName
     const wantsSms = patientSmsTarget(input.smsOptIn, input.storedAnswers[PHONE_FIELD_ID]) !== undefined
 
-    const emailSent = requester === undefined
-        ? false
-        : await sendBookingNotice({
-            to: requester,
+    // Sent together, so a slow email or text does not hold up the clinic notice.
+    const [emailSent, smsSent] = await Promise.all([
+        requester === undefined
+            ? false
+            : sendBookingNotice({ to: requester, bookingId: input.bookingId, email: await patientFirstEmail(input) }),
+        patientFirstSms(input),
+        noticeClinic({
+            target: input.target,
             bookingId: input.bookingId,
-            email: await patientFirstEmail(input)
+            patientEmail: requester,
+            email: clinicRequestEmail({
+                clinicName,
+                startsAt: input.startsAt,
+                durationMinutes: input.durationMinutes,
+                bookingId: input.bookingId,
+                patientName: input.storedAnswers.fullName ?? '',
+                patientEmail: requester ?? '',
+                languages: input.languages,
+                interpreterLabel: input.interpreterLabel,
+                dashboardUrl: input.target.facilityId === null ? null : clinicDashboardUrl(input.target.facilityId)
+            })
         })
-    const smsSent = await patientFirstSms(input)
-
-    await noticeClinic({
-        target: input.target,
-        bookingId: input.bookingId,
-        patientEmail: requester,
-        email: clinicRequestEmail({
-            clinicName,
-            startsAt: input.startsAt,
-            durationMinutes: input.durationMinutes,
-            bookingId: input.bookingId,
-            patientName: input.storedAnswers.fullName ?? '',
-            patientEmail: requester ?? '',
-            languages: input.languages,
-            interpreterLabel: input.interpreterLabel,
-            dashboardUrl: input.target.facilityId === null ? null : clinicDashboardUrl(input.target.facilityId)
-        })
-    })
+    ])
 
     if (requester === undefined && !wantsSms) {
         return BookingSubmissionStatus.Received
