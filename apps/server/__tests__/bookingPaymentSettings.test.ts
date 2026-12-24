@@ -9,6 +9,7 @@ import {
     BookingAppointmentStatus,
     BookingBankAccountType,
     BookingCardPaymentMode,
+    BookingSubmissionStatus,
     type UpdateBookingPaymentSettingsInput
 } from '@findadoc/graphql'
 import type { BookingAccess } from '../src/booking/access.js'
@@ -16,7 +17,10 @@ import { SHOWCASE_BOOKING_FORM_ID } from '../src/booking/formDefinitions.js'
 import * as notifications from '../src/booking/notifications.js'
 import { PAYPAY_QR_CONTENT_ID } from '../src/booking/paymentEmailCopy.js'
 import { bookOrigin } from '../src/booking/links.js'
+import * as paymentEmail from '../src/booking/paymentEmail.js'
 import { pendingPaymentEmail } from '../src/booking/paymentEmail.js'
+import { toSmsE164 } from '../src/booking/smsPhone.js'
+import { createSmsVerification, generateSmsCode } from '../src/booking/smsVerification.js'
 import { writeEmailPreview, writeSmsPreview } from '../src/email/emailPreview.js'
 import { sendTransactionalEmail } from '../src/email/sesClient.js'
 import { generateRandomCreateFacilityInput } from '../src/fakeData/fakeFacilities.js'
@@ -606,6 +610,85 @@ describe('submitting an online consult request', () => {
         // The manage link is in the book app, not on the site.
         expect(patientNotice?.email.textBody).toContain(`${bookOrigin()}/manage#`)
         expect(patientNotice?.email.textBody).not.toContain('/book/manage')
+    })
+
+    it('starts the text and the clinic notice while the payment email is still being built', async () => {
+        await availabilityService.createClinicAvailabilityWindow(
+            { clinicSiteId: facilityId, startsAt: iso(60), endsAt: iso(90) },
+            'test|staff',
+            adminOwner
+        )
+        process.env.SMS_ENABLED = 'true'
+        try {
+            await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminOwner)
+            const patient = fakePatient()
+            const e164 = toSmsE164(patient.phone)
+            expect(e164).not.toBeNull()
+            const smsCode = generateSmsCode()
+            const { id: smsVerificationId } = await createSmsVerification({
+                facilityId, e164: e164 ?? '', code: smsCode, now: new Date()
+            })
+
+            const real = paymentEmail.pendingPaymentEmail
+            let release: () => void = () => undefined
+            const held = new Promise<void>(resolve => {
+                release = resolve
+            })
+            const built = vi.spyOn(paymentEmail, 'pendingPaymentEmail')
+                .mockImplementation(async input => {
+                    await held
+                    return real(input)
+                })
+            const sms = vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(true)
+            const clinic = vi.spyOn(notifications, 'noticeClinic').mockResolvedValue(undefined)
+            const notice = vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
+
+            const submitting = bookingService.submitBooking({
+                clinicSiteId: facilityId,
+                formDefinitionId: SHOWCASE_BOOKING_FORM_ID,
+                formVersion: 4,
+                locale: 'en-US',
+                answers: [
+                    { fieldId: 'email', value: patient.email },
+                    { fieldId: 'phone', value: patient.phone },
+                    { fieldId: 'fullName', value: patient.fullName },
+                    { fieldId: 'dateOfBirth', value: faker.date.birthdate().toISOString().slice(0, 10) },
+                    { fieldId: 'gender', value: 'female' },
+                    { fieldId: 'addressInJapan', value: faker.location.streetAddress() },
+                    { fieldId: 'japaneseLevel', value: 'little' },
+                    { fieldId: 'consultationLanguage', value: 'ne' },
+                    { fieldId: 'reason', value: patient.reason },
+                    { fieldId: 'insuranceType', value: 'insuranceCard' },
+                    { fieldId: 'insuranceDocument', uploadId: await uploaded('insuranceDocument') },
+                    { fieldId: 'selfie', uploadId: await uploaded('selfie') },
+                    { fieldId: 'paymentMethod', value: 'bankTransfer' }
+                ],
+                startsAt: iso(60),
+                durationMinutes: 30,
+                confirmedInJapan: true,
+                healthDataConsent: true,
+                smsOptIn: true,
+                smsVerificationId,
+                smsCode
+            })
+
+            await vi.waitFor(() => expect(built).toHaveBeenCalled())
+            await vi.waitFor(() => {
+                expect(sms).toHaveBeenCalledTimes(1)
+                expect(clinic).toHaveBeenCalledTimes(1)
+            })
+            expect(notice).not.toHaveBeenCalled()
+
+            release()
+            const submitted = await submitting
+            expect(submitted.errors).toBeUndefined()
+            expect(submitted.data.appointmentStatus).toBe(BookingAppointmentStatus.PendingPayment)
+            expect(submitted.data.status).toBe(BookingSubmissionStatus.Notified)
+            expect(notice.mock.calls[0]?.[0].email.subject).toMatch(/^Payment needed to confirm your appointment · /)
+        } finally {
+            await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminOwner)
+            delete process.env.SMS_ENABLED
+        }
     })
 })
 
