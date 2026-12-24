@@ -151,9 +151,11 @@ sends them after the commit and deletes each row it sent. A failed one waits
 (`findadoc-patient-notices-retry`, every five minutes) has the API function
 try again. After eight tries the row is deleted and
 `findadoc-patient-notice-given-up` posts to `#alerts`, with the booking id and
-the channel only. A newer notice for the same booking and channel replaces one
-still waiting, so a late confirmation never follows a cancellation. Any row
-left is deleted by the daily purge three days after it was written.
+the channel only. Every status change, a patient's cancel included, deletes
+the booking's notices still waiting in its own transaction, so a late
+confirmation never follows a cancellation. While `SMS_ENABLED` is off, texts
+wait without using a try. Any row left is deleted by the daily purge three
+days after it was written.
 
 ## Preview and download
 

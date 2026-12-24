@@ -87,6 +87,12 @@ test('a patient books the online consult form and the visit waits for payment', 
     await expectManageStatus(page, booking.manageUrl, /Pending payment/)
     // The manage page carries the payment instructions, for a patient who has no payment email.
     await expect(page.getByTestId('patient-booking-payment-method')).toHaveText('Bank transfer')
+    // The showcase account from apps/server/scripts/seed/paymentSettings.ts, not the fallback text.
+    const bank = page.getByTestId('patient-booking-payment-bank')
+    for (const detail of ['テスト銀行', 'サンプル支店', '1234567', 'テスト クリニック']) {
+        await expect(bank).toContainText(detail)
+    }
+    await expect(page.getByTestId('patient-booking-payment-fallback')).toHaveCount(0)
 
     await page.goto(bookPagePath(day, ONLINE_CONSULT_FORM_ID))
     await fillOnlineConsultContactStep(page, newPatient('ConsultNext'))

@@ -108,7 +108,7 @@ export async function checkSmsCode(input: {
     return expected.length === given.length && timingSafeEqual(expected, given) ? 'ok' : 'invalid'
 }
 
-/** Marks the code used, inside the booking transaction. False when another request used it first. */
+/** Marks the code used, inside the booking transaction. False when it was used first or has expired. */
 export async function useSmsVerification(
     verificationId: string,
     now: Date,
@@ -118,6 +118,7 @@ export async function useSmsVerification(
         .set({ used_at: now.toISOString() })
         .where('id', '=', verificationId)
         .where('used_at', 'is', null)
+        .where('expires_at', '>', now.toISOString())
         .executeTakeFirst()
     return Number(result.numUpdatedRows) === 1
 }

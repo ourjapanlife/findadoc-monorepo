@@ -25,8 +25,8 @@ const HOUR_MS = 60 * 60 * 1000
 const day = new Date(Date.now() + 21 * 24 * HOUR_MS)
 day.setUTCHours(1, 0, 0, 0)
 const iso = (minutes: number) => new Date(day.getTime() + minutes * 60 * 1000).toISOString()
-// A Japanese mobile in E.164, the form an SMS request stores.
-const e164 = () => `+8190${faker.string.numeric(8)}`
+// A Japanese mobile in E.164, the form an SMS request stores. 090-0 is not a mobile range.
+const e164 = () => `+8190${faker.helpers.fromRegExp(/[1-9][0-9]{7}/)}`
 
 describe('patient notice outbox', () => {
     let facilityId = ''
@@ -55,6 +55,7 @@ describe('patient notice outbox', () => {
     /** A requested visit whose patient asked for SMS and gave an email. */
     async function storeRequest(minutes: number, phone = e164()) {
         const patient = { ...fakePatient(), phone }
+        const patientToken = newPatientToken()
         const submission = await db.insertInto('booking_submissions')
             .values({
                 facility_id: facilityId,
@@ -65,7 +66,7 @@ describe('patient notice outbox', () => {
                 answers: asJsonb(patient),
                 status: 'received',
                 sms_opt_in: true,
-                cancel_token_hash: newPatientToken().hash
+                cancel_token_hash: patientToken.hash
             })
             .returning('id')
             .executeTakeFirstOrThrow()
@@ -81,7 +82,7 @@ describe('patient notice outbox', () => {
             })
             .returning('id')
             .executeTakeFirstOrThrow()
-        return { bookingId: submission.id, appointmentId: appointment.id, patient }
+        return { bookingId: submission.id, appointmentId: appointment.id, patient, token: patientToken.token }
     }
 
     const waiting = (bookingId: string) => db.selectFrom('booking_patient_notices')
@@ -134,6 +135,67 @@ describe('patient notice outbox', () => {
             expect(message).toContain('cancelled')
             expect(message).not.toContain('is confirmed')
         }
+        await db.deleteFrom('booking_patient_notices').where('booking_submission_id', '=', bookingId).execute()
+    })
+
+    it('drops an unsent confirmation when the patient cancels from the manage link', async () => {
+        const { bookingId, appointmentId, token } = await storeRequest(30)
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(false)
+        await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+        expect(await waiting(bookingId)).toHaveLength(2)
+
+        const cancelled = await appointmentService.cancelBookingByToken({ token })
+        expect(cancelled.hasErrors).toBe(false)
+        expect(await waiting(bookingId)).toEqual([])
+    })
+
+    it('holds texts without using a try while SMS is off, and still sends email', async () => {
+        const { bookingId, appointmentId } = await storeRequest(90)
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(false)
+        await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+        vi.restoreAllMocks()
+        const sms = vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(true)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
+
+        process.env.SMS_ENABLED = 'false'
+        try {
+            await deliverPatientNotices({ bookingId, now: new Date(Date.now() + HOUR_MS) })
+        } finally {
+            process.env.SMS_ENABLED = 'true'
+        }
+        expect(sms).not.toHaveBeenCalled()
+        const [text] = await waiting(bookingId)
+        expect(await waiting(bookingId)).toHaveLength(1)
+        expect(text).toMatchObject({ channel: 'sms', attempts: 1 })
+
+        await deliverPatientNotices({ bookingId, now: new Date(Date.now() + HOUR_MS) })
+        expect(sms).toHaveBeenCalledTimes(1)
+        expect(await waiting(bookingId)).toEqual([])
+    })
+
+    it('keeps a committed status change when sending its notices fails', async () => {
+        const { bookingId, appointmentId } = await storeRequest(150)
+        vi.spyOn(notifications, 'sendBookingSms').mockRejectedValue(new Error('outbox unavailable'))
+        vi.spyOn(notifications, 'sendBookingNotice').mockRejectedValue(new Error('outbox unavailable'))
+
+        const confirmed = await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+        expect(confirmed.hasErrors).toBe(false)
+        expect(confirmed.data.status).toBe(BookingAppointmentStatus.Confirmed)
+        expect(await waiting(bookingId)).not.toEqual([])
         await db.deleteFrom('booking_patient_notices').where('booking_submission_id', '=', bookingId).execute()
     })
 

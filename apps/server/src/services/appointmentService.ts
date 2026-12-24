@@ -18,7 +18,7 @@ import {
 import { clinicPatientCancelledEmail, patientStatusEmail, type PatientNoticeStatus } from '../booking/emailCopy.js'
 import { hashPatientToken } from '../booking/links.js'
 import { emailFromUnknown, noticeClinic } from '../booking/notifications.js'
-import { deliverPatientNotices, enqueuePatientNotices, type PatientNoticeMessage } from '../booking/patientNotices.js'
+import { deliverPatientNotices, replacePatientNotices, type PatientNoticeMessage } from '../booking/patientNotices.js'
 import { PAYMENT_METHOD_FIELD_ID } from '../booking/formDefinitions.js'
 import { patientPaymentInstructions } from '../booking/patientPayment.js'
 import { patientSmsTarget } from '../booking/sms.js'
@@ -27,6 +27,7 @@ import { clinicNameForLocale, emailBrandFor, resolveBookingTarget } from '../boo
 import { eraseSubmissionAnswers } from '../booking/answerPurge.js'
 import { purgeSubmissionUploads } from '../booking/uploadPurge.js'
 import { db } from '../kyselyClient.js'
+import { errorLogFields, logger } from '../logger.js'
 import { ErrorCode, Result } from '../result.js'
 import { isStaffCalendarRange } from './availabilityService.js'
 import { appointmentStatusFromRow, appointmentStatusToRow } from './staffBookingService.js'
@@ -201,6 +202,18 @@ async function patientStatusNotices(
     return notices
 }
 
+/**
+ * Sends a booking's notices after its status change commits. The change stands whatever
+ * happens here: a notice that is not sent stays in the outbox for the scheduled retry.
+ */
+async function sendQueuedNotices(bookingId: string): Promise<void> {
+    try {
+        await deliverPatientNotices({ bookingId })
+    } catch (error) {
+        logger.error('Patient notice delivery failed after a status change', { bookingId, ...errorLogFields(error) })
+    }
+}
+
 /** Staff confirm, decline, cancel, or complete. Declined and cancelled free the slot. */
 export async function updateAppointmentStatus(
     input: UpdateBookingAppointmentStatusInput,
@@ -248,9 +261,9 @@ export async function updateAppointmentStatus(
         if (Number(updated.numUpdatedRows) !== 1) {
             return false
         }
-        if (bookingId !== null && notices.length > 0) {
+        if (bookingId !== null) {
             // Written before the erase, in the same commit, so the notice outlives the answers.
-            await enqueuePatientNotices(transaction, bookingId, notices)
+            await replacePatientNotices(transaction, bookingId, notices)
         }
         if (closesVisit(next) && bookingId !== null) {
             await eraseSubmissionAnswers(transaction, bookingId)
@@ -265,9 +278,8 @@ export async function updateAppointmentStatus(
         await purgeSubmissionUploads(bookingId)
     }
 
-    // A notice that fails here stays in the outbox for the scheduled retry.
     if (bookingId !== null && notices.length > 0) {
-        await deliverPatientNotices({ bookingId })
+        await sendQueuedNotices(bookingId)
     }
 
     return { data: appointmentFromRow({ ...current, status: next }), hasErrors: false }
@@ -356,6 +368,8 @@ export async function cancelBookingByToken(input: CancelBookingByTokenInput): Pr
         if (Number(updated.numUpdatedRows) !== 1) {
             return false
         }
+        // The patient cancelled, so a clinic notice still waiting to be sent no longer holds.
+        await replacePatientNotices(transaction, row.booking_id, [])
         await eraseSubmissionAnswers(transaction, row.booking_id)
         return true
     })

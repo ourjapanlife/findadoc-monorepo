@@ -14,7 +14,7 @@ NPO法人Find a Doc Japan, a specified non-profit corporation in Tokyo (corporat
 - Near me: the browser asks before sharing a location. It is used on the device to sort clinics by distance, and it is not sent to us or saved. If the map is open, it moves to the visitor's area, so Google Maps loads the map of that area.
 - Suggesting a clinic or doctor: what the visitor enters, such as a Google Maps link, names, languages and notes.
 - Booking: when a clinic takes requests through the site, what its form asks for. That can include name, email, phone, date of birth, gender, the reason for the visit, the chosen time, and files such as a photo and an insurance card. Booking is only for people in Japan.
-- Text messages: when the clinic offers them and the visitor ticks SMS, the phone number is used to text a one-time code that confirms it, a receipt with the private booking link, a link to the payment details for a visit paid first, and the clinic's answer with its note. A text names the clinic and the time, so anyone who reads the phone's messages can tell there is an appointment. Texts carry no other answers.
+- Text messages: when the clinic offers them and the visitor ticks SMS, the phone number is used to text a one-time code that confirms it, a receipt with the private booking link, a link to the payment details for a visit paid first, and the clinic's answer with its note. A text names the clinic and the time, so anyone who reads the phone's messages can tell there is an appointment. Texts carry no other answers, except the payment method chosen for a visit paid first.
 - The reason for a visit is health information (special care-required personal information under the APPI). It is collected only after the visitor ticks a consent box, and the time of consent is recorded.
 - Doctors and clinics in the directory: to help patients find care in their language, we publish each doctor's name, degrees, specialties, languages, the clinics where they work, a short note for patients, and their gender when a public source states it. It comes from the clinic's own website, public lists from the Ministry of Health, Labour and Welfare and from prefectures, visitor suggestions a moderator checks, and the doctors and clinics themselves. We do not publish a doctor's personal contact details or health information.
 - Moderators and clinic staff sign in through Auth0. Servers record IP addresses and request details to run the service and prevent abuse.
@@ -30,7 +30,8 @@ The booked clinic receives the request, answers and files. Service providers run
 - Insurance card and identity photos from a booking: deleted 30 days after upload. Other booking files: one year. Files from a booking that was never sent: 24 hours.
 - Booking answers: deleted 90 days after the appointment ends, at once if it is cancelled or declined, and 90 days after sending when there is no appointment time. The request is then kept without those answers.
 - Notes on a clinic or doctor suggestion: deleted 90 days after a moderator decides, or one year after sending if no decision is made.
-- The one-time code that confirms a phone number: deleted 24 hours after it is sent. The phone number is a booking answer and goes with them.
+- The one-time code that confirms a phone number, with that number: deleted 24 hours after the code is sent. The phone number is also a booking answer and goes with them.
+- An email or text about a booking that is still waiting to be sent keeps the email address or phone number and the clinic's note until it is sent or we stop trying, for no more than 72 hours, even after the answers are deleted.
 - Deletion runs once a day, so information can remain for up to one more day after its period ends.
 
 ## Cookies, security and rights

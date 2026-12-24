@@ -52,6 +52,30 @@ async function storeCode(facilityId: string, e164: string, code: string, now: Da
     })
 }
 
+async function sendSmsCode(input: RequestBookingSmsCodeInput): Promise<Result<BookingSmsCode>> {
+    const target = await resolvePublicBookingTarget(input.clinicSiteId)
+    if (target === undefined) {
+        return invalid('clinicSiteId')
+    }
+    if (target.facilityId === null || !await offersSms(target.facilityId)) {
+        return SMS_NOT_OFFERED
+    }
+    const e164 = smsPhoneNumber(input.phone)
+    if (e164 === undefined) {
+        return SMS_PHONE_NOT_MOBILE
+    }
+    const code = generateSmsCode()
+    const stored = await storeCode(target.facilityId, e164, code, new Date())
+    if (stored === 'limit') {
+        return SMS_LIMIT_REACHED
+    }
+    const sent = await sendBookingSms({ to: e164, bookingId: stored.id, body: smsCodeText(input.locale, code) })
+    if (!sent) {
+        return SMS_CODE_NOT_SENT
+    }
+    return { data: { verificationId: stored.id, expiresAt: stored.expiresAt }, hasErrors: false }
+}
+
 /**
  * Texts a six-digit code to the patient's mobile, for an SMS booking at a clinic that offers SMS.
  * The code and the number are never returned or logged; the verification id is.
@@ -66,29 +90,8 @@ export async function requestBookingSmsCode(input: RequestBookingSmsCodeInput): 
     if (input.phone.length > MAX_PHONE_LENGTH) {
         return invalid('phone')
     }
-    const target = await resolvePublicBookingTarget(input.clinicSiteId)
-    if (target === undefined) {
-        return invalid('clinicSiteId')
-    }
-    if (target.facilityId === null || !await offersSms(target.facilityId)) {
-        return SMS_NOT_OFFERED
-    }
-    const e164 = smsPhoneNumber(input.phone)
-    if (e164 === undefined) {
-        return SMS_PHONE_NOT_MOBILE
-    }
-
-    const code = generateSmsCode()
     try {
-        const stored = await storeCode(target.facilityId, e164, code, new Date())
-        if (stored === 'limit') {
-            return SMS_LIMIT_REACHED
-        }
-        const sent = await sendBookingSms({ to: e164, bookingId: stored.id, body: smsCodeText(input.locale, code) })
-        if (!sent) {
-            return SMS_CODE_NOT_SENT
-        }
-        return { data: { verificationId: stored.id, expiresAt: stored.expiresAt }, hasErrors: false }
+        return await sendSmsCode(input)
     } catch (error) {
         logger.error('requestBookingSmsCode failed', errorLogFields(error))
         return {

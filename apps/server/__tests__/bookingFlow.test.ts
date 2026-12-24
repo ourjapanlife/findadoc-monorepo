@@ -22,7 +22,8 @@ import {
     MAX_SMS_CODE_ATTEMPTS,
     purgeSmsVerifications,
     SMS_CODE_TTL_MINUTES,
-    SMS_VERIFICATION_RETENTION_HOURS
+    SMS_VERIFICATION_RETENTION_HOURS,
+    useSmsVerification
 } from '../src/booking/smsVerification.js'
 import { hashPatientToken } from '../src/booking/links.js'
 import { ErrorCode } from '../src/result.js'
@@ -1145,6 +1146,21 @@ describe('booking flow', () => {
                 }
                 const sixth = await submit(facilityId, at(180), '', { smsOptIn: true, phone, ...verification })
                 expect(sixth.errors?.[0]?.errorCode).toBe(ErrorCode.SMS_CODE_EXPIRED)
+            })
+
+            it('will not use a code once its time is up, even when it passed the check before', async () => {
+                const madeAt = new Date()
+                const { id } = await createSmsVerification({
+                    facilityId,
+                    e164: e164Of(mobile()),
+                    code: generateSmsCode(),
+                    now: madeAt
+                })
+                const afterExpiry = new Date(madeAt.getTime() + (SMS_CODE_TTL_MINUTES * 60 + 1) * 1000)
+                const useAt = (now: Date) => db.transaction()
+                    .execute(transaction => useSmsVerification(id, now, transaction))
+                expect(await useAt(afterExpiry)).toBe(false)
+                expect(await useAt(new Date(madeAt.getTime() + 60 * 1000))).toBe(true)
             })
 
             it('deletes codes and their numbers a day after they were made', async () => {

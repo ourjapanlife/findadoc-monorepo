@@ -5,6 +5,7 @@ import { logger } from '../logger.js'
 import type { Database } from '../typeDefs/kyselyTypes.js'
 import type { BookingEmail } from './emailCopy.js'
 import { sendBookingNotice, sendBookingSms } from './notifications.js'
+import { smsAvailable } from './sms.js'
 
 /**
  * The outbox for a patient's status notices: confirmed, declined, cancelled by the clinic.
@@ -12,8 +13,9 @@ import { sendBookingNotice, sendBookingSms } from './notifications.js'
  * A decline or a cancel erases the patient's answers in the status transaction, so the notice
  * is written in that same transaction and survives a failed send or a stop after the commit.
  * The API sends it right after the commit, a scheduled run retries what is still due, and a
- * sent notice is deleted. A newer notice for a booking replaces the one on the same channel
- * that is still waiting, so a late confirmation never follows a cancellation.
+ * sent notice is deleted. Every status change clears the booking's unsent notices in its own
+ * transaction, so a late confirmation never follows a cancellation. While SMS is off, texts
+ * wait without using an attempt, and the daily purge still removes them.
  *
  * A row holds an email address or a phone number and the clinic's note, so it is deleted when
  * sent, when it gives up, and by the daily purge after PATIENT_NOTICE_RETENTION_HOURS.
@@ -43,17 +45,19 @@ function noticeMessage(notice: PatientNoticeMessage): Record<string, string> {
     return { subject, textBody, htmlBody }
 }
 
-/** Writes the notices for one booking, replacing any still unsent on the same channel. */
-export async function enqueuePatientNotices(
+/**
+ * Replaces the booking's unsent notices with these, in the status change's transaction.
+ * Call it on every status change, with an empty list when the new status sends none.
+ */
+export async function replacePatientNotices(
     transaction: Transaction<Database>,
     bookingId: string,
     notices: PatientNoticeMessage[]
 ): Promise<void> {
+    await transaction.deleteFrom('booking_patient_notices')
+        .where('booking_submission_id', '=', bookingId)
+        .execute()
     for (const notice of notices) {
-        await transaction.deleteFrom('booking_patient_notices')
-            .where('booking_submission_id', '=', bookingId)
-            .where('channel', '=', notice.channel)
-            .execute()
         await transaction.insertInto('booking_patient_notices')
             .values({
                 booking_submission_id: bookingId,
@@ -139,6 +143,7 @@ export type PatientNoticeRun = { sent: number, retrying: number, gaveUp: number 
 /**
  * Sends the notices that are due, oldest first: one booking's after its status change, or
  * every booking's from the scheduled run. A sent row is deleted; a failed one waits longer.
+ * Texts are skipped while SMS is off, so turning it off stops them at once.
  */
 export async function deliverPatientNotices(options: {
     bookingId?: string
@@ -153,6 +158,9 @@ export async function deliverPatientNotices(options: {
         .limit(options.limit ?? PATIENT_NOTICE_BATCH)
     if (options.bookingId !== undefined) {
         query = query.where('booking_submission_id', '=', options.bookingId)
+    }
+    if (!smsAvailable()) {
+        query = query.where('channel', '!=', 'sms')
     }
     const run: PatientNoticeRun = { sent: 0, retrying: 0, gaveUp: 0 }
     for (const { id } of await query.execute()) {

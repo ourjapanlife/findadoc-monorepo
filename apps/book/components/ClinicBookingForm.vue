@@ -407,7 +407,14 @@ import {
 import { localizedPath } from '@findadoc/web-base/utils/localePath'
 import { patientClinicName } from '@findadoc/web-base/utils/booking/clinicBranding'
 import { resolveDuration } from '@findadoc/web-base/utils/booking/durations'
-import { dateAnswerIsValid, fieldIsShown, japanDateYearsFromToday, phoneAnswer, smsNotMobileMessageKey } from '~/utils/formFields'
+import {
+    dateAnswerIsValid,
+    fieldIsShown,
+    japanDateYearsFromToday,
+    phoneAnswer,
+    smsCodeResponseIsCurrent,
+    smsNotMobileMessageKey
+} from '~/utils/formFields'
 import type { BookingQuery } from '@findadoc/web-base/utils/booking/query'
 import { useRequestHost } from '~/composables/useRequestHost'
 import { siteUrl } from '~/utils/siteLinks'
@@ -1013,19 +1020,24 @@ function refusalMessage(refusal: BookingRefusal, otherwise: string): string {
 
 /** Texts a code to the phone answer. True when one was sent and the code box is showing. */
 async function sendSmsCode(): Promise<boolean> {
-    const phone = fieldText(values[PHONE_FIELD_ID])
+    const asked = { clinicKey: clinicKey.value, phone: fieldText(values[PHONE_FIELD_ID]) }
     const result = await requestBookingSmsCode({
-        clinicSiteId: clinicKey.value,
-        phone,
+        clinicSiteId: asked.clinicKey,
+        phone: asked.phone,
         locale: String(locale.value),
         confirmedInJapan: confirmations.confirmedInJapan
     })
+    const form = { clinicKey: clinicKey.value, phone: fieldText(values[PHONE_FIELD_ID]), bySms: bySms.value }
+    if (!smsCodeResponseIsCurrent(asked, form)) {
+        // The patient changed the phone or turned SMS off meanwhile: this answer is for another number.
+        return false
+    }
     if (isBookingRefusal(result)) {
         formError.value = refusalMessage(result, t('bookingPage.errors.submitFailed'))
         return false
     }
     smsVerificationId.value = result.verificationId
-    smsCodePhone.value = phone
+    smsCodePhone.value = asked.phone
     smsCode.value = ''
     smsCodeError.value = ''
     return true

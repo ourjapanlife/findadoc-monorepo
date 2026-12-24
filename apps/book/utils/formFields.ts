@@ -50,6 +50,16 @@ export function smsNotMobileMessageKey(field: Pick<BookingFormField, 'phoneRegio
     return japanOnly ? 'bookingPage.errors.smsPhoneNotMobileJapan' : 'bookingPage.errors.smsPhoneNotMobile'
 }
 
+export type SmsCodeRequest = { clinicKey: string, phone: string }
+
+/**
+ * True when a code that comes back still belongs to the form: SMS is still chosen, for the same
+ * clinic and phone it was asked for. A patient can change the phone while the code is on its way.
+ */
+export function smsCodeResponseIsCurrent(asked: SmsCodeRequest, form: SmsCodeRequest & { bySms: boolean }): boolean {
+    return form.bySms && form.clinicKey === asked.clinicKey && form.phone === asked.phone
+}
+
 function isoDate(year: number, monthIndex: number, day: number): string {
     return `${String(year).padStart(4, '0')}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`
 }
