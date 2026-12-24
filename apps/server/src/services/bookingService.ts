@@ -506,6 +506,14 @@ async function patientFirstSms(input: PatientEmailInput): Promise<boolean> {
     })
 }
 
+/** Builds and sends the patient's receipt email. Built inside, so the other sends start at once. */
+async function patientFirstEmailSent(input: PatientEmailInput, requester: string | undefined): Promise<boolean> {
+    if (requester === undefined) {
+        return false
+    }
+    return sendBookingNotice({ to: requester, bookingId: input.bookingId, email: await patientFirstEmail(input) })
+}
+
 /**
  * Patient receipt (with the private manage link) by email and, when asked for, by SMS, and the
  * clinic notice, all at once. The clinic is told even when the patient messages fail.
@@ -520,9 +528,7 @@ async function notifyBookingParties(input: PatientEmailInput & {
 
     // Sent together, so a slow email or text does not hold up the clinic notice.
     const [emailSent, smsSent] = await Promise.all([
-        requester === undefined
-            ? false
-            : sendBookingNotice({ to: requester, bookingId: input.bookingId, email: await patientFirstEmail(input) }),
+        patientFirstEmailSent(input, requester),
         patientFirstSms(input),
         noticeClinic({
             target: input.target,

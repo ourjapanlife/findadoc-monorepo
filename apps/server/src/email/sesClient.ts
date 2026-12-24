@@ -57,6 +57,9 @@ async function logInsteadOfSending(message: OutboundEmail): Promise<'logged'> {
     return 'logged'
 }
 
+/** An SES call gives up after this. A notice send holds its outbox row lock until it returns. */
+const SES_SEND_TIMEOUT_MS = 10000
+
 /**
  * Sends through SES when SES_FROM_ADDRESS is set.
  * Local and CI log the message instead so a missing identity never blocks a booking row.
@@ -100,7 +103,7 @@ export async function sendTransactionalEmail(message: OutboundEmail): Promise<'s
             }
         },
         ...(configurationSet ? { ConfigurationSetName: configurationSet } : {})
-    }))
+    }), { abortSignal: AbortSignal.timeout(SES_SEND_TIMEOUT_MS) })
 
     return 'sent'
 }

@@ -21,7 +21,7 @@ import { emailFromUnknown, noticeClinic } from '../booking/notifications.js'
 import { deliverPatientNotices, replacePatientNotices, type PatientNoticeMessage } from '../booking/patientNotices.js'
 import { PAYMENT_METHOD_FIELD_ID } from '../booking/formDefinitions.js'
 import { patientPaymentInstructions } from '../booking/patientPayment.js'
-import { patientSmsTarget } from '../booking/sms.js'
+import { patientSmsDestination } from '../booking/sms.js'
 import { patientStatusSms } from '../booking/smsCopy.js'
 import { clinicNameForLocale, emailBrandFor, resolveBookingTarget } from '../booking/target.js'
 import { eraseSubmissionAnswers } from '../booking/answerPurge.js'
@@ -168,7 +168,8 @@ async function patientStatusNotices(
 ): Promise<PatientNoticeMessage[]> {
     const answers = answersRecord(current.answers)
     const patientEmail = emailFromUnknown(answers.email)
-    const smsTo = patientSmsTarget(current.sms_opt_in === true, answers.phone)
+    // Queued even while SMS is off: the outbox holds the text until SMS is on again.
+    const smsTo = patientSmsDestination(current.sms_opt_in === true, answers.phone)
     if (patientEmail === undefined && smsTo === undefined) {
         return []
     }
@@ -263,7 +264,7 @@ export async function updateAppointmentStatus(
         }
         if (bookingId !== null) {
             // Written before the erase, in the same commit, so the notice outlives the answers.
-            await replacePatientNotices(transaction, bookingId, notices)
+            await replacePatientNotices(transaction, bookingId, next, notices)
         }
         if (closesVisit(next) && bookingId !== null) {
             await eraseSubmissionAnswers(transaction, bookingId)
@@ -369,7 +370,7 @@ export async function cancelBookingByToken(input: CancelBookingByTokenInput): Pr
             return false
         }
         // The patient cancelled, so a clinic notice still waiting to be sent no longer holds.
-        await replacePatientNotices(transaction, row.booking_id, [])
+        await replacePatientNotices(transaction, row.booking_id, APPOINTMENT_STATUS.CANCELLED, [])
         await eraseSubmissionAnswers(transaction, row.booking_id)
         return true
     })

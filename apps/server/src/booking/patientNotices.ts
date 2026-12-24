@@ -14,8 +14,9 @@ import { smsAvailable } from './sms.js'
  * is written in that same transaction and survives a failed send or a stop after the commit.
  * The API sends it right after the commit, a scheduled run retries what is still due, and a
  * sent notice is deleted. Every status change clears the booking's unsent notices in its own
- * transaction, so a late confirmation never follows a cancellation. While SMS is off, texts
- * wait without using an attempt, and the daily purge still removes them.
+ * transaction, so a late confirmation never follows a cancellation. Each row also names the
+ * appointment status it reports, and a row whose appointment has moved on is dropped unsent.
+ * While SMS is off, texts wait without using an attempt, and the daily purge still removes them.
  *
  * A row holds an email address or a phone number and the clinic's note, so it is deleted when
  * sent, when it gives up, and by the daily purge after PATIENT_NOTICE_RETENTION_HOURS.
@@ -45,11 +46,13 @@ function noticeMessage(notice: PatientNoticeMessage): Record<string, string> {
 
 /**
  * Replaces the booking's unsent notices with these, in the status change's transaction.
- * Call it on every status change, with an empty list when the new status sends none.
+ * Call it on every status change with the new appointment status, and an empty list when
+ * that status sends none.
  */
 export async function replacePatientNotices(
     transaction: Transaction<Database>,
     bookingId: string,
+    appointmentStatus: string,
     notices: PatientNoticeMessage[]
 ): Promise<void> {
     await transaction.deleteFrom('booking_patient_notices')
@@ -59,6 +62,7 @@ export async function replacePatientNotices(
         await transaction.insertInto('booking_patient_notices')
             .values({
                 booking_submission_id: bookingId,
+                appointment_status: appointmentStatus,
                 channel: notice.channel,
                 destination: notice.destination,
                 message: asJsonb(noticeMessage(notice))
@@ -75,6 +79,7 @@ export function patientNoticeBackoffMs(attempts: number): number {
 type NoticeRow = {
     id: string
     booking_submission_id: string
+    appointment_status: string
     channel: 'email' | 'sms'
     destination: string
     message: unknown
@@ -123,14 +128,27 @@ async function recordFailure(row: NoticeRow, now: Date, transaction: Transaction
     return 'retry'
 }
 
+/** True when the booking's appointment still has the status this notice reports. */
+async function noticeIsCurrent(row: NoticeRow, transaction: Transaction<Database>): Promise<boolean> {
+    const appointment = await transaction.selectFrom('booking_appointments')
+        .select('status')
+        .where('booking_submission_id', '=', row.booking_submission_id)
+        .orderBy('created_date', 'desc')
+        .executeTakeFirst()
+    return appointment?.status === row.appointment_status
+}
+
+type RowOutcome = 'sent' | 'retry' | 'gaveUp' | 'stale' | 'skipped'
+
 /**
  * Sends one due row while holding its lock, so a status change that replaces it waits for the
- * send to finish and its own notice follows this one. A row another run holds is skipped.
+ * send to finish and its own notice follows this one. A row another run holds is skipped, and
+ * one whose appointment has since changed status is deleted unsent.
  */
-async function deliverRow(id: string, now: Date): Promise<'sent' | 'retry' | 'gaveUp' | 'skipped'> {
+async function deliverRow(id: string, now: Date): Promise<RowOutcome> {
     return db.transaction().execute(async transaction => {
         const row = await transaction.selectFrom('booking_patient_notices')
-            .select(['id', 'booking_submission_id', 'channel', 'destination', 'message', 'attempts'])
+            .select(['id', 'booking_submission_id', 'appointment_status', 'channel', 'destination', 'message', 'attempts'])
             .where('id', '=', id)
             .where('next_attempt_at', '<=', now.toISOString())
             .forUpdate()
@@ -138,6 +156,14 @@ async function deliverRow(id: string, now: Date): Promise<'sent' | 'retry' | 'ga
             .executeTakeFirst()
         if (row === undefined) {
             return 'skipped'
+        }
+        if (!await noticeIsCurrent(row, transaction)) {
+            await transaction.deleteFrom('booking_patient_notices').where('id', '=', row.id).execute()
+            logger.warn('Patient notice dropped: the appointment status changed', {
+                bookingId: row.booking_submission_id,
+                channel: row.channel
+            })
+            return 'stale'
         }
         if (await sendRow(row)) {
             await transaction.deleteFrom('booking_patient_notices').where('id', '=', row.id).execute()
@@ -147,7 +173,7 @@ async function deliverRow(id: string, now: Date): Promise<'sent' | 'retry' | 'ga
     })
 }
 
-export type PatientNoticeRun = { sent: number, retrying: number, gaveUp: number }
+export type PatientNoticeRun = { sent: number, retrying: number, gaveUp: number, stale: number }
 
 /**
  * Sends the notices that are due, oldest first: one booking's after its status change, or
@@ -171,7 +197,7 @@ export async function deliverPatientNotices(options: {
     if (!smsAvailable()) {
         query = query.where('channel', '!=', 'sms')
     }
-    const run: PatientNoticeRun = { sent: 0, retrying: 0, gaveUp: 0 }
+    const run: PatientNoticeRun = { sent: 0, retrying: 0, gaveUp: 0, stale: 0 }
     for (const { id } of await query.execute()) {
         const outcome = await deliverRow(id, now)
         if (outcome === 'sent') {
@@ -180,6 +206,8 @@ export async function deliverPatientNotices(options: {
             run.retrying += 1
         } else if (outcome === 'gaveUp') {
             run.gaveUp += 1
+        } else if (outcome === 'stale') {
+            run.stale += 1
         }
     }
     return run

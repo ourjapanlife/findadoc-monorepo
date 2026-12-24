@@ -360,6 +360,8 @@ export interface BookingSmsVerificationsTable {
 export interface BookingPatientNoticesTable {
     id: Generated<string>
     booking_submission_id: string
+    /** The appointment status the notice reports. Sent only while the appointment still has it. */
+    appointment_status: string
     channel: 'email' | 'sms'
     /** The email address, or the E.164 number for a text. */
     destination: string

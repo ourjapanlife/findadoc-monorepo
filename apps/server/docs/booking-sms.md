@@ -40,7 +40,7 @@ Raise the hourly and daily caps when real use gets near them.
 
 | Setting | Where | What it does |
 | --- | --- | --- |
-| `SMS_ENABLED` | `apps/server/.env.prod` | `true` lets admins turn SMS on for a clinic and lets patients choose it. `false` hides SMS everywhere and sends nothing. |
+| `SMS_ENABLED` | `apps/server/.env.prod` | `true` lets admins turn SMS on for a clinic and lets patients choose it. `false` hides SMS everywhere and sends nothing. A status text for a patient who chose SMS earlier is still queued, and waits in the outbox until SMS is on again or the purge removes it after 72 hours. |
 | `SMS_REGION` | Set by `FindadocApi` | The SNS region. Unset (local, CI) logs `Booking SMS logged` instead of sending. |
 | `SMS_SENDER_ID` | Optional, on the API function | An alphanumeric sender ID, for a country that allows one. Leave it unset for Japan. |
 

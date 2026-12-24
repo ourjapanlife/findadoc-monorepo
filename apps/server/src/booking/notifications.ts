@@ -73,7 +73,7 @@ export async function sendBookingSms(input: { to: string, bookingId: string, bod
     }
 }
 
-/** Every clinic inbox except the patient's own address. The email is Japanese and English. */
+/** Every clinic inbox except the patient's own address. The email is Japanese and English. Logs, never throws. */
 export async function noticeClinic(input: {
     target: { facilityId: string | null, clinicSiteId: string | null }
     bookingId: string
@@ -81,8 +81,14 @@ export async function noticeClinic(input: {
     email: BookingEmail
 }): Promise<void> {
     const patient = input.patientEmail?.toLowerCase()
-    const addresses = (await clinicNotifyAddresses(input.target))
-        .filter(address => address.toLowerCase() !== patient)
+    let members: string[]
+    try {
+        members = await clinicNotifyAddresses(input.target)
+    } catch (error) {
+        logger.error(`Clinic notice addresses failed for ${input.bookingId}`, errorLogFields(error))
+        return
+    }
+    const addresses = members.filter(address => address.toLowerCase() !== patient)
     for (const address of addresses) {
         await sendBookingNotice({ to: address, bookingId: input.bookingId, email: input.email })
     }

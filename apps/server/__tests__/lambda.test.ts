@@ -84,7 +84,7 @@ describe('Lambda handler', () => {
 
     it('runs the patient notice retry for the schedule input, and never for an HTTP request', async () => {
         // Stubbed: a real run would send other test files' notices.
-        const counts = { sent: 1, retrying: 0, gaveUp: 0 }
+        const counts = { sent: 1, retrying: 0, gaveUp: 0, stale: 0 }
         const deliver = vi.spyOn(patientNotices, 'deliverPatientNotices').mockResolvedValue(counts)
         try {
             expect(await handler({ findadocTask: PATIENT_NOTICES_TASK }, context)).toEqual(counts)

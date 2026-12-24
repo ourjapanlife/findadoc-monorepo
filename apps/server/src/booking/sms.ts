@@ -46,7 +46,15 @@ export function smsPhoneNumber(phoneAnswer: unknown): string | undefined {
  * SMS can be sent now. A clinic that stops offering SMS still texts patients who asked for it.
  */
 export function patientSmsTarget(smsOptIn: boolean, phoneAnswer: unknown): string | undefined {
-    return smsOptIn && smsAvailable() ? smsPhoneNumber(phoneAnswer) : undefined
+    return smsAvailable() ? patientSmsDestination(smsOptIn, phoneAnswer) : undefined
+}
+
+/**
+ * The patient's number for a queued status text, whether or not SMS can be sent now. The
+ * outbox holds texts while SMS is off, so a pause does not lose a cancellation.
+ */
+export function patientSmsDestination(smsOptIn: boolean, phoneAnswer: unknown): string | undefined {
+    return smsOptIn ? smsPhoneNumber(phoneAnswer) : undefined
 }
 
 /** Open requests one phone number may hold at one clinic with SMS, like the email cap. */

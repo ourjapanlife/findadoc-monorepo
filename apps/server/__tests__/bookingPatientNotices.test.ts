@@ -221,6 +221,58 @@ describe('patient notice outbox', () => {
         expect(await waiting(bookingId)).toEqual([])
     })
 
+    it('drops a notice unsent when its appointment has another status by the time it goes out', async () => {
+        const { bookingId, appointmentId } = await storeRequest(120)
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(false)
+        await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+        expect(await waiting(bookingId)).toHaveLength(2)
+        // A path that changes the status without replacing the queue, such as an older API.
+        await db.updateTable('booking_appointments')
+            .set({ status: APPOINTMENT_STATUS.CANCELLED })
+            .where('id', '=', appointmentId)
+            .execute()
+        vi.restoreAllMocks()
+        const sms = vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(true)
+        const email = vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
+
+        const run = await deliverPatientNotices({ bookingId, now: new Date(Date.now() + HOUR_MS) })
+
+        expect(run).toEqual({ sent: 0, retrying: 0, gaveUp: 0, stale: 2 })
+        expect(sms).not.toHaveBeenCalled()
+        expect(email).not.toHaveBeenCalled()
+        expect(await waiting(bookingId)).toEqual([])
+    })
+
+    it('queues a cancellation text made while SMS is off, and sends it once SMS is on', async () => {
+        const { bookingId, appointmentId } = await storeRequest(135)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
+        const sms = vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(true)
+
+        process.env.SMS_ENABLED = 'false'
+        try {
+            const cancelled = await appointmentService.updateAppointmentStatus(
+                { appointmentId, status: BookingAppointmentStatus.Cancelled },
+                owner,
+                'test|staff'
+            )
+            expect(cancelled.hasErrors).toBe(false)
+        } finally {
+            process.env.SMS_ENABLED = 'true'
+        }
+        expect(sms).not.toHaveBeenCalled()
+        expect(await waiting(bookingId)).toMatchObject([{ channel: 'sms', attempts: 0 }])
+
+        await deliverPatientNotices({ bookingId })
+        expect(sms).toHaveBeenCalledTimes(1)
+        expect(sms.mock.calls[0]?.[0].body).toContain('cancelled')
+        expect(await waiting(bookingId)).toEqual([])
+    })
+
     it('keeps a committed status change when sending its notices fails', async () => {
         const { bookingId, appointmentId } = await storeRequest(150)
         vi.spyOn(notifications, 'sendBookingSms').mockRejectedValue(new Error('outbox unavailable'))
