@@ -152,7 +152,8 @@ sends them after the commit and deletes each row it sent. A failed one waits
 try again. After eight tries the row is deleted and
 `findadoc-patient-notice-given-up` posts to `#alerts`, with the booking id and
 the channel only. Every status change, a patient's cancel included, deletes
-the booking's notices still waiting in its own transaction, so a late
+the booking's notices still waiting in its own transaction. A send holds its
+row's lock, so a status change during a send waits for it, and a late
 confirmation never follows a cancellation. While `SMS_ENABLED` is off, texts
 wait without using a try. Any row left is deleted by the daily purge three
 days after it was written.

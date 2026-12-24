@@ -367,7 +367,6 @@ export interface BookingPatientNoticesTable {
     message: unknown
     attempts: Generated<number>
     next_attempt_at: Generated<string>
-    claimed_until: string | null
     created_date: Generated<string>
 }
 

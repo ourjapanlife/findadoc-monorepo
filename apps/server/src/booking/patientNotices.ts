@@ -24,8 +24,6 @@ import { smsAvailable } from './sms.js'
 
 export const MAX_PATIENT_NOTICE_ATTEMPTS = 8
 export const PATIENT_NOTICE_RETENTION_HOURS = 72
-/** A run owns a claimed row this long, then another run may take it. */
-const CLAIM_MS = 2 * 60 * 1000
 const MINUTE_MS = 60 * 1000
 const MAX_BACKOFF_MS = 60 * MINUTE_MS
 /** Rows one scheduled run sends at most. */
@@ -104,22 +102,10 @@ async function sendRow(row: NoticeRow): Promise<boolean> {
     })
 }
 
-/** Takes the row for this run, or returns undefined when another run holds it or it is not due. */
-async function claim(id: string, now: Date): Promise<NoticeRow | undefined> {
-    const nowIso = now.toISOString()
-    return db.updateTable('booking_patient_notices')
-        .set({ claimed_until: new Date(now.getTime() + CLAIM_MS).toISOString() })
-        .where('id', '=', id)
-        .where('next_attempt_at', '<=', nowIso)
-        .where(eb => eb.or([eb('claimed_until', 'is', null), eb('claimed_until', '<', nowIso)]))
-        .returning(['id', 'booking_submission_id', 'channel', 'destination', 'message', 'attempts'])
-        .executeTakeFirst()
-}
-
-async function recordFailure(row: NoticeRow, now: Date): Promise<'retry' | 'gaveUp'> {
+async function recordFailure(row: NoticeRow, now: Date, transaction: Transaction<Database>): Promise<'retry' | 'gaveUp'> {
     const attempts = row.attempts + 1
     if (attempts >= MAX_PATIENT_NOTICE_ATTEMPTS) {
-        await db.deleteFrom('booking_patient_notices').where('id', '=', row.id).execute()
+        await transaction.deleteFrom('booking_patient_notices').where('id', '=', row.id).execute()
         logger.error('Patient notice given up', {
             bookingId: row.booking_submission_id,
             channel: row.channel,
@@ -127,15 +113,38 @@ async function recordFailure(row: NoticeRow, now: Date): Promise<'retry' | 'gave
         })
         return 'gaveUp'
     }
-    await db.updateTable('booking_patient_notices')
+    await transaction.updateTable('booking_patient_notices')
         .set({
             attempts,
-            next_attempt_at: new Date(now.getTime() + patientNoticeBackoffMs(attempts)).toISOString(),
-            claimed_until: null
+            next_attempt_at: new Date(now.getTime() + patientNoticeBackoffMs(attempts)).toISOString()
         })
         .where('id', '=', row.id)
         .execute()
     return 'retry'
+}
+
+/**
+ * Sends one due row while holding its lock, so a status change that replaces it waits for the
+ * send to finish and its own notice follows this one. A row another run holds is skipped.
+ */
+async function deliverRow(id: string, now: Date): Promise<'sent' | 'retry' | 'gaveUp' | 'skipped'> {
+    return db.transaction().execute(async transaction => {
+        const row = await transaction.selectFrom('booking_patient_notices')
+            .select(['id', 'booking_submission_id', 'channel', 'destination', 'message', 'attempts'])
+            .where('id', '=', id)
+            .where('next_attempt_at', '<=', now.toISOString())
+            .forUpdate()
+            .skipLocked()
+            .executeTakeFirst()
+        if (row === undefined) {
+            return 'skipped'
+        }
+        if (await sendRow(row)) {
+            await transaction.deleteFrom('booking_patient_notices').where('id', '=', row.id).execute()
+            return 'sent'
+        }
+        return recordFailure(row, now, transaction)
+    })
 }
 
 export type PatientNoticeRun = { sent: number, retrying: number, gaveUp: number }
@@ -164,16 +173,12 @@ export async function deliverPatientNotices(options: {
     }
     const run: PatientNoticeRun = { sent: 0, retrying: 0, gaveUp: 0 }
     for (const { id } of await query.execute()) {
-        const row = await claim(id, now)
-        if (row === undefined) {
-            continue
-        }
-        if (await sendRow(row)) {
-            await db.deleteFrom('booking_patient_notices').where('id', '=', row.id).execute()
+        const outcome = await deliverRow(id, now)
+        if (outcome === 'sent') {
             run.sent += 1
-        } else if (await recordFailure(row, now) === 'retry') {
+        } else if (outcome === 'retry') {
             run.retrying += 1
-        } else {
+        } else if (outcome === 'gaveUp') {
             run.gaveUp += 1
         }
     }

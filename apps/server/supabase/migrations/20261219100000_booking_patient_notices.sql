@@ -4,9 +4,9 @@
 -- A decline or a cancel erases the patient's answers in the same transaction, so the notice
 -- is written there too: destination is the email address or E.164 number, and message the
 -- rendered email or text. The API sends it after the commit and deletes the row; a scheduled
--- run retries a failed one with backoff and gives up after a few tries. A newer notice for
--- the same booking and channel replaces one still unsent. The daily purge deletes any row
--- three days old (booking/patientNotices.ts), sent or not.
+-- run retries a failed one with backoff and gives up after a few tries. A send holds the row
+-- lock, and every status change replaces the booking's unsent rows. The daily purge deletes
+-- any row three days old (booking/patientNotices.ts), sent or not.
 
 CREATE TABLE booking_patient_notices (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -17,7 +17,6 @@ CREATE TABLE booking_patient_notices (
   message jsonb NOT NULL,
   attempts integer NOT NULL DEFAULT 0,
   next_attempt_at timestamptz NOT NULL DEFAULT now(),
-  claimed_until timestamptz,
   created_date timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT booking_patient_notices_channel_check CHECK (channel IN ('email', 'sms')),
   CONSTRAINT booking_patient_notices_destination_check CHECK (char_length(destination) BETWEEN 3 AND 320),

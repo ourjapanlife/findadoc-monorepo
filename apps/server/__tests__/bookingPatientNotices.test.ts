@@ -154,6 +154,44 @@ describe('patient notice outbox', () => {
         expect(await waiting(bookingId)).toEqual([])
     })
 
+    it('makes a cancellation during a confirmation send wait, then sends it after', async () => {
+        const { bookingId, appointmentId } = await storeRequest(210)
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(false)
+        await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+        vi.restoreAllMocks()
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
+        let release: () => void = () => undefined
+        const held = new Promise<boolean>(resolve => {
+            release = () => resolve(true)
+        })
+        const sms = vi.spyOn(notifications, 'sendBookingSms').mockReturnValueOnce(held).mockResolvedValue(true)
+
+        const retry = deliverPatientNotices({ bookingId, now: new Date(Date.now() + HOUR_MS) })
+        await vi.waitFor(() => expect(sms).toHaveBeenCalledTimes(1))
+        const cancel = appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Cancelled },
+            owner,
+            'test|staff'
+        )
+        // The cancel blocks on the row being sent, so its own text cannot go out first.
+        await new Promise(resolve => setTimeout(resolve, 300))
+        expect(sms).toHaveBeenCalledTimes(1)
+        release()
+        await retry
+        expect((await cancel).hasErrors).toBe(false)
+
+        const bodies = sms.mock.calls.map(([input]) => input.body)
+        expect(bodies).toHaveLength(2)
+        expect(bodies[0]).toContain('confirmed')
+        expect(bodies[1]).toContain('cancelled')
+        expect(await waiting(bookingId)).toEqual([])
+    })
+
     it('holds texts without using a try while SMS is off, and still sends email', async () => {
         const { bookingId, appointmentId } = await storeRequest(90)
         vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
