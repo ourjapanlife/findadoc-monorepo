@@ -59,6 +59,12 @@ These are account settings in SNS (Tokyo, `ap-northeast-1`). CDK does not manage
 
 Test with your own mobile on the showcase clinic before you tell a clinic it is on.
 
+## Turning it off and rolling back
+
+To stop texts, set `SMS_ENABLED=false` and deploy. Queued status texts wait in the outbox, and the API's purge still deletes codes after a day and notices after three days.
+
+Fix forward rather than rolling the API back past this change. The tables `booking_sms_verifications` and `booking_patient_notices` stay, because migrations only go forward, but the purge that empties them and the retry that sends notices are in this code. An older API leaves phone numbers, email addresses, and clinic notes in them with no cleanup, and a status change made by an older API does not replace queued notices. If a rollback cannot be avoided, keep it short. When this code is back, the sender drops any notice whose appointment status has changed, and the purge deletes the rest by age.
+
 ## Logging
 
 A text holds the clinic's name and the patient's private manage link, or a code, so no log has the text, the number, the link, or the code, in any environment. `Booking SMS logged` and `Booking SMS failed` carry the booking id (the verification id, for a code) and the text's length only. A local run (not production, not tests) writes each text to `apps/server/.email-previews/<time>-<bookingId>-…-sms/body.txt`, which is gitignored, so you can follow the manage link. Booking emails follow the same rule: `Booking email logged` has no subject or body, and the local preview has both.
