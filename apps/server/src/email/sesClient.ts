@@ -58,7 +58,7 @@ async function logInsteadOfSending(message: OutboundEmail): Promise<'logged'> {
 }
 
 /** An SES call gives up after this. A notice send holds its outbox row lock until it returns. */
-const SES_SEND_TIMEOUT_MS = 10000
+export const SES_SEND_TIMEOUT_MS = 10000
 
 /**
  * Sends through SES when SES_FROM_ADDRESS is set.

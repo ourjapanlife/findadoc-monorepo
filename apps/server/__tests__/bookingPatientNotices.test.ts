@@ -1,5 +1,6 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { faker } from '@faker-js/faker'
+import { SESv2Client } from '@aws-sdk/client-sesv2'
 import { BookingAppointmentStatus } from '@findadoc/graphql'
 import { db } from '../src/kyselyClient.js'
 import { logger } from '../src/logger.js'
@@ -15,6 +16,7 @@ import {
     patientNoticeBackoffMs,
     purgePatientNotices
 } from '../src/booking/patientNotices.js'
+import { SES_SEND_TIMEOUT_MS } from '../src/email/sesClient.js'
 import { generateRandomCreateFacilityInput } from '../src/fakeData/fakeFacilities.js'
 import * as appointmentService from '../src/services/appointmentService.js'
 import * as facilityService from '../src/services/facilityService.js'
@@ -271,6 +273,46 @@ describe('patient notice outbox', () => {
         expect(sms).toHaveBeenCalledTimes(1)
         expect(sms.mock.calls[0]?.[0].body).toContain('cancelled')
         expect(await waiting(bookingId)).toEqual([])
+    })
+
+    it('gives up on an email SES does not answer in time, and keeps it for a retry', async () => {
+        const { bookingId, appointmentId } = await storeRequest(165)
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(false)
+        await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+        vi.restoreAllMocks()
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(true)
+        const before = process.env.SES_FROM_ADDRESS
+        process.env.SES_FROM_ADDRESS = faker.internet.exampleEmail()
+        // Stands in for the SES deadline, which a test cannot fast-forward.
+        const deadline = new AbortController()
+        const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(deadline.signal)
+        // SES never answers: the send ends only when its abort signal fires.
+        const send = vi.spyOn(SESv2Client.prototype, 'send').mockImplementation((_command, options) =>
+            new Promise((_resolve, reject) => {
+                const signal = (options as { abortSignal?: AbortSignal } | undefined)?.abortSignal
+                signal?.addEventListener('abort', () => reject(new Error('Request aborted')))
+            }))
+        try {
+            const run = deliverPatientNotices({ bookingId, now: new Date(Date.now() + HOUR_MS) })
+            await vi.waitFor(() => expect(send).toHaveBeenCalledTimes(1))
+            expect(timeout).toHaveBeenCalledWith(SES_SEND_TIMEOUT_MS)
+            deadline.abort()
+            expect(await run).toMatchObject({ sent: 1, retrying: 1 })
+        } finally {
+            if (before === undefined) {
+                delete process.env.SES_FROM_ADDRESS
+            } else {
+                process.env.SES_FROM_ADDRESS = before
+            }
+        }
+        // One try failed with the status change, the second timed out.
+        expect(await waiting(bookingId)).toMatchObject([{ channel: 'email', attempts: 2 }])
+        await db.deleteFrom('booking_patient_notices').where('booking_submission_id', '=', bookingId).execute()
     })
 
     it('keeps a committed status change when sending its notices fails', async () => {
