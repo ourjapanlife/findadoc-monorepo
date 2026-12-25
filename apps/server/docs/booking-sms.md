@@ -42,9 +42,10 @@ Raise the hourly and daily caps when real use gets near them.
 | --- | --- | --- |
 | `SMS_ENABLED` | `apps/server/.env.prod` | `true` lets admins turn SMS on for a clinic and lets patients choose it. `false` hides SMS everywhere and sends nothing. A status text for a patient who chose SMS earlier is still queued, and waits in the outbox until SMS is on again or the purge removes it after 72 hours. |
 | `SMS_REGION` | Set by `FindadocApi` | The SNS region. Unset (local, CI) logs `Booking SMS logged` instead of sending. |
+| `SMS_SENDER_ROLE_ARN` | Set by `FindadocApi` | The role the API assumes to text a patient. Unset uses the default credentials. |
 | `SMS_SENDER_ID` | Optional, on the API function | An alphanumeric sender ID, for a country that allows one. Leave it unset for Japan. |
 
-`FindadocApi` grants the API Lambda `sns:Publish` outside every SNS ARN (`NotResource: arn:aws:sns:*:*:*`, `infra/lib/smsPublishPolicy.ts`). A publish to a phone number names no ARN, so it is allowed; a topic or a push endpoint is an SNS ARN, so it is not. The submissions topic keeps its own grant. Check the statement in the IAM policy simulator after a change: a direct SMS publish allowed, a publish to another topic denied. The `findadoc-booking-sms-failed` alarm fires when SNS refuses a text.
+Only `findadoc-booking-sms-sender` can text a patient (`SmsSenderRole`, `infra/lib/smsPublishPolicy.ts`). It holds `sns:Publish` outside every SNS ARN (`NotResource: arn:aws:sns:*:*:*`) in the API's region. A publish to a phone number names no ARN, so it is allowed; a topic or a push endpoint is an SNS ARN, so it is not. It trusts the API role alone, which may assume it and holds no SNS publish of its own; the submissions topic keeps the API role's own grant. The API assumes it through STS's dual-stack endpoint `sts.{region}.api.aws`, for an hour at a time, and its sessions show in CloudTrail as `booking-sms`. To stop every text at the AWS level, remove the trust or the policy from that role. Check both roles in the IAM policy simulator after a change: a direct SMS publish allowed for the sender and denied for the API role, a publish to a topic denied for the sender. The `findadoc-booking-sms-failed` alarm fires when SNS refuses a text.
 
 ## Turning it on
 

@@ -8,7 +8,7 @@ import { Rule, RuleTargetInput, Schedule } from 'aws-cdk-lib/aws-events'
 import { LambdaFunction } from 'aws-cdk-lib/aws-events-targets'
 import { Architecture, Runtime } from 'aws-cdk-lib/aws-lambda'
 import { NodejsFunction, OutputFormat, type BundlingOptions } from 'aws-cdk-lib/aws-lambda-nodejs'
-import { smsPublishStatement } from './smsPublishPolicy.js'
+import { SmsSenderRole } from './smsPublishPolicy.js'
 import { PATIENT_NOTICES_TASK } from './scheduledTasks.js'
 import { FilterPattern, LogGroup, MetricFilter, QueryDefinition, QueryString, RetentionDays } from 'aws-cdk-lib/aws-logs'
 import type { DatabaseInstance } from 'aws-cdk-lib/aws-rds'
@@ -175,10 +175,16 @@ export class ApiStack extends Stack {
         props.alerts.submissionsTopic.grantPublish(this.apiFunction)
         this.apiFunction.addEnvironment('SUBMISSIONS_TOPIC_ARN', props.alerts.submissionsTopic.topicArn)
 
-        // Patient texts (apps/server/src/sms/snsSmsClient.ts), to phone numbers only. Patients
-        // get texts only once SMS_ENABLED is true in .env.prod (apps/server/docs/booking-sms.md).
-        this.apiFunction.addToRolePolicy(smsPublishStatement())
+        // Patient texts (apps/server/src/sms/snsSmsClient.ts), to phone numbers only, through a
+        // role the API assumes. Patients get texts only once SMS_ENABLED is true in .env.prod
+        // (apps/server/docs/booking-sms.md).
+        const apiRole = this.apiFunction.role
+        if (apiRole === undefined) {
+            throw new Error('The API function has no role to assume the SMS sender from')
+        }
+        const smsSender = new SmsSenderRole(this, 'SmsSender', { assumedBy: apiRole, region: this.region })
         this.apiFunction.addEnvironment('SMS_REGION', this.region)
+        this.apiFunction.addEnvironment('SMS_SENDER_ROLE_ARN', smsSender.role.roleArn)
 
         // Booking upload retention (apps/server/docs/booking-retention.md). Same network and
         // database user as the API. FindadocUploads grants it S3 delete and sets the bucket.

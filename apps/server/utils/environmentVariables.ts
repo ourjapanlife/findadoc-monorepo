@@ -74,6 +74,8 @@ const envVariables = {
     smsEnabled: () => process.env.SMS_ENABLED === 'true',
     /** SNS region for patient texts. Unset (local, CI) logs the text instead of sending it. */
     smsRegion: () => process.env.SMS_REGION,
+    /** Role the API assumes to text a patient (FindadocApi). Unset uses the default credentials. */
+    smsSenderRoleArn: () => process.env.SMS_SENDER_ROLE_ARN,
     /** Alphanumeric sender ID, where the destination country allows one. Unset sends without one. */
     smsSenderId: () => process.env.SMS_SENDER_ID,
     /** SNS topic that AWS Chatbot posts to the moderators' Slack channel. Unset turns the notice off. */
