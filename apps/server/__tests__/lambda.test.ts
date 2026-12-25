@@ -89,6 +89,8 @@ describe('Lambda handler', () => {
         try {
             expect(await handler({ findadocTask: PATIENT_NOTICES_TASK }, context)).toEqual(counts)
             expect(deliver).toHaveBeenCalledTimes(1)
+            // The run stops before the Lambda's own timeout.
+            expect(deliver.mock.calls[0]?.[0]?.remainingMs?.()).toBe(10_000)
 
             // A request whose body names the task is still a request.
             const response = await http(functionUrlEvent('POST', '/', { findadocTask: PATIENT_NOTICES_TASK }))

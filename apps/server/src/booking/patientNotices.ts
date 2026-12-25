@@ -6,6 +6,7 @@ import type { Database } from '../typeDefs/kyselyTypes.js'
 import type { BookingEmail } from './emailCopy.js'
 import { sendBookingNotice, sendBookingSms } from './notifications.js'
 import { smsAvailable } from './sms.js'
+import { SES_SEND_TIMEOUT_MS } from '../email/sesClient.js'
 
 /**
  * The outbox for a patient's status notices: confirmed, declined, cancelled by the clinic.
@@ -29,6 +30,12 @@ const MINUTE_MS = 60 * 1000
 const MAX_BACKOFF_MS = 60 * MINUTE_MS
 /** Rows one scheduled run sends at most. */
 export const PATIENT_NOTICE_BATCH = 50
+
+/**
+ * Time a run keeps for one more notice: the longest send (an email that SES does not answer)
+ * and its transaction. With less left, the rest wait for the next run instead of being cut off.
+ */
+export const PATIENT_NOTICE_SEND_BUDGET_MS = SES_SEND_TIMEOUT_MS + 5000
 
 export type PatientNoticeMessage =
     | { channel: 'email', destination: string, email: Pick<BookingEmail, 'subject' | 'textBody' | 'htmlBody'> }
@@ -196,6 +203,8 @@ export async function deliverPatientNotices(options: {
     bookingId?: string
     now?: Date
     limit?: number
+    /** Milliseconds this run may still take, such as a Lambda's remaining time. */
+    remainingMs?: () => number
 } = {}): Promise<PatientNoticeRun> {
     const now = options.now ?? new Date()
     let query = db.selectFrom('booking_patient_notices')
@@ -211,6 +220,9 @@ export async function deliverPatientNotices(options: {
     }
     const run: PatientNoticeRun = { sent: 0, retrying: 0, gaveUp: 0, stale: 0 }
     for (const { id } of await query.execute()) {
+        if (options.remainingMs !== undefined && options.remainingMs() < PATIENT_NOTICE_SEND_BUDGET_MS) {
+            break
+        }
         const outcome = await deliverRow(id, now)
         if (outcome === 'sent') {
             run.sent += 1

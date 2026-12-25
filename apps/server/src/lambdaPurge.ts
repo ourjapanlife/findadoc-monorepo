@@ -54,18 +54,32 @@ async function purgeListing(): Promise<ListingPurgeResult | null> {
     }
 }
 
+/** SMS codes and patient notices hold phone numbers and emails. Runs apart, so an upload failure does not keep them. */
+async function purgeContacts(): Promise<{ smsCodesDeleted: number, patientNoticesDeleted: number } | null> {
+    try {
+        const smsCodes = await purgeSmsVerifications({ write: true })
+        const notices = await purgePatientNotices({ write: true })
+        return { ...smsCodes, ...notices }
+    } catch (error) {
+        logger.error('booking contacts purge failed', {
+            type: 'bookingContactsPurge',
+            errorName: error instanceof Error ? error.name : 'unknown'
+        })
+        return null
+    }
+}
+
 export const handler = async (): Promise<BookingPurgeResult> => {
     let result: BookingPurgeResult
 
     const notes = await purgeSubmissionNotes()
     const listing = await purgeListing()
+    const contacts = await purgeContacts()
 
     try {
         const uploads = await purgeExpiredBookingUploads({ write: true })
         const answers = await purgeExpiredBookingAnswers({ write: true })
-        const smsCodes = await purgeSmsVerifications({ write: true })
-        const notices = await purgePatientNotices({ write: true })
-        result = { ...uploads, ...answers, ...smsCodes, ...notices }
+        result = { ...uploads, ...answers, smsCodesDeleted: 0, patientNoticesDeleted: 0, ...contacts }
     } catch (error) {
         logger.error('booking purge failed', {
             type: 'bookingPurge',
@@ -84,6 +98,9 @@ export const handler = async (): Promise<BookingPurgeResult> => {
     }
     if (notes === null) {
         throw new Error('Submission notes purge failed')
+    }
+    if (contacts === null) {
+        throw new Error('Booking contacts purge failed')
     }
     if (listing === null || listing.documentsFailed > 0) {
         throw new Error('Listing purge failed')

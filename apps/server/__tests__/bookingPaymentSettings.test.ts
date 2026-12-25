@@ -619,6 +619,8 @@ describe('submitting an online consult request', () => {
             adminOwner
         )
         process.env.SMS_ENABLED = 'true'
+        // Outside the try, so cleanup frees a held email even when an assertion fails.
+        let release: () => void = () => undefined
         try {
             await clinicAccessService.setBookingSms({ facilityId, offersSms: true }, adminOwner)
             const patient = fakePatient()
@@ -630,7 +632,6 @@ describe('submitting an online consult request', () => {
             })
 
             const real = paymentEmail.pendingPaymentEmail
-            let release: () => void = () => undefined
             const held = new Promise<void>(resolve => {
                 release = resolve
             })
@@ -686,6 +687,7 @@ describe('submitting an online consult request', () => {
             expect(submitted.data.status).toBe(BookingSubmissionStatus.Notified)
             expect(notice.mock.calls[0]?.[0].email.subject).toMatch(/^Payment needed to confirm your appointment · /)
         } finally {
+            release()
             await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminOwner)
             delete process.env.SMS_ENABLED
         }

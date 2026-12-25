@@ -12,6 +12,7 @@ import * as notifications from '../src/booking/notifications.js'
 import {
     MAX_PATIENT_NOTICE_ATTEMPTS,
     PATIENT_NOTICE_RETENTION_HOURS,
+    PATIENT_NOTICE_SEND_BUDGET_MS,
     deliverPatientNotices,
     patientNoticeBackoffMs,
     purgePatientNotices
@@ -404,6 +405,33 @@ describe('patient notice outbox', () => {
         const logged = JSON.stringify(error.mock.calls)
         expect(logged).not.toContain(patient.phone)
         expect(logged).not.toContain(patient.email)
+    })
+
+    it('leaves notices queued once too little time is left to send another', async () => {
+        const { bookingId, appointmentId } = await storeRequest(270)
+        vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(false)
+        vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(false)
+        await appointmentService.updateAppointmentStatus(
+            { appointmentId, status: BookingAppointmentStatus.Confirmed },
+            owner,
+            'test|staff'
+        )
+        vi.restoreAllMocks()
+        const sms = vi.spyOn(notifications, 'sendBookingSms').mockResolvedValue(true)
+        const email = vi.spyOn(notifications, 'sendBookingNotice').mockResolvedValue(true)
+        const later = new Date(Date.now() + HOUR_MS)
+        // Enough time for one send, then too little for the next.
+        const left = [PATIENT_NOTICE_SEND_BUDGET_MS, PATIENT_NOTICE_SEND_BUDGET_MS - 1]
+        const remainingMs = () => left.shift() ?? 0
+
+        const run = await deliverPatientNotices({ bookingId, now: later, remainingMs })
+
+        expect(run).toEqual({ sent: 1, retrying: 0, gaveUp: 0, stale: 0 })
+        expect(sms.mock.calls.length + email.mock.calls.length).toBe(1)
+        expect(await waiting(bookingId)).toHaveLength(1)
+
+        expect(await deliverPatientNotices({ bookingId, now: later })).toMatchObject({ sent: 1 })
+        expect(await waiting(bookingId)).toEqual([])
     })
 
     it('waits longer after each failure, up to an hour', () => {

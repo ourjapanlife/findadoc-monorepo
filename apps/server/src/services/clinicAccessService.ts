@@ -380,7 +380,8 @@ export async function setBookingSms(
     if (!access.isAdmin) {
         return forbidden('offersSms')
     }
-    if (!smsAvailable()) {
+    // Turning SMS off is always allowed, so an admin can clear a clinic while SMS is off.
+    if (input.offersSms && !smsAvailable()) {
         return {
             data: undefined as never,
             hasErrors: true,

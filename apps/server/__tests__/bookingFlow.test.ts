@@ -830,6 +830,17 @@ describe('booking flow', () => {
             expect((await bookingService.getBookingForm(facilityId))?.offersSms).toBe(false)
             expect((await submit(facilityId, iso(0), '', { smsOptIn: true })).errors?.[0]?.errorCode)
                 .toBe(ErrorCode.SMS_NOT_OFFERED)
+
+            // An admin can still clear that row, so a clinic can be turned off while SMS is off.
+            const clinicOwner: BookingAccess = { isAdmin: false, memberships: new Map([[facilityId, 'owner']]) }
+            expect((await clinicAccessService.setBookingSms(
+                { facilityId, offersSms: false },
+                clinicOwner
+            )).errors?.[0]?.errorCode).toBe(ErrorCode.FORBIDDEN)
+            const cleared = await clinicAccessService.setBookingSms({ facilityId, offersSms: false }, adminWithNoClinic)
+            expect(cleared.errors).toBeUndefined()
+            expect(await db.selectFrom('booking_sms').select('facility_id')
+                .where('facility_id', '=', facilityId).execute()).toEqual([])
         } finally {
             await db.deleteFrom('booking_sms').where('facility_id', '=', facilityId).execute()
         }

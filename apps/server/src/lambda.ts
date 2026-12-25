@@ -22,8 +22,9 @@ await app.ready()
 type ProxyArgs = Parameters<typeof proxy>
 
 /** The schedule retries patient notices; every other event is an HTTP request. Logs counts only. */
-async function runScheduledTask() {
-    const run = await deliverPatientNotices()
+async function runScheduledTask(context: ProxyArgs[1]) {
+    // Stops before the Lambda timeout, so no send is cut off half way.
+    const run = await deliverPatientNotices({ remainingMs: () => context.getRemainingTimeInMillis() })
     logger.info('patient notices run', { type: 'patientNotices', ...run })
     return run
 }
@@ -36,7 +37,7 @@ export async function handler(
 ): Promise<ProxyResult | PatientNoticeRun> {
     try {
         if (isScheduledTask(event)) {
-            return await runScheduledTask()
+            return await runScheduledTask(context)
         }
         return await proxy(event, context)
     } finally {

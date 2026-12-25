@@ -61,15 +61,18 @@ Test with your own mobile on the showcase clinic before you tell a clinic it is 
 
 ## Turning it off and rolling back
 
-To stop texts, set `SMS_ENABLED=false` and deploy. Queued status texts wait in the outbox, and the API's purge still deletes codes after a day and notices after three days.
+To stop texts, set `SMS_ENABLED=false` and deploy. Queued status texts wait in the outbox, and the API's purge still deletes codes after a day and notices after three days. A text still queued after three days is deleted unsent, so turn SMS back on within that time. A patient whose visit was cancelled or declined while SMS was off has no answers left, so that text is the only way to reach them, and nobody can read the outbox to call them instead: the operator roles are closed to booking tables. Keeping the number longer would break the retention rule, so a pause longer than three days loses those texts.
+
+An admin can turn SMS off for one clinic (`setBookingSms` with `offersSms: false`) even while `SMS_ENABLED` is `false`. Turning it on needs SMS on.
 
 Fix forward rather than rolling the API back past this change. The tables `booking_sms_verifications` and `booking_patient_notices` stay, because migrations only go forward, but the purge that empties them and the retry that sends notices are in this code. An older API leaves phone numbers, email addresses, and clinic notes in them with no cleanup.
 
-An older API also cannot text. When its staff confirm, decline, or cancel a visit, it erases the answers and emails the patient if there is an email, and it writes no outbox row. A patient who asked for SMS only gets nothing, and this code cannot send it later, because the number went with the answers. So once any clinic offers SMS, a rollback is not safe until these steps are done:
+An older API also cannot text, and writes no outbox row. When its staff decline or cancel a visit, it erases the answers and emails the patient only if there is an email, so a patient who asked for SMS only gets nothing, and this code cannot send it later: the number went with the answers. When its staff confirm a visit, the answers stay until the answer purge, so the clinic can still find the number on the request page and call. So once any clinic offers SMS, a rollback is not safe until these steps are done:
 
-1. Turn SMS off for every clinic (`booking_sms`, in the admin app) before you deploy the older API, so no new SMS-only request is made.
-2. Ask each clinic to call, rather than change in the dashboard, any SMS-only patient with an open request, until this code is back.
-3. When this code is back, the sender drops a queued notice whose appointment has changed status since it was written. It compares `status_changed_at` as well as the status, so a change and back again (confirmed, pending payment, confirmed) also drops it. The purge deletes the rest by age.
+1. Set `SMS_ENABLED=false` on this code and deploy, so no new SMS request is made and no text is sent. Then wait ten minutes, two retry runs, so no send that started before is still going when the older API comes up. Both versions run for a moment during a deploy, and a text that is already with the provider cannot be taken back.
+2. Ask each clinic not to decline or cancel an SMS-only visit in the dashboard until this code is back, but to call the patient. A confirmed visit can be changed, and the clinic calls that patient with the number on the request page.
+3. Bring this code back within three days, so the texts queued while SMS was off are still there. Then set `SMS_ENABLED=true` again.
+4. When this code is back, the sender drops a queued notice whose appointment has changed status since it was written. It compares `status_changed_at` as well as the status, so a change and back again (confirmed, pending payment, confirmed) also drops it. The purge deletes the rest by age.
 
 A status text goes only to a request that confirmed its number with a code (`booking_submissions.sms_verified_at`). An opt-in stored without a code never gets one.
 
