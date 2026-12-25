@@ -159,13 +159,15 @@ pnpm dev:server          # APIを起動
 
 ### ポート54322が使われている { #port-taken }
 
-`pnpm db:start` は、そのポートを使っているものを表示します。たいていは古いローカルSupabase（`supabase_db_findadoc-server`）です。リセットやシードの前に止めてください。止めないと、これらのコマンドは `findadoc-db` ではなくそのデータベースを書き換えます。データは消えません。
+`pnpm db:start` は、ポートを使っているDockerコンテナの名前を表示します。このマシンにインストールしたPostgresなどDocker以外のものは、「Docker以外」とだけ表示します。そのプロセスは `lsof` で調べてください。リセットやシードの前に、ポートを使っているものを止めてください。止めないと、これらのコマンドは `findadoc-db` ではなくそのデータベースを書き換えます。Dockerコンテナを止めてもデータは消えません。
 
 ```bash
-supabase stop                                              # 古いSupabaseプロジェクトで実行、または
-docker stop $(docker ps -q --filter "name=_findadoc-server")  # supabase_*_findadoc-server のコンテナをすべて停止
+lsof -nP -iTCP:54322 -sTCP:LISTEN  # Dockerかどうかにかかわらず、ポートを使っているプロセス
+docker stop <container>            # コンテナの場合：pnpm db:start が表示した名前
 pnpm db:start
 ```
+
+このマシンにインストールしたPostgresは、サービス管理ツールで止めてください（`brew services stop postgresql@17`、`sudo systemctl stop postgresql`）。動かしたままにする場合は、下の手順で別のポートを使ってください。
 
 もう一方のデータベースを動かしたままにする場合は、別のポートを使い、すべてのコマンドとAPIに同じ `PGPORT` を設定してください。
 

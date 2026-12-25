@@ -115,7 +115,7 @@ export class ApiStack extends Stack {
             },
             bundling: bundling((inputDir, outputDir) => [
                 `mkdir -p ${outputDir}/migrations`,
-                `cp ${inputDir}/apps/server/supabase/migrations/*.sql ${outputDir}/migrations/`,
+                `cp ${inputDir}/apps/server/migrations/*.sql ${outputDir}/migrations/`,
             ]),
         })
 

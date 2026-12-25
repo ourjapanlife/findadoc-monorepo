@@ -45,7 +45,7 @@ The contact check passes on its own when the claimant's verified sign-in email i
 
 ## Data model
 
-All five tables come from `apps/server/supabase/migrations/20261218090000_listing_claims.sql`. Row-level security is on, the public roles have no grants, and only `findadoc_api` reads and writes them.
+All five tables come from `apps/server/migrations/20261218090000_listing_claims.sql`. Row-level security is on, the public roles have no grants, and only `findadoc_api` reads and writes them.
 
 | Table | One row is | Key columns |
 | --- | --- | --- |
@@ -169,7 +169,7 @@ Booking access needs a `booking_plans` row as well as a membership (`bookingAcce
 | API rules | `apps/server/src/listing/*.ts`, `apps/server/docs/listing-claims.md` |
 | Storage | `apps/server/src/storage/claimDocumentStorage.ts`, `objectStorage.ts`, `infra/lib/uploadsStack.ts` |
 | Purge | `apps/server/src/listing/purge.ts`, `apps/server/src/lambdaPurge.ts` |
-| Schema | `apps/server/supabase/migrations/20261218090000_listing_claims.sql`, `apps/server/src/typeDefs/schema.graphql` |
+| Schema | `apps/server/migrations/20261218090000_listing_claims.sql`, `apps/server/src/typeDefs/schema.graphql` |
 | Clinics app | `pages/claim/`, `pages/profile.vue`, `components/ClinicListingPanel.vue`, `ClinicListingChangeRequest.vue`, `ClinicDoctorsPanel.vue`, `utils/listingQuery.ts`, `utils/listingClaimSteps.ts` |
 | Admin app | `components/moderation/ModListingClaim*.vue`, `ModChangeRequest*.vue`, `ModLicenseChecks.vue`, `utils/listingVerification*.ts` |
 | Tests | `apps/server/__tests__/listingClaims.test.ts`, the clinics and admin `tests/vitest/unit/` specs, `infra/test/uploadsStack.test.ts` |

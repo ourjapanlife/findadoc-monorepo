@@ -1,5 +1,3 @@
-/* eslint-disable */
-// src/services/auditLogServiceSupabase.ts
 import type { Transaction } from 'kysely'
 import type { Database } from '../typeDefs/kyselyTypes.js'
 import * as gqlTypes from '@findadoc/graphql'
@@ -56,7 +54,7 @@ export async function createAuditLog(
 }
 
 export async function createAuditLogSQL(params: InsertAuditLog): Promise<void> {
-  await db.transaction().execute(async (trx) => {
-    await createAuditLog(trx, params)
-  })
+    await db.transaction().execute(async trx => {
+        await createAuditLog(trx, params)
+    })
 }

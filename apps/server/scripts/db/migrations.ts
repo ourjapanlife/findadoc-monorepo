@@ -5,7 +5,7 @@ import type pg from 'pg'
 
 // MIGRATIONS_DIR is set where the files are bundled elsewhere, such as the migration Lambda.
 export const migrationsDir = process.env.MIGRATIONS_DIR
-    ?? fileURLToPath(new URL('../../supabase/migrations', import.meta.url))
+    ?? fileURLToPath(new URL('../../migrations', import.meta.url))
 
 // Session lock, so two deploys cannot apply the same file at once.
 const MIGRATION_LOCK_ID = 7_318_204_551
@@ -17,12 +17,12 @@ export type MigrationFile = {
 }
 
 /**
- * Supabase creates these objects on every project, and the baseline migration uses them:
- * it grants to anon, authenticated and service_role, creates extensions in the extensions
- * schema, and hps_facilities once defaulted to auth.uid(). On plain Postgres (local Docker,
- * CI, RDS) this creates them once. On Supabase they already exist, so nothing changes.
+ * Objects the baseline migration expects before it runs: it grants to anon, authenticated
+ * and service_role, creates extensions in the extensions schema, and hps_facilities once
+ * defaulted to auth.uid(). Merged migrations never change, so a fresh database gets these
+ * placeholders first. Where they exist, nothing changes.
  */
-export const supabaseCompatibilitySql = `
+export const baselinePrerequisitesSql = `
 CREATE SCHEMA IF NOT EXISTS extensions;
 
 DO $$
@@ -65,15 +65,8 @@ export function pendingMigrations(files: MigrationFile[], applied: ReadonlySet<s
     return files.filter(file => !applied.has(file.version))
 }
 
-/**
- * The versions already applied. The first run against a Supabase project copies
- * the history from supabase_migrations.schema_migrations, so nothing runs twice.
- */
-async function appliedVersions(
-    client: pg.Client,
-    importSupabaseHistory: boolean,
-    log: (line: string) => void
-): Promise<Set<string>> {
+/** The versions already applied, from public.schema_migrations. */
+async function appliedVersions(client: pg.Client): Promise<Set<string>> {
     await client.query(`
         CREATE TABLE IF NOT EXISTS public.schema_migrations (
             version text PRIMARY KEY,
@@ -84,39 +77,11 @@ async function appliedVersions(
 
     const { rows } = await client.query<{ version: string }>('SELECT version FROM public.schema_migrations')
 
-    if (rows.length || !importSupabaseHistory) {
-        return new Set(rows.map(row => row.version))
-    }
-
-    const supabaseHistory = await client.query<{ exists: boolean }>(
-        `SELECT to_regclass('supabase_migrations.schema_migrations') IS NOT NULL AS exists`
-    )
-
-    if (!supabaseHistory.rows[0]?.exists) {
-        return new Set()
-    }
-
-    const imported = await client.query<{ version: string }>(`
-        INSERT INTO public.schema_migrations (version, name)
-        SELECT version, coalesce(name, '') FROM supabase_migrations.schema_migrations
-        ON CONFLICT (version) DO NOTHING
-        RETURNING version
-    `)
-
-    log(`Copied ${imported.rowCount} applied versions from supabase_migrations.schema_migrations.`)
-
-    const all = await client.query<{ version: string }>('SELECT version FROM public.schema_migrations')
-
-    return new Set(all.rows.map(row => row.version))
+    return new Set(rows.map(row => row.version))
 }
 
 export type MigrateOptions = {
     dryRun?: boolean
-    /**
-     * Copy Supabase's history on the first run (default true). db:reset turns this off:
-     * it has just dropped every table, so nothing in that history is applied any more.
-     */
-    importSupabaseHistory?: boolean
     log?: (line: string) => void
 }
 
@@ -132,13 +97,10 @@ export async function migrate(client: pg.Client, options: MigrateOptions = {}): 
 
     try {
         if (!options.dryRun) {
-            await client.query(supabaseCompatibilitySql)
+            await client.query(baselinePrerequisitesSql)
         }
 
-        const importSupabaseHistory = options.importSupabaseHistory ?? true
-        const applied = options.dryRun
-            ? await recordedVersions(client, importSupabaseHistory)
-            : await appliedVersions(client, importSupabaseHistory, log)
+        const applied = options.dryRun ? await recordedVersions(client) : await appliedVersions(client)
         const pending = pendingMigrations(await readMigrationFiles(), applied)
 
         if (!pending.length) {
@@ -176,31 +138,17 @@ export async function migrate(client: pg.Client, options: MigrateOptions = {}): 
     }
 }
 
-/**
- * The applied versions, read without writing anything: public.schema_migrations when it
- * has rows, otherwise Supabase's history. A dry run uses this.
- */
-async function recordedVersions(client: pg.Client, importSupabaseHistory: boolean): Promise<Set<string>> {
-    const tables = importSupabaseHistory
-        ? ['public.schema_migrations', 'supabase_migrations.schema_migrations']
-        : ['public.schema_migrations']
+/** The applied versions, read without writing anything. A dry run uses this. */
+async function recordedVersions(client: pg.Client): Promise<Set<string>> {
+    const { rows: [found] } = await client.query<{ exists: boolean }>(
+        `SELECT to_regclass('public.schema_migrations') IS NOT NULL AS exists`
+    )
 
-    for (const table of tables) {
-        const { rows: [found] } = await client.query<{ exists: boolean }>(
-            'SELECT to_regclass($1) IS NOT NULL AS exists',
-            [table]
-        )
-
-        if (!found?.exists) {
-            continue
-        }
-
-        const { rows } = await client.query<{ version: string }>(`SELECT version FROM ${table}`)
-
-        if (rows.length) {
-            return new Set(rows.map(row => row.version))
-        }
+    if (!found?.exists) {
+        return new Set()
     }
 
-    return new Set()
+    const { rows } = await client.query<{ version: string }>('SELECT version FROM public.schema_migrations')
+
+    return new Set(rows.map(row => row.version))
 }

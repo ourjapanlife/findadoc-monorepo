@@ -73,11 +73,11 @@ Clinic notices go to the clinic's members only (#161). A clinic with no members 
 
 From the repo root, on this branch.
 
-1. **Free port 54322.** Your old local Supabase stack still holds it (`supabase_db_findadoc-server`), and `pnpm dev:seeded` **resets whatever database answers on 54322**. Stop that stack (its data is kept, just not running):
+1. **Free port 54322.** `pnpm dev:seeded` **resets whatever database answers on 54322** before it starts Docker, so check the port itself first. This lists any process listening there, in Docker or not:
    ```bash
-   docker stop $(docker ps -q --filter "name=_findadoc-server")
+   lsof -nP -iTCP:54322 -sTCP:LISTEN
    ```
-   Check that nothing else is on the port: `docker ps --format '{{.Names}} {{.Ports}}' | grep 54322` should print nothing.
+   It should print nothing, or only `findadoc-db`. Stop anything else: `docker stop <container>` for a container (its data is kept), or stop a Postgres installed on this machine through its service manager (`brew services stop postgresql@17`, `sudo systemctl stop postgresql`). To leave it running, use another port instead, with the same `PGPORT` for every command: `PGPORT=54323 pnpm db:start`, then `PGPORT=54323 pnpm dev:seeded`.
 2. **Start everything with fresh demo data.**
    ```bash
    nvm use
@@ -191,7 +191,7 @@ Sign in with that account (admin or not). You see only the showcase clinic. Any 
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `pnpm db:start`: "Port 54322 is taken by the Docker container supabase_db_findadoc-server" | Old Supabase stack on 54322 | Section 4 step 1, or run on another port with `PGPORT` |
+| `pnpm db:start`: "Port 54322 is taken by the Docker container …" | Another database on 54322 | Section 4 step 1, or run on another port with `PGPORT` |
 | Book page: no times | No open hours in range | Check Settings → Weekly hours and closures on the calendar, or re-seed locally |
 | Clinic subdomain doesn't show the clinic page | Preview cookie missing on that host | Open `…/?preview=1` once in that window |
 | Dashboard: "This account is not linked to a clinic yet", or an admin sees no tab | No claimed membership for this clinic | Invite yourself as owner in the admin app's Clinic accounts, or run `e2e:clinic-owner` locally (section 4) |

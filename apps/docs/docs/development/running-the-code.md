@@ -159,13 +159,15 @@ pnpm dev:server          # start the API
 
 ### Port 54322 Is Taken { #port-taken }
 
-`pnpm db:start` names what holds the port. Usually it is the old local Supabase stack (`supabase_db_findadoc-server`). Stop it before you reset or seed, or those commands change its database instead of `findadoc-db`. Its data is kept.
+`pnpm db:start` names the Docker container that holds the port. Something outside Docker, such as a Postgres installed on this machine, it reports only as outside Docker. Find that process with `lsof`. Stop whatever holds the port before you reset or seed, or those commands change its database instead of `findadoc-db`. Stopping a Docker container keeps its data.
 
 ```bash
-supabase stop                                              # in the old Supabase project, or
-docker stop $(docker ps -q --filter "name=_findadoc-server")  # stops every supabase_*_findadoc-server container
+lsof -nP -iTCP:54322 -sTCP:LISTEN  # any process on the port, in Docker or not
+docker stop <container>            # a container: the name pnpm db:start printed
 pnpm db:start
 ```
+
+Stop a Postgres installed on this machine through its service manager (`brew services stop postgresql@17`, `sudo systemctl stop postgresql`), or keep it and use another port as below.
 
 To keep the other database running, use another port, and set the same `PGPORT` for every command and the API:
 
