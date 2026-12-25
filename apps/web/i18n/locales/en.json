@@ -232,8 +232,8 @@
   "privacyPage": {
     "heading": "Privacy Policy",
     "subheading": "What we collect, why we collect it, who we share it with, and how to reach us about your information.",
-    "date": "Effective date: December 23, 2026",
-    "latestChange": "What changed on December 23, 2026: section 2 now says what a doctor listing shows and where it comes from, section 4 says listings are public and may be made without the doctor's consent, and section 8 explains how a doctor can ask to correct or remove a listing.",
+    "date": "Effective date: December 24, 2026",
+    "latestChange": "What changed on December 23, 2026: section 2 now says what a doctor listing shows and where it comes from, section 4 says listings are public and may be made without the doctor's consent, and section 8 explains how a doctor can ask to correct or remove a listing. On December 24, 2026, sections 2, 4, and 5 were updated to cover text messages about bookings.",
     "sections": {
       "whoWeAre": {
         "heading": "1. Who we are",
@@ -247,7 +247,8 @@
         "p4": "Doctors and clinics in the directory: to help patients find care in their language, we publish information about clinics and the doctors who work there. For a doctor, that is their name, degrees, specialties, the languages they speak, the clinics where they work, a short note for patients, and their gender when a public source states it. It comes from the clinic's own website, public lists from the Ministry of Health, Labour and Welfare and from prefectures, suggestions from visitors that a moderator checks, and the doctors and clinics themselves. We do not publish a doctor's personal contact details or health information.",
         "p5": "Booking an appointment: when a clinic takes booking requests through Find a Doc, Japan, we collect what its form asks for. This can include your name, email address, phone number, date of birth, gender, the reason for your visit, the time you choose, and files such as a photo of you and of your health insurance card or eligibility certificate. Booking is offered only to people who are in Japan when they send the request.",
         "p6": "The reason for your visit is health information, which the APPI treats as special care-required personal information. We collect it only when you submit the form yourself, after you tick a box consenting to us collecting it and passing it to the clinic you chose. We record when you gave that consent.",
-        "p7": "Accounts and technical information: moderators and clinic staff sign in through Auth0, which gives us their name, email address, and an account identifier. Our servers record IP addresses and request details to keep the service running and to prevent abuse."
+        "p7": "Accounts and technical information: moderators and clinic staff sign in through Auth0, which gives us their name, email address, and an account identifier. Our servers record IP addresses and request details to keep the service running and to prevent abuse.",
+        "p8": "Text messages: if the clinic offers them and you tick SMS when you book, we use the phone number you give to text you about that booking: a one-time code that confirms the number, a receipt with your private booking link, a link to the payment details when the visit must be paid first, and the clinic's answer, with its note if it left one. A text names the clinic and the appointment time, so anyone who can read the messages on your phone can tell that you have an appointment there. Texts carry none of your other answers, except the payment method you chose when the visit must be paid first."
       },
       "use": {
         "heading": "3. How we use it",
@@ -258,14 +259,16 @@
         "p1": "The clinic you book with receives your request, your answers, and your files, and handles them under its own obligations as a medical provider.",
         "p2": "Service providers run parts of the service for us and may use the information only to do so: Amazon Web Services (hosting, database, file storage, and email, in Tokyo), Auth0 by Okta (sign-in), Sentry (error reports, without names or email addresses), Umami (visit counts and which search filters are used, without cookies or personal data), Google Maps (the map on search results), and Google Ads and Google Analytics (only after you accept cookies).",
         "p3": "Google, Auth0, and Sentry may process information outside Japan, mainly in the United States. We choose providers that protect personal information to a standard equivalent to the APPI. Contact us for details about a provider and the country involved.",
-        "p4": "We publish the directory information described in section 2 on our site and through our public API and MCP server, where anyone can read it. We may not have asked a doctor for consent before listing them. Apart from that, we disclose personal information to others only with your consent, or when the law requires it."
+        "p4": "We publish the directory information described in section 2 on our site and through our public API and MCP server, where anyone can read it. We may not have asked a doctor for consent before listing them. Apart from that, we disclose personal information to others only with your consent, or when the law requires it.",
+        "p5": "Text messages are sent through Amazon Web Services in Tokyo. To reach your phone, a text passes through mobile carriers and the partners Amazon Web Services works with, and some of them may be outside Japan. A text to a phone number from another country is delivered by a carrier in that country."
       },
       "retention": {
         "heading": "5. How long we keep it",
         "p1": "Photos of insurance cards and other identity documents uploaded with a booking are deleted 30 days after upload. Other booking files are deleted after one year, and files from a booking that was never sent are deleted after 24 hours.",
         "p2": "Your booking answers, such as your name, contact details, date of birth, and the reason for your visit, are deleted 90 days after the appointment ends. If the appointment is cancelled or the clinic declines the request, they are deleted at once. Answers to a request with no appointment time are deleted 90 days after it was sent, and a note given with a cancellation or a decline is deleted 90 days after it was given, or 90 days after the appointment time if that is sooner. After that we keep the request without those answers: the clinic, the doctor and the service, the languages you asked for, the site language you used, the appointment time and status, and dates (such as when you gave consent). The clinic keeps its own medical records under its own legal duties. Account information is kept while the account is active. You can ask us to delete your information sooner (section 8).",
         "p3": "Notes you add when you suggest a clinic or doctor are deleted 90 days after a moderator approves or declines the suggestion. If no decision is made, they are deleted one year after you send them. The rest of the suggestion, such as the clinic and doctor details, is kept.",
-        "p4": "Deletion runs once a day, so information can remain for up to one more day after its period ends."
+        "p4": "A one-time code that confirms your phone number, and the number it was sent to, are deleted 24 hours after the code is sent. Your phone number is also one of your booking answers and is deleted with them. An email or text about your booking that is still waiting to be sent keeps your email address or phone number, and the clinic's note, until it is sent or we stop trying, and for no more than 72 hours, even if your answers have already been deleted.",
+        "p5": "Deletion runs once a day, so information can remain for up to one more day after its period ends."
       },
       "cookies": {
         "heading": "6. Cookies and advertising measurement",

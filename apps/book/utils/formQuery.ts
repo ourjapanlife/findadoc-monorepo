@@ -1,6 +1,7 @@
 import { gql } from 'graphql-request'
 import type {
     BookingForm,
+    BookingSmsCode,
     BookingSubmissionResult,
     BookingUploadUrl,
     Locale,
@@ -14,11 +15,22 @@ import { ErrorCode, type ServerResponse } from '@findadoc/web-base/typedefs/serv
  * Why a public booking call failed. `rateLimited` and `openRequestLimit` have their own
  * sentence on the form, and `regionUnavailable` means the visitor is not in Japan.
  * `smsNotOffered` means the clinic stopped offering SMS after the page loaded.
+ * `smsPhoneNotMobile` means the patient chose SMS with a number that cannot take a text.
+ * `smsCodeInvalid` is a wrong code; `smsCodeExpired` means ask for a new one (also when none was sent);
+ * `smsCodeNotSent` means the text with the code could not be sent.
  * `unavailable` means the API did not answer or failed on its side, so trying again may work.
  * Anything else is `failed`.
  */
 export type BookingRefusal = 'failed' | 'rateLimited' | 'openRequestLimit' | 'regionUnavailable' | 'smsNotOffered'
-  | 'unavailable'
+  | 'smsPhoneNotMobile' | 'smsCodeInvalid' | 'smsCodeExpired' | 'smsCodeNotSent' | 'unavailable'
+
+const REFUSAL_BY_CODE: ReadonlyArray<[ErrorCode, BookingRefusal]> = [
+    [ErrorCode.SMS_PHONE_NOT_MOBILE, 'smsPhoneNotMobile'],
+    [ErrorCode.SMS_CODE_INVALID, 'smsCodeInvalid'],
+    [ErrorCode.SMS_CODE_EXPIRED, 'smsCodeExpired'],
+    [ErrorCode.SMS_CODE_REQUIRED, 'smsCodeExpired'],
+    [ErrorCode.SMS_CODE_NOT_SENT, 'smsCodeNotSent']
+]
 
 /** No answer, a timeout, a 5xx, or an error on the API's side: not a refusal of this request. */
 const UNAVAILABLE_CODES: ReadonlySet<string> = new Set([ErrorCode.NETWORK, ErrorCode.INTERNAL_SERVER_ERROR])
@@ -34,8 +46,13 @@ export function bookingRefusal(response: Pick<ServerResponse<unknown>, 'errors'>
     if (codes.includes(ErrorCode.OPEN_REQUEST_LIMIT)) {
         return 'openRequestLimit'
     }
-    if (codes.includes(ErrorCode.SMS_NOT_OFFERED)) {
+    // Too many SMS requests: the patient can still book by email, so it reads like SMS being off.
+    if (codes.includes(ErrorCode.SMS_NOT_OFFERED) || codes.includes(ErrorCode.SMS_LIMIT_REACHED)) {
         return 'smsNotOffered'
+    }
+    const sms = REFUSAL_BY_CODE.find(([code]) => codes.includes(code))
+    if (sms !== undefined) {
+        return sms[1]
     }
     if (codes.length > 0 && codes.every(code => UNAVAILABLE_CODES.has(code))) {
         return 'unavailable'
@@ -49,6 +66,10 @@ export function isBookingRefusal(value: unknown): value is BookingRefusal {
       || value === 'openRequestLimit'
       || value === 'regionUnavailable'
       || value === 'smsNotOffered'
+      || value === 'smsPhoneNotMobile'
+      || value === 'smsCodeInvalid'
+      || value === 'smsCodeExpired'
+      || value === 'smsCodeNotSent'
       || value === 'unavailable'
 }
 
@@ -152,6 +173,15 @@ const availableStartsQuery = gql`
   }
 `
 
+const requestSmsCodeMutation = gql`
+  mutation RequestBookingSmsCode($input: RequestBookingSmsCodeInput!) {
+    requestBookingSmsCode(input: $input) {
+      verificationId
+      expiresAt
+    }
+  }
+`
+
 const submitBookingMutation = gql`
   mutation SubmitBooking($input: SubmitBookingInput!) {
     submitBooking(input: $input) {
@@ -240,6 +270,26 @@ export async function requestBookingUploadUrl(input: {
     return response.data.createBookingUploadUrl
 }
 
+/** Texts a code to the patient's mobile for an SMS booking. The code never comes back here. */
+export async function requestBookingSmsCode(input: {
+    clinicSiteId: string
+    phone: string
+    locale: string
+    confirmedInJapan: boolean
+}): Promise<BookingSmsCode | BookingRefusal> {
+    initializeGqlClient()
+    const response = await graphQLClientRequestWithRetry<{ requestBookingSmsCode: BookingSmsCode }>(
+        gqlClient.request.bind(gqlClient),
+        requestSmsCodeMutation,
+        { input },
+        { skipAuth: true, retryAmount: 0, abortAfterMs: 15000 }
+    )
+    if (response.hasErrors) {
+        return bookingRefusal(response)
+    }
+    return response.data.requestBookingSmsCode
+}
+
 export async function submitBookingForm(input: {
     clinicSiteId: string
     formDefinitionId: string
@@ -252,6 +302,8 @@ export async function submitBookingForm(input: {
     spokenLanguages?: Locale[]
     service?: string | null
     smsOptIn?: boolean
+    smsVerificationId?: string
+    smsCode?: string
 } & BookingConfirmations): Promise<BookingSubmissionResult | BookingRefusal> {
     initializeGqlClient()
     const response = await graphQLClientRequestWithRetry<{ submitBooking: BookingSubmissionResult }>(
@@ -305,6 +357,14 @@ const PATIENT_BOOKING_FIELDS = `
   endsAt
   status
   canCancel
+  payment {
+    method
+    feeJpy
+    cardUrl
+    cardSentByStaff
+    bank { bankName bankBranch accountType accountNumber accountHolder }
+    payPayQrDataUrl
+  }
 `
 
 const patientBookingQuery = gql`

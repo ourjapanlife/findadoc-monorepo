@@ -9,7 +9,7 @@ import {
     type CreateBookingUploadUrlInput,
     type SubmitBookingInput
 } from '@findadoc/graphql'
-import { sql } from 'kysely'
+import { sql, type Transaction } from 'kysely'
 import {
     assembleBookingForm,
     chooseFormDefinitionId,
@@ -20,6 +20,7 @@ import {
     fieldIsShown,
     initialAppointmentStatus,
     isOfferedFormId,
+    isPaymentMethod,
     phoneAnswer,
     PAYMENT_METHOD_FIELD_ID,
     PHONE_FIELD_ID,
@@ -37,6 +38,7 @@ import {
     patientRequestEmail,
     type BookingEmail
 } from '../booking/emailCopy.js'
+import { patientPendingPaymentSms, patientRequestSms } from '../booking/smsCopy.js'
 import { pendingPaymentEmail } from '../booking/paymentEmail.js'
 import { CURRENT_CONSENT_TEXT_VERSION } from '../booking/consentText.js'
 import {
@@ -47,7 +49,7 @@ import {
 } from '../booking/interpretation.js'
 import { BOOKING_UPLOAD_MAX_BYTES } from '../booking/limits.js'
 import { clinicDashboardUrl, newPatientToken, patientBookingUrl } from '../booking/links.js'
-import { noticeClinic, sendBookingNotice } from '../booking/notifications.js'
+import { noticeClinic, sendBookingNotice, sendBookingSms } from '../booking/notifications.js'
 import {
     clinicLanguages,
     facilityLanguagesFor,
@@ -59,7 +61,21 @@ import {
     type ScheduleLane
 } from '../booking/practitioners.js'
 import { retainUntilFromNow } from '../booking/retention.js'
-import { offersSms } from '../booking/sms.js'
+import {
+    countOpenSmsRequestsForPhone,
+    MAX_OPEN_SMS_REQUESTS_PER_PHONE,
+    offersSms,
+    patientSmsTarget,
+    smsPhoneNumber
+} from '../booking/sms.js'
+import {
+    SMS_CODE_EXPIRED,
+    SMS_LIMIT_REACHED,
+    SMS_NOT_OFFERED,
+    SMS_PHONE_NOT_MOBILE
+} from '../booking/smsResults.js'
+import { useSmsVerification } from '../booking/smsVerification.js'
+import { smsCodeRefusal } from './bookingSmsCodeService.js'
 import {
     appointmentEndFromStart,
     availableStarts,
@@ -79,6 +95,7 @@ import {
 } from '../booking/target.js'
 import { REPEAT_COLUMNS, repeatFromRow } from '../booking/weeklyHoursRows.js'
 import { db } from '../kyselyClient.js'
+import type { Database } from '../typeDefs/kyselyTypes.js'
 import { ErrorCode, Result } from '../result.js'
 import {
     bookingObjectByteSize,
@@ -437,6 +454,7 @@ type PatientEmailInput = {
     locale: string
     patientToken: string
     startStatus: AppointmentStatus
+    smsOptIn: boolean
 }
 
 /**
@@ -464,8 +482,41 @@ async function patientFirstEmail(input: PatientEmailInput): Promise<BookingEmail
 }
 
 /**
- * Patient receipt (with the private manage link), then the clinic notice.
- * The clinic is told even when the patient email fails.
+ * The receipt by text, for a patient who asked for SMS. A visit that waits for payment gets
+ * the pending text, which links to the payment instructions. False when nothing was sent.
+ */
+async function patientFirstSms(input: PatientEmailInput): Promise<boolean> {
+    const to = patientSmsTarget(input.smsOptIn, input.storedAnswers[PHONE_FIELD_ID])
+    if (to === undefined) {
+        return false
+    }
+    const common = {
+        locale: input.locale,
+        clinicName: clinicNameForLocale(input.target, input.locale),
+        startsAt: input.startsAt,
+        manageUrl: patientBookingUrl(input.patientToken, input.locale)
+    }
+    const paymentAnswer = input.storedAnswers[PAYMENT_METHOD_FIELD_ID]
+    return sendBookingSms({
+        to,
+        bookingId: input.bookingId,
+        body: input.startStatus === APPOINTMENT_STATUS.PENDING_PAYMENT
+            ? patientPendingPaymentSms({ ...common, method: isPaymentMethod(paymentAnswer) ? paymentAnswer : null })
+            : patientRequestSms(common)
+    })
+}
+
+/** Builds and sends the patient's receipt email. Built inside, so the other sends start at once. */
+async function patientFirstEmailSent(input: PatientEmailInput, requester: string | undefined): Promise<boolean> {
+    if (requester === undefined) {
+        return false
+    }
+    return sendBookingNotice({ to: requester, bookingId: input.bookingId, email: await patientFirstEmail(input) })
+}
+
+/**
+ * Patient receipt (with the private manage link) by email and, when asked for, by SMS, and the
+ * clinic notice, all at once. The clinic is told even when the patient messages fail.
  */
 async function notifyBookingParties(input: PatientEmailInput & {
     languages: readonly string[]
@@ -473,40 +524,40 @@ async function notifyBookingParties(input: PatientEmailInput & {
 }): Promise<BookingSubmissionStatus> {
     const requester = requesterEmail(input.storedAnswers)
     const clinicName = input.target.clinicName
+    const wantsSms = patientSmsTarget(input.smsOptIn, input.storedAnswers[PHONE_FIELD_ID]) !== undefined
 
-    const patientSent = requester === undefined
-        ? false
-        : await sendBookingNotice({
-            to: requester,
+    // Sent together, so a slow email or text does not hold up the clinic notice.
+    const [emailSent, smsSent] = await Promise.all([
+        patientFirstEmailSent(input, requester),
+        patientFirstSms(input),
+        noticeClinic({
+            target: input.target,
             bookingId: input.bookingId,
-            email: await patientFirstEmail(input)
+            patientEmail: requester,
+            email: clinicRequestEmail({
+                clinicName,
+                startsAt: input.startsAt,
+                durationMinutes: input.durationMinutes,
+                bookingId: input.bookingId,
+                patientName: input.storedAnswers.fullName ?? '',
+                patientEmail: requester ?? '',
+                languages: input.languages,
+                interpreterLabel: input.interpreterLabel,
+                dashboardUrl: input.target.facilityId === null ? null : clinicDashboardUrl(input.target.facilityId)
+            })
         })
+    ])
 
-    await noticeClinic({
-        target: input.target,
-        bookingId: input.bookingId,
-        patientEmail: requester,
-        email: clinicRequestEmail({
-            clinicName,
-            startsAt: input.startsAt,
-            durationMinutes: input.durationMinutes,
-            bookingId: input.bookingId,
-            patientName: input.storedAnswers.fullName ?? '',
-            patientEmail: requester ?? '',
-            languages: input.languages,
-            interpreterLabel: input.interpreterLabel,
-            dashboardUrl: input.target.facilityId === null ? null : clinicDashboardUrl(input.target.facilityId)
-        })
-    })
-
-    if (requester === undefined) {
+    if (requester === undefined && !wantsSms) {
         return BookingSubmissionStatus.Received
     }
 
+    // Notified once any patient message went out. notify_email_sent_at stays about email.
+    const patientSent = emailSent || smsSent
     await db.updateTable('booking_submissions')
         .set({
             status: patientSent ? 'notified' : 'failed_notify',
-            ...(patientSent ? { notify_email_sent_at: sql`now()` } : {}),
+            ...(emailSent ? { notify_email_sent_at: sql`now()` } : {}),
             updated_date: sql`now()`
         })
         .where('id', '=', input.bookingId)
@@ -514,10 +565,52 @@ async function notifyBookingParties(input: PatientEmailInput & {
     return patientSent ? BookingSubmissionStatus.Notified : BookingSubmissionStatus.FailedNotify
 }
 
-const SMS_NOT_OFFERED: Result<never> = {
-    data: undefined as never,
-    hasErrors: true,
-    errors: [{ field: 'smsOptIn', errorCode: ErrorCode.SMS_NOT_OFFERED, httpStatus: 400 }]
+/**
+ * Whether this number already holds MAX_OPEN_SMS_REQUESTS_PER_PHONE open SMS requests at the clinic.
+ * The account-wide budget is checked when the code is sent (bookingSmsCodeService).
+ */
+async function smsLimitReached(
+    target: BookingTarget,
+    e164: string,
+    transaction: Transaction<Database>
+): Promise<boolean> {
+    // offersSms already refused a target with no facility.
+    const openForPhone = target.facilityId === null
+        ? 0
+        : await countOpenSmsRequestsForPhone(target.facilityId, e164, transaction)
+    return openForPhone >= MAX_OPEN_SMS_REQUESTS_PER_PHONE
+}
+
+/**
+ * The answers to store and the E.164 number an SMS request may text, or its refusal: a number
+ * that cannot take a text, or no right code for it. Texts go only to a number the patient
+ * proved is theirs. An SMS request stores the number texted, in one spelling, so the
+ * per-number cap counts every way of writing it.
+ */
+async function smsAnswers(
+    input: SubmitBookingInput,
+    facilityId: string | null,
+    answers: Record<string, string>,
+    smsOptIn: boolean
+): Promise<{ refusal: Result<never> } | { storedAnswers: Record<string, string>, smsPhone: string | undefined }> {
+    if (!smsOptIn) {
+        return { storedAnswers: answers, smsPhone: undefined }
+    }
+    const e164 = smsPhoneNumber(answers[PHONE_FIELD_ID])
+    if (e164 === undefined) {
+        return { refusal: SMS_PHONE_NOT_MOBILE }
+    }
+    const refusal = await smsCodeRefusal({
+        verificationId: input.smsVerificationId,
+        code: input.smsCode,
+        facilityId,
+        e164,
+        now: new Date()
+    })
+    if (refusal !== null) {
+        return { refusal }
+    }
+    return { storedAnswers: { ...answers, [PHONE_FIELD_ID]: e164 }, smsPhone: e164 }
 }
 
 function parseServiceKey(value: string | null | undefined): string | null {
@@ -589,7 +682,12 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
         return collected as Result<never>
     }
 
-    const { storedAnswers, uploads } = collected.data
+    const { uploads } = collected.data
+    const sms = await smsAnswers(input, target.facilityId, collected.data.storedAnswers, smsOptIn)
+    if ('refusal' in sms) {
+        return sms.refusal
+    }
+    const { storedAnswers, smsPhone } = sms
     const uploadIds = uploads.map(item => item.uploadId)
     const uploadsOk = await assertUploadsBelongToClinic(form, target, uploads)
     if (uploadsOk.hasErrors) {
@@ -647,6 +745,14 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
             if (smsOptIn && !await offersSms(target.facilityId, transaction)) {
                 throw new Error('BOOKING_SMS_NOT_OFFERED')
             }
+            if (smsPhone !== undefined && await smsLimitReached(target, smsPhone, transaction)) {
+                throw new Error('BOOKING_SMS_LIMIT')
+            }
+            // A code makes one request. A refused request rolls this back, so the code still works.
+            const verificationId = input.smsVerificationId?.trim() ?? ''
+            if (smsPhone !== undefined && !await useSmsVerification(verificationId, new Date(), transaction)) {
+                throw new Error('BOOKING_SMS_CODE_USED')
+            }
 
             const email = requesterEmail(storedAnswers)
             if (email !== undefined) {
@@ -670,6 +776,7 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
                     status: 'received',
                     notify_email_sent_at: null,
                     sms_opt_in: smsOptIn,
+                    sms_verified_at: smsPhone === undefined ? null : new Date().toISOString(),
                     cancel_token_hash: patientToken.hash,
                     health_data_consented_at: healthDataConsentedAt,
                     consent_text_version: CURRENT_CONSENT_TEXT_VERSION
@@ -724,6 +831,12 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
         if (error instanceof Error && error.message === 'BOOKING_SMS_NOT_OFFERED') {
             return SMS_NOT_OFFERED
         }
+        if (error instanceof Error && error.message === 'BOOKING_SMS_LIMIT') {
+            return SMS_LIMIT_REACHED
+        }
+        if (error instanceof Error && error.message === 'BOOKING_SMS_CODE_USED') {
+            return SMS_CODE_EXPIRED
+        }
         if (error instanceof Error && error.message === 'BOOKING_CLINIC_ARCHIVED') {
             return validationError('clinicSiteId')
         }
@@ -746,6 +859,7 @@ export async function submitBooking(input: SubmitBookingInput): Promise<Result<B
         locale: input.locale,
         patientToken: patientToken.token,
         startStatus,
+        smsOptIn,
         languages: choice.languages,
         interpreterLabel: inserted.interpreterLabel
     })

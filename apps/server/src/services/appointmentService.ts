@@ -17,11 +17,17 @@ import {
 } from '../booking/lifecycle.js'
 import { clinicPatientCancelledEmail, patientStatusEmail, type PatientNoticeStatus } from '../booking/emailCopy.js'
 import { hashPatientToken } from '../booking/links.js'
-import { emailFromUnknown, noticeClinic, sendBookingNotice } from '../booking/notifications.js'
+import { emailFromUnknown, noticeClinic } from '../booking/notifications.js'
+import { deliverPatientNotices, replacePatientNotices, type PatientNoticeMessage } from '../booking/patientNotices.js'
+import { PAYMENT_METHOD_FIELD_ID } from '../booking/formDefinitions.js'
+import { patientPaymentInstructions } from '../booking/patientPayment.js'
+import { patientSmsDestination } from '../booking/sms.js'
+import { patientStatusSms } from '../booking/smsCopy.js'
 import { clinicNameForLocale, emailBrandFor, resolveBookingTarget } from '../booking/target.js'
 import { eraseSubmissionAnswers } from '../booking/answerPurge.js'
 import { purgeSubmissionUploads } from '../booking/uploadPurge.js'
 import { db } from '../kyselyClient.js'
+import { errorLogFields, logger } from '../logger.js'
 import { ErrorCode, Result } from '../result.js'
 import { isStaffCalendarRange } from './availabilityService.js'
 import { appointmentStatusFromRow, appointmentStatusToRow } from './staffBookingService.js'
@@ -110,6 +116,8 @@ function appointmentQuery() {
             'appointment.practitioner_id',
             'booking.answers',
             'booking.locale',
+            'booking.sms_opt_in',
+            'booking.sms_verified_at',
             sql<string | null>`booking.answers->>'fullName'`.as('patient_name')
         ])
 }
@@ -147,6 +155,68 @@ const PATIENT_NOTICE: Partial<Record<AppointmentStatus, PatientNoticeStatus>> = 
     [APPOINTMENT_STATUS.CANCELLED]: 'cancelled'
 }
 
+type AppointmentRow = NonNullable<Awaited<ReturnType<ReturnType<typeof appointmentQuery>['executeTakeFirst']>>>
+
+/**
+ * The email, and the text when the patient asked for SMS, that tell the patient the clinic
+ * changed their visit. Built from the answers before a decline or a cancel erases them.
+ */
+async function patientStatusNotices(
+    current: AppointmentRow,
+    bookingId: string,
+    notice: PatientNoticeStatus,
+    reason: string | null
+): Promise<PatientNoticeMessage[]> {
+    const answers = answersRecord(current.answers)
+    const patientEmail = emailFromUnknown(answers.email)
+    // Only to a number the patient confirmed with a code. Queued even while SMS is off:
+    // the outbox holds the text until SMS is on again.
+    const smsTo = patientSmsDestination(current.sms_opt_in === true && current.sms_verified_at !== null, answers.phone)
+    if (patientEmail === undefined && smsTo === undefined) {
+        return []
+    }
+    const target = await resolveBookingTarget(current.facility_id ?? current.clinic_site_id ?? '')
+    const clinicName = target === undefined ? 'Find a Doc, Japan' : clinicNameForLocale(target, current.locale)
+    const startsAt = new Date(current.starts_at)
+    const notices: PatientNoticeMessage[] = []
+    if (patientEmail !== undefined) {
+        notices.push({
+            channel: 'email',
+            destination: patientEmail,
+            email: patientStatusEmail({
+                locale: current.locale,
+                status: notice,
+                clinicName,
+                startsAt,
+                durationMinutes: current.duration_minutes,
+                reference: bookingId,
+                clinicNote: reason,
+                brand: emailBrandFor(target, current.locale)
+            })
+        })
+    }
+    if (smsTo !== undefined) {
+        notices.push({
+            channel: 'sms',
+            destination: smsTo,
+            body: patientStatusSms({ locale: current.locale, status: notice, clinicName, startsAt, clinicNote: reason })
+        })
+    }
+    return notices
+}
+
+/**
+ * Sends a booking's notices after its status change commits. The change stands whatever
+ * happens here: a notice that is not sent stays in the outbox for the scheduled retry.
+ */
+async function sendQueuedNotices(bookingId: string): Promise<void> {
+    try {
+        await deliverPatientNotices({ bookingId })
+    } catch (error) {
+        logger.error('Patient notice delivery failed after a status change', { bookingId, ...errorLogFields(error) })
+    }
+}
+
 /** Staff confirm, decline, cancel, or complete. Declined and cancelled free the slot. */
 export async function updateAppointmentStatus(
     input: UpdateBookingAppointmentStatusInput,
@@ -173,6 +243,10 @@ export async function updateAppointmentStatus(
     }
 
     const bookingId = current.booking_submission_id
+    const notice = PATIENT_NOTICE[next]
+    const notices = notice === undefined || bookingId === null
+        ? []
+        : await patientStatusNotices(current, bookingId, notice, reason)
     const changed = await db.transaction().execute(async transaction => {
         const updated = await transaction.updateTable('booking_appointments')
             .set({
@@ -190,6 +264,10 @@ export async function updateAppointmentStatus(
         if (Number(updated.numUpdatedRows) !== 1) {
             return false
         }
+        if (bookingId !== null) {
+            // Written before the erase, in the same commit, so the notice outlives the answers.
+            await replacePatientNotices(transaction, { bookingId, appointmentId: current.id, status: next }, notices)
+        }
         if (closesVisit(next) && bookingId !== null) {
             await eraseSubmissionAnswers(transaction, bookingId)
         }
@@ -203,25 +281,8 @@ export async function updateAppointmentStatus(
         await purgeSubmissionUploads(bookingId)
     }
 
-    // The answers were read before the erase, so the patient still hears about it.
-    const notice = PATIENT_NOTICE[next]
-    const patientEmail = emailFromUnknown(answersRecord(current.answers).email)
-    if (notice !== undefined && patientEmail !== undefined && current.booking_submission_id !== null) {
-        const target = await resolveBookingTarget(current.facility_id ?? current.clinic_site_id ?? '')
-        await sendBookingNotice({
-            to: patientEmail,
-            bookingId: current.booking_submission_id,
-            email: patientStatusEmail({
-                locale: current.locale,
-                status: notice,
-                clinicName: target === undefined ? 'Find a Doc, Japan' : clinicNameForLocale(target, current.locale),
-                startsAt: new Date(current.starts_at),
-                durationMinutes: current.duration_minutes,
-                reference: current.booking_submission_id,
-                clinicNote: reason,
-                brand: emailBrandFor(target, current.locale)
-            })
-        })
+    if (bookingId !== null && notices.length > 0) {
+        await sendQueuedNotices(bookingId)
     }
 
     return { data: appointmentFromRow({ ...current, status: next }), hasErrors: false }
@@ -262,7 +323,13 @@ async function patientView(row: TokenRow): Promise<PatientBookingView> {
         startsAt: startsAt?.toISOString() ?? null,
         endsAt: row.ends_at === null ? null : new Date(row.ends_at).toISOString(),
         status: appointmentStatusFromRow(row.status),
-        canCancel: row.status !== null && startsAt !== null && canPatientCancel(row.status, startsAt)
+        canCancel: row.status !== null && startsAt !== null && canPatientCancel(row.status, startsAt),
+        payment: row.status === APPOINTMENT_STATUS.PENDING_PAYMENT
+            ? await patientPaymentInstructions({
+                facilityId: row.facility_id,
+                paymentAnswer: answersRecord(row.answers)[PAYMENT_METHOD_FIELD_ID]
+            })
+            : null
     }
 }
 
@@ -304,6 +371,12 @@ export async function cancelBookingByToken(input: CancelBookingByTokenInput): Pr
         if (Number(updated.numUpdatedRows) !== 1) {
             return false
         }
+        // The patient cancelled, so a clinic notice still waiting to be sent no longer holds.
+        await replacePatientNotices(
+            transaction,
+            { bookingId: row.booking_id, appointmentId, status: APPOINTMENT_STATUS.CANCELLED },
+            []
+        )
         await eraseSubmissionAnswers(transaction, row.booking_id)
         return true
     })

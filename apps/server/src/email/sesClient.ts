@@ -48,15 +48,17 @@ async function logInsteadOfSending(message: OutboundEmail): Promise<'logged'> {
         : await writeEmailPreview(message).catch(() => null)
     logger.info('Booking email logged (SES not configured)', {
         bookingId: message.bookingId,
-        subject: message.subject,
         bodyLength: message.textBody.length,
         ...attachmentSummary(message),
-        // Local runs need the body to follow the patient cancel link. Production never logs it.
-        ...(envVariables.isProduction() ? {} : { textBody: message.textBody }),
+        // The subject and body name the clinic and hold the patient's private links, so they are
+        // never logged. Local runs open the preview instead.
         ...(previewPath === null ? {} : { previewPath })
     })
     return 'logged'
 }
+
+/** An SES call gives up after this. A notice send holds its outbox row lock until it returns. */
+export const SES_SEND_TIMEOUT_MS = 10000
 
 /**
  * Sends through SES when SES_FROM_ADDRESS is set.
@@ -101,7 +103,7 @@ export async function sendTransactionalEmail(message: OutboundEmail): Promise<'s
             }
         },
         ...(configurationSet ? { ConfigurationSetName: configurationSet } : {})
-    }))
+    }), { abortSignal: AbortSignal.timeout(SES_SEND_TIMEOUT_MS) })
 
     return 'sent'
 }

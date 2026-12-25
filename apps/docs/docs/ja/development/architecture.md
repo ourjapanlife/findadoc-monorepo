@@ -116,3 +116,4 @@ Find a Docは1つのモノレポにある3つのアプリで構成され、1つ�
 - `apps/server/docs/city-rules.md`：検索用の市区町村名の決め方
 - `apps/server/docs/places-storage.md`：保存してよいGoogle Placesのデータ
 - `apps/server/docs/listing-claims.md`：クリニックと医師の本人確認と、保存するデータ
+- `apps/server/docs/booking-sms.md`：予約のSMSをSNSで送る仕組みと、有効にする手順

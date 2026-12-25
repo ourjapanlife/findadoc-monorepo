@@ -71,7 +71,13 @@
       "confirmations": "发送请求前，请勾选两个复选框",
       "regionUnavailable": "预约目前仅向身在日本的用户开放。",
       "phoneJapan": "请输入日本的电话号码，例如 090-1234-5678",
-      "smsNotOffered": "该诊所目前无法发送短信。请取消勾选短信，并填写电子邮箱。"
+      "smsNotOffered": "该诊所目前无法发送短信。请取消勾选短信，并填写电子邮箱。",
+      "smsPhoneNotMobile": "短信需要手机号码。请填写手机号码（海外号码请加国家代码，如 +44），或取消勾选短信并填写电子邮箱。",
+      "smsPhoneNotMobileJapan": "短信需要手机号码。请填写日本的手机号码（例如 090-1234-5678），或取消勾选短信并填写电子邮箱。",
+      "smsCodeRequired": "请输入短信中的 6 位验证码。",
+      "smsCodeInvalid": "验证码不正确。请查看短信后重试。",
+      "smsCodeExpired": "验证码已过期或尝试次数过多。请点击“发送短信验证码”获取新的验证码。",
+      "smsCodeNotSent": "无法向该号码发送短信。请检查号码，或取消勾选短信并填写电子邮箱。"
     },
     "slotLabel": "希望时间",
     "slotLoading": "正在加载可预约时间…",
@@ -155,7 +161,7 @@
       "gender": "这可能与您的诊疗有关。",
       "consultationLanguage": "如果医生不会说该语言，诊所会尽量安排口译。部分语言或时段可能无法提供口译。",
       "paymentMethod": "您的预约尚未确定。诊所收到首次付款后，预约即确定。我们会通过电子邮件向您发送付款说明。",
-      "paymentMethodNoEmail": "您的预约尚未确定。诊所收到首次付款后，预约即确定。诊所会联系您并告知付款方式。"
+      "paymentMethodNoEmail": "您的预约尚未确定。诊所收到首次付款后，预约即确定。我们会通过短信向您发送付款说明的链接。"
     },
     "insuranceUpload": {
       "insuranceCard": "健康保险证的照片",
@@ -199,6 +205,13 @@
     "smsOptIn": {
       "label": "同时通过短信（SMS）通知我",
       "help": "我们也会把有关此预约申请的消息发送到您的电话号码。如果您没有电子邮箱，请将电子邮箱一栏留空。"
+    },
+    "smsCode": {
+      "heading": "确认您的手机号码",
+      "sent": "我们已向 {phone} 发送了 6 位验证码。在此输入后即可发送您的申请。验证码 10 分钟内有效。",
+      "label": "短信中的验证码",
+      "resend": "重新发送验证码",
+      "send": "发送短信验证码"
     }
   },
   "bookingForms": {
@@ -220,7 +233,19 @@
     "bookAgain": "预约其他时间",
     "backHome": "前往{site}",
     "cancelFailed": "无法取消。预约可能已开始或已变化，已显示最新状态。",
-    "tooManyRequests": "来自此网络连接的请求过多。请等待几分钟后重试。"
+    "tooManyRequests": "来自此网络连接的请求过多。请等待几分钟后重试。",
+    "payment": {
+      "heading": "付款方式",
+      "intro": "您的预约申请已收到，但尚未确定。诊所收到首次付款后，预约即确定。",
+      "method": "付款方式",
+      "fee": "首次费用",
+      "cardLink": "使用信用卡付款",
+      "cardSentByStaff": "诊所会向您发送信用卡付款链接。",
+      "bankIntro": "请转账至以下账户。账户信息为日语，与日本银行显示的一致。",
+      "payPayIntro": "使用 PayPay 付款：打开 PayPay 应用并扫描此二维码。",
+      "payPayAlt": "PayPay 二维码",
+      "fallback": "诊所会与您联系，告知付款方式。"
+    }
   },
   "bookingDashboard": {
     "columns": {

@@ -342,6 +342,38 @@ export interface BookingSmsTable {
     updated_date: Generated<string>
 }
 
+/** One-time codes that confirm a patient's SMS number. Purged a day after they are made. */
+export interface BookingSmsVerificationsTable {
+    id: Generated<string>
+    facility_id: string
+    /** E.164. */
+    phone: string
+    /** sha256 of the row id and the code. */
+    code_hash: string
+    attempts: Generated<number>
+    expires_at: string
+    used_at: string | null
+    created_date: Generated<string>
+}
+
+/** A patient notice not sent yet (booking/patientNotices.ts). Deleted once sent, or after three days. */
+export interface BookingPatientNoticesTable {
+    id: Generated<string>
+    booking_submission_id: string
+    /** The appointment status the notice reports, and when the appointment took it. */
+    appointment_status: string
+    /** Sent only while the appointment's status_changed_at is still this. */
+    appointment_changed_at: string | null
+    channel: 'email' | 'sms'
+    /** The email address, or the E.164 number for a text. */
+    destination: string
+    /** The rendered email ({ subject, textBody, htmlBody }) or text ({ body }). */
+    message: unknown
+    attempts: Generated<number>
+    next_attempt_at: Generated<string>
+    created_date: Generated<string>
+}
+
 /** An interpreter, team, or service at a clinic. Null languages: every clinic language. Null capacity: no limit. */
 export interface ClinicInterpretersTable {
     id: Generated<string>
@@ -381,6 +413,8 @@ export interface BookingSubmissionsTable {
     notify_email_sent_at: string | null
     /** The patient asked for SMS as well as email. Then the answers may have no email. */
     sms_opt_in: ColumnType<boolean, boolean | undefined, boolean>
+    /** When the request used a code for its SMS number. Status texts need it. */
+    sms_verified_at: ColumnType<string | null, string | null | undefined, string | null>
     cancel_token_hash: string | null
     /** When the patient ticked the health-data consent box. Null on requests sent before it existed. */
     health_data_consented_at: string | null
@@ -611,6 +645,8 @@ export interface Database {
     booking_payment_settings: BookingPaymentSettingsTable
     booking_interpretation: BookingInterpretationTable
     booking_sms: BookingSmsTable
+    booking_sms_verifications: BookingSmsVerificationsTable
+    booking_patient_notices: BookingPatientNoticesTable
     clinic_interpreters: ClinicInterpretersTable
     clinic_interpreter_hours: ClinicInterpreterHoursTable
     booking_submissions: BookingSubmissionsTable

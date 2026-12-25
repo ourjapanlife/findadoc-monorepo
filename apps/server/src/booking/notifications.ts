@@ -1,4 +1,5 @@
 import { sendTransactionalEmail } from '../email/sesClient.js'
+import { sendTransactionalSms } from '../sms/snsSmsClient.js'
 import type { BookingEmail } from './emailCopy.js'
 import { db } from '../kyselyClient.js'
 import { logger, errorLogFields } from '../logger.js'
@@ -61,7 +62,18 @@ export async function sendBookingNotice(input: {
     }
 }
 
-/** Every clinic inbox except the patient's own address. The email is Japanese and English. */
+/** Sends one patient text to an E.164 number. Returns false and logs instead of throwing. */
+export async function sendBookingSms(input: { to: string, bookingId: string, body: string }): Promise<boolean> {
+    try {
+        await sendTransactionalSms(input)
+        return true
+    } catch (error) {
+        logger.error(`Booking SMS failed for ${input.bookingId}`, errorLogFields(error))
+        return false
+    }
+}
+
+/** Every clinic inbox except the patient's own address. The email is Japanese and English. Logs, never throws. */
 export async function noticeClinic(input: {
     target: { facilityId: string | null, clinicSiteId: string | null }
     bookingId: string
@@ -69,8 +81,14 @@ export async function noticeClinic(input: {
     email: BookingEmail
 }): Promise<void> {
     const patient = input.patientEmail?.toLowerCase()
-    const addresses = (await clinicNotifyAddresses(input.target))
-        .filter(address => address.toLowerCase() !== patient)
+    let members: string[]
+    try {
+        members = await clinicNotifyAddresses(input.target)
+    } catch (error) {
+        logger.error(`Clinic notice addresses failed for ${input.bookingId}`, errorLogFields(error))
+        return
+    }
+    const addresses = members.filter(address => address.toLowerCase() !== patient)
     for (const address of addresses) {
         await sendBookingNotice({ to: address, bookingId: input.bookingId, email: input.email })
     }

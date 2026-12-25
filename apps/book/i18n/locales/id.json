@@ -71,7 +71,13 @@
       "confirmations": "Centang kedua kotak sebelum mengirim permintaan",
       "regionUnavailable": "Saat ini reservasi hanya tersedia bagi orang yang berada di Jepang.",
       "phoneJapan": "Masukkan nomor telepon Jepang, misalnya 090-1234-5678",
-      "smsNotOffered": "Klinik ini belum bisa mengirim SMS saat ini. Hapus centang SMS dan isi email."
+      "smsNotOffered": "Klinik ini belum bisa mengirim SMS saat ini. Hapus centang SMS dan isi email.",
+      "smsPhoneNotMobile": "SMS memerlukan nomor ponsel. Isi nomor ponsel (nomor luar negeri dengan kode negaranya, misalnya +44), atau hapus centang SMS dan isi email.",
+      "smsPhoneNotMobileJapan": "SMS memerlukan nomor ponsel. Isi nomor ponsel Jepang, misalnya 090-1234-5678, atau hapus centang SMS dan isi email.",
+      "smsCodeRequired": "Masukkan kode 6 digit dari SMS.",
+      "smsCodeInvalid": "Kode itu salah. Periksa SMS dan coba lagi.",
+      "smsCodeExpired": "Kode sudah kedaluwarsa atau terlalu sering dicoba. Tekan Kirim kode lewat SMS untuk mendapatkan kode baru.",
+      "smsCodeNotSent": "Kami tidak dapat mengirim SMS ke nomor itu. Periksa nomornya, atau hapus centang SMS dan isi email."
     },
     "slotLabel": "Waktu yang diinginkan",
     "slotLoading": "Memuat waktu yang tersedia…",
@@ -155,7 +161,7 @@
       "gender": "Ini bisa berkaitan dengan perawatan Anda.",
       "consultationLanguage": "Jika dokter Anda tidak berbicara bahasa ini, klinik akan berusaha menyediakan penerjemah. Penerjemah mungkin tidak tersedia untuk setiap bahasa atau waktu.",
       "paymentMethod": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Kami akan mengirimkan email berisi petunjuk pembayaran.",
-      "paymentMethodNoEmail": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Klinik akan menghubungi Anda dengan petunjuk pembayaran."
+      "paymentMethodNoEmail": "Reservasi Anda belum dikonfirmasi. Reservasi dikonfirmasi setelah klinik menerima pembayaran awal. Kami akan mengirim SMS berisi tautan ke petunjuk pembayaran."
     },
     "insuranceUpload": {
       "insuranceCard": "Foto kartu asuransi kesehatan Anda",
@@ -199,6 +205,13 @@
     "smsOptIn": {
       "label": "Kirimkan juga pesan singkat (SMS) kepada saya",
       "help": "Kami juga akan mengirim pesan tentang permintaan ini ke nomor telepon Anda. Jika Anda tidak punya email, kosongkan kolom email."
+    },
+    "smsCode": {
+      "heading": "Konfirmasi nomor ponsel Anda",
+      "sent": "Kami mengirim kode 6 digit ke {phone}. Masukkan di sini untuk mengirim permintaan Anda. Kode berlaku 10 menit.",
+      "label": "Kode dari SMS",
+      "resend": "Kirim kode baru",
+      "send": "Kirim kode lewat SMS"
     }
   },
   "bookingForms": {
@@ -220,7 +233,19 @@
     "bookAgain": "Buat janji temu lain",
     "backHome": "Buka {site}",
     "cancelFailed": "Tidak dapat membatalkan. Janji temu mungkin sudah dimulai atau berubah. Status terbaru ditampilkan.",
-    "tooManyRequests": "Terlalu banyak permintaan dari koneksi ini. Tunggu beberapa menit, lalu coba lagi."
+    "tooManyRequests": "Terlalu banyak permintaan dari koneksi ini. Tunggu beberapa menit, lalu coba lagi.",
+    "payment": {
+      "heading": "Cara membayar",
+      "intro": "Permintaan janji temu Anda telah diterima. Janji temu belum dikonfirmasi: janji temu dikonfirmasi setelah klinik menerima pembayaran awal.",
+      "method": "Metode pembayaran",
+      "fee": "Biaya awal",
+      "cardLink": "Bayar dengan kartu kredit",
+      "cardSentByStaff": "Klinik akan mengirimkan tautan pembayaran kartu kredit kepada Anda.",
+      "bankIntro": "Bayar dengan transfer bank ke rekening ini. Detailnya dalam bahasa Jepang, seperti yang ditampilkan bank di Jepang.",
+      "payPayIntro": "Bayar dengan PayPay: buka aplikasi PayPay dan pindai kode QR ini.",
+      "payPayAlt": "Kode QR PayPay",
+      "fallback": "Klinik akan menghubungi Anda dengan petunjuk pembayaran."
+    }
   },
   "bookingDashboard": {
     "columns": {

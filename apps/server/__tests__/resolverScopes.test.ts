@@ -283,6 +283,85 @@ describe('createSubmission budget', () => {
     })
 })
 
+describe('submitBooking SMS budget', () => {
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    // Refused by validation, so each call spends the budget and stores nothing.
+    const call = (smsOptIn: boolean, clientIp: string) => Promise.resolve().then(() =>
+        resolvers.Mutation.submitBooking(
+            {},
+            {
+                input: {
+                    clinicSiteId: faker.string.uuid(),
+                    formDefinitionId: 'default',
+                    formVersion: 1,
+                    locale: 'en-US',
+                    answers: [],
+                    startsAt: new Date().toISOString(),
+                    smsOptIn,
+                    confirmedInJapan: false,
+                    healthDataConsent: false
+                }
+            },
+            { ...anonymousContext, clientIp, viewerCountry: 'JP' },
+            info
+        ))
+
+    it('refuses a fourth SMS submit in an hour with SMS_LIMIT_REACHED, and still takes an email-only one', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const address = '198.51.100.31'
+
+        for (let attempt = 0; attempt < 3; attempt++) {
+            await expect(call(true, address)).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+        }
+        await expect(call(true, address)).rejects.toMatchObject({
+            extensions: { errors: [expect.objectContaining({ errorCode: 'SMS_LIMIT_REACHED', httpStatus: 429 })] }
+        })
+        await expect(call(false, address)).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+    })
+})
+
+describe('requestBookingSmsCode budget', () => {
+    afterEach(() => {
+        vi.restoreAllMocks()
+    })
+
+    // Refused by validation, so each call spends the budget and texts nothing.
+    const call = (clientIp: string) => Promise.resolve().then(() =>
+        resolvers.Mutation.requestBookingSmsCode(
+            {},
+            { input: { clinicSiteId: faker.string.uuid(), phone: '', locale: 'en-US', confirmedInJapan: false } },
+            { ...anonymousContext, clientIp, viewerCountry: 'JP' },
+            info
+        ))
+
+    it('lets a signed-out visitor in Japan ask five times an hour, then refuses with SMS_LIMIT_REACHED', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        const address = '198.51.100.41'
+
+        for (let attempt = 0; attempt < 5; attempt++) {
+            await expect(call(address)).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+        }
+        await expect(call(address)).rejects.toMatchObject({
+            extensions: { errors: [expect.objectContaining({ errorCode: 'SMS_LIMIT_REACHED', httpStatus: 429 })] }
+        })
+        await expect(call('198.51.100.42')).rejects.toMatchObject({ extensions: { code: 'BAD_USER_INPUT' } })
+    })
+
+    it('refuses a visitor outside Japan in production before any text', async () => {
+        vi.spyOn(envVariables, 'isTestingEnvironment').mockReturnValue(false)
+        vi.spyOn(envVariables, 'isProduction').mockReturnValue(true)
+        await expect(Promise.resolve().then(() => resolvers.Mutation.requestBookingSmsCode(
+            {},
+            { input: { clinicSiteId: faker.string.uuid(), phone: '', locale: 'en-US', confirmedInJapan: true } },
+            { ...anonymousContext, clientIp: '198.51.100.43', viewerCountry: 'US' },
+            info
+        ))).rejects.toMatchObject({ extensions: { code: 'BOOKING_REGION_UNAVAILABLE' } })
+    })
+})
+
 describe('removed legacy fields', () => {
     it('has no reservation query or mutation', () => {
         expect(Object.keys(resolvers.Query)).not.toContain('reservation')

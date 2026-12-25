@@ -61,6 +61,7 @@ describe('pending payment bookings', () => {
             await db.deleteFrom('booking_submissions').where('facility_id', '=', id).execute()
             await db.deleteFrom('clinic_availability_windows').where('facility_id', '=', id).execute()
             await db.deleteFrom('booking_settings').where('facility_id', '=', id).execute()
+            await db.deleteFrom('booking_payment_settings').where('facility_id', '=', id).execute()
             await db.deleteFrom('facilities').where('id', '=', id).execute()
         }
     })
@@ -71,7 +72,7 @@ describe('pending payment bookings', () => {
         status: AppointmentStatus,
         overrides: Record<string, string> = {},
         target = facilityId
-    ): Promise<{ submissionId: string, appointmentId: string }> {
+    ): Promise<{ submissionId: string, appointmentId: string, token: string }> {
         const answers = {
             ...fakePatient(),
             pastIllnesses: faker.lorem.sentence(),
@@ -80,6 +81,7 @@ describe('pending payment bookings', () => {
             paymentMethod: 'bankTransfer',
             ...overrides
         }
+        const patientToken = newPatientToken()
         const submission = await db.insertInto('booking_submissions')
             .values({
                 facility_id: target,
@@ -89,7 +91,7 @@ describe('pending payment bookings', () => {
                 locale: 'en-US',
                 answers: asJsonb(answers),
                 status: 'received',
-                cancel_token_hash: newPatientToken().hash
+                cancel_token_hash: patientToken.hash
             })
             .returning('id')
             .executeTakeFirstOrThrow()
@@ -105,7 +107,7 @@ describe('pending payment bookings', () => {
             })
             .returning('id')
             .executeTakeFirstOrThrow()
-        return { submissionId: submission.id, appointmentId: appointment.id }
+        return { submissionId: submission.id, appointmentId: appointment.id, token: patientToken.token }
     }
 
     it('lets the database store pending_payment and holds its slot', async () => {
@@ -239,5 +241,64 @@ describe('pending payment bookings', () => {
         })
         expect(submitted.hasErrors).toBe(false)
         expect(submitted.data.appointmentStatus).toBe(BookingAppointmentStatus.Requested)
+    })
+
+    describe('the manage page while payment is pending', () => {
+        const bank = {
+            bank_name: faker.company.name(),
+            bank_branch: faker.location.city(),
+            bank_account_number: faker.string.numeric(7),
+            bank_account_holder: faker.person.lastName()
+        }
+        const cardUrl = faker.internet.url({ protocol: 'https' })
+
+        beforeAll(async () => {
+            await db.insertInto('booking_payment_settings')
+                .values({
+                    facility_id: facilityId,
+                    card_mode: 'fixed_link',
+                    card_url: cardUrl,
+                    ...bank,
+                    bank_account_type: 'ordinary',
+                    fee_jpy: 5000
+                })
+                .onConflict(conflict => conflict.column('facility_id').doUpdateSet({ card_url: cardUrl, fee_jpy: 5000 }))
+                .execute()
+        })
+
+        it('gives the bank account for a bank transfer, and nothing for another method', async () => {
+            const { token } = await storeConsult(540, APPOINTMENT_STATUS.PENDING_PAYMENT)
+
+            const payment = (await appointmentService.getPatientBooking(token))?.payment
+            expect(payment).toEqual({
+                method: BookingPaymentMethod.BankTransfer,
+                feeJpy: 5000,
+                cardUrl: null,
+                cardSentByStaff: false,
+                bank: {
+                    bankName: bank.bank_name,
+                    bankBranch: bank.bank_branch,
+                    accountType: 'ORDINARY',
+                    accountNumber: bank.bank_account_number,
+                    accountHolder: bank.bank_account_holder
+                },
+                payPayQrDataUrl: null
+            })
+        })
+
+        it('gives the card link for a credit card visit', async () => {
+            const { token } = await storeConsult(600, APPOINTMENT_STATUS.PENDING_PAYMENT, { paymentMethod: 'creditCard' })
+
+            const payment = (await appointmentService.getPatientBooking(token))?.payment
+            expect(payment?.method).toBe(BookingPaymentMethod.CreditCard)
+            expect(payment?.cardUrl).toBe(cardUrl)
+            expect(payment?.bank).toBeNull()
+        })
+
+        it('shows no payment once the visit is confirmed', async () => {
+            const { token } = await storeConsult(660, APPOINTMENT_STATUS.CONFIRMED)
+
+            expect((await appointmentService.getPatientBooking(token))?.payment).toBeNull()
+        })
     })
 })

@@ -315,7 +315,7 @@ test.describe('the payment notice for a patient who chose SMS', () => {
         await expect(hint).toContainText('We will email you instructions for paying.')
 
         await page.getByTestId('clinic-booking-sms-opt-in-toggle').check()
-        await expect(hint).toContainText('The clinic will contact you with instructions for paying.')
+        await expect(hint).toContainText('We will text you a link to the payment instructions.')
         await expect(hint).not.toContainText('email')
 
         await page.getByTestId('clinic-booking-field-email').fill('patient@example.com')
