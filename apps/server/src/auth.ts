@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { GraphQLError, type GraphQLResolveInfo } from 'graphql'
-import fastifyJwt from '@fastify/jwt'
+import fastifyJwt, { type FastifyJWTOptions } from '@fastify/jwt'
 import buildGetJwks from 'get-jwks'
 
 import { logger, errorLogFields } from './logger.js'
@@ -480,6 +480,35 @@ export async function authenticateRequest(request: FastifyRequest, reply: Fastif
     }
 }
 
+/** The Auth0 tenant that signs our tokens. Its issuer claim ends with a slash. */
+export const AUTH0_ISSUER = 'https://findadoc.jp.auth0.com/'
+
+/** The API identifier in Auth0. Access tokens the apps request for the API name it in `aud`. */
+export const AUTH0_API_AUDIENCE = 'findadoc'
+
+/**
+ * Options for `@fastify/jwt`. A token must be RS256, come from our tenant, and name this API as
+ * its audience, so an ID token or a token issued for another API in the tenant is refused.
+ * @param loadKey - Loads the public key for a token's `kid` and `alg`.
+ */
+export function bearerTokenOptions(loadKey: (kid: string, alg: string) => Promise<string>): FastifyJWTOptions {
+    return {
+        decode: { complete: true },
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- @fastify/jwt types the decoded token as any
+        secret: async (request: any, token: any) => {
+            const { kid, alg } = token.header
+
+            return loadTokenKey(() => loadKey(kid, alg))
+        },
+        verify: {
+            algorithms: ['RS256'],
+            allowedIss: AUTH0_ISSUER,
+            allowedAud: AUTH0_API_AUDIENCE,
+            requiredClaims: ['iss', 'aud', 'exp']
+        }
+    }
+}
+
 export async function initializeAuth(fastify: FastifyInstance) {
     logger.debug('🔓 Initializing Auth system...')
 
@@ -489,23 +518,11 @@ export async function initializeAuth(fastify: FastifyInstance) {
 
     const getJwks = buildGetJwks()
 
-    await fastify.register(fastifyJwt, {
-        decode: { complete: true },
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        secret: async (request: any, token: any) => {
-            const { kid, alg } = token.header
-
-            return loadTokenKey(() => getJwks.getPublicKey({
-                kid,
-                domain: 'https://findadoc.jp.auth0.com',
-                alg
-            }))
-        },
-        // Correcting the 'algorithm' property
-        sign: {
-            algorithm: 'RS256'
-        }
-    })
+    await fastify.register(fastifyJwt, bearerTokenOptions((kid, alg) => getJwks.getPublicKey({
+        kid,
+        domain: AUTH0_ISSUER,
+        alg
+    })))
 
     fastify.addHook('preHandler', authenticateRequest)
 
