@@ -61,7 +61,7 @@ Test with your own mobile on the showcase clinic before you tell a clinic it is 
 
 ## Turning it off and rolling back
 
-To stop texts, set `SMS_ENABLED=false` and deploy. Queued status texts wait in the outbox, and the API's purge still deletes codes after a day and notices after three days. A text still queued after three days is deleted unsent, so turn SMS back on within that time. A patient whose visit was cancelled or declined while SMS was off has no answers left, so that text is the only way to reach them, and nobody can read the outbox to call them instead: the operator roles are closed to booking tables. Keeping the number longer would break the retention rule, so a pause longer than three days loses those texts.
+To stop texts, set `SMS_ENABLED=false` and deploy. Queued status texts wait in the outbox, and the API's purge still deletes codes after a day and notices after three days. A text is deleted unsent three days after it was queued, not three days after SMS went off, so a text queued before the pause has less time. Turn SMS back on before the oldest queued text is three days old. A patient whose visit was cancelled or declined while SMS was off has no answers left, so that text is the only way to reach them, and nobody can read the outbox to call them instead: the operator roles are closed to booking tables. Keeping the number longer would break the retention rule, so a pause longer than three days loses those texts.
 
 An admin can turn SMS off for one clinic (`setBookingSms` with `offersSms: false`) even while `SMS_ENABLED` is `false`. Turning it on needs SMS on.
 
@@ -71,7 +71,7 @@ An older API also cannot text, and writes no outbox row. When its staff decline 
 
 1. Set `SMS_ENABLED=false` on this code and deploy, so no new SMS request is made and no text is sent. Then wait ten minutes, two retry runs, so no send that started before is still going when the older API comes up. Both versions run for a moment during a deploy, and a text that is already with the provider cannot be taken back.
 2. Ask each clinic not to decline or cancel an SMS-only visit in the dashboard until this code is back, but to call the patient. A confirmed visit can be changed, and the clinic calls that patient with the number on the request page.
-3. Bring this code back within three days, so the texts queued while SMS was off are still there. Then set `SMS_ENABLED=true` again.
+3. Bring this code back and set `SMS_ENABLED=true` before the oldest queued text is three days old. The clock starts when each text was queued, so one queued before step 1 runs out first.
 4. When this code is back, the sender drops a queued notice whose appointment has changed status since it was written. It compares `status_changed_at` as well as the status, so a change and back again (confirmed, pending payment, confirmed) also drops it. The purge deletes the rest by age.
 
 A status text goes only to a request that confirmed its number with a code (`booking_submissions.sms_verified_at`). An opt-in stored without a code never gets one.
